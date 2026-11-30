@@ -1,0 +1,237 @@
+<html lang="en"><head><meta charset="UTF-8"></meta><meta name="viewport" content="width=device-width, initial-scale=1"></meta><link rel="stylesheet" href=".././style.css"></link><link rel="icon" href=".././favicon.svg"></link><link rel="mask-icon" href=".././favicon.svg" color="#000000"></link><link rel="prefetch" href=".././/declarations/declaration-data.bmp" as="image"></link><title>LSV.MeasurableEmbeddingBCFL1</title><script defer="true" src=".././mathjax-config.js"></script><script defer="true" src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="true" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script><script>const SITE_ROOT=".././";</script><script>const MODULE_NAME="LSV.MeasurableEmbeddingBCFL1";</script><script type="module" src=".././jump-src.js"></script><script type="module" src=".././search.js"></script><script type="module" src=".././expand-nav.js"></script><script type="module" src=".././how-about.js"></script><script type="module" src=".././instances.js"></script><script type="module" src=".././importedBy.js"></script></head><body><input id="nav_toggle" type="checkbox"></input><header><h1><label for="nav_toggle"></label><span>Documentation</span></h1><h2 class="header_filename break_within"><span class="name">LSV</span>.<span class="name">MeasurableEmbeddingBCFL1</span></h2><form id="search_form"><input type="text" name="q" autocomplete="off"></input>&#32;<button id="search_button" onclick="javascript: form.action='.././search.html';">Search</button></form></header><nav class="internal_nav"><p><a href="#top">return to top</a></p><p class="gh_nav_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/75b5a57a3e8d6a538d4306cd58774877766b1ba4/LSV/MeasurableEmbeddingBCFL1.lean">source</a></p><div class="imports"><details><summary>Imports</summary><ul><li><a href=".././Init.html">Init</a></li><li><a href=".././LSV/SelectedDensityL1.html">LSV.SelectedDensityL1</a></li><li><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Embedding.html">Mathlib.MeasureTheory.MeasurableSpace.Embedding</a></li><li><a href=".././Mathlib/MeasureTheory/Function/LpSpace/ContinuousFunctions.html">Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions</a></li></ul></details><details><summary>Imported by</summary><ul id="imported-by-LSV.MeasurableEmbeddingBCFL1" class="imported-by-list"></ul></details></div><div class="nav_link"><a class="break_within" href="#LSV.embeddedBCF"><span class="name">LSV</span>.<span class="name">embeddedBCF</span></a></div><div class="nav_link"><a class="break_within" href="#LSV.embeddedBCF_measurable"><span class="name">LSV</span>.<span class="name">embeddedBCF_measurable</span></a></div><div class="nav_link"><a class="break_within" href="#LSV.embeddedBCF_at"><span class="name">LSV</span>.<span class="name">embeddedBCF_at</span></a></div><div class="nav_link"><a class="break_within" href="#LSV.embeddedBCF_abs_le"><span class="name">LSV</span>.<span class="name">embeddedBCF_abs_le</span></a></div><div class="nav_link"><a class="break_within" href="#LSV.embeddedBCF_sub_abs_le"><span class="name">LSV</span>.<span class="name">embeddedBCF_sub_abs_le</span></a></div><div class="nav_link"><a class="break_within" href="#LSV.embeddedBCF_integrable"><span class="name">LSV</span>.<span class="name">embeddedBCF_integrable</span></a></div><div class="nav_link"><a class="break_within" href="#LSV.embeddedBCFtoL1"><span class="name">LSV</span>.<span class="name">embeddedBCFtoL1</span></a></div><div class="nav_link"><a class="break_within" href="#LSV.embeddedBCFtoL1_representative"><span class="name">LSV</span>.<span class="name">embeddedBCFtoL1_representative</span></a></div><div class="nav_link"><a class="break_within" href="#LSV.embeddedBCFtoL1_dist_le"><span class="name">LSV</span>.<span class="name">embeddedBCFtoL1_dist_le</span></a></div><div class="nav_link"><a class="break_within" href="#LSV.embeddedBCFtoL1_lipschitz"><span class="name">LSV</span>.<span class="name">embeddedBCFtoL1_lipschitz</span></a></div><div class="nav_link"><a class="break_within" href="#LSV.embeddedBCFtoL1_compact_image"><span class="name">LSV</span>.<span class="name">embeddedBCFtoL1_compact_image</span></a></div></nav><main>
+<div class="decl" id="LSV.embeddedBCF"><div class="def"><div class="gh_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/75b5a57a3e8d6a538d4306cd58774877766b1ba4/LSV/MeasurableEmbeddingBCFL1.lean#L14-L18">source</a></div><div class="decl_header"><span class="decl_kind">noncomputable def</span>
+<span class="decl_name"><a class="break_within" href=".././LSV/MeasurableEmbeddingBCFL1.html#LSV.embeddedBCF"><span class="name">LSV</span>.<span class="name">embeddedBCF</span></a></span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Z</span> : <a href=".././foundational_types.html">Type</a> u_1}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω</span> : <a href=".././foundational_types.html">Type</a> u_2}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/Topology/Defs/Basic.html#TopologicalSpace">TopologicalSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">e</span> : <span class="fn"><span class="fn">Z</span> → <span class="fn">Ω</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">f</span> : <span class="fn"><a href=".././Mathlib/Topology/ContinuousMap/Bounded/Basic.html#BoundedContinuousFunction">BoundedContinuousFunction</a> <span class="fn">Z</span> <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a></span>)</span></span>
+<span class="decl_args"> :</span><div class="decl_type"><span class="fn"><span class="fn">Ω</span> → <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a></span></div></div><p>Extension by zero along a measurable embedding. In particular, a
+continuous function on a compact cylinder gives a measurable ambient
+representative; continuity across the boundary is neither used nor claimed.</p><details><summary>Equations</summary><ul class="equations"><li class="equation"><span class="fn"><a href=".././LSV/MeasurableEmbeddingBCFL1.html#LSV.embeddedBCF">LSV.embeddedBCF</a> <span class="fn">e</span> <span class="fn">f</span></span> <a href=".././Init/Prelude.html#Eq">=</a> <span class="fn"><a href=".././Mathlib/Logic/Function/Basic.html#Function.extend">Function.extend</a> <span class="fn">e</span> <span class="fn">⇑<span class="fn">f</span></span> <span class="fn">fun (<span class="fn">x</span> : <span class="fn">Ω</span>) =&gt; <span class="fn">0</span></span></span></li></ul></details><details id="instances-for-list-LSV.embeddedBCF" class="instances-for-list"><summary>Instances For</summary><ul class="instances-for-enum"></ul></details></div></div><div class="decl" id="LSV.embeddedBCF_measurable"><div class="theorem"><div class="gh_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/75b5a57a3e8d6a538d4306cd58774877766b1ba4/LSV/MeasurableEmbeddingBCFL1.lean#L20-L22">source</a></div><div class="decl_header"><span class="decl_kind">theorem</span>
+<span class="decl_name"><a class="break_within" href=".././LSV/MeasurableEmbeddingBCFL1.html#LSV.embeddedBCF_measurable"><span class="name">LSV</span>.<span class="name">embeddedBCF_measurable</span></a></span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Z</span> : <a href=".././foundational_types.html">Type</a> u_1}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω</span> : <a href=".././foundational_types.html">Type</a> u_2}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/Topology/Defs/Basic.html#TopologicalSpace">TopologicalSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.html#BorelSpace">BorelSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Ω</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">e</span> : <span class="fn"><span class="fn">Z</span> → <span class="fn">Ω</span></span>}</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">he</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Embedding.html#MeasurableEmbedding">MeasurableEmbedding</a> <span class="fn">e</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">f</span> : <span class="fn"><a href=".././Mathlib/Topology/ContinuousMap/Bounded/Basic.html#BoundedContinuousFunction">BoundedContinuousFunction</a> <span class="fn">Z</span> <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a></span>)</span></span>
+<span class="decl_args"> :</span><div class="decl_type"><span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#Measurable">Measurable</a> <span class="fn">(<a href=".././LSV/MeasurableEmbeddingBCFL1.html#LSV.embeddedBCF">embeddedBCF</a> <span class="fn">e</span> <span class="fn">f</span>)</span></span></div></div></div></div><div class="decl" id="LSV.embeddedBCF_at"><div class="theorem"><div class="gh_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/75b5a57a3e8d6a538d4306cd58774877766b1ba4/LSV/MeasurableEmbeddingBCFL1.lean#L24-L26">source</a></div><div class="decl_header"><span class="decl_kind">theorem</span>
+<span class="decl_name"><a class="break_within" href=".././LSV/MeasurableEmbeddingBCFL1.html#LSV.embeddedBCF_at"><span class="name">LSV</span>.<span class="name">embeddedBCF_at</span></a></span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Z</span> : <a href=".././foundational_types.html">Type</a> u_1}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω</span> : <a href=".././foundational_types.html">Type</a> u_2}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/Topology/Defs/Basic.html#TopologicalSpace">TopologicalSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.html#BorelSpace">BorelSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Ω</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">e</span> : <span class="fn"><span class="fn">Z</span> → <span class="fn">Ω</span></span>}</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">he</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Embedding.html#MeasurableEmbedding">MeasurableEmbedding</a> <span class="fn">e</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">f</span> : <span class="fn"><a href=".././Mathlib/Topology/ContinuousMap/Bounded/Basic.html#BoundedContinuousFunction">BoundedContinuousFunction</a> <span class="fn">Z</span> <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">z</span> : <span class="fn">Z</span>)</span></span>
+<span class="decl_args"> :</span><div class="decl_type"><span class="fn"><a href=".././LSV/MeasurableEmbeddingBCFL1.html#LSV.embeddedBCF">embeddedBCF</a> <span class="fn">e</span> <span class="fn">f</span> <span class="fn">(<span class="fn">e</span> <span class="fn">z</span>)</span></span> <a href=".././Init/Prelude.html#Eq">=</a> <span class="fn"><span class="fn">f</span> <span class="fn">z</span></span></div></div></div></div><div class="decl" id="LSV.embeddedBCF_abs_le"><div class="theorem"><div class="gh_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/75b5a57a3e8d6a538d4306cd58774877766b1ba4/LSV/MeasurableEmbeddingBCFL1.lean#L28-L35">source</a></div><div class="decl_header"><span class="decl_kind">theorem</span>
+<span class="decl_name"><a class="break_within" href=".././LSV/MeasurableEmbeddingBCFL1.html#LSV.embeddedBCF_abs_le"><span class="name">LSV</span>.<span class="name">embeddedBCF_abs_le</span></a></span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Z</span> : <a href=".././foundational_types.html">Type</a> u_1}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω</span> : <a href=".././foundational_types.html">Type</a> u_2}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/Topology/Defs/Basic.html#TopologicalSpace">TopologicalSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.html#BorelSpace">BorelSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Ω</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">e</span> : <span class="fn"><span class="fn">Z</span> → <span class="fn">Ω</span></span>}</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">he</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Embedding.html#MeasurableEmbedding">MeasurableEmbedding</a> <span class="fn">e</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">f</span> : <span class="fn"><a href=".././Mathlib/Topology/ContinuousMap/Bounded/Basic.html#BoundedContinuousFunction">BoundedContinuousFunction</a> <span class="fn">Z</span> <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">x</span> : <span class="fn">Ω</span>)</span></span>
+<span class="decl_args"> :</span><div class="decl_type"><a href=".././Mathlib/Algebra/Order/Group/Unbundled/Abs.html#abs">|</a><span class="fn"><a href=".././LSV/MeasurableEmbeddingBCFL1.html#LSV.embeddedBCF">embeddedBCF</a> <span class="fn">e</span> <span class="fn">f</span> <span class="fn">x</span></span><a href=".././Mathlib/Algebra/Order/Group/Unbundled/Abs.html#abs">|</a> <a href=".././Init/Prelude.html#LE.le">≤</a> <a href=".././Mathlib/Analysis/Normed/Group/Defs.html#Norm.norm">‖</a><span class="fn">f</span><a href=".././Mathlib/Analysis/Normed/Group/Defs.html#Norm.norm">‖</a></div></div></div></div><div class="decl" id="LSV.embeddedBCF_sub_abs_le"><div class="theorem"><div class="gh_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/75b5a57a3e8d6a538d4306cd58774877766b1ba4/LSV/MeasurableEmbeddingBCFL1.lean#L37-L46">source</a></div><div class="decl_header"><span class="decl_kind">theorem</span>
+<span class="decl_name"><a class="break_within" href=".././LSV/MeasurableEmbeddingBCFL1.html#LSV.embeddedBCF_sub_abs_le"><span class="name">LSV</span>.<span class="name">embeddedBCF_sub_abs_le</span></a></span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Z</span> : <a href=".././foundational_types.html">Type</a> u_1}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω</span> : <a href=".././foundational_types.html">Type</a> u_2}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/Topology/Defs/Basic.html#TopologicalSpace">TopologicalSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.html#BorelSpace">BorelSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Ω</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">e</span> : <span class="fn"><span class="fn">Z</span> → <span class="fn">Ω</span></span>}</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">he</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Embedding.html#MeasurableEmbedding">MeasurableEmbedding</a> <span class="fn">e</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">f </span><span class="fn">g</span> : <span class="fn"><a href=".././Mathlib/Topology/ContinuousMap/Bounded/Basic.html#BoundedContinuousFunction">BoundedContinuousFunction</a> <span class="fn">Z</span> <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">x</span> : <span class="fn">Ω</span>)</span></span>
+<span class="decl_args"> :</span><div class="decl_type"><a href=".././Mathlib/Algebra/Order/Group/Unbundled/Abs.html#abs">|</a><span class="fn"><a href=".././LSV/MeasurableEmbeddingBCFL1.html#LSV.embeddedBCF">embeddedBCF</a> <span class="fn">e</span> <span class="fn">f</span> <span class="fn">x</span></span> <a href=".././Init/Prelude.html#HSub.hSub">-</a> <span class="fn"><a href=".././LSV/MeasurableEmbeddingBCFL1.html#LSV.embeddedBCF">embeddedBCF</a> <span class="fn">e</span> <span class="fn">g</span> <span class="fn">x</span></span><a href=".././Mathlib/Algebra/Order/Group/Unbundled/Abs.html#abs">|</a> <a href=".././Init/Prelude.html#LE.le">≤</a> <span class="fn"><a href=".././Mathlib/Topology/MetricSpace/Pseudo/Defs.html#Dist.dist">dist</a> <span class="fn">f</span> <span class="fn">g</span></span></div></div></div></div><div class="decl" id="LSV.embeddedBCF_integrable"><div class="theorem"><div class="gh_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/75b5a57a3e8d6a538d4306cd58774877766b1ba4/LSV/MeasurableEmbeddingBCFL1.lean#L50-L54">source</a></div><div class="decl_header"><span class="decl_kind">theorem</span>
+<span class="decl_name"><a class="break_within" href=".././LSV/MeasurableEmbeddingBCFL1.html#LSV.embeddedBCF_integrable"><span class="name">LSV</span>.<span class="name">embeddedBCF_integrable</span></a></span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Z</span> : <a href=".././foundational_types.html">Type</a> u_1}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω</span> : <a href=".././foundational_types.html">Type</a> u_2}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/Topology/Defs/Basic.html#TopologicalSpace">TopologicalSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.html#BorelSpace">BorelSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Ω</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">e</span> : <span class="fn"><span class="fn">Z</span> → <span class="fn">Ω</span></span>}</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">μ</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/Measure/MeasureSpaceDef.html#MeasureTheory.Measure">MeasureTheory.Measure</a> <span class="fn">Ω</span></span>)</span></span>
+<span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/Measure/Typeclasses/Finite.html#MeasureTheory.IsFiniteMeasure">MeasureTheory.IsFiniteMeasure</a> <span class="fn">μ</span></span>]</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">he</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Embedding.html#MeasurableEmbedding">MeasurableEmbedding</a> <span class="fn">e</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">f</span> : <span class="fn"><a href=".././Mathlib/Topology/ContinuousMap/Bounded/Basic.html#BoundedContinuousFunction">BoundedContinuousFunction</a> <span class="fn">Z</span> <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a></span>)</span></span>
+<span class="decl_args"> :</span><div class="decl_type"><span class="fn"><a href=".././Mathlib/MeasureTheory/Function/L1Space/Integrable.html#MeasureTheory.Integrable">MeasureTheory.Integrable</a> <span class="fn">(<a href=".././LSV/MeasurableEmbeddingBCFL1.html#LSV.embeddedBCF">embeddedBCF</a> <span class="fn">e</span> <span class="fn">f</span>)</span> <span class="fn">μ</span></span></div></div></div></div><div class="decl" id="LSV.embeddedBCFtoL1"><div class="def"><div class="gh_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/75b5a57a3e8d6a538d4306cd58774877766b1ba4/LSV/MeasurableEmbeddingBCFL1.lean#L56-L57">source</a></div><div class="decl_header"><span class="decl_kind">noncomputable def</span>
+<span class="decl_name"><a class="break_within" href=".././LSV/MeasurableEmbeddingBCFL1.html#LSV.embeddedBCFtoL1"><span class="name">LSV</span>.<span class="name">embeddedBCFtoL1</span></a></span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Z</span> : <a href=".././foundational_types.html">Type</a> u_1}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω</span> : <a href=".././foundational_types.html">Type</a> u_2}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/Topology/Defs/Basic.html#TopologicalSpace">TopologicalSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.html#BorelSpace">BorelSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Ω</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">e</span> : <span class="fn"><span class="fn">Z</span> → <span class="fn">Ω</span></span>}</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">μ</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/Measure/MeasureSpaceDef.html#MeasureTheory.Measure">MeasureTheory.Measure</a> <span class="fn">Ω</span></span>)</span></span>
+<span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/Measure/Typeclasses/Finite.html#MeasureTheory.IsFiniteMeasure">MeasureTheory.IsFiniteMeasure</a> <span class="fn">μ</span></span>]</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">he</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Embedding.html#MeasurableEmbedding">MeasurableEmbedding</a> <span class="fn">e</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">f</span> : <span class="fn"><a href=".././Mathlib/Topology/ContinuousMap/Bounded/Basic.html#BoundedContinuousFunction">BoundedContinuousFunction</a> <span class="fn">Z</span> <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a></span>)</span></span>
+<span class="decl_args"> :</span><div class="decl_type"><span class="fn">↥<span class="fn">(<a href=".././Mathlib/MeasureTheory/Function/LpSpace/Basic.html#MeasureTheory.Lp">MeasureTheory.Lp</a> <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a> <span class="fn">1</span> <span class="fn">μ</span>)</span></span></div></div><details><summary>Equations</summary><ul class="equations"><li class="equation"><span class="fn"><a href=".././LSV/MeasurableEmbeddingBCFL1.html#LSV.embeddedBCFtoL1">LSV.embeddedBCFtoL1</a> <span class="fn">μ</span> <span class="fn">he</span> <span class="fn">f</span></span> <a href=".././Init/Prelude.html#Eq">=</a> <span class="fn"><a href=".././Mathlib/MeasureTheory/Function/L1Space/AEEqFun.html#MeasureTheory.Integrable.toL1">MeasureTheory.Integrable.toL1</a> <span class="fn">(<a href=".././LSV/MeasurableEmbeddingBCFL1.html#LSV.embeddedBCF">LSV.embeddedBCF</a> <span class="fn">e</span> <span class="fn">f</span>)</span> <span class="fn">⋯</span></span></li></ul></details><details id="instances-for-list-LSV.embeddedBCFtoL1" class="instances-for-list"><summary>Instances For</summary><ul class="instances-for-enum"></ul></details></div></div><div class="decl" id="LSV.embeddedBCFtoL1_representative"><div class="theorem"><div class="gh_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/75b5a57a3e8d6a538d4306cd58774877766b1ba4/LSV/MeasurableEmbeddingBCFL1.lean#L59-L61">source</a></div><div class="decl_header"><span class="decl_kind">theorem</span>
+<span class="decl_name"><a class="break_within" href=".././LSV/MeasurableEmbeddingBCFL1.html#LSV.embeddedBCFtoL1_representative"><span class="name">LSV</span>.<span class="name">embeddedBCFtoL1_representative</span></a></span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Z</span> : <a href=".././foundational_types.html">Type</a> u_1}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω</span> : <a href=".././foundational_types.html">Type</a> u_2}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/Topology/Defs/Basic.html#TopologicalSpace">TopologicalSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.html#BorelSpace">BorelSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Ω</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">e</span> : <span class="fn"><span class="fn">Z</span> → <span class="fn">Ω</span></span>}</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">μ</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/Measure/MeasureSpaceDef.html#MeasureTheory.Measure">MeasureTheory.Measure</a> <span class="fn">Ω</span></span>)</span></span>
+<span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/Measure/Typeclasses/Finite.html#MeasureTheory.IsFiniteMeasure">MeasureTheory.IsFiniteMeasure</a> <span class="fn">μ</span></span>]</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">he</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Embedding.html#MeasurableEmbedding">MeasurableEmbedding</a> <span class="fn">e</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">f</span> : <span class="fn"><a href=".././Mathlib/Topology/ContinuousMap/Bounded/Basic.html#BoundedContinuousFunction">BoundedContinuousFunction</a> <span class="fn">Z</span> <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a></span>)</span></span>
+<span class="decl_args"> :</span><div class="decl_type"><span class="fn"><span class="fn">↑<span class="fn">↑<span class="fn">(<a href=".././LSV/MeasurableEmbeddingBCFL1.html#LSV.embeddedBCFtoL1">embeddedBCFtoL1</a> <span class="fn">μ</span> <span class="fn">he</span> <span class="fn">f</span>)</span></span></span> =ᵐ[<span class="fn">μ</span>] <span class="fn"><a href=".././LSV/MeasurableEmbeddingBCFL1.html#LSV.embeddedBCF">embeddedBCF</a> <span class="fn">e</span> <span class="fn">f</span></span></span></div></div></div></div><div class="decl" id="LSV.embeddedBCFtoL1_dist_le"><div class="theorem"><div class="gh_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/75b5a57a3e8d6a538d4306cd58774877766b1ba4/LSV/MeasurableEmbeddingBCFL1.lean#L63-L70">source</a></div><div class="decl_header"><span class="decl_kind">theorem</span>
+<span class="decl_name"><a class="break_within" href=".././LSV/MeasurableEmbeddingBCFL1.html#LSV.embeddedBCFtoL1_dist_le"><span class="name">LSV</span>.<span class="name">embeddedBCFtoL1_dist_le</span></a></span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Z</span> : <a href=".././foundational_types.html">Type</a> u_1}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω</span> : <a href=".././foundational_types.html">Type</a> u_2}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/Topology/Defs/Basic.html#TopologicalSpace">TopologicalSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.html#BorelSpace">BorelSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Ω</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">e</span> : <span class="fn"><span class="fn">Z</span> → <span class="fn">Ω</span></span>}</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">μ</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/Measure/MeasureSpaceDef.html#MeasureTheory.Measure">MeasureTheory.Measure</a> <span class="fn">Ω</span></span>)</span></span>
+<span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/Measure/Typeclasses/Finite.html#MeasureTheory.IsFiniteMeasure">MeasureTheory.IsFiniteMeasure</a> <span class="fn">μ</span></span>]</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">he</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Embedding.html#MeasurableEmbedding">MeasurableEmbedding</a> <span class="fn">e</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">f </span><span class="fn">g</span> : <span class="fn"><a href=".././Mathlib/Topology/ContinuousMap/Bounded/Basic.html#BoundedContinuousFunction">BoundedContinuousFunction</a> <span class="fn">Z</span> <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a></span>)</span></span>
+<span class="decl_args"> :</span><div class="decl_type"><span class="fn"><a href=".././Mathlib/Topology/MetricSpace/Pseudo/Defs.html#Dist.dist">dist</a> <span class="fn">(<a href=".././LSV/MeasurableEmbeddingBCFL1.html#LSV.embeddedBCFtoL1">embeddedBCFtoL1</a> <span class="fn">μ</span> <span class="fn">he</span> <span class="fn">f</span>)</span> <span class="fn">(<a href=".././LSV/MeasurableEmbeddingBCFL1.html#LSV.embeddedBCFtoL1">embeddedBCFtoL1</a> <span class="fn">μ</span> <span class="fn">he</span> <span class="fn">g</span>)</span></span> <a href=".././Init/Prelude.html#LE.le">≤</a> <span class="fn"><span class="fn"><span class="fn">μ</span>.<a href=".././Mathlib/MeasureTheory/Measure/MeasureSpaceDef.html#MeasureTheory.Measure.real">real</a></span> <a href=".././Mathlib/Data/Set/Defs.html#Set.univ">Set.univ</a></span> <a href=".././Init/Prelude.html#HMul.hMul">*</a> <span class="fn"><a href=".././Mathlib/Topology/MetricSpace/Pseudo/Defs.html#Dist.dist">dist</a> <span class="fn">f</span> <span class="fn">g</span></span></div></div></div></div><div class="decl" id="LSV.embeddedBCFtoL1_lipschitz"><div class="theorem"><div class="gh_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/75b5a57a3e8d6a538d4306cd58774877766b1ba4/LSV/MeasurableEmbeddingBCFL1.lean#L72-L75">source</a></div><div class="decl_header"><span class="decl_kind">theorem</span>
+<span class="decl_name"><a class="break_within" href=".././LSV/MeasurableEmbeddingBCFL1.html#LSV.embeddedBCFtoL1_lipschitz"><span class="name">LSV</span>.<span class="name">embeddedBCFtoL1_lipschitz</span></a></span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Z</span> : <a href=".././foundational_types.html">Type</a> u_1}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω</span> : <a href=".././foundational_types.html">Type</a> u_2}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/Topology/Defs/Basic.html#TopologicalSpace">TopologicalSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.html#BorelSpace">BorelSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Ω</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">e</span> : <span class="fn"><span class="fn">Z</span> → <span class="fn">Ω</span></span>}</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">μ</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/Measure/MeasureSpaceDef.html#MeasureTheory.Measure">MeasureTheory.Measure</a> <span class="fn">Ω</span></span>)</span></span>
+<span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/Measure/Typeclasses/Finite.html#MeasureTheory.IsFiniteMeasure">MeasureTheory.IsFiniteMeasure</a> <span class="fn">μ</span></span>]</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">he</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Embedding.html#MeasurableEmbedding">MeasurableEmbedding</a> <span class="fn">e</span></span>)</span></span>
+<span class="decl_args"> :</span><div class="decl_type"><span class="fn"><a href=".././Mathlib/Topology/EMetricSpace/Lipschitz.html#LipschitzWith">LipschitzWith</a> <a href=".././Init/Prelude.html#Subtype.mk">⟨</a><span class="fn"><span class="fn"><span class="fn">μ</span>.<a href=".././Mathlib/MeasureTheory/Measure/MeasureSpaceDef.html#MeasureTheory.Measure.real">real</a></span> <a href=".././Mathlib/Data/Set/Defs.html#Set.univ">Set.univ</a></span>, <span class="fn">⋯</span><a href=".././Init/Prelude.html#Subtype.mk">⟩</a> <span class="fn">(<a href=".././LSV/MeasurableEmbeddingBCFL1.html#LSV.embeddedBCFtoL1">embeddedBCFtoL1</a> <span class="fn">μ</span> <span class="fn">he</span>)</span></span></div></div></div></div><div class="decl" id="LSV.embeddedBCFtoL1_compact_image"><div class="theorem"><div class="gh_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/75b5a57a3e8d6a538d4306cd58774877766b1ba4/LSV/MeasurableEmbeddingBCFL1.lean#L77-L82">source</a></div><div class="decl_header"><span class="decl_kind">theorem</span>
+<span class="decl_name"><a class="break_within" href=".././LSV/MeasurableEmbeddingBCFL1.html#LSV.embeddedBCFtoL1_compact_image"><span class="name">LSV</span>.<span class="name">embeddedBCFtoL1_compact_image</span></a></span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Z</span> : <a href=".././foundational_types.html">Type</a> u_1}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω</span> : <a href=".././foundational_types.html">Type</a> u_2}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/Topology/Defs/Basic.html#TopologicalSpace">TopologicalSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.html#BorelSpace">BorelSpace</a> <span class="fn">Z</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Ω</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">e</span> : <span class="fn"><span class="fn">Z</span> → <span class="fn">Ω</span></span>}</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">μ</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/Measure/MeasureSpaceDef.html#MeasureTheory.Measure">MeasureTheory.Measure</a> <span class="fn">Ω</span></span>)</span></span>
+<span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/Measure/Typeclasses/Finite.html#MeasureTheory.IsFiniteMeasure">MeasureTheory.IsFiniteMeasure</a> <span class="fn">μ</span></span>]</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">he</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Embedding.html#MeasurableEmbedding">MeasurableEmbedding</a> <span class="fn">e</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">K</span> : <span class="fn"><a href=".././Mathlib/Data/Set/Defs.html#Set">Set</a> <span class="fn">(<a href=".././Mathlib/Topology/ContinuousMap/Bounded/Basic.html#BoundedContinuousFunction">BoundedContinuousFunction</a> <span class="fn">Z</span> <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a>)</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hK</span> : <span class="fn"><a href=".././Mathlib/Topology/Defs/Filter.html#IsCompact">IsCompact</a> <span class="fn">K</span></span>)</span></span>
+<span class="decl_args"> :</span><div class="decl_type"><span class="fn"><a href=".././Mathlib/Topology/Defs/Filter.html#IsCompact">IsCompact</a> (<span class="fn"><a href=".././LSV/MeasurableEmbeddingBCFL1.html#LSV.embeddedBCFtoL1">embeddedBCFtoL1</a> <span class="fn">μ</span> <span class="fn">he</span></span> <a href=".././Mathlib/Data/Set/Defs.html#Set.image">''</a> <span class="fn">K</span>)</span></div></div><p>The compact family of actual convolutions on a compact subspace remains
+compact in the ambient restricted L1 space under extension.</p></div></div></main>
+<nav class="nav"><iframe src=".././navbar.html" class="navframe" frameBorder="0"></iframe></nav></body></html>
