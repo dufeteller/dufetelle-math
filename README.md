@@ -1,5 +1,12 @@
 # DufetelleMath — A Formal Mathematics Library in Lean 4
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24694795.svg)](https://doi.org/10.5281/zenodo.24694795)
+
+[Official website](https://dufetelle.com) · [API documentation](https://dufeteller.github.io/dufetelle-math/) · [Scientific guide](https://dufeteller.github.io/dufetelle-math/LSV/Guide.html) · [Release 1.0.0](https://github.com/dufeteller/dufetelle-math/releases/tag/v1.0.0)
+
+Cite version **1.0.0** with DOI [10.5281/zenodo.24694796](https://doi.org/10.5281/zenodo.24694796). The concept DOI [10.5281/zenodo.24694795](https://doi.org/10.5281/zenodo.24694795) identifies the library across versions. See [CITATION.cff](CITATION.cff).
+
+
 DufetelleMath formalizes results in analysis, measure theory, probability and
 stochastic analysis. Its local stochastic volatility (LSV) development proves
 calibrated weak existence for the real-factor G0 coefficient class.
@@ -84,3 +91,7 @@ The vendored fixed-point proofs by harfe retain their MIT licence.
 
 See the [contribution guide](CONTRIBUTING.md) for mathematical, documentation,
 and compatibility requirements.
+
+## Continuous integration
+
+Lean verification builds the library and runs all existing checks in `scripts/verify.sh`, independently of doc-gen4. Documentation generation is a separate manual workflow. Documentation deployment verifies the checksums of the previously qualified static documentation on `docs-v1.0.0` and publishes it without rebuilding it. Historical workflow results remain available in GitHub Actions.

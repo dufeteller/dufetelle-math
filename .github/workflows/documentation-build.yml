@@ -1,0 +1,41 @@
+name: Documentation build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  documentation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned Lean toolchain
+        uses: leanprover/lean-action@f061402b660e0c34644504b324e830f2991d4865 # v1.6.1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+
+      - name: Fetch pinned Mathlib and its cache
+        run: |
+          ./scripts/bootstrap.sh
+          lake exe cache get
+
+      - name: Install documentation build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsqlite3-dev
+      - name: Generate and check the Lean API documentation
+        run: |
+          DOCGEN_SRC=github lake -d docbuild build +VerificationImports:docs
+          mkdir -p verification/local
+          python3 scripts/check_api_docs.py --coverage-output verification/local/api-doc-coverage.json
