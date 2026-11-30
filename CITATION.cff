@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: Please cite DufetelleMath if you use this library.
+title: "DufetelleMath — A Formal Mathematics Library in Lean 4"
+type: software
+authors:
+  - family-names: Dufetelle
+    given-names: Romain
+version: 1.0.0
+license: CC-BY-4.0
+url: https://github.com/dufeteller/dufetelle-math
+repository-code: https://github.com/dufeteller/dufetelle-math
+abstract: >-
+  Lean 4 formalization of calibrated weak existence for the real-valued factor
+  G0 branch of local stochastic volatility models, with reusable results in
+  stochastic analysis, weak differentiation, entropy, compactness and scalar
+  Fokker-Planck theory. The main point-state terminal constructs the original
+  weak SDE from coefficient assumptions. Other branches of the companion book
+  remain outside this terminal's scope. Original project material is CC BY 4.0;
+  identified third-party components retain their own licences.
+keywords:
+  - Lean 4
+  - formal verification
+  - local stochastic volatility
+  - stochastic analysis
+  - Fokker-Planck equations
+  - mathematical finance
+references:
+  - type: book
+    title: "Local Stochastic Volatility Models: Theory, Calibration and Numerical Methods"
+    authors:
+      - family-names: Dufetelle
+        given-names: Romain
+    doi: 10.5281/zenodo.23647895
+  - type: unpublished
+    title: Weak existence and exact calibration of local stochastic volatility models
+    authors:
+      - family-names: Dufetelle
+        given-names: Romain
+    doi: 10.5281/zenodo.23594980

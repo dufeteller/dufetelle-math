@@ -1,0 +1,29 @@
+{
+  "declarations": 12225,
+  "visibility": {
+    "public": 8654,
+    "private": 284,
+    "internal": 3287
+  },
+  "historical_index_entries_resolved": 6098,
+  "historical_index_entries_unresolved": [],
+  "catalogued_declarations_by_domain": {
+    "LSV constructions and entropy": 8,
+    "Probability and stochastic calculus": 19,
+    "Analysis and weak differentiation": 18,
+    "Scalar diffusions and PDEs": 10,
+    "Conditioning and fluxes": 7,
+    "Time, BV and compactness": 9
+  },
+  "declarations_with_structural_mathlib_matches": 7,
+  "declarations_with_equal_type_fingerprint_candidates": 713,
+  "limitations": [
+    "Reference and use counts are direct; type and value count independently.",
+    "A missing imported value gives no proof-reference evidence for that declaration.",
+    "Module domain candidates are inferred from catalogue entries or fixed-point provenance.",
+    "Equal type fingerprints nominate a comparison; equivalence and redundancy require review.",
+    "Mathlib matches are alpha-equivalent theorem types with the same universe-parameter names.",
+    "The Mathlib search covers imported public theorem statements; a missing match does not establish novelty.",
+    "The inventory does not establish mathematical generality for uncatalogued declarations."
+  ]
+}

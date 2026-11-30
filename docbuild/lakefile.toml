@@ -1,0 +1,14 @@
+name = "docbuild"
+version = "0.1.0"
+reservoir = false
+packagesDir = "../.lake/packages"
+
+[[require]]
+name = "DufetelleMath"
+path = ".."
+
+[[require]]
+name = "doc-gen4"
+scope = "leanprover"
+git = "https://github.com/leanprover/doc-gen4"
+rev = "a6521b2d0c93dcdf2d640089f95548df5dd8bf46"

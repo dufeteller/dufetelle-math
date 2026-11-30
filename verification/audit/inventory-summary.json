@@ -1,0 +1,87 @@
+{
+  "generated_from_commit": "c0e3796b492fadcad69406c386ccfd56c9d5d4da",
+  "lean_files": 1630,
+  "all_lean_files_seen_including_dependencies": 11421,
+  "source_modules": 1630,
+  "indexed_declarations": 6098,
+  "visibility_counts_in_index": {
+    "private": 23,
+    "public": 6075
+  },
+  "import_edges": 4793,
+  "local_import_edges": 4375,
+  "external_import_edges": 418,
+  "source_import_graph_acyclic": true,
+  "modules_in_cycle_residual": [],
+  "external_import_roots": {
+    "Mathlib": 418
+  },
+  "modules_with_most_direct_imports": [
+    {
+      "module": "LSV",
+      "direct_imports": 1603
+    },
+    {
+      "module": "LSV.PeriodicGaussianKernel",
+      "direct_imports": 7
+    },
+    {
+      "module": "LSV.Classical.ActualCenteredPriceCoefficients",
+      "direct_imports": 6
+    },
+    {
+      "module": "LSV.Classical.OriginalLocalDensityCompactness",
+      "direct_imports": 6
+    },
+    {
+      "module": "LSV.Classical.OriginalWholeSpacePriceRoots",
+      "direct_imports": 6
+    },
+    {
+      "module": "LSV.ContinuousMartingaleCompletion",
+      "direct_imports": 6
+    },
+    {
+      "module": "LSV.ContinuousPathGridCompactness",
+      "direct_imports": 6
+    },
+    {
+      "module": "LSV.OriginalScalarRegularization",
+      "direct_imports": 6
+    },
+    {
+      "module": "LSV.ScalarResolventGreen",
+      "direct_imports": 6
+    },
+    {
+      "module": "LSV.SpatialGaussianProbabilityCurve",
+      "direct_imports": 6
+    },
+    {
+      "module": "LSV.Classical.ActualCenteredPriceFields",
+      "direct_imports": 5
+    },
+    {
+      "module": "LSV.Classical.ActualEntropySourceConnection",
+      "direct_imports": 5
+    },
+    {
+      "module": "LSV.Classical.ActualRepresentedDualPairing",
+      "direct_imports": 5
+    },
+    {
+      "module": "LSV.Classical.ActualTemporalDissipationDual",
+      "direct_imports": 5
+    },
+    {
+      "module": "LSV.Classical.OriginalGlobalLawCurve",
+      "direct_imports": 5
+    }
+  ],
+  "limitations": [
+    "Declaration count and visibility come from the checked-in CSV snapshot.",
+    "Import edges are parsed from source and exclude transitive Lean dependencies.",
+    "Declaration-level uses and elaborated types require Lean environment inspection.",
+    "This report makes no mathematical correctness or novelty claim."
+  ]
+}

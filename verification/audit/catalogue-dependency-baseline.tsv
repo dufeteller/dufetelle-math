@@ -1,0 +1,56 @@
+checkpoint	family	domain	representatives	signature_declarations	signature_modules	type_and_value_declarations	type_and_value_modules
+628842a	Unbounded weighted products	Analysis and weak differentiation	1	1	1	13	2
+628842a	Entropy convergence by Vitali	Analysis and weak differentiation	2	2	1	3	1
+628842a	Entropy convergence on an infinite measure space	Analysis and weak differentiation	1	1	1	16	5
+628842a	Strong convergence of all density roots	Analysis and weak differentiation	2	2	1	5	2
+628842a	Weak chain rule for density roots	Analysis and weak differentiation	2	6	3	84	13
+628842a	Weak derivatives vanish on the zero set	Analysis and weak differentiation	1	3	2	64	11
+628842a	An integrable weak product rule	Analysis and weak differentiation	1	4	3	76	13
+628842a	Regularized inverses and weak quotients	Analysis and weak differentiation	2	7	3	84	14
+628842a	Weak differentiation of a marginal	Analysis and weak differentiation	1	4	2	19	3
+628842a	Mollification and weak differentiation	Analysis and weak differentiation	1	4	3	25	3
+628842a	Variational identification of quadratic dissipation	Analysis and weak differentiation	2	2	1	4	1
+628842a	Representing Lp functionals on a finite-measure exhaustion	Analysis and weak differentiation	1	1	1	49	8
+628842a	A strong L1 Taylor remainder estimate	Analysis and weak differentiation	1	2	1	8	2
+628842a	A BV representative of a distributional inequality	Time, BV and compactness	1	2	2	41	9
+628842a	Entropy entry for BV functions	Time, BV and compactness	1	1	1	9	4
+628842a	Endpoint traces of corrected BV entropies	Time, BV and compactness	2	2	1	2	1
+628842a	Strong compactness of the concrete Fourier densities	Time, BV and compactness	2	13	7	1180	101
+628842a	A continuous probability curve from moment functionals	Time, BV and compactness	2	9	6	549	74
+628842a	Uniform entry for a Riccati differential inequality	Time, BV and compactness	1	1	1	2	1
+628842a	Transporting conditional expectations through equality in law	Conditioning and fluxes	1	1	1	1	1
+628842a	Positive and inverse moments of a normalized ratio	Conditioning and fluxes	1	1	1	6	2
+628842a	Invariance under a multiplier of the conditioning variable	Conditioning and fluxes	1	1	1	2	1
+628842a	Strong convergence of the calibrated flux	Conditioning and fluxes	1	2	2	16	6
+628842a	Mixed-flux convergence with unbounded multipliers	Conditioning and fluxes	1	1	1	27	7
+628842a	A measurable positive completion of the conditional moment	Conditioning and fluxes	2	3	1	11	4
+628842a	Strong existence for the scalar target diffusion	Scalar diffusions and PDEs	1	8	6	831	148
+628842a	Pathwise uniqueness for the scalar diffusion	Scalar diffusions and PDEs	1	7	5	246	58
+628842a	Strong stability of the concrete scalar approximations	Scalar diffusions and PDEs	1	7	5	365	77
+628842a	Uniqueness of scalar probability-valued Fokker–Planck curves	Scalar diffusions and PDEs	1	1	1	324	69
+628842a	Uniform moments of the scalar score	Scalar diffusions and PDEs	1	12	6	123	24
+628842a	A positive scalar density and Gaussian kernel representation	Scalar diffusions and PDEs	1	20	14	4018	569
+628842a	Uniform Gaussian moments for the actual factor approximations	Scalar diffusions and PDEs	1	18	13	2886	369
+628842a	Uniform C3 Gaussian envelopes after time averaging	Scalar diffusions and PDEs	1	6	5	3489	511
+628842a	Uniqueness for singular Volterra inequalities	Scalar diffusions and PDEs	2	2	1	5	1
+628842a	Smoothing a drift while preserving its one-sided bound	LSV constructions and entropy	2	4	2	40	5
+628842a	Centred entropy dissipation on the torus	LSV constructions and entropy	2	14	3	231	13
+628842a	Time differentiation of conditional entropy	LSV constructions and entropy	2	19	3	256	14
+628842a	A positive nonlinear finite step with prescribed marginal	LSV constructions and entropy	1	18	8	708	37
+628842a	Periodic weak existence and a continuous law curve	LSV constructions and entropy	1	21	13	1516	171
+628842a	Doob's continuous-time L2 maximal inequality	Probability and stochastic calculus	2	2	1	25	3
+628842a	Fourth moments from a bounded-speed quadratic clock	Probability and stochastic calculus	1	3	2	98	24
+628842a	Lévy's Brownian characterization	Probability and stochastic calculus	1	4	3	154	41
+628842a	Gaussian independence from tested characteristic functions	Probability and stochastic calculus	1	1	1	2	1
+628842a	Isometry of the constructed Itô integral	Probability and stochastic calculus	1	4	3	52	18
+628842a	Two Brownian drivers and inverse integral reconstruction	Probability and stochastic calculus	1	11	8	461	117
+628842a	Continuous versions and relative filtration completion	Probability and stochastic calculus	1	4	3	45	8
+628842a	Continuous optional sampling with L1 control	Probability and stochastic calculus	1	3	2	31	8
+628842a	Common bounded localizers for two local martingales	Probability and stochastic calculus	1	3	2	69	14
+628842a	A martingale multiplied by an L1 primitive	Probability and stochastic calculus	1	5	3	15	5
+628842a	From compact martingale tests to localized smooth tests	Probability and stochastic calculus	1	12	10	181	41
+628842a	Path-space tightness from fourth moments	Probability and stochastic calculus	1	2	2	38	2
+628842a	Tightness by uniform approximation in probability	Probability and stochastic calculus	1	1	1	7	1
+628842a	Nonnegative local martingales with constant expectations	Probability and stochastic calculus	2	2	1	6	3
+628842a	Adding an integrable initial variable to a local martingale	Probability and stochastic calculus	1	1	1	2	1
+628842a	Brownian path laws and independence of the initial state	Probability and stochastic calculus	2	3	2	30	8

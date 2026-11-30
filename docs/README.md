@@ -1,0 +1,33 @@
+# Reading DufetelleMath
+
+For the local stochastic volatility model, start with calibrated weak
+existence. The general-law theorem assumes explicit moments of the initial
+law. The deterministic specialization applies to any initial point that
+satisfies the coefficient assumptions.
+[Lean entry point](../LSV/MainTheorems/CalibratedWeakExistence.lean) ·
+[Hypotheses and conclusions](G0_FORMAL_SCOPE.md)
+
+| Domain | What to read | Compiled examples |
+| --- | --- | --- |
+| Measure theory and functional analysis | [Weighted convergence](../Foundations/MeasureTheory/WeightedProducts.lean), [density roots](../Foundations/MeasureTheory/DensityRoots.lean), [Lp duality](../Foundations/MeasureTheory/LpDuality/Representation.lean) | [Mean-square convergence](../Examples/ReusableResults.lean) |
+| Weak differentiation and time regularity | [Whole-space regularity](../LSV/Analysis/WholeSpaceRegularity.lean), [entropy and compactness](../LSV/Time/EntropyAndCompactness.lean), [Volterra comparison](../Foundations/Analysis/VolterraComparison.lean) | [Absolute continuity](../Examples/ReusableResults.lean) |
+| Probability and stochastic calculus | [Probability foundations](../Foundations/Probability.lean), [Lévy characterization](../LSV/Probability/LevyCharacterization.lean) | [Martingales](../Examples/ReusableResults.lean) |
+| Conditioning and calibration | [Conditional law transport](../Foundations/MeasureTheory/ConditionalLaw.lean), [calibrated flux](../LSV/Calibration/ConditioningAndFlux.lean) | [Conditioning under a pushforward](../Examples/ReusableResults.lean) |
+| Scalar diffusions and equations | [Scalar target diffusion and Fokker–Planck uniqueness](../LSV/Scalar/TargetDiffusion.lean) | [Nonconstant local variance](../Examples/VariableLocalVariance.lean) |
+| Periodic constructions | [Periodic weak existence](../LSV/Periodic/WeakExistence.lean) | [Continuous periodic law](../Examples/PeriodicCurve.lean) |
+| Coupled local stochastic volatility | [Calibrated weak existence](../LSV/MainTheorems/CalibratedWeakExistence.lean) | [Constant coefficients](../Examples/ConstantCoefficients.lean) and [sinusoidal variance](../Examples/VariableLocalVariance.lean) |
+
+The scalar diffusion supplies the target marginal. The finite periodic
+construction, entropy estimates and compactness produce limiting density
+curves and identify the nonlinear flux. Coordinate martingales and their
+brackets supply the Brownian drivers on the constructed law.
+[Formal scope of the construction](G0_FORMAL_SCOPE.md)
+
+The [scientific catalogue](../FORMALIZED_RESULTS_CATALOG.md) gives precise
+hypotheses and conclusions. The [declaration index](../FORMALIZED_DECLARATIONS.csv)
+locates individual declarations. The [import guide](IMPORTS.md), [glossary](GLOSSARY.md)
+and [Mathlib comparison](MATHLIB_CANDIDATES.md) support reuse.
+
+Run `lake build Examples` for all examples. Generate the
+[API reference](../docbuild/README.md) to search statements and follow
+dependencies, source links and citations.

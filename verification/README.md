@@ -1,0 +1,17 @@
+# Reproducible verification
+
+From the repository root, follow the [build and verification instructions](../README.md#build-and-verify).
+`./scripts/verify.sh` compiles the library and the examples, checks dependency
+revisions and the independence of the foundations, compares historical
+imports, public declaration types and axiom sets, and compares the types and
+referenced definitions of the two original G0 statements.
+
+The script inventories dependencies and declarations, locates the catalogue
+entries in the Lean environment and checks local Markdown links. Output is
+written to the ignored directory `verification/local/`.
+[Reference data and coverage](audit/README.md)
+
+Build and check the HTML with the [doc-gen4 instructions](../docbuild/README.md).
+The HTML checks cover module pages, navigation, selected declaration anchors
+and the bibliography. Kernel checks establish the results under their Lean
+hypotheses. Comparison with informal statements requires a mathematical review.
