@@ -197,8 +197,9 @@ private theorem etaDerivative_bound (P : CIRParameters) (ε z : ℝ) (he : 0<ε)
 
 private theorem smooth_weak_directional (f : ℝ×ℝ → ℝ) (hf : ContDiff ℝ ∞ f) (v : ℝ×ℝ) :
     HasWeakDirectionalDerivative f (fun z => fderiv ℝ f z v) v := by
-  refine ⟨hf.continuous.locallyIntegrable,
-    ((hf.fderiv_right (by simp)).clm_apply contDiff_const).continuous.locallyIntegrable,?_⟩
+  have hd : ContDiff ℝ ∞ (fun z => fderiv ℝ f z v) :=
+    (hf.fderiv_right (by simp)).clm_apply contDiff_const
+  refine ⟨hf.continuous.locallyIntegrable, hd.continuous.locallyIntegrable, ?_⟩
   intro φ
   simpa using smooth_scalar_composition_identity f hf (fun s => s) (fun _ => 1)
     (fun s => hasDerivAt_id s) continuous_const v φ
@@ -236,12 +237,12 @@ def regularized_source_derivatives (A : LocalVariance) (P : CIRParameters) (n : 
   ellX_weak := by
     apply ae_of_all
     intro t
-    simpa [regularized_coefficients] using
+    simpa [regularized_coefficients, fderiv_snd] using
       smooth_weak_directional (fun z : ℝ×ℝ => z.2) contDiff_snd (1,0)
   ellY_weak := by
     apply ae_of_all
     intro t
-    simpa [regularized_coefficients] using
+    simpa [regularized_coefficients, fderiv_snd] using
       smooth_weak_directional (fun z : ℝ×ℝ => z.2) contDiff_snd (0,1)
   rhoY_weak := by
     apply ae_of_all
