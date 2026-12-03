@@ -5,12 +5,13 @@ import LSV.Heston.Preparation.PeriodicMomentTransfer
 import LSV.Heston.Preparation.EntropySourceAlgebra
 import LSV.Heston.Preparation.EntropyTransfer
 import LSV.Classical.ActualJMomentBound
+import LSV.Classical.OriginalUniformHBudgets
 import LSV.OriginalConstructedScalarScores
 
 /-! Estimates along the actual inner periodic subsequences. -/
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped Topology ENNReal BoundedContinuousFunction
+open scoped Topology ENNReal BoundedContinuousFunction ContDiff
 set_option autoImplicit false
 
 namespace LSV.Heston
@@ -513,6 +514,19 @@ private theorem cirLogEntropyH_bound (A : LocalVariance) (P : CIRParameters)
   field_simp [hy.ne',P.xi_pos.ne']
 
 
+private theorem cirLogEntropyH_measurable (A : LocalVariance) (P : CIRParameters) (n : ℕ) :
+    Measurable (cirLogEntropyH A P n) := by
+  let a := regularized_coefficients A P n
+  let h := regularized_source_derivatives A P n
+  have hu : Measurable (fun w : ℝ × (ℝ × ℝ) => (w.1,w.2.2)) :=
+    measurable_fst.prodMk measurable_snd.snd
+  have hη := a.eta_measurable.comp hu
+  have hηY := h.etaY_measurable.comp hu
+  have hDr := ((a.b_measurable.comp hu).div hη).sub hηY
+  have hK := ((a.rho_measurable.mul hηY).add (hη.mul h.rhoY_measurable)).add
+    (((a.rho_measurable.mul hη).div_const 2).mul h.ellY_measurable)
+  exact (hK.pow_const 2).add (hDr.pow_const 2)
+
 /-- The factor entropy source on the original log-coordinate approximants
 has a uniform time-integrated bound under the strict Feller condition. -/
 theorem cir_log_entropy_source_integrated_bound
@@ -561,17 +575,7 @@ theorem cir_log_entropy_source_integrated_bound
     have h := cirLogEntropyH_bound A P n w
     simpa only [H,F,M,L,J,e,c,d,neg_one_mul,one_mul] using h
   have hH0 (w : ℝ × (ℝ × ℝ)) : 0 ≤ H w := by dsimp [H,cirLogEntropyH]; positivity
-  have hHm : Measurable H := by
-    let a := regularized_coefficients A P n
-    let h := regularized_source_derivatives A P n
-    have hu : Measurable (fun w : ℝ × (ℝ × ℝ) => (w.1,w.2.2)) :=
-      measurable_fst.prodMk measurable_snd.snd
-    have hη := a.eta_measurable.comp hu
-    have hηY := h.etaY_measurable.comp hu
-    have hDr := ((a.b_measurable.comp hu).div hη).sub hηY
-    have hK := ((a.rho_measurable.mul hηY).add (hη.mul h.rhoY_measurable)).add
-      (((a.rho_measurable.mul hη).div_const 2).mul h.ellY_measurable)
-    exact (hK.pow_const 2).add (hDr.pow_const 2)
+  have hHm : Measurable H := cirLogEntropyH_measurable A P n
   have hiH : Integrable H Ω := hiF.mono' hHm.aestronglyMeasurable
     (ae_of_all _ (fun w => by rw [Real.norm_of_nonneg (hH0 w)]; exact hF w))
   refine ⟨hiH,(integral_mono hiH hiF hF).trans ?_⟩
@@ -1051,6 +1055,858 @@ theorem cir_torus_J_budget_tail
   exact hjb.trans (mul_le_mul (mul_le_mul_of_nonneg_left hbK hC₀) hbS
     (Real.rpow_nonneg (mul_nonneg (Real.rpow_nonneg (show 0 ≤ (2 : ℝ) by norm_num) b) (add_nonneg zero_le_one hs0)) _)
     (mul_nonneg hC₀ (Real.rpow_nonneg hC _)))
+
+
+private def centeredSourceField (W : ℕ → CoefficientSpace → ℝ)
+    (k : ℕ) (w : CoefficientSpace) : ℝ :=
+  W k (w.1,(w.2.1+driftTorusRadius k,w.2.2+driftTorusRadius k))
+
+-- The G0 source-derivative proof uses this chain rule privately.
+private theorem translate_spatial_derivative (F : CoefficientSpace → ℝ)
+    (hF : ContDiff ℝ ∞ F) (c z v : ℝ × ℝ) (t : ℝ) :
+    fderiv ℝ (fun w : ℝ × ℝ => F (t,w-c)) z v = fderiv ℝ F (t,z-c) (0,v) := by
+  have hh := ((hF.differentiable (by simp) (t,z-c)).hasFDerivAt).comp z
+    ((hasFDerivAt_const (𝕜 := ℝ) t z).prodMk ((hasFDerivAt_id z).sub_const c))
+  simpa [Function.comp_def] using congrArg (fun f : (ℝ × ℝ) →L[ℝ] ℝ => f v) hh.fderiv
+
+private theorem centeredH_field_ae_tendsto
+    (A : LocalVariance) (P : CIRParameters) (n : ℕ) :
+    let d := regularized_coefficients A P n
+    ∀ᵐ w ∂(compactTimeMeasure A.T).prod (volume : Measure (ℝ × ℝ)),
+      Tendsto (fun k => centeredSourceField d.classicalEntropyHField k w) atTop
+        (𝓝 (cirLogEntropyH A P n w)) := by
+  intro d
+  let h := regularized_source_derivatives A P n
+  let Ω := (compactTimeMeasure A.T).prod (volume : Measure (ℝ × ℝ))
+  have hη := factor_statement_lift A.T _ (originalDiffusionApproximation_properties
+    A.T d.etaMax d.etaMax_pos d.eta d.eta_measurable d.eta_bounds d.eta_inverse_growth).2.2.2.2
+  have hηY := factor_statement_lift A.T _ (originalDiffusionApproximation_derivative_properties
+    A.T d.etaMax d.etaMax_pos d.eta h.etaY d.eta_measurable h.etaY_measurable
+    d.eta_bounds h.etaY_growth h.etaY_weak).2
+  have hb := factor_statement_lift A.T _ (originalDriftApproximation_properties A.T d.b
+    d.b_measurable d.b_growth d.Cd d.Cd_nonneg d.b_one_sided).2.2.2.2
+  have hℓ := (originalLogVarianceApproximation_derivative_properties A.T d.ell h.ellY
+    d.ell_measurable h.ellY_measurable d.ell_subquadratic h.ellY_growth (0,1) h.ellY_weak).2
+  have hρ := originalCorrelationApproximation_properties A.T d.rhoStar d.rhoStar_nonneg
+    d.rho h.rhoY d.rho_measurable h.rhoY_measurable d.rho_bound h.rhoY_growth h.rhoY_weak
+  have hρt := hρ.2.2.2.2.2
+  rw [← compactTime_prod_volume] at hℓ hρt
+  have ht : ∀ᵐ w ∂Ω, w.1 ∈ Icc 0 A.T :=
+    Measure.quasiMeasurePreserving_fst.ae (ae_restrict_mem measurableSet_Icc)
+  filter_upwards [hη,hηY,hb,hℓ,hρt,ht] with w he hey hbt hly hrt ht
+  let u := (w.1,w.2.2)
+  have he₀ : d.eta u ≠ 0 := (d.eta_bounds w.1 ht w.2.2).1.ne'
+  have hK := (((hrt.1.mul hey).add (he.mul hrt.2)).add
+    (((hrt.1.mul he).div_const 2).mul hly)).pow 2
+  have hD := ((hbt.div he he₀).sub hey).pow 2
+  have hlim := hK.add hD
+  change Tendsto _ atTop (𝓝 (cirLogEntropyH A P n w)) at hlim
+  refine hlim.congr (fun k => ?_)
+  let R := driftTorusRadius k
+  let x := w.2.1+R
+  let z := w.2.2+R
+  let c := d.rectangleCoefficients k w.1
+  let e := fun y => originalDiffusionApproximation A.T d.etaMax k d.eta (w.1,y)
+  let r := originalCorrelationApproximation A.T k d.rho
+  let v := originalLogVarianceApproximation A.T k d.ell
+  have hx : x-R=w.2.1 := add_sub_cancel_right _ _
+  have hz : z-R=w.2.2 := add_sub_cancel_right _ _
+  have hη₁ : c.eta z = e w.2.2 := by
+    change (d.rectangleCoefficients k w.1).eta z = _
+    rw [(d.rectangleCoefficients_identification k w.1).2.1]
+    change e (z-R)=_
+    rw [hz]
+  have hη₂ : deriv c.eta z = deriv e w.2.2 := by
+    change deriv (d.rectangleCoefficients k w.1).eta z = _
+    rw [(d.rectangleCoefficients_identification k w.1).2.1]
+    change deriv (fun y => e (y-R)) z=_
+    rw [deriv_comp_sub_const,hz]
+  have hb₁ : c.b z = originalDriftApproximation A.T k d.b u := by
+    change (d.rectangleCoefficients k w.1).b z = _
+    rw [(d.rectangleCoefficients_identification k w.1).2.2.1]
+    change originalDriftApproximation A.T k d.b (w.1,z-R)=_
+    rw [hz]
+  have hr₁ : c.rho (x,z) = r w := by
+    change (d.rectangleCoefficients k w.1).rho (x,z)=_
+    rw [(d.rectangleCoefficients_identification k w.1).2.2.2.2]
+    change r (w.1,(x-R,z-R))=_
+    rw [hx,hz]
+  have hr₂ : partialY c.rho (x,z) = fderiv ℝ r w (0,(0,1)) := by
+    change partialY (d.rectangleCoefficients k w.1).rho (x,z)=_
+    unfold partialY
+    rw [(d.rectangleCoefficients_identification k w.1).2.2.2.2]
+    change fderiv ℝ (fun z : ℝ × ℝ => r (w.1,z-(R,R))) (x,z) (0,1) = _
+    rw [translate_spatial_derivative _ (hρ.1 k)]
+    change fderiv ℝ r (w.1,(x-R,z-R)) (0,(0,1)) = _
+    rw [hx,hz]
+  have hv₁ : partialY c.V (x,z)/c.V (x,z) = fderiv ℝ v w (0,(0,1)) := by
+    change d.classicalLogField (0,1) k (w.1,(x,z))=_
+    rw [d.classical_log_field_identification]
+    change fderiv ℝ v (w.1,(x-R,z-R)) (0,(0,1))=_
+    rw [hx,hz]
+  change _ = (c.rho (x,z)*deriv c.eta z+c.eta z*partialY c.rho (x,z)+
+    c.rho (x,z)*c.eta z/2*(partialY c.V (x,z)/c.V (x,z)))^2 +
+      (c.b z/c.eta z-deriv c.eta z)^2
+  rw [hη₁,hη₂,hb₁,hr₁,hr₂,hv₁]
+  rfl
+
+
+-- Reuse the fixed-index Gaussian bound via the general rectangular weight
+-- estimate. The inner family and its centred translation are unchanged.
+private theorem fixed_centered_source_L2
+    {A : LocalVariance} {P : CIRParameters} {μ : ProbabilityMeasure (ℝ × ℝ)} {n : ℕ}
+    (G : G0Approximation A P μ n) (hpos : ∀ᵐ z ∂(μ : Measure (ℝ × ℝ)), 0 < z.2)
+    (W : ℕ → CoefficientSpace → ℝ) (hW : ∀ k, Measurable (W k))
+    (hG : (regularized_coefficients A P n).HasClassicalGrowth W) :
+    let d := regularized_coefficients A P n
+    let Ω := (compactTimeMeasure A.T).prod (volume : Measure (ℝ × ℝ))
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ j : ℕ,
+      let k := G.curve.subsequence j
+      let p := d.periodicEntropyFamilyDensity A.T_pos 1 (by norm_num) (clippedInitialLaw μ n) k
+      let h := centeredSourceField W k
+      Integrable (fun w => |h w|^(2 : ℝ)*p w) Ω ∧
+        (∫ w, |h w|^(2 : ℝ)*p w ∂Ω) ≤ B := by
+  intro d Ω
+  let I := initial_log_approximation μ hpos
+  have hI := I.gaussian n 2 (by norm_num)
+  rw [I.actual n] at hI
+  have hi : Integrable (fun z : ℝ×ℝ => Real.exp (2*1*z.2^2))
+      (clippedInitialLaw μ n : Measure (ℝ × ℝ)) := by simpa only [mul_one] using hI
+  obtain ⟨B,hB,h⟩ := d.classical_actual_uniform_weight_powers A.T_pos 1 (by norm_num)
+    (clippedInitialLaw μ n) hi W hW hG 2 (by norm_num)
+  refine ⟨B,hB,?_⟩
+  intro j k p h₀
+  let g := d.classicalScalarCurve A.T_pos k 1 (by norm_num) (clippedInitialLaw μ n)
+  let F := d.periodicEntropyFamily A.T_pos 1 (by norm_num) (clippedInitialLaw μ n)
+  let S := F.systems k
+  let L := F.limit k
+  let U := fun w => |h₀ w|^(2 : ℝ)
+  let c : ℝ×ℝ := (g.initial.Lx/2,g.initial.Ly/2)
+  have hc : c=(driftTorusRadius k,driftTorusRadius k) := by
+    change ((2*driftTorusRadius k)/2,(2*driftTorusRadius k)/2)=_
+    congr 1 <;> ring
+  have hU (w : CoefficientSpace) : U (w.1,w.2-c) = |W k w|^(2 : ℝ) := by
+    rw [hc]
+    change |W k (w.1,(w.2.1-driftTorusRadius k+driftTorusRadius k,
+      w.2.2-driftTorusRadius k+driftTorusRadius k))|^(2 : ℝ)=_
+    rw [sub_add_cancel,sub_add_cancel,Prod.eta]
+  have hiU : Integrable (fun w => L.density w*U (w.1,w.2-c)) S.occupationBase := by
+    simpa only [hU] using (h k S L).1
+  obtain ⟨hci,hcv⟩ := S.centered_weighted_integrability_and_integral L U hiU
+  have hcI : Integrable (fun w => p w*U w) Ω := hci
+  have hcV : (∫ w, p w*U w ∂Ω) ≤ B := by
+    change (∫ w, p w*U w ∂Ω) =
+      ∫ w,L.density w*U (w.1,w.2-c) ∂S.occupationBase at hcv
+    rw [hcv]
+    simpa only [hU] using (h k S L).2
+  exact ⟨hcI.congr (ae_of_all _ (fun w => mul_comm _ _)),
+    (integral_congr_ae (ae_of_all _ (fun w => mul_comm _ _))).trans_le hcV⟩
+
+private theorem fixed_torus_source_product_limit
+    {A : LocalVariance} {P : CIRParameters} {μ : ProbabilityMeasure (ℝ × ℝ)} {n : ℕ}
+    (G : G0Approximation A P μ n) (hpos : ∀ᵐ z ∂(μ : Measure (ℝ × ℝ)), 0 < z.2)
+    (W : ℕ → CoefficientSpace → ℝ) (hW : ∀ k, Measurable (W k))
+    (hG : (regularized_coefficients A P n).HasClassicalGrowth W)
+    (H : CoefficientSpace → ℝ) (hH : Measurable H)
+    (hlim : ∀ᵐ w ∂(compactTimeMeasure A.T).prod (volume : Measure (ℝ × ℝ)),
+      Tendsto (fun k => centeredSourceField W k w) atTop (𝓝 (H w))) :
+    let d := regularized_coefficients A P n
+    let Ω := (compactTimeMeasure A.T).prod (volume : Measure (ℝ × ℝ))
+    let p := fun j => d.periodicEntropyFamilyDensity A.T_pos 1 (by norm_num)
+      (clippedInitialLaw μ n) (G.curve.subsequence j)
+    let h := fun j => centeredSourceField W (G.curve.subsequence j)
+    Integrable (fun w => H w*G.curve.density w) Ω ∧
+    (∀ j,Integrable (fun w => h j w*p j w) Ω) ∧
+    Tendsto (fun j => ∫ w, |h j w*p j w-H w*G.curve.density w| ∂Ω) atTop (𝓝 0) := by
+  intro d Ω p h
+  obtain ⟨B,_,hB⟩ := fixed_centered_source_L2 G hpos W hW hG
+  apply weighted_products_from_strong_L1 p h G.curve.density H 2 B (by norm_num)
+    (fun j => d.periodicEntropyFamilyDensity_integrable A.T_pos 1 (by norm_num)
+      (clippedInitialLaw μ n) (G.curve.subsequence j)) G.curve.integrable
+  · intro j
+    let R := driftTorusRadius (G.curve.subsequence j)
+    exact ((hW (G.curve.subsequence j)).comp (show Measurable (fun w : CoefficientSpace =>
+      (w.1,(w.2.1+R,w.2.2+R))) by fun_prop)).aestronglyMeasurable
+  · exact hH.aestronglyMeasurable
+  · exact fun j => d.periodicEntropyFamilyDensity_nonnegative A.T_pos 1 (by norm_num)
+      (clippedInitialLaw μ n) (G.curve.subsequence j)
+  · exact hlim.mono (fun _ hw => hw.comp G.curve.strictMono.tendsto_atTop)
+  · exact fun j => (hB j).1
+  · exact fun j => (hB j).2
+  · exact G.curve.strong_density
+
+
+/-- The factor entropy source on the actual periodic approximants is bounded
+in time integral, with no uniform pointwise inverse-square bound. -/
+theorem cir_torus_H_budget_tail
+    (A : LocalVariance) (P : CIRParameters) (μ : ProbabilityMeasure (ℝ × ℝ))
+    (hpos : ∀ᵐ z ∂(μ : Measure (ℝ × ℝ)), 0 < z.2)
+    (hprice : Integrable (fun z : ℝ × ℝ => Real.exp z.1) (μ : Measure (ℝ × ℝ)))
+    (hpositive : ∀ m : ℕ, 0 < m →
+      Integrable (fun z : ℝ × ℝ => z.2 ^ m) (μ : Measure (ℝ × ℝ)))
+    (hinverse : ∀ p : ℝ, 0 < p → p < P.nu →
+      Integrable (fun z : ℝ × ℝ => z.2 ^ (-p)) (μ : Measure (ℝ × ℝ))) :
+    let G := g0_approximation_family A P μ hpos hprice
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ n : ℕ,
+      let Q := (G n).curve
+      let d := regularized_coefficients A P n
+      let F := d.periodicEntropyFamily A.T_pos 1 (by norm_num) (clippedInitialLaw μ n)
+      ∃ j₀ : ℕ, ∀ j ≥ j₀,
+        let k := Q.subsequence j
+        (∫ t, (F.systems k).limitEntropyHSource (F.limit k) t ∂compactTimeMeasure A.T) ≤ B := by
+  intro G
+  obtain ⟨B,hB,h⟩ := cir_log_entropy_source_integrated_bound A P μ hpos hprice hpositive hinverse
+  refine ⟨B+1,by linarith,?_⟩
+  intro n Q d F
+  let Ω := (compactTimeMeasure A.T).prod (volume : Measure (ℝ × ℝ))
+  let p := fun j => d.periodicEntropyFamilyDensity A.T_pos 1 (by norm_num)
+    (clippedInitialLaw μ n) (Q.subsequence j)
+  let W := d.classicalEntropyHField
+  let H := cirLogEntropyH A P n
+  let h₀ := fun j => centeredSourceField W (Q.subsequence j)
+  have hW (k : ℕ) : Measurable (W k) :=
+    ((d.classicalScalarCurve A.T_pos k 1 (by norm_num) (clippedInitialLaw μ n)).timeEntropyH_continuous
+      (d.classicalScalarCurve_profile A.T_pos k 1 (by norm_num) (clippedInitialLaw μ n))).measurable
+  have hG := d.classical_entropyH_growth (regularized_source_derivatives A P n)
+  obtain ⟨hi,hj,hconv⟩ := fixed_torus_source_product_limit (G n) hpos W hW hG H
+    (cirLogEntropyH_measurable A P n) (centeredH_field_ae_tendsto A P n)
+  have hb : (∫ w, H w*Q.density w ∂Ω) ≤ B := by
+    have hh := (h n).2
+    have he := Q.occupation
+    change compactTimeMeasure A.T ⊗ₘ narrowContinuousKernel Q.law Q.continuous = Ω.withDensity
+      (fun w => ENNReal.ofReal (Q.density w)) at he
+    change (∫ w, H w ∂(compactTimeMeasure A.T ⊗ₘ narrowContinuousKernel Q.law Q.continuous)) ≤ B at hh
+    rw [he,integral_withDensity_ofReal Ω Q.density Q.measurable.aemeasurable
+      (ae_of_all _ Q.nonnegative)] at hh
+    simpa only [smul_eq_mul,mul_comm] using hh
+  have hT : Tendsto (fun j => ∫ w, h₀ j w*p j w ∂Ω) atTop (𝓝 (∫ w,H w*Q.density w ∂Ω)) := by
+    apply tendsto_iff_norm_sub_tendsto_zero.mpr
+    apply squeeze_zero (fun _ => norm_nonneg _) _ hconv
+    intro j
+    rw [← integral_sub (hj j) hi]
+    simpa only [Real.norm_eq_abs] using norm_integral_le_integral_norm
+      (fun w => h₀ j w*p j w-H w*Q.density w) (μ := Ω)
+  obtain ⟨j₀,hj₀⟩ := eventually_atTop.1 (eventual_integral_upper _ _ B hb hT)
+  refine ⟨j₀,?_⟩
+  intro j hj₁ k
+  let g := d.classicalScalarCurve A.T_pos k 1 (by norm_num) (clippedInitialLaw μ n)
+  let S := F.systems k
+  let L := F.limit k
+  let U := centeredSourceField W k
+  let c : ℝ×ℝ := (g.initial.Lx/2,g.initial.Ly/2)
+  have hc : c=(driftTorusRadius k,driftTorusRadius k) := by
+    change ((2*driftTorusRadius k)/2,(2*driftTorusRadius k)/2)=_
+    congr 1 <;> ring
+  have hU (w : CoefficientSpace) : U (w.1,w.2-c) = g.timeEntropyH w := by
+    rw [hc]
+    change W k (w.1,(w.2.1-driftTorusRadius k+driftTorusRadius k,
+      w.2.2-driftTorusRadius k+driftTorusRadius k))=_
+    rw [sub_add_cancel,sub_add_cancel,Prod.eta]
+    rfl
+  have hposU (w : CoefficientSpace) : 0 ≤ g.timeEntropyH w :=
+    add_nonneg (sq_nonneg _) (sq_nonneg _)
+  let I := initial_log_approximation μ hpos
+  have hI := I.gaussian n 2 (by norm_num)
+  rw [I.actual n] at hI
+  have hIni : Integrable (fun z : ℝ×ℝ => Real.exp (2*1*z.2^2))
+      (clippedInitialLaw μ n : Measure (ℝ × ℝ)) := by simpa only [mul_one] using hI
+  obtain ⟨_,_,hBound⟩ := d.classical_actual_uniform_weight_powers A.T_pos 1 (by norm_num)
+    (clippedInitialLaw μ n) hIni W hW hG 1 (by norm_num)
+  have hI₀ : Integrable (fun w => L.density w*U (w.1,w.2-c)) S.occupationBase := by
+    have hh := (hBound k S L).1
+    change Integrable (fun w => L.density w*|g.timeEntropyH w|^(1 : ℝ)) S.occupationBase at hh
+    simpa only [hU,Real.rpow_one,abs_of_nonneg (hposU _)] using hh
+  have heq := (S.centered_weighted_integrability_and_integral L U hI₀).2
+  change (∫ w, p j w*h₀ j w ∂Ω) =
+    ∫ w,L.density w*U (w.1,w.2-c) ∂S.occupationBase at heq
+  unfold ClassicalSelectedFiniteDensitySequence.occupationBase at heq
+  rw [integral_prod _ hI₀] at heq
+  change (∫ w, p j w*h₀ j w ∂Ω) = ∫ t, ∫ z, L.density (t,z)*U (t,z-c)
+    ∂rectangleMeasure g.initial.Lx g.initial.Ly ∂compactTimeMeasure A.T at heq
+  have he : (∫ t, S.limitEntropyHSource L t ∂compactTimeMeasure A.T) =
+      ∫ w, p j w*h₀ j w ∂Ω := by
+    rw [heq]
+    apply integral_congr_ae
+    apply ae_of_all
+    intro t
+    unfold ClassicalSelectedFiniteDensitySequence.limitEntropyHSource
+    apply integral_congr_ae
+    exact ae_of_all _ (fun z => by
+      change g.timeEntropyH (t,z)*L.density (t,z) = L.density (t,z)*U (t,z-c)
+      have h := hU (t,z)
+      change U (t,z-c) = g.timeEntropyH (t,z) at h
+      rw [h]
+      exact mul_comm _ _)
+  rw [he]
+  simpa only [mul_comm] using hj₀ j hj₁
+
+
+-- Variance under the tilted factor density. No positivity assumption is
+-- needed on its total mass: on the zero fibre the completed mean is zero.
+private theorem weighted_centered_square_le
+    {X : Type*} [MeasurableSpace X] {ν : Measure X}
+    (f l : X → ℝ) (hf0 : ∀ᵐ x ∂ν, 0 ≤ f x)
+    (hf : Integrable f ν) (hfl : Integrable (fun x => f x*l x) ν)
+    (hfl₂ : Integrable (fun x => f x*(l x)^2) ν) :
+    let m := (∫ x, f x*l x ∂ν)/(∫ x, f x ∂ν)
+    Integrable (fun x => f x*(l x-m)^2) ν ∧
+    (∫ x, f x*(l x-m)^2 ∂ν) ≤ ∫ x, f x*(l x)^2 ∂ν := by
+  intro m
+  have he : (fun x => f x*(l x-m)^2) =
+      fun x => f x*(l x)^2 - (2*m)*(f x*l x)+m^2*f x := by
+    funext x
+    ring
+  rw [he]
+  refine ⟨(hfl₂.sub (hfl.const_mul (2*m))).add (hf.const_mul (m^2)), ?_⟩
+  have hExpand := integral_add (hfl₂.sub (hfl.const_mul (2*m))) (hf.const_mul (m^2))
+  simp only [Pi.sub_apply] at hExpand
+  rw [hExpand,integral_sub hfl₂ (hfl.const_mul (2*m)),integral_const_mul,integral_const_mul]
+  have hmass : 0 ≤ ∫ x, f x ∂ν := integral_nonneg_of_ae hf0
+  by_cases h : (∫ x,f x ∂ν)=0
+  · have hm : m = 0 := by simp [m,h]
+    simp [hm]
+  · have hm : m*(∫ x,f x ∂ν) = ∫ x,f x*l x ∂ν :=
+      div_mul_cancel₀ _ h
+    nlinarith only [congrArg (fun u : ℝ => m*u) hm, mul_nonneg (sq_nonneg m) hmass]
+
+/-- At fixed outer index, the fourth moment of the log-price derivative of
+the actual inner variance goes to zero. This uses the fixed-index Gaussian
+envelope only for convergence, without making it uniform in the outer index. -/
+private theorem fixed_torus_logX_fourth_tendsto
+    {A : LocalVariance} {P : CIRParameters} {μ : ProbabilityMeasure (ℝ × ℝ)} {n : ℕ}
+    (G : G0Approximation A P μ n) (hpos : ∀ᵐ z ∂(μ : Measure (ℝ × ℝ)), 0 < z.2) :
+    let d := regularized_coefficients A P n
+    let F := d.periodicEntropyFamily A.T_pos 1 (by norm_num) (clippedInitialLaw μ n)
+    Tendsto (fun j =>
+      let k := G.curve.subsequence j
+      let g := d.classicalScalarCurve A.T_pos k 1 (by norm_num) (clippedInitialLaw μ n)
+      ∫ w, (g.timeLogX w)^4*(F.limit k).density w ∂(F.systems k).occupationBase)
+      atTop (𝓝 0) := by
+  intro d F
+  let h := regularized_source_derivatives A P n
+  let Ω := (compactTimeMeasure A.T).prod (volume : Measure (ℝ × ℝ))
+  let W := fun k (w : CoefficientSpace) => (d.classicalLogField (1,0) k w)^4
+  have hW (k : ℕ) : Measurable (W k) :=
+    (((d.classicalScalarCurve A.T_pos k 1 (by norm_num) (clippedInitialLaw μ n)).smooth_timeLogX
+      (d.classicalScalarCurve_profile A.T_pos k 1 (by norm_num)
+        (clippedInitialLaw μ n))).continuous.pow 4).measurable
+  have hG : d.HasClassicalGrowth W := by
+    have hg := ((d.classical_log_growth h).1.sq).sq
+    convert hg using 1
+    funext k w
+    dsimp [W]
+    ring
+  have hlim : ∀ᵐ w ∂Ω, Tendsto (fun k => centeredSourceField W k w) atTop (𝓝 0) := by
+    have ht := (originalLogVarianceApproximation_derivative_properties A.T d.ell h.ellX
+      d.ell_measurable h.ellX_measurable d.ell_subquadratic h.ellX_growth (1,0) h.ellX_weak).2
+    rw [← compactTime_prod_volume] at ht
+    filter_upwards [ht] with w hw
+    have hw' := hw.pow 4
+    change Tendsto _ atTop (𝓝 ((0 : ℝ)^4)) at hw'
+    rw [zero_pow (by norm_num : (4 : ℕ) ≠ 0)] at hw'
+    apply hw'.congr
+    intro k
+    unfold centeredSourceField W
+    rw [d.classical_log_field_identification]
+    simp only [add_sub_cancel_right,Prod.eta]
+    rfl
+  obtain ⟨_,hj,hconv⟩ := fixed_torus_source_product_limit G hpos W hW hG (fun _ => 0)
+    measurable_const hlim
+  have htA : Tendsto (fun j =>
+      ∫ w, centeredSourceField W (G.curve.subsequence j) w *
+        d.periodicEntropyFamilyDensity A.T_pos 1 (by norm_num) (clippedInitialLaw μ n)
+          (G.curve.subsequence j) w ∂Ω) atTop (𝓝 0) := by
+    have ht := ae_all_iff.mpr (fun j =>
+      d.periodicEntropyFamilyDensity_nonnegative A.T_pos 1 (by norm_num)
+        (clippedInitialLaw μ n) (G.curve.subsequence j))
+    apply hconv.congr
+    intro j
+    apply integral_congr_ae
+    filter_upwards [ht] with w hw
+    rw [zero_mul,sub_zero]
+    exact abs_of_nonneg (mul_nonneg (by unfold centeredSourceField W; positivity) (hw j))
+  apply htA.congr
+  intro j
+  let k := G.curve.subsequence j
+  let g := d.classicalScalarCurve A.T_pos k 1 (by norm_num) (clippedInitialLaw μ n)
+  let S := F.systems k
+  let L := F.limit k
+  let U := centeredSourceField W k
+  let c : ℝ×ℝ := (g.initial.Lx/2,g.initial.Ly/2)
+  have hc : c=(driftTorusRadius k,driftTorusRadius k) := by
+    change ((2*driftTorusRadius k)/2,(2*driftTorusRadius k)/2)=_
+    congr 1 <;> ring
+  have hU (w : CoefficientSpace) : U (w.1,w.2-c) = (g.timeLogX w)^4 := by
+    rw [hc]
+    change W k (w.1,(w.2.1-driftTorusRadius k+driftTorusRadius k,
+      w.2.2-driftTorusRadius k+driftTorusRadius k))=_
+    rw [sub_add_cancel,sub_add_cancel,Prod.eta]
+    rfl
+  let I := initial_log_approximation μ hpos
+  have hI := I.gaussian n 2 (by norm_num)
+  rw [I.actual n] at hI
+  have hi : Integrable (fun z : ℝ×ℝ => Real.exp (2*1*z.2^2))
+      (clippedInitialLaw μ n : Measure (ℝ × ℝ)) := by simpa only [mul_one] using hI
+  obtain ⟨_,_,hBound⟩ := d.classical_actual_uniform_weight_powers A.T_pos 1 (by norm_num)
+    (clippedInitialLaw μ n) hi W hW hG 1 (by norm_num)
+  have hI₀ : Integrable (fun w => L.density w*U (w.1,w.2-c)) S.occupationBase := by
+    have hh := (hBound k S L).1
+    change Integrable (fun w => L.density w*|(g.timeLogX w)^4|^(1 : ℝ)) S.occupationBase at hh
+    simpa only [hU,Real.rpow_one,abs_of_nonneg (by positivity : 0 ≤ (g.timeLogX _)^4)] using hh
+  have he := (S.centered_weighted_integrability_and_integral L U hI₀).2
+  change (∫ w, d.periodicEntropyFamilyDensity A.T_pos 1 (by norm_num)
+    (clippedInitialLaw μ n) k w * U w ∂Ω) =
+    ∫ w, L.density w*U (w.1,w.2-c) ∂S.occupationBase at he
+  calc
+    _ = ∫ w, d.periodicEntropyFamilyDensity A.T_pos 1 (by norm_num)
+        (clippedInitialLaw μ n) k w * U w ∂Ω :=
+      integral_congr_ae (ae_of_all _ (fun _ => mul_comm _ _))
+    _ = ∫ w, L.density w*U (w.1,w.2-c) ∂S.occupationBase := he
+    _ = _ := integral_congr_ae (ae_of_all _ (fun w => by
+      change L.density w*U (w.1,w.2-c) = (g.timeLogX w)^4*L.density w
+      rw [hU]
+      exact mul_comm _ _))
+
+
+-- Multiplication by a continuous spatial weight on the fixed rectangle
+-- preserves integrability of each factor fibre of the weak density.
+private theorem weighted_fibre_integrable (L : ℝ) (p F : ℝ → ℝ)
+    (hp : IntegrableOn p (Icc 0 L)) (hF : Continuous F) :
+    IntegrableOn (fun y => F y*p y) (Icc 0 L) := by
+  obtain ⟨B,hB⟩ := isCompact_Icc.exists_bound_of_continuousOn hF.continuousOn
+  exact hp.bdd_mul hF.measurable.aestronglyMeasurable
+    ((ae_restrict_mem measurableSet_Icc).mono hB)
+
+private def raw_Hx_weight {g : ClassicalPeriodicScalarCurve}
+    (S : ClassicalSelectedFiniteDensitySequence g) (L : S.StrongDensityLimit)
+    (w : (ℝ × ℝ) × ℝ) : ℝ :=
+  g.limitCalibratedFlux L.density w * (g.timeLogX (w.1.1,(w.1.2,w.2)))^2
+
+-- The raw squared score dominates the actual conditionally centred source.
+private theorem Hx_integral_le_raw {g : ClassicalPeriodicScalarCurve}
+    (S : ClassicalSelectedFiniteDensitySequence g) (hg : g.SmoothFactorTimeProfile)
+    (L : S.StrongDensityLimit) (Amax : ℝ) (hA : ∀ t x, g.a (t,x) ≤ Amax)
+    (hiR : Integrable (raw_Hx_weight S L) (activeJointMeasure g.T g.initial.Lx g.initial.Ly)) :
+    (∫ w, S.limitEntropyHxDensity L w ∂activeJointMeasure g.T g.initial.Lx g.initial.Ly) ≤
+      Amax * ∫ w, raw_Hx_weight S L w ∂activeJointMeasure g.T g.initial.Lx g.initial.Ly := by
+  let μ := activePriceMeasure g.T g.initial.Lx
+  let ν := (volume : Measure ℝ).restrict (Icc 0 g.initial.Ly)
+  let p := fun w : (ℝ×ℝ)×ℝ => L.density (w.1.1,(w.1.2,w.2))
+  have hi := active_cylinder_integrable g.T g.initial.Lx g.initial.Ly L.density
+    (L1.integrable_coeFn L.density)
+  have hpi := ((integrable_prod_iff hi.aestronglyMeasurable).1 hi).1
+  have hp0 : ∀ᵐ tx ∂μ, ∀ᵐ y ∂ν, 0 ≤ p (tx,y) := by
+    apply Measure.ae_ae_of_ae_prod (p := fun w => 0 ≤ p w)
+    have hle : (activeTimeMeasure g.T).prod (rectangleMeasure g.initial.Lx g.initial.Ly) ≤
+        (volume : Measure ℝ).prod (rectangleMeasure g.initial.Lx g.initial.Ly) :=
+      Measure.prod_mono Measure.restrict_le_self le_rfl
+    exact (measurePreserving_prodAssoc (activeTimeMeasure g.T)
+      (volume.restrict (Icc 0 g.initial.Lx)) ν).quasiMeasurePreserving.ae
+      (L.nonnegative.filter_mono (ae_mono hle))
+  have ht : ∀ᵐ tx ∂μ, tx.1 ∈ Ioc 0 g.T :=
+    Measure.quasiMeasurePreserving_fst.ae (ae_restrict_mem measurableSet_Ioc)
+  have hxi : Integrable (S.limitEntropyHxDensity L) (μ.prod ν) :=
+    (S.actual_entropyHx_density_L1 hg L).1
+  have hiR' : Integrable (raw_Hx_weight S L) (μ.prod ν) := hiR
+  change (∫ w, S.limitEntropyHxDensity L w ∂μ.prod ν) ≤
+    Amax * ∫ w, raw_Hx_weight S L w ∂μ.prod ν
+  rw [← integral_const_mul, integral_prod _ hxi, integral_prod _ (hiR'.const_mul Amax)]
+  apply integral_mono_ae hxi.integral_prod_left (hiR'.const_mul Amax).integral_prod_left
+  filter_upwards [hpi,hp0,ht] with tx hpi hp0 ht
+  let V := fun y => g.timeV (tx.1,(tx.2,y))
+  let l := fun y => g.timeLogX (tx.1,(tx.2,y))
+  let f := fun y => V y*p (tx,y)
+  let Z := ∫ y, f y ∂ν
+  let m := (∫ y, f y*l y ∂ν)/Z
+  let c := g.q tx/Z
+  have ht' : tx.1 ∈ Icc 0 g.T := ⟨ht.1.le,ht.2⟩
+  have hq : 0 < g.q tx := g.positive_q tx.1 ht' tx.2
+  have hV : Continuous V := hg.V.continuous.comp (by fun_prop)
+  have hl : Continuous l := (g.smooth_timeLogX hg).continuous.comp (by fun_prop)
+  have hf0 : ∀ᵐ y ∂ν, 0 ≤ f y := hp0.mono (fun y hy =>
+    mul_nonneg ((g.coeff tx.1).pV (tx.2,y)).le hy)
+  have hf : Integrable f ν := weighted_fibre_integrable _ _ _ hpi hV
+  have hfl : Integrable (fun y => f y*l y) ν := by
+    have hh := weighted_fibre_integrable g.initial.Ly (fun y => p (tx,y))
+      (fun y => V y*l y) hpi (hV.mul hl)
+    exact hh.congr (ae_of_all _ (fun y => by dsimp [f]; ring))
+  have hfl₂ : Integrable (fun y => f y*(l y)^2) ν := by
+    have hh := weighted_fibre_integrable g.initial.Ly (fun y => p (tx,y))
+      (fun y => V y*(l y)^2) hpi (hV.mul (hl.pow 2))
+    exact hh.congr (ae_of_all _ (fun y => by dsimp [f]; ring))
+  have hm : S.limitCovarianceMeanField L tx = m := by
+    unfold ClassicalSelectedFiniteDensitySequence.limitCovarianceMeanField
+      ClassicalSelectedFiniteDensitySequence.limitSourceMoment
+    rw [div_div_div_cancel_right₀ hq.ne']
+    dsimp [m,Z,f,V,p,l]
+    congr 2
+    funext y
+    ring
+  have hF (y : ℝ) : g.limitCalibratedFlux L.density (tx,y) = c*f y := by
+    unfold ClassicalPeriodicScalarCurve.limitCalibratedFlux Calibration.flux Calibration.conditionalMoment
+      Calibration.moment ClassicalPeriodicScalarCurve.limitAssociatedVariance
+      ClassicalPeriodicScalarCurve.limitAssociatedDensity
+    change f y / (Z / g.q tx) = _
+    rw [div_div_eq_mul_div]
+    dsimp [c]
+    ring
+  have hc : 0 ≤ c := div_nonneg hq.le (integral_nonneg_of_ae hf0)
+  have ha : 0 ≤ g.a tx := (g.positive_a tx.1 tx.2).le
+  have hVar := weighted_centered_square_le f l hf0 hf hfl hfl₂
+  calc
+    _ = (g.a tx*c)*(∫ y,f y*(l y-m)^2 ∂ν) := by
+      rw [← integral_const_mul]
+      apply integral_congr_ae
+      apply ae_of_all
+      intro y
+      change g.a tx*(l y-S.limitCovarianceMeanField L tx)^2*g.limitCalibratedFlux L.density (tx,y) =
+        g.a tx*c*(f y*(l y-m)^2)
+      rw [hm,hF]
+      ring
+    _ ≤ (g.a tx*c)*(∫ y,f y*(l y)^2 ∂ν) := mul_le_mul_of_nonneg_left hVar.2 (mul_nonneg ha hc)
+    _ ≤ (Amax*c)*(∫ y,f y*(l y)^2 ∂ν) := mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (hA tx.1 tx.2) hc)
+      (integral_nonneg_of_ae (hf0.mono (fun y hy => mul_nonneg hy (sq_nonneg _))))
+    _ = _ := by
+      rw [← integral_const_mul]
+      apply integral_congr_ae
+      apply ae_of_all
+      intro y
+      change (Amax*c)*(f y*(l y)^2) = Amax*(g.limitCalibratedFlux L.density (tx,y)*(l y)^2)
+      rw [hF]
+      ring
+
+
+-- Integrate a nonnegative measurable field from a uniform bound on its
+-- time slices, retaining the exact finite horizon factor.
+private theorem nonnegative_slice_power_budget {X : Type*} [MeasurableSpace X]
+    (T : ℝ) (hT : 0 < T) (ν : Measure X) [SFinite ν]
+    (f : ℝ×X → ℝ) (hf : Measurable f) (h₀ : ∀ᵐ w ∂(activeTimeMeasure T).prod ν, 0 ≤ f w)
+    (B : ℝ)
+    (hB : ∀ᵐ t ∂activeTimeMeasure T,
+      Integrable (fun z => f (t,z)) ν ∧ (∫ z, f (t,z) ∂ν) ≤ B) :
+    Integrable f ((activeTimeMeasure T).prod ν) ∧
+      (∫ w, f w ∂(activeTimeMeasure T).prod ν) ≤ T*B := by
+  let l := fun t => ∫ z, f (t,z) ∂ν
+  have hl : Measurable l := hf.stronglyMeasurable.integral_prod_right'.measurable
+  have hnon := Measure.ae_ae_of_ae_prod h₀
+  have hlI : Integrable l (activeTimeMeasure T) := by
+    refine (integrable_const B).mono' hl.aestronglyMeasurable ?_
+    filter_upwards [hB,hnon] with t ht ht₀
+    rw [Real.norm_of_nonneg (integral_nonneg_of_ae ht₀)]
+    exact ht.2
+  have he : l =ᵐ[activeTimeMeasure T] fun t => ∫ z, ‖f (t,z)‖ ∂ν := by
+    filter_upwards [hnon] with t ht
+    exact integral_congr_ae (ht.mono (fun _ hz => (Real.norm_of_nonneg hz).symm))
+  have hi := (integrable_prod_iff hf.aestronglyMeasurable).2
+    ⟨hB.mono (fun _ ht => ht.1),hlI.congr he⟩
+  refine ⟨hi,?_⟩
+  rw [integral_prod f hi]
+  calc
+    _ ≤ ∫ _ : ℝ, B ∂activeTimeMeasure T :=
+      integral_mono_ae hlI (integrable_const B) (hB.mono (fun _ ht => ht.2))
+    _ = _ := by
+      simp [activeTimeMeasure,integral_const,measureReal_def,Real.volume_Ioc,hT.le]
+
+private theorem Hx_raw_integral_budget {g : ClassicalPeriodicScalarCurve}
+    (S : ClassicalSelectedFiniteDensitySequence g) (hg : g.SmoothFactorTimeProfile)
+    (L : S.StrongDensityLimit) (B : ℝ) (hB : 0 ≤ B)
+    (hcond : let ϕ := (volume : Measure ℝ).restrict (Icc 0 g.initial.Lx)
+      let ψ := (volume : Measure ℝ).restrict (Icc 0 g.initial.Ly)
+      ∀ᵐ t ∂activeTimeMeasure g.T,
+        let p := fun z => L.density (t,z)
+        let V := fun z => g.timeV (t,z)
+        let q := fun x => g.q (t,x)
+        let M := Calibration.conditionalMoment (ν := ψ) p V q
+        Integrable (fun z => (V z/M z.1)^2*p z) (ϕ.prod ψ) ∧
+          (∫ z, (V z/M z.1)^2*p z ∂ϕ.prod ψ) ≤ B)
+    (hL4 : Integrable (fun w => (g.timeLogX w)^4*L.density w) S.occupationBase) :
+    Integrable (raw_Hx_weight S L) (activeJointMeasure g.T g.initial.Lx g.initial.Ly) ∧
+      (∫ w, raw_Hx_weight S L w ∂activeJointMeasure g.T g.initial.Lx g.initial.Ly) ≤
+        (g.T*B)^((1 : ℝ)/2) *
+        (∫ w, (g.timeLogX w)^4*L.density w ∂S.occupationBase)^((1 : ℝ)/2) := by
+  let ϕ := (volume : Measure ℝ).restrict (Icc 0 g.initial.Lx)
+  let ψ := (volume : Measure ℝ).restrict (Icc 0 g.initial.Ly)
+  let μ := activePriceMeasure g.T g.initial.Lx
+  let Ω := activeJointMeasure g.T g.initial.Lx g.initial.Ly
+  let Γ := (activeTimeMeasure g.T).prod (rectangleMeasure g.initial.Lx g.initial.Ly)
+  let p := g.limitAssociatedDensity L.density
+  let V := g.limitAssociatedVariance
+  let M := Calibration.conditionalMoment (ν := ψ) p V g.q
+  let W := fun w : (ℝ × ℝ) × ℝ => V w/M w.1
+  let X := fun w : (ℝ × ℝ) × ℝ => g.timeLogX (w.1.1,(w.1.2,w.2))
+  let shift : ((ℝ×ℝ)×ℝ) ≃ᵐ (ℝ×(ℝ×ℝ)) := MeasurableEquiv.prodAssoc
+  have hmp : MeasurePreserving shift Ω Γ :=
+    measurePreserving_prodAssoc (activeTimeMeasure g.T) ϕ ψ
+  have hp : Measurable p := (Lp.stronglyMeasurable L.density).measurable.comp shift.measurable
+  have hV : Measurable V := hg.V.continuous.measurable.comp shift.measurable
+  have hW : Measurable W := hV.div ((conditionalMoment_measurable (ν := ψ) p V g.q hp hV
+    g.continuous_q.measurable).comp measurable_fst)
+  have hX : Measurable X := (g.smooth_timeLogX hg).continuous.measurable.comp shift.measurable
+  have hle : Γ ≤ (volume : Measure ℝ).prod (rectangleMeasure g.initial.Lx g.initial.Ly) :=
+    Measure.prod_mono Measure.restrict_le_self le_rfl
+  have hpΓ := L.nonnegative.filter_mono (ae_mono hle)
+  have hp0 : ∀ᵐ w ∂Ω, 0 ≤ p w := hmp.quasiMeasurePreserving.ae hpΓ
+  have ht : ∀ᵐ tx ∂μ, tx.1 ∈ Ioc 0 g.T :=
+    Measure.quasiMeasurePreserving_fst.ae (ae_restrict_mem measurableSet_Ioc)
+  have hM : ∀ᵐ tx ∂μ, 0 ≤ M tx := by
+    have hh := Measure.ae_ae_of_ae_prod (μ := μ) (ν := ψ) (p := fun w => 0 ≤ p w) hp0
+    filter_upwards [hh,ht] with tx ht₀ ht
+    have hV0 (y : ℝ) : 0 ≤ V (tx,y) := ((g.coeff tx.1).pV (tx.2,y)).le
+    apply div_nonneg
+    · exact integral_nonneg_of_ae (ht₀.mono (fun y hy => mul_nonneg (hV0 y) hy))
+    · exact (g.positive_q tx.1 ⟨ht.1.le,ht.2⟩ tx.2).le
+  have hW0 : ∀ᵐ w ∂Ω, 0 ≤ W w :=
+    (Measure.quasiMeasurePreserving_fst.ae hM).mono (fun w hw =>
+      div_nonneg ((g.coeff w.1.1).pV (w.1.2,w.2)).le hw)
+  let R := fun w : ℝ×(ℝ×ℝ) => (W (shift.symm w))^2*L.density w
+  have hR : Measurable R :=
+    ((hW.comp shift.symm.measurable).pow_const 2).mul (Lp.stronglyMeasurable L.density).measurable
+  have hR0 : ∀ᵐ w ∂Γ, 0 ≤ R w :=
+    hpΓ.mono (fun w hw => mul_nonneg (sq_nonneg _) hw)
+  have hRbd := nonnegative_slice_power_budget g.T g.input.hT (rectangleMeasure g.initial.Lx g.initial.Ly)
+    R hR hR0 B hcond
+  have hiW : Integrable (fun w => p w*(W w)^2) Ω :=
+    (hmp.integrable_comp_of_integrable hRbd.1).congr (ae_of_all _ (fun w => by
+      dsimp [R]
+      rw [shift.symm_apply_apply]
+      exact mul_comm _ _))
+  have hIW : (∫ w, p w*(W w)^2 ∂Ω) ≤ g.T*B := by
+    have hh := hmp.integral_comp shift.measurableEmbedding R
+    apply le_trans _ hRbd.2
+    rw [← hh]
+    exact le_of_eq (integral_congr_ae (ae_of_all _ (fun w => by
+      dsimp [R]
+      rw [shift.symm_apply_apply]
+      exact mul_comm _ _)))
+  have htEq : activeTimeMeasure g.T = compactTimeMeasure g.T := restrict_Ioc_eq_restrict_Icc
+  have hEq : Γ = S.occupationBase := by
+    dsimp [Γ,ClassicalSelectedFiniteDensitySequence.occupationBase]
+    rw [htEq]
+  have hiX : Integrable (fun w => p w*(X w)^4) Ω :=
+    (hmp.integrable_comp_of_integrable (hEq.symm ▸ hL4)).congr (ae_of_all _ (fun _ => mul_comm _ _))
+  have hIX : (∫ w, p w*(X w)^4 ∂Ω) =
+      ∫ w, (g.timeLogX w)^4*L.density w ∂S.occupationBase := by
+    rw [← hEq, ← hmp.integral_comp shift.measurableEmbedding]
+    exact integral_congr_ae (ae_of_all _ (fun _ => mul_comm _ _))
+  obtain ⟨hraw,hbd⟩ := Hx_weighted_square_bound p W X hp hW hX hp0 hW0 hiW hiX
+  have hEqR (w : (ℝ × ℝ) × ℝ) :
+      p w*(W w*(X w)^2) = raw_Hx_weight S L w := by
+    unfold raw_Hx_weight ClassicalPeriodicScalarCurve.limitCalibratedFlux Calibration.flux
+    change p w*(W w*(X w)^2) = V w*p w/M w.1*(X w)^2
+    dsimp [W]
+    ring
+  refine ⟨hraw.congr (ae_of_all _ hEqR),?_⟩
+  rw [← integral_congr_ae (ae_of_all _ hEqR),← hIX]
+  exact hbd.trans (mul_le_mul_of_nonneg_right
+    (Real.rpow_le_rpow (integral_nonneg_of_ae (hp0.mono (fun w hw => mul_nonneg hw (sq_nonneg _))))
+      hIW (by norm_num))
+    (Real.rpow_nonneg (integral_nonneg_of_ae (hp0.mono (fun w hw =>
+      mul_nonneg hw (by positivity : 0 ≤ (X w)^4)))) _))
+
+
+private theorem rectangular_continuous_weight_integrable {g : ClassicalPeriodicScalarCurve}
+    (S : ClassicalSelectedFiniteDensitySequence g) (L : S.StrongDensityLimit)
+    (F : ℝ×(ℝ×ℝ) → ℝ) (hF : Continuous F) :
+    Integrable (fun w => F w*L.density w) S.occupationBase := by
+  let R := Icc 0 g.T ×ˢ (Icc 0 g.initial.Lx ×ˢ Icc 0 g.initial.Ly)
+  have hR : IsCompact R := isCompact_Icc.prod (isCompact_Icc.prod isCompact_Icc)
+  have hRmeas : MeasurableSet R := measurableSet_Icc.prod (measurableSet_Icc.prod measurableSet_Icc)
+  have hΩ : S.occupationBase = (volume : Measure (ℝ×(ℝ×ℝ))).restrict R := by
+    change (volume.restrict (Icc 0 g.T)).prod
+      ((volume.restrict (Icc 0 g.initial.Lx)).prod (volume.restrict (Icc 0 g.initial.Ly))) = _
+    rw [Measure.prod_restrict,Measure.prod_restrict]
+    rfl
+  obtain ⟨B,hB⟩ := hR.exists_bound_of_continuousOn hF.continuousOn
+  have hp := (L1.integrable_coeFn L.density).mono_measure S.occupationBase_le
+  apply hp.bdd_mul hF.measurable.aestronglyMeasurable
+  rw [hΩ]
+  exact (ae_restrict_mem hRmeas).mono hB
+
+private theorem entropyHx_time_integral_eq_joint {g : ClassicalPeriodicScalarCurve}
+    (S : ClassicalSelectedFiniteDensitySequence g) (hg : g.SmoothFactorTimeProfile)
+    (L : S.StrongDensityLimit) :
+    (∫ t, S.limitEntropyHxSource L t ∂activeTimeMeasure g.T) =
+      ∫ w, S.limitEntropyHxDensity L w ∂activeJointMeasure g.T g.initial.Lx g.initial.Ly := by
+  let φ := (volume : Measure ℝ).restrict (Icc 0 g.initial.Lx)
+  let ψ := (volume : Measure ℝ).restrict (Icc 0 g.initial.Ly)
+  let Γ := (activeTimeMeasure g.T).prod (φ.prod ψ)
+  let Ω := activeJointMeasure g.T g.initial.Lx g.initial.Ly
+  let f := S.limitEntropyHxDensity L
+  let shift : ((ℝ×ℝ)×ℝ) ≃ᵐ (ℝ×(ℝ×ℝ)) := MeasurableEquiv.prodAssoc
+  have hs : MeasurePreserving shift Ω Γ :=
+    measurePreserving_prodAssoc (activeTimeMeasure g.T) φ ψ
+  have hi : Integrable f Ω := (S.actual_entropyHx_density_L1 hg L).1
+  have hi' : Integrable (f ∘ shift.symm) Γ := hs.symm.integrable_comp_of_integrable hi
+  calc
+    _ = ∫ w, (f ∘ shift.symm) w ∂Γ := (integral_prod _ hi').symm
+    _ = _ := hs.symm.integral_comp shift.symm.measurableEmbedding f
+
+/-- At fixed outer index, the time integral of the actual price-derivative
+source vanishes along the same inner subsequence. -/
+theorem cir_torus_Hx_tendsto
+    {A : LocalVariance} {P : CIRParameters} {μ : ProbabilityMeasure (ℝ × ℝ)} {n : ℕ}
+    (G : G0Approximation A P μ n) (hpos : ∀ᵐ z ∂(μ : Measure (ℝ × ℝ)), 0 < z.2) :
+    let d := regularized_coefficients A P n
+    let F := d.periodicEntropyFamily A.T_pos 1 (by norm_num) (clippedInitialLaw μ n)
+    Tendsto (fun j =>
+      let k := G.curve.subsequence j
+      ∫ t, (F.systems k).limitEntropyHxSource (F.limit k) t ∂activeTimeMeasure A.T)
+      atTop (𝓝 0) := by
+  intro d F
+  let I := initial_log_approximation μ hpos
+  have hI := I.gaussian n 2 (by norm_num)
+  rw [I.actual n] at hI
+  have hi : Integrable (fun z : ℝ×ℝ => Real.exp (2*1*z.2^2))
+      (clippedInitialLaw μ n : Measure (ℝ × ℝ)) := by simpa only [mul_one] using hI
+  have hconj : (2 : ℝ).HolderConjugate 2 :=
+    Real.holderConjugate_iff.mpr ⟨by norm_num,by norm_num⟩
+  obtain ⟨B,hB,h⟩ := d.classical_actual_uniform_conditional_budgets A.T_pos 1
+    (by norm_num) (clippedInitialLaw μ n) hi 2 2 2 (by norm_num) hconj
+  let M := A.amax*(A.T*B)^((1 : ℝ)/2)
+  have hAmax : 0 ≤ A.amax := A.amin_pos.le.trans A.amin_le_amax
+  have hT4 := fixed_torus_logX_fourth_tendsto G hpos
+  let F4 := fun j =>
+    let k := G.curve.subsequence j
+    let g := d.classicalScalarCurve A.T_pos k 1 (by norm_num) (clippedInitialLaw μ n)
+    ∫ w, (g.timeLogX w)^4*(F.limit k).density w ∂(F.systems k).occupationBase
+  have hc : Continuous (fun x : ℝ => x^((1 : ℝ)/2)) :=
+    continuous_id.rpow_const (fun _ => Or.inr (by norm_num))
+  have hlim : Tendsto (fun j => M*(F4 j)^((1 : ℝ)/2)) atTop (𝓝 0) := by
+    have hh : Tendsto ((fun x : ℝ => x^((1 : ℝ)/2)) ∘ F4) atTop
+        (𝓝 ((0 : ℝ)^((1 : ℝ)/2))) := hc.continuousAt.tendsto.comp hT4
+    rw [Real.zero_rpow (by norm_num : (1 : ℝ)/2 ≠ 0)] at hh
+    have hu := hh.const_mul M
+    rw [mul_zero] at hu
+    exact hu
+  refine squeeze_zero (fun j => ?_) (fun j => ?_) hlim
+  · let k := G.curve.subsequence j
+    let g := d.classicalScalarCurve A.T_pos k 1 (by norm_num) (clippedInitialLaw μ n)
+    let S := F.systems k
+    let L := F.limit k
+    let hg := d.classicalScalarCurve_profile A.T_pos k 1 (by norm_num) (clippedInitialLaw μ n)
+    change 0 ≤ ∫ t, S.limitEntropyHxSource L t ∂activeTimeMeasure g.T
+    exact integral_nonneg_of_ae ((S.actual_entropy_sources_nonnegative hg L).mono
+      (fun _ ht => ht.2.2.1))
+  · let k := G.curve.subsequence j
+    let g := d.classicalScalarCurve A.T_pos k 1 (by norm_num) (clippedInitialLaw μ n)
+    let S := F.systems k
+    let L := F.limit k
+    let hg := d.classicalScalarCurve_profile A.T_pos k 1 (by norm_num) (clippedInitialLaw μ n)
+    have hi4 := rectangular_continuous_weight_integrable S L _ ((g.smooth_timeLogX hg).continuous.pow 4)
+    have hw := Hx_raw_integral_budget S hg L B hB (by
+      dsimp only
+      filter_upwards [h k S L] with t ht
+      exact ⟨by simpa only [Real.rpow_two] using ht.1,
+        by simpa only [Real.rpow_two] using ht.2.2.1⟩) hi4
+    obtain ⟨hiR,hR⟩ := hw
+    have ha (t x : ℝ) : g.a (t,x) ≤ A.amax := by
+      have he : g.a=(fun z => originalLocalVarianceApproximation A.T A.amin k A.a
+          (z.1,z.2-driftTorusRadius k)) :=
+        (d.scalarWeakInput_identification A.T_pos k 1 (by norm_num) (clippedInitialLaw μ n)).1
+      rw [he]
+      exact ((originalLocalVarianceApproximation_properties A.T A.amin A.amax A.K
+        A.amin_pos A.amin_le_amax A.K_nonneg A.a A.D A.DD A.measurable_a
+        A.measurable_D A.measurable_DD A.bounds A.derivative_bounds A.weak).2.2.1 k _).2
+    change (∫ t, S.limitEntropyHxSource L t ∂activeTimeMeasure g.T) ≤ _
+    rw [entropyHx_time_integral_eq_joint S hg L]
+    exact (Hx_integral_le_raw S hg L A.amax ha hiR).trans (by
+      have hh := mul_le_mul_of_nonneg_left hR hAmax
+      rw [← mul_assoc] at hh
+      exact hh)
+
+/-- Uniform entropy inputs for the selected periodic laws. The inner
+threshold may depend on the outer approximation and the time cutoff. -/
+theorem periodic_moment_and_source_budgets
+    (A : LocalVariance) (P : CIRParameters) (μ : ProbabilityMeasure (ℝ × ℝ))
+    (hpos : ∀ᵐ z ∂(μ : Measure (ℝ × ℝ)), 0 < z.2)
+    (hprice : Integrable (fun z : ℝ × ℝ => Real.exp z.1) (μ : Measure (ℝ × ℝ)))
+    (hpositive : ∀ m : ℕ, 0 < m →
+      Integrable (fun z : ℝ × ℝ => z.2 ^ m) (μ : Measure (ℝ × ℝ)))
+    (hinverse : ∀ p : ℝ, 0 < p → p < P.nu →
+      Integrable (fun z : ℝ × ℝ => z.2 ^ (-p)) (μ : Measure (ℝ × ℝ)))
+    (δ : ℝ) (hδ : 0 < δ) (hδT : δ < A.T) :
+    let G := g0_approximation_family A P μ hpos hprice
+    ∃ C Q R : ℝ, 0 ≤ C ∧ 0 < Q ∧ 0 ≤ R ∧ ∀ n : ℕ,
+      let c := (G n).curve
+      let d := regularized_coefficients A P n
+      let F := d.periodicEntropyFamily A.T_pos 1 (by norm_num) (clippedInitialLaw μ n)
+      ∃ j₀ : ℕ, ∀ j ≥ j₀,
+        let k := c.subsequence j
+        let g := d.classicalScalarCurve A.T_pos k 1 (by norm_num) (clippedInitialLaw μ n)
+        let S := F.systems k
+        let L := F.limit k
+        (∀ᵐ t ∂activeTimeMeasure A.T, -C ≤ S.limitConditionalEntropy L t) ∧
+        (∀ᵐ t ∂activeTimeMeasure A.T,
+          (∫ z, L.density (t,z)/(g.timeEta (t,z.2))^2
+            ∂rectangleMeasure g.initial.Lx g.initial.Ly) ≤ Q) ∧
+        (∫ t in (δ/2)..A.T, |S.limitEntropySource L t|) ≤ R := by
+  intro G
+  let s := δ/2
+  have hs : 0 < s := by dsimp [s]; positivity
+  have hsT : s < A.T := by dsimp [s]; linarith
+  obtain ⟨C,hC,hc⟩ := cir_torus_entropy_lower_tail A P μ hpos hprice hpositive hinverse
+  obtain ⟨Q,hQ,hq⟩ := cir_torus_rectangle_inverse_factor_budget A P μ hpos hprice hpositive hinverse
+  obtain ⟨H,hH,hHtail⟩ := cir_torus_H_budget_tail A P μ hpos hprice hpositive hinverse
+  obtain ⟨J,hJ,hJtail⟩ := cir_torus_J_budget_tail A P μ hpos hprice hpositive hinverse s hs hsT
+  let R := (2*H+(A.T-s)*J/2+1/2)/(1-|P.rho|)
+  have hgap : 0 < 1-|P.rho| := sub_pos.mpr P.rho_bound
+  have hRJ : 0 ≤ (A.T-s)*J := mul_nonneg (sub_nonneg.mpr hsT.le) hJ
+  refine ⟨C,Q,R,hC,hQ,by dsimp [R]; positivity,?_⟩
+  intro n c d F
+  obtain ⟨jc,hjc⟩ := hc n
+  obtain ⟨jq,hjq⟩ := hq n
+  obtain ⟨jH,hjH⟩ := hHtail n
+  obtain ⟨jJ,hjJ⟩ := hJtail n
+  have hXt := cir_torus_Hx_tendsto (G n) hpos
+  have hXe := eventual_integral_upper _ 0 0 le_rfl hXt
+  obtain ⟨jX,hjX⟩ := eventually_atTop.1 hXe
+  let j₀ := max (max jc jq) (max jH (max jJ jX))
+  refine ⟨j₀,?_⟩
+  intro j hj k g S L
+  have hc' : jc ≤ j := (le_max_left jc jq).trans ((le_max_left _ _).trans hj)
+  have hq' : jq ≤ j := (le_max_right jc jq).trans ((le_max_left _ _).trans hj)
+  have hH' : jH ≤ j := (le_max_left jH _).trans ((le_max_right _ _).trans hj)
+  have hJJ : max jJ jX ≤ j := (le_max_right jH _).trans ((le_max_right _ _).trans hj)
+  have hJ' : jJ ≤ j := (le_max_left jJ jX).trans hJJ
+  have hX' : jX ≤ j := (le_max_right jJ jX).trans hJJ
+  have he : activeTimeMeasure A.T = compactTimeMeasure A.T := restrict_Ioc_eq_restrict_Icc
+  refine ⟨he.symm ▸ hjc j hc', he.symm ▸ hjq j hq',?_⟩
+  let hg := d.classicalScalarCurve_profile A.T_pos k 1 (by norm_num) (clippedInitialLaw μ n)
+  have hTg : g.T = A.T := rfl
+  have hgρ : g.rhoStar = |P.rho| := rfl
+  have hsTg : s < g.T := hTg ▸ hsT
+  have hsub : Ioc s g.T ⊆ Ioc 0 g.T := fun t ht => ⟨hs.trans ht.1,ht.2⟩
+  have hnon := S.actual_entropy_sources_nonnegative hg L
+  have hHbound : (∫ t in s..g.T,S.limitEntropyHSource L t) ≤ H := by
+    rw [intervalIntegral.integral_of_le hsTg.le]
+    apply le_trans (setIntegral_mono_set
+      ((S.actual_entropyH_source_time_L1 hg L).1.restrict (s:=Ioc 0 g.T))
+      (hnon.mono (fun _ ht => ht.1)) (Eventually.of_forall hsub))
+    change (∫ t, S.limitEntropyHSource L t ∂activeTimeMeasure g.T) ≤ H
+    rw [hTg,he]
+    exact hjH j hH'
+  have hJbound : (∫ t in s..g.T,S.limitEntropyJSource L t) ≤ (A.T-s)*J := by
+    have hi := active_time_intervalIntegrable (S.actual_entropyJ_source_time_L1 hg L).1
+      s g.T hs hsTg.le le_rfl
+    have hjb : ∀ᵐ t ∂volume.restrict (Ioc s g.T), S.limitEntropyJSource L t ≤ J := by
+      rw [hTg]
+      exact hjJ j hJ'
+    rw [restrict_Ioc_eq_restrict_Icc] at hjb
+    have hb := intervalIntegral.integral_mono_ae_restrict hsTg.le hi
+      (intervalIntegrable_const (c := J)) hjb
+    simpa only [intervalIntegral.integral_const,smul_eq_mul,hTg] using hb
+  have hXbound : (∫ t in s..g.T,S.limitEntropyHxSource L t) ≤ 1 := by
+    rw [intervalIntegral.integral_of_le hsTg.le]
+    apply le_trans (setIntegral_mono_set (S.actual_entropyHx_source_time_L1 hg L).1
+      (hnon.mono (fun _ ht => ht.2.2.1)) (Eventually.of_forall hsub))
+    have hx := hjX j hX'
+    rw [zero_add] at hx
+    exact hx
+  have htotal := actual_integrated_source_budget S hg L s H ((A.T-s)*J) 1
+    hs hsTg hHbound hJbound hXbound
+  rw [hTg,hgρ] at htotal
+  exact htotal
 
 end
 end LSV.Heston
