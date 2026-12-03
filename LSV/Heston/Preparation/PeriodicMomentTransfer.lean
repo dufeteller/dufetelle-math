@@ -92,14 +92,16 @@ theorem gaussian_exp_square_bound (r κ z : ℝ) (hκ : 0<κ) :
 theorem gaussian_exp_L2 (μ : Measure (ℝ×ℝ)) [IsProbabilityMeasure μ]
     (r κ B : ℝ) (hκ : 0<κ)
     (hi : Integrable (fun z : ℝ×ℝ=>Real.exp (κ*z.2^2)) μ)
-    (hb : (∫ z,Real.exp (κ*z.2^2) ∂μ)≤B) :
+    (hb : (∫ z : ℝ × ℝ,Real.exp (κ*z.2^2) ∂μ)≤B) :
     MemLp (fun z : ℝ×ℝ=>Real.exp (r*z.2)) 2 μ ∧
-      (∫ z,(Real.exp (r*z.2))^2 ∂μ)≤Real.exp (r^2/κ)*B := by
+      (∫ z : ℝ × ℝ,(Real.exp (r*z.2))^2 ∂μ)≤Real.exp (r^2/κ)*B := by
   have hm : Continuous (fun z : ℝ×ℝ=>Real.exp (r*z.2)) := by fun_prop
   have hi' : Integrable (fun z : ℝ×ℝ=>(Real.exp (r*z.2))^2) μ := by
     apply (hi.const_mul (Real.exp (r^2/κ))).mono' (hm.pow 2).aestronglyMeasurable
     exact ae_of_all _ (fun z=>by
-      rw [Real.norm_of_nonneg (sq_nonneg _)]; exact gaussian_exp_square_bound r κ z.2 hκ)
+      change ‖(Real.exp (r*z.2))^2‖ ≤ _
+      rw [Real.norm_of_nonneg (sq_nonneg _)]
+      exact gaussian_exp_square_bound r κ z.2 hκ)
   refine ⟨(memLp_two_iff_integrable_sq hm.aestronglyMeasurable).mpr hi',?_⟩
   have hh := integral_mono hi' (hi.const_mul (Real.exp (r^2/κ)))
     (fun z=>gaussian_exp_square_bound r κ z.2 hκ)
@@ -112,14 +114,14 @@ theorem uniform_exponential_moment_transfer {ι : Type*}
     (r κ B M : ℝ) (hκ : 0<κ) (hB : 0≤B)
     (hP : ∀ n t,Integrable (fun z : ℝ×ℝ=>Real.exp (κ*z.2^2)) (P n t : Measure _))
     (hQ : ∀ t,Integrable (fun z : ℝ×ℝ=>Real.exp (κ*z.2^2)) (Q t : Measure _))
-    (hPb : ∀ n t,(∫ z,Real.exp (κ*z.2^2) ∂(P n t : Measure _))≤B)
-    (hQb : ∀ t,(∫ z,Real.exp (κ*z.2^2) ∂(Q t : Measure _))≤B)
-    (hM : ∀ t,(∫ z,Real.exp (r*z.2) ∂(Q t : Measure _))≤M)
+    (hPb : ∀ n t,(∫ z : ℝ × ℝ,Real.exp (κ*z.2^2) ∂(P n t : Measure _))≤B)
+    (hQb : ∀ t,(∫ z : ℝ × ℝ,Real.exp (κ*z.2^2) ∂(Q t : Measure _))≤B)
+    (hM : ∀ t,(∫ z : ℝ × ℝ,Real.exp (r*z.2) ∂(Q t : Measure _))≤M)
     (hconv : ∀ g : (ℝ×ℝ)→ᵇℝ,TendstoUniformly
       (fun n t=>∫ x,g x ∂(P n t : Measure _))
       (fun t=>∫ x,g x ∂(Q t : Measure _)) atTop) :
     ∃ N : ℕ,∀ n≥N,∀ t,
-      (∫ z,Real.exp (r*z.2) ∂(P n t : Measure _))≤M+1 := by
+      (∫ z : ℝ × ℝ,Real.exp (r*z.2) ∂(P n t : Measure _))≤M+1 := by
   have hp (n t) := gaussian_exp_L2 (P n t : Measure _) r κ B hκ (hP n t) (hPb n t)
   have hq t := gaussian_exp_L2 (Q t : Measure _) r κ B hκ (hQ t) (hQb t)
   obtain ⟨N,hN⟩ := uniform_bcf_to_moment P Q (fun z=>Real.exp (r*z.2))
@@ -166,7 +168,7 @@ theorem actual_centered_periodic_gaussian
       ∀ j (t : Icc (0:ℝ) d.T),
         let Q := d.periodicEntropyFamilyLaw hT lam hlam μ₀ (C.subsequence j) t
         Integrable (fun z : ℝ×ℝ=>Real.exp (κ*z.2^2)) (Q : Measure _) ∧
-        (∫ z,Real.exp (κ*z.2^2) ∂(Q : Measure _))≤B := by
+        (∫ z : ℝ × ℝ,Real.exp (κ*z.2^2) ∂(Q : Measure (ℝ × ℝ)))≤B := by
   obtain ⟨κ,B,hκ,hB,hbudget⟩ := d.classical_actual_uniform_gaussian hT lam hlampos μ₀ hi₀
   refine ⟨κ,B,hκ,hB,?_⟩
   intro j t
@@ -180,7 +182,7 @@ theorem actual_centered_periodic_gaussian
   change Integrable _ (Measure.map (centeredTorusRepresentative g.initial.Lx g.initial.Ly) _) ∧ _
   constructor
   · exact (integrable_map_measure hf.aestronglyMeasurable hm.aemeasurable).mpr hb.1
-  · change (∫ z,Real.exp (κ*z.2^2) ∂Measure.map (centeredTorusRepresentative g.initial.Lx g.initial.Ly) _)≤B
+  · change (∫ z : ℝ × ℝ,Real.exp (κ*z.2^2) ∂Measure.map (centeredTorusRepresentative g.initial.Lx g.initial.Ly) _)≤B
     rw [integral_map_of_stronglyMeasurable hm hf]
     exact hb.2
 
