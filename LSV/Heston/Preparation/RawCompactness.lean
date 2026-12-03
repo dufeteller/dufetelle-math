@@ -21,19 +21,19 @@ theorem raw_price_L1_slice
     (hmass : ∀ᵐ x ∂μ, (∫ y,p (x,y) ∂ν)=q x)
     (hσp : Integrable (fun z=>σ z*p z) (μ.prod ν))
     (hmean : ∀ᵐ x ∂μ,(∫ y,σ (x,y)*p (x,y) ∂ν)=q x*S x)
-    (hσ1 : Integrable (fun z=>|σ z|*p z) (μ.prod ν))
+    (hσ1 : Integrable (fun z=>|σ z| * p z) (μ.prod ν))
     (hS : Integrable (fun x=>q x*|S x|) μ)
     (hw : ∀ᵐ z ∂μ.prod ν,0<w z)
     (hE : Integrable (fun z=>p z*w z*(σ z-m z.1)^2) (μ.prod ν))
     (hM : Integrable (fun z=>p z*(w z)^(-(1:ℝ))) (μ.prod ν)) :
-    (∫ z,|σ z|*p z ∂μ.prod ν) ≤
+    (∫ z,|σ z| * p z ∂μ.prod ν) ≤
       3*((∫ x,q x*|S x| ∂μ)+2*
         (∫ z,p z*w z*(σ z-m z.1)^2 ∂μ.prod ν)^((1:ℝ)/2)*
         (∫ z,p z*(w z)^(-(1:ℝ)) ∂μ.prod ν)^((1:ℝ)/2)) := by
   have hcenter := weighted_centered_score_integral_bound ν μ p w
     (fun z=>σ z-m z.1) 1 (by norm_num) (by norm_num) hp0 hw hE
     (by simpa only [show (-(1/(2-1)):ℝ) = -1 by norm_num] using hM)
-  have hc : Integrable (fun z=>|σ z-m z.1|*p z) (μ.prod ν) := by
+  have hc : Integrable (fun z=>|σ z-m z.1| * p z) (μ.prod ν) := by
     simpa only [Real.rpow_one] using hcenter.1
   have hraw := centered_raw_score_integral_bound ν μ p σ q S m 1 (by norm_num)
     hp hp0 hq hmass hσp hmean
@@ -49,7 +49,7 @@ theorem transfer_mollification_error (a : ℕ → ℝ) (e C : ℝ)
     (ha : Tendsto a atTop (𝓝 0))
     (h : ∀ᶠ n in atTop, e ≤ 2*a n+C) : e ≤ C := by
   have ht := (ha.const_mul (2:ℝ)).add_const C
-  have hh := le_of_tendsto ht h
+  have hh := ge_of_tendsto ht h
   simpa only [mul_zero,zero_add] using hh
 
 end
