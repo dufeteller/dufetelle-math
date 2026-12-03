@@ -1,5 +1,6 @@
 import LSV.Heston.Approximation.ScalarMarginal
 import LSV.Heston.CIR.UniformMoments
+import LSV.Heston.CIR.InverseMomentOccupation
 import LSV.Heston.Estimates.EntropyTransfer
 import LSV.TimewiseUniformConditionalBudgets
 import LSV.Classical.WholeSpaceCoefficientOccupation
@@ -295,6 +296,67 @@ private theorem factor_variance_power_dom (P : CIRParameters) (n : ℕ) (s z : �
   refine (Real.rpow_le_rpow (by positivity) hh hs).trans_eq ?_
   rw [Real.div_rpow (sq_nonneg _) (Real.exp_pos _).le, power_exp_weight, neg_mul, Real.exp_neg, div_eq_mul_inv]
 
+/-- The factor generator has uniform time-integrated power budgets of
+order `s` given only the initial inverse moment of order `s-1`. -/
+theorem cir_factor_generator_power_budgets
+    (A : LocalVariance) (P : CIRParameters) (μ : ProbabilityMeasure (ℝ × ℝ))
+    (hpos : ∀ᵐ z ∂(μ : Measure (ℝ × ℝ)), 0 < z.2)
+    (hprice : Integrable (fun z : ℝ × ℝ => Real.exp z.1) (μ : Measure (ℝ × ℝ)))
+    (s : ℝ) (hs : 1 < s) (hsν : s < P.nu)
+    (hinit : Integrable (fun z : ℝ × ℝ => z.2^(-(s-1))) (μ : Measure (ℝ × ℝ))) :
+    let G := g0_approximation_family A P μ hpos hprice
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ n : ℕ,
+      let Q := (G n).curve
+      let d := regularized_coefficients A P n
+      let Ω := compactTimeMeasure A.T ⊗ₘ narrowContinuousKernel Q.law Q.continuous
+      let fb := fun w : ℝ × (ℝ × ℝ) => |d.b (w.1,w.2.2)|^s
+      let fe := fun w : ℝ × (ℝ × ℝ) => (d.eta (w.1,w.2.2)^2)^s
+      Integrable fb Ω ∧ Integrable fe Ω ∧
+        (∫ w, fb w ∂Ω) ≤ B ∧ (∫ w, fe w ∂Ω) ≤ B := by
+  intro G
+  obtain ⟨N,hN,h⟩ := cir_uniform_inverse_occupation_of_initial_moment A P μ hpos hprice s hs hsν hinit
+  let D := (P.kappa+P.kappa*P.theta)^s * (2:ℝ)^s
+  let E := (P.xi^2)^s
+  have hs0 : 0 ≤ s := by linarith
+  have hk := P.kappa_pos
+  have hθ := P.theta_pos
+  have hD : 0 ≤ D := by dsimp [D]; positivity
+  have hE : 0 ≤ E := Real.rpow_nonneg (sq_nonneg _) _
+  have hT := A.T_pos
+  refine ⟨(D+E)*(A.T+N), by positivity, ?_⟩
+  intro n Q d Ω fb fe
+  have hcont : Continuous (fun x : ℝ => x^s) :=
+    continuous_id.rpow_const (fun _ => Or.inr hs0)
+  have hbm : Measurable fb := hcont.measurable.comp
+    (continuous_abs.measurable.comp (d.b_measurable.comp (measurable_fst.prodMk measurable_snd.snd)))
+  have hem : Measurable fe := hcont.measurable.comp
+    ((d.eta_measurable.comp (measurable_fst.prodMk measurable_snd.snd)).pow_const 2)
+  have hb0 : ∀ w, 0 ≤ fb w := fun _ => Real.rpow_nonneg (abs_nonneg _) _
+  have he0 : ∀ w, 0 ≤ fe w := fun _ => Real.rpow_nonneg (sq_nonneg _) _
+  let I := fun w : ℝ × (ℝ × ℝ) => Real.exp (-s*w.2.2)
+  have hi : Integrable I Ω := (h n).1
+  have hmass : (∫ _ : ℝ × (ℝ × ℝ), (1:ℝ) ∂Ω) = A.T := by
+    rw [Measure.integral_compProd (integrable_const 1)]
+    simp [compactTimeMeasure, integral_const, measureReal_def, Real.volume_Icc, hT.le]
+  have hfactor (f : ℝ × (ℝ × ℝ) → ℝ) (hf : Measurable f) (hf0 : ∀ w, 0 ≤ f w)
+      (K : ℝ) (hK : 0 ≤ K) (hKM : K ≤ D+E)
+      (hfK : ∀ w, f w ≤ K*(1+I w)) :
+      Integrable f Ω ∧ (∫ w, f w ∂Ω) ≤ (D+E)*(A.T+N) := by
+    have hg : Integrable (fun w => K*(1+I w)) Ω :=
+      ((integrable_const 1).add hi).const_mul K
+    have hfI : Integrable f Ω := hg.mono' hf.aestronglyMeasurable
+      (ae_of_all _ (fun w => (Real.norm_of_nonneg (hf0 w)).trans_le (hfK w)))
+    refine ⟨hfI,(integral_mono hfI hg hfK).trans ?_⟩
+    rw [integral_const_mul, integral_add (integrable_const 1) hi, hmass]
+    exact (mul_le_mul_of_nonneg_left (add_le_add (le_refl A.T) (h n).2) hK).trans
+      (mul_le_mul_of_nonneg_right hKM (by positivity))
+  obtain ⟨hib,hb⟩ := hfactor fb hbm hb0 D hD (le_add_of_nonneg_right hE)
+    (fun w => drift_power_dom P n s w.2.2 hs0)
+  obtain ⟨hie,he⟩ := hfactor fe hem he0 E hE (le_add_of_nonneg_left hD)
+    (fun w => (factor_variance_power_dom P n s w.2.2 hs0).trans
+      (mul_le_mul_of_nonneg_left (le_add_of_nonneg_left zero_le_one) hE))
+  exact ⟨hib,hie,hb,he⟩
+
 /-- These are the three power budgets used to control the path law. They hold
 on the selected occupation measures at one common order strictly above one. -/
 theorem cir_outer_generator_power_budgets
@@ -321,22 +383,15 @@ theorem cir_outer_generator_power_budgets
   have hs0 : 0 ≤ s := by dsimp [s]; linarith
   obtain ⟨C,hC,h⟩ := conditional_ratio_budgets A P μ hpos hprice hpositive hinverse
     s (show 1 ≤ s from hs.le) hsν
-  obtain ⟨N,hN,hiN⟩ := (cir_uniform_moments A P μ hpos hprice hpositive hinverse).2
-    s (show 0 < s from zero_lt_one.trans hs) hsν
-  let D := (P.kappa+P.kappa*P.theta)^s * (2:ℝ)^s
-  let E := (P.xi^2)^s
+  have hinit := hinverse (s-1) (by change 1 < s at hs; linarith)
+    (by change s < P.nu at hsν; linarith)
+  obtain ⟨B,hB,hfactor⟩ := cir_factor_generator_power_budgets A P μ hpos hprice s hs hsν hinit
   let V := A.amax^s
   have ha := A.amin_pos
-  have hle := A.amin_le_amax
-  have hD : 0 ≤ D := by
-    have hk := P.kappa_pos
-    have hθ := P.theta_pos
-    exact mul_nonneg (Real.rpow_nonneg (by positivity) _) (Real.rpow_nonneg (by norm_num) _)
-  have hE : 0 ≤ E := Real.rpow_nonneg (sq_nonneg _) _
-  have hV : 0 ≤ V := Real.rpow_nonneg (ha.le.trans hle) _
-  let M := V*C + D*(1+N) + E*(1+N)
-  have hM : 0 ≤ M := by dsimp only [M]; positivity
-  refine ⟨A.T*M, mul_nonneg A.T_pos.le hM, ?_⟩
+  have hV : 0 ≤ V := Real.rpow_nonneg (ha.le.trans A.amin_le_amax) _
+  let M := V*C
+  have hM : 0 ≤ M := mul_nonneg hV hC
+  refine ⟨A.T*M+B,add_nonneg (mul_nonneg A.T_pos.le hM) hB, ?_⟩
   intro n Q d Ω fA fb fe
   have hm : Measurable (d.wholeSpaceEffectiveVariance Q.density) :=
     ((d.a_measurable.comp (measurable_fst.prodMk measurable_snd.fst)).mul
@@ -345,14 +400,8 @@ theorem cir_outer_generator_power_budgets
   have hcont : Continuous (fun x : ℝ => x^s) :=
     continuous_id.rpow_const (fun _ => Or.inr hs0)
   have hfm : Measurable fA := hcont.measurable.comp hm
-  have hbm : Measurable fb := hcont.measurable.comp
-    (continuous_abs.measurable.comp (d.b_measurable.comp (measurable_fst.prodMk measurable_snd.snd)))
-  have hem : Measurable fe := hcont.measurable.comp
-    ((d.eta_measurable.comp (measurable_fst.prodMk measurable_snd.snd)).pow_const 2)
   have hf0 : ∀ t ∈ Icc 0 A.T, ∀ z, 0 ≤ fA (t,z) := fun t ht z =>
     Real.rpow_nonneg (Q.effectiveVariance_positive (G n).fluxes (t,z) ht).le _
-  have hb0 : ∀ w, 0 ≤ fb w := fun _ => Real.rpow_nonneg (abs_nonneg _) _
-  have he0 : ∀ w, 0 ≤ fe w := fun _ => Real.rpow_nonneg (sq_nonneg _) _
   have hA_budget : ∀ᵐ t ∂compactTimeMeasure A.T,
       Integrable (fun z => fA (t,z)*Q.density (t,z)) volume ∧
       (∫ z, fA (t,z)*Q.density (t,z) ∂volume) ≤ M := by
@@ -382,49 +431,12 @@ theorem cir_outer_generator_power_budgets
       rw [← mul_assoc]
       exact mul_le_mul_of_nonneg_right (hdom z) (Q.nonnegative _))
     rw [integral_const_mul] at hb
-    exact hb.trans ((mul_le_mul_of_nonneg_left hr.2.2.1 hV).trans (by
-      dsimp only [M]; linarith [mul_nonneg hD (by linarith : 0 ≤ 1+N),
-        mul_nonneg hE (by linarith : 0 ≤ 1+N)]))
-  have hfactor (f : ℝ×(ℝ×ℝ) → ℝ) (hf : Measurable f) (hf0 : ∀ w, 0 ≤ f w)
-      (K : ℝ) (hK : 0 ≤ K) (hKM : K*(1+N) ≤ M)
-      (hfK : ∀ w, f w ≤ K*(1+Real.exp (-s*w.2.2))) :
-      ∀ᵐ t ∂compactTimeMeasure A.T,
-        Integrable (fun z => f (t,z)*Q.density (t,z)) volume ∧
-        (∫ z, f (t,z)*Q.density (t,z) ∂volume) ≤ M := by
-    have hi := weighted_exponential_integrable (G n) hpos (-s)
-    filter_upwards [exponential_density_slice (G n) (-s), Q.unit_slices,
-      (integrable_prod_iff hi.aestronglyMeasurable).1 hi |>.1,
-      (integrable_prod_iff Q.integrable.aestronglyMeasurable).1 Q.integrable |>.1,
-      ae_restrict_mem (μ := volume) (measurableSet_Icc (a := 0) (b := A.T))]
-      with t h₁ hmass hi₁ hip ht
-    have hiK : Integrable (fun z => K*(Q.density (t,z)+
-        Real.exp (-s*z.2)*Q.density (t,z))) volume := (hip.add hi₁).const_mul K
-    have hj (z : ℝ × ℝ) : f (t,z)*Q.density (t,z) ≤
-        K*(Q.density (t,z)+Real.exp (-s*z.2)*Q.density (t,z)) := by
-      have hh := mul_le_mul_of_nonneg_right (hfK (t,z)) (Q.nonnegative (t,z))
-      convert hh using 1 <;> ring
-    have hp : Integrable (fun z => f (t,z)*Q.density (t,z)) volume :=
-      hiK.mono' (((hf.comp (measurable_const.prodMk measurable_id)).mul
-        (Q.measurable.comp (measurable_const.prodMk measurable_id))).aestronglyMeasurable)
-        (ae_of_all _ (fun z => by
-          rw [Real.norm_of_nonneg (mul_nonneg (hf0 (t,z)) (Q.nonnegative (t,z)))]
-          exact hj z))
-    refine ⟨hp, (integral_mono hp hiK hj).trans ?_⟩
-    rw [integral_const_mul, integral_add hip hi₁, hmass, h₁]
-    exact (mul_le_mul_of_nonneg_left (add_le_add (le_refl 1) (hiN n t ht).2) hK).trans hKM
-  have hMb : D*(1+N) ≤ M := by
-    dsimp only [M]
-    linarith [mul_nonneg hV hC, mul_nonneg hE (by linarith : 0 ≤ 1+N)]
-  have hMe : E*(1+N) ≤ M := by
-    dsimp only [M]
-    linarith [mul_nonneg hV hC, mul_nonneg hD (by linarith : 0 ≤ 1+N)]
-  have hwA := occupation_bound_of_slices (G n) fA hfm hf0 M hA_budget
-  have hwb := occupation_bound_of_slices (G n) fb hbm (fun t _ z => hb0 (t,z)) M
-    (hfactor fb hbm hb0 D hD hMb (fun w => drift_power_dom P n s w.2.2 hs0))
-  have hwe := occupation_bound_of_slices (G n) fe hem (fun t _ z => he0 (t,z)) M
-    (hfactor fe hem he0 E hE hMe (fun w => (factor_variance_power_dom P n s w.2.2 hs0).trans
-      (mul_le_mul_of_nonneg_left (le_add_of_nonneg_left zero_le_one) hE)))
-  exact ⟨hwA.1,hwb.1,hwe.1,hwA.2,hwb.2,hwe.2⟩
+    exact hb.trans (mul_le_mul_of_nonneg_left hr.2.2.1 hV)
+  obtain ⟨hiA,hA⟩ := occupation_bound_of_slices (G n) fA hfm hf0 M hA_budget
+  obtain ⟨hib,hie,hb,he⟩ := hfactor n
+  exact ⟨hiA,hib,hie,hA.trans (le_add_of_nonneg_right hB),
+    hb.trans (le_add_of_nonneg_left (mul_nonneg A.T_pos.le hM)),
+    he.trans (le_add_of_nonneg_left (mul_nonneg A.T_pos.le hM))⟩
 
 end
 end LSV.Heston

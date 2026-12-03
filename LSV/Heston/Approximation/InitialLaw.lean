@@ -159,5 +159,64 @@ def initial_log_approximation (μ : ProbabilityMeasure (ℝ×ℝ))
   gaussian := clipped_gaussian μ
   moments := clipped_moment μ hpos
 
+private def initialClipScale (n : ℕ) : ℝ := ((n : ℝ)+1)⁻¹
+
+/-- The factor on the clipped initial law is bounded below by the
+regularisation scale. -/
+theorem clippedInitial_factor_ge_epsilon (μ : ProbabilityMeasure (ℝ×ℝ)) (n : ℕ) :
+    ∀ᵐ z ∂(clippedInitialLaw μ n : Measure (ℝ×ℝ)), ((n:ℝ)+1)⁻¹ ≤ Real.exp z.2 := by
+  change ∀ᵐ z ∂Measure.map (clampInitial n) (logInitialLaw μ : Measure (ℝ×ℝ)), _
+  apply (ae_map_iff (clampInitial_measurable n).aemeasurable
+    (measurableSet_le measurable_const measurable_snd.exp)).2
+  exact ae_of_all _ (fun z => clipped_factor_ge_epsilon n z)
+where
+  clipped_factor_ge_epsilon (n : ℕ) (z : ℝ×ℝ) :
+      initialClipScale n ≤ Real.exp (clampInitial n z).2 := by
+    have h := (clampLog_bounds (logRadius n) z.2 (logRadius_nonneg n)).1
+    have hn : 0 < (n:ℝ)+1 := by positivity
+    change initialClipScale n ≤ Real.exp (clampLog (logRadius n) z.2)
+    have hε : Real.exp (-logRadius n) = initialClipScale n := by
+      rw [Real.exp_neg,logRadius,Real.exp_log hn]
+      rfl
+    rw [← hε]
+    exact Real.exp_le_exp.mpr h
+
+/-- A positive power of the ratio of the cutoff scale to the clipped
+factor converges to zero in expectation for every initial law. -/
+theorem clippedInitial_scaled_inverse_tendsto
+    (μ : ProbabilityMeasure (ℝ×ℝ)) (a : ℝ) (ha : 0<a) :
+    Tendsto (fun n => ∫ z, (((n:ℝ)+1)⁻¹/Real.exp z.2)^a
+      ∂(clippedInitialLaw μ n : Measure (ℝ×ℝ))) atTop (𝓝 0) := by
+  change Tendsto (fun n => ∫ z, (initialClipScale n/Real.exp z.2)^a
+    ∂(clippedInitialLaw μ n : Measure (ℝ×ℝ))) atTop (𝓝 0)
+  let m : Measure (ℝ×ℝ) := logInitialLaw μ
+  let F (n : ℕ) (z : ℝ×ℝ) := (initialClipScale n/Real.exp (clampInitial n z).2)^a
+  have hmeas (n : ℕ) : Measurable (fun z : ℝ×ℝ => (initialClipScale n/Real.exp z.2)^a) :=
+    (measurable_const.div measurable_snd.exp).pow_const _
+  have hn : Tendsto initialClipScale atTop (𝓝 0) := by
+    change Tendsto (fun n : ℕ => ((n:ℝ)+1)⁻¹) atTop (𝓝 0)
+    simpa only [one_div] using
+      (tendsto_one_div_add_atTop_nhds_zero_nat : Tendsto (fun n : ℕ => 1/((n:ℝ)+1)) atTop (𝓝 0))
+  have ht (z : ℝ×ℝ) : Tendsto (fun n => F n z) atTop (𝓝 0) := by
+    have hh := (Real.continuousAt_rpow_const 0 a (Or.inr ha.le)).tendsto.comp
+      (show Tendsto (fun n => initialClipScale n/Real.exp z.2) atTop (𝓝 0) by simpa using hn.div_const (Real.exp z.2))
+    have hlim : Tendsto (fun n => (initialClipScale n/Real.exp z.2)^a) atTop (𝓝 0) := by
+      simpa only [Function.comp_def, Real.zero_rpow ha.ne'] using hh
+    exact hlim.congr' ((clampInitial_eventually z).mono (fun n hn => by simp only [F,hn]))
+  have h := tendsto_integral_of_dominated_convergence (μ := m)
+    (fun _ => (1:ℝ)) (F := F) (f := fun _ => 0)
+    (fun n => ((hmeas n).comp (clampInitial_measurable n)).aestronglyMeasurable)
+    (integrable_const _) (fun n => ae_of_all _ (fun z => by
+      have h₀ : 0 < initialClipScale n := by unfold initialClipScale; positivity
+      have hY := Real.exp_pos (clampInitial n z).2
+      have hb := clippedInitial_factor_ge_epsilon.clipped_factor_ge_epsilon n z
+      have hq : 0 ≤ initialClipScale n/Real.exp (clampInitial n z).2 := div_nonneg h₀.le hY.le
+      change ‖(initialClipScale n/Real.exp (clampInitial n z).2)^a‖ ≤ 1
+      rw [Real.norm_of_nonneg (Real.rpow_nonneg hq _),← Real.one_rpow a]
+      exact Real.rpow_le_rpow hq ((div_le_iff₀ hY).2 (by simpa using hb)) ha.le))
+    (ae_of_all _ ht)
+  simpa only [F,m,clippedInitialLaw,ProbabilityMeasure.toMeasure_map,integral_zero,
+    integral_map_of_stronglyMeasurable (clampInitial_measurable _) (hmeas _).stronglyMeasurable] using h
+
 end
 end LSV.Heston

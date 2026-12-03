@@ -72,6 +72,90 @@ theorem common_flux_subsequence
 
 set_option maxHeartbeats 1200000 in
 /-- Nonlinear calibrated flux convergence along a DERIVED common
+subsequence. The marginals may vanish, including that of the limiting density.
+Conservation of mass upgrades the actual quotient's a.e. convergence to L1.
+There is no uniform variance or conditional-denominator lower bound. -/
+theorem exists_flux_L1_subsequence_on_support
+    (pn Vn : ℕ → X × Y → ℝ) (p V : X × Y → ℝ) (qn : ℕ → X → ℝ) (q : X → ℝ)
+    (hpn : ∀ n, Integrable (pn n) (μ.prod ν)) (hp : Integrable p (μ.prod ν))
+    (hpn0 : ∀ n, ∀ᵐ z ∂μ.prod ν, 0 ≤ pn n z) (hp0 : ∀ᵐ z ∂μ.prod ν, 0 ≤ p z)
+    (hVn : ∀ n, ∀ᵐ z ∂μ.prod ν, pn n z ≠ 0 → 0 < Vn n z)
+    (hV : ∀ᵐ z ∂μ.prod ν, p z ≠ 0 → 0 < V z)
+    (hNn : ∀ n, Integrable (fun z => Vn n z*pn n z) (μ.prod ν))
+    (hN : Integrable (fun z => V z*p z) (μ.prod ν))
+    (hmn : ∀ n, (fun x => ∫ y, pn n (x,y) ∂ν) =ᵐ[μ] qn n)
+    (hm : (fun x => ∫ y, p (x,y) ∂ν) =ᵐ[μ] q)
+    (hpL1 : Tendsto (fun n => ∫ z, |pn n z-p z| ∂μ.prod ν) atTop (𝓝 0))
+    (hNL1 : Tendsto (fun n => ∫ z, |Vn n z*pn n z-V z*p z| ∂μ.prod ν) atTop (𝓝 0)) :
+    ∃ ns : ℕ → ℕ, StrictMono ns ∧
+      Tendsto (fun n => ∫ z, |flux (ν := ν) (pn (ns n)) (Vn (ns n)) (qn (ns n)) z-
+        flux (ν := ν) p V q z| ∂μ.prod ν) atTop (𝓝 0) := by
+  obtain ⟨ns,hns,hNa,hqa,hAa⟩ := common_flux_subsequence pn Vn p V qn q hpn hp hNn hN hmn hm hpL1 hNL1
+  have hFn (n : ℕ) := integrable_flux_nonnegative_marginal (pn n) (Vn n) (qn n)
+    (hpn n) (hpn0 n) (hVn n) (hNn n) (hmn n)
+  have hF := integrable_flux_nonnegative_marginal p V q hp hp0 hV hN hm
+  have hMpos := conditional_moment_positive_on_support p V q hp0 hV hN hm
+  have hMposLift : ∀ᵐ z ∂μ.prod ν, 0 < q z.1 → 0 < conditionalMoment (ν := ν) p V q z.1 :=
+    Measure.quasiMeasurePreserving_fst.ae hMpos
+  have hqaLift : ∀ᵐ z ∂μ.prod ν, Tendsto (fun n => qn (ns n) z.1) atTop (𝓝 (q z.1)) :=
+    Measure.quasiMeasurePreserving_fst.ae hqa
+  have hAaLift : ∀ᵐ z ∂μ.prod ν,
+      Tendsto (fun n => moment (ν := ν) (pn (ns n)) (Vn (ns n)) z.1)
+        atTop (𝓝 (moment (ν := ν) p V z.1)) := Measure.quasiMeasurePreserving_fst.ae hAa
+  have hFa : ∀ᵐ z ∂μ.prod ν,
+      0 < flux (ν := ν) p V q z → Tendsto (fun n => flux (ν := ν) (pn (ns n)) (Vn (ns n)) (qn (ns n)) z)
+        atTop (𝓝 (flux (ν := ν) p V q z)) := by
+    have hq0 : ∀ᵐ x ∂μ, 0 ≤ q x := by
+      filter_upwards [hm,Measure.ae_ae_of_ae_prod hp0] with x hx hp
+      exact hx ▸ integral_nonneg_of_ae hp
+    filter_upwards [hNa,hqaLift,hAaLift,Measure.quasiMeasurePreserving_fst.ae hq0,hMposLift]
+      with z hz hqz hAz hq0z hMposz
+    intro hFpos
+    have hqpos : 0 < q z.1 := lt_of_le_of_ne hq0z (fun h => by
+      have hf : flux (ν := ν) p V q z = 0 := by
+        simp [flux,conditionalMoment,← h]
+      rw [hf] at hFpos
+      exact (lt_irrefl 0) hFpos)
+    exact hz.div (hAz.div hqz hqpos.ne') (hMposz hqpos).ne'
+  have hpmass : Tendsto (fun n => ∫ z, pn n z ∂μ.prod ν) atTop (𝓝 (∫ z, p z ∂μ.prod ν)) := by
+    have hh := l1_test_integral_tendsto_of_ae_bound pn p (fun _ => (1 : ℝ)) 1 hpn hp
+      aestronglyMeasurable_const zero_le_one (ae_of_all _ (fun _ => by norm_num)) hpL1
+    simpa only [mul_one] using hh
+  have hFmass : Tendsto (fun n => ∫ z, flux (ν := ν) (pn (ns n)) (Vn (ns n)) (qn (ns n)) z ∂μ.prod ν)
+      atTop (𝓝 (∫ z, flux (ν := ν) p V q z ∂μ.prod ν)) := by
+    simp_rw [(hFn _).2.2.2,hF.2.2.2]
+    exact hpmass.comp hns.tendsto_atTop
+  exact ⟨ns,hns,nonnegative_L1_of_mass_convergence_on_support
+    (fun n => flux (ν := ν) (pn (ns n)) (Vn (ns n)) (qn (ns n))) (flux (ν := ν) p V q)
+    (fun n => (hFn (ns n)).1) hF.1 (fun n => (hFn (ns n)).2.2.1) hF.2.2.1 hFa hFmass⟩
+
+/-- ENTIRE-SEQUENCE strong convergence of the actual calibrated flux follows
+from the two linear L1 convergences. The common a.e. subsequences are proved,
+then removed by the subsequence criterion. This works on a space-time product
+space, including limits with compact support. -/
+theorem flux_L1_tendsto_nonnegative_marginal
+    (pn Vn : ℕ → X × Y → ℝ) (p V : X × Y → ℝ) (qn : ℕ → X → ℝ) (q : X → ℝ)
+    (hpn : ∀ n, Integrable (pn n) (μ.prod ν)) (hp : Integrable p (μ.prod ν))
+    (hpn0 : ∀ n, ∀ᵐ z ∂μ.prod ν, 0 ≤ pn n z) (hp0 : ∀ᵐ z ∂μ.prod ν, 0 ≤ p z)
+    (hVn : ∀ n, ∀ᵐ z ∂μ.prod ν, pn n z ≠ 0 → 0 < Vn n z)
+    (hV : ∀ᵐ z ∂μ.prod ν, p z ≠ 0 → 0 < V z)
+    (hNn : ∀ n, Integrable (fun z => Vn n z*pn n z) (μ.prod ν))
+    (hN : Integrable (fun z => V z*p z) (μ.prod ν))
+    (hmn : ∀ n, (fun x => ∫ y, pn n (x,y) ∂ν) =ᵐ[μ] qn n)
+    (hm : (fun x => ∫ y, p (x,y) ∂ν) =ᵐ[μ] q)
+    (hpL1 : Tendsto (fun n => ∫ z, |pn n z-p z| ∂μ.prod ν) atTop (𝓝 0))
+    (hNL1 : Tendsto (fun n => ∫ z, |Vn n z*pn n z-V z*p z| ∂μ.prod ν) atTop (𝓝 0)) :
+    Tendsto (fun n => ∫ z, |flux (ν := ν) (pn n) (Vn n) (qn n) z-
+      flux (ν := ν) p V q z| ∂μ.prod ν) atTop (𝓝 0) := by
+  apply tendsto_of_subseq_tendsto
+  intro ns hns
+  obtain ⟨ms,hms,ht⟩ := exists_flux_L1_subsequence_on_support (fun n => pn (ns n)) (fun n => Vn (ns n))
+    p V (fun n => qn (ns n)) q (fun n => hpn (ns n)) hp (fun n => hpn0 (ns n)) hp0
+    (fun n => hVn (ns n)) hV (fun n => hNn (ns n)) hN (fun n => hmn (ns n)) hm
+    (hpL1.comp hns) (hNL1.comp hns)
+  exact ⟨ms,ht⟩
+
+/-- Nonlinear calibrated flux convergence along a DERIVED common
 subsequence. Approximate marginals may vanish (zero-extended tori).
 Conservation of mass upgrades the actual quotient's a.e. convergence to L1.
 There is no uniform variance or conditional-denominator lower bound. -/
@@ -89,36 +173,8 @@ theorem exists_flux_L1_subsequence
     (hNL1 : Tendsto (fun n => ∫ z, |Vn n z*pn n z-V z*p z| ∂μ.prod ν) atTop (𝓝 0)) :
     ∃ ns : ℕ → ℕ, StrictMono ns ∧
       Tendsto (fun n => ∫ z, |flux (ν := ν) (pn (ns n)) (Vn (ns n)) (qn (ns n)) z-
-        flux (ν := ν) p V q z| ∂μ.prod ν) atTop (𝓝 0) := by
-  obtain ⟨ns,hns,hNa,hqa,hAa⟩ := common_flux_subsequence pn Vn p V qn q hpn hp hNn hN hmn hm hpL1 hNL1
-  have hFn (n : ℕ) := integrable_flux_nonnegative_marginal (pn n) (Vn n) (qn n)
-    (hpn n) (hpn0 n) (hVn n) (hNn n) (hmn n)
-  have hF := integrable_flux_nonnegative_marginal p V q hp hp0 hV hN hm
-  have hMpos := conditional_moment_positive p V q hp0 hV hN hm hq
-  have hMposLift : ∀ᵐ z ∂μ.prod ν, 0 < conditionalMoment (ν := ν) p V q z.1 :=
-    Measure.quasiMeasurePreserving_fst.ae hMpos
-  have hqposLift : ∀ᵐ z ∂μ.prod ν, 0 < q z.1 := Measure.quasiMeasurePreserving_fst.ae hq
-  have hqaLift : ∀ᵐ z ∂μ.prod ν, Tendsto (fun n => qn (ns n) z.1) atTop (𝓝 (q z.1)) :=
-    Measure.quasiMeasurePreserving_fst.ae hqa
-  have hAaLift : ∀ᵐ z ∂μ.prod ν,
-      Tendsto (fun n => moment (ν := ν) (pn (ns n)) (Vn (ns n)) z.1)
-        atTop (𝓝 (moment (ν := ν) p V z.1)) := Measure.quasiMeasurePreserving_fst.ae hAa
-  have hFa : ∀ᵐ z ∂μ.prod ν,
-      Tendsto (fun n => flux (ν := ν) (pn (ns n)) (Vn (ns n)) (qn (ns n)) z)
-        atTop (𝓝 (flux (ν := ν) p V q z)) := by
-    filter_upwards [hNa,hqaLift,hAaLift,hqposLift,hMposLift] with z hz hqz hAz hqpos hMposz
-    exact hz.div (hAz.div hqz (ne_of_gt hqpos)) (ne_of_gt hMposz)
-  have hpmass : Tendsto (fun n => ∫ z, pn n z ∂μ.prod ν) atTop (𝓝 (∫ z, p z ∂μ.prod ν)) := by
-    have hh := l1_test_integral_tendsto_of_ae_bound pn p (fun _ => (1 : ℝ)) 1 hpn hp
-      aestronglyMeasurable_const zero_le_one (ae_of_all _ (fun _ => by norm_num)) hpL1
-    simpa only [mul_one] using hh
-  have hFmass : Tendsto (fun n => ∫ z, flux (ν := ν) (pn (ns n)) (Vn (ns n)) (qn (ns n)) z ∂μ.prod ν)
-      atTop (𝓝 (∫ z, flux (ν := ν) p V q z ∂μ.prod ν)) := by
-    simp_rw [(hFn _).2.2.2,hF.2.2.2]
-    exact hpmass.comp hns.tendsto_atTop
-  exact ⟨ns,hns,nonnegative_L1_of_mass_convergence
-    (fun n => flux (ν := ν) (pn (ns n)) (Vn (ns n)) (qn (ns n))) (flux (ν := ν) p V q)
-    (fun n => (hFn (ns n)).1) hF.1 (fun n => (hFn (ns n)).2.2.1) hF.2.2.1 hFa hFmass⟩
+        flux (ν := ν) p V q z| ∂μ.prod ν) atTop (𝓝 0) :=
+  exists_flux_L1_subsequence_on_support pn Vn p V qn q hpn hp hpn0 hp0 hVn hV hNn hN hmn hm hpL1 hNL1
 
 /-- ENTIRE-SEQUENCE strong convergence of the actual calibrated flux follows
 from the two linear L1 convergences. The common a.e. subsequences are proved,
@@ -137,14 +193,9 @@ theorem flux_L1_tendsto
     (hpL1 : Tendsto (fun n => ∫ z, |pn n z-p z| ∂μ.prod ν) atTop (𝓝 0))
     (hNL1 : Tendsto (fun n => ∫ z, |Vn n z*pn n z-V z*p z| ∂μ.prod ν) atTop (𝓝 0)) :
     Tendsto (fun n => ∫ z, |flux (ν := ν) (pn n) (Vn n) (qn n) z-
-      flux (ν := ν) p V q z| ∂μ.prod ν) atTop (𝓝 0) := by
-  apply tendsto_of_subseq_tendsto
-  intro ns hns
-  obtain ⟨ms,hms,ht⟩ := exists_flux_L1_subsequence (fun n => pn (ns n)) (fun n => Vn (ns n))
-    p V (fun n => qn (ns n)) q (fun n => hpn (ns n)) hp (fun n => hpn0 (ns n)) hp0
-    (fun n => hVn (ns n)) hV (fun n => hNn (ns n)) hN (fun n => hmn (ns n)) hm hq
-    (hpL1.comp hns) (hNL1.comp hns)
-  exact ⟨ms,ht⟩
+      flux (ν := ν) p V q z| ∂μ.prod ν) atTop (𝓝 0) :=
+  flux_L1_tendsto_nonnegative_marginal pn Vn p V qn q hpn hp hpn0 hp0 hVn hV hNn hN hmn hm hpL1 hNL1
+
 end
 end Calibration
 end LSV

@@ -23,6 +23,27 @@ finite inverse moments $\mathbb E[Y_0^{-s}]$ for $0<s<\nu$. The two initial
 coordinates may be dependent. For a point initial law, the moment conditions
 follow from $Y_0>0$.
 
+## Estimates with weaker initial assumptions
+
+The selected cutoff laws satisfy
+$\mathbb E[(Y_t^n)^{-p}] \le C\,\mathbb E[(t+Y_0^n)^{-p}]$
+for $0<p<\nu$ and $0<t\le T$. This gives uniform bounds on every
+positive-time window for any positive initial factor law. The selected
+periodic laws inherit those bounds on the same windows.
+[Positive-time bound](../LSV/Heston/CIR/InverseMomentSmoothing.lean) ·
+[Periodic transfer](../LSV/Heston/Estimates/PeriodicMoments.lean)
+
+For $1<p<\nu$, the time integral is bounded by a constant times the
+initial inverse moment of order $p-1$. The same single moment controls
+the occupation power budgets for log-factor drift and variance. The time-integrated log drift and
+log variance regularisation defects tend to zero without any initial
+inverse moment. These estimates apply to the cutoff construction. The
+existence theorem for a general initial law still has the hypotheses
+stated above.
+[Occupation bound](../LSV/Heston/CIR/InverseMomentOccupation.lean) ·
+[Generator budgets](../LSV/Heston/Estimates/ConditionalBudgets.lean) ·
+[Coefficient defects](../LSV/Heston/CIR/DefectWithoutInitialInverse.lean)
+
 ## Conclusions
 
 On one continuous path law, the stochastic equations use the original CIR

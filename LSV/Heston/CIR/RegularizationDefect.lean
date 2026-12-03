@@ -92,6 +92,80 @@ private theorem occupation_exponential_integral_bound
     _ = _ := by
       simp [compactTimeMeasure, integral_const, measureReal_def, Real.volume_Icc, A.T_pos.le]
 
+/-- The compensated inverse-square estimate before any uniform initial
+moment bounds are imposed. -/
+theorem cir_inverse_square_defect_bound
+    (A : LocalVariance) (P : CIRParameters) (μ : ProbabilityMeasure (ℝ × ℝ))
+    (hpos : ∀ᵐ z ∂(μ : Measure (ℝ × ℝ)), 0 < z.2)
+    (hprice : Integrable (fun z : ℝ × ℝ => Real.exp z.1) (μ : Measure (ℝ × ℝ)))
+    (n : ℕ) :
+    let G := g0_approximation_family A P μ hpos hprice
+    let Q := (G n).curve
+    let Ω := compactTimeMeasure A.T ⊗ₘ narrowContinuousKernel Q.law Q.continuous
+    let α := cirDefectExponent P
+    let ε := epsilon n
+    P.kappa * P.theta * (∫ w : ℝ × (ℝ × ℝ), ε * Real.exp (-2*w.2.2) ∂Ω) ≤
+      ε * (∫ z, Real.exp (-1*z.2) ∂(clippedInitialLaw μ n : Measure (ℝ × ℝ))) +
+      P.kappa * ε * (∫ w : ℝ × (ℝ × ℝ), Real.exp (-1*w.2.2) ∂Ω) +
+      P.xi^2 * ε^α * (∫ w : ℝ × (ℝ × ℝ), Real.exp (-(1+α)*w.2.2) ∂Ω) := by
+  intro G Q Ω α ε
+  obtain ⟨hα, hα₁, _⟩ := cirDefectExponent_bounds P
+  have he := epsilon_pos n
+  have hT := A.T_pos
+  let f := fun (c : ℝ) (w : ℝ × (ℝ × ℝ)) => Real.exp (c * w.2.2)
+  let d := regularized_coefficients A P n
+  let L := fun w : ℝ × (ℝ × ℝ) =>
+    (d.b (w.1,w.2.2) * (-1) + d.eta (w.1,w.2.2) ^ 2 / 2 * (-1) ^ 2) * f (-1) w
+  let J := ∫ w, ε * f (-2) w ∂Ω
+  let M₀ := ∫ z : ℝ × ℝ, Real.exp (-1 * z.2) ∂(clippedInitialLaw μ n : Measure (ℝ × ℝ))
+  let Mₜ := ∫ z : ℝ × ℝ, Real.exp (-1 * z.2) ∂(Q.law A.T : Measure (ℝ × ℝ))
+  have hmₜ : 0 ≤ Mₜ := integral_nonneg (fun _ => (Real.exp_pos _).le)
+  have hi (c : ℝ) : Integrable (f c) Ω :=
+    fixed_approximation_factor_exponential_occupation (G n) hpos c
+  have hJi : Integrable (fun w => ε * f (-2) w) Ω := (hi (-2)).const_mul ε
+  have ht : A.T ∈ Icc 0 A.T := ⟨hT.le,le_rfl⟩
+  obtain ⟨hLi, hE⟩ := cir_log_power_evolution (G n) hpos (-1) A.T ht
+  change Integrable L (volume.restrict (Ioc 0 A.T) ⊗ₘ
+    narrowContinuousKernel Q.law Q.continuous) at hLi
+  have hL : Integrable L Ω := by
+    rw [restrict_Ioc_eq_restrict_Icc] at hLi
+    exact hLi
+  have heq : Mₜ = M₀ + ∫ w, L w ∂Ω := by
+    rw [intervalIntegral.integral_of_le hT.le] at hE
+    change Mₜ = M₀ + ∫ s in Ioc 0 A.T, ∫ z, L (s,z) ∂(narrowContinuousKernel
+      Q.law Q.continuous s) at hE
+    rw [← Measure.integral_compProd hLi, restrict_Ioc_eq_restrict_Icc] at hE
+    exact hE
+  let R := fun w => -P.kappa * P.theta * (ε * f (-2) w) +
+    P.kappa * ε * f (-1) w + P.xi ^ 2 * ε ^ α * f (-(1 + α)) w
+  have hr₀ : Integrable (fun w => -P.kappa * P.theta * (ε * f (-2) w)) Ω :=
+    hJi.const_mul _
+  have hr₁ : Integrable (fun w => P.kappa * ε * f (-1) w) Ω := (hi (-1)).const_mul _
+  have hrα : Integrable (fun w => P.xi ^ 2 * ε ^ α * f (-(1 + α)) w) Ω :=
+    (hi (-(1 + α))).const_mul _
+  have hLR : (∫ w, ε * L w ∂Ω) ≤ ∫ w, R w ∂Ω := by
+    apply integral_mono (hL.const_mul ε) ((hr₀.add hr₁).add hrα)
+    intro w
+    have hh := inverseDefect_log_generator P.kappa P.theta P.xi ε w.2.2 he
+    change ε * L w = _ at hh
+    change ε * L w ≤ R w
+    rw [hh]
+    have hfrac := inverseDefect_fraction ε w.2.2 α he hα.le hα₁
+    dsimp [R,f]
+    nlinarith only [mul_le_mul_of_nonneg_left hfrac (sq_nonneg P.xi)]
+  rw [integral_const_mul, show (∫ w, R w ∂Ω) =
+        -P.kappa * P.theta * J + P.kappa * ε * (∫ w, f (-1) w ∂Ω) +
+          P.xi ^ 2 * ε ^ α * (∫ w, f (-(1 + α)) w ∂Ω) by
+      have hsum := integral_add (hr₀.add hr₁) hrα
+      change (∫ w, R w ∂Ω) = (∫ w, -P.kappa * P.theta * (ε * f (-2) w) +
+        P.kappa * ε * f (-1) w ∂Ω) + ∫ w, P.xi ^ 2 * ε ^ α * f (-(1 + α)) w ∂Ω at hsum
+      rw [hsum, integral_add hr₀ hr₁]
+      simp only [J, integral_const_mul]] at hLR
+  change P.kappa * P.theta * J ≤ ε * M₀ + P.kappa * ε * _ + P.xi^2 * ε^α * _
+  have hLval : (∫ w, L w ∂Ω) = Mₜ - M₀ := by linarith only [heq]
+  rw [hLval, mul_sub] at hLR
+  linarith only [hLR, mul_nonneg he.le hmₜ]
+
 /-- The defect in inverse order two is small after time integration. The
 budget comes from the same clipped approximants and only needs the original
 moment hypotheses of the CIR class. -/
@@ -134,79 +208,32 @@ theorem cir_integrated_defect
     apply inv_le_one_of_one_le₀
     linarith [Nat.cast_nonneg (α := ℝ) n]
   have her : ε ≤ ε ^ α := Real.self_le_rpow_of_le_one he.le he₁ hα₁
-  let f := fun (c : ℝ) (w : ℝ × (ℝ × ℝ)) => Real.exp (c * w.2.2)
-  let d := regularized_coefficients A P n
-  let L := fun w : ℝ × (ℝ × ℝ) =>
-    (d.b (w.1,w.2.2) * (-1) + d.eta (w.1,w.2.2) ^ 2 / 2 * (-1) ^ 2) * f (-1) w
-  let J := ∫ w, ε * f (-2) w ∂Ω
-  let M₀ := ∫ z : ℝ × ℝ, Real.exp (-1 * z.2) ∂(clippedInitialLaw μ n : Measure (ℝ × ℝ))
-  let Mₜ := ∫ z : ℝ × ℝ, Real.exp (-1 * z.2) ∂(Q.law A.T : Measure (ℝ × ℝ))
-  have hmₜ : 0 ≤ Mₜ := integral_nonneg (fun _ => (Real.exp_pos _).le)
-  have hJ : 0 ≤ J := integral_nonneg (fun _ => mul_nonneg he.le (Real.exp_pos _).le)
-  have hi (c : ℝ) : Integrable (f c) Ω :=
-    fixed_approximation_factor_exponential_occupation (G n) hpos c
-  have hJi : Integrable (fun w => ε * f (-2) w) Ω := (hi (-2)).const_mul ε
-  have ht : A.T ∈ Icc 0 A.T := ⟨hT.le,le_rfl⟩
-  obtain ⟨hLi, hE⟩ := cir_log_power_evolution (G n) hpos (-1) A.T ht
-  change Integrable L (volume.restrict (Ioc 0 A.T) ⊗ₘ
-    narrowContinuousKernel Q.law Q.continuous) at hLi
-  have hL : Integrable L Ω := by
-    rw [restrict_Ioc_eq_restrict_Icc] at hLi
-    exact hLi
-  have heq : Mₜ = M₀ + ∫ w, L w ∂Ω := by
-    rw [intervalIntegral.integral_of_le hT.le] at hE
-    change Mₜ = M₀ + ∫ s in Ioc 0 A.T, ∫ z, L (s,z) ∂(narrowContinuousKernel
-      Q.law Q.continuous s) at hE
-    rw [← Measure.integral_compProd hLi, restrict_Ioc_eq_restrict_Icc] at hE
-    exact hE
-  let R := fun w => -P.kappa * P.theta * (ε * f (-2) w) +
-    P.kappa * ε * f (-1) w + P.xi ^ 2 * ε ^ α * f (-(1 + α)) w
-  have hr₀ : Integrable (fun w => -P.kappa * P.theta * (ε * f (-2) w)) Ω :=
-    hJi.const_mul _
-  have hr₁ : Integrable (fun w => P.kappa * ε * f (-1) w) Ω := (hi (-1)).const_mul _
-  have hrα : Integrable (fun w => P.xi ^ 2 * ε ^ α * f (-(1 + α)) w) Ω :=
-    (hi (-(1 + α))).const_mul _
-  have hLR : (∫ w, ε * L w ∂Ω) ≤ ∫ w, R w ∂Ω := by
-    apply integral_mono (hL.const_mul ε) ((hr₀.add hr₁).add hrα)
-    intro w
-    have hh := inverseDefect_log_generator P.kappa P.theta P.xi ε w.2.2 he
-    change ε * L w = _ at hh
-    change ε * L w ≤ R w
-    rw [hh]
-    have hfrac := inverseDefect_fraction ε w.2.2 α he hα.le hα₁
-    dsimp [R,f]
-    nlinarith only [mul_le_mul_of_nonneg_left hfrac (sq_nonneg P.xi)]
+  let J := ∫ w : ℝ × (ℝ × ℝ), ε * Real.exp (-2*w.2.2) ∂Ω
+  let M₀ := ∫ z : ℝ × ℝ, Real.exp (-1*z.2) ∂(clippedInitialLaw μ n : Measure (ℝ × ℝ))
+  have hJi : Integrable (fun w : ℝ × (ℝ × ℝ) => ε * Real.exp (-2*w.2.2)) Ω :=
+    (fixed_approximation_factor_exponential_occupation (G n) hpos (-2)).const_mul ε
   have hs₁ := occupation_exponential_integral_bound (G n) hpos (-1) N₁ (fun t ht => (b₁ n t ht).2)
   have hsα := occupation_exponential_integral_bound (G n) hpos (-(1 + α)) Nα
     (fun t ht => (bα n t ht).2)
-  have hside : ε * Mₜ - ε * M₀ ≤ -P.kappa * P.theta * J +
-      P.kappa * ε * A.T * N₁ + P.xi ^ 2 * ε ^ α * A.T * Nα := by
-    rw [integral_const_mul, show (∫ w, R w ∂Ω) =
-        -P.kappa * P.theta * J + P.kappa * ε * (∫ w, f (-1) w ∂Ω) +
-          P.xi ^ 2 * ε ^ α * (∫ w, f (-(1 + α)) w ∂Ω) by
-      have hsum := integral_add (hr₀.add hr₁) hrα
-      change (∫ w, R w ∂Ω) = (∫ w, -P.kappa * P.theta * (ε * f (-2) w) +
-        P.kappa * ε * f (-1) w ∂Ω) + ∫ w, P.xi ^ 2 * ε ^ α * f (-(1 + α)) w ∂Ω at hsum
-      rw [hsum, integral_add hr₀ hr₁]
-      simp only [J, integral_const_mul]] at hLR
-    have h₁ := mul_le_mul_of_nonneg_left hs₁ (mul_nonneg hk.le he.le)
-    have h₂ := mul_le_mul_of_nonneg_left hsα
-      (mul_nonneg (sq_nonneg P.xi) (Real.rpow_nonneg he.le α))
-    rw [heq]
-    nlinarith only [hLR, h₁, h₂]
   let I := initial_log_approximation μ hpos
   have hm₀ := I.moments (-1) (hinverse 1 zero_lt_one hν) n
   rw [I.actual n] at hm₀
   have hM₀ : M₀ ≤ N₀ := hm₀.2
-  have hraw := integrated_inverse_defect_bound P.kappa P.theta P.xi ε α A.T
-    N₁ Nα M₀ Mₜ J hk hθ he.le hT.le hmₜ hJ hside
-  refine ⟨hJi, hraw.trans ?_⟩
-  change _ ≤ B * ε ^ α
-  rw [show B * ε ^ α =
-      ((N₀ + P.kappa * A.T * N₁ + P.xi ^ 2 * A.T * Nα) * ε ^ α) /
+  have hraw := cir_inverse_square_defect_bound A P μ hpos hprice n
+  change P.kappa * P.theta * J ≤ ε * M₀ +
+      P.kappa * ε * (∫ w : ℝ × (ℝ × ℝ), Real.exp (-1*w.2.2) ∂Ω) +
+      P.xi^2 * ε^α * (∫ w : ℝ × (ℝ × ℝ), Real.exp (-(1+α)*w.2.2) ∂Ω) at hraw
+  have h₁ := mul_le_mul_of_nonneg_left hs₁ (mul_nonneg hk.le he.le)
+  have h₂ := mul_le_mul_of_nonneg_left hsα
+    (mul_nonneg (sq_nonneg P.xi) (Real.rpow_nonneg he.le α))
+  refine ⟨hJi, ?_⟩
+  change J ≤ B * ε^α
+  rw [show B * ε^α =
+      ((N₀ + P.kappa * A.T * N₁ + P.xi^2 * A.T * Nα) * ε^α) /
         (P.kappa * P.theta) by simp [B, div_mul_eq_mul_div]]
-  apply div_le_div_of_nonneg_right _ (mul_nonneg hk.le hθ.le)
-  nlinarith only [mul_le_mul_of_nonneg_left hM₀ he.le, mul_le_mul_of_nonneg_right her hN₀,
+  apply (le_div_iff₀ (mul_pos hk hθ)).2
+  nlinarith only [hraw,h₁,h₂,mul_le_mul_of_nonneg_left hM₀ he.le,
+    mul_le_mul_of_nonneg_right her hN₀,
     mul_le_mul_of_nonneg_right her (mul_nonneg (mul_nonneg hk.le hT.le) hN₁)]
 
 
@@ -260,6 +287,49 @@ private theorem cirLogCoefficientDefect_nonneg (P : CIRParameters) (n : ℕ) (z 
   unfold cirLogCoefficientDefect
   exact add_nonneg (abs_nonneg _) (abs_nonneg _)
 
+/-- Transfer time-integrated convergence of the inverse-square defect to both log-coordinate coefficient errors. -/
+theorem cir_log_coefficient_defect_of_inverse_square_tendsto
+    (A : LocalVariance) (P : CIRParameters) (μ : ProbabilityMeasure (ℝ × ℝ))
+    (hpos : ∀ᵐ z ∂(μ : Measure (ℝ × ℝ)), 0 < z.2)
+    (hprice : Integrable (fun z : ℝ × ℝ => Real.exp z.1) (μ : Measure (ℝ × ℝ)))
+    (hiJ : let G := g0_approximation_family A P μ hpos hprice
+      ∀ n : ℕ, Integrable (fun w : ℝ × (ℝ × ℝ) => epsilon n * Real.exp (-2*w.2.2))
+        (compactTimeMeasure A.T ⊗ₘ narrowContinuousKernel (G n).curve.law (G n).curve.continuous))
+    (hJ : let G := g0_approximation_family A P μ hpos hprice
+      Tendsto (fun n => ∫ w : ℝ × (ℝ × ℝ), epsilon n * Real.exp (-2*w.2.2)
+        ∂(compactTimeMeasure A.T ⊗ₘ narrowContinuousKernel (G n).curve.law (G n).curve.continuous))
+        atTop (𝓝 0)) :
+    let G := g0_approximation_family A P μ hpos hprice
+    let Ω := fun n => compactTimeMeasure A.T ⊗ₘ
+      narrowContinuousKernel (G n).curve.law (G n).curve.continuous
+    (∀ n, Integrable (fun w : ℝ × (ℝ × ℝ) => cirLogCoefficientDefect P n w.2.2) (Ω n)) ∧
+    Tendsto (fun n => ∫ w : ℝ × (ℝ × ℝ), cirLogCoefficientDefect P n w.2.2 ∂(Ω n))
+      atTop (𝓝 0) := by
+  intro G Ω
+  let C := 3 * P.xi ^ 2 / 2
+  have hC : 0 ≤ C := by dsimp [C]; positivity
+  have hi (n : ℕ) : Integrable (fun w : ℝ × (ℝ × ℝ) => cirLogCoefficientDefect P n w.2.2) (Ω n) := by
+    apply ((hiJ n).const_mul C).mono'
+    · have hcont : Continuous (fun w : ℝ × (ℝ × ℝ) => cirLogCoefficientDefect P n w.2.2) := by
+        simp_rw [cirLogCoefficientDefect_formula]
+        have hE : Continuous (fun w : ℝ × (ℝ × ℝ) => Real.exp w.2.2) := by fun_prop
+        exact continuous_const.mul (continuous_const.div (hE.mul (hE.add continuous_const))
+          (fun _ => mul_ne_zero (Real.exp_pos _).ne' (add_pos (Real.exp_pos _) (epsilon_pos n)).ne'))
+      exact hcont.aestronglyMeasurable
+    · exact ae_of_all _ (fun w => by
+        rw [Real.norm_eq_abs, abs_of_nonneg (cirLogCoefficientDefect_nonneg P n w.2.2)]
+        exact cirLogCoefficientDefect_bound P n w.2.2)
+  refine ⟨hi, ?_⟩
+  have hupper (n : ℕ) :
+      (∫ w : ℝ × (ℝ × ℝ), cirLogCoefficientDefect P n w.2.2 ∂(Ω n)) ≤
+        C * (∫ w : ℝ × (ℝ × ℝ), epsilon n * Real.exp (-2*w.2.2) ∂(Ω n)) := by
+    rw [← integral_const_mul]
+    exact integral_mono (hi n) ((hiJ n).const_mul C) (fun w =>
+      cirLogCoefficientDefect_bound P n w.2.2)
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le
+    tendsto_const_nhds (by simpa only [mul_zero] using hJ.const_mul C)
+    (fun n => integral_nonneg (fun w => cirLogCoefficientDefect_nonneg P n w.2.2)) hupper
+
 /-- Both log-coordinate coefficient errors vanish in time-integrated L¹ on the
 actual occupation measures. This uses the inverse-square budget only after
 integration in time. -/
@@ -279,20 +349,10 @@ theorem cir_log_coefficient_defect_tendsto
       atTop (𝓝 0) := by
   intro G Ω
   obtain ⟨B,hB,h⟩ := cir_integrated_defect A P μ hpos hprice hpositive hinverse
-  let C := 3 * P.xi ^ 2 / 2
-  have hC : 0 ≤ C := by dsimp [C]; positivity
-  have hi (n : ℕ) : Integrable (fun w : ℝ × (ℝ × ℝ) => cirLogCoefficientDefect P n w.2.2) (Ω n) := by
-    apply ((h n).1.const_mul C).mono'
-    · have hcont : Continuous (fun w : ℝ × (ℝ × ℝ) => cirLogCoefficientDefect P n w.2.2) := by
-        simp_rw [cirLogCoefficientDefect_formula]
-        have hE : Continuous (fun w : ℝ × (ℝ × ℝ) => Real.exp w.2.2) := by fun_prop
-        exact continuous_const.mul (continuous_const.div (hE.mul (hE.add continuous_const))
-          (fun _ => mul_ne_zero (Real.exp_pos _).ne' (add_pos (Real.exp_pos _) (epsilon_pos n)).ne'))
-      exact hcont.aestronglyMeasurable
-    · exact ae_of_all _ (fun w => by
-        rw [Real.norm_eq_abs, abs_of_nonneg (cirLogCoefficientDefect_nonneg P n w.2.2)]
-        exact cirLogCoefficientDefect_bound P n w.2.2)
-  refine ⟨hi, ?_⟩
+
+  have hi (n : ℕ) : Integrable (fun w : ℝ × (ℝ × ℝ) => epsilon n * Real.exp (-2*w.2.2))
+      (Ω n) := (h n).1
+  apply cir_log_coefficient_defect_of_inverse_square_tendsto A P μ hpos hprice hi
   have he : Tendsto epsilon atTop (𝓝 0) := by
     change Tendsto (fun n : ℕ => ((n : ℝ)+1)⁻¹) atTop (𝓝 0)
     simpa only [one_div] using
@@ -304,20 +364,10 @@ theorem cir_log_coefficient_defect_tendsto
     change Tendsto ((fun x : ℝ => x ^ cirDefectExponent P) ∘ epsilon) atTop (𝓝 0)
     rw [← Real.zero_rpow (x := cirDefectExponent P) ha.ne']
     exact hc.continuousAt.tendsto.comp he
-  have hupper (n : ℕ) :
-      (∫ w : ℝ × (ℝ × ℝ), cirLogCoefficientDefect P n w.2.2 ∂(Ω n)) ≤
-        (C * B) * epsilon n ^ cirDefectExponent P := by
-    calc
-      _ ≤ ∫ w : ℝ × (ℝ × ℝ), C * (epsilon n * Real.exp (-2 * w.2.2)) ∂(Ω n) :=
-        integral_mono (hi n) ((h n).1.const_mul C) (fun w =>
-          cirLogCoefficientDefect_bound P n w.2.2)
-      _ ≤ _ := by
-        rw [integral_const_mul, mul_assoc]
-        exact mul_le_mul_of_nonneg_left (h n).2 hC
-  refine tendsto_of_tendsto_of_tendsto_of_le_of_le
-    tendsto_const_nhds (by simpa only [mul_zero] using hpow.const_mul (C * B)) ?_ hupper
-  intro n
-  exact integral_nonneg (fun w => cirLogCoefficientDefect_nonneg P n w.2.2)
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le
+    tendsto_const_nhds (by simpa only [mul_zero] using hpow.const_mul B)
+    (fun n => integral_nonneg (fun _ => mul_nonneg (epsilon_pos n).le (Real.exp_pos _).le))
+    (fun n => (h n).2)
 
 end
 end LSV.Heston

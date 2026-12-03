@@ -1,6 +1,7 @@
 import LSV.Heston.Approximation.CalibratedLaws
 import LSV.Heston.CIR.UniformMoments
 import LSV.Heston.CIR.RegularizationDefect
+import LSV.Heston.CIR.InverseMomentSmoothing
 import LSV.Heston.Estimates.PeriodicMomentTransfer
 import LSV.Heston.Estimates.EntropySourceAlgebra
 import LSV.Heston.Estimates.EntropyPairings
@@ -22,13 +23,14 @@ open OriginalLSVCoefficientValues HestonPreparation
 private theorem fixed_torus_moment_tail
     {A : LocalVariance} {P : CIRParameters} {μ : ProbabilityMeasure (ℝ × ℝ)} {n : ℕ}
     (G : G0Approximation A P μ n) (hpos : ∀ᵐ z ∂(μ : Measure (ℝ × ℝ)), 0 < z.2)
-    (r M : ℝ) (hb : ∀ t ∈ Icc 0 A.T,
-      (∫ z, Real.exp (r*z.2) ∂(G.curve.law t : Measure (ℝ × ℝ))) ≤ M) :
+    {ι : Type*} (time : ι → Icc (0:ℝ) A.T)
+    (r M : ℝ) (hb : ∀ t : ι,
+      (∫ z, Real.exp (r*z.2) ∂(G.curve.law (time t) : Measure (ℝ × ℝ))) ≤ M) :
     let Q := G.curve
     let d := regularized_coefficients A P n
-    ∃ j₀ : ℕ, ∀ j ≥ j₀, ∀ t : Icc (0 : ℝ) A.T,
+    ∃ j₀ : ℕ, ∀ j ≥ j₀, ∀ t : ι,
       let L := d.periodicEntropyFamilyLaw A.T_pos 1 (by norm_num)
-        (clippedInitialLaw μ n) (Q.subsequence j) t
+        (clippedInitialLaw μ n) (Q.subsequence j) (time t)
       Integrable (fun z : ℝ × ℝ => Real.exp (r*z.2)) (L : Measure (ℝ × ℝ)) ∧
       (∫ z : ℝ × ℝ, Real.exp (r*z.2) ∂(L : Measure (ℝ × ℝ))) ≤ M+1 := by
   intro Q d
@@ -39,25 +41,25 @@ private theorem fixed_torus_moment_tail
       (clippedInitialLaw μ n : Measure (ℝ × ℝ)) := by simpa only [mul_one] using hi
   obtain ⟨κ,B,hκ,hB,hbudget⟩ :=
     actual_centered_periodic_gaussian Q (by norm_num) hi₀
-  let a := fun j (t : Icc (0:ℝ) A.T) =>
-    d.periodicEntropyFamilyLaw A.T_pos 1 (by norm_num) (clippedInitialLaw μ n) (Q.subsequence j) t
-  let b := fun t : Icc (0:ℝ) A.T => Q.law t
-  have hgauss (t : Icc (0:ℝ) A.T) :
+  let a := fun j (t : ι) =>
+    d.periodicEntropyFamilyLaw A.T_pos 1 (by norm_num) (clippedInitialLaw μ n) (Q.subsequence j) (time t)
+  let b := fun t : ι => Q.law (time t)
+  have hgauss (t : ι) :
       Integrable (fun z : ℝ×ℝ=>Real.exp (κ*z.2^2)) (b t : Measure (ℝ×ℝ)) ∧
       (∫ z, Real.exp (κ*z.2^2) ∂(b t : Measure (ℝ×ℝ))) ≤ B := by
     have hc : Tendsto (fun j => a j t) atTop (𝓝 (b t)) :=
       ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.mpr
-        (fun f => (Q.law_limit f).tendsto_at t)
+        (fun f => (Q.law_limit f).tendsto_at (time t))
     exact probability_continuous_nonnegative_moment_bound (b t) _ hc
       (fun z : ℝ×ℝ => Real.exp (κ*z.2^2)) (by fun_prop) (fun _ => (Real.exp_pos _).le) B hB
-      (fun j => hbudget j t)
+      (fun j => hbudget j (time t))
   obtain ⟨j₀,hj⟩ := uniform_exponential_moment_transfer a b r κ B M hκ hB
-    (fun j t => (hbudget j t).1) (fun t => (hgauss t).1)
-    (fun j t => (hbudget j t).2) (fun t => (hgauss t).2)
-    (fun t => hb t t.2) Q.law_limit
+    (fun j t => (hbudget j (time t)).1) (fun t => (hgauss t).1)
+    (fun j t => (hbudget j (time t)).2) (fun t => (hgauss t).2)
+    hb (fun f => (Q.law_limit f).comp time)
   refine ⟨j₀, fun j h jtime => ⟨?_, hj j h jtime⟩⟩
   exact ((gaussian_exp_L2 (a j jtime : Measure (ℝ×ℝ)) r κ B hκ
-    (hbudget j jtime).1 (hbudget j jtime).2).1).integrable (by norm_num)
+    (hbudget j (time jtime)).1 (hbudget j (time jtime)).2).1).integrable (by norm_num)
 
 /-- Uniform physical exponential moments on a tail of each selected inner
 sequence. The threshold may depend on the outer index and exponent. -/
@@ -93,8 +95,34 @@ theorem cir_torus_exponential_moment_tails
     · obtain ⟨M,hM,h⟩ := (cir_uniform_moments A P μ hpos hprice hpositive hinverse).1 r hrpos
       exact ⟨M,hM,fun n t ht => (h n t ht).2⟩
   obtain ⟨M,hM,h⟩ := hm
-  exact ⟨M+1, add_nonneg hM zero_le_one, fun n => fixed_torus_moment_tail (G n) hpos r M (h n)⟩
+  exact ⟨M+1, add_nonneg hM zero_le_one, fun n => fixed_torus_moment_tail (G n) hpos id r M
+    (fun t => h n t t.2)⟩
 
+
+/-- The selected periodic laws inherit the positive-time inverse-moment
+bounds independently of the outer cutoff index. -/
+theorem cir_torus_inverse_moment_tails_after
+    (A : LocalVariance) (P : CIRParameters) (μ : ProbabilityMeasure (ℝ × ℝ))
+    (hpos : ∀ᵐ z ∂(μ : Measure (ℝ × ℝ)), 0 < z.2)
+    (hprice : Integrable (fun z : ℝ × ℝ => Real.exp z.1) (μ : Measure (ℝ × ℝ)))
+    (p : ℝ) (hp : 0 < p) (hpν : p < P.nu) (δ : ℝ) (hδ : 0 < δ) :
+    let G := g0_approximation_family A P μ hpos hprice
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ n : ℕ,
+      let Q := (G n).curve
+      let d := regularized_coefficients A P n
+      ∃ j₀ : ℕ, ∀ j ≥ j₀, ∀ t : Icc (0 : ℝ) A.T, δ ≤ (t:ℝ) →
+        let L := d.periodicEntropyFamilyLaw A.T_pos 1 (by norm_num)
+          (clippedInitialLaw μ n) (Q.subsequence j) t
+        Integrable (fun z : ℝ × ℝ => Real.exp (-p*z.2)) (L : Measure (ℝ × ℝ)) ∧
+        (∫ z, Real.exp (-p*z.2) ∂(L : Measure (ℝ × ℝ))) ≤ B := by
+  intro G
+  obtain ⟨B,hB,h⟩ := cir_inverse_moment_uniform_after A P μ hpos hprice p hp hpν δ hδ
+  refine ⟨B+1, add_nonneg hB zero_le_one, ?_⟩
+  intro n Q d
+  let time : {t : Icc (0:ℝ) A.T // δ ≤ (t:ℝ)} → Icc (0:ℝ) A.T := Subtype.val
+  obtain ⟨j₀,hj⟩ := fixed_torus_moment_tail (G n) hpos time (-p) B
+    (fun t => (h n t.1 t.2 t.1.2.2).2)
+  exact ⟨j₀, fun j hj₀ t ht => hj j hj₀ ⟨t,ht⟩⟩
 
 /-- The actual periodised log variance lies in the interval obtained by
 shifting the factor coordinate over the support of the mollifier and by

@@ -9,6 +9,7 @@ The top-level `LSV` remains available for projects that use its broad interface.
 | Use | Recommended Lean import |
 | --- | --- |
 | Weighted product convergence | `Foundations.MeasureTheory.WeightedProducts` |
+| Calibrated flux when the limit marginal may vanish | `Foundations.MeasureTheory.CalibratedFluxConvergence` |
 | Strong convergence of all density roots | `Foundations.MeasureTheory.DensityRoots` |
 | Transport of conditional expectation | `Foundations.MeasureTheory.ConditionalLaw` |
 | Scaling the conditional mean and its ratio | `Foundations.MeasureTheory.ConditionalScaling` |
@@ -17,12 +18,16 @@ The top-level `LSV` remains available for projects that use its broad interface.
 | Approximation and tightness | `Foundations.Probability.Tightness` |
 | Nonnegative local martingales | `Foundations.Probability.NonnegativeLocalMartingale` |
 | Weak differentiation on the plane | `Foundations.Analysis.PlanarWeakTests` or `Foundations.Analysis.WeakProductRule` |
+| Weighted weak derivatives under strong limits | `Foundations.Analysis.WeightedDerivativeStrongLimit` |
+| Sobolev transport under exponentiation and extension by zero | `LSV.Analysis.ExponentialSobolevTransport` |
 | Whole-space regularity of the constructed law | `LSV.Analysis.WholeSpaceRegularity` |
 | BV entropy and compactness | `LSV.Time.EntropyAndCompactness` |
 | Conditional expectation and calibrated flux for the model | `LSV.Calibration.ConditioningAndFlux` |
 | Scalar existence, uniqueness and density identification | `LSV.Scalar.TargetDiffusion` |
 | Periodic weak existence | `LSV.Periodic.WeakExistence` |
 | General and point-initial calibrated weak existence (G0) | `LSV.MainTheorems.CalibratedWeakExistence` |
+| Positive-time and integrated CIR inverse moments | `LSV.Heston.CIR.InverseMomentOccupation` |
+| Vanishing CIR log-coefficient defect with positive initial factor | `LSV.Heston.CIR.DefectWithoutInitialInverse` |
 | General and point-initial Heston–LSV | `LSV.MainTheorems.HestonCalibratedWeakExistence` |
 
 ## Migrating existing clients

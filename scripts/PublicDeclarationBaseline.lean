@@ -72,6 +72,10 @@ private def historicalModule (origin : Name) : Name :=
   | `Foundations.Probability.DoobL2Continuous => `LSV.DoobL2Continuous
   | `LSV.Probability.LevyCharacterization => `LSV.LocalizedLevyCharacterization
   | `Foundations.Probability.RelativeCompletion => `LSV.RelativeCompletedFiltration
+  | `Foundations.Analysis.WeightedDerivativeStrongLimit => `LSV.WeightedDerivativeStrongLimit
+  | `Foundations.Analysis.WeightedDistribution => `LSV.WeightedDistribution
+  | `Foundations.Analysis.WeightedWeakDerivative => `LSV.WeightedWeakDerivative
+  | `Foundations.MeasureTheory.QuadraticTesting => `LSV.WeakEntropyLimit
   | _ => origin
 
 -- Imported macro scopes contain module names separated by numeric scopes.

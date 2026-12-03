@@ -108,6 +108,21 @@ theorem integrable_flux_nonnegative_marginal
   rw [integral_prod _ hFi,integral_prod _ hp]
   exact integral_congr_ae (hmass.trans hm.symm)
 
+/-- The conditional moment is positive on the positive marginal fibres. -/
+theorem conditional_moment_positive_on_support
+    (p V : X × Y → ℝ) (q : X → ℝ)
+    (hp0 : ∀ᵐ z ∂μ.prod ν, 0 ≤ p z)
+    (hV : ∀ᵐ z ∂μ.prod ν, p z ≠ 0 → 0 < V z)
+    (hVp : Integrable (fun z => V z*p z) (μ.prod ν))
+    (hm : (fun x => ∫ y, p (x,y) ∂ν) =ᵐ[μ] q) :
+    ∀ᵐ x ∂μ, 0 < q x → 0 < conditionalMoment (ν := ν) p V q x := by
+  filter_upwards [hm,hVp.prod_right_ae,Measure.ae_ae_of_ae_prod hp0,
+    Measure.ae_ae_of_ae_prod hV] with x hx hVpi hp0x hVx
+  intro hqx
+  have hpm : 0 < ∫ y, p (x,y) ∂ν := by
+    change (∫ y, p (x,y) ∂ν)=q x at hx
+    rw [hx]; exact hqx
+  exact div_pos (weighted_integral_positive _ _ hp0x hVx hVpi hpm) hqx
 /-- Positive limiting marginal implies a positive ACTUAL conditional
 moment. Approximate marginals in the preceding theorem may still vanish. -/
 theorem conditional_moment_positive
@@ -116,13 +131,10 @@ theorem conditional_moment_positive
     (hV : ∀ᵐ z ∂μ.prod ν, p z ≠ 0 → 0 < V z)
     (hVp : Integrable (fun z => V z*p z) (μ.prod ν))
     (hm : (fun x => ∫ y, p (x,y) ∂ν) =ᵐ[μ] q) (hq : ∀ᵐ x ∂μ, 0 < q x) :
-    ∀ᵐ x ∂μ, 0 < conditionalMoment (ν := ν) p V q x := by
-  filter_upwards [hm,hq,hVp.prod_right_ae,Measure.ae_ae_of_ae_prod hp0,
-    Measure.ae_ae_of_ae_prod hV] with x hx hqx hVpi hp0x hVx
-  have hpm : 0 < ∫ y, p (x,y) ∂ν := by
-    change (∫ y, p (x,y) ∂ν)=q x at hx
-    rw [hx]; exact hqx
-  exact div_pos (weighted_integral_positive _ _ hp0x hVx hVpi hpm) hqx
+    ∀ᵐ x ∂μ, 0 < conditionalMoment (ν := ν) p V q x :=
+  (conditional_moment_positive_on_support p V q hp0 hV hVp hm).mp
+    (hq.mono (fun _ hpos hmoment => hmoment hpos))
+
 end
 end Calibration
 end LSV

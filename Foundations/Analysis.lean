@@ -7,6 +7,7 @@ import Foundations.Analysis.TaylorTranslationL1
 import Foundations.Analysis.VolterraComparison
 import Foundations.Analysis.WeakInverseQuotient
 import Foundations.Analysis.WeakMarginalDerivative
+import Foundations.Analysis.WeightedDerivativeStrongLimit
 
 /-!
 # Analysis

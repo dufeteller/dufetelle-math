@@ -1,6 +1,15 @@
 import LSV.MainTheorems.HestonCalibratedWeakExistence
+import LSV.Heston.CIR.DefectWithoutInitialInverse
 
 #print axioms LSV.Heston.heston_calibrated_weak_existence
 #print axioms LSV.Heston.heston_calibrated_weak_existence_point
 #print axioms LSV.Heston.HestonWeakSolution.original_equations
 #print axioms LSV.Heston.HestonWeakSolution.correlation_linear
+#print axioms LSV.Heston.cir_inverse_moment_smoothing
+#print axioms LSV.Heston.cir_inverse_moment_uniform_after
+#print axioms LSV.Heston.cir_inverse_moment_occupation
+#print axioms LSV.Heston.cir_uniform_inverse_occupation_of_initial_moment
+#print axioms LSV.Heston.cir_log_coefficient_defect_tendsto_of_positive_initial
+#print axioms LSV.Heston.cir_torus_inverse_moment_tails_after
+#print axioms LSV.Heston.cir_factor_generator_power_budgets
+#print axioms LSV.exp_root_weak_derivatives
