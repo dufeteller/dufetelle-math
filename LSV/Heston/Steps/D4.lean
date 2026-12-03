@@ -110,7 +110,7 @@ structure FluxConvergesL1 (T : ℝ) (fn : ℕ → SpaceTime → ℝ) (f : SpaceT
   tendsto : Tendsto (fun n => ∫ w, |fn n w-f w|
     ∂(compactTimeMeasure T).prod (volume : Measure (ℝ × ℝ))) atTop (𝓝 0)
 
-private theorem FluxConvergesL1.mul_bounded {T : ℝ} {pn : ℕ → SpaceTime → ℝ}
+theorem FluxConvergesL1.mul_bounded {T : ℝ} {pn : ℕ → SpaceTime → ℝ}
     {p : SpaceTime → ℝ} (h : FluxConvergesL1 T pn p)
     (an : ℕ → SpaceTime → ℝ) (a : SpaceTime → ℝ) (C : ℝ)
     (han : ∀ n, Measurable (an n)) (ha : Measurable a)
@@ -125,13 +125,13 @@ private theorem FluxConvergesL1.mul_bounded {T : ℝ} {pn : ℕ → SpaceTime �
     (han n).aestronglyMeasurable ?_,hconv⟩
   exact hb n
 
-private theorem FluxConvergesL1.const_mul {T : ℝ} {pn : ℕ → SpaceTime → ℝ}
+theorem FluxConvergesL1.const_mul {T : ℝ} {pn : ℕ → SpaceTime → ℝ}
     {p : SpaceTime → ℝ} (h : FluxConvergesL1 T pn p) (c : ℝ) :
     FluxConvergesL1 T (fun n w => c*pn n w) (fun w => c*p w) :=
   h.mul_bounded (fun _ _ => c) (fun _ => c) |c| (fun _ => measurable_const) measurable_const
     (fun _ => ae_of_all _ (fun _ => le_rfl)) (ae_of_all _ (fun _ => tendsto_const_nhds))
 
-private theorem FluxConvergesL1.add {T : ℝ} {fn gn : ℕ → SpaceTime → ℝ}
+theorem FluxConvergesL1.add {T : ℝ} {fn gn : ℕ → SpaceTime → ℝ}
     {f g : SpaceTime → ℝ} (hf : FluxConvergesL1 T fn f) (hg : FluxConvergesL1 T gn g) :
     FluxConvergesL1 T (fun n w => fn n w+gn n w) (fun w => f w+g w) := by
   let Ω := (compactTimeMeasure T).prod (volume : Measure (ℝ × ℝ))
