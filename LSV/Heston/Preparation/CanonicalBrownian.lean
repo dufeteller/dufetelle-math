@@ -181,7 +181,7 @@ theorem canonical_brownian_reconstruction
   obtain ⟨W,B,I,J,hW,hB,hcorr,hI,hJ,hIJ⟩ :=
     d.local_drivers_exists_global_brownian_reconstruction hT μ ℱ (L 0) (L 1) (A 1)
       (fun _ _=>ρ) (hc 1) (hz 1) hρ (fun _ _=>hρb) hAe hAlocal
-  simp only [ℱ,completedNatural,relativeCompletedFiltration_idempotent] at hW hB hcorr hI hJ
+  simp only [μ,ℱ,completedNatural,relativeCompletedFiltration_idempotent] at hW hB hcorr hI hJ
   rw [hL0] at hI
   rw [hL1] at hJ
   refine ⟨W,B,I,J,hW,hB,hcorr,hI,hJ,?_⟩

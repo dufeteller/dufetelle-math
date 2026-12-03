@@ -18,7 +18,7 @@ theorem exponential_generator_zero (c : PlanarCoefficientField)
     c.generator (fun z => Real.exp z.1) w = 0 := by
   rw [PlanarCoefficientField.generator_formula]
   simp only [exponential_price_partialX, exponential_price_partialY]
-  simp only [partialX, partialY, fderiv_const, ContinuousLinearMap.zero_apply]
+  simp only [partialY, fderiv_fun_const, Pi.zero_apply, ContinuousLinearMap.zero_apply]
   rw [hb w]
   ring
 

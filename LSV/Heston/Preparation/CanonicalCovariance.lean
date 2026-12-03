@@ -108,7 +108,7 @@ theorem canonical_coordinate_localizers
     rw [c.pathGeneratorCompensated_coordinate] at hMc
     have hM0:∀u,M ⊥ u=0 := c.pathCompensated_zero d.T hT.le i
     obtain ⟨V,hVa,hVc,hV0,hVe,hVl⟩:=d.local_martingale_exists_regular_continuous_version hT μ ℱ M hMa hMl hMc hM0
-    simp only [ℱ,completedNatural,relativeCompletedFiltration_idempotent] at hVa hVl
+    simp only [μ,ℱ,completedNatural,relativeCompletedFiltration_idempotent] at hVa hVl
     exact ⟨V,hVa,hVc,hV0,hVe,hVl⟩
   choose V hVa hVc hV0 hVe hVl using hr
   obtain ⟨σ,hσ,hσm,hσend,hb,hσM⟩:=d.continuous_local_martingale_pair_common_bounded_stops
