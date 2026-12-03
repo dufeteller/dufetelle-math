@@ -20,10 +20,9 @@ theorem clipped_sqrt_loss (a R : ℝ) (ha : 0≤a) (hR : 0≤R) :
     (Real.sqrt a-Real.sqrt (min a R))^2≤max (a-R) 0 := by
   have h := sqrt_difference_square_le a (min a R) ha (le_min ha hR) (min_le_left _ _)
   by_cases hAR : a≤R
-  · rw [min_eq_left hAR] at h
-    exact h.trans (by linarith [le_max_right (a-R) 0])
-  · rw [min_eq_right (le_of_not_ge hAR)] at h
-    exact h.trans (le_max_left _ _)
+  · rw [min_eq_left hAR,sub_self,zero_pow (by decide : (2 : ℕ) ≠ 0)]
+    exact le_max_right _ _
+  · exact h.trans (by rw [min_eq_right (le_of_not_ge hAR)]; exact le_max_left _ _)
 
 -- D1: exact Markov tail exponent, for s>1 and clipping threshold R>0.
 theorem first_power_tail (a R s : ℝ) (hR : 0<R) (ha : R≤a) (hs : 1<s) :
@@ -51,15 +50,15 @@ theorem physical_sqrt_defect (ξ ε y : ℝ) (hy : 0<y) (he : 0<ε) :
 
 -- E2: exact pointwise generator observation bridge, with no division by P_n.
 theorem weighted_observation_error (fn f g pn p : ℝ) (hpn : 0≤pn) (hp : 0≤p) :
-    |fn-g|*pn ≤ |fn*pn-f*p|+|f-g|*p+|g|*|pn-p| := by
-  have h1 := abs_add (fn*pn-f*p) (f*p-g*p)
-  have h2 := abs_add ((fn*pn-f*p)+(f*p-g*p)) (g*p-g*pn)
+    |fn-g| * pn ≤ |fn*pn-f*p| + |f-g| * p + |g| * |pn-p| := by
+  have h1 := abs_add_le (fn*pn-f*p) (f*p-g*p)
+  have h2 := abs_add_le ((fn*pn-f*p)+(f*p-g*p)) (g*p-g*pn)
   have heq : ((fn*pn-f*p)+(f*p-g*p))+(g*p-g*pn)=(fn-g)*pn := by ring
   rw [heq,abs_mul,abs_of_nonneg hpn] at h2
   have h3 : f*p-g*p=(f-g)*p := by ring
   have h4 : g*p-g*pn=g*(p-pn) := by ring
   rw [h3,abs_mul,abs_of_nonneg hp] at h1
-  rw [h4,abs_mul,abs_sub_comm p pn] at h2
+  rw [h3,h4,abs_mul,abs_sub_comm p pn] at h2
   linarith only [h1,h2]
 
 -- F2: the boundary estimate exponent is strictly positive in the admissible range.

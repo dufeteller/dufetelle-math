@@ -107,7 +107,9 @@ theorem full_horizon_residual
   have hr := hJ.residual_maximal_energy (hT:=hT) hB hτ
   rw [hmeasure] at hr
   have hnorm : (fun ω=>‖I ω-B ω‖^2)=ᵐ[μ](fun ω=>‖J ω-B ω‖^2) :=
-    he'.mono (fun ω hω=>by rw [hω])
+    he'.mono (fun ω hω => by
+      change ‖I ω-B ω‖^2 = ‖J ω-B ω‖^2
+      rw [hω])
   exact ⟨B,hB,hr.1.congr hnorm.symm,(integral_congr_ae hnorm).le.trans hr.2⟩
 
 -- A uniform first-power tail pays for clipping the square root of variance.
@@ -147,7 +149,7 @@ theorem signed_clip_power_bound (a R s : ℝ) (hR : 0<R) (hs : 1<s) :
 -- A tight family of approximations with a uniform L² error going to zero
 -- implies tightness, regardless of dependence between X and its approximation.
 theorem tight_of_uniform_square_approximation {ι Ω E : Type*} [MeasurableSpace Ω]
-    [MetricSpace E] [CompleteSpace E] [MeasurableSpace E] [BorelSpace E]
+    [MetricSpace E] [CompleteSpace E] [SecondCountableTopology E] [MeasurableSpace E] [BorelSpace E]
     (P : ι→ProbabilityMeasure Ω) (X : ι→Ω→E) (hX : ∀ i,Measurable (X i))
     (Y : ℕ→ι→Ω→E) (hY : ∀ n i,Measurable (Y n i))
     (hTight : ∀ n,IsTightMeasureSet (range (fun i=>(P i:Measure Ω).map (Y n i))))
@@ -173,12 +175,13 @@ theorem tight_of_uniform_square_approximation {ι Ω E : Type*} [MeasurableSpace
   have hMarkov := meas_ge_le_lintegral_div (μ:=μ) hf.aemeasurable hne hnt
   have hsub : {ω | r<dist (X i ω) (Y N i ω)}⊆{ω | ENNReal.ofReal (r^2)≤f ω} := by
     intro ω hω
-    exact ENNReal.ofReal_le_ofReal (by dsimp only [Set.mem_setOf_eq] at hω; nlinarith [dist_nonneg (x:=X i ω) (y:=Y N i ω)])
+    change r < dist (X i ω) (Y N i ω) at hω
+    exact ENNReal.ofReal_le_ofReal (by nlinarith [dist_nonneg (x:=X i ω) (y:=Y N i ω)])
   apply (measure_mono hsub).trans (hMarkov.trans ?_)
   have hlin : (∫⁻ ω,f ω ∂μ)=ENNReal.ofReal (∫ ω,(dist (X i ω) (Y N i ω))^2 ∂μ) :=
     (ofReal_integral_eq_lintegral_ofReal (hi N i) (ae_of_all _ (fun _=>sq_nonneg _))).symm
   rw [hlin]
-  apply (ENNReal.div_le_iff (Or.inl hne) (Or.inl hnt)).mpr
+  apply (ENNReal.div_le_iff hne hnt).mpr
   rw [←ENNReal.ofReal_mul hδ.le]
   exact ENNReal.ofReal_le_ofReal ((hb N i).trans hsmall)
 
