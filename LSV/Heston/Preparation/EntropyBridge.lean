@@ -75,12 +75,15 @@ theorem scalar_J_holder_admissible {Ω : Type*} [MeasurableSpace Ω] {μ : Measu
   have hd : ∀ᵐ x ∂μ, ‖q x*(H x)^k‖ ≤ (2:ℝ)^k*(q x+q x*|s x|^(2*k)) := by
     filter_upwards [hq0,hH0] with x hx hHx
     rw [Real.norm_eq_abs,abs_of_nonneg (mul_nonneg hx (Real.rpow_nonneg hHx _))]
-    have hb := mul_le_mul_of_nonneg_left (score_weight_power_bound (s x) k hk.le) hx
-    dsimp [H] at hb
-    convert hb using 1 <;> ring
+    calc
+      _ ≤ q x * ((2 : ℝ)^k * (1 + |s x|^(2*k))) :=
+        mul_le_mul_of_nonneg_left (score_weight_power_bound (s x) k hk.le) hx
+      _ = _ := by ring
+  have hp : Continuous (fun x : ℝ => (1+x^2)^k) :=
+    (continuous_const.add (continuous_id.pow 2)).rpow_const (fun _ => Or.inr hk.le)
   have hiH : Integrable (fun x=>q x*(H x)^k) μ :=
     ((hiq.add his).const_mul ((2:ℝ)^k)).mono'
-      (hq.mul (hHm.rpow_const k)).aestronglyMeasurable hd
+      (hq.mul (hp.measurable.comp hs)).aestronglyMeasurable hd
   have hbH : (∫ x,q x*(H x)^k ∂μ) ≤ (2:ℝ)^k*(1+∫ x,q x*|s x|^(2*k) ∂μ) := by
     have hb := integral_mono_ae hiH ((hiq.add his).const_mul ((2:ℝ)^k))
       (hd.mono (fun x hx=>(le_abs_self _).trans (by simpa only [Real.norm_eq_abs,Pi.add_apply] using hx)))
@@ -112,7 +115,10 @@ theorem actual_integrated_source_budget
   have he : (∫ t in s..g.T,|S.limitEntropySource L t|) =
       ∫ t in s..g.T,S.limitEntropySource L t := by
     apply intervalIntegral.integral_congr_ae_restrict
-    filter_upwards [hpos] with t ht
+    rw [uIoc_of_le hsT.le]
+    have hpos' := ae_restrict_of_ae_restrict_of_subset
+      (show Ioc s g.T ⊆ Icc s g.T from fun _ ht => ⟨ht.1.le, ht.2⟩) hpos
+    filter_upwards [hpos'] with t ht
     exact abs_of_nonneg ht.2.2.2
   rw [he]
   simp only [ClassicalSelectedFiniteDensitySequence.limitEntropySource]

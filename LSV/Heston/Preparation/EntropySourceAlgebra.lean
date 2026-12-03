@@ -31,7 +31,8 @@ theorem source_drift_factor_bound (θ y ε : ℝ) (hy : 0 < y) (he : 0 ≤ ε) :
   have h' := mul_le_mul_of_nonneg_right h (show 0 ≤ y+ε by linarith)
   calc
     _ ≤ (2*(θ^2+y^2))*(y+ε)/y^2 := div_le_div_of_nonneg_right h' (sq_nonneg y)
-    _ = _ := by field_simp [hy.ne']; <;> ring
+    _ = _ := by
+      field_simp [hy.ne'] <;> ring
 
 theorem source_correction_square_bound (ξ y ε q : ℝ) (hy : 0 < y)
     (he : 0 ≤ ε) (hq : 0 < q) (hq2 : q^2=y+ε) :
@@ -45,7 +46,7 @@ theorem source_correction_square_bound (ξ y ε q : ℝ) (hy : 0 < y)
     rw [show q^6=(q^2)^3 by ring,hq2]
     exact h3
   have h5 := mul_le_mul_of_nonneg_left h4 (sq_nonneg ξ)
-  apply (div_le_iff₀ (show 0 < 4*y by positivity)).2
+  apply (le_div_iff₀ (show 0 < 4*y by positivity)).2
   rw [div_pow, div_mul_eq_mul_div]
   apply (div_le_iff₀ (show 0 < (2*q^3)^2 by positivity)).2
   nlinarith only [h5]
@@ -57,7 +58,8 @@ theorem source_principal_square_bound (κ θ ξ y ε q : ℝ) (hξ : 0 < ξ)
   have heq : (κ*(θ-y)*q/(ξ*y))^2 =
       (κ^2/ξ^2)*((θ-y)^2*(y+ε)/y^2) := by
     calc
-      _ = κ^2*(θ-y)^2*q^2/(ξ^2*y^2) := by field_simp [hξ.ne',hy.ne']; <;> ring
+      _ = κ^2*(θ-y)^2*q^2/(ξ^2*y^2) := by
+        field_simp [hξ.ne',hy.ne'] <;> ring
       _ = _ := by rw [hq2]; field_simp [hξ.ne',hy.ne'] <;> ring
   rw [heq]
   have h := mul_le_mul_of_nonneg_left (source_drift_factor_bound θ y ε hy he)

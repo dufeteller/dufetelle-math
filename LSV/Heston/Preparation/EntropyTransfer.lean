@@ -91,7 +91,7 @@ theorem Hx_weighted_square_bound {Ω : Type*} [MeasurableSpace Ω] {μ : Measure
       (∫x,P x*(L x)^4 ∂μ)^((1:ℝ)/2) := by
   have hc : (2:ℝ).HolderConjugate 2 := Real.holderConjugate_iff.mpr ⟨by norm_num,by norm_num⟩
   have hi : Integrable (fun x=>P x*((L x)^2)^(2:ℝ)) μ := by
-    simpa only [Real.rpow_two,pow_mul] using hL4
+    simpa only [Real.rpow_two, ← pow_mul, show (2 : ℕ) * 2 = 4 by decide] using hL4
   have h := weighted_holder_integral_bound P w (fun x=>(L x)^2) 2 2 hc hP hw
     (hL.pow_const 2) hP0 hw0 (ae_of_all _ (fun _=>sq_nonneg _))
     (by simpa only [Real.rpow_two] using hw2) hi
