@@ -16,6 +16,7 @@ satisfies the coefficient assumptions.
 | Scalar diffusions and equations | [Scalar target diffusion and Fokker–Planck uniqueness](../LSV/Scalar/TargetDiffusion.lean) | [Nonconstant local variance](../Examples/VariableLocalVariance.lean) |
 | Periodic constructions | [Periodic weak existence](../LSV/Periodic/WeakExistence.lean) | [Continuous periodic law](../Examples/PeriodicCurve.lean) |
 | Coupled local stochastic volatility | [Calibrated weak existence](../LSV/MainTheorems/CalibratedWeakExistence.lean) | [Constant coefficients](../Examples/ConstantCoefficients.lean) and [sinusoidal variance](../Examples/VariableLocalVariance.lean) |
+| Heston–LSV | [Calibrated weak existence with a CIR factor](HESTON_FORMAL_SCOPE.md) | [CIR ratios and root regularity](../Examples/Heston.lean) |
 
 The scalar diffusion supplies the target marginal. The finite periodic
 construction, entropy estimates and compactness produce limiting density

@@ -4,7 +4,9 @@ From the repository root, follow the [build and verification instructions](../RE
 `./scripts/verify.sh` compiles the library and the examples, checks dependency
 revisions and the independence of the foundations, compares historical
 imports, public declaration types and axiom sets, and compares the types and
-referenced definitions of the two original G0 statements.
+referenced definitions of the two original G0 statements. It also checks the
+Heston theorem and point specialization, the stochastic equations and the
+correlation identity in [HestonAxioms.lean](HestonAxioms.lean).
 
 The script inventories dependencies and declarations, locates the catalogue
 entries in the Lean environment and checks local Markdown links. Output is

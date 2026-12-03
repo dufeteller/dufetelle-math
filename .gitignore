@@ -6,3 +6,11 @@
 __pycache__/
 *.pyc
 /verification/local/
+
+# Standalone Lean builds and editor scratch files
+*.olean
+*.olean.private
+*.olean.server
+*.ilean
+*.ilean.hash
+*.lean~

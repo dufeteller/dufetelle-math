@@ -22,7 +22,8 @@ The top-level `LSV` remains available for projects that use its broad interface.
 | Conditional expectation and calibrated flux for the model | `LSV.Calibration.ConditioningAndFlux` |
 | Scalar existence, uniqueness and density identification | `LSV.Scalar.TargetDiffusion` |
 | Periodic weak existence | `LSV.Periodic.WeakExistence` |
-| General and point-initial calibrated weak existence | `LSV.MainTheorems.CalibratedWeakExistence` |
+| General and point-initial calibrated weak existence (G0) | `LSV.MainTheorems.CalibratedWeakExistence` |
+| General and point-initial Heston–LSV | `LSV.MainTheorems.HestonCalibratedWeakExistence` |
 
 ## Migrating existing clients
 
@@ -38,6 +39,10 @@ declaration name. For the coupled existence theorem, use the entry point in
 `LSV.MainTheorems` to obtain the versions with the strict density property.
 The original declarations remain available at their historical names and paths.
 [Statement comparison and scope](G0_FORMAL_SCOPE.md)
+
+The earlier Heston paths `LSV.Heston.Steps.*` and `LSV.Heston.Preparation.*`
+remain available. The [development map](DEVELOPMENT.md) describes their new
+organization.
 
 ## Module boundaries
 
