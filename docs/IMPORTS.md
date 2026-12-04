@@ -23,6 +23,7 @@ The top-level `LSV` remains available for projects that use its broad interface.
 | Whole-space regularity of the constructed law | `LSV.Analysis.WholeSpaceRegularity` |
 | BV entropy and compactness | `LSV.Time.EntropyAndCompactness` |
 | Conditional expectation and calibrated flux for the model | `LSV.Calibration.ConditioningAndFlux` |
+| Stability, denominator regularisation and price convolution of calibrated fluxes | `LSV.Calibration.FluxEstimates` |
 | Scalar existence, uniqueness and density identification | `LSV.Scalar.TargetDiffusion` |
 | Periodic weak existence | `LSV.Periodic.WeakExistence` |
 | General and point-initial calibrated weak existence (G0) | `LSV.MainTheorems.CalibratedWeakExistence` |

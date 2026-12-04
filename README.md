@@ -24,6 +24,8 @@ local-volatility law at every time. Each theorem has a statement for a
 general joint initial law and a specialization for a deterministic
 initial state.
 
+[Quantitative estimates for calibrated fluxes](FORMALIZED_RESULTS_CATALOG.md#quantitative-estimates-for-calibrated-fluxes) cover stability, denominator regularisation and price convolution for a given density.
+
 ## Reuse a result in Lean
 
 Import the module that defines the theorem. The following example from
