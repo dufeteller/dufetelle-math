@@ -10,7 +10,7 @@ set_option maxHeartbeats 2400000
 
 namespace LSV
 
-private theorem taylor_quadratic_remainder_bound
+theorem taylor_quadratic_remainder_bound
     (f : ℝ → ℝ) (hf : ContDiff ℝ 3 f) {R C : ℝ}
     (hb : ∀ x ∈ Icc (-R) R, |iteratedDeriv 3 f x| ≤ C)
     {x y : ℝ} (hx : x ∈ Icc (-R) R) (hy : y ∈ Icc (-R) R) :

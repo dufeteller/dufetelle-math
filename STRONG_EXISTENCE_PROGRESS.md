@@ -7,10 +7,12 @@ chapitre 15 validé dans le commit `0bbdf57`, issu de
 au moment de la récupération. Lean `4.34.0` et Mathlib
 `5ed2965256430c3649e86755f9576b54eca72435` restent épinglés.
 
-La cible `LSV.StrongExistence` rassemble les résultats du chapitre.
-Le lemme 15.3 déduit les estimations de fermeture Sobolev des
-identités faibles et des budgets de fibre. L'instanciation complète dans les deux classes de la proposition 15.5
-reste à établir.
+La reprise part de `5cccda5`. La cible `LSV.StrongExistence`
+rassemble les résultats du chapitre. Le lemme 15.3 est instancié
+pour les deux familles de la proposition 15.5 sur les densités et
+sous-suites de l’existence faible sélectionnée. L’unicité
+trajectorielle générale du facteur scalaire reste le verrou de
+la proposition 15.5.
 
 ## Résultats intégrés
 
@@ -77,11 +79,11 @@ facteur scalaire, puis se rejoignent dans la réalisation de 15.4.
 | --- | --- | --- |
 | Loi faible sélectionnée | `calibrated_weak_existence` et le même `OriginalSDEPathLaw`, avec la loi initiale (11.8). | `positive_factor_calibrated_weak_existence_core` et le même `PositiveFactorWeakSolution`, avec la loi de (14.7) ou un point positif et le seuil $\nu>\max(1,\gamma+\omega)$. |
 | Intégrales pour 15.4 | `OriginalSDEPathLaw.exists_specified_factor_first` donne les équations de prix exponentiel et de facteur sur le même espace canonique. | `PositiveFactorWeakSolution.exists_specified_factor_first` donne les deux intégrales de prix après rotation en gardant la loi physique et le conducteur du facteur. |
-| Marginales approchées pour 15.3 | Les noyaux ayant les budgets H1 communs ont un minorant uniforme par `scalarSignedParametrix_family_compact_lower`. `scalar_kernel_mixtures_uniform_compact_lower` fournit le minorant uniforme du mélange sur une queue dès que les lois initiales convergent étroitement. `centeredDensity_price_marginal` identifie la marginale de la densité jointe réellement sélectionnée sur la cellule physique au même $q_n$ périodique. Il reste à identifier ce $q_n$ au projeté du mélange relevé. | `PositiveInput.selected_price_marginals_local_bounds` donne le minorant uniforme aux **approximations extérieures**. Elles ont exactement la même marginale scalaire, par `PositiveInput.selected_common_scalar_marginal`. Pour les niveaux intérieurs, `centeredDensity_price_marginal` identifie leur marginale au $q_{n,k}$ périodique de la construction. Le minorant commun à la queue intérieure reste à établir. |
-| Moments et sous-suite de 15.3 | `exists_conditional_moment_ae_subsequence` donne la convergence du vrai quotient le long d'un raffinement de l'extraction. `periodicEntropyFamily_inverse_variance_timewise` fournit le budget inverse. `conditional_price_source_squared_le` et `conditional_price_source_lintegral_le` donnent le contrôle de (15.9) à partir des deux moments primitifs. | `selected_inverse_variance_timewise` fournit le budget pour $\beta\gamma<\nu$. `selected_inverse_fibre_timewise` le transmet au budget conditionnel pondéré. `exists_selected_conditional_moment_subsequence` identifie la limite presque partout au moment normalisé de la même loi. Le facteur déterministe `exp (F.c0 t)` relie ce moment au moment original et s'annule dans le quotient de prix. |
-| Dérivée et énergie de 15.3 | Relier la dérivée faible locale, le score centré, le budget (15.9) et le minorant des marginales au même raffinement. Les lemmes `conditional_moment_sobolev_of_local_fibre_bounds` et `mixed_inverse_root_closure_of_weak_moments` effectuent alors la fermeture. | Faire coïncider la dérivée faible et le budget centré avec le minorant et les moments primitifs sur une seule diagonale intérieure/extérieure. `periodic_energy_tail` et `actual_centered_price_score_energy` sont les entrées disponibles sur ces queues. Le profil de variance est indépendant du prix et le terme (15.9) vaut zéro. |
-| Unicité scalaire du facteur | Les bornes locales en $L^4_tL^4_y$, l'ellipticité, le représentant spatial lipschitzien et la borne de $1+y^2$ sont dans `RealFactorZhangBounds.lean`. L’unicité des marginales globalement elliptiques est certifiée sous dérive borélienne bornée. L’identité stochastique du maximum et la localisation restent à démontrer. | `PositiveInput.local_scalar_factor_bounds` dérive de (P1)–(P2) les bornes, l’ellipticité et le contrôle lipschitzien de la diffusion sur les compacts de $(0,\infty)$. La preuve scalaire commune doit s'appliquer après localisation. Les inégalités de Lyapunov positives déjà prouvées et la positivité du témoin sélectionné fournissent les contrôles de bord. |
-| Réalisation de 15.4, commune aux deux profils | Même construction. | `SpecifiedCanonicalFactorFirstWeakLaw.realization_on_open_factor` prend un domaine factoriel ouvert, l'unicité scalaire dans ce domaine et les estimations de prix pour la loi prescrite. `exists_open_factor_localizers`, `ae_eq_of_local_factor_sobolev` et `factorFirstPricePrefactor_open_factor_bounds` fournissent la localisation, la comparaison et le passage des hypothèses spatiales. La reconstruction est conditionnelle à l'unicité scalaire et à (15.10). |
+| Marginales approchées pour 15.3 | `scalarClassicalDensity_centered_strip_lower` combine le budget du score scalaire et la convergence uniforme des intégrales contre un nombre fini de tests continus. `periodicEntropyFamily_marginal_lower_of_scalar` identifie le minorant à la marginale de la densité jointe recentrée réellement sélectionnée. | `periodicScalarPriceDensity_common` identifie les données scalaires périodiques entre les troncatures extérieures. `periodic_price_marginal_uniform_tail` donne un minorant commun à la queue intérieure pour tous ces indices. |
+| Moments et sous-suite de 15.3 | `exists_conditional_moment_strip_extraction` conserve le minorant, le moment inverse et la dissipation sur le même raffinement où le vrai quotient converge vers le moment de la loi sélectionnée. | `exists_periodic_conditional_moment_diagonal` combine les deux étages avec les mêmes budgets et la convergence du vrai quotient normalisé. Les troncatures concernent le facteur et préservent la marginale initiale de prix. |
+| Dérivée et énergie de 15.3 | `conditional_moment_reciprocal_strip_sobolev` donne les sections absolument continues et les deux estimations de (15.10). La preuve applique (15.9) à ces mêmes densités via `reciprocalPriceSourceFibre_periodic_budget` et les moments primitifs de (13.47). | `normalized_moment_reciprocal_strip_sobolev` donne les mêmes conclusions pour tout $\beta>1$ tel que $\beta\gamma<\nu$. `periodic_variance_interior_partialX_zero` annule le terme (15.9) sur l’intervalle de test dès que la cellule est assez grande. Le moment normalisé est celui qui intervient dans le quotient de prix. |
+| Unicité scalaire du facteur | Les bornes locales en $L^4_tL^4_y$, l'ellipticité, le représentant spatial lipschitzien et la borne de $1+y^2$ sont dans `RealFactorZhangBounds.lean`. L’unicité des marginales globalement elliptiques est certifiée sous dérive borélienne bornée. L’identité d’Itô en espérance est certifiée pour la paire localisée, avec le crochet croisé exact. L’unicité locale pour les équations d’origine reste ouverte. | `PositiveInput.local_scalar_factor_bounds` dérive de (P1)–(P2) les bornes, l’ellipticité et le contrôle lipschitzien de la diffusion sur les compacts de $(0,\infty)$. La preuve scalaire commune doit s'appliquer après localisation. Les inégalités de Lyapunov positives déjà prouvées et la positivité du témoin sélectionné fournissent les contrôles de bord. |
+| Réalisation de 15.4, commune aux deux profils | Même construction. | `SpecifiedCanonicalFactorFirstWeakLaw.realization_on_open_factor` prend un domaine factoriel ouvert, l'unicité scalaire dans ce domaine et les estimations de prix pour la loi prescrite. `exists_open_factor_localizers`, `ae_eq_of_local_factor_sobolev` et `factorFirstPricePrefactor_open_factor_bounds` fournissent la localisation, la comparaison et le passage des hypothèses spatiales. Le raccord des deux moments sélectionnés au contrôle (15.10) est certifié. La reconstruction demeure conditionnelle à l’unicité scalaire et aux bornes locales du préfacteur. |
 
 ### Lemme 15.3 et temps initial
 
@@ -96,21 +98,16 @@ $$
 \int_s^t \left(\int_J |D(u,x)|^p\,dx\right)^{2/p}du < \infty.
 $$
 
-Le chemin le plus court consiste à choisir, pour chaque indice
-extérieur, un indice intérieur dans les queues communes de dissipation
-et de moments, avec une erreur en $L^1$ tendant vers zéro pour la
-densité et le flux de variance. Une fois le minorant uniforme établi
-sur ces mêmes indices, la fermeture s’applique directement à la
-diagonale. Les lemmes déjà certifiés évitent alors une seconde
-fermeture de l’énergie centrée au niveau extérieur. En particulier, pour
-chaque bande $[\delta,T]$ et chaque intervalle intérieur $J$, un
-minorant strictement positif doit tenir uniformément pour les
-marginales approchées utilisées. Dans le profil positif, le contrôle
-extérieur du moment inverse et celui du quotient limite sont
-disponibles. L'estimation qui demeure est le budget centré extérieur
-$\sup_n\int_\delta^T\int_J q_nD_{x,n}\,dx\,du$ avec l'identité faible
-de $M_n$ pour ces mêmes densités. La preuve réelle requiert en plus
-le contrôle du terme source pondéré avec les moments de (13.47).
+Cette fermeture est établie sur $(\delta,T]$ pour tout $\delta>0$
+et se restreint à chaque $(s,t]$ avec $0<s<t\le T$. Les
+représentants et leur dérivée sont conjointement boréliens et les
+sections sont absolument continues presque partout en temps.
+Le minorant porte sur la queue des densités approchées utilisées
+dans la preuve, tandis que le budget de dissipation et la convergence
+du moment portent sur les mêmes indices. Pour le profil positif,
+le changement de coordonnées préserve le moment normalisé calculé
+avec la densité sélectionnée. La normalisation déterministe s’annule
+dans le coefficient du prix.
 
 Une Dirac initiale peut rendre la marginale singulière en $t=0$.
 La comparaison s'applique d'abord entre deux temps positifs, puis
@@ -151,14 +148,29 @@ aucune dérivée spatiale de la dérive.
    dérive borélienne. `scalar_maximum_weak_equation_of_smooth_tests`
    déduit l’équation faible du maximum des identités d’Itô en
    espérance pour les tests lissés. `scalar_paths_ae_eq_of_maximum_forward_equation`
-   déduit alors l’égalité presque sûre des chemins. Il reste à obtenir l’identité du générateur
-   **avant** le passage à la limite, par Itô sur la paire conduite
-   par le même brownien, avec le crochet croisé, ou par une
-   construction équivalente de l’équation d’Itô du maximum.
-3. Il faut relocaliser la preuve scalaire aux équations originales.
-   Le même arrêt doit être appliqué au couple. La localisation doit
-   passer par le problème de martingale arrêté ou par un
-   prolongement justifié des solutions tronquées.
+   déduit alors l’égalité presque sûre des chemins.
+   `smoothScalarMaximum_expected_ito_bounded_pair` certifie Itô
+   en espérance pour les tests du maximum lissé, avec le
+   compensateur croisé. `scalarMaximum_expected_ito_bounded_pair`
+   passe au maximum. `local_scalar_pair_compensator_at_common_stop`
+   dérive le produit des amplitudes arrêtées à partir des intégrales
+   locales contre le même brownien. `scalar_maximum_expected_ito_common_stop`
+   identifie le générateur du maximum avant l’arrêt commun.
+3. `scalar_paths_ae_eq_of_stopped_maximum_tests` certifie l’égalité des
+   chemins pour des coefficients globalement bornés et elliptiques
+   dès que les deux équations marginales et les identités arrêtées
+   sur une suite exhaustive sont disponibles.
+   `exists_localized_scalar_factor_coefficients` certifie le
+   prolongement des coefficients par clampage sur un intervalle
+   compact, y compris pour un ensemble borélien de temps admissibles.
+   Il reste à raccorder systématiquement les certificats des
+   intégrales locales aux données de la paire arrêtée, puis à
+   prouver l’unicité de la dynamique bornée jusqu’à la sortie du
+   compact. Une voie consiste à construire un noyau borélien de
+   reprise pour le problème de martingale tronqué et à prolonger
+   après l’arrêt commun. Une autre consiste à établir directement
+   l’unicité pour le problème arrêté. L’égalité des marginales aux
+   temps déterministes ne suffit pas pour l’arrêt commun.
    `HasScalarWeakEquationWithDrift.occupation_absolutelyContinuous`
    et `congr_of_occupation_absolutelyContinuous` justifient le
    changement de représentants de coefficients pour les courbes du
@@ -197,16 +209,23 @@ La compilation ciblée inclut `LSV.StrongExistence`,
 `LSV.MainTheorems.HestonCalibratedWeakExistence` sur les versions épinglées.
 Le fichier [Chapter15Axioms.lean](verification/Chapter15Axioms.lean),
 exécutable avec `lake env lean verification/Chapter15Axioms.lean`,
-audite les 187 déclarations du jalon historique et 117 déclarations
-supplémentaires. Les seuls axiomes affichés sont `propext`,
+audite 345 déclarations, dont les 187 du jalon historique et 41
+ajoutées depuis `5cccda5`. Les seuls axiomes affichés sont `propext`,
 `Classical.choice` et `Quot.sound`.
 
-Les deux entrées encore requises par la réalisation générique sont
-`huniq : ScalarFactorPathwiseUniqueIn …` et
-`hSob : PriceInverseRootLocalSobolev …`, pour les coefficients et
-le moment de chaque loi faible sélectionnée. L’unicité des marginales
-du facteur est certifiée, ainsi que l’implication de ses identités
-d’Itô lissées vers l’égalité presque sûre des chemins. Le raccord de
-ces identités avec les intégrales de la paire, la localisation et
-l’instanciation complète du lemme 15.3 restent ouverts. La proposition
-15.5 n’est pas encore certifiée.
+Le contrôle `PriceInverseRootLocalSobolev` de la réalisation
+générique est certifié pour le moment de chaque loi sélectionnée.
+`price_inverse_root_local_sobolev` utilise le minorant des
+approximations pour la fermeture et la majoration de la marginale
+limite pour la comparaison réelle.
+`exists_normalized_price_inverse_root_local_sobolev` donne un
+exposant strictement supérieur à un et une densité qui représente
+la marginale de prix de la même loi physique dans le profil positif.
+
+La première entrée scalaire à décharger pour la proposition 15.5 est
+`huniq : ScalarFactorPathwiseUniqueIn …` pour les coefficients du
+profil réel ou positif. L’identité d’Itô du maximum et le passage
+des arrêts aux équations à coefficients globalement bornés sont
+certifiés avec les entrées précisées ci-dessus. L’unicité locale
+pour les coefficients d’origine et la proposition 15.5 restent
+ouvertes.
