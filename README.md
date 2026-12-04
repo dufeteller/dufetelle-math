@@ -10,7 +10,7 @@ calibration for local stochastic volatility (LSV) models.
 | --- | --- |
 | Understand the LSV theorems | [Models, hypotheses and conclusions](#lsv-theorems) |
 | Use a result in my own Lean proof | [A minimal Lean example](#reuse-a-result-in-lean) and the [import guide](docs/IMPORTS.md) |
-| Follow the proof of calibrated weak existence | [Proof routes for G0 and Heston](#follow-the-proofs) |
+| Follow the proof of calibrated weak existence | [Proof routes for the LSV models](#follow-the-proofs) |
 
 ## LSV theorems
 
@@ -18,13 +18,15 @@ calibration for local stochastic volatility (LSV) models.
 | --- | --- | --- |
 | G0, with a real-valued factor | Calibrated weak existence, a strictly positive log-price density for positive times, and Sobolev regularity of occupation density roots for $1<r<2$ | [G0 assumptions and conclusions](docs/G0_FORMAL_SCOPE.md) |
 | Heston–LSV, with a positive CIR factor | Calibrated weak existence for the strict Feller ratio $\nu>1$, and Sobolev regularity of occupation density roots for $1<r<2\nu/(1+\nu)$ | [Heston assumptions and conclusions](docs/HESTON_FORMAL_SCOPE.md) |
+| Positive factors under (P1)–(P4) | Calibrated weak existence with state-dependent correlation and Sobolev regularity of occupation density roots for $1<r<2\nu/(\nu+g_*)$, where $g_*=\max(1,\gamma+\omega)$ | [Positive-factor assumptions and conclusions](docs/POSITIVE_FACTOR_FORMAL_SCOPE.md) |
 
 Exact calibration means that the log-price law equals the scalar
-local-volatility law at every time. Each theorem has a statement for a
-general joint initial law and a specialization for a deterministic
-initial state.
+local-volatility law at every time. The three branches accept joint initial
+laws. G0 and Heston also expose dedicated deterministic-initial-state
+theorems. The general positive-factor branch uses the initial moment
+assumptions of §14.1.1.
 
-[Quantitative estimates for calibrated fluxes](FORMALIZED_RESULTS_CATALOG.md#quantitative-estimates-for-calibrated-fluxes) cover stability, denominator regularisation and price convolution for a given density.
+[Quantitative estimates for calibrated fluxes](FORMALIZED_RESULTS_CATALOG.md#quantitative-estimates-for-calibrated-fluxes) cover stability, denominator regularisation and price convolution under the hypotheses of §16.1.
 
 ## Reuse a result in Lean
 
@@ -57,6 +59,10 @@ includes the estimates needed for the square-root factor. Start with the
 [constant-coefficient example](Examples/ConstantCoefficients.lean#L91)
 for a G0 application or the [Heston example](Examples/Heston.lean#L38)
 for an explicit regularity exponent.
+
+The [positive-factor proof route](docs/POSITIVE_FACTOR_FORMAL_SCOPE.md#proof-structure)
+relates (M1)–(M5) to the construction of the physical generator on a single
+limiting law.
 
 The [reading guide](docs/README.md) connects related results and examples.
 The [development guide](docs/DEVELOPMENT.md) explains the module structure

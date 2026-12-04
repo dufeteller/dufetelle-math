@@ -2,6 +2,10 @@ import LSV.MainTheorems.HestonCalibratedWeakExistence
 import LSV.Heston.CIR.DefectWithoutInitialInverse
 
 #print axioms LSV.Heston.heston_calibrated_weak_existence
+#print axioms LSV.Heston.CIRParameters.positiveInput
+#print axioms LSV.Heston.CIRParameters.positiveInitialData
+#print axioms LSV.Heston.heston_solution_of_positive_factor
+#print axioms LSV.Heston.hestonSobolevRegularity_iff_positive
 #print axioms LSV.Heston.heston_calibrated_weak_existence_point
 #print axioms LSV.Heston.HestonWeakSolution.original_equations
 #print axioms LSV.Heston.HestonWeakSolution.correlation_linear

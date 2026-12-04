@@ -31,6 +31,7 @@ The top-level `LSV` remains available for projects that use its broad interface.
 | Vanishing CIR log-coefficient defect with positive initial factor | `LSV.Heston.CIR.DefectWithoutInitialInverse` |
 | Heston approximation path tightness from one inverse moment | `LSV.Heston.Limits.PathTightness` |
 | General and point-initial Heston–LSV | `LSV.MainTheorems.HestonCalibratedWeakExistence` |
+| Positive factors under (P1)–(P4) | `LSV.MainTheorems.PositiveFactorCalibratedWeakExistence` |
 
 ## Migrating existing clients
 

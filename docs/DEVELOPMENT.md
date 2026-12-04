@@ -17,11 +17,22 @@ The Heston development is organized by mathematical role.
 The verified helpers retain their original declaration names. Historical
 `LSV.Heston.Steps.*` and `LSV.Heston.Preparation.*` modules forward to their
 current locations. The public Heston statements are in
-[MainTheorems](../LSV/MainTheorems/HestonCalibratedWeakExistence.lean).
+[MainTheorems](../LSV/MainTheorems/HestonCalibratedWeakExistence.lean). Their proof
+uses the common positive-factor construction through
+[PositiveFactorSpecialization](../LSV/Heston/Model/PositiveFactorSpecialization.lean).
+The [factor generator](../LSV/Analysis/PhysicalFactorGenerator.lean) is shared
+by the CIR and general generator comparisons.
 The [constant horizon carrier](../LSV/Heston/Experimental/ConstantHorizon.lean)
 is an optional experimental module outside the Heston theorem's import
 closure. Work on uniqueness and strong existence for the coupled equation
 remains separate from the verified weak-existence statements.
+
+The positive-factor development uses the same theorem entry-point convention.
+[MainTheorems](../LSV/MainTheorems/PositiveFactorCalibratedWeakExistence.lean)
+constructs the witness. [Model/WeakSolution](../LSV/PositiveFactor/Model/WeakSolution.lean)
+defines the solution and exposes the stochastic equations with their original
+coefficients. The [proof route](POSITIVE_FACTOR_FORMAL_SCOPE.md#proof-structure)
+locates the approximation, entropy and limit modules.
 
 The build and audit tools are in [scripts](../scripts) and
 [verification](../verification/README.md). Historical reference data is in

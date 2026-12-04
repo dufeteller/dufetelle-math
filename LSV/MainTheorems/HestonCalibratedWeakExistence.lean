@@ -1,5 +1,4 @@
-import LSV.Heston.Model.WeakSolution
-import LSV.Heston.Model.SobolevRegularity
+import LSV.Heston.Model.PositiveFactorSpecialization
 
 /-! Exact weak Heston–LSV calibration and global positive-time Sobolev regularity. -/
 
@@ -23,8 +22,13 @@ theorem heston_calibrated_weak_existence
     (hinverse : ∀ p : ℝ, 0 < p → p < P.nu →
       Integrable (fun z : ℝ×ℝ => z.2^(-p)) (μ : Measure (ℝ×ℝ))) :
     ∃ S : HestonWeakSolution A P μ, HestonSobolevRegularity A.T P.nu S.analytic.pPhysical := by
-  obtain ⟨W⟩ := heston_core_witness A P μ hpos hprice hpositive hinverse
-  exact ⟨W.solution,physical_root_regularity W hpositive hinverse⟩
+  let I := P.positiveInitialData μ hpos hprice hpositive hinverse
+  obtain ⟨S, hSobolev⟩ := LSV.PositiveFactor.positive_factor_calibrated_weak_existence_core
+    A P.positiveParameters (P.positiveInput A) μ I
+  obtain ⟨H, _, hDensity⟩ := heston_solution_of_positive_factor S
+  refine ⟨H, ?_⟩
+  rw [hDensity, hestonSobolevRegularity_iff_positive]
+  simpa only [P.positiveParameters_nu, P.positiveParameters_gstar] using hSobolev
 
 /-- The special case of a point initial law requires only positivity of
 the initial variance. -/

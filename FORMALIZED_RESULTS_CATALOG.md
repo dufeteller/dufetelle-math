@@ -1,11 +1,12 @@
 # Catalogue of formalized results beyond the LSV existence theorem
 
 The original catalogue groups **55 families** of mathematical results, represented by
-**72 Lean statements** with individual kernel axiom checks. The two
+**72 Lean statements** with individual kernel axiom checks. The calibrated
 existence theorems have separate mathematical guides.
-[G0](docs/G0_FORMAL_SCOPE.md) · [Heston–LSV](docs/HESTON_FORMAL_SCOPE.md)
+[G0](docs/G0_FORMAL_SCOPE.md) · [Heston–LSV](docs/HESTON_FORMAL_SCOPE.md) ·
+[Positive factors](docs/POSITIVE_FACTOR_FORMAL_SCOPE.md)
 
-The quantitative flux estimates from the companion book are listed [below](#quantitative-estimates-for-calibrated-fluxes).
+The [quantitative flux estimates](#quantitative-estimates-for-calibrated-fluxes) cover §16.1 of the companion book.
 
 Each entry gives a mathematical statement, a displayed LaTeX formula, its scope
 and limitations, and links to the exact Lean declarations. The formulas are
@@ -549,25 +550,25 @@ The [conditional-expectation theorem](Foundations/MeasureTheory/CompletedFibreCo
 Import `LSV.Calibration.FluxEstimates`. The results below formalize §16.1 of
 [*Local Stochastic Volatility*](https://doi.org/10.5281/zenodo.23647895).
 
-For a density $p$ and a positive variance $v$, write $q=int p,dy$,
-$A=int vp,dy$, $M=A/q$ on fibres of positive mass, and $F=vp/M$.
+For a density $p$ and a positive variance $v$, write $q=\int p\,dy$,
+$A=\int vp\,dy$, $M=A/q$ on fibres of positive mass, and $F=vp/M$.
 The completed moment is one on null marginal fibres, where $F=0$ almost
-everywhere. Set $H=sqrt{Fp}$ and $B_eta(p)=int v^{-eta}p$.
+everywhere. Set $H=\sqrt{Fp}$ and $B_\beta(p)=\int v^{-\beta}p$.
 
 ### Stability under density and variance perturbations
 
 Suppose $A_1,A_2$ are finite on the corresponding positive-mass fibres,
-$eta>0$, $B_eta(p_1)<infty$ and $d=|v_1p_1-v_2p_2|_1<infty$. Then
+$\beta>0$, $B_\beta(p_1)<\infty$ and $d=|v_1p_1-v_2p_2|_1<\infty$. Then
 
 $$
-|F_1-F_2|_1le |q_1-q_2|_1+
-2B_eta(p_1)^{1/(1+eta)}d^{eta/(1+eta)}.
+|F_1-F_2|_1\le |q_1-q_2|_1+
+2B_\beta(p_1)^{1/(1+\beta)}d^{\beta/(1+\beta)}.
 $$
 
 The individual numerators may have infinite global mass. A common variance
 and a finite moment of order $r>1$ give the density-error exponent
-$eta(r-1)/(r(1+eta))$. The mixed-flux estimate on a time interval $(delta,T)$
-has the factor $sqrt{T-delta}$ when both densities have unit mass almost
+$\beta(r-1)/(r(1+\beta))$. The mixed-flux estimate on a time interval $(\delta,T)$
+has the factor $\sqrt{T-\delta}$ when both densities have unit mass almost
 everywhere in time.
 
 - [Stability for almost-everywhere representatives](LSV/Calibration/FluxEstimates/FluxRepresentatives.lean)
@@ -576,21 +577,21 @@ everywhere in time.
 
 ### Denominator regularisation at fixed density
 
-For $arepsilon>0$, set $F_arepsilon=vp/(M+arepsilon)$ and
-$H_arepsilon=sqrt{F_arepsilon p}$. The exact marginal loss and its norm are
+For $\varepsilon>0$, set $F_\varepsilon=vp/(M+\varepsilon)$ and
+$H_\varepsilon=\sqrt{F_\varepsilon p}$. The exact marginal loss and its norm are
 
 $$
-int F_arepsilon,dy=qrac{M}{M+arepsilon},
+\int F_\varepsilon\,dy=q\frac{M}{M+\varepsilon},
 qquad
-|F-F_arepsilon|_1=int qrac{arepsilon}{M+arepsilon}
-le arepsilon^s B_s(p),qquad 0<sle1.
+|F-F_\varepsilon|_1=\int q\frac{\varepsilon}{M+\varepsilon}
+\le \varepsilon^s B_s(p),qquad 0<s\le1.
 $$
 
 The inverse moment on the right may be infinite. At a fixed density, the
 common factor under the two square roots gives the stronger bound
 
 $$
-|H-H_arepsilon|_1 le (arepsilon/2)^s B_s(p).
+|H-H_\varepsilon|_1 \le (\varepsilon/2)^s B_s(p).
 $$
 
 The combined perturbation estimates account for changes in density or variance
@@ -603,16 +604,16 @@ given densities.
 
 ### Price convolution
 
-On $J=(delta,T)$ assume $v=v(t,y)$ and that the joint weak derivatives
-$D_p=partial_xp$ and $D_w=partial_x(vp)$ lie in $L^1(J	imesmathbb R^2)$.
-For a nonnegative kernel $K$ with unit mass and $m_1=int |z|K(z),dz<infty$,
-write $K_h(z)=K(z/h)/h$ for $h>0$ and $p_h=K_h*_x p$. For $eta>0$ and
-finite $B_eta(p)$, the calibrated flux difference is integrable and
+On $J=(\delta,T)$ assume $v=v(t,y)$ and that the joint weak derivatives
+$D_p=\partial_xp$ and $D_w=\partial_x(vp)$ lie in $L^1(J\times\mathbb R^2)$.
+For a nonnegative kernel $K$ with unit mass and $m_1=\int |z|K(z)\,dz<\infty$,
+write $K_h(z)=K(z/h)/h$ for $h>0$ and $p_h=K_h*_x p$. For $\beta>0$ and
+finite $B_\beta(p)$, the calibrated flux difference is integrable and
 
 $$
-|F[p_h]-F[p]|_1le
-hm_1|D_p|_1+
-2 B_eta(p)^{1/(1+eta)}(hm_1|D_w|_1)^{eta/(1+eta)}.
+|F[p_h]-F[p]|_1\le
+h m_1|D_p|_1+
+2 B_\beta(p)^{1/(1+\beta)}(h m_1|D_w|_1)^{\beta/(1+\beta)}.
 $$
 
 The proof derives the fibre identities from the joint weak derivatives,

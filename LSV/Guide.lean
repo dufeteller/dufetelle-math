@@ -6,6 +6,12 @@ cover general and deterministic initial laws under the G0 coefficient
 hypotheses. The asserted density positivity, calibration and drivers refer to
 the same constructed law.
 
+The [Heston theorem](LSV/MainTheorems/HestonCalibratedWeakExistence.html)
+treats a CIR factor. The [positive-factor theorem](LSV/MainTheorems/PositiveFactorCalibratedWeakExistence.html)
+treats the coefficients of (P1)–(P4), including state-dependent correlation.
+Its [solution interface](LSV/PositiveFactor/Model/WeakSolution.html) gives the
+stochastic equations in physical coordinates.
+
 ## Mathematical entry points
 
 - [Analysis](Foundations/Analysis.html) groups time comparison, entropy and weak calculus.
