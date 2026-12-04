@@ -1,10 +1,18 @@
+import Foundations.Analysis.BVEndpointTraces
 import Foundations.Analysis.BVEntropyEnergyEntry
 import Foundations.Analysis.CompactFiniteApproximation
-import Foundations.Analysis.BVEndpointTraces
+import Foundations.Analysis.InverseSquareRootSections
+import Foundations.Analysis.MaximalPrimitiveSlope
+import Foundations.Analysis.MixedSobolevPrimitiveClosure
 import Foundations.Analysis.QuadraticDissipation
 import Foundations.Analysis.RiccatiComparison
+import Foundations.Analysis.SectionSobolevAmplitude
+import Foundations.Analysis.SectionSobolevEnergy
+import Foundations.Analysis.SectionSobolevModulus
+import Foundations.Analysis.SmoothAbsoluteComparison
 import Foundations.Analysis.TaylorTranslationL1
 import Foundations.Analysis.VolterraComparison
+import Foundations.Analysis.WeakDerivativeSections
 import Foundations.Analysis.WeakInverseQuotient
 import Foundations.Analysis.WeakMarginalDerivative
 

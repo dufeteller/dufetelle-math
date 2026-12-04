@@ -10,7 +10,10 @@ import Foundations.MeasureTheory.EntropyVitali
 import Foundations.MeasureTheory.GlobalEntropyConvergence
 import Foundations.MeasureTheory.LpDuality.Representation
 import Foundations.MeasureTheory.MeanSquare
+import Foundations.MeasureTheory.MixedEnergyLowerBound
+import Foundations.MeasureTheory.LocalBallMaximal
 import Foundations.MeasureTheory.NormalizedRatioMoments
+import Foundations.MeasureTheory.ParametricPrimitive
 import Foundations.MeasureTheory.UnboundedMixedDensityConvergence
 import Foundations.MeasureTheory.WeightedProducts
 
