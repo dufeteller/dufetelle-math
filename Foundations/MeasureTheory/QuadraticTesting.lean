@@ -1,3 +1,4 @@
+import Mathlib.Analysis.InnerProductSpace.Basic
 import Foundations.MeasureTheory.L1Testing
 
 /-! Strong L¹ stability of a quadratic testing form. -/
