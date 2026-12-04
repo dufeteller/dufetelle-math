@@ -86,7 +86,7 @@ private theorem clip_error_tendsto (s B : ℝ) (hs : 1 < s) :
 
 /-- Variance clipping uses finite energy of the original integral and bounds
 its maximal residual on the original probability space. -/
-private theorem diffusion_paths_tight
+theorem diffusion_paths_tight
     (d : OriginalLSVCoefficientValues) (hT : 0 < d.T)
     {Ω : Type*} [MeasurableSpace Ω]
     (Q : ℕ → ProbabilityMeasure Ω)
@@ -236,7 +236,8 @@ private theorem primitive_paths_tight (T : ℝ) (hT : 0 < T)
   refine exists_congr (fun n => ?_)
   rw [ProbabilityMeasure.toMeasure_map]
 
-private theorem drift_paths_tight (T : ℝ) (hT : 0 < T)
+/-- An integrable drift power above one gives tightness of its path primitives. -/
+theorem drift_paths_tight (T : ℝ) (hT : 0 < T)
     (Q : ℕ → ProbabilityMeasure (Path T)) (F : ℕ → ℝ × (ℝ × ℝ) → ℝ)
     (hF : ∀ n, Measurable (F n)) (s B : ℝ) (hs : 1 < s)
     (hp : ∀ n,

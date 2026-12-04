@@ -2,10 +2,10 @@
 
 ## Choose a reading path
 
-- **Read the mathematical statements.** The G0 and Heston guides give
-  the models, the hypotheses on their initial laws and the conclusions
-  proved in Lean. Each includes a route through its proof.
-  [G0](G0_FORMAL_SCOPE.md) · [Heston–LSV](HESTON_FORMAL_SCOPE.md)
+- **Read the mathematical statements.** Each guide gives the coefficient and
+  initial-law assumptions, the conclusions proved in Lean and the proof route.
+  [G0](G0_FORMAL_SCOPE.md) · [Heston–LSV](HESTON_FORMAL_SCOPE.md) ·
+  [Positive factors](POSITIVE_FACTOR_FORMAL_SCOPE.md)
 - **Reuse a theorem.** Start with the minimal example and the selected
   results table. The import guide gives the module to use.
   [Minimal Lean example](../README.md#reuse-a-result-in-lean) ·

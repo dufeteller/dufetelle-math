@@ -1,9 +1,12 @@
 # Catalogue of formalized results beyond the LSV existence theorem
 
-This catalogue groups **55 families** of mathematical results, represented by
-**72 Lean statements** with individual kernel axiom checks. The two
+The original catalogue groups **55 families** of mathematical results, represented by
+**72 Lean statements** with individual kernel axiom checks. The calibrated
 existence theorems have separate mathematical guides.
-[G0](docs/G0_FORMAL_SCOPE.md) · [Heston–LSV](docs/HESTON_FORMAL_SCOPE.md)
+[G0](docs/G0_FORMAL_SCOPE.md) · [Heston–LSV](docs/HESTON_FORMAL_SCOPE.md) ·
+[Positive factors](docs/POSITIVE_FACTOR_FORMAL_SCOPE.md)
+
+The [quantitative flux estimates](#quantitative-estimates-for-calibrated-fluxes) cover §16.1 of the companion book.
 
 Each entry gives a mathematical statement, a displayed LaTeX formula, its scope
 and limitations, and links to the exact Lean declarations. The formulas are
@@ -45,6 +48,7 @@ These entry points include companion results from the same development.
 - [Analysis and weak differentiation](#analysis-and-weak-differentiation)
 - [Time, BV and compactness](#time-bv-and-compactness)
 - [Conditioning and fluxes](#conditioning-and-fluxes)
+- [Quantitative estimates for calibrated fluxes](#quantitative-estimates-for-calibrated-fluxes)
 - [Scalar diffusions and PDEs](#scalar-diffusions-and-pdes)
 - [LSV constructions and entropy](#lsv-constructions-and-entropy)
 - [Probability and stochastic calculus](#probability-and-stochastic-calculus)
@@ -540,6 +544,88 @@ The [conditional-expectation theorem](Foundations/MeasureTheory/CompletedFibreCo
 
 - `LSV.Calibration.completedConditionalMoment_measurable` — [Foundations/MeasureTheory/BorelCompletedCalibration.lean:34](Foundations/MeasureTheory/BorelCompletedCalibration.lean#L34).
 - `LSV.Calibration.completedConditionalMoment_calibration` — [Foundations/MeasureTheory/BorelCompletedCalibration.lean:91](Foundations/MeasureTheory/BorelCompletedCalibration.lean#L91).
+
+## Quantitative estimates for calibrated fluxes
+
+Import `LSV.Calibration.FluxEstimates`. The results below formalize §16.1 of
+[*Local Stochastic Volatility*](https://doi.org/10.5281/zenodo.23647895).
+
+For a density $p$ and a positive variance $v$, write $q=\int p\,dy$,
+$A=\int vp\,dy$, $M=A/q$ on fibres of positive mass, and $F=vp/M$.
+The completed moment is one on null marginal fibres, where $F=0$ almost
+everywhere. Set $H=\sqrt{Fp}$ and $B_\beta(p)=\int v^{-\beta}p$.
+
+### Stability under density and variance perturbations
+
+Suppose $A_1,A_2$ are finite on the corresponding positive-mass fibres,
+$\beta>0$, $B_\beta(p_1)<\infty$ and $d=|v_1p_1-v_2p_2|_1<\infty$. Then
+
+$$
+|F_1-F_2|_1\le |q_1-q_2|_1+
+2B_\beta(p_1)^{1/(1+\beta)}d^{\beta/(1+\beta)}.
+$$
+
+The individual numerators may have infinite global mass. A common variance
+and a finite moment of order $r>1$ give the density-error exponent
+$\beta(r-1)/(r(1+\beta))$. The mixed-flux estimate on a time interval $(\delta,T)$
+has the factor $\sqrt{T-\delta}$ when both densities have unit mass almost
+everywhere in time.
+
+- [Stability for almost-everywhere representatives](LSV/Calibration/FluxEstimates/FluxRepresentatives.lean)
+- [Common variance and equal-marginal bounds](LSV/Calibration/FluxEstimates/PublicCorollaries.lean)
+- [Time-integrated mixed flux and sublinear exponents](LSV/Calibration/FluxEstimates/TimeAndRates.lean)
+
+### Denominator regularisation at fixed density
+
+For $\varepsilon>0$, set $F_\varepsilon=vp/(M+\varepsilon)$ and
+$H_\varepsilon=\sqrt{F_\varepsilon p}$. The exact marginal loss and its norm are
+
+$$
+\int F_\varepsilon\,dy=q\frac{M}{M+\varepsilon},
+qquad
+|F-F_\varepsilon|_1=\int q\frac{\varepsilon}{M+\varepsilon}
+\le \varepsilon^s B_s(p),qquad 0<s\le1.
+$$
+
+The inverse moment on the right may be infinite. At a fixed density, the
+common factor under the two square roots gives the stronger bound
+
+$$
+|H-H_\varepsilon|_1 \le (\varepsilon/2)^s B_s(p).
+$$
+
+The combined perturbation estimates account for changes in density or variance
+as well as for the denominator. These are estimates of fluxes evaluated on
+given densities.
+
+- [Exact defect and fractional bound](LSV/Calibration/FluxEstimates/RegularisationResults.lean)
+- [Mixed-flux estimate at fixed density](LSV/Calibration/FluxEstimates/MixedRegularisation.lean)
+- [Combined mixed-flux perturbation](LSV/Calibration/FluxEstimates/MixedPerturbation.lean)
+
+### Price convolution
+
+On $J=(\delta,T)$ assume $v=v(t,y)$ and that the joint weak derivatives
+$D_p=\partial_xp$ and $D_w=\partial_x(vp)$ lie in $L^1(J\times\mathbb R^2)$.
+For a nonnegative kernel $K$ with unit mass and $m_1=\int |z|K(z)\,dz<\infty$,
+write $K_h(z)=K(z/h)/h$ for $h>0$ and $p_h=K_h*_x p$. For $\beta>0$ and
+finite $B_\beta(p)$, the calibrated flux difference is integrable and
+
+$$
+|F[p_h]-F[p]|_1\le
+h m_1|D_p|_1+
+2 B_\beta(p)^{1/(1+\beta)}(h m_1|D_w|_1)^{\beta/(1+\beta)}.
+$$
+
+The proof derives the fibre identities from the joint weak derivatives,
+preserves unit mass and establishes finiteness of both conditional numerators.
+It allows infinite global mass of $vp$. For the constructed real-factor G0
+law with variance independent of log-price, the required derivatives and
+moments follow on the same occupation density from its Sobolev and moment
+bounds.
+
+- [Convolution inequality for almost-everywhere representatives](LSV/Calibration/FluxEstimates/SmoothingRepresentatives.lean)
+- [Application to the constructed G0 law](LSV/Calibration/FluxEstimates/RealFactorSmoothing.lean)
+- [Transitive axiom audit](verification/FluxEstimatesAxioms.lean)
 
 ## Scalar diffusions and PDEs
 

@@ -13,8 +13,8 @@ have constant correlation $\rho$.
 
 | Initial condition | Declaration |
 | --- | --- |
-| Joint initial law with the moments below | [`heston_calibrated_weak_existence`](../LSV/MainTheorems/HestonCalibratedWeakExistence.lean#L17) |
-| Deterministic initial point with $Y_0>0$ | [`heston_calibrated_weak_existence_point`](../LSV/MainTheorems/HestonCalibratedWeakExistence.lean#L31) |
+| Joint initial law with the moments below | [`heston_calibrated_weak_existence`](../LSV/MainTheorems/HestonCalibratedWeakExistence.lean#L16) |
+| Deterministic initial point with $Y_0>0$ | [`heston_calibrated_weak_existence_point`](../LSV/MainTheorems/HestonCalibratedWeakExistence.lean#L35) |
 
 Both declarations are available from `LSV.MainTheorems.HestonCalibratedWeakExistence`.
 
@@ -57,17 +57,16 @@ regularity range at $\nu=3/2$ and for $\nu>1$ arbitrarily close to one.
 
 ## Proof structure
 
-1. [Approximation](../LSV/Heston/Approximation/CalibratedLaws.lean) constructs
-   cutoff laws with a common scalar marginal.
-2. [CIR moments](../LSV/Heston/CIR/UniformMoments.lean) and
-   [periodic estimates](../LSV/Heston/Estimates/EntropyEnergy.lean) control
-   the factor weights and entropy dissipation.
-3. [Common occupation limit](../LSV/Heston/Limits/CommonOccupation.lean) and
-   [flux convergence](../LSV/Heston/Limits/CalibratedFluxes.lean) identify
-   the calibrated coefficients on that same limit law.
-4. [Stochastic reconstruction](../LSV/Heston/Model/WeakSolution.lean) and
-   [Sobolev transport](../LSV/Heston/Model/SobolevRegularity.lean) give the
-   physical equations and density regularity.
+1. [CIR coefficients](../LSV/Heston/Model/PositiveFactorCoefficients.lean)
+   verify (P1)–(P4) with $g_*=1$ and the original Feller ratio. Integer
+   factor moments give all positive real moments by domination.
+2. The [common positive-factor theorem](../LSV/MainTheorems/PositiveFactorCalibratedWeakExistence.lean)
+   constructs the law and the occupation density using integrability of
+   $e^{X_0}$ and the factor moments. The [positive-factor proof guide](POSITIVE_FACTOR_FORMAL_SCOPE.md#proof-structure)
+   describes the approximation and limit steps.
+3. The [Heston specialization](../LSV/Heston/Model/PositiveFactorSpecialization.lean)
+   presents that same physical law and density through the Heston solution
+   interface. The regularity classes agree at $g_*=1$.
 
 ## Estimates for the approximating laws
 
@@ -77,7 +76,7 @@ first column.
 
 | Lean result | Initial inverse moments | Conclusion |
 | --- | --- | --- |
-| [Calibrated weak existence](../LSV/MainTheorems/HestonCalibratedWeakExistence.lean#L17) | Every order $0<p<\nu$ | Solution with the calibrated marginal and physical Sobolev regularity |
+| [Calibrated weak existence](../LSV/MainTheorems/HestonCalibratedWeakExistence.lean#L16) | Every order $0<p<\nu$ | Solution with the calibrated marginal and physical Sobolev regularity |
 | [Path tightness](../LSV/Heston/Limits/PathTightness.lean#L598) | One order $\alpha>0$, which can be arbitrarily small | Tightness and a subsequence of continuous path laws with the prescribed initial trace |
 | [Positive-time smoothing](../LSV/Heston/CIR/InverseMomentSmoothing.lean#L52) | None | Uniform inverse moments of order $0<p<\nu$ on every interval separated from zero |
 | [Integrated moment bound](../LSV/Heston/CIR/InverseMomentOccupation.lean#L36) | A bound in terms of the clipped initial moment of order $p-1$ | Inverse moment of order $1<p<\nu$ integrated over the whole horizon |

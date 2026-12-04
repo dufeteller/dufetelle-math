@@ -6,7 +6,9 @@ revisions and the independence of the foundations, compares historical
 imports, public declaration types and axiom sets, and compares the types and
 referenced definitions of the two original G0 statements. It also checks the
 Heston theorem and point specialization, the stochastic equations and the
-correlation identity in [HestonAxioms.lean](HestonAxioms.lean).
+correlation identity in [HestonAxioms.lean](HestonAxioms.lean). The positive-factor entry import,
+main theorem, stochastic equations and principal proof steps are checked by
+[PositiveFactorAxioms.lean](PositiveFactorAxioms.lean) and the verifier.
 
 The script inventories dependencies and declarations, locates the catalogue
 entries in the Lean environment and checks local Markdown links. Output is
