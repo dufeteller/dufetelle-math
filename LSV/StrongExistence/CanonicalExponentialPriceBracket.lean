@@ -9,60 +9,75 @@ open MeasureTheory ProbabilityTheory Set Filter
 open scoped Topology ContDiff
 set_option autoImplicit false
 
-namespace LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve
+namespace LSV.OriginalLSVCoefficientValues
 
-variable {d : OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
-  {μ₀ : ProbabilityMeasure (ℝ × ℝ)} {C : d.WholeSpaceDensityCurve hT lam hlam μ₀}
+variable {d : OriginalLSVCoefficientValues} {hT : 0 < d.T}
+
+/-- The compensator of the exponential vanishes when log drift is minus half
+the price covariance. -/
+theorem generator_exponential_price (c : PlanarCoefficientField)
+    (hDC : ∀ w, c.drift 0 w = -c.covariance 0 w / 2) (w : ℝ × (ℝ × ℝ)) :
+    c.generator (fun z => Real.exp z.1) w = 0 := by
+  rw [PlanarCoefficientField.generator_formula]
+  simp only [exponential_price_partialX,
+    exponential_price_partialY]
+  simp only [partialX, partialY, fderiv_const, ContinuousLinearMap.zero_apply]
+  norm_num [hDC]
+  ring
 
 /-- Applying the original generator to the square of the price gives the
 actual variance density of the price itself. -/
-theorem original_generator_exponential_price_square (H : WholeSpaceGeneratorFluxes C)
+theorem generator_exponential_price_square (c : PlanarCoefficientField)
+    (hDC : ∀ w, c.drift 0 w = -c.covariance 0 w / 2)
     (w : ℝ × (ℝ × ℝ)) :
-    (C.originalPathField H).generator (fun z => Real.exp z.1 * Real.exp z.1) w =
-      (Real.exp w.2.1)^2 * d.wholeSpaceEffectiveVariance C.density w := by
+    c.generator (fun z => Real.exp z.1 * Real.exp z.1) w =
+      (Real.exp w.2.1)^2 * c.covariance 0 w := by
   let f : ℝ × ℝ → ℝ := fun z => Real.exp z.1
   have hf : ContDiff ℝ ∞ f := by fun_prop
-  rw [(C.originalPathField H).generator_smooth_product f f hf hf]
-  simp only [f, original_generator_exponential_price C H, exponential_price_partialX,
+  rw [c.generator_smooth_product f f hf hf]
+  simp only [f, generator_exponential_price c hDC, exponential_price_partialX,
     exponential_price_partialY, mul_zero, zero_mul, add_zero, zero_add]
-  change d.wholeSpaceEffectiveVariance C.density w * Real.exp w.2.1 * Real.exp w.2.1 = _
+  change c.covariance 0 w * Real.exp w.2.1 * Real.exp w.2.1 = _
   ring
 
 /-- At every spatial exit the centered price and its square minus the
 integrated price variance are true martingales. The centering handles the
 original random initial price, with no price moment hypothesis. -/
-theorem OriginalCovariancePathLaw.stopped_exponential_price_bracket
-    {H : WholeSpaceGeneratorFluxes C} (P : C.OriginalCovariancePathLaw H) (n : ℕ) :
-    let μ : Measure (VectorPath d.T) := P.pathLaw
+theorem stopped_exponential_price_bracket
+    (d : OriginalLSVCoefficientValues) {hT : 0 < d.T}
+    (c : PlanarCoefficientField) (P : ProbabilityMeasure (VectorPath d.T))
+    (hDC : ∀ w, c.drift 0 w = -c.covariance 0 w / 2)
+    (hi : ∀ φ : ℝ × ℝ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
+      Integrable (c.generator φ)
+        ((compactTimeMeasure d.T) ⊗ₘ narrowContinuousKernel (planarPathMarginal d.T hT.le P)
+          (planarPathMarginal_continuous d.T hT.le P)))
+    (hG : ∀ φ : ℝ × ℝ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
+      Martingale (c.pathGeneratorCompensated φ d.T hT.le) (planarNaturalPathFiltration d.T)
+        (P : Measure (VectorPath d.T))) (n : ℕ) :
+    let μ : Measure (VectorPath d.T) := P
     let ℱ := relativeCompletedFiltration μ (planarNaturalPathFiltration d.T)
     let τ := planarPathExit d.T hT.le (n : ℝ)
     let S := fun t (u : VectorPath d.T) =>
       Real.exp (u (min t (τ u))).1 - Real.exp (u ⟨0, le_rfl, hT.le⟩).1
     let Q := fun w : ℝ × (ℝ × ℝ) =>
-      (Real.exp w.2.1)^2 * d.wholeSpaceEffectiveVariance C.density w
+      (Real.exp w.2.1)^2 * c.covariance 0 w
     Martingale S ℱ μ ∧ Martingale (fun t u => (S t u)^2 -
       planarPathCoefficientIntegral Q d.T hT.le (min t (τ u)).val u) ℱ μ := by
   intro μ ℱ τ S Q
   let t₀ : Icc (0 : ℝ) d.T := ⟨0, le_rfl, hT.le⟩
   let f : ℝ × ℝ → ℝ := fun z => Real.exp z.1
   have hf : ContDiff ℝ ∞ f := by fun_prop
-  have hi (φ : ℝ × ℝ → ℝ) (hφ : ContDiff ℝ ∞ φ) (hc : HasCompactSupport φ) :
-      Integrable ((C.originalPathField H).generator φ)
-        ((compactTimeMeasure d.T) ⊗ₘ narrowContinuousKernel (planarPathMarginal d.T hT.le P.pathLaw)
-          (planarPathMarginal_continuous d.T hT.le P.pathLaw)) := by
-    rw [P.occupation.trans C.occupation.symm]
-    exact C.originalPathField_generator_integrable H φ hφ hc
   have hS : Martingale S ℱ μ := by
     have hh := d.planar_smooth_generator_stopped_martingale_of_compact_tests hT
-      (C.originalPathField H) P.pathLaw hi P.generator_martingales f hf n
+      c P hi hG f hf n
     simpa only [f, PlanarCoefficientField.pathGeneratorCompensated, planarPathCoefficientIntegral,
-      original_generator_exponential_price C H, integral_zero, sub_zero] using hh
+      generator_exponential_price c hDC, integral_zero, sub_zero] using hh
   have hS₂ : Martingale (fun t u => (f (u (min t (τ u))))^2 - (f (u t₀))^2 -
       planarPathCoefficientIntegral Q d.T hT.le (min t (τ u)).val u) ℱ μ := by
     have hh := d.planar_smooth_generator_stopped_martingale_of_compact_tests hT
-      (C.originalPathField H) P.pathLaw hi P.generator_martingales (fun z => f z * f z) (hf.mul hf) n
+      c P hi hG (fun z => f z * f z) (hf.mul hf) n
     simpa only [f, PlanarCoefficientField.pathGeneratorCompensated, planarPathCoefficientIntegral,
-      original_generator_exponential_price_square H, t₀, Q, pow_two] using hh
+      generator_exponential_price_square c hDC, t₀, Q, pow_two] using hh
   let A := fun u : VectorPath d.T => Real.exp (clip (n : ℝ) (u t₀).1)
   have hA : StronglyMeasurable[ℱ t₀] A := by
     apply StronglyMeasurable.mono _ (le_relativeCompletedFiltration μ (planarNaturalPathFiltration d.T) t₀)
@@ -101,5 +116,40 @@ theorem OriginalCovariancePathLaw.stopped_exponential_price_bracket
   rw [hAe]
   change (f (u (min t (τ u))) - f (u t₀))^2 - _ = _
   ring
+
+end LSV.OriginalLSVCoefficientValues
+
+namespace LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve
+
+variable {d : OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : ProbabilityMeasure (ℝ × ℝ)} {C : d.WholeSpaceDensityCurve hT lam hlam μ₀}
+
+/-- Applying the original generator to the square of the price gives the
+actual variance density of the price itself. -/
+theorem original_generator_exponential_price_square (H : WholeSpaceGeneratorFluxes C)
+    (w : ℝ × (ℝ × ℝ)) :
+    (C.originalPathField H).generator (fun z => Real.exp z.1 * Real.exp z.1) w =
+      (Real.exp w.2.1)^2 * d.wholeSpaceEffectiveVariance C.density w :=
+  generator_exponential_price_square (C.originalPathField H) (fun _ => rfl) w
+
+/-- At every spatial exit the centered price and its square minus the
+integrated price variance are true martingales. The centering handles the
+original random initial price, with no price moment hypothesis. -/
+theorem OriginalCovariancePathLaw.stopped_exponential_price_bracket
+    {H : WholeSpaceGeneratorFluxes C} (P : C.OriginalCovariancePathLaw H) (n : ℕ) :
+    let μ : Measure (VectorPath d.T) := P.pathLaw
+    let ℱ := relativeCompletedFiltration μ (planarNaturalPathFiltration d.T)
+    let τ := planarPathExit d.T hT.le (n : ℝ)
+    let S := fun t (u : VectorPath d.T) =>
+      Real.exp (u (min t (τ u))).1 - Real.exp (u ⟨0, le_rfl, hT.le⟩).1
+    let Q := fun w : ℝ × (ℝ × ℝ) =>
+      (Real.exp w.2.1)^2 * d.wholeSpaceEffectiveVariance C.density w
+    Martingale S ℱ μ ∧ Martingale (fun t u => (S t u)^2 -
+      planarPathCoefficientIntegral Q d.T hT.le (min t (τ u)).val u) ℱ μ :=
+  d.stopped_exponential_price_bracket (hT := hT) (C.originalPathField H) P.pathLaw (fun _ => rfl)
+    (fun φ hφ hc => by
+      rw [P.occupation.trans C.occupation.symm]
+      exact C.originalPathField_generator_integrable H φ hφ hc)
+    P.generator_martingales n
 
 end LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve

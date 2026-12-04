@@ -43,6 +43,34 @@ noncomputable def hestonFactorFirstCoefficients
 
 /-- Heston's compact price comparison follows from (H1), the local
 correlation condition and the given Sobolev estimate for its moment. -/
+theorem heston_positive_price_comparison_ae
+    (T : ℝ) (a : ℝ × ℝ → ℝ) (ρ : ℝ × (ℝ × ℝ) → ℝ) (M : ℝ × ℝ → ℝ) (q : ℝ × ℝ → ℝ≥0∞)
+    {p amin amax ρstar : ℝ} (hamin : 0 < amin) (hρ₀ : 0 ≤ ρstar) (hρ₁ : ρstar < 1)
+    (haBounds : ∀ t ∈ Icc 0 T, ∀ x, a (t,x) ∈ Icc amin amax)
+    (hρBound : ∀ t ∈ Icc 0 T, ∀ x y, 0 < y → |ρ (t,(x,y))| ≤ ρstar)
+    (hLip : ∀ R : ℝ, 0 < R → ∃ La Lr : ℝ, 0 ≤ La ∧ 0 ≤ Lr ∧
+      ∀ᵐ t ∂volume.restrict (Icc 0 T), ∀ x ∈ Icc (-R) R, ∀ y ∈ Icc (-R) R, ∀ z ∈ Icc R⁻¹ R,
+        |a (t,x) - a (t,y)| ≤ La * |x-y| ∧ |ρ (t,(x,z)) - ρ (t,(y,z))| ≤ Lr * |x-y|)
+    (hSob : PriceInverseRootLocalSobolev T (fun w => (Real.sqrt (M w))⁻¹) q p) :
+    PositivePriceComparison T (fun w => (Real.sqrt (M w))⁻¹) q (hestonPricePrefactor a ρ) p := by
+  refine ⟨?_,hSob⟩
+  intro R hR
+  obtain ⟨La,Lr,hLa,hLr,hlip⟩ := hLip R hR
+  obtain ⟨C,L,hC,hL,hCompare⟩ := factorFirstPricePrefactor_bounds (R := R) (M := amax)
+    hamin (Real.sqrt_nonneg R) hLa (le_refl (0 : ℝ)) hLr hρ₀ hρ₁
+  refine ⟨C,L,hC,hL, ?_⟩
+  filter_upwards [ae_restrict_mem measurableSet_Icc, hlip] with t ht htLip
+  intro x hx y hy z hz
+  have hZ : 0 < z := (inv_pos.mpr hR).trans_le hz.1
+  have hS : |Real.sqrt z| ≤ Real.sqrt R := by
+    rw [abs_of_nonneg (Real.sqrt_nonneg z)]
+    exact Real.sqrt_le_sqrt hz.2
+  obtain ⟨ha,hρ⟩ := htLip x hx y hy z hz
+  exact hCompare hx hy (haBounds t ht x) (haBounds t ht y) hS hS
+    (hρBound t ht x z hZ) (hρBound t ht y z hZ) ha (by simp) hρ
+
+/-- Heston's compact price comparison follows from (H1), the local
+correlation condition and the given Sobolev estimate for its moment. -/
 theorem heston_positive_price_comparison
     (T : ℝ) (a : ℝ × ℝ → ℝ) (ρ : ℝ × (ℝ × ℝ) → ℝ) (M : ℝ × ℝ → ℝ) (q : ℝ × ℝ → ℝ≥0∞)
     {p amin amax ρstar : ℝ} (hamin : 0 < amin) (hρ₀ : 0 ≤ ρstar) (hρ₁ : ρstar < 1)
@@ -53,19 +81,10 @@ theorem heston_positive_price_comparison
         |a (t,x) - a (t,y)| ≤ La * |x-y| ∧ |ρ (t,(x,z)) - ρ (t,(y,z))| ≤ Lr * |x-y|)
     (hSob : PriceInverseRootLocalSobolev T (fun w => (Real.sqrt (M w))⁻¹) q p) :
     PositivePriceComparison T (fun w => (Real.sqrt (M w))⁻¹) q (hestonPricePrefactor a ρ) p := by
-  refine ⟨?_,hSob⟩
+  apply heston_positive_price_comparison_ae T a ρ M q hamin hρ₀ hρ₁ haBounds hρBound _ hSob
   intro R hR
   obtain ⟨La,Lr,hLa,hLr,hlip⟩ := hLip R hR
-  obtain ⟨C,L,hC,hL,hCompare⟩ := factorFirstPricePrefactor_bounds (R := R) (M := amax)
-    hamin (Real.sqrt_nonneg R) hLa (le_refl (0 : ℝ)) hLr hρ₀ hρ₁
-  refine ⟨C,L,hC,hL, fun t ht x hx y hy z hz => ?_⟩
-  have hZ : 0 < z := (inv_pos.mpr hR).trans_le hz.1
-  have hS : |Real.sqrt z| ≤ Real.sqrt R := by
-    rw [abs_of_nonneg (Real.sqrt_nonneg z)]
-    exact Real.sqrt_le_sqrt hz.2
-  obtain ⟨ha,hρ⟩ := hlip t ht x hx y hy z hz
-  exact hCompare hx hy (haBounds t ht x) (haBounds t ht y) hS hS
-    (hρBound t ht x z hZ) (hρBound t ht y z hZ) ha (by simp) hρ
+  exact ⟨La,Lr,hLa,hLr,(ae_restrict_mem measurableSet_Icc).mono hlip⟩
 
 namespace OriginalLSVCoefficientValues
 

@@ -1,5 +1,6 @@
 import LSV.StrongExistence.SpecifiedFactorFirstRealization
 import LSV.StrongExistence.SpecifiedPositivePriceComparison
+import LSV.StrongExistence.OpenFactorLocalization
 
 /-! The positive-factor strong realization from the selected weak law. -/
 
@@ -35,8 +36,8 @@ structure SpecifiedCanonicalFactorFirstWeakLaw (d : OriginalLSVCoefficientValues
 
 /-- The uniqueness hypothesis of Proposition 15.4, stated for positive
 scalar solutions in the stochastic integral framework of the library. -/
-def PositiveScalarFactorPathwiseUnique (d : OriginalLSVCoefficientValues)
-    (hT : 0 ≤ d.T) (c : FactorFirstCoefficients) : Prop :=
+def ScalarFactorPathwiseUniqueIn (d : OriginalLSVCoefficientValues)
+    (hT : 0 ≤ d.T) (c : FactorFirstCoefficients) (domain : Set ℝ) : Prop :=
   ∀ {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
     (ℱ : Filtration (Icc (0 : ℝ) d.T) (inferInstance : MeasurableSpace Ω)),
     relativeCompletedFiltration μ ℱ = ℱ →
@@ -53,25 +54,39 @@ def PositiveScalarFactorPathwiseUnique (d : OriginalLSVCoefficientValues)
       (∀ᵐ ω ∂μ, ∀ t, Y ω t = Y ω ⟨0,le_rfl,hT⟩ + K ω t +
         ∫ s in Ioc 0 t.val, c.factorDrift (s, Y ω (scalarTimeClamp d.T hT s))) →
       (∀ᵐ ω ∂μ, X ω ⟨0,le_rfl,hT⟩ = Y ω ⟨0,le_rfl,hT⟩) →
-      (∀ᵐ ω ∂μ, ∀ t, 0 < X ω t ∧ 0 < Y ω t) →
+      (∀ᵐ ω ∂μ, ∀ t, X ω t ∈ domain ∧ Y ω t ∈ domain) →
       X =ᵐ[μ] Y
+
+/-- The uniqueness hypothesis of Proposition 15.4, stated for positive
+scalar solutions in the stochastic integral framework of the library. -/
+def PositiveScalarFactorPathwiseUnique (d : OriginalLSVCoefficientValues)
+    (hT : 0 ≤ d.T) (c : FactorFirstCoefficients) : Prop :=
+  d.ScalarFactorPathwiseUniqueIn hT c (Ioi 0)
 
 variable {d : OriginalLSVCoefficientValues} {hT : 0 < d.T} {c : FactorFirstCoefficients}
 
-/-- The specified canonical weak law with positive factor admits a strong
-realization under the local price conditions and positive scalar uniqueness.
+/-- The specified canonical weak law on an open factor domain admits a strong
+realization under the local price conditions and scalar uniqueness.
 The conditional coupling preserves the entire path law and its inputs. -/
-theorem SpecifiedCanonicalFactorFirstWeakLaw.positive_realization
+theorem SpecifiedCanonicalFactorFirstWeakLaw.realization_on_open_factor
     (S : d.SpecifiedCanonicalFactorFirstWeakLaw hT.le c)
-    (huniq : d.PositiveScalarFactorPathwiseUnique hT.le c)
-    (hPos : ∀ᵐ w ∂(S.pathLaw : Measure (VectorPath d.T)), ∀ t, 0 < (w t).2)
+    (J : Set ℝ) (hJ : IsOpen J)
+    (huniq : d.ScalarFactorPathwiseUniqueIn hT.le c J)
+    (hPos : ∀ᵐ w ∂(S.pathLaw : Measure (VectorPath d.T)), ∀ t, (w t).2 ∈ J)
     (M : ℝ × ℝ → ℝ) (hM : Measurable M) (P : ℝ × (ℝ × ℝ) → ℝ × ℝ)
     (hPrice : ∀ t z, (c.priceB (t,z),c.priceU (t,z)) = M (t,z.1) • P (t,z))
     (q : ℝ × ℝ → ℝ≥0∞) (hq : Measurable q)
     (hMarg : ∀ᵐ t ∂volume.restrict (Ioc 0 d.T),
       (S.pathLaw : Measure (VectorPath d.T)).map (fun (w : VectorPath d.T) => (w (scalarTimeClamp d.T hT.le t)).1) =
         volume.withDensity (fun x => q (t,x)))
-    {p : ℝ} (hp : 1 < p) (hComparison : PositivePriceComparison d.T M q P p)
+    {p : ℝ} (hp : 1 < p)
+    (hCoef : ∀ R : ℝ, 0 < R →
+      ∃ C L : ℝ, 0 ≤ C ∧ 0 ≤ L ∧
+        ∀ᵐ t ∂volume.restrict (Icc 0 d.T),
+          ∀ x ∈ Icc (-R) R, ∀ y ∈ Icc (-R) R, ∀ z ∈ factorDomainCompact J R,
+            ‖P (t,(x,z))‖ ≤ C ∧ ‖P (t,(y,z))‖ ≤ C ∧
+            ‖P (t,(x,z)) - P (t,(y,z))‖ ≤ L * |x-y|)
+    (hSob : PriceInverseRootLocalSobolev d.T M q p)
     {Ω : Type*} [MeasurableSpace Ω] (ν : Measure Ω) [IsProbabilityMeasure ν]
     (𝒢 : Filtration (Icc (0 : ℝ) d.T) (inferInstance : MeasurableSpace Ω))
     (Z : Ω → (ℝ × ℝ) × VectorPath d.T) (hZ : Measurable Z)
@@ -132,8 +147,8 @@ theorem SpecifiedCanonicalFactorFirstWeakLaw.positive_realization
   have hBc (w) : Continuous (B' · w) := continuous_fst.comp w.1.2.continuous
   have hUc (w) : Continuous (U' · w) := continuous_snd.comp w.1.2.continuous
   have hPosMap (π : CoupledVectorPaths (ℝ × ℝ) d.T → VectorPath d.T) (hl : HasLaw π μ R) :
-      ∀ᵐ w ∂R, ∀ t, 0 < (π w t).2 := by
-    apply ae_of_ae_map (p := fun v : VectorPath d.T => ∀ t, 0 < (v t).2) hl.aemeasurable
+      ∀ᵐ w ∂R, ∀ t, (π w t).2 ∈ J := by
+    apply ae_of_ae_map (p := fun v : VectorPath d.T => ∀ t, (v t).2 ∈ J) hl.aemeasurable
     rw [hl.map_eq]
     exact hPos
   have hPosX := hPosMap X hXL
@@ -176,15 +191,63 @@ theorem SpecifiedCanonicalFactorFirstWeakLaw.positive_realization
     change R.map (f ∘ π) = _
     rw [← Measure.map_map hf hπ, hL.map_eq]
     exact ht
+  obtain ⟨χ,hχ,hχm,hχe,hχX,hχY,hχK⟩ :=
+    exists_open_factor_localizers hT.le R 𝒢' X Y hXa hYa J hJ hPosX
   have hd : ∀ᵐ w ∂R, w.2.1 = w.2.2 :=
-    hX.ae_eq_of_positive_factor_sobolev (hT := hT) c M hM P hPrice R 𝒢' hc X Y hXa hYa B' U'
-      hB' hU' hBc hUc hBU' hY hinit hfac hPosX q hq
+    hX.ae_eq_of_local_factor_sobolev (hT := hT) c M hM P hPrice R 𝒢' hc X Y hXa hYa B' U'
+      hB' hU' hBc hUc hBU' hY hinit hfac q hq
       (hmarg X (measurable_fst.comp measurable_snd) hXL)
-      (hmarg Y (measurable_snd.comp measurable_snd) hYL) hp hComparison
+      (hmarg Y (measurable_snd.comp measurable_snd) hYL) hp
+      (factorDomainCompact J) hCoef hSob χ hχ hχm hχe hχX hχY hχK
   have hW₀ : ∀ᵐ w ∂μ, (I w).2 t₀ = 0 := by
     filter_upwards [S.brownianB.zero_ae,S.brownianU.zero_ae] with w hx hy
     exact Prod.ext hx hy
   exact specified_factor_first_realization_of_diagonal (hT := hT) c μ I hI (ha t₀) hW hW₀
     S.increment_independent S.equations hd ν 𝒢 Z hZ hZ₀ hZw hZw₀ hZind hZinit hZincr hB hU
+
+/-- The specified canonical weak law with positive factor admits a strong
+realization under the local price conditions and positive scalar uniqueness.
+The conditional coupling preserves the entire path law and its inputs. -/
+theorem SpecifiedCanonicalFactorFirstWeakLaw.positive_realization
+    (S : d.SpecifiedCanonicalFactorFirstWeakLaw hT.le c)
+    (huniq : d.PositiveScalarFactorPathwiseUnique hT.le c)
+    (hPos : ∀ᵐ w ∂(S.pathLaw : Measure (VectorPath d.T)), ∀ t, 0 < (w t).2)
+    (M : ℝ × ℝ → ℝ) (hM : Measurable M) (P : ℝ × (ℝ × ℝ) → ℝ × ℝ)
+    (hPrice : ∀ t z, (c.priceB (t,z),c.priceU (t,z)) = M (t,z.1) • P (t,z))
+    (q : ℝ × ℝ → ℝ≥0∞) (hq : Measurable q)
+    (hMarg : ∀ᵐ t ∂volume.restrict (Ioc 0 d.T),
+      (S.pathLaw : Measure (VectorPath d.T)).map (fun (w : VectorPath d.T) => (w (scalarTimeClamp d.T hT.le t)).1) =
+        volume.withDensity (fun x => q (t,x)))
+    {p : ℝ} (hp : 1 < p) (hComparison : PositivePriceComparison d.T M q P p)
+    {Ω : Type*} [MeasurableSpace Ω] (ν : Measure Ω) [IsProbabilityMeasure ν]
+    (𝒢 : Filtration (Icc (0 : ℝ) d.T) (inferInstance : MeasurableSpace Ω))
+    (Z : Ω → (ℝ × ℝ) × VectorPath d.T) (hZ : Measurable Z)
+    (hZ₀ : Measurable[𝒢 ⟨0,le_rfl,hT.le⟩] (fun w => (Z w).1))
+    (hZw : ∀ t, Measurable[𝒢 t] (fun w => (Z w).2 t))
+    (hZw₀ : ∀ᵐ w ∂ν, (Z w).2 ⟨0,le_rfl,hT.le⟩ = 0)
+    (hZind : ∀ s t, s ≤ t → Indep (𝒢 s)
+      (MeasurableSpace.comap (fun w => (Z w).2 t - (Z w).2 s) inferInstance) ν)
+    (hZinit : IdentDistrib (fun w : VectorPath d.T => w ⟨0,le_rfl,hT.le⟩)
+      (fun w => (Z w).1) S.pathLaw ν)
+    (hZincr : ∀ s t, s ≤ t → IdentDistrib (fun w => S.noise w t - S.noise w s)
+      (fun w => (Z w).2 t - (Z w).2 s) S.pathLaw ν)
+    (hB : FiniteHorizonBrownian d.T hT.le ν (relativeCompletedFiltration ν 𝒢)
+      (fun t w => ((Z w).2 t).1))
+    (hU : FiniteHorizonBrownian d.T hT.le ν (relativeCompletedFiltration ν 𝒢)
+      (fun t w => ((Z w).2 t).2)) :
+    let μ : Measure (VectorPath d.T) := S.pathLaw
+    let I := fun (u : VectorPath d.T) => (u ⟨0,le_rfl,hT.le⟩, S.noise u)
+    ∃ G : (ℝ × ℝ) × VectorPath d.T → VectorPath d.T, Measurable G ∧
+      let π := G ∘ Z
+      let 𝒢c := relativeCompletedFiltration ν 𝒢
+      HasLaw π μ ν ∧ (I ∘ π) =ᵐ[ν] Z ∧
+      (∀ t, Measurable[𝒢c t, relativeCompletedFiltration μ (planarNaturalPathFiltration d.T) t] π) ∧
+      d.HasSpecifiedFactorFirstEquations hT.le c ν 𝒢c π (fun t w => ((Z w).2 t).1) (fun t w => ((Z w).2 t).2) := by
+  apply S.realization_on_open_factor (hT := hT) (Ioi 0) isOpen_Ioi huniq hPos M hM P hPrice
+    q hq hMarg hp _ hComparison.sobolev ν 𝒢 Z hZ hZ₀ hZw hZw₀ hZind hZinit hZincr hB hU
+  intro R hR
+  obtain ⟨C,L,hC,hL,hcoef⟩ := hComparison.coefficients R hR
+  exact ⟨C,L,hC,hL,hcoef.mono (fun _ ht x hx y hy z hz =>
+    ht x hx y hy z (factorDomainCompact_positive_subset hR hz))⟩
 
 end LSV.OriginalLSVCoefficientValues

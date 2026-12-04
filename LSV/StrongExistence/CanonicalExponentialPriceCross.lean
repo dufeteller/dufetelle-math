@@ -8,27 +8,26 @@ open scoped Topology ContDiff
 set_option autoImplicit false
 set_option maxHeartbeats 2600000
 
-namespace LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve
+namespace LSV.OriginalLSVCoefficientValues
 
-variable {d : OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
-  {μ₀ : ProbabilityMeasure (ℝ × ℝ)} {C : d.WholeSpaceDensityCurve hT lam hlam μ₀}
-
+variable {d : OriginalLSVCoefficientValues} {hT : 0 < d.T}
 /-- Generator of the product of the price and the log-price. -/
-theorem original_generator_exponential_price_mul_log (H : WholeSpaceGeneratorFluxes C)
+theorem generator_exponential_price_mul_log (c : PlanarCoefficientField)
+    (hDC : ∀ w, c.drift 0 w = -c.covariance 0 w / 2)
     (w : ℝ × (ℝ × ℝ)) :
-    (C.originalPathField H).generator (fun z => Real.exp z.1 * z.1) w =
-      Real.exp w.2.1 * (C.originalPathField H).drift 0 w +
-        Real.exp w.2.1 * d.wholeSpaceEffectiveVariance C.density w := by
+    c.generator (fun z => Real.exp z.1 * z.1) w =
+      Real.exp w.2.1 * c.drift 0 w +
+        Real.exp w.2.1 * c.covariance 0 w := by
   let f : ℝ × ℝ → ℝ := fun z => Real.exp z.1
   have hf : ContDiff ℝ ∞ f := by fun_prop
-  change (C.originalPathField H).generator (fun z => f z * planarPathCoordinate 0 z) w = _
-  rw [(C.originalPathField H).generator_smooth_product f (planarPathCoordinate 0)
+  change c.generator (fun z => f z * planarPathCoordinate 0 z) w = _
+  rw [c.generator_smooth_product f (planarPathCoordinate 0)
     hf (planarPathCoordinate_smooth 0)]
-  simp only [f, original_generator_exponential_price C H, exponential_price_partialX,
+  simp only [f, generator_exponential_price c hDC, exponential_price_partialX,
     exponential_price_partialY, PlanarCoefficientField.generator_coordinate,
     planarPathCoordinate_partialX, planarPathCoordinate_partialY, ite_true, mul_zero, zero_mul,
     mul_one, add_zero, zero_add]
-  change _ + d.wholeSpaceEffectiveVariance C.density w * Real.exp w.2.1 = _
+  change _ + c.covariance 0 w * Real.exp w.2.1 = _
   ring
 
 private theorem stopped_initial_multiplier_martingale (P : ProbabilityMeasure (VectorPath d.T))
@@ -74,30 +73,46 @@ private theorem stopped_initial_multiplier_martingale (P : ProbabilityMeasure (V
 /-- At each spatial exit, the mixed compensator is the integral of the
 original local variance times the price. The log-price drift is removed by
 the existing martingale-primitive integration by parts. -/
-theorem OriginalCovariancePathLaw.stopped_exponential_price_cross
-    {H : WholeSpaceGeneratorFluxes C} (P : C.OriginalCovariancePathLaw H) (n : ℕ) :
-    let μ : Measure (VectorPath d.T) := P.pathLaw
+theorem stopped_exponential_price_cross
+    (d : OriginalLSVCoefficientValues) {hT : 0 < d.T}
+    (c : PlanarCoefficientField) (P : ProbabilityMeasure (VectorPath d.T))
+    (hDC : ∀ w, c.drift 0 w = -c.covariance 0 w / 2)
+    (hi : ∀ φ : ℝ × ℝ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
+      Integrable (c.generator φ)
+        ((compactTimeMeasure d.T) ⊗ₘ narrowContinuousKernel (planarPathMarginal d.T hT.le P)
+          (planarPathMarginal_continuous d.T hT.le P)))
+    (hG : ∀ φ : ℝ × ℝ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
+      Martingale (c.pathGeneratorCompensated φ d.T hT.le) (planarNaturalPathFiltration d.T)
+        (P : Measure (VectorPath d.T)))
+    (hBi : Integrable (fun w : ℝ × VectorPath d.T =>
+      c.drift 0 (w.1, w.2 (scalarTimeClamp d.T hT.le w.1)))
+      ((volume.restrict (Ioc 0 d.T)).prod (P : Measure (VectorPath d.T))))
+    (V : Icc (0 : ℝ) d.T → VectorPath d.T → ℝ)
+    (hVa : StronglyAdapted (relativeCompletedFiltration (P : Measure _) (planarNaturalPathFiltration d.T)) V)
+    (hVc : ∀ u, Continuous (V · u))
+    (hVe : ∀ᵐ u ∂(P : Measure (VectorPath d.T)), ∀ t, V t u = c.pathCompensated d.T hT.le 0 t u)
+    (n : ℕ) :
+    let μ : Measure (VectorPath d.T) := P
     let ℱ := relativeCompletedFiltration μ (planarNaturalPathFiltration d.T)
     let τ := planarPathExit d.T hT.le (n : ℝ)
     let S := fun t (u : VectorPath d.T) =>
       Real.exp (u (min t (τ u))).1 - Real.exp (u ⟨0, le_rfl, hT.le⟩).1
     let Q := fun w : ℝ × (ℝ × ℝ) =>
-      Real.exp w.2.1 * d.wholeSpaceEffectiveVariance C.density w
-    Martingale (fun t u => S t u * P.coordinate 0 (min t (τ u)) u -
+      Real.exp w.2.1 * c.covariance 0 w
+    Martingale (fun t u => S t u * V (min t (τ u)) u -
       planarPathCoefficientIntegral Q d.T hT.le (min t (τ u)).val u) ℱ μ := by
   intro μ ℱ τ S Q
   let : Nonempty (Icc (0 : ℝ) d.T) := ⟨⟨0, le_rfl, hT.le⟩⟩
   let t₀ : Icc (0 : ℝ) d.T := ⟨0, le_rfl, hT.le⟩
   let f : ℝ × ℝ → ℝ := fun z => Real.exp z.1
   let g := planarPathCoordinate 0
-  let c := C.originalPathField H
   let B := c.drift 0
   let L := fun t u => c.pathCompensated d.T hT.le 0 (min t (τ u)) u
   let D := stoppedIntegrand (fun t (u : VectorPath d.T) => B (t.val, u t)) τ
   let A := d.progressivePrimitive hT.le D
   have hf : ContDiff ℝ ∞ f := by fun_prop
   have hg : ContDiff ℝ ∞ g := planarPathCoordinate_smooth _
-  have hs : Martingale S ℱ μ := (P.stopped_exponential_price_bracket n).1
+  have hs : Martingale S ℱ μ := (d.stopped_exponential_price_bracket (hT := hT) c P hDC hi hG n).1
   have hsC (u : VectorPath d.T) : Continuous (S · u) :=
     (Real.continuous_exp.comp (continuous_fst.comp
       (u.continuous.comp (continuous_id.min continuous_const)))).sub continuous_const
@@ -114,15 +129,9 @@ theorem OriginalCovariancePathLaw.stopped_exponential_price_cross
       change ‖Real.exp (u (min t (τ u))).1 - Real.exp (u t₀).1‖ ≤ _
       rw [he, min_eq_right (show t₀ ≤ t from t.property.1), sub_self, norm_zero]
       positivity
-  have hi (φ : ℝ × ℝ → ℝ) (hφ : ContDiff ℝ ∞ φ) (hc : HasCompactSupport φ) :
-      Integrable (c.generator φ)
-        ((compactTimeMeasure d.T) ⊗ₘ narrowContinuousKernel (planarPathMarginal d.T hT.le P.pathLaw)
-          (planarPathMarginal_continuous d.T hT.le P.pathLaw)) := by
-    rw [P.occupation.trans C.occupation.symm]
-    exact C.originalPathField_generator_integrable H φ hφ hc
   have hL : Martingale L ℱ μ := by
-    have hh := d.planar_smooth_generator_stopped_martingale_of_compact_tests hT c P.pathLaw
-      hi P.generator_martingales g hg n
+    have hh := d.planar_smooth_generator_stopped_martingale_of_compact_tests hT c P
+      hi hG g hg n
     rwa [c.pathGeneratorCompensated_coordinate] at hh
   have hL0 (t : Icc (0 : ℝ) d.T) (u : VectorPath d.T) (he : min t (τ u) = t₀) : L t u = 0 := by
     dsimp only [L]
@@ -130,15 +139,15 @@ theorem OriginalCovariancePathLaw.stopped_exponential_price_cross
   have hs0 (t : Icc (0 : ℝ) d.T) (u : VectorPath d.T) (he : min t (τ u) = t₀) : S t u = 0 := by
     change Real.exp (u (min t (τ u))).1 - Real.exp (u t₀).1 = 0
     rw [he, sub_self]
-  have hfL := stopped_initial_multiplier_martingale (d := d) (hT := hT) P.pathLaw n f hf.continuous.measurable
+  have hfL := stopped_initial_multiplier_martingale (d := d) (hT := hT) P n f hf.continuous.measurable
     (Real.exp (n : ℝ)) (Real.exp_nonneg _) (fun z hz => by
       change ‖Real.exp z.1‖ ≤ _
       rw [Real.norm_of_nonneg (Real.exp_nonneg _)]
       exact Real.exp_le_exp.mpr ((le_abs_self _).trans ((norm_fst_le z).trans hz))) L hL hL0
-  have hgS := stopped_initial_multiplier_martingale (d := d) (hT := hT) P.pathLaw n g hg.continuous.measurable
+  have hgS := stopped_initial_multiplier_martingale (d := d) (hT := hT) P n g hg.continuous.measurable
     (n : ℝ) (Nat.cast_nonneg _) (fun z hz => (planarPathCoordinate_abs_le_norm 0 z).trans hz) S hs hs0
-  have hR := d.planar_smooth_generator_stopped_martingale_of_compact_tests hT c P.pathLaw
-    hi P.generator_martingales (fun z => f z * g z) (hf.mul hg) n
+  have hR := d.planar_smooth_generator_stopped_martingale_of_compact_tests hT c P
+    hi hG (fun z => f z * g z) (hf.mul hg) n
   have hτ : IsStoppingTime ℱ (fun u => (τ u : WithTop (Icc (0 : ℝ) d.T))) :=
     fun t => le_relativeCompletedFiltration μ (planarNaturalPathFiltration d.T) t _
       (planarPathExit_isStoppingTime d.T hT.le (n : ℝ) t)
@@ -148,7 +157,6 @@ theorem OriginalCovariancePathLaw.stopped_exponential_price_cross
       (sup_le_sup le_rfl (MeasurableSpace.comap_mono
         (le_relativeCompletedFiltration μ (planarNaturalPathFiltration d.T) t)))
   have hDP : IsStronglyProgressive ℱ D := stoppedIntegrand_progressive ℱ _ hBp τ hτ
-  have hBi := (C.original_path_field_coefficients_integrable_timeLaw H P.pathLaw P.marginals).1 0
   have hBF : Integrable (fun w : ℝ × VectorPath d.T =>
       d.progressiveRealExtension hT.le (fun t u => B (t.val, u t)) w.1 w.2)
       ((volume.restrict (Ioc 0 d.T)).prod μ) := by
@@ -162,9 +170,9 @@ theorem OriginalCovariancePathLaw.stopped_exponential_price_cross
   have hAlg (t : Icc (0 : ℝ) d.T) :
       (fun u => c.pathGeneratorCompensated (fun z => f z * g z) d.T hT.le (min t (τ u)) u -
         f (u t₀) * L t u - g (u t₀) * S t u - d.martingalePrimitiveProduct hT.le S D t u)
-      =ᵐ[μ] (fun u => S t u * P.coordinate 0 (min t (τ u)) u -
+      =ᵐ[μ] (fun u => S t u * V (min t (τ u)) u -
         planarPathCoefficientIntegral Q d.T hT.le (min t (τ u)).val u) := by
-    filter_upwards [P.coordinate_original, hBi.prod_left_ae, hDi.prod_left_ae] with u hu hb hd
+    filter_upwards [hVe, hBi.prod_left_ae, hDi.prod_left_ae] with u hu hb hd
     let v := min t (τ u)
     let z := fun r => u (scalarTimeClamp d.T hT.le r)
     let bs := fun r => B (r, z r)
@@ -180,8 +188,9 @@ theorem OriginalCovariancePathLaw.stopped_exponential_price_cross
     have hqt : IntegrableOn qs (Ioc 0 v.val) := by
       have heq : qs = fun r => -2 * (f (z r) * bs r) := by
         funext r
-        change f (z r) * d.wholeSpaceEffectiveVariance C.density (r, z r) =
-          -2 * (f (z r) * (-d.wholeSpaceEffectiveVariance C.density (r, z r) / 2))
+        change f (z r) * c.covariance 0 (r, z r) =
+          -2 * (f (z r) * c.drift 0 (r, z r))
+        rw [hDC]
         ring
       rw [heq]
       exact hft.const_mul (-2 : ℝ)
@@ -189,7 +198,7 @@ theorem OriginalCovariancePathLaw.stopped_exponential_price_cross
         d.T hT.le v.val u = (∫ r in Ioc 0 v.val, f (z r) * bs r) + ∫ r in Ioc 0 v.val, qs r := by
       rw [← integral_add hft hqt]
       apply integral_congr_ae
-      exact ae_of_all _ (fun r => original_generator_exponential_price_mul_log H (r, z r))
+      exact ae_of_all _ (fun r => generator_exponential_price_mul_log c hDC (r, z r))
     have hSL : (∫ r in Ioc 0 t.val,
         d.progressiveRealExtension hT.le D r u * d.progressiveRealExtension hT.le S r u) =
         (∫ r in Ioc 0 v.val, f (z r) * bs r) - f (u t₀) * A t u := by
@@ -217,7 +226,7 @@ theorem OriginalCovariancePathLaw.stopped_exponential_price_cross
           rw [hp, ← integral_const_mul, ← integral_sub hft (hbt.const_mul (f (u t₀)))]
           apply integral_congr_ae
           exact ae_of_all _ (fun _ => sub_mul _ _ _)
-    rw [hu 0]
+    rw [hu]
     change f (u v) * g (u v) - f (u t₀) * g (u t₀) -
       planarPathCoefficientIntegral (c.generator (fun z => f z * g z)) d.T hT.le v.val u -
       f (u t₀) * L t u - g (u t₀) * S t u -
@@ -232,15 +241,15 @@ theorem OriginalCovariancePathLaw.stopped_exponential_price_cross
     change _ = _
     dsimp only [S, f, v]
     ring
-  let Y := fun t u => S t u * P.coordinate 0 (min t (τ u)) u -
+  let Y := fun t u => S t u * V (min t (τ u)) u -
     planarPathCoefficientIntegral Q d.T hT.le (min t (τ u)).val u
   have hYm (t : Icc (0 : ℝ) d.T) : Measurable (Y t) := by
-    have hcoord : StronglyAdapted ℱ (fun t u => P.coordinate 0 (min t (τ u)) u) := by
-      convert (P.coordinate_adapted 0).stoppedProcess (P.coordinate_continuous 0) hτ using 1
+    have hcoord : StronglyAdapted ℱ (fun t u => V (min t (τ u)) u) := by
+      convert hVa.stoppedProcess hVc hτ using 1
       funext t u
       unfold stoppedProcess
       rw [← WithTop.coe_min, WithTop.untopA_eq_untop WithTop.coe_ne_top, WithTop.untop_coe]
-    have hQm : Measurable Q := measurable_snd.fst.exp.mul (C.effectiveVariance_measurable H)
+    have hQm : Measurable Q := measurable_snd.fst.exp.mul (c.covariance_measurable 0)
     have hQp : IsStronglyProgressive ℱ (fun t (u : VectorPath d.T) => Q (t.val, u t)) := by
       intro t
       exact (planarPathCoefficient_progressive d.T Q hQm t).mono
@@ -260,5 +269,43 @@ theorem OriginalCovariancePathLaw.stopped_exponential_price_cross
       (fun t => (hY.stronglyAdapted t).aestronglyMeasurable.congr (hAlg t))
     simpa only [relativeCompletedFiltration_idempotent, ℱ] using hh
   exact hY.congr hYa hAlg
+
+end LSV.OriginalLSVCoefficientValues
+
+namespace LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve
+
+variable {d : OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : ProbabilityMeasure (ℝ × ℝ)} {C : d.WholeSpaceDensityCurve hT lam hlam μ₀}
+
+/-- Generator of the product of the price and the log-price. -/
+theorem original_generator_exponential_price_mul_log (H : WholeSpaceGeneratorFluxes C)
+    (w : ℝ × (ℝ × ℝ)) :
+    (C.originalPathField H).generator (fun z => Real.exp z.1 * z.1) w =
+      Real.exp w.2.1 * (C.originalPathField H).drift 0 w +
+        Real.exp w.2.1 * d.wholeSpaceEffectiveVariance C.density w :=
+  generator_exponential_price_mul_log (C.originalPathField H) (fun _ => rfl) w
+
+/-- At each spatial exit, the mixed compensator is the integral of the
+original local variance times the price. The log-price drift is removed by
+the existing martingale-primitive integration by parts. -/
+theorem OriginalCovariancePathLaw.stopped_exponential_price_cross
+    {H : WholeSpaceGeneratorFluxes C} (P : C.OriginalCovariancePathLaw H) (n : ℕ) :
+    let μ : Measure (VectorPath d.T) := P.pathLaw
+    let ℱ := relativeCompletedFiltration μ (planarNaturalPathFiltration d.T)
+    let τ := planarPathExit d.T hT.le (n : ℝ)
+    let S := fun t (u : VectorPath d.T) =>
+      Real.exp (u (min t (τ u))).1 - Real.exp (u ⟨0, le_rfl, hT.le⟩).1
+    let Q := fun w : ℝ × (ℝ × ℝ) =>
+      Real.exp w.2.1 * d.wholeSpaceEffectiveVariance C.density w
+    Martingale (fun t u => S t u * P.coordinate 0 (min t (τ u)) u -
+      planarPathCoefficientIntegral Q d.T hT.le (min t (τ u)).val u) ℱ μ :=
+  d.stopped_exponential_price_cross (hT := hT) (C.originalPathField H) P.pathLaw (fun _ => rfl)
+    (fun φ hφ hc => by
+      rw [P.occupation.trans C.occupation.symm]
+      exact C.originalPathField_generator_integrable H φ hφ hc)
+    P.generator_martingales
+    ((C.original_path_field_coefficients_integrable_timeLaw H P.pathLaw P.marginals).1 0)
+    (P.coordinate 0) (P.coordinate_adapted 0) (P.coordinate_continuous 0)
+    (P.coordinate_original.mono (fun _ hu => hu 0)) n
 
 end LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve
