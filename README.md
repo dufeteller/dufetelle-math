@@ -4,32 +4,61 @@ DufetelleMath is a Lean 4 library for analysis, measure theory, probability and
 stochastic calculus. Its main application is weak existence and exact
 calibration for local stochastic volatility (LSV) models.
 
-## Main results
+## Start here
 
-| Result | Lean import | Scope |
+| I want to… | Where to start |
+| --- | --- |
+| Understand the LSV theorems | [Models, hypotheses and conclusions](#lsv-theorems) |
+| Use a result in my own Lean proof | [A minimal Lean example](#reuse-a-result-in-lean) and the [import guide](docs/IMPORTS.md) |
+| Follow the proof of calibrated weak existence | [Proof routes for G0 and Heston](#follow-the-proofs) |
+
+## LSV theorems
+
+| Model | What Lean proves | Mathematical guide |
 | --- | --- | --- |
-| Real-valued factor (G0 class) | `LSV.MainTheorems.CalibratedWeakExistence` | [G0 assumptions and conclusions](docs/G0_FORMAL_SCOPE.md) |
-| Positive CIR factor (Heston–LSV) | `LSV.MainTheorems.HestonCalibratedWeakExistence` | [Heston assumptions and conclusions](docs/HESTON_FORMAL_SCOPE.md) |
+| G0, with a real-valued factor | Calibrated weak existence, a strictly positive log-price density for positive times, and Sobolev regularity of occupation density roots for $1<r<2$ | [G0 assumptions and conclusions](docs/G0_FORMAL_SCOPE.md) |
+| Heston–LSV, with a positive CIR factor | Calibrated weak existence for the strict Feller ratio $\nu>1$, and Sobolev regularity of occupation density roots for $1<r<2\nu/(1+\nu)$ | [Heston assumptions and conclusions](docs/HESTON_FORMAL_SCOPE.md) |
 
-Both theorems identify the log-price marginal at each time with that of the
-scalar local-volatility diffusion and establish regularity on the constructed
-law. Each has a general-law statement and a point-initial specialization.
+Exact calibration means that the log-price law equals the scalar
+local-volatility law at every time. Each theorem has a statement for a
+general joint initial law and a specialization for a deterministic
+initial state.
 
-## Organization
+## Reuse a result in Lean
 
-- [Foundations](Foundations.lean) covers weak differentiation, entropy, weighted
-  convergence, conditional laws, tightness and martingales.
-- [LSV](LSV.lean) collects the model development. The scalar and periodic
-  constructions, conditioning, compactness and stochastic reconstruction
-  support the two theorem entry points.
-- [Examples](Examples.lean) contains compiled uses of the library, including the
-  Heston regularity range. [Verification](verification/README.md) describes the
-  build and audits.
+Import the module that defines the theorem. The following example from
+[ReusableResults.lean](Examples/ReusableResults.lean#L19) applies the
+absolute continuity result to the exponential of a function.
 
-See the [mathematical map](docs/README.md), [import guide](docs/IMPORTS.md) and
-[scientific catalogue](FORMALIZED_RESULTS_CATALOG.md). The [development guide](docs/DEVELOPMENT.md)
-locates the optional research modules and explains the historical import paths.
-[Release 1.0.0 API documentation](https://dufeteller.github.io/dufetelle-math/)
+```lean
+import Foundations.Analysis.AbsolutelyContinuousExp
+
+open LSV
+
+#check absolutelyContinuous_exp
+
+example {f : ℝ → ℝ} {a b : ℝ} (hf : AbsolutelyContinuousOnInterval f a b) :
+    AbsolutelyContinuousOnInterval (fun t => Real.exp (f t)) a b :=
+  absolutelyContinuous_exp hf
+```
+
+[Selected results and their imports](FORMALIZED_RESULTS_CATALOG.md#selected-results) ·
+[Full catalogue by topic](FORMALIZED_RESULTS_CATALOG.md#contents) ·
+[Release 1.0.0 API reference](https://dufeteller.github.io/dufetelle-math/)
+
+## Follow the proofs
+
+The [G0 proof route](docs/G0_FORMAL_SCOPE.md#proof-structure) starts from
+the scalar target diffusion and constructs a joint probability law.
+The [Heston proof route](docs/HESTON_FORMAL_SCOPE.md#proof-structure)
+includes the estimates needed for the square-root factor. Start with the
+[constant-coefficient example](Examples/ConstantCoefficients.lean#L91)
+for a G0 application or the [Heston example](Examples/Heston.lean#L38)
+for an explicit regularity exponent.
+
+The [reading guide](docs/README.md) connects related results and examples.
+The [development guide](docs/DEVELOPMENT.md) explains the module structure
+and historical import paths.
 
 ## Build and verify
 

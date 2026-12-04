@@ -1,8 +1,9 @@
 # Catalogue of formalized results beyond the LSV existence theorem
 
 This catalogue groups **55 families** of mathematical results, represented by
-**71 Lean statements** with individual kernel axiom checks. The main assembled
-G0 LSV existence theorem is described in the [formal scope guide](docs/G0_FORMAL_SCOPE.md).
+**72 Lean statements** with individual kernel axiom checks. The two
+existence theorems have separate mathematical guides.
+[G0](docs/G0_FORMAL_SCOPE.md) · [Heston–LSV](docs/HESTON_FORMAL_SCOPE.md)
 
 Each entry gives a mathematical statement, a displayed LaTeX formula, its scope
 and limitations, and links to the exact Lean declarations. The formulas are
@@ -27,14 +28,28 @@ that its inputs exist in every model.
   It includes technical and private declarations, not independent research results.
   The subsequent inventory audit module is not included in that historical count.
 
+## Selected results
+
+These entry points include companion results from the same development.
+
+| If you need to… | What the theorem gives | Import |
+| --- | --- | --- |
+| Pass to the limit in weighted weak derivatives | Constructs a weak derivative of the limit from strong convergence and an energy bound | [`weighted_derivative_of_strong_limit`](Foundations/Analysis/WeightedDerivativeStrongLimit.lean#L29) · `Foundations.Analysis.WeightedDerivativeStrongLimit` |
+| Pass to the limit in a calibrated flux | Strong $L^1$ convergence of the normalized flux when the limit marginal can vanish | [`flux_L1_tendsto_nonnegative_marginal`](Foundations/MeasureTheory/CalibratedFluxConvergence.lean#L136) · `Foundations.MeasureTheory.CalibratedFluxConvergence` |
+| Pass to the limit in all roots of a density | Strong $L^r$ convergence of the $1/r$ roots for each $r\ge 1$ from strong $L^1$ convergence of the densities | [`density_root_strong_convergence`](Foundations/MeasureTheory/DensityRoots.lean#L59) · `Foundations.MeasureTheory.DensityRoots` |
+| Change from a logarithmic to a positive factor coordinate | Transports both weak derivatives of a density root and extends by zero under the stated boundary integrability condition | [`exp_root_weak_derivatives`](LSV/Analysis/ExponentialSobolevTransport.lean#L492) · `LSV.Analysis.ExponentialSobolevTransport` |
+| Prove tightness of Heston approximation paths | One positive-order inverse moment of the initial CIR factor suffices under the other stated hypotheses | [`approximation_path_tightness_of_initial_inverse_moment`](LSV/Heston/Limits/PathTightness.lean#L598) · `LSV.Heston.Limits.PathTightness` |
+
 ## Contents
 
-- Analysis and weak differentiation
-- Time, BV and compactness
-- Conditioning and fluxes
-- Scalar diffusions and PDEs
-- LSV constructions and entropy
-- Probability and stochastic calculus
+- [Analysis and weak differentiation](#analysis-and-weak-differentiation)
+- [Time, BV and compactness](#time-bv-and-compactness)
+- [Conditioning and fluxes](#conditioning-and-fluxes)
+- [Scalar diffusions and PDEs](#scalar-diffusions-and-pdes)
+- [LSV constructions and entropy](#lsv-constructions-and-entropy)
+- [Probability and stochastic calculus](#probability-and-stochastic-calculus)
+- [Reuse and interpretation](#reuse-and-interpretation)
+- [Verification](#verification)
 
 ## Analysis and weak differentiation
 
@@ -74,8 +89,8 @@ The [standalone proof](Foundations/MeasureTheory/EntropyVitali.lean) supplies th
 
 **Lean declarations:**
 
-- `LSV.entropy_vitali_Lp` — [LSV/EntropyVitali.lean:37](LSV/EntropyVitali.lean#L44).
-- `LSV.growth_uniformIntegrable` — [LSV/EntropyVitali.lean:13](LSV/EntropyVitali.lean#L17).
+- `LSV.entropy_vitali_Lp` — [LSV/EntropyVitali.lean:44](LSV/EntropyVitali.lean#L44).
+- `LSV.growth_uniformIntegrable` — [LSV/EntropyVitali.lean:17](LSV/EntropyVitali.lean#L17).
 
 ### 3. Entropy convergence on an infinite measure space
 
@@ -388,8 +403,8 @@ $$
 
 **Lean declarations:**
 
-- `LSV.SelectedFiniteDensitySequence.torusMoment_riesz_probability` — [LSV/ConstructedTorusProbabilityCurve.lean:12](LSV/ConstructedTorusProbabilityCurve.lean#L14).
-- `LSV.SelectedFiniteDensitySequence.torusLaw_continuous` — [LSV/ConstructedTorusProbabilityCurve.lean:32](LSV/ConstructedTorusProbabilityCurve.lean#L34).
+- `LSV.SelectedFiniteDensitySequence.torusMoment_riesz_probability` — [LSV/ConstructedTorusProbabilityCurve.lean:14](LSV/ConstructedTorusProbabilityCurve.lean#L14).
+- `LSV.SelectedFiniteDensitySequence.torusLaw_continuous` — [LSV/ConstructedTorusProbabilityCurve.lean:34](LSV/ConstructedTorusProbabilityCurve.lean#L34).
 
 ### 19. Uniform entry for a Riccati differential inequality
 
@@ -523,8 +538,8 @@ The [conditional-expectation theorem](Foundations/MeasureTheory/CompletedFibreCo
 
 **Lean declarations:**
 
-- `LSV.Calibration.completedConditionalMoment_measurable` — [Foundations/MeasureTheory/BorelCompletedCalibration.lean:32](Foundations/MeasureTheory/BorelCompletedCalibration.lean#L34).
-- `LSV.Calibration.completedConditionalMoment_calibration` — [Foundations/MeasureTheory/BorelCompletedCalibration.lean:89](Foundations/MeasureTheory/BorelCompletedCalibration.lean#L91).
+- `LSV.Calibration.completedConditionalMoment_measurable` — [Foundations/MeasureTheory/BorelCompletedCalibration.lean:34](Foundations/MeasureTheory/BorelCompletedCalibration.lean#L34).
+- `LSV.Calibration.completedConditionalMoment_calibration` — [Foundations/MeasureTheory/BorelCompletedCalibration.lean:91](Foundations/MeasureTheory/BorelCompletedCalibration.lean#L91).
 
 ## Scalar diffusions and PDEs
 
@@ -709,8 +724,8 @@ $$
 
 **Lean declarations:**
 
-- `LSV.smoothedFactorDrift_uniform_one_sided` — [LSV/ConcreteDriftApproximation.lean:128](LSV/ConcreteDriftApproximation.lean#L131).
-- `LSV.smoothedFactorDrift_ae_tendsto` — [LSV/ConcreteDriftApproximation.lean:157](LSV/ConcreteDriftApproximation.lean#L162).
+- `LSV.smoothedFactorDrift_uniform_one_sided` — [LSV/ConcreteDriftApproximation.lean:131](LSV/ConcreteDriftApproximation.lean#L131).
+- `LSV.smoothedFactorDrift_ae_tendsto` — [LSV/ConcreteDriftApproximation.lean:162](LSV/ConcreteDriftApproximation.lean#L162).
 
 ### 36. Centred entropy dissipation on the torus
 
@@ -732,7 +747,7 @@ $$
 **Lean declarations:**
 
 - `LSV.TorusLSVData.centered_entropy_inequality` — [LSV/TorusEntropy.lean:236](LSV/TorusEntropy.lean#L236).
-- `LSV.TorusLSVData.centered_entropy_inequality_price_independent` — [LSV/TorusEntropy.lean:402](LSV/TorusEntropy.lean#L405).
+- `LSV.TorusLSVData.centered_entropy_inequality_price_independent` — [LSV/TorusEntropy.lean:405](LSV/TorusEntropy.lean#L405).
 
 ### 37. Time differentiation of conditional entropy
 

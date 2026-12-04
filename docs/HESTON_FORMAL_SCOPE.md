@@ -1,10 +1,22 @@
 # Heston–LSV
 
-Import `LSV.MainTheorems.HestonCalibratedWeakExistence`. Its two entry points are
-`LSV.Heston.heston_calibrated_weak_existence` for a joint initial law and
-`LSV.Heston.heston_calibrated_weak_existence_point` for a deterministic initial
-state. They are also available through `import LSV`.
-[Lean statements](../LSV/MainTheorems/HestonCalibratedWeakExistence.lean)
+## Model
+
+The positive factor $Y$ follows the CIR equation
+$$
+dY_t=\kappa(\theta-Y_t)\,dt+\xi\sqrt{Y_t}\,dB_t.
+$$
+The log-price $X$ uses effective variance
+$A(t,x,y)=a(t,x)y/M(t,x)$, where $M(t,X_t)$ represents
+$\mathbb E[Y_t\mid X_t]$. Its drift is $-A/2$ and the Brownian drivers
+have constant correlation $\rho$.
+
+| Initial condition | Declaration |
+| --- | --- |
+| Joint initial law with the moments below | [`heston_calibrated_weak_existence`](../LSV/MainTheorems/HestonCalibratedWeakExistence.lean#L17) |
+| Deterministic initial point with $Y_0>0$ | [`heston_calibrated_weak_existence_point`](../LSV/MainTheorems/HestonCalibratedWeakExistence.lean#L31) |
+
+Both declarations are available from `LSV.MainTheorems.HestonCalibratedWeakExistence`.
 
 ## Hypotheses
 
@@ -17,48 +29,18 @@ $t$. Time dependence may be Borel.
 For the CIR factor, the parameters `kappa`, `theta`, and `xi` are positive and
 the constant correlation satisfies $|\rho|<1$. With
 $\nu=2\kappa\theta/\xi^2$, the strict Feller condition is $\nu>1$.
-The general initial law is supported on positive factor values. It has finite
-$\mathbb E[e^{X_0}]$, finite positive integral moments of the factor, and
-finite inverse moments $\mathbb E[Y_0^{-s}]$ for $0<s<\nu$. The two initial
-coordinates may be dependent. For a point initial law, the moment conditions
-follow from $Y_0>0$.
-
-## Estimates with weaker initial assumptions
-
-The selected cutoff laws satisfy
-$\mathbb E[(Y_t^n)^{-p}] \le C\,\mathbb E[(t+Y_0^n)^{-p}]$
-for $0<p<\nu$ and $0<t\le T$. This gives uniform bounds on every
-positive-time window for any positive initial factor law. The selected
-periodic laws inherit those bounds on the same windows.
-[Positive-time bound](../LSV/Heston/CIR/InverseMomentSmoothing.lean) ·
-[Periodic transfer](../LSV/Heston/Estimates/PeriodicMoments.lean)
-
-For $1<p<\nu$, the time integral is bounded by a constant times the
-initial inverse moment of order $p-1$. The same single moment controls
-the occupation power budgets for log-factor drift and variance. The time-integrated log drift and
-log variance regularisation defects tend to zero without any initial
-inverse moment. These estimates apply to the cutoff construction. The
-existence theorem for a general initial law still has the hypotheses
-stated above.
-[Occupation bound](../LSV/Heston/CIR/InverseMomentOccupation.lean) ·
-[Generator budgets](../LSV/Heston/Estimates/ConditionalBudgets.lean) ·
-[Coefficient defects](../LSV/Heston/CIR/DefectWithoutInitialInverse.lean)
-
-For every $\alpha>0$, the single moment $\mathbb E[Y_0^{-\alpha}]<\infty$
-also suffices for tightness of the joint approximation path laws, given
-the positive moments in the existence theorem. A joint occupation estimate
-conditions on time and log price to control the calibrated price coefficient.
-The extracted law on continuous paths has the prescribed initial trace.
-[Price occupation budgets](../LSV/Heston/Estimates/OccupationPriceBudget.lean) ·
-[Path tightness](../LSV/Heston/Limits/PathTightness.lean)
+The general initial law is supported on positive factor values. It satisfies
+$\mathbb E[e^{X_0}]<\infty$, $\mathbb E[Y_0^m]<\infty$ for each positive
+integer $m$, and $\mathbb E[Y_0^{-p}]<\infty$ for every $0<p<\nu$. The two
+initial coordinates may be dependent. For a point initial law, these
+moments follow from $Y_0>0$.
+[Inverse-moment requirements for individual proof steps](#estimates-for-the-approximating-laws)
 
 ## Conclusions
 
-On one continuous path law, the stochastic equations use the original CIR
-drift and diffusion and the exact local variance quotient
-$a(t,X_t)Y_t/M(t,X_t)$, where $M(t,x)$ represents the conditional factor
-mean given the log price. The Brownian product compensated by $\rho t$
-is a martingale. At every time the log-price marginal equals that of the
+Lean constructs a continuous path law satisfying the stochastic equations
+with the effective variance above. The compensated Brownian product
+$W_tB_t-\rho t$ is a martingale. At every time the log-price marginal equals that of the
 scalar local-volatility diffusion, and $e^{X_t}$ is a true martingale.
 [Stochastic equations in Lean](../LSV/Heston/Model/WeakSolution.lean)
 
@@ -86,3 +68,32 @@ regularity range at $\nu=3/2$ and for $\nu>1$ arbitrarily close to one.
 4. [Stochastic reconstruction](../LSV/Heston/Model/WeakSolution.lean) and
    [Sobolev transport](../LSV/Heston/Model/SobolevRegularity.lean) give the
    physical equations and density regularity.
+
+## Estimates for the approximating laws
+
+The comparison below concerns initial **inverse** moments. The model and
+the other initial-law hypotheses of each declaration are linked in the
+first column.
+
+| Lean result | Initial inverse moments | Conclusion |
+| --- | --- | --- |
+| [Calibrated weak existence](../LSV/MainTheorems/HestonCalibratedWeakExistence.lean#L17) | Every order $0<p<\nu$ | Solution with the calibrated marginal and physical Sobolev regularity |
+| [Path tightness](../LSV/Heston/Limits/PathTightness.lean#L598) | One order $\alpha>0$, which can be arbitrarily small | Tightness and a subsequence of continuous path laws with the prescribed initial trace |
+| [Positive-time smoothing](../LSV/Heston/CIR/InverseMomentSmoothing.lean#L52) | None | Uniform inverse moments of order $0<p<\nu$ on every interval separated from zero |
+| [Integrated moment bound](../LSV/Heston/CIR/InverseMomentOccupation.lean#L36) | A bound in terms of the clipped initial moment of order $p-1$ | Inverse moment of order $1<p<\nu$ integrated over the whole horizon |
+| [Log coefficient defects](../LSV/Heston/CIR/DefectWithoutInitialInverse.lean#L117) | None | Time-integrated absolute drift and variance errors tend to zero in logarithmic coordinates |
+
+The smoothing estimate for the selected cutoff laws is
+$$
+\mathbb E[(Y_t^n)^{-p}]
+\le C\,\mathbb E[(t+Y_0^n)^{-p}],
+\qquad 0<p<\nu,\quad 0<t\le T.
+$$
+The selected periodic laws inherit the positive-time bounds.
+[Periodic transfer](../LSV/Heston/Estimates/PeriodicMoments.lean)
+
+For path tightness, occupation bounds at a power strictly above one
+control the factor generator and the calibrated price coefficient.
+The price estimate conditions jointly on time and log-price.
+[Factor generator budgets](../LSV/Heston/Estimates/ConditionalBudgets.lean) ·
+[Price occupation budgets](../LSV/Heston/Estimates/OccupationPriceBudget.lean)
