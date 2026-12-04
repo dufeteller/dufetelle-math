@@ -1,7 +1,7 @@
 {
   "date": "2026-11-28",
   "selection_families": 55,
-  "representatives_checked": 71,
+  "representatives_checked": 72,
   "indexed_declarations": 6098,
   "build_command": "lake build LSV.FormalizedResultsInventoryAudit",
   "build_success": true,
@@ -342,15 +342,26 @@
       "source_sha256": "002a1581380c62aa7709764b7e47a6552b7ce5dc0720275a230966f8c9f4a8f3"
     },
     {
-      "name": "LSV.Calibration.flux_L1_tendsto",
+      "name": "LSV.Calibration.flux_L1_tendsto_nonnegative_marginal",
       "file": "Foundations/MeasureTheory/CalibratedFluxConvergence.lean",
-      "line": 127,
+      "line": 136,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "79036d22d6abb33e4884a3e311d6c7daba9349d3b0b7e918156ae4f05a9b25b3"
+      "source_sha256": "d9de7d119ae2dd0904f0399438046832a9aba75d5e7057e6331a1bc5499fc058"
+    },
+    {
+      "name": "LSV.Calibration.flux_L1_tendsto",
+      "file": "Foundations/MeasureTheory/CalibratedFluxConvergence.lean",
+      "line": 183,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "d9de7d119ae2dd0904f0399438046832a9aba75d5e7057e6331a1bc5499fc058"
     },
     {
       "name": "LSV.unbounded_mixed_flux_L1_tendsto",

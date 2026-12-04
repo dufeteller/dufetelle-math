@@ -465,7 +465,7 @@ $$
 
 ### 23. Strong convergence of the calibrated flux
 
-**Mathematical statement.** On a product of s-finite measure spaces, let $p_n,p\ge0$ be integrable, with marginals $q_n,q$. Let $V_n,V$ be positive wherever their respective densities are nonzero, with integrable weighted densities. Assume $q>0$ a.e. and both linear $L^1$ convergences below. Define $M_n=\int V_np_n\,d\nu/q_n$, $M=\int Vp\,d\nu/q$, using the theorem's conventions on exceptional fibres. Then:
+**Mathematical statement.** On a product of s-finite measure spaces, let $p_n,p\ge0$ be integrable, with marginals $q_n,q$. Let $V_n,V$ be positive wherever their respective densities are nonzero, with integrable weighted densities. Assume both linear $L^1$ convergences below. Define $M_n=\int V_np_n\,d\nu/q_n$, $M=\int Vp\,d\nu/q$, using the theorem's conventions on exceptional fibres. Then:
 
 $$
 p_n\to p,\quad V_np_n\to Vp\quad\text{in }L^1(\mu\otimes\nu)
@@ -476,11 +476,12 @@ $$
 
 **Scope:** general on product measure spaces.
 
-**Limitations.** Flux mass conservation closes the Scheffé argument. No uniform lower denominator bound is assumed; positivity of the limiting marginal is explicit.
+**Limitations.** Flux mass conservation closes the Scheffé argument. Both marginals may vanish. Each flux is extended by zero on fibres where its marginal vanishes.
 
 **Lean declarations:**
 
-- `LSV.Calibration.flux_L1_tendsto` — [Foundations/MeasureTheory/CalibratedFluxConvergence.lean:127](Foundations/MeasureTheory/CalibratedFluxConvergence.lean#L127).
+- `LSV.Calibration.flux_L1_tendsto_nonnegative_marginal` — [Foundations/MeasureTheory/CalibratedFluxConvergence.lean:136](Foundations/MeasureTheory/CalibratedFluxConvergence.lean#L136).
+- `LSV.Calibration.flux_L1_tendsto` — [Foundations/MeasureTheory/CalibratedFluxConvergence.lean:183](Foundations/MeasureTheory/CalibratedFluxConvergence.lean#L183).
 
 ### 24. Mixed-flux convergence with unbounded multipliers
 
