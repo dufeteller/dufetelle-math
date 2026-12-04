@@ -256,26 +256,17 @@ private theorem positive_moment_bound_uniform_ge_two
   exact ⟨(hLn t ht).1,
     positive_moment_gronwall M A.T C Bₙ m₀ A.T_pos hC hBₙ hm₀ hM hbd hGr t ht⟩
 
-/-- All positive physical moments and all inverse moments below the Feller
-index are uniform on the concrete sequence of approximants. -/
-theorem cir_uniform_moments
+/-- Positive physical moments on the concrete cutoff laws. -/
+theorem cir_uniform_positive_moments
     (A : LocalVariance) (P : CIRParameters) (μ : ProbabilityMeasure (ℝ × ℝ))
     (hpos : ∀ᵐ z ∂(μ : Measure (ℝ × ℝ)), 0 < z.2)
     (hprice : Integrable (fun z : ℝ × ℝ => Real.exp z.1) (μ : Measure (ℝ × ℝ)))
-    (hpositive : ∀ m > 0, Integrable (fun z : ℝ × ℝ => z.2 ^ m) (μ : Measure (ℝ × ℝ)))
-    (hinverse : ∀ p : ℝ, 0 < p → p < P.nu →
-      Integrable (fun z : ℝ × ℝ => z.2 ^ (-p)) (μ : Measure (ℝ × ℝ))) :
+    (hpositive : ∀ m > 0, Integrable (fun z : ℝ × ℝ => z.2 ^ m) (μ : Measure (ℝ × ℝ))) :
     let G := g0_approximation_family A P μ hpos hprice
     (∀ m > 0, ∃ U : ℝ, 0 ≤ U ∧ ∀ n : ℕ, ∀ t ∈ Icc 0 A.T,
       Integrable (fun z : ℝ × ℝ => Real.exp (m * z.2)) ((G n).curve.law t : Measure (ℝ × ℝ)) ∧
-      (∫ z, Real.exp (m * z.2) ∂((G n).curve.law t : Measure (ℝ × ℝ))) ≤ U) ∧
-    (∀ p : ℝ, 0 < p → p < P.nu → ∃ N : ℝ, 0 ≤ N ∧ ∀ n : ℕ, ∀ t ∈ Icc 0 A.T,
-      Integrable (fun z : ℝ × ℝ => Real.exp (-p * z.2)) ((G n).curve.law t : Measure (ℝ × ℝ)) ∧
-      (∫ z, Real.exp (-p * z.2) ∂((G n).curve.law t : Measure (ℝ × ℝ))) ≤ N) := by
-  intro G
-  refine ⟨?_, fun p hp hν => inverse_moment_bound_uniform A P μ hpos hprice p hp hν
-    (hinverse p hp hν)⟩
-  intro m hm
+      (∫ z, Real.exp (m * z.2) ∂((G n).curve.law t : Measure (ℝ × ℝ))) ≤ U) := by
+  intro G m hm
   let k := max 2 ⌈m⌉₊
   let m' : ℝ := k
   have hk : 2 ≤ k := le_max_left _ _
@@ -306,6 +297,28 @@ theorem cir_uniform_moments
   rw [integral_add (integrable_const (1 : ℝ)) (h n t ht).1]
   simpa only [integral_const, probReal_univ, smul_eq_mul, one_mul] using
     add_le_add (le_refl (1 : ℝ)) (h n t ht).2
+
+
+/-- All positive physical moments and all inverse moments below the Feller
+index are uniform on the concrete sequence of approximants. -/
+theorem cir_uniform_moments
+    (A : LocalVariance) (P : CIRParameters) (μ : ProbabilityMeasure (ℝ × ℝ))
+    (hpos : ∀ᵐ z ∂(μ : Measure (ℝ × ℝ)), 0 < z.2)
+    (hprice : Integrable (fun z : ℝ × ℝ => Real.exp z.1) (μ : Measure (ℝ × ℝ)))
+    (hpositive : ∀ m > 0, Integrable (fun z : ℝ × ℝ => z.2 ^ m) (μ : Measure (ℝ × ℝ)))
+    (hinverse : ∀ p : ℝ, 0 < p → p < P.nu →
+      Integrable (fun z : ℝ × ℝ => z.2 ^ (-p)) (μ : Measure (ℝ × ℝ))) :
+    let G := g0_approximation_family A P μ hpos hprice
+    (∀ m > 0, ∃ U : ℝ, 0 ≤ U ∧ ∀ n : ℕ, ∀ t ∈ Icc 0 A.T,
+      Integrable (fun z : ℝ × ℝ => Real.exp (m * z.2)) ((G n).curve.law t : Measure (ℝ × ℝ)) ∧
+      (∫ z, Real.exp (m * z.2) ∂((G n).curve.law t : Measure (ℝ × ℝ))) ≤ U) ∧
+    (∀ p : ℝ, 0 < p → p < P.nu → ∃ N : ℝ, 0 ≤ N ∧ ∀ n : ℕ, ∀ t ∈ Icc 0 A.T,
+      Integrable (fun z : ℝ × ℝ => Real.exp (-p * z.2)) ((G n).curve.law t : Measure (ℝ × ℝ)) ∧
+      (∫ z, Real.exp (-p * z.2) ∂((G n).curve.law t : Measure (ℝ × ℝ))) ≤ N) := by
+  intro G
+  exact ⟨cir_uniform_positive_moments A P μ hpos hprice hpositive,
+    fun p hp hν => inverse_moment_bound_uniform A P μ hpos hprice p hp hν
+      (hinverse p hp hν)⟩
 
 end
 end LSV.Heston

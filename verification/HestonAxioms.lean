@@ -13,3 +13,6 @@ import LSV.Heston.CIR.DefectWithoutInitialInverse
 #print axioms LSV.Heston.cir_torus_inverse_moment_tails_after
 #print axioms LSV.Heston.cir_factor_generator_power_budgets
 #print axioms LSV.exp_root_weak_derivatives
+#print axioms LSV.Heston.cir_price_occupation_power_budget
+#print axioms LSV.Heston.cir_generator_occupation_power_budgets_of_initial_moment
+#print axioms LSV.Heston.approximation_path_tightness_of_initial_inverse_moment

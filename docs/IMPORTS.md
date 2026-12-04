@@ -28,6 +28,7 @@ The top-level `LSV` remains available for projects that use its broad interface.
 | General and point-initial calibrated weak existence (G0) | `LSV.MainTheorems.CalibratedWeakExistence` |
 | Positive-time and integrated CIR inverse moments | `LSV.Heston.CIR.InverseMomentOccupation` |
 | Vanishing CIR log-coefficient defect with positive initial factor | `LSV.Heston.CIR.DefectWithoutInitialInverse` |
+| Heston approximation path tightness from one inverse moment | `LSV.Heston.Limits.PathTightness` |
 | General and point-initial Heston–LSV | `LSV.MainTheorems.HestonCalibratedWeakExistence` |
 
 ## Migrating existing clients

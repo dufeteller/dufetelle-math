@@ -44,6 +44,14 @@ stated above.
 [Generator budgets](../LSV/Heston/Estimates/ConditionalBudgets.lean) ·
 [Coefficient defects](../LSV/Heston/CIR/DefectWithoutInitialInverse.lean)
 
+For every $\alpha>0$, the single moment $\mathbb E[Y_0^{-\alpha}]<\infty$
+also suffices for tightness of the joint approximation path laws, given
+the positive moments in the existence theorem. A joint occupation estimate
+conditions on time and log price to control the calibrated price coefficient.
+The extracted law on continuous paths has the prescribed initial trace.
+[Price occupation budgets](../LSV/Heston/Estimates/OccupationPriceBudget.lean) ·
+[Path tightness](../LSV/Heston/Limits/PathTightness.lean)
+
 ## Conclusions
 
 On one continuous path law, the stochastic equations use the original CIR

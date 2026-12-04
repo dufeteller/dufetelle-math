@@ -1,5 +1,5 @@
 import LSV.Heston.Approximation.CalibratedLaws
-import LSV.Heston.Estimates.ConditionalBudgets
+import LSV.Heston.Estimates.OccupationPriceBudget
 import LSV.Heston.Limits.StoppedPaths
 import LSV.PlanarPathOccupationL1
 import LSV.BoundedStoppedDriftTightness
@@ -346,11 +346,8 @@ private theorem approximation_path_power_budgets
     (A : LocalVariance) (P : CIRParameters) (μ : ProbabilityMeasure (ℝ × ℝ))
     (hpos : ∀ᵐ z ∂(μ : Measure (ℝ × ℝ)), 0 < z.2)
     (hprice : Integrable (fun z : ℝ × ℝ => Real.exp z.1) (μ : Measure (ℝ × ℝ)))
-    (hpositive : ∀ m : ℕ, 0 < m →
-      Integrable (fun z : ℝ × ℝ => z.2 ^ m) (μ : Measure (ℝ × ℝ)))
-    (hinverse : ∀ p : ℝ, 0 < p → p < P.nu →
-      Integrable (fun z : ℝ × ℝ => z.2 ^ (-p)) (μ : Measure (ℝ × ℝ))) :
-    let s := cirTightnessExponent P
+    (s : ℝ) (hs : 1 < s)
+    (budget : CIRGeneratorOccupationPowerBudgets A P μ hpos hprice s) :
     let G := g0_approximation_family A P μ hpos hprice
     let Q := fun n => approximationPathLaw (G n)
     let σ := fun n => (Q n : Measure (Path A.T)).prod (activeTimeMeasure A.T)
@@ -360,10 +357,9 @@ private theorem approximation_path_power_budgets
       (∫ w, (pathVariance (G n) i (e w))^s ∂σ n) ≤ B ∧
       Integrable (fun w => |pathDrift (G n) i (e w)|^s) (σ n) ∧
       (∫ w, |pathDrift (G n) i (e w)|^s ∂σ n) ≤ B := by
-  intro s G Q σ e
-  have hs : 1 < s := (cirTightnessExponent_bounds P).1
+  intro G Q σ e
   have hs0 : 0 ≤ s := (zero_lt_one.trans hs).le
-  obtain ⟨B,hB,h⟩ := cir_outer_generator_power_budgets A P μ hpos hprice hpositive hinverse
+  obtain ⟨B,hB,h⟩ := budget
   refine ⟨B,hB,?_⟩
   intro n i
   have hvar i := approximation_occupation_pullback (G n) (fun w => pathVariance (G n) i w ^ s)
@@ -448,10 +444,8 @@ private theorem approximation_path_laws_isTight
     (A : LocalVariance) (P : CIRParameters) (μ : ProbabilityMeasure (ℝ × ℝ))
     (hpos : ∀ᵐ z ∂(μ : Measure (ℝ × ℝ)), 0 < z.2)
     (hprice : Integrable (fun z : ℝ × ℝ => Real.exp z.1) (μ : Measure (ℝ × ℝ)))
-    (hpositive : ∀ m : ℕ, 0 < m →
-      Integrable (fun z : ℝ × ℝ => z.2 ^ m) (μ : Measure (ℝ × ℝ)))
-    (hinverse : ∀ p : ℝ, 0 < p → p < P.nu →
-      Integrable (fun z : ℝ × ℝ => z.2 ^ (-p)) (μ : Measure (ℝ × ℝ))) :
+    (s : ℝ) (hs : 1 < s)
+    (budget : CIRGeneratorOccupationPowerBudgets A P μ hpos hprice s) :
     IsTightMeasureSet (range (fun n =>
       (approximationPathLaw (g0_approximation_family A P μ hpos hprice n) :
         Measure (Path A.T)))) := by
@@ -465,9 +459,7 @@ private theorem approximation_path_laws_isTight
   let I : Fin 2 → ℕ → Ω → C(J, ℝ) :=
     fun i n u => ![(G n).sde.priceIntegral,(G n).sde.factorIntegral] i u
   let f := fun (i : Fin 2) n (t : J) (u : Ω) => pathVariance (G n) i (t.1,u t)
-  let s := cirTightnessExponent P
-  have hs : 1 < s := (cirTightnessExponent_bounds P).1
-  obtain ⟨B,_,hbudget⟩ := approximation_path_power_budgets A P μ hpos hprice hpositive hinverse
+  obtain ⟨B,_,hbudget⟩ := approximation_path_power_budgets A P μ hpos hprice s hs budget
   have hW (i : Fin 2) (n : ℕ) :
       FiniteHorizonBrownian A.T A.T_pos.le (Q n : Measure Ω) (ℱ n) (W i n) := by
     fin_cases i
@@ -570,16 +562,12 @@ private theorem approximation_path_laws_isTight
     ext t <;> rfl
   simpa only [he,Measure.map_id] using h
 
-/-- The selected Heston approximation path laws are tight and a single
-subsequence converges narrowly to a law on the whole horizon. -/
-theorem approximation_path_tightness
+private theorem approximation_path_tightness_of_budget
     (A : LocalVariance) (P : CIRParameters) (μ : ProbabilityMeasure (ℝ × ℝ))
     (hpos : ∀ᵐ z ∂(μ : Measure (ℝ × ℝ)), 0 < z.2)
     (hprice : Integrable (fun z : ℝ × ℝ => Real.exp z.1) (μ : Measure (ℝ × ℝ)))
-    (hpositive : ∀ m : ℕ, 0 < m →
-      Integrable (fun z : ℝ × ℝ => z.2 ^ m) (μ : Measure (ℝ × ℝ)))
-    (hinverse : ∀ p : ℝ, 0 < p → p < P.nu →
-      Integrable (fun z : ℝ × ℝ => z.2 ^ (-p)) (μ : Measure (ℝ × ℝ))) :
+    (s : ℝ) (hs : 1 < s)
+    (budget : CIRGeneratorOccupationPowerBudgets A P μ hpos hprice s) :
     let G := g0_approximation_family A P μ hpos hprice
     let Q := fun n => approximationPathLaw (G n)
     IsTightMeasureSet (range (fun n => (Q n : Measure (Path A.T)))) ∧
@@ -587,7 +575,7 @@ theorem approximation_path_tightness
       StrictMono σ ∧ Tendsto (fun n => Q (σ n)) atTop (𝓝 L) ∧
       L.map (fun u => u ⟨0,le_rfl,A.T_pos.le⟩) = logInitialLaw μ := by
   intro G Q
-  have ht := approximation_path_laws_isTight A P μ hpos hprice hpositive hinverse
+  have ht := approximation_path_laws_isTight A P μ hpos hprice s hs budget
   refine ⟨ht,?_⟩
   have hc : IsCompact (closure (range Q)) := by
     apply isCompact_closure_of_isTightMeasureSet
@@ -604,6 +592,45 @@ theorem approximation_path_tightness
   simp_rw [hinit] at hlim₀
   let I := initial_log_approximation μ hpos
   exact tendsto_nhds_unique hlim₀ (I.narrow.comp hσ.tendsto_atTop)
+
+/-- The selected Heston laws are tight from any one positive-order initial
+inverse moment, with all positive factor moments as in the existence theorem. -/
+theorem approximation_path_tightness_of_initial_inverse_moment
+    (A : LocalVariance) (P : CIRParameters) (μ : ProbabilityMeasure (ℝ × ℝ))
+    (hpos : ∀ᵐ z ∂(μ : Measure (ℝ × ℝ)), 0 < z.2)
+    (hprice : Integrable (fun z : ℝ × ℝ => Real.exp z.1) (μ : Measure (ℝ × ℝ)))
+    (hpositive : ∀ m : ℕ, 0 < m →
+      Integrable (fun z : ℝ × ℝ => z.2 ^ m) (μ : Measure (ℝ × ℝ)))
+    (α : ℝ) (hα : 0 < α)
+    (hinit : Integrable (fun z : ℝ × ℝ => z.2^(-α)) (μ : Measure (ℝ × ℝ))) :
+    let G := g0_approximation_family A P μ hpos hprice
+    let Q := fun n => approximationPathLaw (G n)
+    IsTightMeasureSet (range (fun n => (Q n : Measure (Path A.T)))) ∧
+    ∃ (L : ProbabilityMeasure (Path A.T)) (σ : ℕ → ℕ),
+      StrictMono σ ∧ Tendsto (fun n => Q (σ n)) atTop (𝓝 L) ∧
+      L.map (fun u => u ⟨0,le_rfl,A.T_pos.le⟩) = logInitialLaw μ := by
+  obtain ⟨s,hs,budget⟩ := cir_generator_occupation_power_budgets_of_initial_moment
+    A P μ hpos hprice hpositive α hα hinit
+  exact approximation_path_tightness_of_budget A P μ hpos hprice s hs budget
+
+/-- The selected Heston approximation path laws are tight and a single
+subsequence converges narrowly to a law on the whole horizon. -/
+theorem approximation_path_tightness
+    (A : LocalVariance) (P : CIRParameters) (μ : ProbabilityMeasure (ℝ × ℝ))
+    (hpos : ∀ᵐ z ∂(μ : Measure (ℝ × ℝ)), 0 < z.2)
+    (hprice : Integrable (fun z : ℝ × ℝ => Real.exp z.1) (μ : Measure (ℝ × ℝ)))
+    (hpositive : ∀ m : ℕ, 0 < m →
+      Integrable (fun z : ℝ × ℝ => z.2 ^ m) (μ : Measure (ℝ × ℝ)))
+    (hinverse : ∀ p : ℝ, 0 < p → p < P.nu →
+      Integrable (fun z : ℝ × ℝ => z.2 ^ (-p)) (μ : Measure (ℝ × ℝ))) :
+    let G := g0_approximation_family A P μ hpos hprice
+    let Q := fun n => approximationPathLaw (G n)
+    IsTightMeasureSet (range (fun n => (Q n : Measure (Path A.T)))) ∧
+    ∃ (L : ProbabilityMeasure (Path A.T)) (σ : ℕ → ℕ),
+      StrictMono σ ∧ Tendsto (fun n => Q (σ n)) atTop (𝓝 L) ∧
+      L.map (fun u => u ⟨0,le_rfl,A.T_pos.le⟩) = logInitialLaw μ := by
+  exact approximation_path_tightness_of_initial_inverse_moment A P μ hpos hprice hpositive
+    1 zero_lt_one (hinverse 1 zero_lt_one P.one_lt_nu)
 
 end
 end LSV.Heston
