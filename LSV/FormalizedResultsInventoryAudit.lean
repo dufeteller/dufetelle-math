@@ -77,6 +77,7 @@ import LSV
 #print axioms LSV.conditional_variance_bounded_price_multiplier
 
 -- 23. Strong convergence of the calibrated flux
+#print axioms LSV.Calibration.flux_L1_tendsto_nonnegative_marginal
 #print axioms LSV.Calibration.flux_L1_tendsto
 
 -- 24. Mixed-flux convergence with unbounded multipliers

@@ -25,6 +25,12 @@ def main():
     links = re.findall(r"^- `([^`]+)`[^\n]*\]\(([^\n]+\.lean)#L(\d+)\)\.", catalogue, re.MULTILINE)
     checked_names = re.findall(r"^#print axioms (\S+)", lean_audit, re.MULTILINE)
 
+    displayed_families = re.findall(r"\*\*(\d+) families\*\*", catalogue)
+    displayed_statements = re.findall(r"\*\*(\d+) Lean statements\*\*", catalogue)
+    displayed_locations = re.findall(
+        r"\[([^\]\n]+\.lean):(\d+)\]\(([^()\n]+\.lean)#L(\d+)\)", catalogue
+    )
+
     issues = []
     if len(selected) != len(representatives) or any(
         file != entry["file"] or not entry["name"].endswith("." + name)
@@ -33,6 +39,12 @@ def main():
         issues.append("Catalogue selection and audit representatives disagree.")
     if len(selection) != audit["selection_families"] or len(representatives) != audit["representatives_checked"]:
         issues.append("Stored audit counts disagree with the catalogue.")
+    if displayed_families != [str(len(selection))] or displayed_statements != [str(len(representatives))]:
+        issues.append("Markdown catalogue counts differ from the audited counts.")
+    for label_file, label_line, target_file, target_line in displayed_locations:
+        if (label_file, label_line) != (target_file, target_line):
+            issues.append(f"Catalogue link label {label_file}:{label_line} differs from "
+                          f"its target {target_file}:{target_line}.")
     if titles != headings:
         issues.append("Markdown family headings differ from the selection.")
     if links != expected_links:

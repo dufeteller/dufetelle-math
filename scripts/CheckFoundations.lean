@@ -22,6 +22,8 @@ run_cmd do
 #check LSV.conditional_variance_multiplier_of_integrable
 #check LSV.probability_calibrated_ratio_moments_of_integrable_powers
 #check LSV.Calibration.flux_L1_tendsto
+#check LSV.Calibration.flux_L1_tendsto_nonnegative_marginal
+#check LSV.weighted_derivative_of_strong_limit
 #check LSV.unbounded_mixed_flux_L1_tendsto_of_strong_L1
 #check LSV.Calibration.completedConditionalMoment_condExp_of_pos_on_support
 #check LSV.entropy_vitali_of_integrable_power

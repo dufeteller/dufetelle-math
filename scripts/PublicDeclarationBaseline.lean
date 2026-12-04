@@ -72,6 +72,10 @@ private def historicalModule (origin : Name) : Name :=
   | `Foundations.Probability.DoobL2Continuous => `LSV.DoobL2Continuous
   | `LSV.Probability.LevyCharacterization => `LSV.LocalizedLevyCharacterization
   | `Foundations.Probability.RelativeCompletion => `LSV.RelativeCompletedFiltration
+  | `Foundations.Analysis.WeightedDerivativeStrongLimit => `LSV.WeightedDerivativeStrongLimit
+  | `Foundations.Analysis.WeightedDistribution => `LSV.WeightedDistribution
+  | `Foundations.Analysis.WeightedWeakDerivative => `LSV.WeightedWeakDerivative
+  | `Foundations.MeasureTheory.QuadraticTesting => `LSV.WeakEntropyLimit
   | _ => origin
 
 -- Imported macro scopes contain module names separated by numeric scopes.
@@ -141,7 +145,14 @@ run_cmd do
         logError m!"{name} uses an unexpected axiom: {dependency}"
     let some index := env.getModuleIdxFor? name | throwError "Missing module for {name}"
     let origin := env.allImportedModuleNames[index.toNat]!
-    let fingerprint := interfaceHash (historicalBinder origin (historicalModule origin)) info.type
+    -- Lean generates this congruence lemma in the first module that uses it.
+    -- Its binder scopes come from the declaration of weightedTestMap.
+    let binderOrigin :=
+      if name == `LSV.weightedTestMap.congr_simp then
+        `Foundations.Analysis.WeightedWeakDerivative
+      else origin
+    let fingerprint := interfaceHash
+      (historicalBinder binderOrigin (historicalModule binderOrigin)) info.type
     rows := s!"{name}\t{declarationKind info}\t{info.levelParams}\t{fingerprint}\t{axioms.toList}" :: rows
   let output := "verification/local/public-declaration-baseline.tsv"
   IO.FS.createDirAll "verification/local"

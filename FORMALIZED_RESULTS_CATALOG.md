@@ -1,8 +1,12 @@
 # Catalogue of formalized results beyond the LSV existence theorem
 
-This catalogue groups **55 families** of mathematical results, represented by
-**71 Lean statements** with individual kernel axiom checks. The main assembled
-G0 LSV existence theorem is described in the [formal scope guide](docs/G0_FORMAL_SCOPE.md).
+The original catalogue groups **55 families** of mathematical results, represented by
+**72 Lean statements** with individual kernel axiom checks. The calibrated
+existence theorems have separate mathematical guides.
+[G0](docs/G0_FORMAL_SCOPE.md) · [Heston–LSV](docs/HESTON_FORMAL_SCOPE.md) ·
+[Positive factors](docs/POSITIVE_FACTOR_FORMAL_SCOPE.md)
+
+The [quantitative flux estimates](#quantitative-estimates-for-calibrated-fluxes) cover §16.1 of the companion book.
 
 Each entry gives a mathematical statement, a displayed LaTeX formula, its scope
 and limitations, and links to the exact Lean declarations. The formulas are
@@ -27,14 +31,29 @@ that its inputs exist in every model.
   It includes technical and private declarations, not independent research results.
   The subsequent inventory audit module is not included in that historical count.
 
+## Selected results
+
+These entry points include companion results from the same development.
+
+| If you need to… | What the theorem gives | Import |
+| --- | --- | --- |
+| Pass to the limit in weighted weak derivatives | Constructs a weak derivative of the limit from strong convergence and an energy bound | [`weighted_derivative_of_strong_limit`](Foundations/Analysis/WeightedDerivativeStrongLimit.lean#L29) · `Foundations.Analysis.WeightedDerivativeStrongLimit` |
+| Pass to the limit in a calibrated flux | Strong $L^1$ convergence of the normalized flux when the limit marginal can vanish | [`flux_L1_tendsto_nonnegative_marginal`](Foundations/MeasureTheory/CalibratedFluxConvergence.lean#L136) · `Foundations.MeasureTheory.CalibratedFluxConvergence` |
+| Pass to the limit in all roots of a density | Strong $L^r$ convergence of the $1/r$ roots for each $r\ge 1$ from strong $L^1$ convergence of the densities | [`density_root_strong_convergence`](Foundations/MeasureTheory/DensityRoots.lean#L59) · `Foundations.MeasureTheory.DensityRoots` |
+| Change from a logarithmic to a positive factor coordinate | Transports both weak derivatives of a density root and extends by zero under the stated boundary integrability condition | [`exp_root_weak_derivatives`](LSV/Analysis/ExponentialSobolevTransport.lean#L492) · `LSV.Analysis.ExponentialSobolevTransport` |
+| Prove tightness of Heston approximation paths | One positive-order inverse moment of the initial CIR factor suffices under the other stated hypotheses | [`approximation_path_tightness_of_initial_inverse_moment`](LSV/Heston/Limits/PathTightness.lean#L598) · `LSV.Heston.Limits.PathTightness` |
+
 ## Contents
 
-- Analysis and weak differentiation
-- Time, BV and compactness
-- Conditioning and fluxes
-- Scalar diffusions and PDEs
-- LSV constructions and entropy
-- Probability and stochastic calculus
+- [Analysis and weak differentiation](#analysis-and-weak-differentiation)
+- [Time, BV and compactness](#time-bv-and-compactness)
+- [Conditioning and fluxes](#conditioning-and-fluxes)
+- [Quantitative estimates for calibrated fluxes](#quantitative-estimates-for-calibrated-fluxes)
+- [Scalar diffusions and PDEs](#scalar-diffusions-and-pdes)
+- [LSV constructions and entropy](#lsv-constructions-and-entropy)
+- [Probability and stochastic calculus](#probability-and-stochastic-calculus)
+- [Reuse and interpretation](#reuse-and-interpretation)
+- [Verification](#verification)
 
 ## Analysis and weak differentiation
 
@@ -74,8 +93,8 @@ The [standalone proof](Foundations/MeasureTheory/EntropyVitali.lean) supplies th
 
 **Lean declarations:**
 
-- `LSV.entropy_vitali_Lp` — [LSV/EntropyVitali.lean:37](LSV/EntropyVitali.lean#L44).
-- `LSV.growth_uniformIntegrable` — [LSV/EntropyVitali.lean:13](LSV/EntropyVitali.lean#L17).
+- `LSV.entropy_vitali_Lp` — [LSV/EntropyVitali.lean:44](LSV/EntropyVitali.lean#L44).
+- `LSV.growth_uniformIntegrable` — [LSV/EntropyVitali.lean:17](LSV/EntropyVitali.lean#L17).
 
 ### 3. Entropy convergence on an infinite measure space
 
@@ -388,8 +407,8 @@ $$
 
 **Lean declarations:**
 
-- `LSV.SelectedFiniteDensitySequence.torusMoment_riesz_probability` — [LSV/ConstructedTorusProbabilityCurve.lean:12](LSV/ConstructedTorusProbabilityCurve.lean#L14).
-- `LSV.SelectedFiniteDensitySequence.torusLaw_continuous` — [LSV/ConstructedTorusProbabilityCurve.lean:32](LSV/ConstructedTorusProbabilityCurve.lean#L34).
+- `LSV.SelectedFiniteDensitySequence.torusMoment_riesz_probability` — [LSV/ConstructedTorusProbabilityCurve.lean:14](LSV/ConstructedTorusProbabilityCurve.lean#L14).
+- `LSV.SelectedFiniteDensitySequence.torusLaw_continuous` — [LSV/ConstructedTorusProbabilityCurve.lean:34](LSV/ConstructedTorusProbabilityCurve.lean#L34).
 
 ### 19. Uniform entry for a Riccati differential inequality
 
@@ -465,7 +484,7 @@ $$
 
 ### 23. Strong convergence of the calibrated flux
 
-**Mathematical statement.** On a product of s-finite measure spaces, let $p_n,p\ge0$ be integrable, with marginals $q_n,q$. Let $V_n,V$ be positive wherever their respective densities are nonzero, with integrable weighted densities. Assume $q>0$ a.e. and both linear $L^1$ convergences below. Define $M_n=\int V_np_n\,d\nu/q_n$, $M=\int Vp\,d\nu/q$, using the theorem's conventions on exceptional fibres. Then:
+**Mathematical statement.** On a product of s-finite measure spaces, let $p_n,p\ge0$ be integrable, with marginals $q_n,q$. Let $V_n,V$ be positive wherever their respective densities are nonzero, with integrable weighted densities. Assume both linear $L^1$ convergences below. Define $M_n=\int V_np_n\,d\nu/q_n$, $M=\int Vp\,d\nu/q$, using the theorem's conventions on exceptional fibres. Then:
 
 $$
 p_n\to p,\quad V_np_n\to Vp\quad\text{in }L^1(\mu\otimes\nu)
@@ -476,11 +495,12 @@ $$
 
 **Scope:** general on product measure spaces.
 
-**Limitations.** Flux mass conservation closes the Scheffé argument. No uniform lower denominator bound is assumed; positivity of the limiting marginal is explicit.
+**Limitations.** Flux mass conservation closes the Scheffé argument. Both marginals may vanish. Each flux is extended by zero on fibres where its marginal vanishes.
 
 **Lean declarations:**
 
-- `LSV.Calibration.flux_L1_tendsto` — [Foundations/MeasureTheory/CalibratedFluxConvergence.lean:127](Foundations/MeasureTheory/CalibratedFluxConvergence.lean#L127).
+- `LSV.Calibration.flux_L1_tendsto_nonnegative_marginal` — [Foundations/MeasureTheory/CalibratedFluxConvergence.lean:136](Foundations/MeasureTheory/CalibratedFluxConvergence.lean#L136).
+- `LSV.Calibration.flux_L1_tendsto` — [Foundations/MeasureTheory/CalibratedFluxConvergence.lean:183](Foundations/MeasureTheory/CalibratedFluxConvergence.lean#L183).
 
 ### 24. Mixed-flux convergence with unbounded multipliers
 
@@ -522,8 +542,90 @@ The [conditional-expectation theorem](Foundations/MeasureTheory/CompletedFibreCo
 
 **Lean declarations:**
 
-- `LSV.Calibration.completedConditionalMoment_measurable` — [Foundations/MeasureTheory/BorelCompletedCalibration.lean:32](Foundations/MeasureTheory/BorelCompletedCalibration.lean#L34).
-- `LSV.Calibration.completedConditionalMoment_calibration` — [Foundations/MeasureTheory/BorelCompletedCalibration.lean:89](Foundations/MeasureTheory/BorelCompletedCalibration.lean#L91).
+- `LSV.Calibration.completedConditionalMoment_measurable` — [Foundations/MeasureTheory/BorelCompletedCalibration.lean:34](Foundations/MeasureTheory/BorelCompletedCalibration.lean#L34).
+- `LSV.Calibration.completedConditionalMoment_calibration` — [Foundations/MeasureTheory/BorelCompletedCalibration.lean:91](Foundations/MeasureTheory/BorelCompletedCalibration.lean#L91).
+
+## Quantitative estimates for calibrated fluxes
+
+Import `LSV.Calibration.FluxEstimates`. The results below formalize §16.1 of
+[*Local Stochastic Volatility*](https://doi.org/10.5281/zenodo.23647895).
+
+For a density $p$ and a positive variance $v$, write $q=\int p\,dy$,
+$A=\int vp\,dy$, $M=A/q$ on fibres of positive mass, and $F=vp/M$.
+The completed moment is one on null marginal fibres, where $F=0$ almost
+everywhere. Set $H=\sqrt{Fp}$ and $B_\beta(p)=\int v^{-\beta}p$.
+
+### Stability under density and variance perturbations
+
+Suppose $A_1,A_2$ are finite on the corresponding positive-mass fibres,
+$\beta>0$, $B_\beta(p_1)<\infty$ and $d=|v_1p_1-v_2p_2|_1<\infty$. Then
+
+$$
+|F_1-F_2|_1\le |q_1-q_2|_1+
+2B_\beta(p_1)^{1/(1+\beta)}d^{\beta/(1+\beta)}.
+$$
+
+The individual numerators may have infinite global mass. A common variance
+and a finite moment of order $r>1$ give the density-error exponent
+$\beta(r-1)/(r(1+\beta))$. The mixed-flux estimate on a time interval $(\delta,T)$
+has the factor $\sqrt{T-\delta}$ when both densities have unit mass almost
+everywhere in time.
+
+- [Stability for almost-everywhere representatives](LSV/Calibration/FluxEstimates/FluxRepresentatives.lean)
+- [Common variance and equal-marginal bounds](LSV/Calibration/FluxEstimates/PublicCorollaries.lean)
+- [Time-integrated mixed flux and sublinear exponents](LSV/Calibration/FluxEstimates/TimeAndRates.lean)
+
+### Denominator regularisation at fixed density
+
+For $\varepsilon>0$, set $F_\varepsilon=vp/(M+\varepsilon)$ and
+$H_\varepsilon=\sqrt{F_\varepsilon p}$. The exact marginal loss and its norm are
+
+$$
+\int F_\varepsilon\,dy=q\frac{M}{M+\varepsilon},
+qquad
+|F-F_\varepsilon|_1=\int q\frac{\varepsilon}{M+\varepsilon}
+\le \varepsilon^s B_s(p),qquad 0<s\le1.
+$$
+
+The inverse moment on the right may be infinite. At a fixed density, the
+common factor under the two square roots gives the stronger bound
+
+$$
+|H-H_\varepsilon|_1 \le (\varepsilon/2)^s B_s(p).
+$$
+
+The combined perturbation estimates account for changes in density or variance
+as well as for the denominator. These are estimates of fluxes evaluated on
+given densities.
+
+- [Exact defect and fractional bound](LSV/Calibration/FluxEstimates/RegularisationResults.lean)
+- [Mixed-flux estimate at fixed density](LSV/Calibration/FluxEstimates/MixedRegularisation.lean)
+- [Combined mixed-flux perturbation](LSV/Calibration/FluxEstimates/MixedPerturbation.lean)
+
+### Price convolution
+
+On $J=(\delta,T)$ assume $v=v(t,y)$ and that the joint weak derivatives
+$D_p=\partial_xp$ and $D_w=\partial_x(vp)$ lie in $L^1(J\times\mathbb R^2)$.
+For a nonnegative kernel $K$ with unit mass and $m_1=\int |z|K(z)\,dz<\infty$,
+write $K_h(z)=K(z/h)/h$ for $h>0$ and $p_h=K_h*_x p$. For $\beta>0$ and
+finite $B_\beta(p)$, the calibrated flux difference is integrable and
+
+$$
+|F[p_h]-F[p]|_1\le
+h m_1|D_p|_1+
+2 B_\beta(p)^{1/(1+\beta)}(h m_1|D_w|_1)^{\beta/(1+\beta)}.
+$$
+
+The proof derives the fibre identities from the joint weak derivatives,
+preserves unit mass and establishes finiteness of both conditional numerators.
+It allows infinite global mass of $vp$. For the constructed real-factor G0
+law with variance independent of log-price, the required derivatives and
+moments follow on the same occupation density from its Sobolev and moment
+bounds.
+
+- [Convolution inequality for almost-everywhere representatives](LSV/Calibration/FluxEstimates/SmoothingRepresentatives.lean)
+- [Application to the constructed G0 law](LSV/Calibration/FluxEstimates/RealFactorSmoothing.lean)
+- [Transitive axiom audit](verification/FluxEstimatesAxioms.lean)
 
 ## Scalar diffusions and PDEs
 
@@ -708,8 +810,8 @@ $$
 
 **Lean declarations:**
 
-- `LSV.smoothedFactorDrift_uniform_one_sided` — [LSV/ConcreteDriftApproximation.lean:128](LSV/ConcreteDriftApproximation.lean#L131).
-- `LSV.smoothedFactorDrift_ae_tendsto` — [LSV/ConcreteDriftApproximation.lean:157](LSV/ConcreteDriftApproximation.lean#L162).
+- `LSV.smoothedFactorDrift_uniform_one_sided` — [LSV/ConcreteDriftApproximation.lean:131](LSV/ConcreteDriftApproximation.lean#L131).
+- `LSV.smoothedFactorDrift_ae_tendsto` — [LSV/ConcreteDriftApproximation.lean:162](LSV/ConcreteDriftApproximation.lean#L162).
 
 ### 36. Centred entropy dissipation on the torus
 
@@ -731,7 +833,7 @@ $$
 **Lean declarations:**
 
 - `LSV.TorusLSVData.centered_entropy_inequality` — [LSV/TorusEntropy.lean:236](LSV/TorusEntropy.lean#L236).
-- `LSV.TorusLSVData.centered_entropy_inequality_price_independent` — [LSV/TorusEntropy.lean:402](LSV/TorusEntropy.lean#L405).
+- `LSV.TorusLSVData.centered_entropy_inequality_price_independent` — [LSV/TorusEntropy.lean:405](LSV/TorusEntropy.lean#L405).
 
 ### 37. Time differentiation of conditional entropy
 

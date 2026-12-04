@@ -1,21 +1,34 @@
 # Reading DufetelleMath
 
-For the local stochastic volatility model, start with calibrated weak
-existence. The general-law theorem assumes explicit moments of the initial
-law. The deterministic specialization applies to any initial point that
-satisfies the coefficient assumptions.
-[Lean entry point](../LSV/MainTheorems/CalibratedWeakExistence.lean) ·
-[Hypotheses and conclusions](G0_FORMAL_SCOPE.md)
+## Choose a reading path
+
+- **Read the mathematical statements.** Each guide gives the coefficient and
+  initial-law assumptions, the conclusions proved in Lean and the proof route.
+  [G0](G0_FORMAL_SCOPE.md) · [Heston–LSV](HESTON_FORMAL_SCOPE.md) ·
+  [Positive factors](POSITIVE_FACTOR_FORMAL_SCOPE.md)
+- **Reuse a theorem.** Start with the minimal example and the selected
+  results table. The import guide gives the module to use.
+  [Minimal Lean example](../README.md#reuse-a-result-in-lean) ·
+  [Selected results](../FORMALIZED_RESULTS_CATALOG.md#selected-results) ·
+  [Import guide](IMPORTS.md)
+- **Explore the source.** Move from a mathematical topic to its implementation
+  or a compiled example using the table below. The searchable API includes
+  full signatures and declaration links.
+  [API reference for release 1.0.0](https://dufeteller.github.io/dufetelle-math/) ·
+  [Generate the API for this checkout](../docbuild/README.md)
+
+## Topics and examples
 
 | Domain | What to read | Compiled examples |
 | --- | --- | --- |
-| Measure theory and functional analysis | [Weighted convergence](../Foundations/MeasureTheory/WeightedProducts.lean), [density roots](../Foundations/MeasureTheory/DensityRoots.lean), [Lp duality](../Foundations/MeasureTheory/LpDuality/Representation.lean) | [Mean-square convergence](../Examples/ReusableResults.lean) |
-| Weak differentiation and time regularity | [Whole-space regularity](../LSV/Analysis/WholeSpaceRegularity.lean), [entropy and compactness](../LSV/Time/EntropyAndCompactness.lean), [Volterra comparison](../Foundations/Analysis/VolterraComparison.lean) | [Absolute continuity](../Examples/ReusableResults.lean) |
-| Probability and stochastic calculus | [Probability foundations](../Foundations/Probability.lean), [Lévy characterization](../LSV/Probability/LevyCharacterization.lean) | [Martingales](../Examples/ReusableResults.lean) |
-| Conditioning and calibration | [Conditional law transport](../Foundations/MeasureTheory/ConditionalLaw.lean), [calibrated flux](../LSV/Calibration/ConditioningAndFlux.lean) | [Conditioning under a pushforward](../Examples/ReusableResults.lean) |
+| Measure theory and functional analysis | [Weighted convergence](../Foundations/MeasureTheory/WeightedProducts.lean), [density roots](../Foundations/MeasureTheory/DensityRoots.lean), [Lp duality](../Foundations/MeasureTheory/LpDuality/Representation.lean) | [Mean-square convergence](../Examples/ReusableResults.lean#L24) |
+| Weak differentiation and time regularity | [Whole-space regularity](../LSV/Analysis/WholeSpaceRegularity.lean), [entropy and compactness](../LSV/Time/EntropyAndCompactness.lean), [Volterra comparison](../Foundations/Analysis/VolterraComparison.lean) | [Absolute continuity](../Examples/ReusableResults.lean#L19) |
+| Probability and stochastic calculus | [Probability foundations](../Foundations/Probability.lean), [Lévy characterization](../LSV/Probability/LevyCharacterization.lean) | [Martingales](../Examples/ReusableResults.lean#L44) |
+| Conditioning and calibration | [Conditional law transport](../Foundations/MeasureTheory/ConditionalLaw.lean), [calibrated flux](../LSV/Calibration/ConditioningAndFlux.lean) | [Conditioning under a pushforward](../Examples/ReusableResults.lean#L32) |
 | Scalar diffusions and equations | [Scalar target diffusion and Fokker–Planck uniqueness](../LSV/Scalar/TargetDiffusion.lean) | [Nonconstant local variance](../Examples/VariableLocalVariance.lean) |
 | Periodic constructions | [Periodic weak existence](../LSV/Periodic/WeakExistence.lean) | [Continuous periodic law](../Examples/PeriodicCurve.lean) |
 | Coupled local stochastic volatility | [Calibrated weak existence](../LSV/MainTheorems/CalibratedWeakExistence.lean) | [Constant coefficients](../Examples/ConstantCoefficients.lean) and [sinusoidal variance](../Examples/VariableLocalVariance.lean) |
+| Heston–LSV | [Calibrated weak existence with a CIR factor](HESTON_FORMAL_SCOPE.md) | [CIR ratios and root regularity](../Examples/Heston.lean) |
 
 The scalar diffusion supplies the target marginal. The finite periodic
 construction, entropy estimates and compactness produce limiting density

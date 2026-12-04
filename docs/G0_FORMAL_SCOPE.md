@@ -1,24 +1,40 @@
 # Formal scope of calibrated weak existence
 
-DufetelleMath constructs a calibrated weak solution on a finite horizon for the
-real-factor coefficient class called G0 in the companion book. The two
-entry points are `calibrated_weak_existence` for a general initial law and
-`calibrated_weak_existence_point` for a deterministic initial state. They
-assemble the original calibrated weak-existence conclusions and the strict
-positivity of the log-price density on the same path law. The correspondence with the book depends on matching its analytical
-hypotheses to the exact Lean premises below.
-[Calibrated weak existence entry point](../LSV/MainTheorems/CalibratedWeakExistence.lean)
+## Model
+
+The G0 theorem constructs a weak solution with log-price $X$ and a
+real-valued factor $Y$. It uses the factor drift $b(t,Y_t)$ and diffusion
+$\eta(t,Y_t)$. With $v(t,x,y)=e^{\ell(t,x,y)}$, the effective price
+variance is
+$$
+A(t,x,y)=\frac{a(t,x)v(t,x,y)}{M(t,x)}.
+$$
+Here $M(t,X_t)$ represents the conditional expectation of
+$v(t,X_t,Y_t)$ given $X_t$. The log-price drift is $-A/2$ and the
+correlation of the Brownian drivers is prescribed by $\rho(t,x,y)$.
+
+| Initial condition | Declaration |
+| --- | --- |
+| Joint initial law with the moments below | [`calibrated_weak_existence`](../LSV/MainTheorems/CalibratedWeakExistence.lean#L101) |
+| Deterministic initial point | [`calibrated_weak_existence_point`](../LSV/MainTheorems/CalibratedWeakExistence.lean#L124) |
+
+Both declarations are available from `LSV.MainTheorems.CalibratedWeakExistence`.
 
 ## Hypotheses
 
-The coefficient record consists of the horizon and five Borel functions.
-The local variance $a(t,x)$ is bounded above and bounded away from zero.
-The factor diffusion $\eta(t,y)$ is positive and bounded above, with sub-Gaussian
-growth of its reciprocal. The factor drift $b(t,y)$ has sub-Gaussian
-growth and a one-sided quadratic bound on $y b(t,y)$. The log variance
-$\ell(t,x,y)$ has subquadratic growth in $y$, uniformly in $t,x$, and
-the correlation $\rho(t,x,y)$ satisfies a uniform bound strictly below
-one in absolute value.
+The horizon is finite with $T>0$. The coefficient functions are Borel.
+
+| Coefficient | Bounds on the horizon |
+| --- | --- |
+| Local variance $a(t,x)$ | Uniformly bounded above and away from zero |
+| Factor diffusion $\eta(t,y)$ | Positive and bounded above, with sub-Gaussian growth of $\eta^{-1}$ |
+| Factor drift $b(t,y)$ | Sub-Gaussian growth and a one-sided bound $yb(t,y)\le C_d(1+y^2)$ |
+| Log variance $\ell(t,x,y)$ | For every $\epsilon>0$, $\lvert\ell(t,x,y)\rvert\le C_\epsilon+\epsilon y^2$, uniformly in $t,x$ |
+| Correlation $\rho(t,x,y)$ | Uniformly bounded in absolute value by some $\rho_*<1$ |
+
+Sub-Gaussian growth here means a bound $C_\epsilon e^{\epsilon y^2}$ for
+every $\epsilon>0$, uniformly in the other variables. The weak derivative
+bounds below hold almost everywhere.
 [Coefficient record](../LSV/OriginalPeriodicCoefficientAssembly.lean)
 
 The spatial derivative record requires weak derivatives of $\eta$ in
@@ -29,10 +45,9 @@ almost-everywhere-in-time spatial continuity assumption on $a$.
 [Derivative record](../LSV/Classical/OriginalSourceDerivativeGrowth.lean)
 [Terminal statements](../LSV/Classical/OriginalCalibratedWeakExistence.lean)
 
-Both terminals require $T>0$. The general-law theorem assumes
-`Integrable (fun z => Real.exp (2 * lam * z.2^2))` for some `lam > 0`
-specified at input, and `Integrable (fun z => Real.exp z.1)`, under the
-joint initial law. The point-state theorem uses the Dirac law and derives
+The general-law theorem requires $\mathbb E[e^{X_0}]<\infty$ and
+$\mathbb E[e^{2\lambda Y_0^2}]<\infty$ for some $\lambda>0$ supplied as an
+input. The point-state theorem uses the Dirac law and derives
 both moment hypotheses. The [constant-coefficient example](../Examples/ConstantCoefficients.lean)
 checks the remaining hypotheses on a concrete class for every positive
 horizon and every deterministic initial state. The
@@ -40,7 +55,16 @@ horizon and every deterministic initial state. The
 checks them for a sinusoidal local variance as well.
 [Terminal statements](../LSV/Classical/OriginalCalibratedWeakExistence.lean)
 
-## The common probability law
+## Conclusions
+
+On the same joint path law, Lean proves the stochastic equations,
+exact scalar-marginal calibration at every time, the true martingale
+property of the discounted price, strict positivity of the log-price
+density at positive times, and Sobolev regularity of occupation density
+roots for $1<r<2$ on positive-time intervals. The sections below specify
+the probability law, the conditional moment and the regularity quantifiers.
+
+### The common probability law
 
 The terminal produces a density curve `C`, a generator-flux certificate
 `H` for `C`, and a reconstructed SDE law `S` for that same pair. The
@@ -54,13 +78,8 @@ compensators satisfy local martingale identities on the relative
 completion of that filtration.
 [Covariance path-law certificate](../LSV/Classical/OriginalGlobalCovarianceLaw.lean)
 
-## Conditional moment and variance
+### Conditional moment and variance
 
-With $X_t,Y_t$ denoting the canonical coordinates, Lean defines the
-effective variance by
-$$
-A(t,x,y) = \frac{a(t,x)\exp(\ell(t,x,y))}{M(t,x)}.
-$$
 The same density supplies $M$ through a Borel completion of the fibre
 quotient. The completion uses the quotient when it is positive and uses
 the value one otherwise. Measurability and positivity everywhere follow
@@ -80,7 +99,7 @@ chosen version of the conditional moment.
 [Conditional expectation on path space](../LSV/Classical/OriginalWholeSpaceProcessConditioning.lean)
 [Effective variance](../LSV/Classical/OriginalWholeSpaceCovariance.lean)
 
-## Brownian drivers and stochastic equations
+### Brownian drivers and stochastic equations
 
 The two real drivers are finite-horizon Brownian motions relative to the
 same completed filtration and the same law `P`. Each has Gaussian
@@ -109,7 +128,7 @@ construction.
 [Local integral](../LSV/LocalizedGlobalItoIntegral.lean)
 [Stopped pieces](../LSV/LocalizedBracketPieceGluing.lean)
 
-## Calibration and regularity
+### Calibration and regularity
 
 The scalar target is constructed on a scalar path space with its own law
 `Q`, Brownian driver and scalar Itô solution. For every $t\in[0,T]$, the
@@ -137,6 +156,22 @@ The kernel checks the formal construction and these precise conclusions.
 The G0 terminals concern weak existence on the constructed probability
 spaces. Coupled strong existence, uniqueness, and other coefficient
 classes require separate theorems.
+
+## Proof structure
+
+1. [Scalar target](../LSV/Scalar/TargetDiffusion.lean) constructs the
+   diffusion whose time marginals specify calibration.
+2. [Periodic weak existence](../LSV/Periodic/WeakExistence.lean) constructs
+   coupled densities with the prescribed marginal. [Entropy](../LSV/Time/EntropyAndCompactness.lean)
+   controls their gradients and compactness.
+3. [Whole-space extraction](../LSV/Classical/OriginalGlobalDensityExtraction.lean)
+   produces a common limiting density. [Conditioning and fluxes](../LSV/Calibration/ConditioningAndFlux.lean)
+   identify the conditional moment and the calibrated coefficients.
+4. [Stochastic reconstruction](../LSV/Classical/OriginalGlobalSDE.lean)
+   builds the Brownian drivers and equations on the joint law.
+   [Regularity](../LSV/Classical/OriginalWholeSpaceRootRegularity.lean)
+   and the [price martingale](../LSV/Classical/OriginalGlobalPriceMartingale.lean)
+   complete the conclusions for that law.
 
 ## Comparison with the published theorem
 

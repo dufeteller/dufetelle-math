@@ -15,6 +15,7 @@ import Foundations.Analysis.VolterraComparison
 import Foundations.Analysis.WeakDerivativeSections
 import Foundations.Analysis.WeakInverseQuotient
 import Foundations.Analysis.WeakMarginalDerivative
+import Foundations.Analysis.WeightedDerivativeStrongLimit
 
 /-!
 # Analysis
