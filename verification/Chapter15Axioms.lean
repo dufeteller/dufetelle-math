@@ -427,3 +427,4 @@ import LSV.MainTheorems.HestonCalibratedWeakExistence
 #print axioms LSV.OriginalLSVCoefficientValues.specified_scalar_price_density
 #print axioms LSV.OriginalLSVCoefficientValues.proposition154_exponential
 #print axioms LSV.OriginalLSVCoefficientValues.arbitrary_exponential_factor_first_rotation
+#print axioms LSV.OriginalLSVCoefficientValues.HasFactorFirstLogPriceEquation.transport

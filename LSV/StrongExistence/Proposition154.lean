@@ -1,4 +1,5 @@
 import LSV.StrongExistence.JointFactorFirstRealization
+import LSV.StrongExistence.JointLogPriceTransport
 import LSV.StrongExistence.SpecifiedScalarPriceDensity
 import LSV.StrongExistence.OpenFactorPriceCoefficients
 import LSV.StrongExistence.ScalarMaximumForwardComparison
@@ -155,7 +156,11 @@ theorem proposition154_exponential
       HasLaw π Q ν ∧ (jointFactorInput hT.le ∘ π) =ᵐ[ν] Z ∧
       (∀ t, Measurable[𝒢c t,relativeCompletedFiltration Q (jointFactorPathFiltration d.T) t] π) ∧
       d.HasSpecifiedFactorFirstEquations hT.le c ν 𝒢c (G ∘ Z)
-        (fun t w => ((Z w).2 t).1) (fun t w => ((Z w).2 t).2) := by
+        (fun t w => ((Z w).2 t).1) (fun t w => ((Z w).2 t).2) ∧
+      ∀ b k l : ℝ × (ℝ × ℝ) → ℝ, Measurable b → Measurable k → Measurable l →
+        d.HasFactorFirstLogPriceEquation hT.le b k l μ ℱ X (fun t w => (W w t).1) (fun t w => (W w t).2) →
+        d.HasFactorFirstLogPriceEquation hT.le b k l ν 𝒢c (G ∘ Z)
+          (fun t w => ((Z w).2 t).1) (fun t w => ((Z w).2 t).2) := by
   intro c huniq hEq Q
   let t₀ : Icc (0 : ℝ) d.T := ⟨0,le_rfl,hT.le⟩
   have hXm : Measurable X := ContinuousMap.measurable_iff_eval.2 (fun t => (hX t).mono (ℱ.le t) le_rfl)
@@ -211,9 +216,21 @@ theorem proposition154_exponential
       hX' hY' hDx' hDy' hinit' hpos'
       ((hMarg'.and hqRep).mono (fun _ h => h.1.1.trans h.2))
       ((hMarg'.and hqRep).mono (fun _ h => h.1.2.trans h.2))
-  · exact hEq.strong_realization (hT := hT) c μ ℱ X W hX hB hU hind hlaw hDrift I hI huniq F hF P
-      (fun _ _ => rfl) q hq hqLaw hp hCo hSob (jointFactorPath_ae_stays_in μ X W hXm hWm I hI hPos)
-      ν 𝒢 Z hZ hZ₀ hZw hZind hZinit hZlaw hZB hZU
+  · obtain ⟨G,hG,hπ,he,ha,hStrong⟩ :=
+      hEq.strong_realization (hT := hT) c μ ℱ X W hX hB hU hind hlaw hDrift I hI huniq F hF P
+        (fun _ _ => rfl) q hq hqLaw hp hCo hSob (jointFactorPath_ae_stays_in μ X W hXm hWm I hI hPos)
+        ν 𝒢 Z hZ hZ₀ hZw hZind hZinit hZlaw hZB hZU
+    refine ⟨G,hG,hπ,he,ha,hStrong,?_⟩
+    intro b' k l hb' hk hl hLog
+    let 𝒢c := relativeCompletedFiltration ν 𝒢
+    have hYa (t : Icc (0 : ℝ) d.T) : Measurable[𝒢c t] (fun w => G (Z w) t) :=
+      ((jointFactor_state_eval_measurable t).mono
+        (le_relativeCompletedFiltration Q (jointFactorPathFiltration d.T) t) le_rfl).comp (ha t)
+    have hSame : IdentDistrib (fun w => (X w,W w)) (fun w => (G (Z w),(Z w).2)) μ ν :=
+      ⟨(hXm.prodMk hWm).aemeasurable,hπ.aemeasurable,hπ.map_eq.symm⟩
+    have h := hLog.transport (hT := hT) b' k l hb' hk hl μ ν ℱ 𝒢c X W (G ∘ Z) (fun w => (Z w).2)
+      hX hYa hB hU hZB.relativeCompleted hZU.relativeCompleted hind hSame
+    simpa only [𝒢c,relativeCompletedFiltration_idempotent] using h
 
 end OriginalLSVCoefficientValues
 end LSV

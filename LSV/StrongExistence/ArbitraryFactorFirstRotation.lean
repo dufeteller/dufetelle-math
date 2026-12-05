@@ -51,7 +51,19 @@ theorem arbitrary_exponential_factor_first_rotation
         let δ : ℝ≥0 := ⟨t.val-s.val,sub_nonneg.mpr hst⟩
         Indep (ℱc s) (MeasurableSpace.comap (fun w => W w t-W w s) inferInstance) μ ∧
         HasLaw (fun w => W w t-W w s) ((gaussianReal 0 δ).prod (gaussianReal 0 δ)) μ) ∧
-      d.HasSpecifiedFactorFirstEquations hT.le c μ ℱc X (fun t w => (W w t).1) (fun t w => (W w t).2) := by
+      d.HasSpecifiedFactorFirstEquations hT.le c μ ℱc X (fun t w => (W w t).1) (fun t w => (W w t).2) ∧
+      ∀ b' k' : ℝ × (ℝ × ℝ) → ℝ, Measurable k' →
+        (∃ J' : Ω → C(Icc (0 : ℝ) d.T, ℝ),
+          d.IsContinuousLocalUnitClockItoIntegral hT.le μ ℱ (fun t w => A w t)
+            (d.progressiveRealExtension hT.le (fun t w => k' (t.val,X w t))) J' ∧
+          (∀ᵐ w ∂μ, IntegrableOn
+            (fun s => b' (s,X w (scalarTimeClamp d.T hT.le s))) (Ioc 0 d.T)) ∧
+          ∀ᵐ w ∂μ, ∀ t : Icc (0 : ℝ) d.T,
+            (X w t).1 = (X w ⟨0,le_rfl,hT.le⟩).1 +
+              planarPathCoefficientIntegral b' d.T hT.le t.val (X w) + J' w t) →
+        d.HasFactorFirstLogPriceEquation hT.le b' (fun z => k' z * ρ z)
+          (fun z => k' z * Real.sqrt (1 - (ρ z)^2)) μ ℱc X
+          (fun t w => (W w t).1) (fun t w => (W w t).2) := by
   intro c ℱc
   let : Fact (0 ≤ d.T) := ⟨hT.le⟩
   let corr (t : Icc (0 : ℝ) d.T) (w : Ω) := ρ (t.val,X w t)
@@ -71,6 +83,7 @@ theorem arbitrary_exponential_factor_first_rotation
     (adapted_path_coefficient_progressive ℱ X hXa (fun z => σ (z.1,z.2.2))
       (hσ.comp (measurable_fst.prodMk measurable_snd.snd)))
   have hAB := martingale_relativeCompleted_of_isFiniteMeasure μ ℱ _ hAB
+  have hAraw := hA
   have hA := hA.relativeCompleted
   have hB := hB.relativeCompleted
   have hcomplete := relativeCompletedFiltration_idempotent μ ℱ
@@ -97,14 +110,28 @@ theorem arbitrary_exponential_factor_first_rotation
         (Real.sqrt (v (t.val,X w t))) (corr t w)).2 = _
     simp only [factorFirstPricePrefactor,factorFirstCorrelation,Prod.smul_snd,smul_eq_mul,k,k₀]
     ring
-  refine ⟨W,(fun _ _ => rfl),hB,hU,hpair,P,Q,L,?_,?_,hL,?_⟩
-  · change d.IsContinuousLocalUnitClockItoIntegral hT.le μ ℱc (fun t w => B w t) _ P
-    simpa only [hp] using hP
-  · change d.IsContinuousLocalUnitClockItoIntegral hT.le μ ℱc U _ Q
-    simpa only [hq] using hQ
-  · filter_upwards [hEq,hPQ] with w hw hw' t
-    refine ⟨?_,(hw t).2⟩
-    rw [(hw t).1,hw' t]
+  refine ⟨W,(fun _ _ => rfl),hB,hU,hpair,?_,?_⟩
+  · refine ⟨P,Q,L,?_,?_,hL,?_⟩
+    · change d.IsContinuousLocalUnitClockItoIntegral hT.le μ ℱc (fun t w => B w t) _ P
+      simpa only [hp] using hP
+    · change d.IsContinuousLocalUnitClockItoIntegral hT.le μ ℱc U _ Q
+      simpa only [hq] using hQ
+    · filter_upwards [hEq,hPQ] with w hw hw' t
+      refine ⟨?_,(hw t).2⟩
+      rw [(hw t).1,hw' t]
+      ring
+  · intro b' k' hk' hLog
+    obtain ⟨J',hJ',hd,hE⟩ := hLog
+    let g (t : Icc (0 : ℝ) d.T) (w : Ω) := k' (t.val,X w t)
+    have hg := adapted_path_coefficient_progressive ℱ X hXa k' hk'
+    have hgc := adapted_path_coefficient_progressive ℱc X hXc k' hk'
+    obtain ⟨P',Q',hP',hQ',hPQ'⟩ := d.exists_factor_first_price_integrals
+      hT μ ℱc hcomplete (fun t w => A w t) (fun t w => B w t) U g corr hA hB hU hWc hBc hUc
+      hgc hc (fun t w => (hGap t.val t.2 (X w t)).trans hr₁.le) hAB hAU hBU J'
+      (hJ'.relativeCompleted (hT := hT) hAraw hWc hg)
+    refine ⟨P',Q',hP',hQ',hd,?_⟩
+    filter_upwards [hE,hPQ'] with w hw he t
+    rw [hw t,he t]
     ring
 
 end LSV.OriginalLSVCoefficientValues

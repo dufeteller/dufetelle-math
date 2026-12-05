@@ -34,6 +34,7 @@ import LSV.StrongExistence.JointFactorFirstDecoder
 import LSV.StrongExistence.JointFactorFirstEquations
 import LSV.StrongExistence.JointFactorFirstRealization
 import LSV.StrongExistence.JointFactorPathLaw
+import LSV.StrongExistence.JointLogPriceTransport
 import LSV.StrongExistence.LocalInverseFibreBudget
 import LSV.StrongExistence.LocalScalarPairCompensator
 import LSV.StrongExistence.LocalWeakMoment
