@@ -30,7 +30,7 @@ theorem sqrt_abs_sub_le_of_pos_lower {a b m : ℝ} (hm : 0 < m)
   rw [inv_mul_eq_div, le_div_iff₀ hc]
   exact h
 
-private theorem abs_exp_sub_le_of_mem {R x y : ℝ} (hx : x ∈ Icc (-R) R) (hy : y ∈ Icc (-R) R) :
+theorem abs_exp_sub_le_of_mem {R x y : ℝ} (hx : x ∈ Icc (-R) R) (hy : y ∈ Icc (-R) R) :
     |Real.exp x - Real.exp y| ≤ Real.exp R * |x - y| := by
   rw [← Real.norm_eq_abs, ← Real.norm_eq_abs]
   exact Convex.norm_image_sub_le_of_norm_deriv_le (fun z _ => Real.differentiable_exp z)

@@ -11,24 +11,24 @@ set_option maxHeartbeats 2600000
 namespace LSV
 noncomputable section
 
-/-- Uniform L2 occupation estimate for the explicit spatial mollifications
-of ANY narrowly continuous scalar Fokker--Planck probability curve. No density,
-initial moment, score estimate or regularity of the original coefficient is
-assumed. In particular the constant is independent of the smoothing index. -/
-theorem scalar_measure_mollified_with_drift_uniform_L2
+/-- The nonnegative smoothed variance flux paired with the smoothed law
+has a uniform occupation bound, even where the variance is zero. In
+particular, boundary atoms of an absorbed law need not have densities. -/
+theorem scalar_measure_mollified_variance_flux_pairing_bound
     (q : ℝ → ProbabilityMeasure ℝ) (hq : Continuous q)
     (a b : ℝ × ℝ → ℝ) (ha : Measurable a) (hb : Measurable b)
-    (T amin amax B : ℝ) (hT : 0<T) (hmin : 0<amin)
-    (hAB : ∀ t ∈ Icc 0 T, ∀ x, a (t,x) ∈ Icc amin amax ∧ |b (t,x)| ≤ B)
+    (T amax B : ℝ) (hT : 0<T)
+    (hAB : ∀ t ∈ Icc 0 T, ∀ x, a (t,x) ∈ Icc 0 amax ∧ |b (t,x)| ≤ B)
     (heq : HasScalarWeakEquationWithDrift q a b T)
     (n : ℕ) :
-    Integrable (fun z : ℝ × ℝ => (scalarMollifiedLaw n (q z.1) z.2)^2)
-      ((volume.restrict (Ioc 0 T)).prod volume) ∧
-    amin*(∫ z : ℝ × ℝ,(scalarMollifiedLaw n (q z.1) z.2)^2
-      ∂((volume.restrict (Ioc 0 T)).prod volume))≤1/2+(2*amax+2*B)*T := by
+    let F := fun z : ℝ × ℝ => scalarMollifiedLawFlux n (q z.1) (fun x => a (z.1,x)) z.2
+    let P := fun z : ℝ × ℝ => scalarMollifiedLaw n (q z.1) z.2
+    Integrable (fun z => F z*P z) ((volume.restrict (Ioc 0 T)).prod volume) ∧
+    (∫ z, F z*P z ∂((volume.restrict (Ioc 0 T)).prod volume)) ≤ 1/2+(2*amax+2*B)*T := by
+  intro F P
   let Q := fun t => scalarMollifiedProbability n (q t)
   let p := fun z : ℝ × ℝ => scalarMollifiedLaw n (q z.1) z.2
-  let c := fun z : ℝ × ℝ => scalarMollifiedVariance n (q z.1) (fun y => a (z.1,y)) amin z.2
+  let c := fun z : ℝ × ℝ => scalarMollifiedVariance n (q z.1) (fun y => a (z.1,y)) 0 z.2
   let d := fun z : ℝ × ℝ => scalarMollifiedVariance n (q z.1) (fun y => b (z.1,y)) 0 z.2
   let C := B+amax/2
   let g := fun z : ℝ × ℝ => (d z+c z/2)*p z
@@ -38,22 +38,22 @@ theorem scalar_measure_mollified_with_drift_uniform_L2
   let v := scalarResolventTimeFieldWithDrift c d p
   have hQ : Continuous Q := (scalarMollifiedProbability_continuous n).comp hq
   have hp : Measurable p := scalarMollifiedLaw_joint_measurable q hq n
-  have hc : Measurable c := scalarMollifiedVariance_joint_measurable q hq a ha n amin
+  have hc : Measurable c := scalarMollifiedVariance_joint_measurable q hq a ha n 0
   have hd : Measurable d := scalarMollifiedVariance_joint_measurable q hq b hb n 0
   have hp0 (z : ℝ × ℝ) : 0≤p z := scalarMollifiedLaw_nonnegative n (q z.1) z.2
   have hmass (s : ℝ) : Integrable (fun x => p (s,x)) ∧ (∫ x,p (s,x))=1 :=
     scalarMollifiedLaw_integrable_mass n (q s)
   have hden (s : ℝ) : volume.withDensity (fun x => ENNReal.ofReal (p (s,x)))=(Q s : Measure ℝ) := rfl
-  have hcb (s : ℝ) (hs : s∈Icc 0 T) (x : ℝ) : amin≤c (s,x) ∧ c (s,x)≤amax :=
+  have hcb (s : ℝ) (hs : s∈Icc 0 T) (x : ℝ) : 0≤c (s,x) ∧ c (s,x)≤amax :=
     scalarMollifiedVariance_bounds n (q s) (fun y => a (s,y))
-      (ha.comp (measurable_const.prodMk measurable_id)) amin amax hmin.le (fun y => (hAB s hs y).1) x
+      (ha.comp (measurable_const.prodMk measurable_id)) 0 amax le_rfl (fun y => (hAB s hs y).1) x
   have hca (s : ℝ) (hs : s∈Icc 0 T) (x : ℝ) : |c (s,x)|≤amax := by
-    rw [abs_of_nonneg (hmin.le.trans (hcb s hs x).1)]
+    rw [abs_of_nonneg (hcb s hs x).1]
     exact (hcb s hs x).2
   have hdb (s : ℝ) (hs : s∈Icc 0 T) (x : ℝ) : |d (s,x)| ≤ B :=
     (scalarMollifiedDrift_bounds_flux n (q s) _ (hb.comp (measurable_const.prodMk measurable_id))
       B (fun y => (hAB s hs y).2) x).1
-  have he := heq.mollify ha hb hmin.le hAB n
+  have he := heq.mollify ha hb (amin := 0) le_rfl hAB n
   have hp2global := scalarMollifiedLaw_spacetime_memLp_two q hq T n
   obtain ⟨hvI,_,hvP⟩ := he.resolvent_time_field hQ hc hd
     (fun s hs x => ⟨hca s hs x,hdb s hs x⟩) p hp hp0
@@ -72,7 +72,7 @@ theorem scalar_measure_mollified_with_drift_uniform_L2
     (hmass s).1.bdd_mul (hc.comp (measurable_const.prodMk measurable_id)).aestronglyMeasurable
       (ae_of_all _ (fun x => by simpa only [Real.norm_eq_abs] using hca s hs x))
   have hf0 (s : ℝ) (hs : s∈Icc 0 T) (x : ℝ) : 0≤f (s,x) :=
-    mul_nonneg (hmin.le.trans (hcb s hs x).1) (hp0 _)
+    mul_nonneg (hcb s hs x).1 (hp0 _)
   have hfb (s : ℝ) (hs : s∈Icc 0 T) : (∫ x,‖f (s,x)‖)≤amax := by
     have hh := integral_mono (hfi s hs).norm ((hmass s).1.const_mul amax) (fun x => by
       change ‖c (s,x)*p (s,x)‖≤amax*p (s,x)
@@ -118,19 +118,25 @@ theorem scalar_measure_mollified_with_drift_uniform_L2
     (fun s _ => (hmass s).1) (fun s _ => hden s) (fun s _ => ae_of_all _ (hpbound (q s)))
     hvI (fun s hs => (hvi s hs).1) (fun s hs => (hvi s hs).2) hvP
   have hpoint (s : ℝ) (hs : s∈Icc 0 T) :
-      2*(∫ x,v (s,x)*p (s,x))+amin*(∫ x,p (s,x)^2)≤2*amax+2*B := by
+      2*(∫ x,v (s,x)*p (s,x))+(∫ x,f (s,x)*p (s,x))≤2*amax+2*B := by
     have hpair := scalarResolventTimeField_self_pairing (Q s) (fun x => p (s,x)) (fun x => f (s,x))
       (hp.comp (measurable_const.prodMk measurable_id)) (fun x => hp0 (s,x)) (hmass s).1 (hp2 s)
       (hfi s hs) (hf2 s hs) (hden s)
-    have hform := scalarResolvent_self_form_bound (Q s) (fun x => p (s,x)) (fun x => f (s,x))
-      (hp2 s) (hf2 s hs) (hfi s hs) (fun x => hp0 (s,x)) (hf0 s hs) amin
-      (fun x => mul_le_mul_of_nonneg_right (hcb s hs x).1 (hp0 _))
     have hfm : (∫ x,f (s,x))≤amax := by
       simpa only [Real.norm_eq_abs,abs_of_nonneg (hf0 s hs _)] using hfb s hs
-    have hap : 2*(∫ x,va (s,x)*p (s,x))+amin*(∫ x,p (s,x)^2)≤amax := by
+    have hfp : Integrable (fun x => f (s,x)*p (s,x)) := (hf2 s hs).integrable_mul (hp2 s)
+    have hfu : Integrable (fun x => f (s,x)*scalarResolventTransportPotential (Q s) x) :=
+      (hf2 s hs).integrable_mul (scalarResolventTransportPotential_memLp_two (Q s))
+    have hle : (∫ x, f (s,x)*scalarResolventTransportPotential (Q s) x) ≤ amax :=
+      (integral_mono hfu (hfi s hs) (fun x => by
+        simpa only [mul_one] using mul_le_mul_of_nonneg_left
+          ((le_abs_self _).trans (scalarResolventTransportPotential_bound (Q s) x)) (hf0 s hs x))).trans hfm
+    have hap : 2*(∫ x,va (s,x)*p (s,x))+(∫ x,f (s,x)*p (s,x))≤amax := by
       change 2*(∫ x,scalarResolventTimeField (fun y => f (s,y)) x*p (s,x))+_≤_
       rw [hpair]
-      exact hform.2.trans hfm
+      simp_rw [mul_sub]
+      rw [integral_sub hfu hfp]
+      linarith only [hle]
     have hbp : (∫ x, vb (s,x)*p (s,x)) ≤ C := by
       change (∫ x, scalarResolventDriftField (fun y => g (s,y)) x * p (s,x)) ≤ C
       rw [scalarResolventDriftField_self_pairing (Q s) (fun x => p (s,x)) (fun x => g (s,x))
@@ -158,27 +164,69 @@ theorem scalar_measure_mollified_with_drift_uniform_L2
     rw [integral_add hiA hiD]
     dsimp [C] at hbp
     linarith only [hap,hbp]
-  have hsqi : Integrable (fun z => p z^2) ((volume.restrict (Ioc 0 T)).prod volume) :=
-    (memLp_two_iff_integrable_sq hp.aestronglyMeasurable).mp hp2global
-  have hvp : Integrable (fun z => v z*p z) ((volume.restrict (Ioc 0 T)).prod volume) :=
+  let κ := volume.restrict (Ioc 0 T)
+  let m := κ.prod (volume : Measure ℝ)
+  have hcB : ∀ᵐ z ∂m, ‖c z‖ ≤ amax := by
+    filter_upwards [Measure.quasiMeasurePreserving_fst.ae
+      (ae_restrict_mem (μ := (volume : Measure ℝ)) (measurableSet_Ioc (a := 0) (b := T)))] with z hz
+    simpa only [Real.norm_eq_abs] using hca z.1 (Ioc_subset_Icc_self hz) z.2
+  have hf₂ : MemLp f 2 m := hp2global.of_le_mul (hc.mul hp).aestronglyMeasurable (c := amax)
+    (hcB.mono (fun z hz => by
+      change ‖c z*p z‖ ≤ _
+      rw [norm_mul]
+      exact mul_le_mul_of_nonneg_right hz (norm_nonneg _)))
+  have hfpi : Integrable (fun z => f z*p z) m := hf₂.integrable_mul hp2global
+  have hvp : Integrable (fun z => v z*p z) m :=
     hvI.mul_bdd hp.aestronglyMeasurable (ae_of_all _ hpn)
   have htime : IntervalIntegrable (fun s => ∫ x,v (s,x)*p (s,x)) volume 0 T :=
     (intervalIntegrable_iff_integrableOn_Ioc_of_le hT.le).mpr hvp.integral_prod_left
-  have htimeSq : IntervalIntegrable (fun s => ∫ x,p (s,x)^2) volume 0 T :=
-    (intervalIntegrable_iff_integrableOn_Ioc_of_le hT.le).mpr hsqi.integral_prod_left
+  have htimeFP : IntervalIntegrable (fun s => ∫ x,f (s,x)*p (s,x)) volume 0 T :=
+    (intervalIntegrable_iff_integrableOn_Ioc_of_le hT.le).mpr hfpi.integral_prod_left
   have hint := intervalIntegral.integral_mono_on hT.le
-    ((htime.const_mul 2).add (htimeSq.const_mul amin)) (intervalIntegrable_const)
+    ((htime.const_mul 2).add htimeFP) (intervalIntegrable_const)
     (fun s hs => hpoint s hs)
-  rw [intervalIntegral.integral_add (htime.const_mul 2) (htimeSq.const_mul amin),
-    intervalIntegral.integral_const_mul,intervalIntegral.integral_const_mul,
+  rw [intervalIntegral.integral_add (htime.const_mul 2) htimeFP,
+    intervalIntegral.integral_const_mul,
     intervalIntegral.integral_const,sub_zero,smul_eq_mul,← hchain] at hint
   have hE0 := (scalarResolventPairing_bounds (Q 0) (Q 0)).2
   have hET := (scalarResolventPairing_bounds (Q T) (Q T)).1
-  refine ⟨hsqi,?_⟩
-  change amin*(∫ z,p z^2 ∂((volume.restrict (Ioc 0 T)).prod volume))≤_
-  rw [integral_prod _ hsqi,← intervalIntegral.integral_of_le hT.le]
-  nlinarith
+  have hEq : (fun z => f z*p z) =ᵐ[m] (fun z => F z*P z) := by
+    filter_upwards [Measure.quasiMeasurePreserving_fst.ae
+      (ae_restrict_mem (μ := (volume : Measure ℝ)) (measurableSet_Ioc (a := 0) (b := T)))] with z hz
+    have hFlux := scalarMollifiedVariance_flux n (q z.1) (fun x => a (z.1,x))
+      (ha.comp (measurable_const.prodMk measurable_id)) 0 amax le_rfl
+      (fun x => (hAB z.1 (Ioc_subset_Icc_self hz) x).1) z.2
+    change c z*p z = F z at hFlux
+    rw [← hFlux]
+  refine ⟨hfpi.congr hEq,?_⟩
+  rw [← integral_congr_ae hEq,integral_prod _ hfpi,← intervalIntegral.integral_of_le hT.le]
+  linarith only [hint,hE0,hET]
 
+/-- Uniform L² occupation bound when the variance is uniformly elliptic. -/
+theorem scalar_measure_mollified_with_drift_uniform_L2
+    (q : ℝ → ProbabilityMeasure ℝ) (hq : Continuous q)
+    (a b : ℝ × ℝ → ℝ) (ha : Measurable a) (hb : Measurable b)
+    (T amin amax B : ℝ) (hT : 0<T) (hmin : 0<amin)
+    (hAB : ∀ t ∈ Icc 0 T, ∀ x, a (t,x) ∈ Icc amin amax ∧ |b (t,x)| ≤ B)
+    (heq : HasScalarWeakEquationWithDrift q a b T)
+    (n : ℕ) :
+    Integrable (fun z : ℝ × ℝ => (scalarMollifiedLaw n (q z.1) z.2)^2)
+      ((volume.restrict (Ioc 0 T)).prod volume) ∧
+    amin*(∫ z : ℝ × ℝ,(scalarMollifiedLaw n (q z.1) z.2)^2
+      ∂((volume.restrict (Ioc 0 T)).prod volume))≤1/2+(2*amax+2*B)*T := by
+  obtain ⟨hi,hbnd⟩ := scalar_measure_mollified_variance_flux_pairing_bound q hq a b ha hb T amax B hT
+    (fun t ht x => ⟨⟨hmin.le.trans (hAB t ht x).1.1,(hAB t ht x).1.2⟩,(hAB t ht x).2⟩) heq n
+  have hp := (scalarMollifiedLaw_spacetime_memLp_two q hq T n).integrable_sq
+  refine ⟨hp,?_⟩
+  rw [← integral_const_mul]
+  refine (integral_mono_ae (hp.const_mul _) hi ?_).trans hbnd
+  filter_upwards [Measure.quasiMeasurePreserving_fst.ae
+    (ae_restrict_mem (μ := (volume : Measure ℝ)) (measurableSet_Ioc (a := 0) (b := T)))] with z hz
+  have hh := scalarMollifiedLawFlux_sandwich n (q z.1) (fun x => a (z.1,x))
+    (ha.comp (measurable_const.prodMk measurable_id)) amin amax hmin.le
+    (fun x => (hAB z.1 (Ioc_subset_Icc_self hz) x).1) z.2
+  rw [pow_two,← mul_assoc]
+  exact mul_le_mul_of_nonneg_right hh.1 (scalarMollifiedLaw_nonnegative n (q z.1) z.2)
 
 /-- A narrowly continuous scalar Fokker--Planck probability curve with bounded
 uniformly elliptic coefficient and bounded Borel drift has a genuine Borel L1 and L2 occupation density.

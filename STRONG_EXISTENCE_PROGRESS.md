@@ -7,12 +7,13 @@ chapitre 15 validé dans le commit `0bbdf57`, issu de
 au moment de la récupération. Lean `4.34.0` et Mathlib
 `5ed2965256430c3649e86755f9576b54eca72435` restent épinglés.
 
-La reprise part de `5cccda5`. La cible `LSV.StrongExistence`
-rassemble les résultats du chapitre. Le lemme 15.3 est instancié
-pour les deux familles de la proposition 15.5 sur les densités et
-sous-suites de l’existence faible sélectionnée. L’unicité
-trajectorielle générale du facteur scalaire reste le verrou de
-la proposition 15.5.
+La reprise part de `7ba9046`. La cible `LSV.StrongExistence`
+rassemble le lemme 15.3 sur les deux lois faibles sélectionnées, le
+théorème de réalisation de la proposition 15.4 avec les certificats
+canoniques, et les deux profils généraux de la proposition 15.5.
+Les deux nouveaux théorèmes de réalisation préservent la loi de chemins
+du témoin faible et établissent l’unicité trajectorielle dans la classe
+ayant sa marginale de prix, pour le même coefficient calibré.
 
 ## Résultats intégrés
 
@@ -69,7 +70,7 @@ restent utilisables.
   contrôle 187 énoncés avec les seuls axiomes standards `propext`,
   `Classical.choice` et `Quot.sound`.
 
-## Chemin critique vers la proposition 15.5 du livre v0.21
+## Dépendances certifiées de la proposition 15.5 du livre v0.21
 
 Les deux classes ont la même structure de preuve. Les branches
 analytiques en parallèle portent sur le coefficient de prix et le
@@ -82,8 +83,9 @@ facteur scalaire, puis se rejoignent dans la réalisation de 15.4.
 | Marginales approchées pour 15.3 | `scalarClassicalDensity_centered_strip_lower` combine le budget du score scalaire et la convergence uniforme des intégrales contre un nombre fini de tests continus. `periodicEntropyFamily_marginal_lower_of_scalar` identifie le minorant à la marginale de la densité jointe recentrée réellement sélectionnée. | `periodicScalarPriceDensity_common` identifie les données scalaires périodiques entre les troncatures extérieures. `periodic_price_marginal_uniform_tail` donne un minorant commun à la queue intérieure pour tous ces indices. |
 | Moments et sous-suite de 15.3 | `exists_conditional_moment_strip_extraction` conserve le minorant, le moment inverse et la dissipation sur le même raffinement où le vrai quotient converge vers le moment de la loi sélectionnée. | `exists_periodic_conditional_moment_diagonal` combine les deux étages avec les mêmes budgets et la convergence du vrai quotient normalisé. Les troncatures concernent le facteur et préservent la marginale initiale de prix. |
 | Dérivée et énergie de 15.3 | `conditional_moment_reciprocal_strip_sobolev` donne les sections absolument continues et les deux estimations de (15.10). La preuve applique (15.9) à ces mêmes densités via `reciprocalPriceSourceFibre_periodic_budget` et les moments primitifs de (13.47). | `normalized_moment_reciprocal_strip_sobolev` donne les mêmes conclusions pour tout $\beta>1$ tel que $\beta\gamma<\nu$. `periodic_variance_interior_partialX_zero` annule le terme (15.9) sur l’intervalle de test dès que la cellule est assez grande. Le moment normalisé est celui qui intervient dans le quotient de prix. |
-| Unicité scalaire du facteur | Les bornes locales en $L^4_tL^4_y$, l'ellipticité, le représentant spatial lipschitzien et la borne de $1+y^2$ sont dans `RealFactorZhangBounds.lean`. L’unicité des marginales globalement elliptiques est certifiée sous dérive borélienne bornée. L’identité d’Itô en espérance est certifiée pour la paire localisée, avec le crochet croisé exact. L’unicité locale pour les équations d’origine reste ouverte. | `PositiveInput.local_scalar_factor_bounds` dérive de (P1)–(P2) les bornes, l’ellipticité et le contrôle lipschitzien de la diffusion sur les compacts de $(0,\infty)$. La preuve scalaire commune doit s'appliquer après localisation. Les inégalités de Lyapunov positives déjà prouvées et la positivité du témoin sélectionné fournissent les contrôles de bord. |
-| Réalisation de 15.4, commune aux deux profils | Même construction. | `SpecifiedCanonicalFactorFirstWeakLaw.realization_on_open_factor` prend un domaine factoriel ouvert, l'unicité scalaire dans ce domaine et les estimations de prix pour la loi prescrite. `exists_open_factor_localizers`, `ae_eq_of_local_factor_sobolev` et `factorFirstPricePrefactor_open_factor_bounds` fournissent la localisation, la comparaison et le passage des hypothèses spatiales. Le raccord des deux moments sélectionnés au contrôle (15.10) est certifié. La reconstruction demeure conditionnelle à l’unicité scalaire et aux bornes locales du préfacteur. |
+| Unicité scalaire du facteur | `real_factor_pathwiseUnique` applique l’unicité sur les compacts au représentant lipschitzien de la diffusion. `scalar_factor_occupation_ae_before_interval_exit` établit l’accord de ce représentant le long de chaque solution d’origine. Les intégrales d’Itô restent celles des solutions comparées. | `PositiveFactorWeakSolution.positive_factor_pathwiseUnique` utilise directement les bornes de (P1)–(P2) et l’exhaustion de $(0,+∞)$ par les intervalles réciproques. |
+| Préfacteur de prix et réalisation | `real_logVariance_price_lipschitz` transmet les bornes de la dérivée de (H4) depuis les approximations vers les sections continues d’origine. `real_factor_calibrated_strong_realization` assemble ce préfacteur, le moment sélectionné et les conclusions de l’existence faible. | `normalized_price_prefactor_local_bounds` utilise (P3) pour la borne variancielle locale. `positive_factor_calibrated_strong_realization` utilise la loi faible positive, le seuil original $\nu>\max\{1,\gamma+\omega\}$ et conserve la régularité de la même densité. |
+| Unicité de la solution calibrée | `HasPathwiseUniquenessIn` compare deux solutions du même coefficient, à donnée initiale et bruits communs, dans la classe à marginale de prix prescrite. | Même conclusion sur le domaine strictement positif. |
 
 ### Lemme 15.3 et temps initial
 
@@ -156,29 +158,31 @@ aucune dérivée spatiale de la dérive.
    dérive le produit des amplitudes arrêtées à partir des intégrales
    locales contre le même brownien. `scalar_maximum_expected_ito_common_stop`
    identifie le générateur du maximum avant l’arrêt commun.
-3. `scalar_paths_ae_eq_of_stopped_maximum_tests` certifie l’égalité des
-   chemins pour des coefficients globalement bornés et elliptiques
-   dès que les deux équations marginales et les identités arrêtées
-   sur une suite exhaustive sont disponibles.
-   `exists_localized_scalar_factor_coefficients` certifie le
-   prolongement des coefficients par clampage sur un intervalle
-   compact, y compris pour un ensemble borélien de temps admissibles.
-   Il reste à raccorder systématiquement les certificats des
-   intégrales locales aux données de la paire arrêtée, puis à
-   prouver l’unicité de la dynamique bornée jusqu’à la sortie du
-   compact. Une voie consiste à construire un noyau borélien de
-   reprise pour le problème de martingale tronqué et à prolonger
-   après l’arrêt commun. Une autre consiste à établir directement
-   l’unicité pour le problème arrêté. L’égalité des marginales aux
-   temps déterministes ne suffit pas pour l’arrêt commun.
-   `HasScalarWeakEquationWithDrift.occupation_absolutelyContinuous`
-   et `congr_of_occupation_absolutelyContinuous` justifient le
-   changement de représentants de coefficients pour les courbes du
-   problème global uniformément elliptique.
-4. Si le raccord scalaire devient plus coûteux que l’autre voie,
-   les entrées de Zhang restent disponibles. La régularité parabolique
-   en normes mixtes, l’approximation d’Itô–Krylov et la transformation
-   de Zvonkin restent ouvertes sous cette approche.
+3. `finite_scalar_integral_at_bounded_stop` récupère les deux intégrales
+   d’origine et leur compensateur à un arrêt borné où les amplitudes
+   sont bornées. L’arrêt peut être choisi indépendamment de la suite
+   de localisation du certificat initial.
+4. `scalar_interior_occupation_exists_L2_density` récupère une densité
+   $L^2$ sur l’intervalle ouvert. Les lois absorbées peuvent avoir
+   des atomes aux extrémités. `scalar_absorbing_forward_laws_equal`
+   ferme l’identité d’énergie du cumul spatial et applique Gronwall
+   sous ellipticité intérieure.
+5. `scalar_absorbing_maximum_expected_test` raccorde le maximum après
+   le premier arrêt. Si une trajectoire sort au bord inférieur, le
+   maximum peut suivre l’autre. Au bord supérieur, il est absorbé.
+   Les prolongements sont sélectionnés par des événements observables
+   au premier arrêt. L’unicité des marginales absorbées identifie
+   les trajectoires jusqu’à leur sortie commune.
+6. `scalar_factor_ae_eq_until_interval_exit` accepte une loi initiale
+   arbitraire. Sur les événements où le point initial est hors du
+   compact, l’arrêt vaut zéro et les valeurs initiales coïncident.
+   `scalarFactorPathwiseUniqueIn_of_compact_bounds` passe à l’horizon
+   par exhaustion du domaine. Les bornes des coefficients peuvent
+   être formulées sur un ensemble de temps de mesure pleine.
+
+Cette preuve scalaire résout la proposition 15.5 par les équations
+en avant avec absorption. Les entrées analytiques de Zhang restent
+dans la bibliothèque pour d’autres usages.
 
 ### Portée des résultats
 
@@ -196,11 +200,14 @@ profil positif, par `normalized_price_prefactor_local_bounds`.
 Le transport du décodeur préserve la loi jointe des chemins, le
 moment conditionnel sélectionné, la calibration, le caractère
 martingale du prix et la régularité fournie par le théorème faible.
-L'unicité non linéaire entre lois qui sélectionnent des moments
-différents est une autre question. Les cas exp–OU et Heston seront
-déduits de la proposition générale. Les brouillons Heston laissés
-hors de cette branche sont conservés dans
-`strong-existence-work/heston-raccord-draft`.
+L’unicité non linéaire entre lois qui sélectionnent des moments
+différents constitue une question distincte. Les corollaires
+`exp_ou_calibrated_strong_realization` et
+`heston_calibrated_strong_realization` appliquent les deux profils
+sans reprendre la preuve de comparaison. Le corollaire Heston
+garde la signature initiale faible et la loi physique issue du noyau
+positif. Le profil positif inclut aussi le départ ponctuel
+`positive_factor_calibrated_strong_realization_point`.
 
 ### Validation du jalon local
 
@@ -209,9 +216,9 @@ La compilation ciblée inclut `LSV.StrongExistence`,
 `LSV.MainTheorems.HestonCalibratedWeakExistence` sur les versions épinglées.
 Le fichier [Chapter15Axioms.lean](verification/Chapter15Axioms.lean),
 exécutable avec `lake env lean verification/Chapter15Axioms.lean`,
-audite 345 déclarations, dont les 187 du jalon historique et 41
-ajoutées depuis `5cccda5`. Les seuls axiomes affichés sont `propext`,
-`Classical.choice` et `Quot.sound`.
+audite 388 déclarations distinctes, dont les 345 du commit
+`7ba9046` et les 187 du jalon historique incluses dans ce total.
+Les seuls axiomes affichés sont `propext`, `Classical.choice` et `Quot.sound`.
 
 Le contrôle `PriceInverseRootLocalSobolev` de la réalisation
 générique est certifié pour le moment de chaque loi sélectionnée.
@@ -222,10 +229,9 @@ limite pour la comparaison réelle.
 exposant strictement supérieur à un et une densité qui représente
 la marginale de prix de la même loi physique dans le profil positif.
 
-La première entrée scalaire à décharger pour la proposition 15.5 est
-`huniq : ScalarFactorPathwiseUniqueIn …` pour les coefficients du
-profil réel ou positif. L’identité d’Itô du maximum et le passage
-des arrêts aux équations à coefficients globalement bornés sont
-certifiés avec les entrées précisées ci-dessus. L’unicité locale
-pour les coefficients d’origine et la proposition 15.5 restent
-ouvertes.
+Les déclarations terminales sont
+`LSV.OriginalLSVCoefficientValues.real_factor_calibrated_strong_realization`
+et `LSV.PositiveFactor.positive_factor_calibrated_strong_realization`.
+Elles conservent les témoins d’existence faible. Dans le profil réel, la preuve utilise la continuité spatiale
+de $\ell$ presque partout en temps, déduite dans Lean de la condition
+localement lipschitzienne de (H4).
