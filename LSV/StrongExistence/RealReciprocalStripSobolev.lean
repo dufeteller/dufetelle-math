@@ -1,5 +1,6 @@
 import LSV.StrongExistence.RealConditionalMomentExtraction
 import LSV.StrongExistence.ReciprocalStripEstimate
+import LSV.StrongExistence.Lemma153
 import LSV.StrongExistence.PeriodicPriceSourceFibre
 import LSV.StrongExistence.PeriodicPriceSourcePrimitive
 
@@ -147,21 +148,17 @@ theorem conditional_moment_reciprocal_strip_sobolev
         ← ofReal_integral_eq_lintegral_ofReal ht.2.2.1
         (hp.mono (fun z hz => mul_nonneg (mul_nonneg hz (sq_nonneg _)) (by positivity)))]
       exact ⟨ht.1,ENNReal.ofReal_le_ofReal ht.2.1,ht.2.2.1,ENNReal.ofReal_le_ofReal ht.2.2.2⟩
-  let C := (ENNReal.ofReal c)⁻¹*(1+B)
   have hc' : 0 < ENNReal.ofReal c := ENNReal.ofReal_pos.mpr hc₀
-  have hC : C < ⊤ := ENNReal.mul_lt_top (ENNReal.inv_lt_top.mpr hc')
-    (ENNReal.add_lt_top.mpr ⟨ENNReal.one_lt_top,lt_top_iff_ne_top.mpr hB⟩)
   have hM₀ : Measurable M₀ := by
     let e : (ℝ × ℝ) × ℝ ≃ᵐ ℝ × (ℝ × ℝ) := MeasurableEquiv.prodAssoc
     exact Calibration.completedConditionalMoment_measurable (ν := volume)
       (S.density ∘ e) (fun w : (ℝ × ℝ) × ℝ => Real.exp (d.ell (e w)))
       (S.measurable.comp e.measurable) (d.ell_measurable.exp.comp e.measurable)
-  obtain ⟨u,v,hu,hv,hac,hbound,henergy⟩ :=
-    conditional_moment_sobolev_of_local_fibre_bounds κ
+  exact conditional_moment_sobolev_of_centred_fibre_bounds κ
       (show -(R+1) < -R by linarith) (show -R < R by linarith) (show R < R+1 by linarith) hβ
       M (fun i => (e i).slope) src M₀ hM (fun i => (e i).slope_measurable) hsrc hM₀
       (ae_all_iff.mpr (fun i => (e i).weak)) (ae_all_iff.mpr (fun i => (e i).positive))
-      (ae_of_all _ (fun t => ae_of_all _ (fun x => Calibration.completedConditionalMoment_positive _ _ (t,x)))) hconv
+      hconv
       price (fun i => (e i).energy) (fun i => (e i).inverse) P
       (fun i => (e i).price_measurable) (fun i => (e i).energy_measurable)
       (fun i => (e i).inverse_measurable) hP
@@ -169,6 +166,5 @@ theorem conditional_moment_reciprocal_strip_sobolev
       hc'.ne' ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top hB hC₂.ne
       (fun i => (e i).lower) (fun i => (e i).mass) (fun i => (e i).centered)
       hfibre (fun i => (e i).amplitude) (fun i => (e i).centered_budget) (fun i => (e i).inverse_budget) hpBudget
-  exact ⟨u,v,C,hu,hv,hC,hac,hbound,henergy⟩
 
 end LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve

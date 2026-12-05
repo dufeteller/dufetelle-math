@@ -1,3 +1,4 @@
+import LSV.StrongExistence.Lemma153
 import LSV.StrongExistence.PositiveConditionalMomentExtraction
 import LSV.StrongExistence.PositiveReciprocalStripEstimate
 
@@ -89,20 +90,15 @@ theorem PositiveFactorWeakSolution.normalized_moment_reciprocal_strip_sobolev
       ae_all_iff.mpr heq] with t ht₁ ht₂
     filter_upwards [ht₁.filter_mono (ae_mono Measure.restrict_le_self), ae_all_iff.mpr ht₂] with x hx he
     exact hx.congr' (Eventually.of_forall (fun i => (he i).symm))
-  let C := (ENNReal.ofReal c)⁻¹*(1+ENNReal.ofReal B)
   have hc₀ : ENNReal.ofReal c ≠ 0 := (ENNReal.ofReal_pos.mpr hc).ne'
-  have hC : C < ⊤ :=
-    ENNReal.mul_lt_top (ENNReal.inv_lt_top.mpr (ENNReal.ofReal_pos.mpr hc))
-      (ENNReal.add_lt_top.mpr ⟨ENNReal.one_lt_top,ENNReal.ofReal_lt_top⟩)
-  obtain ⟨u,v,hu,hv,hac,hbound,henergy⟩ :=
-    conditional_moment_sobolev_of_local_fibre_bounds κ
+  exact conditional_moment_sobolev_of_centred_fibre_bounds κ
       (show -(R+1) < -R by linarith) (show -R < R by linarith) (show R < R+1 by linarith) hβ
       M (fun i => (e i).slope) (fun _ _ => 0) M₀
       hM (fun i => (e i).slope_measurable) (fun _ => measurable_const)
       (positive_model_moment_measurable _ _ S.common.measurable)
       (ae_all_iff.mpr (fun i => (e i).weak))
       (ae_all_iff.mpr (fun i => (e i).positive))
-      (ae_of_all _ (fun t => ae_of_all _ (fun x => positive_model_moment_pos _ _ (t,x)))) hconv
+      hconv
       price (fun i => (e i).energy) (fun i => (e i).inverse) (fun _ _ => 0)
       (fun i => (e i).price_measurable) (fun i => (e i).energy_measurable)
       (fun i => (e i).inverse_measurable) (fun _ => measurable_const)
@@ -112,6 +108,5 @@ theorem PositiveFactorWeakSolution.normalized_moment_reciprocal_strip_sobolev
       (fun _ => ae_of_all _ (fun _ => ae_of_all _ (fun _ => by simp)))
       (fun i => (e i).amplitude) (fun i => (e i).centered_budget) (fun i => (e i).inverse_budget)
       (fun _ => by simp)
-  exact ⟨u,v,C,hu,hv,hC,hac,hbound,henergy⟩
 
 end LSV.PositiveFactor

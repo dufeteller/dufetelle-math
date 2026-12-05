@@ -1,7 +1,7 @@
 import LSV.StrongExistence.RealFactorPathwiseLocal
 import LSV.StrongExistence.RealWeakPricePrefactor
 import LSV.StrongExistence.SelectedPriceSobolevComparison
-import LSV.StrongExistence.StrongRealizationConclusion
+import LSV.StrongExistence.SelectedLogRealization
 import LSV.MainTheorems.CalibratedWeakExistence
 
 /-! The real profile of Proposition 15.5 for the selected weak law. -/
@@ -18,7 +18,7 @@ variable {d : OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0
 
 /-- The selected real-factor weak law has a strong realization of
 the same entire canonical path law and its original coefficient. -/
-theorem WholeSpaceDensityCurve.OriginalSDEPathLaw.has_strong_realization
+theorem WholeSpaceDensityCurve.OriginalSDEPathLaw.has_strong_realization_with_log
     (S : C.OriginalSDEPathLaw H)
     (hlampos : 0 < lam)
     (hi₀ : Integrable (fun z : ℝ × ℝ => Real.exp (2*lam*z.2^2)) (μ₀ : Measure (ℝ × ℝ)))
@@ -35,8 +35,13 @@ theorem WholeSpaceDensityCurve.OriginalSDEPathLaw.has_strong_realization
         |d.rho (t,(x,z)) - d.rho (t,(y,z))| ≤ L*|x-y|) :
     ∃ Q : d.SpecifiedCanonicalFactorFirstWeakLaw hT.le (C.factorFirstCoefficients H),
       Q.pathLaw = S.covarianceLaw.pathLaw ∧ Q.HasStrongRealization (hT := hT) ∧
-        Q.HasPathwiseUniquenessIn (hT := hT) univ := by
-  obtain ⟨Q,hQ⟩ := S.exists_specified_factor_first
+        Q.HasPathwiseUniquenessIn (hT := hT) univ ∧
+        Q.HasStrongLogRealization (hT := hT) (d.wholeSpaceConditionalMoment C.density)
+          d.b d.eta (fun w => Real.exp (d.ell w)) d.rho ∧
+        d.FactorFirstLogPathwiseUniqueAtPriceCurve hT.le (d.wholeSpaceConditionalMoment C.density)
+          d.b d.eta (fun w => Real.exp (d.ell w)) d.rho univ
+          (fun t => Q.pathLaw.map (fun w => (w (scalarTimeClamp d.T hT.le t)).1)) := by
+  obtain ⟨Q,hQ,hLog⟩ := S.exists_specified_factor_first_log
   let M := fun w => (Real.sqrt (d.wholeSpaceConditionalMoment C.density w))⁻¹
   have hM : Measurable M := H.core.conditional_measurable.sqrt.inv
   have hSob := C.price_inverse_root_local_sobolev H.core hlampos hi₀ h D DD K hK hD hDD hb hsec hc
@@ -73,14 +78,55 @@ theorem WholeSpaceDensityCurve.OriginalSDEPathLaw.has_strong_realization
     exact Q.has_pathwise_uniqueness_in_of_density (hT := hT) univ isOpen_univ hFactor
       M hM C.realPricePrefactor (C.factor_first_price_split H) C.priceMarginalDensity hq hMarg
       (show (1 : ℝ) < 2*2/(1+2) by norm_num) hCoef hSob
-  refine ⟨Q,hQ,?_,hUnique⟩
-  intro Ω _ ν _ 𝒢 Z hZ hZ₀ hZw hZw₀ hZind hZinit hZincr hB hU
-  exact Q.realization_on_open_factor (hT := hT) univ isOpen_univ
-    hFactor
-    (ae_of_all _ (fun _ _ => mem_univ _))
-    M hM C.realPricePrefactor (C.factor_first_price_split H) C.priceMarginalDensity hq hMarg
-    (show (1 : ℝ) < 2*2/(1+2) by norm_num) hCoef hSob
-    ν 𝒢 Z hZ hZ₀ hZw hZw₀ hZind hZinit hZincr hB hU
+  have hStrong : Q.HasStrongRealization (hT := hT) := by
+    intro Ω _ ν _ 𝒢 Z hZ hZ₀ hZw hZw₀ hZind hZinit hZincr hB hU
+    exact Q.realization_on_open_factor (hT := hT) univ isOpen_univ
+      hFactor
+      (ae_of_all _ (fun _ _ => mem_univ _))
+      M hM C.realPricePrefactor (C.factor_first_price_split H) C.priceMarginalDensity hq hMarg
+      (show (1 : ℝ) < 2*2/(1+2) by norm_num) hCoef hSob
+      ν 𝒢 Z hZ hZ₀ hZw hZw₀ hZind hZinit hZincr hB hU
+  let v := fun w => Real.exp (d.ell w)
+  let N := d.wholeSpaceConditionalMoment C.density
+  have hv : Measurable v := d.ell_measurable.exp
+  refine ⟨Q,hQ,hStrong,hUnique,
+    Q.has_strong_log_realization (hT := hT) N d.b d.eta v d.rho H.core.conditional_measurable
+      d.eta_measurable hv d.rho_measurable hStrong hLog,?_⟩
+  apply Q.log_pathwise_unique_at_price_curve (hT := hT) univ N d.b d.eta v d.rho
+    H.core.conditional_measurable d.b_measurable d.eta_measurable hv d.rho_measurable
+  · intro t ht x y _
+    exact (d.rho_bound t ht x y).trans d.rhoStar_lt_one.le
+  · intro t ht x y _
+    have hVol : calibratedLogPriceVolatility d.a N v (t,(x,y)) =
+        Real.sqrt (d.wholeSpaceEffectiveVariance C.density (t,(x,y))) :=
+      calibratedLogPriceVolatility_formula d.a N v _ (d.amin_pos.le.trans (d.a_bounds _ ht _).1)
+        (Real.exp_pos _).le
+    rw [hVol]
+    exact ⟨rfl,rfl,rfl,rfl⟩
+  · exact hUnique
+
+/-- Exponential-price specialization of the selected real weak law. -/
+theorem WholeSpaceDensityCurve.OriginalSDEPathLaw.has_strong_realization
+    (S : C.OriginalSDEPathLaw H)
+    (hlampos : 0 < lam)
+    (hi₀ : Integrable (fun z : ℝ × ℝ => Real.exp (2*lam*z.2^2)) (μ₀ : Measure (ℝ × ℝ)))
+    (h : d.ClassicalSourceDerivatives)
+    (hEll : ∀ᵐ t ∂volume.restrict (Icc 0 d.T), Continuous (fun z : ℝ × ℝ => d.ell (t,z)))
+    (D DD : ℝ × ℝ → ℝ) (K : ℝ) (hK : 0 ≤ K) (hD : Measurable D) (hDD : Measurable DD)
+    (hb : ∀ᵐ z ∂volume.restrict {z : ℝ × ℝ | z.1 ∈ Icc 0 d.T}, |D z|+|DD z|≤K)
+    (hsec : ∀ᵐ t ∂volume.restrict (Icc 0 d.T),
+      HasWeakScalarDerivative (fun x => d.a (t,x)) (fun x => D (t,x)) ∧
+      HasWeakScalarDerivative (fun x => D (t,x)) (fun x => DD (t,x)))
+    (hc : ∀ᵐ t ∂volume.restrict (Icc 0 d.T), Continuous (fun x => d.a (t,x)))
+    (hρ : ∀ K : Set (ℝ × ℝ), IsCompact K →
+      ∃ L : ℝ, 0 ≤ L ∧ ∀ t ∈ Icc 0 d.T, ∀ x y z, (x,z) ∈ K → (y,z) ∈ K →
+        |d.rho (t,(x,z)) - d.rho (t,(y,z))| ≤ L*|x-y|) :
+    ∃ Q : d.SpecifiedCanonicalFactorFirstWeakLaw hT.le (C.factorFirstCoefficients H),
+      Q.pathLaw = S.covarianceLaw.pathLaw ∧ Q.HasStrongRealization (hT := hT) ∧
+        Q.HasPathwiseUniquenessIn (hT := hT) univ := by
+  obtain ⟨Q,hQ,hS,hU,_,_⟩ := S.has_strong_realization_with_log hlampos hi₀ h hEll
+    D DD K hK hD hDD hb hsec hc hρ
+  exact ⟨Q,hQ,hS,hU⟩
 
 /-- Real part of Proposition 15.5. The local Lipschitz sections in
 (H4) give sectional continuity, and the slope bounds use the
@@ -110,6 +156,39 @@ theorem real_factor_calibrated_strong_realization
   obtain ⟨C,H,S,hS,hp⟩ := d.calibrated_weak_existence hT lam hlam μ₀ hi₀ hp₀
     h K hK D DD hD hDD hb hsec hc
   exact ⟨C,H,S,hS,hp,S.has_strong_realization hlam hi₀ h (hEll.mono (fun _ ht => ht.continuous))
+    D DD K hK hD hDD hb hsec hc hρ⟩
+
+/-- Proposition 15.5 for the real profile, in the logarithmic equation (15.6). -/
+theorem real_factor_calibrated_strong_log_realization
+    (d : OriginalLSVCoefficientValues) (hT : 0 < d.T)
+    (lam : ℝ) (hlam : 0 < lam) (μ₀ : ProbabilityMeasure (ℝ × ℝ))
+    (hi₀ : Integrable (fun z : ℝ × ℝ => Real.exp (2*lam*z.2^2)) (μ₀ : Measure (ℝ × ℝ)))
+    (hp₀ : Integrable (fun z : ℝ × ℝ => Real.exp z.1) (μ₀ : Measure (ℝ × ℝ)))
+    (h : d.ClassicalSourceDerivatives)
+    (hEll : ∀ᵐ t ∂volume.restrict (Icc 0 d.T), LocallyLipschitz (fun z : ℝ × ℝ => d.ell (t,z)))
+    (K : ℝ) (hK : 0 ≤ K) (D DD : ℝ × ℝ → ℝ) (hD : Measurable D) (hDD : Measurable DD)
+    (hb : ∀ᵐ z ∂volume.restrict {z : ℝ × ℝ | z.1 ∈ Icc 0 d.T}, |D z|+|DD z|≤K)
+    (hsec : ∀ᵐ t ∂volume.restrict (Icc 0 d.T),
+      HasWeakScalarDerivative (fun x => d.a (t,x)) (fun x => D (t,x)) ∧
+      HasWeakScalarDerivative (fun x => D (t,x)) (fun x => DD (t,x)))
+    (hc : ∀ᵐ t ∂volume.restrict (Icc 0 d.T), Continuous (fun x => d.a (t,x)))
+    (hρ : ∀ K : Set (ℝ × ℝ), IsCompact K →
+      ∃ L : ℝ, 0 ≤ L ∧ ∀ t ∈ Icc 0 d.T, ∀ x y z, (x,z) ∈ K → (y,z) ∈ K →
+        |d.rho (t,(x,z)) - d.rho (t,(y,z))| ≤ L*|x-y|) :
+    ∃ C : d.WholeSpaceDensityCurve hT lam hlam.le μ₀,
+      ∃ H : WholeSpaceGeneratorFluxes C, ∃ S : C.OriginalSDEPathLaw H,
+        C.CalibratedSDEConclusions H S ∧ S.HasPositiveLogPriceDensity ∧
+          ∃ Q : d.SpecifiedCanonicalFactorFirstWeakLaw hT.le (C.factorFirstCoefficients H),
+            Q.pathLaw = S.covarianceLaw.pathLaw ∧ Q.HasStrongRealization (hT := hT) ∧
+        Q.HasPathwiseUniquenessIn (hT := hT) univ ∧
+        Q.HasStrongLogRealization (hT := hT) (d.wholeSpaceConditionalMoment C.density)
+          d.b d.eta (fun w => Real.exp (d.ell w)) d.rho ∧
+        d.FactorFirstLogPathwiseUniqueAtPriceCurve hT.le (d.wholeSpaceConditionalMoment C.density)
+          d.b d.eta (fun w => Real.exp (d.ell w)) d.rho univ
+          (fun t => Q.pathLaw.map (fun w => (w (scalarTimeClamp d.T hT.le t)).1)) := by
+  obtain ⟨C,H,S,hS,hp⟩ := d.calibrated_weak_existence hT lam hlam μ₀ hi₀ hp₀
+    h K hK D DD hD hDD hb hsec hc
+  exact ⟨C,H,S,hS,hp,S.has_strong_realization_with_log hlam hi₀ h (hEll.mono (fun _ ht => ht.continuous))
     D DD K hK hD hDD hb hsec hc hρ⟩
 
 /-- Constant-correlation exp–OU as an instance of the real profile. The

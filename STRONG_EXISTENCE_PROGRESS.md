@@ -7,10 +7,10 @@ chapitre 15 validé dans le commit `0bbdf57`, issu de
 au moment de la récupération. Lean `4.34.0` et Mathlib
 `5ed2965256430c3649e86755f9576b54eca72435` restent épinglés.
 
-La reprise part de `e20dbdf`. La cible `LSV.StrongExistence`
-rassemble le lemme 15.3 sur les lois sélectionnées, les deux profils
-généraux de la proposition 15.5 et la proposition 15.4 dans sa
-formulation en log-prix sur une base faible arbitraire.
+La reprise part de `0a86cb5`. La cible `LSV.StrongExistence`
+rassemble le lemme 15.3 générique, la proposition 15.4 en log-prix
+sur une base faible arbitraire et les deux profils généraux de la
+proposition 15.5 avec les équations (15.6).
 
 ## Résultats intégrés
 
@@ -177,9 +177,10 @@ aucune dérivée spatiale de la dérive.
    par exhaustion du domaine. Les bornes des coefficients peuvent
    être formulées sur un ensemble de temps de mesure pleine.
 
-Cette preuve scalaire résout la proposition 15.5 par les équations
-en avant avec absorption. Les entrées analytiques de Zhang restent
-dans la bibliothèque pour d’autres usages.
+Cette preuve scalaire établit les unicités du facteur utilisées
+pour la proposition 15.5 par les équations en avant avec absorption.
+Les résultats analytiques de Zhang restent disponibles dans la
+bibliothèque.
 
 ### Portée des résultats
 
@@ -216,18 +217,25 @@ arrêt, les sommes martingales convergent en moyenne quadratique,
 les écarts entre les carrés des accroissements et le crochet tendent
 vers zéro en moyenne, et la continuité avec variation bornée du
 crochet arrêté suffit pour l’erreur de Taylor. Si
-$X_t=X_0+J_t-	frac12int_0^t k_s^2,ds$ avec $J=int k,dW$,
+$X_t=X_0+J_t-\frac12\int_0^t k_s^2\,ds$ avec $J=\int k\,dW$,
 l’intégrale d’Itô de $e^X k$ est $e^{X_t}-e^{X_0}$ simultanément
 sur l’horizon presque sûrement.
 
-`OriginalLSVCoefficientValues.proposition154` part de l’équation faible
-originale en log-prix. Elle construit les entrées facteur d’abord
-en conservant le brownien du facteur et réalise l’équation (15.6) sur
-la base prescrite. L’unicité trajectorielle est certifiée parmi les
-solutions en log-prix qui ont le même état initial, les mêmes bruits
-et la marginale scalaire prescrite, avec le moment conditionnel fixé.
-La borne de corrélation est requise sur le domaine du facteur, et
-la complétion relative de la filtration est construite dans la preuve.
+La déclaration `OriginalLSVCoefficientValues.proposition154` part de
+l’équation faible d’origine en log-prix et de l’identité de calibration
+conditionnelle sur la même base. Le lemme `conditional_ratio_of_positive`
+établit l’intégrabilité et la moyenne conditionnelle du quotient par
+troncature de l’inverse du moment. Les tests d’Itô compacts de
+`expected_log_price_test` permettent de projeter l’équation en avant
+depuis le temps zéro. `calibrated_log_price_marginal` identifie ainsi
+la marginale scalaire à partir du processus faible.
+
+La rotation conserve le brownien du facteur et le décodeur réalise
+l’équation (15.6) sur la base prescrite. L’unicité trajectorielle est
+certifiée parmi les solutions en log-prix qui ont le même état initial,
+les mêmes bruits et cette marginale scalaire, avec le moment conditionnel
+fixé. La borne de corrélation concerne le domaine du facteur, et la
+complétion relative de la filtration est construite dans la preuve.
 
 Le transport du décodeur préserve la loi jointe des chemins, le
 moment conditionnel sélectionné, la calibration, le caractère
@@ -248,8 +256,9 @@ La compilation ciblée inclut `LSV.StrongExistence`,
 `LSV.MainTheorems.HestonCalibratedWeakExistence` sur les versions épinglées.
 Le fichier [Chapter15Axioms.lean](verification/Chapter15Axioms.lean),
 exécutable avec `lake env lean verification/Chapter15Axioms.lean`,
-audite 419 déclarations distinctes, dont les 406 de `e20dbdf`, les 388 de `2f991f8`, les 345 du commit
-`7ba9046` et les 187 du jalon historique incluses dans ce total.
+audite 439 déclarations distinctes, dont les 419 de `0a86cb5`,
+les 406 de `e20dbdf`, les 388 de `2f991f8`, les 345 de `7ba9046`
+et les 187 du jalon historique incluses dans ce total.
 Les seuls axiomes affichés sont `propext`, `Classical.choice` et `Quot.sound`.
 
 Le contrôle `PriceInverseRootLocalSobolev` de la réalisation
@@ -261,9 +270,37 @@ limite pour la comparaison réelle.
 exposant strictement supérieur à un et une densité qui représente
 la marginale de prix de la même loi physique dans le profil positif.
 
+#### Lemme 15.3 générique
+
+`conditional_moment_sobolev_of_centered_energies` prend les identités
+faibles centrées et les trois budgets de la bande, sur les mêmes fibres
+conditionnelles et marginales. Les inégalités de Cauchy–Schwarz et de
+Jensen établissent les majorations intermédiaires. Le lemme
+`exists_normalized_conditional_density_kernel` identifie le noyau
+à $p_n/q_n$ sur les fibres de masse finie et strictement positive et
+établit le passage du budget joint au budget conditionnel.
+
+Le minorant commun et le budget inverse impliquent par Fatou que le
+moment limite est strictement positif presque partout sur la même
+sous-suite. Les deux profils utilisent cette fermeture sur leurs
+approximations déjà sélectionnées. La clause de la densité limite
+directe est formalisée par
+`conditional_moment_sobolev_of_limiting_density`.
+
+#### Proposition 15.5 en log-prix
+
 Les déclarations terminales sont
-`LSV.OriginalLSVCoefficientValues.real_factor_calibrated_strong_realization`
-et `LSV.PositiveFactor.positive_factor_calibrated_strong_realization`.
-Elles conservent les témoins d’existence faible. Dans le profil réel, la preuve utilise la continuité spatiale
-de $\ell$ presque partout en temps, déduite dans Lean de la condition
-localement lipschitzienne de (H4).
+`LSV.OriginalLSVCoefficientValues.real_factor_calibrated_strong_log_realization`
+et `LSV.PositiveFactor.positive_factor_calibrated_strong_log_realization`.
+Le profil positif couvre la loi initiale jointe originale et, via
+`positive_factor_calibrated_strong_log_realization_point`, le départ
+ponctuel. Le témoin, la calibration et la régularité restent ceux de
+l'existence faible. La rotation utilise les mêmes bruits pour les
+équations en prix et en log-prix. Le décodeur conserve la loi des
+chemins et les entrées browniennes. Dans le profil positif, l'équation
+en log-prix utilise le moment conditionnel original du témoin et
+l'identité qui annule la normalisation déterministe dans le quotient.
+
+L'unicité en log-prix est certifiée pour le moment fixé dans la classe des
+solutions à marginale de prix prescrite. Les résultats publics antérieurs
+en prix exponentiel restent disponibles.

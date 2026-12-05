@@ -1,4 +1,4 @@
-import LSV.StrongExistence.CalibratedLogPriceIto
+import LSV.StrongExistence.CalibratedScalarMarginal
 import LSV.StrongExistence.ArbitraryFactorFirstRotation
 
 /-! Proposition 15.4 in the original logarithmic price representation. -/
@@ -243,7 +243,7 @@ private theorem proposition154_of_global_correlation_bound
 admits a strong realization of (15.6) with the same joint law. For the fixed
 conditional moment, pathwise uniqueness holds at the prescribed price curve.
 The correlation bounds concern the open factor domain of the model. -/
-theorem proposition154
+theorem proposition154_of_scalar_equation
     (I : Set ℝ) (hI : IsOpen I)
     (M b σ : ℝ × ℝ → ℝ) (v ρ : ℝ × (ℝ × ℝ) → ℝ)
     (hM : Measurable M) (hb : Measurable b) (hσ : Measurable σ)
@@ -423,5 +423,95 @@ theorem proposition154
           (hpast t)).stronglyMeasurable
     exact ⟨hP,hReal.congr_correlation (hT := hT) (relativeCompletedFiltration_idempotent ν 𝒢)
       hYa hM hv hρ (hP.mono (fun w hw t => he t (G (Z w) t) (hw t)))⟩
+
+/-- Proposition 15.4 for an arbitrary continuous calibrated weak law.
+The prescribed scalar curve is the actual log-price marginal, and its
+weak equation follows from the conditional-moment identity on this basis. -/
+theorem proposition154
+    (I : Set ℝ) (hI : IsOpen I)
+    (M b σ : ℝ × ℝ → ℝ) (v ρ : ℝ × (ℝ × ℝ) → ℝ)
+    (hM : Measurable M) (hb : Measurable b) (hσ : Measurable σ)
+    (hv : Measurable v) (hρ : Measurable ρ)
+    (r : ℝ) (hr : 0 ≤ r) (hr₁ : r < 1)
+    (hρbound : ∀ t ∈ Icc 0 d.T, ∀ x y, y ∈ I → |ρ (t,(x,y))| ≤ r)
+    (hLocal : ∀ K : Set (ℝ × ℝ), IsCompact K → K ⊆ univ ×ˢ I →
+      ∃ V Lv Lr : ℝ, 0 ≤ V ∧ 0 ≤ Lv ∧ 0 ≤ Lr ∧
+        ∀ t ∈ Icc 0 d.T, ∀ x x' y, (x,y) ∈ K → (x',y) ∈ K →
+        |Real.sqrt (v (t,(x,y)))| ≤ V ∧
+        |Real.sqrt (v (t,(x,y))) - Real.sqrt (v (t,(x',y)))| ≤ Lv * |x-x'| ∧
+        |ρ (t,(x,y)) - ρ (t,(x',y))| ≤ Lr * |x-x'|)
+    (D DD : ℝ × ℝ → ℝ) (K : ℝ) (hK : 0 ≤ K) (hD : Measurable D) (hDD : Measurable DD)
+    (hDa : ∀ᵐ z ∂volume.restrict {z : ℝ × ℝ | z.1 ∈ Icc 0 d.T}, |D z| + |DD z| ≤ K)
+    (hsec : ∀ᵐ t ∂volume.restrict (Icc 0 d.T),
+      HasWeakScalarDerivative (fun x => d.a (t,x)) (fun x => D (t,x)) ∧
+      HasWeakScalarDerivative (fun x => D (t,x)) (fun x => DD (t,x)))
+    (haCont : ∀ᵐ t ∂volume.restrict (Icc 0 d.T), Continuous (fun x => d.a (t,x)))
+    {p : ℝ} (hp : 1 < p)
+    (hMixed : HasInverseRootMixedSobolev d.T (fun w => (Real.sqrt (M w))⁻¹) p)
+    {Ω₀ : Type*} [MeasurableSpace Ω₀] (μ : Measure Ω₀) [IsProbabilityMeasure μ]
+    (ℱ : Filtration (Icc (0 : ℝ) d.T) (inferInstance : MeasurableSpace Ω₀))
+    (X : Ω₀ → VectorPath d.T)
+    (hX : ∀ t, Measurable[ℱ t] (fun w => X w t))
+    (hPos : ∀ᵐ w ∂μ, ∀ t, (X w t).2 ∈ I)
+    (A B : Ω₀ → C(Icc (0 : ℝ) d.T,ℝ))
+    (hA : FiniteHorizonBrownian d.T hT.le μ ℱ (fun t w => A w t))
+    (hB : FiniteHorizonBrownian d.T hT.le μ ℱ (fun t w => B w t))
+    (hAB : Martingale (fun t w => A w t*B w t - d.bracketDensityPrimitive
+      (d.progressiveRealExtension hT.le (fun s z => ρ (s.val,X z s))) t w) ℱ μ)
+    (J L : Ω₀ → C(Icc (0 : ℝ) d.T,ℝ))
+    (hJ : d.IsContinuousLocalUnitClockItoIntegral hT.le μ ℱ (fun t w => A w t)
+      (d.progressiveRealExtension hT.le (fun t w => calibratedLogPriceVolatility d.a M v (t.val,X w t))) J)
+    (hL : d.IsContinuousLocalUnitClockItoIntegral hT.le μ ℱ (fun t w => B w t)
+      (d.progressiveRealExtension hT.le (fun t w => σ (t.val,(X w t).2))) L)
+    (hEq : ∀ᵐ w ∂μ, ∀ t : Icc (0 : ℝ) d.T,
+      (X w t).1 = (X w ⟨0,le_rfl,hT.le⟩).1 + planarPathCoefficientIntegral
+        (calibratedLogPriceDrift d.a M v) d.T hT.le t.val (X w) + J w t ∧
+      (X w t).2 = (X w ⟨0,le_rfl,hT.le⟩).2 +
+        planarPathCoefficientIntegral (fun z => b (z.1,z.2.2)) d.T hT.le t.val (X w) + L w t)
+    (hDrift : ∀ᵐ w ∂μ, IntegrableOn
+      (fun s => b (s,(X w (scalarTimeClamp d.T hT.le s)).2)) (Ioc 0 d.T))
+    (hV : ∀ t ∈ Icc 0 d.T, ∀ x y, y ∈ I → 0 < v (t,(x,y)))
+    (hCal : HasConditionalPriceCalibration hT.le μ X M v)
+    {Ω : Type*} [MeasurableSpace Ω] (ν : Measure Ω) [IsProbabilityMeasure ν]
+    (𝒢 : Filtration (Icc (0 : ℝ) d.T) (inferInstance : MeasurableSpace Ω))
+    (Z : Ω → (ℝ × ℝ) × VectorPath d.T) (hZ : Measurable Z)
+    (hZ₀ : Measurable[𝒢 ⟨0,le_rfl,hT.le⟩] (fun w => (Z w).1))
+    (hZw : ∀ t, Measurable[𝒢 t] (fun w => (Z w).2 t))
+    (hZind : ∀ s t, s ≤ t → Indep (𝒢 s)
+      (MeasurableSpace.comap (fun w => (Z w).2 t-(Z w).2 s) inferInstance) ν)
+    (hZinit : IdentDistrib (fun w => X w ⟨0,le_rfl,hT.le⟩)
+      (fun w => (Z w).1) μ ν)
+    (hZlaw : ∀ (s t : Icc (0 : ℝ) d.T) (hst : s ≤ t),
+      let δ : ℝ≥0 := ⟨t.val-s.val,sub_nonneg.mpr hst⟩
+      HasLaw (fun w => (Z w).2 t-(Z w).2 s) ((gaussianReal 0 δ).prod (gaussianReal 0 δ)) ν)
+    (hZB : FiniteHorizonBrownian d.T hT.le ν 𝒢 (fun t w => ((Z w).2 t).1))
+    (hZU : FiniteHorizonBrownian d.T hT.le ν 𝒢 (fun t w => ((Z w).2 t).2)) :
+    let c := FactorFirstCoefficients.ofCalibrated d.a M b σ v ρ d.a_measurable hM hb hσ hv hρ
+    d.ScalarFactorPathwiseUniqueForIntegrableDriftIn hT.le c I →
+    d.FactorFirstLogPathwiseUniqueAtPriceCurve hT.le M b σ v ρ I (logPriceMarginal hT.le μ X) ∧
+    ∃ W : Ω₀ → VectorPath d.T, (∀ w t, (W w t).1 = B w t) ∧
+      FiniteHorizonBrownian d.T hT.le μ (relativeCompletedFiltration μ ℱ) (fun t w => (W w t).1) ∧
+      FiniteHorizonBrownian d.T hT.le μ (relativeCompletedFiltration μ ℱ) (fun t w => (W w t).2) ∧
+      (∀ (s t : Icc (0 : ℝ) d.T) (hst : s ≤ t),
+        let δ : ℝ≥0 := ⟨t.val-s.val,sub_nonneg.mpr hst⟩
+        Indep (relativeCompletedFiltration μ ℱ s)
+          (MeasurableSpace.comap (fun w => W w t-W w s) inferInstance) μ ∧
+          HasLaw (fun w => W w t-W w s) ((gaussianReal 0 δ).prod (gaussianReal 0 δ)) μ) ∧
+      let Q := μ.map (fun w => (X w,W w))
+      ∃ G : (ℝ × ℝ) × VectorPath d.T → VectorPath d.T, Measurable G ∧
+        let π := fun w => (G (Z w),(Z w).2)
+        let 𝒢c := relativeCompletedFiltration ν 𝒢
+        HasLaw π Q ν ∧ (jointFactorInput hT.le ∘ π) =ᵐ[ν] Z ∧
+        (∀ t, Measurable[𝒢c t,relativeCompletedFiltration Q (jointFactorPathFiltration d.T) t] π) ∧
+        (∀ᵐ w ∂ν, ∀ t, (G (Z w) t).2 ∈ I) ∧
+        d.HasCalibratedFactorFirstLogEquations hT.le M b σ v ρ ν 𝒢c (G ∘ Z)
+          (fun t w => ((Z w).2 t).1) (fun t w => ((Z w).2 t).2) := by
+  obtain ⟨hQ,hMarg,hScalar⟩ := d.calibrated_log_price_marginal (hT := hT) μ ℱ X
+    (fun t => (hX t).stronglyMeasurable) I hPos M v hM hv hV hCal A J hA hJ
+    (hEq.mono (fun _ hw t => (hw t).1))
+  exact d.proposition154_of_scalar_equation (hT := hT) I hI M b σ v ρ hM hb hσ hv hρ
+    r hr hr₁ hρbound hLocal D DD K hK hD hDD hDa hsec haCont hp hMixed
+    μ ℱ X hX hPos A B hA hB hAB J L hJ hL hEq hDrift (logPriceMarginal hT.le μ X)
+    hQ hScalar (fun t _ => hMarg t) ν 𝒢 Z hZ hZ₀ hZw hZind hZinit hZlaw hZB hZU
 
 end LSV.OriginalLSVCoefficientValues
