@@ -100,6 +100,47 @@ theorem IsContinuousLocalUnitClockItoIntegral.relativeCompleted
     (relativeCompletedFiltration_idempotent μ ℱ) W hW.relativeCompleted hWc
     (ae_of_all _ (fun _ _ => rfl))
 
+/-- A continuous Brownian driver initialized almost surely admits a local
+integral of any progressive integrand of almost surely finite energy. -/
+theorem brownian_exists_continuous_local_unitClockIntegral_of_ae
+    {Ω : Type*} [MeasurableSpace Ω] (ν : Measure Ω) [IsProbabilityMeasure ν]
+    (𝒢 : Filtration (Icc (0 : ℝ) d.T) (inferInstance : MeasurableSpace Ω))
+    (V U : Icc (0 : ℝ) d.T → Ω → ℝ)
+    (hV : FiniteHorizonBrownian d.T hT.le ν 𝒢 V) (hVc : ∀ w, Continuous (V · w))
+    (hU : IsStronglyProgressive 𝒢 U)
+    (henergy : ∀ᵐ w ∂ν, IntegrableOn
+      (fun s => (d.progressiveRealExtension hT.le U s w)^2) (Ioc 0 d.T)) :
+    ∃ J : Ω → C(Icc (0 : ℝ) d.T, ℝ),
+      d.IsContinuousLocalUnitClockItoIntegral hT.le ν (relativeCompletedFiltration ν 𝒢) V
+        (d.progressiveRealExtension hT.le U) J := by
+  let 𝒢c := relativeCompletedFiltration ν 𝒢
+  let t₀ : Icc (0 : ℝ) d.T := ⟨0,le_rfl,hT.le⟩
+  let V₀ (t : Icc (0 : ℝ) d.T) (z : Ω) := V t z - V t₀ z
+  have hV₀c (z : Ω) : Continuous (V₀ · z) := (hVc z).sub continuous_const
+  have hV₀a : StronglyAdapted 𝒢 V₀ := fun t => (hV.stronglyAdapted t).sub
+    ((hV.stronglyAdapted t₀).mono (𝒢.mono (show t₀ ≤ t from t.2.1)))
+  have hV₀inc (s t : Icc (0 : ℝ) d.T) : (fun z => V₀ t z - V₀ s z) =
+      fun z => V t z - V s z := by
+    funext z
+    dsimp [V₀]
+    ring
+  have hV₀ : FiniteHorizonBrownian d.T hT.le ν 𝒢 V₀ :=
+    ⟨hV₀a,ae_of_all _ hV₀c,ae_of_all _ (fun z => sub_self (V t₀ z)),
+      fun s t hst => by rw [hV₀inc]; exact hV.increment_law s t hst,
+      fun s t hst => by rw [hV₀inc]; exact hV.increment_indep s t hst⟩
+  have hEven (z : Ω) : V t₀ z = 0 → ∀ t, V₀ t z = V t z := by
+    intro hz t
+    simp [V₀,hz]
+  have hVeq : ∀ᵐ z ∂ν, ∀ t, V₀ t z = V t z := hV.zero_ae.mono hEven
+  obtain ⟨J',hJ'⟩ := d.brownian_exists_continuous_local_unitClockIntegral (hT := hT)
+    ν 𝒢 V₀ U hV₀ hV₀c (fun z => sub_self (V t₀ z)) hU henergy
+  have hcomplete := relativeCompletedFiltration_idempotent ν 𝒢
+  have hUc : IsStronglyProgressive 𝒢c U := fun t =>
+    (hU t).mono (sup_le_sup le_rfl (MeasurableSpace.comap_mono (le_relativeCompletedFiltration ν 𝒢 t)))
+  have hJ'V := hJ'.pullback (hT := hT) hV₀.relativeCompleted.stronglyAdapted hV₀c hUc
+    id measurable_id HasLaw.id (fun _ => measurable_id) hcomplete V hV.relativeCompleted hVc hVeq
+  exact ⟨J',hJ'V⟩
+
 /-- Restrict a local integral to an adapted image. Construct the integral
 there from its pathwise energy and identify the pullback with the original
 integral by uniqueness. The source localizing sequence may use extra
@@ -126,25 +167,6 @@ theorem IsContinuousLocalUnitClockItoIntegral.descend
         (d.progressiveRealExtension hT.le U) J' ∧
       ∀ᵐ ω ∂μ, ∀ t, J' (Z ω) t = J ω t := by
   let ℱc := relativeCompletedFiltration μ ℱ
-  let 𝒢c := relativeCompletedFiltration ν 𝒢
-  let t₀ : Icc (0 : ℝ) d.T := ⟨0,le_rfl,hT.le⟩
-  let V₀ (t : Icc (0 : ℝ) d.T) (z : Ω') := V t z - V t₀ z
-  have hV₀c (z : Ω') : Continuous (V₀ · z) := (hVc z).sub continuous_const
-  have hV₀a : StronglyAdapted 𝒢 V₀ := fun t => (hV.stronglyAdapted t).sub
-    ((hV.stronglyAdapted t₀).mono (𝒢.mono (show t₀ ≤ t from t.2.1)))
-  have hV₀inc (s t : Icc (0 : ℝ) d.T) : (fun z => V₀ t z - V₀ s z) =
-      fun z => V t z - V s z := by
-    funext z
-    dsimp [V₀]
-    ring
-  have hV₀ : FiniteHorizonBrownian d.T hT.le ν 𝒢 V₀ :=
-    ⟨hV₀a,ae_of_all _ hV₀c,ae_of_all _ (fun z => sub_self (V t₀ z)),
-      fun s t hst => by rw [hV₀inc]; exact hV.increment_law s t hst,
-      fun s t hst => by rw [hV₀inc]; exact hV.increment_indep s t hst⟩
-  have hEven (z : Ω') : V t₀ z = 0 → ∀ t, V₀ t z = V t z := by
-    intro hz t
-    simp [V₀,hz]
-  have hVeq : ∀ᵐ z ∂ν, ∀ t, V₀ t z = V t z := hV.zero_ae.mono hEven
   have hUm := d.progressiveRealExtension_measurable hT.le 𝒢 U hU
   have hm : MeasurableSet {z : Ω' | IntegrableOn
       (fun s => (d.progressiveRealExtension hT.le U s z)^2) (Ioc 0 d.T)} :=
@@ -153,13 +175,11 @@ theorem IsContinuousLocalUnitClockItoIntegral.descend
       (fun s => (d.progressiveRealExtension hT.le U s z)^2) (Ioc 0 d.T) := by
     rw [← hLaw.map_eq]
     exact (ae_map_iff hZ.aemeasurable hm).2 (hJ.pathwise_energy (hT := hT))
-  obtain ⟨J',hJ'⟩ := d.brownian_exists_continuous_local_unitClockIntegral (hT := hT)
-    ν 𝒢 V₀ U hV₀ hV₀c (fun z => sub_self (V t₀ z)) hU he
-  have hcomplete := relativeCompletedFiltration_idempotent ν 𝒢
+  obtain ⟨J',hJ'V⟩ := d.brownian_exists_continuous_local_unitClockIntegral_of_ae (hT := hT)
+    ν 𝒢 V U hV hVc hU he
+  let 𝒢c := relativeCompletedFiltration ν 𝒢
   have hUc : IsStronglyProgressive 𝒢c U := fun t =>
     (hU t).mono (sup_le_sup le_rfl (MeasurableSpace.comap_mono (le_relativeCompletedFiltration ν 𝒢 t)))
-  have hJ'V := hJ'.pullback (hT := hT) hV₀.relativeCompleted.stronglyAdapted hV₀c hUc
-    id measurable_id HasLaw.id (fun _ => measurable_id) hcomplete V hV.relativeCompleted hVc hVeq
   have hZc (t : Icc (0 : ℝ) d.T) : Measurable[ℱc t,𝒢c t] Z :=
     measurable_relativeAeSigma_pullback (ℱ t) (𝒢 t) ν μ Z hZ hLaw (hpast t)
   have hNew := hJ'V.pullback (hT := hT) hV.relativeCompleted.stronglyAdapted hVc hUc

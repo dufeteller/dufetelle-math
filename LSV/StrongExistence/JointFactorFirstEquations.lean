@@ -12,7 +12,7 @@ namespace LSV
 
 /-- Almost-sure pointwise equality of continuous trajectories has a single
 exceptional event, even when the time interval is uncountable. -/
-private theorem ae_all_eq_of_continuous
+theorem ae_all_eq_of_continuous
     {Ω S E : Type*} [MeasurableSpace Ω] [TopologicalSpace S] [SeparableSpace S]
     [TopologicalSpace E] [T2Space E] (μ : Measure Ω)
     (f g : Ω → S → E)

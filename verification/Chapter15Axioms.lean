@@ -428,3 +428,18 @@ import LSV.MainTheorems.HestonCalibratedWeakExistence
 #print axioms LSV.OriginalLSVCoefficientValues.proposition154_exponential
 #print axioms LSV.OriginalLSVCoefficientValues.arbitrary_exponential_factor_first_rotation
 #print axioms LSV.OriginalLSVCoefficientValues.HasFactorFirstLogPriceEquation.transport
+
+-- Exponential Itô formula and Proposition 15.4 in its original log-price form.
+#print axioms LSV.weighted_quadratic_mesh_error
+#print axioms LSV.scaled_martingale_mesh_error
+#print axioms LSV.bounded_exponential_ito_eq_of_compensators
+#print axioms LSV.OriginalLSVCoefficientValues.IsContinuousLocalUnitClockItoIntegral.exponential_price
+#print axioms LSV.OriginalLSVCoefficientValues.brownian_exists_continuous_local_unitClockIntegral_of_ae
+#print axioms LSV.OriginalLSVCoefficientValues.exists_price_brownian_of_factor_first
+#print axioms LSV.OriginalLSVCoefficientValues.HasFactorFirstLogPriceEquation.exponential_price
+#print axioms LSV.OriginalLSVCoefficientValues.HasCalibratedFactorFirstLogEquations.relativeCompleted
+#print axioms LSV.OriginalLSVCoefficientValues.HasCalibratedFactorFirstLogEquations.congr_correlation
+#print axioms LSV.OriginalLSVCoefficientValues.HasCalibratedFactorFirstLogEquations.exponential
+#print axioms LSV.calibratedLogPriceVolatility_formula
+#print axioms LSV.calibratedLogPriceDrift_formula
+#print axioms LSV.OriginalLSVCoefficientValues.proposition154

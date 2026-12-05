@@ -7,10 +7,10 @@ chapitre 15 validé dans le commit `0bbdf57`, issu de
 au moment de la récupération. Lean `4.34.0` et Mathlib
 `5ed2965256430c3649e86755f9576b54eca72435` restent épinglés.
 
-La reprise de la proposition 15.4 part de `2f991f8`. La cible
-`LSV.StrongExistence` rassemble le lemme 15.3 sur les lois sélectionnées,
-les deux profils généraux de la proposition 15.5 et le passage canonique
-de 15.4 pour une solution faible arbitraire formulée en prix exponentiel.
+La reprise part de `e20dbdf`. La cible `LSV.StrongExistence`
+rassemble le lemme 15.3 sur les lois sélectionnées, les deux profils
+généraux de la proposition 15.5 et la proposition 15.4 dans sa
+formulation en log-prix sur une base faible arbitraire.
 
 ## Résultats intégrés
 
@@ -209,17 +209,25 @@ pour le même couple état et bruits. `proposition154_exponential`
 fournit cette conclusion de transport dès que la source possède
 l’équation en log-prix.
 
-Le premier raccord encore ouvert pour l’énoncé littéral est la formule
-d’Itô exponentielle sur une base faible arbitraire. Pour tout intégrande
-progressif $k$ d’énergie finie presque sûrement sur l’horizon, toute
-intégrale locale réelle $J = \int k\,dW$ et tout processus continu
-adapté $X$ vérifiant
-$X_t = X_0 + J_t - \tfrac12\int_0^t k_s^2\,ds$ simultanément pour tout
-$t$ presque sûrement, il faut construire le certificat
-`IsContinuousLocalUnitClockItoIntegral` de
-$\exp(X_t)-\exp(X_0)=\int_0^t\exp(X_s)k_s\,dW_s$.
-Dans 15.4, $k=\sqrt{av/M}$ le long de la trajectoire donnée.
-Les certificats exponentiels des lois sélectionnées de 15.5 sont établis.
+La formule d’Itô exponentielle est certifiée par
+`IsContinuousLocalUnitClockItoIntegral.exponential_price`. Le certificat
+local du log-prix donne l’énergie finie presque sûrement. Sur chaque
+arrêt, les sommes martingales convergent en moyenne quadratique,
+les écarts entre les carrés des accroissements et le crochet tendent
+vers zéro en moyenne, et la continuité avec variation bornée du
+crochet arrêté suffit pour l’erreur de Taylor. Si
+$X_t=X_0+J_t-	frac12int_0^t k_s^2,ds$ avec $J=int k,dW$,
+l’intégrale d’Itô de $e^X k$ est $e^{X_t}-e^{X_0}$ simultanément
+sur l’horizon presque sûrement.
+
+`OriginalLSVCoefficientValues.proposition154` part de l’équation faible
+originale en log-prix. Elle construit les entrées facteur d’abord
+en conservant le brownien du facteur et réalise l’équation (15.6) sur
+la base prescrite. L’unicité trajectorielle est certifiée parmi les
+solutions en log-prix qui ont le même état initial, les mêmes bruits
+et la marginale scalaire prescrite, avec le moment conditionnel fixé.
+La borne de corrélation est requise sur le domaine du facteur, et
+la complétion relative de la filtration est construite dans la preuve.
 
 Le transport du décodeur préserve la loi jointe des chemins, le
 moment conditionnel sélectionné, la calibration, le caractère
@@ -240,7 +248,7 @@ La compilation ciblée inclut `LSV.StrongExistence`,
 `LSV.MainTheorems.HestonCalibratedWeakExistence` sur les versions épinglées.
 Le fichier [Chapter15Axioms.lean](verification/Chapter15Axioms.lean),
 exécutable avec `lake env lean verification/Chapter15Axioms.lean`,
-audite 406 déclarations distinctes, dont les 388 de `2f991f8`, les 345 du commit
+audite 419 déclarations distinctes, dont les 406 de `e20dbdf`, les 388 de `2f991f8`, les 345 du commit
 `7ba9046` et les 187 du jalon historique incluses dans ce total.
 Les seuls axiomes affichés sont `propext`, `Classical.choice` et `Quot.sound`.
 
