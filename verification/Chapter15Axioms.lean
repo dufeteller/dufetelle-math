@@ -408,3 +408,22 @@ import LSV.MainTheorems.HestonCalibratedWeakExistence
 #print axioms LSV.PositiveFactor.positive_factor_calibrated_strong_realization_point
 #print axioms LSV.Heston.heston_calibrated_strong_realization
 #print axioms LSV.OriginalLSVCoefficientValues.exp_ou_calibrated_strong_realization
+
+-- Canonical passage for a weak law on an arbitrary basis.
+#print axioms LSV.jointFactorPath_brownian
+#print axioms LSV.OriginalLSVCoefficientValues.IsContinuousLocalUnitClockItoIntegral.pathwise_energy
+#print axioms LSV.OriginalLSVCoefficientValues.IsContinuousLocalUnitClockItoIntegral.relativeCompleted
+#print axioms LSV.OriginalLSVCoefficientValues.IsContinuousLocalUnitClockItoIntegral.descend
+#print axioms LSV.OriginalLSVCoefficientValues.HasSpecifiedFactorFirstEquations.pullback_on_basis
+#print axioms LSV.OriginalLSVCoefficientValues.HasSpecifiedFactorFirstEquations.on_joint_path_space
+#print axioms LSV.jointFactorDuplicate_projections
+#print axioms LSV.jointFactorDuplicate_increment_indep
+#print axioms LSV.OriginalLSVCoefficientValues.jointFactorDuplicate_equations
+#print axioms LSV.jointFactor_decoder
+#print axioms LSV.jointFactor_decoder_pullback
+#print axioms LSV.OriginalLSVCoefficientValues.specified_factor_first_pathwise_unique_with_integrable_drift
+#print axioms LSV.OriginalLSVCoefficientValues.jointFactorFirst_realization
+#print axioms LSV.OriginalLSVCoefficientValues.HasSpecifiedFactorFirstEquations.strong_realization
+#print axioms LSV.OriginalLSVCoefficientValues.specified_scalar_price_density
+#print axioms LSV.OriginalLSVCoefficientValues.proposition154_exponential
+#print axioms LSV.OriginalLSVCoefficientValues.arbitrary_exponential_factor_first_rotation

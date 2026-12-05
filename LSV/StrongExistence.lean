@@ -1,6 +1,7 @@
 import LSV.StrongExistence.AdaptedPlanarExit
 import LSV.StrongExistence.ApproximationMarginalLower
 import LSV.StrongExistence.ApproximationMarginalModulus
+import LSV.StrongExistence.ArbitraryFactorFirstRotation
 import LSV.StrongExistence.CIRFactorIto
 import LSV.StrongExistence.CIRFactorUniqueness
 import LSV.StrongExistence.CanonicalConditionalMomentConvergence
@@ -8,6 +9,7 @@ import LSV.StrongExistence.CanonicalExponentialFactorFirstCoupling
 import LSV.StrongExistence.CanonicalExponentialRealization
 import LSV.StrongExistence.CanonicalFactorFirstRealization
 import LSV.StrongExistence.CanonicalInverseVarianceBudget
+import LSV.StrongExistence.CanonicalLocalItoIntegral
 import LSV.StrongExistence.CanonicalOrnsteinUhlenbeckRealization
 import LSV.StrongExistence.CanonicalPriceMarginal
 import LSV.StrongExistence.CanonicalSobolevPriceBracket
@@ -27,6 +29,11 @@ import LSV.StrongExistence.FactorFirstPricePrefactor
 import LSV.StrongExistence.GaussianMarginalStrips
 import LSV.StrongExistence.HestonFactorFirstRealization
 import LSV.StrongExistence.HestonStrongExistenceCorollary
+import LSV.StrongExistence.JointFactorFirstCoupling
+import LSV.StrongExistence.JointFactorFirstDecoder
+import LSV.StrongExistence.JointFactorFirstEquations
+import LSV.StrongExistence.JointFactorFirstRealization
+import LSV.StrongExistence.JointFactorPathLaw
 import LSV.StrongExistence.LocalInverseFibreBudget
 import LSV.StrongExistence.LocalScalarPairCompensator
 import LSV.StrongExistence.LocalWeakMoment
@@ -60,6 +67,7 @@ import LSV.StrongExistence.PositiveWeakPricePrefactor
 import LSV.StrongExistence.PriceComparisonBudget
 import LSV.StrongExistence.PriceMarginalRepresentative
 import LSV.StrongExistence.PricePathDiagonal
+import LSV.StrongExistence.Proposition154
 import LSV.StrongExistence.RealConditionalMomentExtraction
 import LSV.StrongExistence.RealFactorPathwiseLocal
 import LSV.StrongExistence.RealFactorZhangBounds
@@ -115,9 +123,11 @@ import LSV.StrongExistence.SemimartingaleMeshVariation
 import LSV.StrongExistence.SobolevPriceBracket
 import LSV.StrongExistence.SpecifiedFactorFirstLaw
 import LSV.StrongExistence.SpecifiedFactorFirstRealization
+import LSV.StrongExistence.SpecifiedOpenFactorComparison
 import LSV.StrongExistence.SpecifiedPositivePriceComparison
 import LSV.StrongExistence.SpecifiedPositiveRealization
 import LSV.StrongExistence.SpecifiedPriceComparison
+import LSV.StrongExistence.SpecifiedScalarPriceDensity
 import LSV.StrongExistence.SpecifiedSobolevBracket
 import LSV.StrongExistence.StoppedLipschitzFactor
 import LSV.StrongExistence.StrongRealizationConclusion

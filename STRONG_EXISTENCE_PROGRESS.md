@@ -7,13 +7,10 @@ chapitre 15 validé dans le commit `0bbdf57`, issu de
 au moment de la récupération. Lean `4.34.0` et Mathlib
 `5ed2965256430c3649e86755f9576b54eca72435` restent épinglés.
 
-La reprise part de `7ba9046`. La cible `LSV.StrongExistence`
-rassemble le lemme 15.3 sur les deux lois faibles sélectionnées, le
-théorème de réalisation de la proposition 15.4 avec les certificats
-canoniques, et les deux profils généraux de la proposition 15.5.
-Les deux nouveaux théorèmes de réalisation préservent la loi de chemins
-du témoin faible et établissent l’unicité trajectorielle dans la classe
-ayant sa marginale de prix, pour le même coefficient calibré.
+La reprise de la proposition 15.4 part de `2f991f8`. La cible
+`LSV.StrongExistence` rassemble le lemme 15.3 sur les lois sélectionnées,
+les deux profils généraux de la proposition 15.5 et le passage canonique
+de 15.4 pour une solution faible arbitraire formulée en prix exponentiel.
 
 ## Résultats intégrés
 
@@ -186,16 +183,32 @@ dans la bibliothèque pour d’autres usages.
 
 ### Portée des résultats
 
-La preuve pour un domaine ouvert est certifiée pour une loi faible
-munie de ses certificats canoniques facteur d'abord. Les deux lois
-sélectionnées du chapitre disposent de ces certificats. Pour
-l'énoncé de 15.4 portant sur une loi faible arbitraire, il reste
-à expliciter le passage à l'espace canonique lorsqu'on ne part pas
-déjà de tels certificats, ainsi que l'origine de la majoration de
-$q$ sur les bandes positives. Pour 15.5, cette majoration provient
-du mélange gaussien de la marginale scalaire. Le préfacteur normalisé
-du prix a la décomposition voulue et ses bornes locales dans le
-profil positif, par `normalized_price_prefactor_local_bounds`.
+Le passage canonique de 15.4 est certifié sur
+`JointFactorPaths T = VectorPath T × VectorPath T`. Le premier chemin
+porte l’état et le second porte la paire brownienne. La filtration
+observe leurs deux passés. La preuve reconstruit les intégrales à partir
+de leur énergie finie le long des trajectoires et les identifie sur la
+base faible par unicité. Chaque copie conditionnelle conserve la loi
+jointe avec les entrées. Le décodeur réalise cette même loi sur la base
+demandée, à partir de la loi initiale jointe et des entrées browniennes.
+
+`specified_scalar_price_density` déduit la majoration de la marginale
+prescrite sur chaque bande de temps positif par (H1) et unicité de
+l’équation scalaire en avant. La loi initiale jointe peut être
+arbitraire. `proposition154_exponential` combine cette majoration,
+(15.10), les bornes locales du préfacteur et l’unicité scalaire pour la
+réalisation et l’unicité restreinte à cette marginale. La rotation
+`arbitrary_exponential_factor_first_rotation` accepte les deux bruits
+corrélés sur la base faible d’origine.
+
+La formulation originelle en log-prix reste à raccorder pour une loi
+faible arbitraire. Il faut déduire, sur la base faible d’origine,
+l’intégrale d’Itô de `exp X - exp X₀` contre le brownien de prix avec
+intégrande `exp X · √(av/M)`, à partir de l’équation en `X`, sous la
+seule énergie finie le long des trajectoires. Il faut aussi transporter
+les identités en log-prix sur la base cible pour conclure sous la forme
+(15.6). Les certificats exponentiels des lois sélectionnées de 15.5
+sont déjà établis.
 
 Le transport du décodeur préserve la loi jointe des chemins, le
 moment conditionnel sélectionné, la calibration, le caractère
@@ -216,7 +229,7 @@ La compilation ciblée inclut `LSV.StrongExistence`,
 `LSV.MainTheorems.HestonCalibratedWeakExistence` sur les versions épinglées.
 Le fichier [Chapter15Axioms.lean](verification/Chapter15Axioms.lean),
 exécutable avec `lake env lean verification/Chapter15Axioms.lean`,
-audite 388 déclarations distinctes, dont les 345 du commit
+audite 405 déclarations distinctes, dont les 388 de `2f991f8`, les 345 du commit
 `7ba9046` et les 187 du jalon historique incluses dans ce total.
 Les seuls axiomes affichés sont `propext`, `Classical.choice` et `Quot.sound`.
 
