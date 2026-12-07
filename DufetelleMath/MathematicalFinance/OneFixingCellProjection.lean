@@ -1,4 +1,5 @@
 import DufetelleMath.MathematicalFinance.PutButterfly
+import Mathlib.Order.Filter.Finite
 
 /-!
 # Projection of a physical one-fixing cell to its endpoints
@@ -253,5 +254,78 @@ theorem projectOpenCells_atom_eq_putButterfly {μ : Measure ℝ} [IsProbabilityM
     integral_put_projectOpenCells hμ l horder (fun d hd => hgrid d hd l (by simp)),
     integral_put_projectOpenCells hμ k horder (fun d hd => hgrid d hd k (by simp)),
     integral_put_projectOpenCells hμ r horder (fun d hd => hgrid d hd r (by simp))]
+
+private theorem projectOpenCell_nonnegative {μ : Measure ℝ} {l r : ℝ} (hl : 0 ≤ l) (hr : 0 ≤ r)
+    (hμ : ∀ᵐ x ∂μ, 0 ≤ x) : ∀ᵐ x ∂projectOpenCell μ l r, 0 ≤ x := by
+  rw [projectOpenCell, ae_add_measure_iff, ae_add_measure_iff]
+  exact ⟨ae_restrict_of_ae hμ,
+    Measure.ae_smul_measure ((ae_dirac_iff (measurableSet_Ici (a := (0 : ℝ)))).mpr hl) _,
+    Measure.ae_smul_measure ((ae_dirac_iff (measurableSet_Ici (a := (0 : ℝ)))).mpr hr) _⟩
+
+private theorem projectOpenCells_nonnegative {μ : Measure ℝ} {cells : List (ℝ × ℝ)}
+    (hμ : ∀ᵐ x ∂μ, 0 ≤ x) (hcell : ∀ c ∈ cells, 0 ≤ c.1 ∧ 0 ≤ c.2) :
+    ∀ᵐ x ∂projectOpenCells μ cells, 0 ≤ x := by
+  induction cells generalizing μ with
+  | nil => exact hμ
+  | cons c tail ih =>
+    have hc := hcell c (by simp)
+    exact ih (projectOpenCell_nonnegative hc.1 hc.2 hμ) (fun d hd => hcell d (by simp [hd]))
+
+namespace OneFixingMarket
+
+variable {K : Type*} (market : OneFixingMarket K)
+
+/-- Project to the endpoints of the chosen cells without changing the mean, the puts or the outside law. -/
+noncomputable def projectGrid (μ : market.Law) (cells : List (ℝ × ℝ))
+    (horder : ∀ c ∈ cells, c.1 ≤ c.2) (hleft : ∀ c ∈ cells, 0 ≤ c.1)
+    (hstrikes : ∀ c ∈ cells, ∀ k, market.strikes k ≤ c.1 ∨ c.2 ≤ market.strikes k) :
+    market.Law := by
+  let ν := projectOpenCells (μ.val : Measure ℝ) cells
+  have hp : IsProbabilityMeasure ν := projectOpenCells_probability μ.2.2.1 horder
+  refine ⟨⟨ν, hp⟩, ?_, ?_, ?_, ?_⟩
+  · exact projectOpenCells_nonnegative μ.2.1
+      (fun c hc => ⟨hleft c hc, (hleft c hc).trans (horder c hc)⟩)
+  · exact integrable_projectOpenCells μ.2.2.1
+  · have hm := integral_projectOpenCells_eq μ.2.2.1 μ.2.2.1 horder
+      (fun _ _ => ⟨0, 1, fun _ _ => by simp⟩)
+    exact hm.trans μ.2.2.2.1
+  · intro k
+    change (market.quotes k).Contains (∫ x, putPayoff (market.strikes k) x ∂ν)
+    dsimp only [ν]
+    rw [integral_put_projectOpenCells μ.2.2.1 (market.strikes k) horder (fun d hd => hstrikes d hd k)]
+    exact μ.2.2.2.2 k
+
+theorem projectGrid_toMeasure (μ : market.Law) (cells : List (ℝ × ℝ))
+    (horder : ∀ c ∈ cells, c.1 ≤ c.2) (hleft : ∀ c ∈ cells, 0 ≤ c.1)
+    (hstrikes : ∀ c ∈ cells, ∀ k, market.strikes k ≤ c.1 ∨ c.2 ≤ market.strikes k) :
+    ((market.projectGrid μ cells horder hleft hstrikes).val : Measure ℝ) =
+      projectOpenCells (μ.val : Measure ℝ) cells := rfl
+
+/-- A payoff vanishing outside cells emptied by projection has price zero under the projected law. -/
+theorem projectGrid_price_eq_zero {μ : market.Law} {cells : List (ℝ × ℝ)}
+    (horder : ∀ c ∈ cells, c.1 ≤ c.2) (hleft : ∀ c ∈ cells, 0 ≤ c.1)
+    (hstrikes : ∀ c ∈ cells, ∀ k, market.strikes k ≤ c.1 ∨ c.2 ≤ market.strikes k)
+    (hdisj : ∀ target ∈ cells, ∀ c ∈ cells, c = target ∨
+      (Disjoint (Ioo target.1 target.2) (Ioo c.1 c.2) ∧ c.1 ∉ Ioo target.1 target.2 ∧
+        c.2 ∉ Ioo target.1 target.2))
+    (f : ℝ → ℝ) (hf : ∀ x, (∀ c ∈ cells, x ∉ Ioo c.1 c.2) → f x = 0) :
+    market.price (market.projectGrid μ cells horder hleft hstrikes) f = 0 := by
+  unfold price
+  rw [market.projectGrid_toMeasure]
+  classical
+  have hae : ∀ᵐ x ∂projectOpenCells (μ.val : Measure ℝ) cells, ∀ c ∈ cells, x ∉ Ioo c.1 c.2 := by
+    simp_rw [← List.mem_toFinset, Filter.eventually_all_finset]
+    intro d hd
+    have hmem : d ∈ cells := List.mem_toFinset.mp hd
+    have hz := projectOpenCells_apply_zero (μ.val : Measure ℝ) d
+      (hdisj d hmem) (Or.inl hmem)
+    apply ae_iff.mpr
+    simp only [not_not]
+    change projectOpenCells (μ.val : Measure ℝ) cells (Ioo d.1 d.2) = 0
+    exact hz
+  rw [integral_congr_ae (hae.mono fun x hx => hf x hx)]
+  simp
+
+end OneFixingMarket
 
 end DufetelleMath.MathematicalFinance

@@ -396,6 +396,21 @@ This result was already indexed in release 1.0.0.
 
 ## Mathematical finance
 
+### Butterfly price extrema at exact grid put prices
+
+`dfm.finance.exact-grid-butterfly-extrema` · Level A · Certified
+
+**Hypotheses.** An admissible law, exact grid puts, verified affine payoff fragments, their contractual endpoint rewards, and noninterfering grid cells.
+
+**Conclusion.** The physical price infimum and supremum are the spline value minus and plus the optima of the two compact butterfly resource programs.
+
+**Formal proof.** Project the given admissible law to recover the vertex capacities. Integrate the affine fragment weights for the forward bound, then reconstruct feasible allocations and take their physical price limits.
+
+**Scope.** The caller supplies the finite fragment description and one-sided reward limits. The result identifies the real extrema.
+
+Lean declaration `DufetelleMath.MathematicalFinance.OneFixingMarket.exact_grid_butterfly_extrema`
+after `import DufetelleMath.MathematicalFinance.ButterflyPricing`. [Lean source](../DufetelleMath/MathematicalFinance/ButterflyPricing.lean)
+
 ### Calibrated strong realization for the positive-factor profile
 
 `dfm.calibration.positive-strong-realization` · Level A · Certified

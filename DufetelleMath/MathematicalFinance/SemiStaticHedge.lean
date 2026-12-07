@@ -38,6 +38,20 @@ theorem integrable_staticHedge {Ω I : Type*} [MeasurableSpace Ω] [Fintype I] {
   ((integrable_const cash).add (hX.const_mul slope)).add
     (integrable_finsetSum Finset.univ fun i _ => (hi i).const_mul (position i))
 
+/-- Evaluate the actual expectation of cash, forward exposure and the finite strip. -/
+theorem integral_staticHedge {Ω I : Type*} [MeasurableSpace Ω] [Fintype I] {μ : Measure Ω}
+    [IsProbabilityMeasure μ] {X : Ω → ℝ} {instrument : I → Ω → ℝ}
+    (hX : Integrable X μ) (hi : ∀ i, Integrable (instrument i) μ)
+    (cash slope : ℝ) (position : I → ℝ) :
+    ∫ ω, staticHedge cash slope position X instrument ω ∂μ =
+      cash + slope * (∫ ω, X ω ∂μ) + ∑ i, position i * ∫ ω, instrument i ω ∂μ := by
+  have hadd := integral_add ((integrable_const cash).add (hX.const_mul slope))
+    (integrable_finsetSum Finset.univ fun i _ => (hi i).const_mul (position i))
+  have hlinear :=
+    congrArg₂ (· + ·) (integral_add (integrable_const cash) (hX.const_mul slope))
+      (integral_finsetSum Finset.univ fun i _ => (hi i).const_mul (position i))
+  simpa [staticHedge, Pi.add_apply, integral_const, integral_const_mul] using hadd.trans hlinear
+
 /-- The expected static payoff is bounded by the signed prices of its positions. -/
 theorem integral_staticHedge_le {Ω I : Type*} [MeasurableSpace Ω] [Fintype I] {μ : Measure Ω}
     [IsProbabilityMeasure μ] {X : Ω → ℝ} {instrument : I → Ω → ℝ} {forward : ℝ}
@@ -48,16 +62,7 @@ theorem integral_staticHedge_le {Ω I : Type*} [MeasurableSpace Ω] [Fintype I] 
     (hcap : ∀ i, (quote i).support (position i) = some (cap i)) :
     ∫ ω, staticHedge cash slope position X instrument ω ∂μ ≤
       cash + slope * forward + ∑ i, cap i := by
-  have hadd := integral_add ((integrable_const cash).add (hX.const_mul slope))
-    (integrable_finsetSum Finset.univ fun i _ => (hi i).const_mul (position i))
-  have hlinear :=
-    congrArg₂ (· + ·) (integral_add (integrable_const cash) (hX.const_mul slope))
-      (integral_finsetSum Finset.univ fun i _ => (hi i).const_mul (position i))
-  have hEq : ∫ ω, staticHedge cash slope position X instrument ω ∂μ =
-      cash + slope * forward + ∑ i, position i * ∫ ω, instrument i ω ∂μ := by
-    simpa [staticHedge, Pi.add_apply, integral_const, integral_const_mul, hforward] using
-      hadd.trans hlinear
-  rw [hEq]
+  rw [integral_staticHedge hX hi, hforward]
   exact add_le_add_right (Finset.sum_le_sum fun i _ =>
     (quote i).mul_le_of_support_eq_some (hquote i) (hcap i)) _
 

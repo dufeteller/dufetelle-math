@@ -960,6 +960,28 @@
         "dfm.finance.one-fixing-witness-reuse"
       ],
       "example": "Examples/ButterflyCertificates.lean"
+    },
+    {
+      "id": "dfm.finance.exact-grid-butterfly-extrema",
+      "title": "Butterfly price extrema at exact grid put prices",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.OneFixingMarket.exact_grid_butterfly_extrema",
+      "import_module": "DufetelleMath.MathematicalFinance.ButterflyPricing",
+      "keywords": [
+        "exact quotes",
+        "butterfly resources",
+        "linear optimization",
+        "discontinuous payoffs"
+      ],
+      "status": "certified",
+      "hypotheses": "An admissible law, exact grid puts, verified affine payoff fragments, their contractual endpoint rewards, and noninterfering grid cells.",
+      "conclusion": "The physical price infimum and supremum are the spline value minus and plus the optima of the two compact butterfly resource programs.",
+      "proof": "Project the given admissible law to recover the vertex capacities. Integrate the affine fragment weights for the forward bound, then reconstruct feasible allocations and take their physical price limits.",
+      "limits": "The caller supplies the finite fragment description and one-sided reward limits. The result identifies the real extrema.",
+      "related": [
+        "dfm.finance.butterfly-realization"
+      ]
     }
   ],
   "open_questions": [
