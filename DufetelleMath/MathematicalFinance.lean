@@ -14,6 +14,9 @@ import DufetelleMath.MathematicalFinance.AdaptiveQuoteLowerBound
 import DufetelleMath.MathematicalFinance.MarketInformation
 import DufetelleMath.MathematicalFinance.MarketWitnessReuse
 import DufetelleMath.MathematicalFinance.OneFixingHedge
+import DufetelleMath.MathematicalFinance.OneFixingCellProjection
+import DufetelleMath.MathematicalFinance.ButterflyReconstruction
+import DufetelleMath.MathematicalFinance.ButterflyColumns
 import DufetelleMath.MathematicalFinance.SemiStaticHedge
 
 /-! Calibration, local stochastic volatility and strong realization. -/

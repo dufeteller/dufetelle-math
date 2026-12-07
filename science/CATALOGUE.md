@@ -579,6 +579,23 @@ after `import LSV.StrongExistence.PeriodicEntropyCorrelatedUniqueness`. [Lean so
 
 [Related Lean applications](../AI/Domains/MathematicalFinance.md)
 
+### Physical realization of feasible butterfly columns
+
+`dfm.finance.butterfly-realization` · Level A · Certified
+
+**Hypotheses.** Start with an admissible law and nonnegative feasible column masses. Each column lies inside its cell and may select its point value or a contractual one-sided limit. Observed put strikes are outside the open cells.
+
+**Conclusion.** One can approximate the proposed objective with an admissible probability law preserving the forward and every observed put price.
+
+**Formal proof.** Reserve all endpoint charges together, replace each proposed lateral atom by two physical atoms with its barycentre, and pass to the price limit while the finite constraints hold exactly.
+
+**Scope.** The result is the reconstruction direction. It does not identify a lateral value with an attained value at the discontinuity.
+
+Lean declaration `DufetelleMath.MathematicalFinance.ButterflyColumns.exists_realization_close`
+after `import DufetelleMath.MathematicalFinance.ButterflyColumns`. [Lean source](../DufetelleMath/MathematicalFinance/ButterflyColumns.lean)
+
+[Compiled application](../Examples/ButterflyCertificates.lean)
+
 ### Reciprocal conditional moment regularity
 
 `dfm.calibration.reciprocal-moment-regularity` · Level A · Certified

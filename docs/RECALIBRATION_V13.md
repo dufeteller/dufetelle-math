@@ -38,6 +38,9 @@ seront vérifiés séparément de la logique du solveur.
 | §53, lois à un fixing | [`OneFixingMarket.martingale`](../DufetelleMath/MathematicalFinance/OneFixingMarket.lean) et `convex_profiles` | L'univers contient les mesures de probabilité de support non négatif, de moyenne et de prix de puts prescrits. Chacune donne la martingale à un pas du manuscrit. Les mélanges admissibles réalisent les combinaisons convexes de tous les prix. |
 | Équations (14) et (15) | [`OneFixingMarket.worstDiameter_le_hedge`](../DufetelleMath/MathematicalFinance/OneFixingHedge.lean), `price_mem_hedge_box` | Les dominations point par point impliquent la borne avant réponse et l'intervalle après réponse. Les extrema du terme linéaire sont obtenus aux coins selon le signe de chaque position. L'optimalité du dual général dépend encore du lemme 53.2 et de la dualité forte. |
 | Proposition 53.3 | [`MarketInformation.oneFixing_witness_bound`](../DufetelleMath/MathematicalFinance/MarketWitnessReuse.lean) et `regret_le` | Le facteur calculable de mélange recycle deux lois physiques sur tout ensemble concurrent. Deux ensembles de bornes donnent le certificat déterministe de regret. |
+| Théorème 54.1, projection et réalisation | [`projectOpenCells_atom_eq_putButterfly`](../DufetelleMath/MathematicalFinance/OneFixingCellProjection.lean) et [`ButterflyColumns.exists_realization_close`](../DufetelleMath/MathematicalFinance/ButterflyColumns.lean) | La projection des cellules préserve les puts et restitue la masse de chaque butterfly au sommet. Toute allocation faisable des colonnes se réalise à une précision arbitraire sur de vraies lois admissibles, avec moyenne et puts conservés exactement. |
+| Théorème 54.1, certificat du programme de masses | [`ButterflyBudget.verifyOptimum_sound_real`](../Foundations/Optimization/ButterflyBudget.lean) | Un certificat rationnel accepté donne un optimum pour les masses réelles. Les charges des cellules voisines sont cumulées sur les mêmes sommets. |
+| Corollaire 54.2, formules locales | [`resource_constraints_iff_le_availableMass`](../Foundations/Optimization/ButterflyBudget.lean), `independent_cells_maximum` et récompenses locales | Les formules de la masse disponible, des écarts au seuil et de la somme des maxima sur des ressources disjointes sont démontrées. Leur raccord aux extrema sur toutes les lois et le supremum de (16) restent ouverts. |
 | §56.4, équation (17) | [`LinearProblem.objective_le_of_dualResidual`](../Foundations/Optimization/LinearCertificate.lean) et [`transport_objective_le_dual`](../DufetelleMath/MathematicalFinance/TransportDualBound.lean) | Inégalité algébrique exacte pour des multiplicateurs signés, avec le budget de colonnes (4b+2h). Le raccord entre la compression de 56.1 et la matrice de chaque problème de marché reste à formaliser. |
 | §56.4, vérificateur de bornes | [`verifyUpper_sound_real`](../Foundations/Optimization/RationalCertificate.lean) | Les tests rationnels de faisabilité et de borne supérieure sont exécutables. Une borne supérieure acceptée s'applique à tout vecteur réel admissible. Les intervalles peuvent avoir une borne infinie ou deux extrémités égales. |
 | §56.2 et §58.6, lois discrètes | [`IsRationalLaw.toMeasure`](../Foundations/Probability/RationalFiniteLaw.lean), [`RationalTwoTimeLaw.martingale`](../Foundations/Probability/RationalTwoTimeLaw.lean) | Les masses rationnelles normalisées donnent une mesure de probabilité. Les équations de lignes donnent la véritable espérance conditionnelle et la martingale Mathlib. Les marginales sont des mesures images. |
@@ -75,6 +78,12 @@ seront vérifiés séparément de la logique du solveur.
   une vraie martingale, vérifient les 22 fourchettes retenues et
   reproduisent exactement le prix (9905782283/9506875000).
   Le dual correspondant et les autres configurations historiques restent à rejouer.
+- [Deux exemples de butterflies de la V13, §54](../Examples/ButterflyCertificates.lean).
+  Les lois du graphique de seuil 4340 ont la moyenne et les prix de puts
+  annoncés. Lean retrouve sous leurs mesures les prix digitaux (1) et
+  (1/6). Le programme publié à sommet commun a un optimum rationnel
+  certifié de (1/3) pour chacun des deux signes. Le vérificateur rejette
+  l'allocation qui dépense séparément les deux capacités locales maximales.
 - [Test du maximum intérieur d'une enveloppe](../Examples/CertifiedConvexEnvelope.lean).
   Le vérificateur accepte la largeur exacte de (1/2) et rejette (1/4)
   sur un exemple où l'écart vaut zéro aux deux extrémités. Il couvre aussi
@@ -125,6 +134,14 @@ Les tests rationnels vérifient le facteur de mélange en présence de
 signaux identiques, de largeur nulle et de catalogue vide. Les seuls
 axiomes trouvés sont les trois axiomes standards.
 
+## Vérification des projections à un fixing
+
+La suite complète a réussi sur `89591b4`, avec 19 266 déclarations
+sur 2 446 modules et 12 193 déclarations protégées compatibles. Le
+lot de projection et de réalisation a ensuite compilé avec ses
+exemples. L'audit ciblé de ce lot couvre 170 déclarations. Les seuls
+axiomes utilisés sont les trois axiomes standards.
+
 ## Chemin des sections 53 à 58
 
 | Référence | Dépendances à formaliser ou à raccorder | Difficulté et réemploi |
@@ -133,7 +150,7 @@ axiomes trouvés sont les trois axiomes standards.
 | 53.2, fermeture | Ancrage, stricte faisabilité, atomes aux seuils, queues et contraintes exactes | Élevée. Retour d'un problème fermé aux modèles physiques. |
 | (14) et (15), couverture | Bornes avant et après réponse établies sous domination point par point. Reste à raccorder les preuves de domination et les certificats optimaux des dossiers historiques. | Couvertures et prix rapides sur le domaine continu. |
 | 53.3, réemploi des témoins | Mélanges de lois physiques, facteur rationnel et certificat de regret compilés. Reste à rejouer les sélections historiques. | Élimination d'ensembles concurrents de cotations. |
-| 54.1–2, masses des butterflies | Projection des lois, déplacements latéraux et optimisation des ressources communes. | Valorisation robuste à prix exacts. |
+| 54.1–2, masses des butterflies | Projection, réallocation physique avec limites latérales et certificats optimaux compilés. Reste à convertir systématiquement les morceaux d'une loi en colonnes, à combiner les deux directions et à raccorder (16). | Valorisation robuste à prix exacts. |
 | 55, résultats V12 | Raccord aux données historiques, conversion exacte et rejeu | Élevée. Validation du vérificateur sur les cas originaux. |
 | 56.1, compression | Théorème formalisé. Reste à combiner la compression avec les contraintes de bandes du programme de marché. | Réduction exacte du domaine continu lorsque les paiements ont la forme du théorème. |
 | 56.2, réduction des faces | Fermeture, supremum réel et rejeu des certificats obtenus. L'approximation générale par des points rationnels reste ouverte. | Contraintes exactes aux frontières et distinction entre maximum et supremum. |

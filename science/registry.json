@@ -937,6 +937,29 @@
         "dfm.finance.minimax-marking"
       ],
       "example": "Examples/OneFixingCertificates.lean"
+    },
+    {
+      "id": "dfm.finance.butterfly-realization",
+      "title": "Physical realization of feasible butterfly columns",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.ButterflyColumns.exists_realization_close",
+      "import_module": "DufetelleMath.MathematicalFinance.ButterflyColumns",
+      "keywords": [
+        "put butterflies",
+        "discontinuous payoff",
+        "shared capacities",
+        "one-fixing valuation"
+      ],
+      "status": "certified",
+      "hypotheses": "Start with an admissible law and nonnegative feasible column masses. Each column lies inside its cell and may select its point value or a contractual one-sided limit. Observed put strikes are outside the open cells.",
+      "conclusion": "One can approximate the proposed objective with an admissible probability law preserving the forward and every observed put price.",
+      "proof": "Reserve all endpoint charges together, replace each proposed lateral atom by two physical atoms with its barycentre, and pass to the price limit while the finite constraints hold exactly.",
+      "limits": "The result is the reconstruction direction. It does not identify a lateral value with an attained value at the discontinuity.",
+      "related": [
+        "dfm.finance.one-fixing-witness-reuse"
+      ],
+      "example": "Examples/ButterflyCertificates.lean"
     }
   ],
   "open_questions": [
