@@ -36,8 +36,8 @@ seront vérifiés séparément de la logique du solveur.
 | --- | --- | --- |
 | Théorème 53.1 et §57 | [`MarketInformation.worstDiameter_eq_supremum_boxes`](../DufetelleMath/MathematicalFinance/MarketInformation.lean) et `midpoint_minimax` | Le supremum des diamètres après réponse est le supremum sur les couples de modèles compatibles. Le milieu conditionnel atteint l'erreur uniforme minimale, égale à la moitié du pire diamètre. La monotonie et le critère non adaptatif de séparation sont formalisés. |
 | §53, lois à un fixing | [`OneFixingMarket.martingale`](../DufetelleMath/MathematicalFinance/OneFixingMarket.lean) et `convex_profiles` | L'univers contient les mesures de probabilité de support non négatif, de moyenne et de prix de puts prescrits. Chacune donne la martingale à un pas du manuscrit. Les mélanges admissibles réalisent les combinaisons convexes de tous les prix. |
-| Lemme 53.2, correction physique | [`OneFixingMarket.admissible_correctedAnchorMix`](../DufetelleMath/MathematicalFinance/OneFixingClosure.lean) | Après déplacement des atomes latéraux, le mélange avec l’ancre restaure la moyenne en déplaçant son atome de réserve. Le déplacement reste dans la queue et les fourchettes anciennes sont satisfaites. La construction systématique des déplacements et le raccord aux extrema restent ouverts. |
-| Équations (14) et (15) | [`OneFixingMarket.worstDiameter_le_hedge`](../DufetelleMath/MathematicalFinance/OneFixingHedge.lean), `price_mem_hedge_box` | Les dominations point par point impliquent la borne avant réponse et l'intervalle après réponse. Les extrema du terme linéaire sont obtenus aux coins selon le signe de chaque position. L'optimalité du dual général dépend encore du lemme 53.2 et de la dualité forte. |
+| Lemme 53.2, fermeture réelle | [`OneFixingClosedProgram.exists_closed_max_isLUB_physical`](../DufetelleMath/MathematicalFinance/OneFixingClosedExtrema.lean) | La compression conserve les valeurs ponctuelles, les paiements affines et le moment de queue. Pour une ancre stricte et des largeurs positives, le maximum du programme fini est le supremum physique. Des couples de lois approchent la valeur maximale tout en conservant exactement le forward et en respectant toutes les bandes et largeurs. La réalisation par des couples rationnels reste ouverte. |
+| Équations (14) et (15) | [`OneFixingMarket.worstDiameter_le_hedge`](../DufetelleMath/MathematicalFinance/OneFixingHedge.lean), `price_mem_hedge_box` | Les dominations point par point impliquent la borne avant réponse et l'intervalle après réponse. Les extrema du terme linéaire sont obtenus aux coins selon le signe de chaque position. L’optimalité du portefeuille dual reste à déduire du programme compact et de la dualité forte. |
 | Proposition 53.3 | [`MarketInformation.oneFixing_witness_bound`](../DufetelleMath/MathematicalFinance/MarketWitnessReuse.lean) et `regret_le` | Le facteur calculable de mélange recycle deux lois physiques sur tout ensemble concurrent. Deux ensembles de bornes donnent le certificat déterministe de regret. |
 | Théorème 54.1, extrema à prix exacts | [`OneFixingMarket.exact_grid_butterfly_extrema`](../DufetelleMath/MathematicalFinance/ButterflyPricing.lean) | Pour une grille et une description affine vérifiée, Lean déduit l'infimum et le supremum physiques des deux LP compacts. La loi de référence et les capacités se déduisent des prix de puts et d'une loi admissible par projection. La génération de la description depuis tous les contrats reste ouverte. |
 | Théorème 54.1, projection et réalisation | [`projectOpenCells_atom_eq_putButterfly`](../DufetelleMath/MathematicalFinance/OneFixingCellProjection.lean) et [`ButterflyColumns.exists_realization_close`](../DufetelleMath/MathematicalFinance/ButterflyColumns.lean) | La projection des cellules préserve les puts et restitue la masse de chaque butterfly au sommet. Toute allocation faisable des colonnes se réalise à une précision arbitraire sur de vraies lois admissibles, avec moyenne et puts conservés exactement. |
@@ -232,14 +232,22 @@ correction est instancié à chaque résultat. Le premier autocall de
 février est en outre certifié avec un maximiseur physique explicite.
 La régénération reproduit les six fichiers à l’octet près. L’audit
 porte sur 4 245 déclarations et ne trouve que les trois axiomes
-standards.
+standards. La vérification complète du dépôt sur ce lot est passée
+avec 26 046 déclarations et 2 488 modules. Les 12 193 déclarations
+protégées et les imports historiques sont conservés.
+
+## Vérification de la fermeture réelle à un fixing
+
+Le module de fermeture, les points d’entrée de la bibliothèque et les
+exemples compilent. L’audit des 208 nouvelles déclarations du lot trouve
+seulement les trois axiomes standards.
 
 ## Chemin des sections 53 à 58
 
 | Référence | Dépendances à formaliser ou à raccorder | Difficulté et réemploi |
 | --- | --- | --- |
 | 53.1 et 57, diamètre et minimax | Théorème, réduction aux couples, monotonicité et séparation non adaptative compilés. | Cadre générique pour les prix et les signaux d'une famille de lois admissibles. |
-| 53.2, fermeture | La correction avec réserve et la marge des bandes compilent. Restent la génération des atomes latéraux et le passage aux extrema. | Élevée. Retour d'un problème fermé aux modèles physiques. |
+| 53.2, fermeture | L’égalité entre le maximum fermé et le supremum physique compile. Reste la version à données, ancre et couples rationnels. | Élevée. Retour d'un problème fermé aux modèles physiques. |
 | (14) et (15), couverture | Bornes avant et après réponse établies sous domination point par point. Reste à raccorder les preuves de domination et les certificats optimaux des dossiers historiques. | Couvertures et prix rapides sur le domaine continu. |
 | 53.3, réemploi des témoins | Mélanges de lois physiques, facteur rationnel et certificat de regret compilés. Reste à rejouer les sélections historiques. | Élimination d'ensembles concurrents de cotations. |
 | 54.1–2, masses des butterflies | Les deux directions sont raccordées à prix exacts pour la description vérifiée. L’existence du certificat rationnel est établie. Restent la génération de la description des contrats et la formule du supremum atomique. | Valorisation robuste à prix exacts. |
