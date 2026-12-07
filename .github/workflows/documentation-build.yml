@@ -10,6 +10,8 @@ jobs:
   documentation:
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    env:
+      LEAN_NUM_THREADS: "2"
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -34,6 +36,16 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libsqlite3-dev
+
+      - name: Reserve memory for documentation generation
+        run: |
+          swap="/mnt/dufetellemath-docs.swap"
+          sudo fallocate -l 4G "$swap"
+          sudo chmod 600 "$swap"
+          sudo mkswap "$swap"
+          sudo swapon "$swap"
+          free -h
+
       - name: Generate and check the Lean API documentation
         run: python3 scripts/build_documentation.py
 

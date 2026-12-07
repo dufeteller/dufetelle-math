@@ -13,8 +13,7 @@ documentation generator. The full output check uses the loaded-module
 inventory written by the library verifier.
 
 ```sh
-DOCGEN_SRC=file lake -d docbuild build +VerificationImports:docs
-python3 scripts/check_api_docs.py --coverage-output verification/local/api-doc-coverage.json
+DOCGEN_SRC=file python3 scripts/build_documentation.py
 python3 -m http.server --bind 127.0.0.1 --directory docbuild/.lake/build/doc 8000
 ```
 
@@ -45,8 +44,7 @@ statements without docstrings in the generated documentation database.
 ## GitHub Pages
 
 Select **GitHub Actions** as the Pages source in the repository settings.
-From the default branch, run **Lean verification** with `publish_docs`
-enabled. The workflow builds and verifies the documentation before it
-uploads the site. A separate deployment job publishes the verified
-artifact. Regular pushes and pull requests run the verification without
-deploying a site.
+Run **Documentation build** for the release candidate. Once that exact
+commit is on `main`, run **Deploy qualified DufetelleMath documentation**
+from `main` and provide the successful documentation build's run ID.
+The deployment workflow checks the artifact's commit before publishing it.
