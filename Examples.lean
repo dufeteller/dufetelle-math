@@ -24,6 +24,12 @@ import Examples.ArchivedSPXHedges.AugustClose
 import Examples.ArchivedSPXHedges.September1030
 import Examples.ArchivedSPXHedges.September1330
 import Examples.ArchivedSPXHedges.September1530
+import Examples.ArchivedSPXReplies.February0939
+import Examples.ArchivedSPXReplies.August1545
+import Examples.ArchivedSPXReplies.AugustClose
+import Examples.ArchivedSPXReplies.September1030
+import Examples.ArchivedSPXReplies.September1330
+import Examples.ArchivedSPXReplies.September1530
 import Examples.ArchivedSPXDual.February0939
 import Examples.ArchivedSPXDual.September1030
 import Examples.ArchivedSPXDual.September1330

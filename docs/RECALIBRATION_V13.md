@@ -122,7 +122,7 @@ seront vérifiés séparément de la logique du solveur.
   sur un exemple où l'écart vaut zéro aux deux extrémités. Il couvre aussi
   le cas parallèle et rejette un segment dégénéré.
 
-Les 288 décisions V12, les portefeuilles semi-statiques et les autres
+Les 288 décisions V12 et les autres
 familles d’expériences V13 restent à rejouer.
 
 Les tests numériques déclarés utilisent `decide +kernel`. La décision
@@ -275,7 +275,23 @@ comparaisons de stress et de strikes, la valeur primale est la
 fraction archivée, dont le témoin physique reste à rejouer. Chaque
 portefeuille fournit une borne réelle indépendamment de ce rejeu.
 L’audit des 2 734 déclarations trouve seulement les trois axiomes
-standards.
+standards. La vérification complète du dépôt sur ce lot est passée
+avec 29 451 déclarations et 2 513 modules. Les 12 193 déclarations
+protégées sont préservées.
+
+## Vérification des réponses adverses du §57.1
+
+Les six historiques du manuscrit vérifient en Lean les 42 lois
+martingales, les 1 619 chemins, les centres exacts des trois réponses
+et les 18 écarts de prix supérieurs à 20 points de base. Pour chaque
+omission, les deux témoins satisfont les mêmes fourchettes de réponse
+sur les deux jambes demandées. Chaque dossier applique la proposition
+57.1 à toutes les politiques adaptatives de deux demandes. La
+réplication des trois jambes fournit une politique à trois demandes
+avec une erreur maximale de 7,5 points de base pour des spreads de
+5 points de base. Le [script de rejeu](../scripts/import_v13_spx_replies.py)
+régénère les six fichiers à l’octet près. L’audit des 452 déclarations
+trouve seulement les trois axiomes standards.
 
 ## Chemin des sections 53 à 58
 
@@ -290,7 +306,7 @@ standards.
 | 56.1, compression | Théorème formalisé. La compression est raccordée aux bandes de marché et de signaux du programme extérieur. Les deux contrats historiques sont instanciés. Les autres familles de contrats restent à raccorder. | Réduction exacte du domaine continu lorsque les paiements ont la forme du théorème. |
 | 56.2, réduction des faces | Fermeture réelle, approche par des témoins rationnels physiques et rejeu des certificats de faces obtenus. | Contraintes exactes aux frontières et distinction entre maximum et supremum. |
 | (18), couvertures à deux dates | Les 204 décompositions et coûts des portefeuilles d’origine sont certifiés, avec seuils et contrôle continu des queues. Les 60 témoins primaux des variantes de strikes et de stress restent à rejouer. | Portefeuilles semi-statiques sur le domaine continu. |
-| 57.1, boîte commune | Proposition formalisée. Reste à instancier les paires et l'ancre des six historiques archivés. | Certificats d'impossibilité indépendants du modèle. |
+| 57.1, boîte commune | Proposition et six historiques certifiés. La réplication à trois demandes sous la largeur de 5 points de base est établie. | Certificats d'impossibilité indépendants du modèle. |
 | 57.2, enveloppes | Encadrement, contrôle du défaut, vérificateur de largeur et taux d'arrêt compilés. Reste à vérifier les enveloppes SPX archivées et à raccorder le producteur de subdivisions. | Encadrement paramétrique uniforme. |
 | 58, expériences V13 | Témoins primaux et 216 duaux historiques vérifiés. Restent les réponses communes, les couvertures et les enveloppes. | Élevée. Validation empirique de la portée annoncée. |
 

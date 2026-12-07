@@ -1,4 +1,5 @@
 import DufetelleMath.MathematicalFinance.TransportPutPieces
+import DufetelleMath.MathematicalFinance.ThresholdPayoffIntegral
 import Foundations.MeasureTheory.RationalCutGrid
 import Foundations.Optimization.AffineDomination
 
@@ -160,25 +161,6 @@ theorem verifyDomination_sound (hedge : TwoFixingHedge I K L)
   rw [hQ] at hy'
   exact hedge.verifyDomination_cell_sound first last payout P Q h hx' hy'
 
-private theorem integrable_threshold {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
-    {Z : Ω → ℝ} (hz : Measurable Z) (k : ℝ) {f g : Ω → ℝ}
-    (hf : Integrable f μ) (hg : Integrable g μ) :
-    Integrable (fun ω => if k ≤ Z ω then f ω else g ω) μ := by
-  classical
-  have h := Integrable.piecewise (s := {ω | k ≤ Z ω}) (measurableSet_le measurable_const hz)
-    hf.integrableOn hg.integrableOn
-  convert h using 1
-  funext ω
-  by_cases hh : k ≤ Z ω <;> simp [Set.piecewise, hh]
-
-private theorem payout_integrable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
-    {X Y : Ω → ℝ} (hx : Measurable X) (hy : Measurable Y) (hiY : Integrable Y μ)
-    (p : ThresholdPayoff) : Integrable (fun ω => p.value (X ω) (Y ω)) μ := by
-  induction p with
-  | affine c m => exact (integrable_const (c : ℝ)).add (hiY.const_mul (m : ℝ))
-  | initialAtLeast k lo hi hlo hhi => exact integrable_threshold hx (k : ℝ) hhi hlo
-  | terminalAtLeast k lo hi hlo hhi => exact integrable_threshold hy (k : ℝ) hhi hlo
-
 private theorem cap_eq (b : Interval ℚ) (position : ℚ) (h : (b.support position).isSome) :
     b.toReal.support (position : ℝ) = some (((b.support position).getD 0 : ℚ) : ℝ) := by
   rw [b.support_toReal]
@@ -227,7 +209,7 @@ theorem verify_sound {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProb
   have hb (x : ℝ) : ‖hedge.dynamicPosition PR x‖ ≤ ∑ i, ‖(hedge.delta i : ℝ)‖ :=
     Finset.single_le_sum (f := fun i => ‖(hedge.delta i : ℝ)‖) (fun _ _ => norm_nonneg _)
       (Finset.mem_univ (PR.index x))
-  have hbound := twoFixing_put_hedge_upper payout.value hx hiX hiY hn hf hM (payout_integrable hx hy hiY payout)
+  have hbound := twoFixing_put_hedge_upper payout.value hx hiX hiY hn hf hM (ThresholdPayoff.integrable_value hx hy hiY payout)
     strike isLast (hedge.cash : ℝ) (hedge.forward : ℝ) 1 pos quote hband hcap hΔ
     (Filter.Eventually.of_forall fun ω => hb (X ω)) (fun x y hx hy => by
       simpa only [one_mul, Fintype.sum_sum_type, pos, isLast, strike, Sum.elim_inl, Sum.elim_inr,
