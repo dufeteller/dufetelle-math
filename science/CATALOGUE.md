@@ -361,6 +361,21 @@ after `import Foundations.Optimization.FaceCertificate`. [Lean source](../Founda
 
 [Compiled application](../Examples/ArchivedV13Faces.lean)
 
+### Rational approximation on active faces
+
+`dfm.optimization.rational-active-face-approximation` · Level B · Certified
+
+**Hypotheses.** A compact rational polyhedron and finitely many implications between nonnegative rational affine forms.
+
+**Conclusion.** The reduced nonempty region is the closure of the strict rational points. Every continuous objective has rational strict witnesses arbitrarily close in value to its maximum on that region.
+
+**Formal proof.** Keep all active affine equalities during Gaussian elimination and rational approximation. Strictly slack inequalities remain slack sufficiently close to the given point. Apply this to each rational affine premise and consequent.
+
+**Scope.** The theorem gives existence of rational witnesses. It does not choose pivots for a numerical optimizer.
+
+Lean declaration `DufetelleMath.Optimization.reduce_rationalPolyhedron_strictFaces`
+after `import Foundations.Optimization.RationalFaceApproximation`. [Lean source](../Foundations/Optimization/RationalFaceApproximation.lean)
+
 ### Rational certificates for real linear upper bounds
 
 `dfm.optimization.rational-dual-bound` · Level B · Certified

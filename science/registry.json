@@ -1028,6 +1028,28 @@
       "related": [
         "dfm.finance.sparse-two-fixing-market-witness"
       ]
+    },
+    {
+      "id": "dfm.optimization.rational-active-face-approximation",
+      "title": "Rational approximation on active faces",
+      "domain": "numerical-analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Optimization.reduce_rationalPolyhedron_strictFaces",
+      "import_module": "Foundations.Optimization.RationalFaceApproximation",
+      "keywords": [
+        "rational polyhedron",
+        "strict inequalities",
+        "affine face reduction",
+        "rational witnesses"
+      ],
+      "status": "certified",
+      "hypotheses": "A compact rational polyhedron and finitely many implications between nonnegative rational affine forms.",
+      "conclusion": "The reduced nonempty region is the closure of the strict rational points. Every continuous objective has rational strict witnesses arbitrarily close in value to its maximum on that region.",
+      "proof": "Keep all active affine equalities during Gaussian elimination and rational approximation. Strictly slack inequalities remain slack sufficiently close to the given point. Apply this to each rational affine premise and consequent.",
+      "limits": "The theorem gives existence of rational witnesses. It does not choose pivots for a numerical optimizer.",
+      "related": [
+        "dfm.optimization.rational-dual-bound"
+      ]
     }
   ],
   "open_questions": [

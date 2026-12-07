@@ -51,7 +51,7 @@ seront vérifiés séparément de la logique du solveur.
 | §56.4, équation (18) | [`AffineLine.verifySeparable_sound`](../Foundations/Optimization/AffineDomination.lean) et [`twoFixing_put_hedge_upper`](../DufetelleMath/MathematicalFinance/SemiStaticHedge.lean) | La domination affine séparable est vérifiée sur chaque rectangle réel, borné ou non. L'intégration sous la martingale annule le gain de la position bornée et conserve le coût signé des puts aux fourchettes. Les décompositions et portefeuilles historiques restent à rejouer. |
 | Théorème 56.1 | [`TwoTimeCellMoments.compress_partition_laws`](../DufetelleMath/MathematicalFinance/TwoTimeCellLaws.lean) | Pour un ou plusieurs modèles, les intégrales de masse et de premier moment satisfont les contraintes strictes, et tout tableau admissible se reconstruit en une martingale réelle finie. La compression préserve toutes les espérances compatibles et l'égalité des lois marginales entre modèles. |
 | Théorème 56.1, reconstruction barycentrique | [`atomMass_sum` et `atomMass_moment`](../Foundations/MeasureTheory/BarycentricWeights.lean) | Deux points ordonnés conservent la masse et le premier moment avec des poids non négatifs. Le cas de deux points identiques et la linéarité de la masse haute sont couverts. |
-| Lemme 56.2, réduction des faces | [`reduce_strictAffineFeasible`](../Foundations/Optimization/AffineFaceReduction.lean) et [`verifyUpper_after_faces_sound_real`](../Foundations/Optimization/FaceCertificate.lean) | La fermeture de l'ensemble strict coïncide avec la région réduite. Sur une région compacte, le maximum réduit est le supremum physique. Un certificat rationnel vérifie chaque suppression et la borne finale. La construction générale de témoins rationnels proches de l'optimum reste ouverte. |
+| Lemme 56.2, réduction des faces | [`reduce_rationalPolyhedron_strictFaces`](../Foundations/Optimization/RationalFaceApproximation.lean), [`exists_rat_isMaxOn_rationalPolyhedron`](../Foundations/Optimization/RationalPolyhedronOptimum.lean) et [`verifyUpper_after_faces_sound_real`](../Foundations/Optimization/FaceCertificate.lean) | La fermeture des points physiques réels et rationnels est la face réduite. On peut produire des témoins rationnels physiques à toute précision positive. Un polytope rationnel compact non vide admet aussi un maximiseur rationnel de tout objectif linéaire. |
 | §56.3, seuil verrouillé | [`strictDigital_price_eq_zero_of_zero_put`](../DufetelleMath/MathematicalFinance/ZeroPutBoundary.lean) | Des puts nuls au forward immobilisent les deux fixings pour toute loi intégrable du marché indiqué. La digitale stricte au seuil vaut zéro. |
 
 | Proposition 57.1 | [`QuotePolicy.not_guarantees_of_common_box`](../DufetelleMath/MathematicalFinance/AdaptiveQuoteLowerBound.lean) | Dans le régime du manuscrit où le budget ne dépasse pas le nombre d'instruments, une même boîte réalisable fournit une branche sur laquelle deux modèles séparés restent compatibles. La preuve couvre les répétitions de demandes et une graine fixée. |
@@ -196,6 +196,16 @@ vecteur réel admissible du programme complet.
 L’audit du compilateur et de la sélection couvre 285 déclarations
 et retrouve uniquement les trois axiomes standards.
 
+## Vérification de l’approximation rationnelle
+
+Le lot sur les faces actives compile et ses 42 déclarations utilisent
+uniquement `propext`, `Classical.choice` et `Quot.sound`. L’approximation
+préserve les égalités rationnelles par élimination linéaire, puis les
+inégalités actives et les implications strictes de la face physique.
+Le supremum exact et son approche rationnelle sont donc établis pour
+le lemme 56.2. L’algorithme de production des duaux d’optimalité reste
+une obligation distincte.
+
 ## Chemin des sections 53 à 58
 
 | Référence | Dépendances à formaliser ou à raccorder | Difficulté et réemploi |
@@ -207,7 +217,7 @@ et retrouve uniquement les trois axiomes standards.
 | 54.1–2, masses des butterflies | Les deux directions sont raccordées à prix exacts pour la description vérifiée. Restent la génération de cette description pour les contrats, l'existence du certificat rationnel général et le raccord de (16). | Valorisation robuste à prix exacts. |
 | 55, résultats V12 | Raccord aux données historiques, conversion exacte et rejeu | Élevée. Validation du vérificateur sur les cas originaux. |
 | 56.1, compression | Théorème formalisé. La compression est raccordée aux bandes de marché et de signaux du programme extérieur. Reste à instancier les contrats historiques. | Réduction exacte du domaine continu lorsque les paiements ont la forme du théorème. |
-| 56.2, réduction des faces | Fermeture, supremum réel et rejeu des certificats obtenus. L'approximation générale par des points rationnels reste ouverte. | Contraintes exactes aux frontières et distinction entre maximum et supremum. |
+| 56.2, réduction des faces | Fermeture réelle, approche par des témoins rationnels physiques et rejeu des certificats de faces obtenus. | Contraintes exactes aux frontières et distinction entre maximum et supremum. |
 | (18), couvertures à deux dates | Domination affine séparable et intégration martingale compilées. Reste à vérifier les décompositions des portefeuilles archivés, y compris les valeurs contractuelles aux seuils. | Portefeuilles semi-statiques sur le domaine continu. |
 | 57.1, boîte commune | Proposition formalisée. Reste à instancier les paires et l'ancre des six historiques archivés. | Certificats d'impossibilité indépendants du modèle. |
 | 57.2, enveloppes | Encadrement, contrôle du défaut, vérificateur de largeur et taux d'arrêt compilés. Reste à vérifier les enveloppes SPX archivées et à raccorder le producteur de subdivisions. | Encadrement paramétrique uniforme. |
