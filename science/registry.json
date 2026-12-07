@@ -982,6 +982,30 @@
       "related": [
         "dfm.finance.butterfly-realization"
       ]
+    },
+    {
+      "id": "dfm.finance.sparse-two-fixing-market-witness",
+      "title": "Exact market verification for a finite path list",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.RationalPathTree.verifyNormalizedMarket_sound",
+      "import_module": "DufetelleMath.MathematicalFinance.RationalPathTree",
+      "keywords": [
+        "finite martingale",
+        "rational path masses",
+        "bid ask",
+        "physical marginals"
+      ],
+      "status": "certified",
+      "hypotheses": "The finite rational path list passes the market, probability, weighted row, and normalization checks.",
+      "conclusion": "The physical witness is a Mathlib martingale, satisfies every market quote, and has the computed payoff integral.",
+      "proof": "Complete the path list with zero entries, identify the resulting conditional expectation, and equate the rational path sum with the real expectation.",
+      "limits": "The verifier certifies feasibility and prices for the supplied laws. Existence of an optimizer and bounds over all continuous laws require further certificates.",
+      "related": [
+        "dfm.probability.rational-two-time-martingale",
+        "dfm.finance.two-fixing-price-bounds"
+      ],
+      "example": "Examples/ArchivedSPXPrimal/February0939.lean"
     }
   ],
   "open_questions": [

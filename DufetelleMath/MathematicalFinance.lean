@@ -7,6 +7,7 @@ import DufetelleMath.MathematicalFinance.MomentRegularity
 import DufetelleMath.MathematicalFinance.PeriodicComparison
 import DufetelleMath.MathematicalFinance.StrongRealization
 import DufetelleMath.MathematicalFinance.RationalTwoTimeMarket
+import DufetelleMath.MathematicalFinance.RationalPathTree
 import DufetelleMath.MathematicalFinance.TransportDualBound
 import DufetelleMath.MathematicalFinance.TwoTimeCellLaws
 import DufetelleMath.MathematicalFinance.ZeroPutBoundary

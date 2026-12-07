@@ -707,6 +707,23 @@ after `import DufetelleMath.MathematicalFinance.TransportDualBound`. [Lean sourc
 Lean declaration `DufetelleMath.MathematicalFinance.MarketInformation.midpoint_minimax`
 after `import DufetelleMath.MathematicalFinance.MarketInformation`. [Lean source](../DufetelleMath/MathematicalFinance/MarketInformation.lean)
 
+### Exact market verification for a finite path list
+
+`dfm.finance.sparse-two-fixing-market-witness` · Level B · Certified
+
+**Hypotheses.** The finite rational path list passes the market, probability, weighted row, and normalization checks.
+
+**Conclusion.** The physical witness is a Mathlib martingale, satisfies every market quote, and has the computed payoff integral.
+
+**Formal proof.** Complete the path list with zero entries, identify the resulting conditional expectation, and equate the rational path sum with the real expectation.
+
+**Scope.** The verifier certifies feasibility and prices for the supplied laws. Existence of an optimizer and bounds over all continuous laws require further certificates.
+
+Lean declaration `DufetelleMath.MathematicalFinance.RationalPathTree.verifyNormalizedMarket_sound`
+after `import DufetelleMath.MathematicalFinance.RationalPathTree`. [Lean source](../DufetelleMath/MathematicalFinance/RationalPathTree.lean)
+
+[Compiled application](../Examples/ArchivedSPXPrimal/February0939.lean)
+
 ### Reuse of one-fixing price witnesses across quote sets
 
 `dfm.finance.one-fixing-witness-reuse` · Level B · Certified

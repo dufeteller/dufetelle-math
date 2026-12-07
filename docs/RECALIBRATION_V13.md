@@ -46,6 +46,7 @@ seront vérifiés séparément de la logique du solveur.
 | §56.4, vérificateur de bornes | [`verifyUpper_sound_real`](../Foundations/Optimization/RationalCertificate.lean) | Les tests rationnels de faisabilité et de borne supérieure sont exécutables. Une borne supérieure acceptée s'applique à tout vecteur réel admissible. Les intervalles peuvent avoir une borne infinie ou deux extrémités égales. |
 | §56.2 et §58.6, lois discrètes | [`IsRationalLaw.toMeasure`](../Foundations/Probability/RationalFiniteLaw.lean), [`RationalTwoTimeLaw.martingale`](../Foundations/Probability/RationalTwoTimeLaw.lean) | Les masses rationnelles normalisées donnent une mesure de probabilité. Les équations de lignes donnent la véritable espérance conditionnelle et la martingale Mathlib. Les marginales sont des mesures images. |
 | §56.4, contraintes de marché | [`RationalTwoTimeMarket.verify_sound`](../DufetelleMath/MathematicalFinance/RationalTwoTimeMarket.lean) et `verifyPriceBounds_sound` | Le témoin accepté est martingal et respecte les cotations sous sa mesure. Le double certificat borne uniformément les prix des arbres admissibles sur les grilles prescrites. |
+| §§56 et 58, témoins sur listes de chemins | [`RationalPathTree.verifyNormalizedMarket_sound`](../DufetelleMath/MathematicalFinance/RationalPathTree.lean), `normalized_of_verifyNormalizedMarket` et `verifyCommonMarginals_sound` | Le vérificateur calcule la martingalité, les 22 puts et les prix sur les chemins fournis. Les lois associées sont non négatives presque sûrement, de moyenne un aux deux fixings. Les marginales sont comparées comme mesures images, après agrégation des chemins de même valeur terminale. |
 | §56.4, équation (18) | [`AffineLine.verifySeparable_sound`](../Foundations/Optimization/AffineDomination.lean) et [`twoFixing_put_hedge_upper`](../DufetelleMath/MathematicalFinance/SemiStaticHedge.lean) | La domination affine séparable est vérifiée sur chaque rectangle réel, borné ou non. L'intégration sous la martingale annule le gain de la position bornée et conserve le coût signé des puts aux fourchettes. Les décompositions et portefeuilles historiques restent à rejouer. |
 | Théorème 56.1 | [`TwoTimeCellMoments.compress_partition_laws`](../DufetelleMath/MathematicalFinance/TwoTimeCellLaws.lean) | Pour un ou plusieurs modèles, les intégrales de masse et de premier moment satisfont les contraintes strictes, et tout tableau admissible se reconstruit en une martingale réelle finie. La compression préserve toutes les espérances compatibles et l'égalité des lois marginales entre modèles. |
 | Théorème 56.1, reconstruction barycentrique | [`atomMass_sum` et `atomMass_moment`](../Foundations/MeasureTheory/BarycentricWeights.lean) | Deux points ordonnés conservent la masse et le premier moment avec des poids non négatifs. Le cas de deux points identiques et la linéarité de la masse haute sont couverts. |
@@ -78,7 +79,23 @@ seront vérifiés séparément de la logique du solveur.
   échéances du 18 mars et du 14 avril. Les 25 masses d'origine donnent
   une vraie martingale, vérifient les 22 fourchettes retenues et
   reproduisent exactement le prix (9905782283/9506875000).
-  Le dual correspondant et les autres configurations historiques restent à rejouer.
+  Le dual correspondant reste à rejouer.
+- Les témoins primaux des 36 configurations SPX, pour les deux contrats,
+  ont été vérifiés à partir de `experiences_v13.json` et de
+  `marches_v13.json`. Les six dossiers sont ceux du
+  [2 février à 09 h 39](../Examples/ArchivedSPXPrimal/February0939.lean),
+  du [25 août à 15 h 45](../Examples/ArchivedSPXPrimal/August1545.lean)
+  et [à la clôture](../Examples/ArchivedSPXPrimal/AugustClose.lean),
+  puis du 21 septembre à
+  [10 h 30](../Examples/ArchivedSPXPrimal/September1030.lean),
+  [13 h 30](../Examples/ArchivedSPXPrimal/September1330.lean) et
+  [15 h 30](../Examples/ArchivedSPXPrimal/September1530.lean).
+  Lean valide 288 lois sur les 8 012 chemins d'origine, avec 144 prix
+  individuels et 72 écarts de prix entre des couples aux deux marginales
+  communes. Les 22 puts de chaque cas sont normalisés à partir des prix
+  archivés. Le [script de rejeu](../scripts/import_v13_spx_witnesses.py)
+  vérifie l'empreinte des deux fichiers sources et régénère les données
+  Lean. Les bornes d'optimalité sur le domaine continu restent ouvertes.
 - [Deux exemples de butterflies de la V13, §54](../Examples/ButterflyCertificates.lean).
   Les lois du graphique de seuil 4340 ont la moyenne et les prix de puts
   annoncés. Lean retrouve sous leurs mesures les prix digitaux (1) et
@@ -90,8 +107,8 @@ seront vérifiés séparément de la logique du solveur.
   sur un exemple où l'écart vaut zéro aux deux extrémités. Il couvre aussi
   le cas parallèle et rejette un segment dégénéré.
 
-Les 288 décisions V12 et la certification complète des 36 configurations
-SPX restent ouvertes.
+Les 288 décisions V12 et le contrôle des duaux des 36 configurations
+SPX restent ouverts.
 
 Les tests numériques déclarés utilisent `decide +kernel`. La décision
 exécutable et le théorème de correction restent utilisables séparément.
@@ -150,6 +167,13 @@ ciblé des cinq fichiers de ce raccord couvre 128 déclarations. La
 preuve de `exact_grid_butterfly_extrema` utilise uniquement les trois
 axiomes standards.
 
+## Vérification des témoins historiques SPX
+
+Les imports publics et les six dossiers compilent. La régénération
+depuis l'archive reproduit chacun des six fichiers Lean à l'octet près.
+L'audit des 1 988 déclarations des chemins et des dossiers retrouve
+uniquement `propext`, `Classical.choice` et `Quot.sound`.
+
 ## Chemin des sections 53 à 58
 
 | Référence | Dépendances à formaliser ou à raccorder | Difficulté et réemploi |
@@ -165,7 +189,7 @@ axiomes standards.
 | (18), couvertures à deux dates | Domination affine séparable et intégration martingale compilées. Reste à vérifier les décompositions des portefeuilles archivés, y compris les valeurs contractuelles aux seuils. | Portefeuilles semi-statiques sur le domaine continu. |
 | 57.1, boîte commune | Proposition formalisée. Reste à instancier les paires et l'ancre des six historiques archivés. | Certificats d'impossibilité indépendants du modèle. |
 | 57.2, enveloppes | Encadrement, contrôle du défaut, vérificateur de largeur et taux d'arrêt compilés. Reste à vérifier les enveloppes SPX archivées et à raccorder le producteur de subdivisions. | Encadrement paramétrique uniforme. |
-| 58, expériences V13 | Marchés et témoins exacts, matrices LP, certificats de faces, réponses communes et enveloppes | Élevée. Validation empirique de la portée annoncée. |
+| 58, expériences V13 | Témoins primaux des 36 marchés vérifiés pour les deux contrats. Restent les duaux historiques, les réponses communes et les enveloppes. | Élevée. Validation empirique de la portée annoncée. |
 
 Le théorème 56.1 couvre les masses et les nœuds réels. La cellule
 terminale peut être non bornée et un atome placé exactement sur une

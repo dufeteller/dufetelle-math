@@ -9,6 +9,12 @@ import Examples.CertifiedTwoFixingPrice
 import Examples.V13Dependence
 import Examples.ArchivedV13Faces
 import Examples.ArchivedSPXWitness
+import Examples.ArchivedSPXPrimal.August1545
+import Examples.ArchivedSPXPrimal.AugustClose
+import Examples.ArchivedSPXPrimal.February0939
+import Examples.ArchivedSPXPrimal.September1030
+import Examples.ArchivedSPXPrimal.September1330
+import Examples.ArchivedSPXPrimal.September1530
 import Examples.CertifiedConvexEnvelope
 import Examples.OneFixingCertificates
 import Examples.ButterflyCertificates
