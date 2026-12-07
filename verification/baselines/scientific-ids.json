@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "results": [
+    {
+      "id": "dfm.analysis.discrete-gronwall",
+      "baseline_name": "LSV.finite_discrete_gronwall_exp",
+      "type_fingerprint": "11300638926028560488"
+    },
+    {
+      "id": "dfm.analysis.mixed-sobolev-closure",
+      "baseline_name": "LSV.mixed_sobolev_primitive_closure",
+      "type_fingerprint": "6827306841675145551"
+    },
+    {
+      "id": "dfm.calibration.fixed-moment-law-uniqueness",
+      "baseline_name": "LSV.OriginalLSVCoefficientValues.fixed_moment_weak_uniqueness_at_price_curve",
+      "type_fingerprint": "9863860065614263627"
+    },
+    {
+      "id": "dfm.calibration.fixed-moment-pathwise-uniqueness",
+      "baseline_name": "LSV.OriginalLSVCoefficientValues.proposition151_pathwise_uniqueness",
+      "type_fingerprint": "17641610892956686318"
+    },
+    {
+      "id": "dfm.calibration.heston-weak-existence",
+      "baseline_name": "LSV.Heston.heston_calibrated_weak_existence",
+      "type_fingerprint": "11951904029871126840"
+    },
+    {
+      "id": "dfm.calibration.periodic-comparator-superposition",
+      "baseline_name": "LSV.ClassicalCalibratedPeriodicSolution.exists_comparator_torus_equation",
+      "type_fingerprint": "6214758344054786171"
+    },
+    {
+      "id": "dfm.calibration.periodic-path-law-uniqueness",
+      "baseline_name": "LSV.ClassicalCalibratedPeriodicSolution.comparator_entropy_path_law_eq",
+      "type_fingerprint": "9115457504006505987"
+    },
+    {
+      "id": "dfm.calibration.positive-strong-realization",
+      "baseline_name": "LSV.PositiveFactor.positive_factor_calibrated_strong_log_realization",
+      "type_fingerprint": "2046209889681804839"
+    },
+    {
+      "id": "dfm.calibration.positive-weak-existence",
+      "baseline_name": "LSV.PositiveFactor.positive_factor_calibrated_weak_existence",
+      "type_fingerprint": "12067401596345006544"
+    },
+    {
+      "id": "dfm.calibration.real-strong-realization",
+      "baseline_name": "LSV.OriginalLSVCoefficientValues.real_factor_calibrated_strong_log_realization",
+      "type_fingerprint": "14187556967409241499"
+    },
+    {
+      "id": "dfm.calibration.real-weak-existence",
+      "baseline_name": "LSV.OriginalLSVCoefficientValues.calibrated_weak_existence",
+      "type_fingerprint": "4851117137020174755"
+    },
+    {
+      "id": "dfm.calibration.reciprocal-moment-regularity",
+      "baseline_name": "LSV.conditional_moment_sobolev_of_limiting_density",
+      "type_fingerprint": "9231522999385839970"
+    },
+    {
+      "id": "dfm.calibration.strong-realization",
+      "baseline_name": "LSV.OriginalLSVCoefficientValues.proposition154",
+      "type_fingerprint": "5370952989472942622"
+    },
+    {
+      "id": "dfm.measure.all-density-roots",
+      "baseline_name": "LSV.density_root_strong_convergence",
+      "type_fingerprint": "8560666378191339058"
+    },
+    {
+      "id": "dfm.measure.weighted-l1-products",
+      "baseline_name": "LSV.weighted_products_L1",
+      "type_fingerprint": "12696991466660034108"
+    },
+    {
+      "id": "dfm.numerics.scalar-euler-stability",
+      "baseline_name": "LSV.OriginalLSVCoefficientValues.scalarApproximation_strong_L2_convergence",
+      "type_fingerprint": "3582896360859426397"
+    },
+    {
+      "id": "dfm.pde.energy-class-entropy",
+      "baseline_name": "LSV.CalibratedDensityFields.lemma1514_entropy_admissibility",
+      "type_fingerprint": "12580644984388546352"
+    },
+    {
+      "id": "dfm.pde.fourier-entropy-admissibility",
+      "baseline_name": "LSV.ClassicalSelectedFiniteDensitySequence.lemma1512",
+      "type_fingerprint": "17484828103657947185"
+    },
+    {
+      "id": "dfm.pde.marginal-flux-coercivity",
+      "baseline_name": "LSV.CommonMarginal.lemma156_coercivity",
+      "type_fingerprint": "5791261541629588522"
+    },
+    {
+      "id": "dfm.pde.periodic-classical-entropy-uniqueness",
+      "baseline_name": "LSV.ClassicalCalibratedPeriodicSolution.proposition1510",
+      "type_fingerprint": "7840281216921085814"
+    },
+    {
+      "id": "dfm.pde.periodic-weak-strong-uniqueness",
+      "baseline_name": "LSV.ClassicalCalibratedPeriodicSolution.proposition1513_weak_strong_uniqueness",
+      "type_fingerprint": "9315030514502368380"
+    },
+    {
+      "id": "dfm.pde.regular-common-marginal-uniqueness",
+      "baseline_name": "LSV.CommonMarginal.proposition157_closed_cylinder",
+      "type_fingerprint": "2267163447819904120"
+    },
+    {
+      "id": "dfm.pde.scalar-forward-uniqueness",
+      "baseline_name": "LSV.scalar_fokkerPlanck_probability_curve_unique",
+      "type_fingerprint": "18179277149443466500"
+    },
+    {
+      "id": "dfm.probability.conditional-calibration",
+      "baseline_name": "LSV.Calibration.completedConditionalMoment_calibration",
+      "type_fingerprint": "5048092258152458015"
+    },
+    {
+      "id": "dfm.probability.path-tightness-fourth-moment",
+      "baseline_name": "LSV.continuousPath_isTight_of_fourth_moment",
+      "type_fingerprint": "2014522253532898000"
+    },
+    {
+      "id": "dfm.sde.cir-pathwise-uniqueness",
+      "baseline_name": "LSV.OriginalLSVCoefficientValues.cir_positive_pathwise_unique",
+      "type_fingerprint": "10821553281436342483"
+    },
+    {
+      "id": "dfm.stochastic.brownian-restart",
+      "baseline_name": "LSV.FiniteHorizonBrownian.restart",
+      "type_fingerprint": "64196796659367959"
+    },
+    {
+      "id": "dfm.stochastic.local-ito-restart",
+      "baseline_name": "LSV.OriginalLSVCoefficientValues.IsContinuousLocalUnitClockItoIntegral.restart",
+      "type_fingerprint": "19554578635245694"
+    }
+  ]
+}

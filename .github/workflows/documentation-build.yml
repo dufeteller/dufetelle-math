@@ -9,7 +9,7 @@ permissions:
 jobs:
   documentation:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -35,7 +35,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libsqlite3-dev
       - name: Generate and check the Lean API documentation
+        run: python3 scripts/build_documentation.py
+
+      - name: Record and package the verified reference
         run: |
-          DOCGEN_SRC=github lake -d docbuild build +VerificationImports:docs
-          mkdir -p verification/local
-          python3 scripts/check_api_docs.py --coverage-output verification/local/api-doc-coverage.json
+          site=docbuild/.lake/build/doc
+          printf '%s\n' "$GITHUB_SHA" > "$site/dufetellemath-revision.txt"
+          test "$(du -sb "$site" | cut -f1)" -lt 1000000000
+      - name: Upload the verified Pages artifact
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
+        with:
+          path: docbuild/.lake/build/doc

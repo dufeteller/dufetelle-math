@@ -101,8 +101,8 @@ theorem positive_completed_flux_L1 (T : ℝ)
     hpsi hps0 hv hVi).2
   have hN (n : ℕ) := (Calibration.completedConditionalMoment_ae_identification (psn n) (Vn n)
     (hpsnm n) (hVnm n) (hpni n) (hpsn0 n) (hvn n) (hVni n)).2
-  have hi := (Calibration.completedConditionalMoment_calibration ps V hpsm hVm hpsi hps0 hv hVi).1
-  have hiN (n : ℕ) := (Calibration.completedConditionalMoment_calibration
+  have hi := (DufetelleMath.Probability.completed_conditional_moment_calibration ps V hpsm hVm hpsi hps0 hv hVi).1
+  have hiN (n : ℕ) := (DufetelleMath.Probability.completed_conditional_moment_calibration
     (psn n) (Vn n) (hpsnm n) (hVnm n) (hpni n) (hpsn0 n) (hvn n) (hVni n)).1
   refine ⟨(hm.integrable_comp_emb shift.measurableEmbedding).mp hi,
     fun n => (hm.integrable_comp_emb shift.measurableEmbedding).mp (hiN n),?_⟩

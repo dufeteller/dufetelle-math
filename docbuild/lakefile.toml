@@ -12,3 +12,6 @@ name = "doc-gen4"
 scope = "leanprover"
 git = "https://github.com/leanprover/doc-gen4"
 rev = "a6521b2d0c93dcdf2d640089f95548df5dd8bf46"
+
+[[lean_lib]]
+name = "FullDocumentation"

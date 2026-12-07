@@ -88,7 +88,7 @@ theorem completedConditionalMoment_ae_identification
 /-- Completing the denominator preserves the exact calibrated fibre
 mass and global mass. All integrability is derived from the two linear
 densities p and Vp, without an inverse-moment assumption on M. -/
-theorem completedConditionalMoment_calibration
+theorem _root_.DufetelleMath.Probability.completed_conditional_moment_calibration
     (p V : X×Y→ℝ) (hpm : Measurable p) (hVm : Measurable V)
     (hp : Integrable p (μ.prod ν))
     (hp0 : ∀ᵐ z ∂μ.prod ν,0≤p z)

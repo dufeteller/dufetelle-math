@@ -15,7 +15,7 @@ noncomputable section
 
 /-- The probabilistic final step for the calibrated price: a genuine
 supermartingale whose expectations are constant is a martingale. -/
-theorem supermartingale_martingale_of_constant_expectation
+theorem _root_.DufetelleMath.Probability.supermartingale_martingale_of_constant_expectation
     {ι Ω : Type*} [Preorder ι] [MeasurableSpace Ω]
     (μ : Measure Ω) [IsFiniteMeasure μ]
     (ℱ : Filtration ι (inferInstance:MeasurableSpace Ω))

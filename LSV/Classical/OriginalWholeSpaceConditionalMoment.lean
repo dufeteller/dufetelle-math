@@ -61,7 +61,7 @@ theorem periodicEntropyFamily_limit_conditional_moment
       (((compactTimeMeasure d.T).prod volume).prod volume) :=
     hm.integrable_comp_of_integrable hw
   have hid := Calibration.completedConditionalMoment_ae_identification P V hPm hVm hPi hP0 hVpos hVi
-  have hcal := Calibration.completedConditionalMoment_calibration P V hPm hVm hPi hP0 hVpos hVi
+  have hcal := DufetelleMath.Probability.completed_conditional_moment_calibration P V hPm hVm hPi hP0 hVpos hVi
   refine ⟨Calibration.completedConditionalMoment_measurable P V hPm hVm,
     fun tx=>Calibration.completedConditionalMoment_positive P V tx,hid.1,?_,hcal.2.1⟩
   exact (hm.integrable_comp_emb MeasurableEquiv.prodAssoc.measurableEmbedding).mp hcal.1

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DufetelleMath compiled knowledge declaration, schema 1",
+  "type": "object",
+  "required": [
+    "name", "kind", "visibility", "module", "universes", "signature",
+    "parameters", "conclusion", "source", "sufficient_import", "axioms",
+    "type_dependencies", "value_dependencies", "domain", "tier", "api",
+    "scientific_id", "classification_basis", "status", "project_import_closure"
+  ],
+  "properties": {
+    "name": {"type": "string", "minLength": 1},
+    "kind": {"enum": ["axiom", "definition", "theorem", "opaque", "quotient", "inductive", "constructor", "recursor"]},
+    "visibility": {"enum": ["public", "private", "internal"]},
+    "module": {"type": "string"},
+    "universes": {"$ref": "#/$defs/names"},
+    "signature": {"type": "string"},
+    "parameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "binder", "type", "is_proposition"],
+        "properties": {
+          "name": {"type": "string"},
+          "binder": {"enum": ["explicit", "implicit", "strictImplicit", "instance"]},
+          "type": {"type": "string"},
+          "is_proposition": {"type": "boolean"}
+        }
+      }
+    },
+    "conclusion": {"type": "string"},
+    "source": {"type": "string"},
+    "sufficient_import": {"type": ["string", "null"]},
+    "axioms": {"$ref": "#/$defs/names"},
+    "type_dependencies": {"$ref": "#/$defs/names"},
+    "value_dependencies": {"anyOf": [{"$ref": "#/$defs/names"}, {"type": "null"}]},
+    "domain": {"type": "string"},
+    "tier": {"enum": ["A", "B", "C", "D"]},
+    "classification_basis": {"enum": ["default", "registry"]},
+    "api": {"enum": ["internal", "recommended", "compatible"]},
+    "status": {"enum": ["certified", "conditional", "kernel_checked"]},
+    "scientific_id": {"type": ["string", "null"]},
+    "project_import_closure": {"type": "integer", "minimum": 0}
+  },
+  "$defs": {"names": {"type": "array", "items": {"type": "string"}}}
+}

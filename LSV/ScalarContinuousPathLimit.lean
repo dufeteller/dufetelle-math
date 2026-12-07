@@ -35,7 +35,7 @@ namespace OriginalLSVCoefficientValues
 theorem scalarEulerUnitLaw_isTight (d : OriginalLSVCoefficientValues) (hT : 0<d.T)
     (μ₀ : ProbabilityMeasure ℝ) :
     IsTightMeasureSet (range (fun n=>(d.scalarEulerUnitLaw hT μ₀ n:Measure C(ScalarUnitTime,ℝ)))) := by
-  exact continuousPath_isTight_of_fourth_moment (d.scalarEulerUnitLaw hT μ₀) μ₀
+  exact DufetelleMath.Probability.continuous_path_tightness_of_fourth_moment (d.scalarEulerUnitLaw hT μ₀) μ₀
     (48*Real.exp (d.amax/2*(1+Real.sqrt d.T))*d.T^2) (by positivity)
     (d.scalarEulerUnitLaw_initial hT μ₀) (d.scalarEulerUnitLaw_fourth_moment hT μ₀)
 

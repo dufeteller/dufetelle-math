@@ -4,10 +4,13 @@
 import argparse
 from html.parser import HTMLParser
 import json
+import posixpath
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 import sqlite3
 
+
+from library_inventory import read_declaration_renames
 
 ROOT = Path(__file__).resolve().parents[1]
 FOUNDATION = "Foundations.MeasureTheory.PowerIntegrability"
@@ -43,6 +46,44 @@ def module_file(name):
     return Path(*name.split(".")).with_suffix(".html")
 
 
+def check_navigation(root, modules):
+    """Validate local navigation originating in the project's generated pages."""
+    pages = {module_file(module).as_posix() for module in modules}
+    links = set()
+    anchors = {}
+    for location in sorted(pages):
+        page = Page(root / location)
+        anchors[location] = page.anchors
+        for href in page.links:
+            target = urlsplit(href)
+            if target.scheme or target.netloc:
+                continue
+            path = unquote(target.path)
+            if path:
+                relative = path.lstrip("/") if path.startswith("/") else posixpath.join(
+                    posixpath.dirname(location), path)
+                destination = posixpath.normpath(relative)
+                if path.endswith("/"):
+                    destination = posixpath.join(destination, "index.html")
+            else:
+                destination = location
+            links.add((destination, unquote(target.fragment)))
+    missing = []
+    availability = {}
+    for destination, anchor in sorted(links):
+        if destination not in availability:
+            availability[destination] = (not destination.startswith("../")
+                                         and (root / destination).exists())
+        if not availability[destination]:
+            missing.append(destination)
+        elif (anchor and anchor.lower() != "top" and destination in anchors
+              and anchor not in anchors[destination]):
+            missing.append(f"{destination}#{anchor}")
+    if missing:
+        raise SystemExit(f"Broken local API navigation ({len(missing)}): {', '.join(missing[:12])}")
+    return len(links)
+
+
 def write_coverage(database, expected, output):
     audit = json.loads((ROOT / "FORMALIZED_RESULTS_AUDIT.json").read_text(encoding="utf-8"))
     selected = {entry["name"] for entry in audit["theorems"]}
@@ -75,6 +116,11 @@ def write_coverage(database, expected, output):
                 (module,),
             ):
                 rendered[name] = bool(documented) or rendered.get(name, False)
+    if "DufetelleMath" in expected:
+        renames = read_declaration_renames()
+        retired = renames.keys() | {row["retired_alias"] for row in renames.values() if "retired_alias" in row}
+        if stale := retired & rendered.keys():
+            raise SystemExit(f"Retired declarations are still rendered: {', '.join(sorted(stale))}")
     report = {
         "scope": "Project modules and declarations rendered by the checked doc-gen4 build.",
         "checked_modules": len(expected),
@@ -93,6 +139,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--smoke", action="store_true", help="Check the power-integrability build.")
     parser.add_argument("--directory", type=Path, default=ROOT / "docbuild/.lake/build/doc")
+    parser.add_argument("--navigation", action="store_true", help="Check all local links from project pages.")
     parser.add_argument("--loaded-modules", type=Path, default=ROOT / "verification/local/loaded-modules.txt")
     parser.add_argument("--coverage-output", type=Path, help="Write a coverage inventory from the doc-gen4 database.")
     args = parser.parse_args()
@@ -113,7 +160,7 @@ def main():
     }
     expected = set(samples)
     if not args.smoke:
-        prefixes = {"Examples", "Foundations", "LSV", "FixedPointTheorems", "VerificationImports"}
+        prefixes = {"Examples", "Foundations", "LSV", "FixedPointTheorems", "VerificationImports", "DufetelleMath"}
         expected = {
             name for name in args.loaded_modules.read_text(encoding="utf-8").splitlines()
             if name.split(".", 1)[0] in prefixes
@@ -147,6 +194,12 @@ def main():
         if not any(module_file(dependency).as_posix() in link for link in page.links):
             raise SystemExit(f"Missing dependency link from {name} to {dependency}")
     if not args.smoke:
+        registry = ROOT / "science/registry.json"
+        if registry.is_file() and "DufetelleMath" in expected:
+            for entry in json.loads(registry.read_text(encoding="utf-8"))["results"]:
+                module = entry["import_module"]
+                if entry["name"] not in Page(docs / module_file(module)).anchors:
+                    raise SystemExit(f"Missing registry anchor: {entry['name']} on {module}")
         guide_file = docs / module_file(GUIDE)
         links = set()
         for href in Page(guide_file).links:
@@ -168,6 +221,8 @@ def main():
                     f"Selected declarations missing from the API reference: {missing}; "
                     f"missing docstrings: {undocumented}"
                 )
+    if args.navigation:
+        print(f"Checked {check_navigation(docs, expected)} distinct local navigation destinations.")
     print(f"Verified {len(expected)} project module pages, sampled theorem anchors and navigation, and the bibliography.")
 
 

@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "declarations": [
+    {
+      "old": "LSV.finite_discrete_gronwall_exp",
+      "current": "DufetelleMath.Analysis.finite_discrete_gronwall_exp",
+      "module": "Foundations.Analysis.DiscreteGronwall",
+      "type_fingerprint": "11300638926028560488",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "old": "LSV.mixed_sobolev_primitive_closure",
+      "current": "DufetelleMath.Analysis.mixed_sobolev_primitive_closure",
+      "module": "Foundations.Analysis.MixedSobolevPrimitiveClosure",
+      "type_fingerprint": "6827306841675145551",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "old": "LSV.absolutelyContinuous_exp",
+      "current": "DufetelleMath.Analysis.absolutelyContinuous_exp",
+      "module": "Foundations.Analysis.AbsolutelyContinuousExp",
+      "type_fingerprint": "14907948291686841179",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "old": "LSV.density_root_strong_convergence",
+      "current": "DufetelleMath.MeasureTheory.density_root_strong_convergence",
+      "module": "Foundations.MeasureTheory.DensityRoots",
+      "type_fingerprint": "8560666378191339058",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "old": "LSV.weighted_products_L1",
+      "current": "DufetelleMath.MeasureTheory.weighted_products_L1",
+      "module": "Foundations.MeasureTheory.WeightedProducts",
+      "type_fingerprint": "12696991466660034108",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "old": "LSV.conditionalExpectation_of_observable_law",
+      "current": "DufetelleMath.MeasureTheory.conditional_expectation_of_observable_law",
+      "module": "Foundations.MeasureTheory.ConditionalLaw",
+      "type_fingerprint": "9499404529685008316",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "old": "LSV.tendsto_toLp_two_iff_integral_norm_sub_sq",
+      "current": "DufetelleMath.MeasureTheory.tendsto_toLp_two_iff_integral_norm_sub_sq",
+      "module": "Foundations.MeasureTheory.MeanSquare",
+      "type_fingerprint": "7926469792587742455",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "old": "LSV.supermartingale_martingale_of_constant_expectation",
+      "current": "DufetelleMath.Probability.supermartingale_martingale_of_constant_expectation",
+      "module": "Foundations.Probability.SupermartingaleExpectation",
+      "type_fingerprint": "706815103937073330",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "old": "LSV.Calibration.completedConditionalMoment_calibration",
+      "current": "DufetelleMath.Probability.completed_conditional_moment_calibration",
+      "module": "Foundations.MeasureTheory.BorelCompletedCalibration",
+      "type_fingerprint": "5048092258152458015",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "old": "LSV.continuousPath_isTight_of_fourth_moment",
+      "current": "DufetelleMath.Probability.continuous_path_tightness_of_fourth_moment",
+      "module": "Foundations.Probability.ContinuousPathTightness",
+      "type_fingerprint": "2014522253532898000",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "old": "LSV.FiniteHorizonBrownian.restart",
+      "current": "DufetelleMath.StochasticCalculus.brownian_restart",
+      "module": "DufetelleMath.StochasticCalculus.DeterministicRestart",
+      "type_fingerprint": "64196796659367959",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "old": "LSV.CommonMarginal.lemma156_coercivity",
+      "current": "DufetelleMath.PartialDifferentialEquations.marginal_preserving_flux_coercivity",
+      "module": "DufetelleMath.PartialDifferentialEquations.MarginalFluxCoercivity",
+      "type_fingerprint": "5791261541629588522",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "retired_alias": "DufetelleMath.MathematicalFinance.marginal_preserving_flux_coercivity"
+    },
+    {
+      "old": "LSV.scalar_fokkerPlanck_probability_curve_unique",
+      "current": "DufetelleMath.PartialDifferentialEquations.scalar_fokker_planck_probability_curve_unique",
+      "module": "LSV.ScalarFokkerPlanckUniqueness",
+      "type_fingerprint": "18179277149443466500",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "old": "LSV.conditional_moment_sobolev_of_limiting_density",
+      "current": "DufetelleMath.MathematicalFinance.reciprocal_conditional_moment_regularity",
+      "module": "LSV.Calibration.ConditionalSobolev.Regularity",
+      "type_fingerprint": "9231522999385839970",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "old": "LSV.OriginalLSVCoefficientValues.proposition151_pathwise_uniqueness",
+      "current": "DufetelleMath.MathematicalFinance.fixed_conditional_moment_pathwise_uniqueness",
+      "module": "LSV.StrongExistence.FixedMomentRealization",
+      "type_fingerprint": "17641610892956686318",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "old": "LSV.OriginalLSVCoefficientValues.proposition154",
+      "current": "DufetelleMath.MathematicalFinance.calibrated_strong_log_realization",
+      "module": "LSV.StrongExistence.CalibratedLogRealization",
+      "type_fingerprint": "5370952989472942622",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "old": "LSV.CommonMarginal.proposition157_closed_cylinder",
+      "current": "DufetelleMath.MathematicalFinance.regular_common_marginal_uniqueness",
+      "module": "LSV.Periodic.CommonMarginal.Uniqueness",
+      "type_fingerprint": "2267163447819904120",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "old": "LSV.ClassicalCalibratedPeriodicSolution.proposition1510",
+      "current": "DufetelleMath.MathematicalFinance.classical_relative_entropy_uniqueness",
+      "module": "LSV.Periodic.Entropy.ClassicalUniqueness",
+      "type_fingerprint": "7840281216921085814",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "old": "LSV.ClassicalSelectedFiniteDensitySequence.lemma1512",
+      "current": "DufetelleMath.MathematicalFinance.fourier_limit_entropy_admissibility",
+      "module": "LSV.Periodic.Entropy.FourierAdmissibility",
+      "type_fingerprint": "17484828103657947185",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "old": "LSV.ClassicalCalibratedPeriodicSolution.proposition1513_weak_strong_uniqueness",
+      "current": "DufetelleMath.MathematicalFinance.periodic_calibrated_weak_strong_uniqueness",
+      "module": "LSV.Periodic.Entropy.WeakStrongUniqueness",
+      "type_fingerprint": "9315030514502368380",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "old": "LSV.CalibratedDensityFields.lemma1514_entropy_admissibility",
+      "current": "DufetelleMath.MathematicalFinance.energy_class_entropy_admissibility",
+      "module": "LSV.StrongExistence.EnergyEntropyAdmissibility",
+      "type_fingerprint": "12580644984388546352",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ]
+}

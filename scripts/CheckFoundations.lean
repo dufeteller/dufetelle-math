@@ -13,7 +13,7 @@ run_cmd do
   logInfo m!"Verified the independent import closure of {foundations.size} foundation modules"
 
 #check LSV.continuousPath_isTight_iff_initial_laws_of_fourth_moment
-#check LSV.tendsto_toLp_two_iff_integral_norm_sub_sq
+#check DufetelleMath.MeasureTheory.tendsto_toLp_two_iff_integral_norm_sub_sq
 #check LSV.continuous_martingale_square_maximal_of_terminal_memLp
 #check LSV.hasLaw_indep_of_restricted_charFun
 #check LSV.local_martingale_add_initial_iff

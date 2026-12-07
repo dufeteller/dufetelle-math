@@ -1,0 +1,19 @@
+# DufetelleMath
+
+> Lean 4 library for reusable analysis, measure theory, probability, stochastic calculus, differential equations, numerical analysis and calibrated stochastic models.
+
+## Start
+
+- [Machine-readable entry](AI/README.md)
+- [Mathematical map](AI/MATHEMATICAL_MAP.md)
+- [Certified result registry](science/registry.json)
+- [Scientific catalogue](science/CATALOGUE.md)
+- [Scope and open problems](AI/LIMITATIONS.md)
+
+## Work on a Lean proof
+
+- [Disciplinary imports](docs/IMPORTS.md)
+- [Proof strategies](AI/PROOF_STRATEGIES.md)
+- [Contributor instructions](AGENTS.md)
+- [Pin for Lean](lean-toolchain)
+- [Pin for Mathlib](MATHLIB_REV)

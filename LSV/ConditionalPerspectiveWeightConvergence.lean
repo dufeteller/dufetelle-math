@@ -85,7 +85,7 @@ theorem exists_perspectiveWeight_L1_subsequence
       Measure.quasiMeasurePreserving_fst.ae hq,hV0,hVae] with z hqz hAz hBz hqp hVp hVz
     exact (((hAz.div hqz (ne_of_gt hqp)).pow 2).mul
       (hBz.div hqz (ne_of_gt hqp))).div (hVz.comp hns.tendsto_atTop) (ne_of_gt hVp)
-  have hw:=weighted_products_L1 (fun n=>pn (ns n))
+  have hw:=DufetelleMath.MeasureTheory.weighted_products_L1 (fun n=>pn (ns n))
     (fun n=>perspectiveWeight (ν := ν) (pn (ns n)) (Vn (ns n))) p
     (perspectiveWeight (ν := ν) p V) 2 C (by norm_num)
     (fun n=>hpn (ns n)) hp

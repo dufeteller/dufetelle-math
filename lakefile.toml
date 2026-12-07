@@ -1,6 +1,6 @@
 name = "DufetelleMath"
-version = "1.0.0"
-defaultTargets = ["LSV"]
+version = "2.0.0"
+defaultTargets = ["DufetelleMath"]
 
 [[require]]
 name = "mathlib"
@@ -21,3 +21,6 @@ name = "Foundations"
 
 [[lean_lib]]
 name = "Examples"
+
+[[lean_lib]]
+name = "DufetelleMath"

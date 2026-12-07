@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.0.0
+
+- Organize the public library by mathematical discipline and retain the established
+  import paths. Give selected generic and calibrated results one documented Lean name.
+  The [rename manifest](verification/declaration-renames.json) lists the affected spellings.
+- Extract independent Brownian, martingale, restart, analysis and measure-theory
+  modules. Add descriptive entry points to calibrated realization and periodic
+  comparison theorems.
+- Carry forward calibrated weak and strong realization, positive-factor and
+  Heston existence, flux estimates and the certified classes of uniqueness.
+- Add an exhaustive compiled reference, transitive axiom protection, permanent
+  scientific IDs and a deterministic offline knowledge index.
+- Add disciplinary guides, standalone applications and a verified local retrieval
+  and proof benchmark.
+
+See [migration and compatibility](docs/MIGRATION_2.0.md).
+
 ## 1.0.0
 
 - Provide calibrated weak existence and strict log-price density positivity

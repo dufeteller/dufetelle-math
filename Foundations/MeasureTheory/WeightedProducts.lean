@@ -132,7 +132,7 @@ theorem weighted_clip_tail (p h : Ω → ℝ) (R s C : ℝ) (hR : 0 < R) (hs : 1
 /-- Complete weighted-products lemma of the book, on ANY measure space.
 No finite measure, bounded weight, uniform L² moment, or common dominator is
 assumed. The limiting moment is derived by Fatou. -/
-theorem weighted_products_L1 (pn hn : ℕ → Ω → ℝ) (p h : Ω → ℝ) (s C : ℝ)
+theorem _root_.DufetelleMath.MeasureTheory.weighted_products_L1 (pn hn : ℕ → Ω → ℝ) (p h : Ω → ℝ) (s C : ℝ)
     (hs : 1 < s) (hpn : ∀ n, Integrable (pn n) μ) (hp : Integrable p μ)
     (hhn : ∀ n, AEStronglyMeasurable (hn n) μ) (hh : AEStronglyMeasurable h μ)
     (hpp : ∀ n, ∀ᵐ x ∂μ, 0 ≤ pn n x)

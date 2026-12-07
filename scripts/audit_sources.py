@@ -28,7 +28,9 @@ def main() -> None:
     module_files: dict[str, str] = {}
     for path in lean_files:
         rel = path.relative_to(root)
-        if any(part in {".lake", "mathlib"} for part in rel.parts):
+        if rel.as_posix() == "docbuild/FullDocumentation.lean" or any(
+            part in {".lake", "mathlib"} for part in rel.parts
+        ):
             continue
         module = ".".join(rel.with_suffix("").parts)
         module_files[module] = rel.as_posix()

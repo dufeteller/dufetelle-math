@@ -8,16 +8,16 @@ set_option maxHeartbeats 1800000
 namespace LSV
 noncomputable section
 
-/-- A uniform C3 budget of the reciprocal is derived from the actual
+/-- A uniform derivative budget of the reciprocal is derived from the actual
 positive compact range of the pivot. No reciprocal derivative is assumed. -/
-theorem gaussianProfileC3_inverse_uniform_bound (δ M K : ℝ)
+theorem gaussianProfile_inverse_uniform_bound {k : ℕ} (hk : k ≤ 3) (δ M K : ℝ)
     (hδ : 0<δ) (hK : 0≤K) :
     ∃I : ℝ, 0≤I ∧ ∀f : (ℝ × ℝ) → ℝ,
-      GaussianProfileC3Bound f K → (∀x, δ≤f x ∧ f x≤M) →
-      GaussianProfileC3Bound (fun x => (f x)⁻¹) I := by
-  have hg : ContDiffOn ℝ 3 (fun u : ℝ => u⁻¹) (Ioi 0) :=
+      GaussianProfileDerivativeBound k f K → (∀x, δ≤f x ∧ f x≤M) →
+      GaussianProfileDerivativeBound k (fun x => (f x)⁻¹) I := by
+  have hg : ContDiffOn ℝ k (fun u : ℝ => u⁻¹) (Ioi 0) :=
     contDiffOn_id.inv (fun u hu => ne_of_gt hu)
-  obtain ⟨B,hB,hcomp⟩ := scalar_compact_C3_composition_bound
+  obtain ⟨B,hB,hcomp⟩ := scalar_compact_composition_bound_order hk
     (E:=ℝ × ℝ) (fun u : ℝ => u⁻¹) (Ioi 0) (Icc δ M)
     isOpen_Ioi isCompact_Icc (fun u hu => hδ.trans_le hu.1) hg
   refine ⟨B*(K+1)^3,by positivity,?_⟩
@@ -33,8 +33,40 @@ theorem gaussianProfileC3_inverse_uniform_bound (δ M K : ℝ)
 
 /-- Uniform polynomial-Gaussian control of the genuine spatial derivatives
 of a triangular Gaussian density. The constants are chosen before the five
-parameter fields, and depend only on their common C3 budget, value budget,
+parameter fields, and depend only on their common derivative budget, value budget,
 and positive lower bound for the two diagonal pivots. -/
+theorem planarTriangularGaussianDensity_uniform_derivative_envelope_order {k : ℕ} (hk : k ≤ 3)
+    (δ M K : ℝ) (hδ : 0<δ) (hM : 0≤M) (hK : 0≤K) :
+    ∃C γ : ℝ, 0<C ∧ 0<γ ∧
+      ∀mx my a b c : (ℝ × ℝ) → ℝ,
+      GaussianProfileDerivativeBound k mx K → GaussianProfileDerivativeBound k my K →
+      GaussianProfileDerivativeBound k a K → GaussianProfileDerivativeBound k b K →
+      GaussianProfileDerivativeBound k c K →
+      (∀x, δ≤a x ∧ δ≤c x) →
+      (∀x, |mx x|≤M ∧ |my x|≤M ∧ |a x|≤M ∧ |b x|≤M ∧ |c x|≤M) →
+      ∀z x : ℝ × ℝ, ∀n : ℕ, n≤k →
+      ‖iteratedFDeriv ℝ n
+        (fun y => planarTriangularGaussianDensity (mx y) (my y) (a y) (b y) (c y) z) x‖ ≤
+        C*(1+‖z‖)^6*Real.exp (-γ*‖z‖^2) := by
+  obtain ⟨I,hI,hi⟩ := gaussianProfile_inverse_uniform_bound hk δ M K hδ hK
+  refine ⟨planarGaussianEnvelopeConstant K I,1/(6*(1+M)^2),?_,by positivity,?_⟩
+  · unfold planarGaussianEnvelopeConstant planarGaussianQuadraticC3Budget
+    positivity
+  · intro mx my a b c hmx hmy ha hb hc hlow hval
+    have hia := hi a ha (fun x => ⟨(hlow x).1,(le_abs_self _).trans (hval x).2.2.1⟩)
+    have hic := hi c hc (fun x => ⟨(hlow x).2,(le_abs_self _).trans (hval x).2.2.2.2⟩)
+    exact planarTriangularGaussianDensity_derivative_envelope_of_inverse_order hk
+      mx my a b c K I M hmx hmy hb hia hic
+      (fun x => hδ.trans_le (hlow x).1) (fun x => hδ.trans_le (hlow x).2) hM hval
+
+theorem gaussianProfileC3_inverse_uniform_bound (δ M K : ℝ)
+    (hδ : 0<δ) (hK : 0≤K) :
+    ∃I : ℝ, 0≤I ∧ ∀f : (ℝ × ℝ) → ℝ,
+      GaussianProfileC3Bound f K → (∀x, δ≤f x ∧ f x≤M) →
+      GaussianProfileC3Bound (fun x => (f x)⁻¹) I := by
+  obtain ⟨I,hI,H⟩ := gaussianProfile_inverse_uniform_bound le_rfl δ M K hδ hK
+  exact ⟨I,hI,fun f hf hl => (H f hf.toDerivativeBound hl).toC3⟩
+
 theorem planarTriangularGaussianDensity_uniform_derivative_envelope
     (δ M K : ℝ) (hδ : 0<δ) (hM : 0≤M) (hK : 0≤K) :
     ∃C γ : ℝ, 0<C ∧ 0<γ ∧
@@ -48,16 +80,9 @@ theorem planarTriangularGaussianDensity_uniform_derivative_envelope
       ‖iteratedFDeriv ℝ n
         (fun y => planarTriangularGaussianDensity (mx y) (my y) (a y) (b y) (c y) z) x‖ ≤
         C*(1+‖z‖)^6*Real.exp (-γ*‖z‖^2) := by
-  obtain ⟨I,hI,hi⟩ := gaussianProfileC3_inverse_uniform_bound δ M K hδ hK
-  refine ⟨planarGaussianEnvelopeConstant K I,1/(6*(1+M)^2),?_,by positivity,?_⟩
-  · unfold planarGaussianEnvelopeConstant planarGaussianQuadraticC3Budget
-    positivity
-  · intro mx my a b c hmx hmy ha hb hc hlow hval
-    have hia := hi a ha (fun x => ⟨(hlow x).1,(le_abs_self _).trans (hval x).2.2.1⟩)
-    have hic := hi c hc (fun x => ⟨(hlow x).2,(le_abs_self _).trans (hval x).2.2.2.2⟩)
-    exact planarTriangularGaussianDensity_derivative_envelope_of_inverse_bounds
-      mx my a b c K I M hmx hmy hb hia hic
-      (fun x => hδ.trans_le (hlow x).1) (fun x => hδ.trans_le (hlow x).2) hM hval
+  obtain ⟨C,γ,hC,hγ,H⟩ := planarTriangularGaussianDensity_uniform_derivative_envelope_order le_rfl δ M K hδ hM hK
+  exact ⟨C,γ,hC,hγ,fun mx my a b c hx hy ha hb hc => H mx my a b c hx.toDerivativeBound hy.toDerivativeBound
+    ha.toDerivativeBound hb.toDerivativeBound hc.toDerivativeBound⟩
 
 end
 end LSV

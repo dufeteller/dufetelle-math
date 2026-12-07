@@ -56,7 +56,7 @@ theorem density_root_memLp (p : Ω → ℝ) (r : ℝ) (hr : 0 < r)
 /-- Strong L1 convergence of nonnegative densities gives strong Lr
 convergence of their r-th roots, for the same sequence and the same limit.
 No subsequence or candidate gradient is introduced. -/
-theorem density_root_strong_convergence
+theorem _root_.DufetelleMath.MeasureTheory.density_root_strong_convergence
     (p : ℕ → Ω → ℝ) (q : Ω → ℝ) (r : ℝ) (hr : 1 ≤ r)
     (hp : ∀ n,Integrable (p n) μ) (hq : Integrable q μ)
     (hp0 : ∀ n,∀ᵐ x ∂μ,0 ≤ p n x) (hq0 : ∀ᵐ x ∂μ,0 ≤ q x)
@@ -97,7 +97,7 @@ theorem same_density_all_root_limits
   have hr0 : 0<r := lt_of_lt_of_le zero_lt_one hr
   exact ⟨density_root_memLp μ q r hr0 hq hq0,
     fun n => density_root_memLp μ (p n) r hr0 (hp n) (hp0 n),
-    (density_root_strong_convergence μ p q r hr hp hq hp0 hq0 hlim).2⟩
+    (DufetelleMath.MeasureTheory.density_root_strong_convergence μ p q r hr hp hq hp0 hq0 hlim).2⟩
 
 end
 end LSV

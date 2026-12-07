@@ -1,5 +1,5 @@
 import LSV.FiniteHorizonBrownian
-import Foundations.Probability.RelativeCompletion
+import DufetelleMath.Probability.BrownianFiltrationCompletion
 
 open MeasureTheory ProbabilityTheory Set Filter
 open scoped Topology
@@ -13,11 +13,8 @@ theorem FiniteHorizonBrownian.relativeCompleted {Ω : Type*} [mΩ : MeasurableSp
     {T : ℝ} {hT : 0≤T} {μ : Measure Ω}
     {ℱ : Filtration (Icc (0:ℝ) T) (inferInstance : MeasurableSpace Ω)}
     {W : Icc (0:ℝ) T → Ω → ℝ} (hW : FiniteHorizonBrownian T hT μ ℱ W) :
-    FiniteHorizonBrownian T hT μ (relativeCompletedFiltration μ ℱ) W := by
-  refine ⟨fun t => (hW.stronglyAdapted t).mono (le_relativeCompletedFiltration μ ℱ t),
-    hW.continuous_ae,hW.zero_ae,hW.increment_law,?_⟩
-  intro s t hst
-  exact indep_relativeAeSigma_left μ _ _ (hW.increment_indep s t hst)
+    FiniteHorizonBrownian T hT μ (relativeCompletedFiltration μ ℱ) W :=
+  hW.relativeCompleted_core
 
 end
 end LSV

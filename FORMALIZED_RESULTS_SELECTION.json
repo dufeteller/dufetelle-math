@@ -326,7 +326,7 @@
     "file": "Foundations/MeasureTheory/BorelCompletedCalibration.lean",
     "names": [
       "completedConditionalMoment_measurable",
-      "completedConditionalMoment_calibration"
+      "completed_conditional_moment_calibration"
     ],
     "result": "For measurable $p,V$ on a product of s-finite measure spaces, let $p\\ge0$, $p,Vp\\in L^1$, and $V>0$ where $p\\ne0$. Write $q(x)=\\int p(x,y)\\,d\\nu$ and $A(x)=\\int V(x,y)p(x,y)\\,d\\nu$. Complete $A/q$ by $1$ whenever its value is not positive. This defines a finite positive measurable $M$ and preserves calibration:",
     "limits": "The flux is integrable and its total mass equals that of p. No strictly positive marginal or uniform denominator lower bound is added; the exceptional zero fibres are handled explicitly.",
@@ -378,7 +378,7 @@
     "title": "Uniqueness of scalar probability-valued Fokker–Planck curves",
     "file": "LSV/ScalarFokkerPlanckUniqueness.lean",
     "names": [
-      "scalar_fokkerPlanck_probability_curve_unique"
+      "scalar_fokker_planck_probability_curve_unique"
     ],
     "result": "Let $a$ be Borel with $0<a_-\\le a(t,x)\\le a_+$ on $[0,T]\\times\\mathbb R$. If narrowly continuous probability curves $\\mu_t,\\nu_t$ have the same initial law and satisfy the same weak equation against every smooth compact spatial test, then they coincide at every time:",
     "limits": "The coefficient is merely Borel here, but the precise scalar operator is fixed. This is not uniqueness for arbitrary nonlinear Fokker–Planck equations.",
@@ -563,7 +563,7 @@
   {
     "group": "Probability and stochastic calculus",
     "title": "Gaussian independence from tested characteristic functions",
-    "file": "LSV/GaussianCharacteristicIndependence.lean",
+    "file": "DufetelleMath/Probability/GaussianCharacteristic.lean",
     "names": [
       "gaussian_independent_of_tested_characteristic"
     ],
@@ -669,7 +669,7 @@
     "title": "Path-space tightness from fourth moments",
     "file": "Foundations/Probability/ContinuousPathTightness.lean",
     "names": [
-      "continuousPath_isTight_of_fourth_moment"
+      "continuous_path_tightness_of_fourth_moment"
     ],
     "result": "Let $P_i$ be probability laws on $C([0,1],\\mathbb R)$ with the same arbitrary initial law $\\mu_0$. If there is $C\\ge0$ such that the nonnegative fourth-moment integrals satisfy the following increment bound, then the family is tight:",
     "limits": "No moment of the initial law is required. The implemented time interval is [0,1].",

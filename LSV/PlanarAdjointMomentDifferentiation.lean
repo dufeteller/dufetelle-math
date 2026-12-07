@@ -76,8 +76,8 @@ theorem planar_weighted_profile_hasFDerivAt
 
 /-- Both Fréchet differentiations of the weighted moment are justified
 by one integrable envelope for the actual derivatives of orders 0, 1, 2. -/
-theorem planar_weighted_profile_derivatives
-    (F : (ℝ × ℝ) × (ℝ × ℝ) → ℝ) (hF : ContDiff ℝ 3 F)
+theorem planar_weighted_profile_derivatives_of_c2
+    (F : (ℝ × ℝ) × (ℝ × ℝ) → ℝ) (hF : ContDiff ℝ 2 F)
     (w B : (ℝ × ℝ) → ℝ) (hw : Measurable w) (hB : Integrable B volume)
     (hb : ∀k : ℕ, k ≤ 2 → ∀x z,
       |w z| * ‖iteratedFDeriv ℝ k (fun y => F (y,z)) x‖ ≤ B z) :
@@ -125,8 +125,8 @@ theorem spatialDirectionalPartial_twice_eq_fderiv
 /-- The true first and repeated directional derivatives commute with
 the weighted integral. This includes the five differential spatial jets
 needed for the six Gaussian moments. -/
-theorem planar_weighted_profile_directional_derivatives
-    (F : (ℝ × ℝ) × (ℝ × ℝ) → ℝ) (hF : ContDiff ℝ 3 F)
+theorem planar_weighted_profile_directional_derivatives_of_c2
+    (F : (ℝ × ℝ) × (ℝ × ℝ) → ℝ) (hF : ContDiff ℝ 2 F)
     (w B : (ℝ × ℝ) → ℝ) (hw : Measurable w) (hB : Integrable B volume)
     (hb : ∀k : ℕ, k ≤ 2 → ∀x z,
       |w z| * ‖iteratedFDeriv ℝ k (fun y => F (y,z)) x‖ ≤ B z)
@@ -138,10 +138,10 @@ theorem planar_weighted_profile_directional_derivatives
       ∫z, w z * spatialDirectionalPartial v (fun y => F (y,z)) x ∧
     spatialDirectionalPartial u (spatialDirectionalPartial v (fun y => ∫z, w z * F (y,z))) x =
       ∫z, w z * spatialDirectionalPartial u (spatialDirectionalPartial v (fun y => F (y,z))) x := by
-  have hh := planar_weighted_profile_derivatives F hF w B hw hB hb x
+  have hh := planar_weighted_profile_derivatives_of_c2 F hF w B hw hB hb x
   have hslice (z : ℝ × ℝ) : DifferentiableAt ℝ (fderiv ℝ (fun y => F (y,z))) x :=
     ((hF.comp (contDiff_id.prodMk contDiff_const)).fderiv_right
-      (show (1:ℕ∞ω)+1 ≤ 3 by norm_num)).differentiable (by norm_num) x
+      (show (1:ℕ∞ω)+1 ≤ 2 by norm_num)).differentiable (by norm_num) x
   have hi1 := (ContinuousLinearMap.apply ℝ ℝ v).integrable_comp hh.2.1
   let eval := ContinuousLinearMap.apply ℝ ((ℝ × ℝ) →L[ℝ] ℝ) u
   have hi21 := eval.integrable_comp hh.2.2.1
@@ -166,6 +166,36 @@ theorem planar_weighted_profile_directional_derivatives
       dsimp only
       rw [he2 z]
       simp only [ContinuousLinearMap.smul_apply, smul_eq_mul])
+
+theorem planar_weighted_profile_derivatives
+    (F : (ℝ × ℝ) × (ℝ × ℝ) → ℝ) (hF : ContDiff ℝ 3 F)
+    (w B : (ℝ × ℝ) → ℝ) (hw : Measurable w) (hB : Integrable B volume)
+    (hb : ∀k : ℕ, k ≤ 2 → ∀x z,
+      |w z| * ‖iteratedFDeriv ℝ k (fun y => F (y,z)) x‖ ≤ B z) :
+    ∀x : ℝ × ℝ,
+      Integrable (fun z => w z * F (x,z)) volume ∧
+      Integrable (fun z => w z • fderiv ℝ (fun y => F (y,z)) x) volume ∧
+      Integrable (fun z => w z • fderiv ℝ (fderiv ℝ (fun y => F (y,z))) x) volume ∧
+      HasFDerivAt (fun y => ∫z, w z * F (y,z))
+        (∫z, w z • fderiv ℝ (fun y => F (y,z)) x) x ∧
+      HasFDerivAt (fderiv ℝ (fun y => ∫z, w z * F (y,z)))
+        (∫z, w z • fderiv ℝ (fderiv ℝ (fun y => F (y,z))) x) x :=
+  planar_weighted_profile_derivatives_of_c2 F (hF.of_le (by norm_num)) w B hw hB hb
+
+theorem planar_weighted_profile_directional_derivatives
+    (F : (ℝ × ℝ) × (ℝ × ℝ) → ℝ) (hF : ContDiff ℝ 3 F)
+    (w B : (ℝ × ℝ) → ℝ) (hw : Measurable w) (hB : Integrable B volume)
+    (hb : ∀k : ℕ, k ≤ 2 → ∀x z,
+      |w z| * ‖iteratedFDeriv ℝ k (fun y => F (y,z)) x‖ ≤ B z)
+    (v u x : ℝ × ℝ) :
+    Integrable (fun z => w z * spatialDirectionalPartial v (fun y => F (y,z)) x) volume ∧
+    Integrable (fun z => w z * spatialDirectionalPartial u
+      (spatialDirectionalPartial v (fun y => F (y,z))) x) volume ∧
+    spatialDirectionalPartial v (fun y => ∫z, w z * F (y,z)) x =
+      ∫z, w z * spatialDirectionalPartial v (fun y => F (y,z)) x ∧
+    spatialDirectionalPartial u (spatialDirectionalPartial v (fun y => ∫z, w z * F (y,z))) x =
+      ∫z, w z * spatialDirectionalPartial u (spatialDirectionalPartial v (fun y => F (y,z))) x :=
+  planar_weighted_profile_directional_derivatives_of_c2 F (hF.of_le (by norm_num)) w B hw hB hb v u x
 
 end
 end LSV

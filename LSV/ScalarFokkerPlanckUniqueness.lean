@@ -13,7 +13,7 @@ Fokker--Planck equation for bounded uniformly elliptic Borel variance.
 Occupation densities, their L2 bounds and the resolvent energy identity
 are derived from the weak equations. No density, moment, score bound,
 or temporal energy identity is assumed. -/
-theorem scalar_fokkerPlanck_probability_curve_unique
+theorem _root_.DufetelleMath.PartialDifferentialEquations.scalar_fokker_planck_probability_curve_unique
     (q ν : ℝ → ProbabilityMeasure ℝ) (hq : Continuous q) (hν : Continuous ν)
     (a : ℝ × ℝ → ℝ) (ha : Measurable a) (T amin amax : ℝ)
     (hT : 0<T) (hmin : 0<amin)

@@ -26,21 +26,20 @@ theorem finite_periodic_step_exists (d : PeriodicLSVCoefficients)
   obtain ⟨c,_,hc⟩ := finite_outward_sphere_zero _ hcont R hR hout
   exact ⟨c,hc⟩
 
-/-- Every zero of the true finite system satisfies the one-step entropy
-inequality, with the actual H4 penalty and actual LSV dissipation. -/
-theorem finite_periodic_step_entropy (d : PeriodicLSVCoefficients)
-    (dOld : TorusLSVData) (hLx : dOld.Lx=d.Lx) (hLy : dOld.Ly=d.Ly)
-    (q : ℝ → ℝ) (τ κ ρstar : ℝ) (hτ : 0 < τ)
+/-- The solved Fourier residual tested by its normalized logarithm.
+The marginal equation cancels the scalar gauge, retaining the H4 penalty. -/
+theorem finite_periodic_step_log_pairing (d : PeriodicLSVCoefficients)
+    (dOld : TorusLSVData) (hLy : dOld.Ly=d.Ly)
+    (q : ℝ → ℝ) (τ κ : ℝ)
     (hq : ContDiff ℝ ∞ q) (hpq : ∀ x, 0 < q x) (hpqper : Function.Periodic q d.Lx)
     (hscalar : ∀ x, (q x-dOld.q x)/τ=scalarForward d.a q x)
-    (hρ : ∀ w, |d.rho w| ≤ ρstar) (hρstar : ρstar < 1)
     (B : ι → ℝ × ℝ → ℝ) (hB : ∀ i, ContDiff ℝ ∞ (B i))
     (hBper : ∀ i, PeriodicXY (B i) d.Lx d.Ly)
     (c : ι → ℝ) (hzero : d.penalizedFiniteResidual q dOld.p τ κ B c=0) :
     let e := d.densityData q (finiteEntropyPotential B c) hq hpq hpqper
       (finiteEntropyPotential_smooth B hB c) (finiteEntropyPotential_periodic d.Lx d.Ly B hBper c);
-    e.conditionalEntropy-dOld.conditionalEntropy+τ*κ*h4Energy d.Lx d.Ly (finiteEntropyPotential B c)+
-      τ*(1-ρstar)*e.dissipation/8 ≤ τ*(2*e.sourceH+e.sourceJ/2+e.sourceHx/2)/(1-ρstar) := by
+    κ*h4Energy d.Lx d.Ly (finiteEntropyPotential B c)+
+      rectIntegral e.Lx e.Ly (fun x y => e.stepResidual dOld.p τ (x,y)*e.zeta (x,y)) = 0 := by
   let z := finiteEntropyPotential B c
   let hz := finiteEntropyPotential_smooth B hB c
   let hpz := finiteEntropyPotential_periodic d.Lx d.Ly B hBper c
@@ -63,11 +62,32 @@ theorem finite_periodic_step_entropy (d : PeriodicLSVCoefficients)
       linarith)
   have hpair := d.finiteWeakResidual_radial_pairing q dOld.p τ B hq hpq hpqper hB hBper dOld.sp.continuous c
   have hrad := d.penalizedFiniteResidual_radial q dOld.p τ κ B hB c
-  have hr := TorusLSVData.stepResidual_entropy_bound dOld e hLx hLy τ ρstar hτ hρ hρstar
   have hsum : (∑ i, c i*d.penalizedFiniteResidual q dOld.p τ κ B c i)=0 := by simp only [hzero,Pi.zero_apply,mul_zero,Finset.sum_const_zero]
   rw [hsum,hpair] at hrad
   change 0=κ*h4Energy d.Lx d.Ly z+rectIntegral e.Lx e.Ly (fun x y => e.stepResidual dOld.p τ (x,y)*z (x,y)) at hrad
   rw [hgauge] at hrad
+  exact hrad.symm
+
+/-- Every zero of the true finite system satisfies the one-step entropy
+inequality, with the actual H4 penalty and actual LSV dissipation. -/
+theorem finite_periodic_step_entropy (d : PeriodicLSVCoefficients)
+    (dOld : TorusLSVData) (hLx : dOld.Lx=d.Lx) (hLy : dOld.Ly=d.Ly)
+    (q : ℝ → ℝ) (τ κ ρstar : ℝ) (hτ : 0 < τ)
+    (hq : ContDiff ℝ ∞ q) (hpq : ∀ x, 0 < q x) (hpqper : Function.Periodic q d.Lx)
+    (hscalar : ∀ x, (q x-dOld.q x)/τ=scalarForward d.a q x)
+    (hρ : ∀ w, |d.rho w| ≤ ρstar) (hρstar : ρstar < 1)
+    (B : ι → ℝ × ℝ → ℝ) (hB : ∀ i, ContDiff ℝ ∞ (B i))
+    (hBper : ∀ i, PeriodicXY (B i) d.Lx d.Ly)
+    (c : ι → ℝ) (hzero : d.penalizedFiniteResidual q dOld.p τ κ B c=0) :
+    let e := d.densityData q (finiteEntropyPotential B c) hq hpq hpqper
+      (finiteEntropyPotential_smooth B hB c) (finiteEntropyPotential_periodic d.Lx d.Ly B hBper c);
+    e.conditionalEntropy-dOld.conditionalEntropy+τ*κ*h4Energy d.Lx d.Ly (finiteEntropyPotential B c)+
+      τ*(1-ρstar)*e.dissipation/8 ≤ τ*(2*e.sourceH+e.sourceJ/2+e.sourceHx/2)/(1-ρstar) := by
+  let z := finiteEntropyPotential B c
+  let e := d.densityData q z hq hpq hpqper
+    (finiteEntropyPotential_smooth B hB c) (finiteEntropyPotential_periodic d.Lx d.Ly B hBper c)
+  have hr := TorusLSVData.stepResidual_entropy_bound dOld e hLx hLy τ ρstar hτ hρ hρstar
+  have hrad := d.finite_periodic_step_log_pairing dOld hLy q τ κ hq hpq hpqper hscalar B hB hBper c hzero
   have hb : (e.conditionalEntropy-dOld.conditionalEntropy)/τ+(1-ρstar)*e.dissipation/8-
       (2*e.sourceH+e.sourceJ/2+e.sourceHx/2)/(1-ρstar) ≤ -κ*h4Energy d.Lx d.Ly z := by
     linarith

@@ -1,16 +1,40 @@
 # DufetelleMath
 
-DufetelleMath is a Lean 4 library for analysis, measure theory, probability and
-stochastic calculus. Its main application is weak existence and exact
-calibration for local stochastic volatility (LSV) models.
+DufetelleMath formalizes reusable mathematics in Lean 4 and applies it to
+stochastic differential equations, forward equations and calibrated
+stochastic models. It builds on Mathlib’s measures, probability spaces,
+function spaces and integration theory. The project maintains its own
+mathematical interfaces, checked proofs and scientific documentation.
+
+[DufetelleMath 2.0.0 release](https://github.com/dufeteller/dufetelle-math/releases/tag/v2.0.0) ·
+[Version 2.0.0 API reference](https://dufeteller.github.io/dufetelle-math/)
 
 ## Start here
 
 | I want to… | Where to start |
 | --- | --- |
-| Understand the LSV theorems | [Models, hypotheses and conclusions](#lsv-theorems) |
-| Use a result in my own Lean proof | [A minimal Lean example](#reuse-a-result-in-lean) and the [import guide](docs/IMPORTS.md) |
-| Follow the proof of calibrated weak existence | [Proof routes for the LSV models](#follow-the-proofs) |
+| Browse the mathematics | [Scientific catalogue](science/CATALOGUE.md) and [disciplinary map](AI/MATHEMATICAL_MAP.md) |
+| Use a Lean theorem | [Minimal example](#reuse-a-result-in-lean) and [import guide](docs/IMPORTS.md) |
+| Understand the calibrated models | [Model assumptions and conclusions](#lsv-theorems) |
+| Retrieve and verify results from an assistant | [Local knowledge interface](AI/README.md) |
+| Migrate an existing proof | [Compatibility and migration](docs/MIGRATION_2.0.md) |
+
+## Reusable mathematics
+
+- **Analysis and measure theory.** Mixed Sobolev closure for interval sections,
+  strong convergence of density roots and unbounded weighted products.
+- **Probability and stochastic calculus.** Continuous-path tightness, Brownian
+  characterization and martingale identities, filtration and integral restart.
+- **Differential equations.** Local scalar path comparisons and uniqueness of
+  scalar distributional forward curves. On periodic domains, the library
+  formalizes marginal-preserving flux coercivity and relative entropy comparison.
+- **Numerical analysis.** Covariance factorization, strong stability for smooth
+  scalar approximations and entropy admissibility of selected Fourier limits.
+
+The [architecture charter](ARCHITECTURE.md) defines the dependency rules.
+The [2.0 audit](docs/V2_AUDIT.md) records the verified scope and import measurements.
+The [contribution candidates](docs/MATHLIB_CANDIDATES.md) identify generic
+results that may be useful to Mathlib.
 
 ## LSV theorems
 
@@ -22,11 +46,15 @@ calibration for local stochastic volatility (LSV) models.
 
 Exact calibration means that the log-price law equals the scalar
 local-volatility law at every time. The three branches accept joint initial
-laws. G0 and Heston also expose dedicated deterministic-initial-state
-theorems. The general positive-factor branch uses the initial moment
-assumptions of §14.1.1.
+laws. The real and positive profiles also provide a strong realization of
+their selected weak law, preserving its conditional moment and price
+marginals. The fixed-moment law comparison establishes equality of path
+distributions in its prescribed marginal class. The nonlinear comparisons
+cover the certified regular or entropy classes on periodic domains.
 
-[Quantitative estimates for calibrated fluxes](FORMALIZED_RESULTS_CATALOG.md#quantitative-estimates-for-calibrated-fluxes) cover stability, denominator regularisation and price convolution under the hypotheses of §16.1.
+The [scientific limitations](AI/LIMITATIONS.md) describe the scope of each
+comparison and the open whole-space nonlinear uniqueness problem. See also
+the [quantitative estimates for calibrated fluxes](FORMALIZED_RESULTS_CATALOG.md#quantitative-estimates-for-calibrated-fluxes).
 
 ## Reuse a result in Lean
 
@@ -37,18 +65,16 @@ absolute continuity result to the exponential of a function.
 ```lean
 import Foundations.Analysis.AbsolutelyContinuousExp
 
-open LSV
-
-#check absolutelyContinuous_exp
+#check DufetelleMath.Analysis.absolutelyContinuous_exp
 
 example {f : ℝ → ℝ} {a b : ℝ} (hf : AbsolutelyContinuousOnInterval f a b) :
     AbsolutelyContinuousOnInterval (fun t => Real.exp (f t)) a b :=
-  absolutelyContinuous_exp hf
+  DufetelleMath.Analysis.absolutelyContinuous_exp hf
 ```
 
 [Selected results and their imports](FORMALIZED_RESULTS_CATALOG.md#selected-results) ·
 [Full catalogue by topic](FORMALIZED_RESULTS_CATALOG.md#contents) ·
-[Release 1.0.0 API reference](https://dufeteller.github.io/dufetelle-math/)
+[Version 2.0.0 API reference](https://dufeteller.github.io/dufetelle-math/)
 
 ## Follow the proofs
 
@@ -70,7 +96,7 @@ and historical import paths.
 
 ## Build and verify
 
-Install Git, Python 3 and Elan. The [toolchain](lean-toolchain) and
+Install Git, Python 3.11 or later and Elan. The [toolchain](lean-toolchain) and
 [Lake manifest](lake-manifest.json) pin Lean and its dependencies.
 
 ```sh
@@ -80,22 +106,29 @@ lake build
 ./scripts/verify.sh
 ```
 
-The Mathlib cache is optional. To use the library from another Lean project
+The Mathlib cache accelerates a clean build. The Lean inventory checks all
+configured modules and audits transitive axioms using the standard list
+`propext`, `Classical.choice` and `Quot.sound`.
+
+Generate a local API reference with `python3 scripts/build_documentation.py`.
+The [documentation notes](docs/README.md) give the entry paths.
+
+To use the library from another Lean project
 with the same toolchain, add the dependency below and run `lake update`.
-Choose a commit SHA in place of `main` for a reproducible build.
+The release tag pins the library version.
 
 ```toml
 [[require]]
 name = "DufetelleMath"
 git = "https://github.com/dufeteller/dufetelle-math.git"
-rev = "main"
+rev = "v2.0.0"
 ```
 
 ## Citation and licence
 
-[CITATION.cff](CITATION.cff) describes release 1.0.0
-([version DOI](https://doi.org/10.5281/zenodo.24694796),
-[concept DOI](https://doi.org/10.5281/zenodo.24694795)).
+[CITATION.cff](CITATION.cff) describes version 2.0.0. Cite version
+1.0.0 with its [version DOI](https://doi.org/10.5281/zenodo.24694796).
+Use the [concept DOI](https://doi.org/10.5281/zenodo.24694795) to refer to the project across releases.
 [Companion book](https://doi.org/10.5281/zenodo.23647895) ·
 [Research manuscript](https://doi.org/10.5281/zenodo.23594980)
 

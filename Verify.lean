@@ -235,7 +235,7 @@ import LSV
 #print axioms LSV.abs_le_one_add_rpow
 #print axioms LSV.integrable_weighted_of_moment
 #print axioms LSV.weighted_clip_tail
-#print axioms LSV.weighted_products_L1
+#print axioms DufetelleMath.MeasureTheory.weighted_products_L1
 #print axioms LSV.positive_entropy_growth
 #print axioms LSV.negative_entropy_weight_bound
 #print axioms LSV.position_entropy_tail_bounds
@@ -1691,7 +1691,7 @@ import LSV
 #print axioms LSV.SelectedFiniteDensitySequence.local_actual_source_from_scalar_budget
 #print axioms LSV.SelectedFiniteDensitySequence.local_actual_source_time_budget
 #print axioms LSV.SelectedFiniteDensitySequence.local_actual_entropy_source_budget
-#print axioms LSV.absolutelyContinuous_exp
+#print axioms DufetelleMath.Analysis.absolutelyContinuous_exp
 #print axioms LSV.entropy_entry_absolutelyContinuous
 #print axioms LSV.entropy_entry_from_energy_AC
 #print axioms LSV.entropy_energy_integral_AC
@@ -3679,7 +3679,7 @@ import LSV
 #print axioms LSV.scalarGridBadSet_bound
 #print axioms LSV.scalarGridBadUnion_bound
 #print axioms LSV.scalarGridCompactSet_compl_bound
-#print axioms LSV.continuousPath_isTight_of_fourth_moment
+#print axioms DufetelleMath.Probability.continuous_path_tightness_of_fourth_moment
 #print axioms LSV.scalarTimeScale
 #print axioms LSV.scalarTimeUnscale
 #print axioms LSV.scalarPathToUnit
@@ -4164,7 +4164,7 @@ import LSV
 
 -- Recursive Euler convergence and measurable causal solution factorization.
 #print axioms LSV.finite_discrete_gronwall
-#print axioms LSV.finite_discrete_gronwall_exp
+#print axioms DufetelleMath.Analysis.finite_discrete_gronwall_exp
 #print axioms LSV.elementaryMartingaleProcess_grid_prefix
 #print axioms LSV.elementaryMartingaleProcess_sub_coeff
 #print axioms LSV.OriginalLSVCoefficientValues.uniformStepProcess_grid_energy
@@ -4462,7 +4462,7 @@ import LSV
 #print axioms LSV.scalar_resolvent_time_primitive_ae
 #print axioms LSV.scalar_density_flux_spacetime_L2
 #print axioms LSV.scalar_resolvent_temporal_tests_unique_L2
-#print axioms LSV.scalar_fokkerPlanck_probability_curve_unique
+#print axioms DufetelleMath.PartialDifferentialEquations.scalar_fokker_planck_probability_curve_unique
 #print axioms LSV.OriginalLSVCoefficientValues.scalarEuler_exists_identified_analytic_curve
 #print axioms LSV.OriginalLSVCoefficientValues.scalarEuler_limit_occupation_L2
 #print axioms LSV.OriginalLSVCoefficientValues.scalarEuler_exists_ito_occupation_L2
@@ -5631,7 +5631,7 @@ import LSV
 #print axioms LSV.Calibration.completedConditionalMoment_positive
 #print axioms LSV.Calibration.completedConditionalMoment_measurable
 #print axioms LSV.Calibration.completedConditionalMoment_ae_identification
-#print axioms LSV.Calibration.completedConditionalMoment_calibration
+#print axioms DufetelleMath.Probability.completed_conditional_moment_calibration
 #print axioms LSV.OriginalLSVCoefficientValues.wholeSpaceConditionalMoment
 #print axioms LSV.OriginalLSVCoefficientValues.periodicEntropyFamily_limit_conditional_moment
 #print axioms LSV.wholeSpaceCalibratedFlux
@@ -5670,7 +5670,7 @@ import LSV
 #print axioms LSV.OriginalLSVCoefficientValues.periodicEntropyFamily_limit_factor_derivative
 #print axioms LSV.density_root_distance_power_le
 #print axioms LSV.density_root_memLp
-#print axioms LSV.density_root_strong_convergence
+#print axioms DufetelleMath.MeasureTheory.density_root_strong_convergence
 #print axioms LSV.same_density_all_root_limits
 #print axioms LSV.centered_raw_fisher_bound
 #print axioms LSV.calibrated_inverse_weight_mean_ge_one
@@ -5885,7 +5885,7 @@ import LSV
 #print axioms LSV.scalar_exponential_conservation
 #print axioms LSV.scalar_gaussian_price_expectation
 #print axioms LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.price_expectation
-#print axioms LSV.supermartingale_martingale_of_constant_expectation
+#print axioms DufetelleMath.Probability.supermartingale_martingale_of_constant_expectation
 #print axioms LSV.nonnegative_local_martingale_supermartingale
 #print axioms LSV.nonnegative_local_martingale_of_constant_expectation
 #print axioms LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.price_martingale

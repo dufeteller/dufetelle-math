@@ -21,7 +21,7 @@ theorem entropy_entry_absolutelyContinuous (H f : ℝ → ℝ) (a b c : ℝ)
     exact ⟨le_rfl,hab.le⟩
   have hF : AbsolutelyContinuousOnInterval F a b :=
     hf.absolutelyContinuousOnInterval_intervalIntegral ha
-  have hZ : AbsolutelyContinuousOnInterval Z a b := absolutelyContinuous_exp ((hH.sub hF).const_mul (-2))
+  have hZ : AbsolutelyContinuousOnInterval Z a b := DufetelleMath.Analysis.absolutelyContinuous_exp ((hH.sub hF).const_mul (-2))
   have hderiv : ∀ᵐ t, t ∈ Icc a b → 2*c ≤ deriv Z t := by
     filter_upwards [hH.ae_differentiableAt,hf.ae_hasDerivAt_integral,hineq] with t hHt hFt ht
     intro htab

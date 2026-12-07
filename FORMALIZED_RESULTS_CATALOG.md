@@ -73,7 +73,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.weighted_products_L1` — [Foundations/MeasureTheory/WeightedProducts.lean:135](Foundations/MeasureTheory/WeightedProducts.lean#L135).
+- `DufetelleMath.MeasureTheory.weighted_products_L1` — [Foundations/MeasureTheory/WeightedProducts.lean:135](Foundations/MeasureTheory/WeightedProducts.lean#L135).
 
 ### 2. Entropy convergence by Vitali
 
@@ -134,7 +134,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.density_root_strong_convergence` — [Foundations/MeasureTheory/DensityRoots.lean:59](Foundations/MeasureTheory/DensityRoots.lean#L59).
+- `DufetelleMath.MeasureTheory.density_root_strong_convergence` — [Foundations/MeasureTheory/DensityRoots.lean:59](Foundations/MeasureTheory/DensityRoots.lean#L59).
 - `LSV.same_density_all_root_limits` — [Foundations/MeasureTheory/DensityRoots.lean:86](Foundations/MeasureTheory/DensityRoots.lean#L86).
 
 ### 5. Weak chain rule for density roots
@@ -543,7 +543,7 @@ The [conditional-expectation theorem](Foundations/MeasureTheory/CompletedFibreCo
 **Lean declarations:**
 
 - `LSV.Calibration.completedConditionalMoment_measurable` — [Foundations/MeasureTheory/BorelCompletedCalibration.lean:34](Foundations/MeasureTheory/BorelCompletedCalibration.lean#L34).
-- `LSV.Calibration.completedConditionalMoment_calibration` — [Foundations/MeasureTheory/BorelCompletedCalibration.lean:91](Foundations/MeasureTheory/BorelCompletedCalibration.lean#L91).
+- `DufetelleMath.Probability.completed_conditional_moment_calibration` — [Foundations/MeasureTheory/BorelCompletedCalibration.lean:91](Foundations/MeasureTheory/BorelCompletedCalibration.lean#L91).
 
 ## Quantitative estimates for calibrated fluxes
 
@@ -699,7 +699,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.scalar_fokkerPlanck_probability_curve_unique` — [LSV/ScalarFokkerPlanckUniqueness.lean:16](LSV/ScalarFokkerPlanckUniqueness.lean#L16).
+- `DufetelleMath.PartialDifferentialEquations.scalar_fokker_planck_probability_curve_unique` — [LSV/ScalarFokkerPlanckUniqueness.lean:16](LSV/ScalarFokkerPlanckUniqueness.lean#L16).
 
 ### 30. Uniform moments of the scalar score
 
@@ -832,8 +832,8 @@ $$
 
 **Lean declarations:**
 
-- `LSV.TorusLSVData.centered_entropy_inequality` — [LSV/TorusEntropy.lean:236](LSV/TorusEntropy.lean#L236).
-- `LSV.TorusLSVData.centered_entropy_inequality_price_independent` — [LSV/TorusEntropy.lean:405](LSV/TorusEntropy.lean#L405).
+- `LSV.TorusLSVData.centered_entropy_inequality` — [LSV/TorusEntropy.lean:247](LSV/TorusEntropy.lean#L247).
+- `LSV.TorusLSVData.centered_entropy_inequality_price_independent` — [LSV/TorusEntropy.lean:416](LSV/TorusEntropy.lean#L416).
 
 ### 37. Time differentiation of conditional entropy
 
@@ -874,7 +874,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.PeriodicLSVCoefficients.finite_periodic_probability_step` — [LSV/FinitePeriodicStep.lean:88](LSV/FinitePeriodicStep.lean#L88).
+- `LSV.PeriodicLSVCoefficients.finite_periodic_probability_step` — [LSV/FinitePeriodicStep.lean:108](LSV/FinitePeriodicStep.lean#L108).
 
 ### 39. Periodic weak existence and a continuous law curve
 
@@ -969,7 +969,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.gaussian_independent_of_tested_characteristic` — [LSV/GaussianCharacteristicIndependence.lean:63](LSV/GaussianCharacteristicIndependence.lean#L63).
+- `LSV.gaussian_independent_of_tested_characteristic` — [DufetelleMath/Probability/GaussianCharacteristic.lean:62](DufetelleMath/Probability/GaussianCharacteristic.lean#L62).
 
 ### 44. Isometry of the constructed Itô integral
 
@@ -1109,7 +1109,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.continuousPath_isTight_of_fourth_moment` — [Foundations/Probability/ContinuousPathTightness.lean:167](Foundations/Probability/ContinuousPathTightness.lean#L167).
+- `DufetelleMath.Probability.continuous_path_tightness_of_fourth_moment` — [Foundations/Probability/ContinuousPathTightness.lean:167](Foundations/Probability/ContinuousPathTightness.lean#L167).
 
 ### 52. Tightness by uniform approximation in probability
 

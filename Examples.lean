@@ -3,6 +3,8 @@ import Examples.VariableLocalVariance
 import Examples.ReusableResults
 import Examples.PeriodicCurve
 import Examples.Heston
+import Examples.DisciplinaryAnalysis
+import Examples.DisciplinaryProbability
 
 /-!
 # Compiled examples

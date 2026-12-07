@@ -61,7 +61,7 @@ def main():
         match = None
         if 0 <= line_index < len(source_lines):
             match = re.search(r"\b(?:theorem|lemma)\s+(\S+)", source_lines[line_index])
-        if match is None or not ("." + name).endswith("." + match[1]):
+        if match is None or not ("." + name).endswith("." + match[1].removeprefix("_root_.")):
             issues.append(f"Catalogue source location does not declare {name}.")
         current = declarations.get(name)
         if current is None:

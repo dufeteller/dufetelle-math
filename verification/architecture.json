@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "external_roots": ["Init", "Lean", "Std", "Mathlib", "Batteries", "Aesop"],
+  "module_areas": {
+    "DufetelleMath": "library-entry",
+    "DufetelleMath.Analysis": "analysis",
+    "DufetelleMath.MeasureTheory": "measure-theory",
+    "DufetelleMath.Probability": "probability",
+    "DufetelleMath.StochasticCalculus": "stochastic-calculus",
+    "DufetelleMath.StochasticDifferentialEquations": "equations",
+    "DufetelleMath.PartialDifferentialEquations": "equations",
+    "DufetelleMath.NumericalAnalysis": "numerical-analysis",
+    "DufetelleMath.MathematicalFinance": "finance",
+    "Foundations": "foundation-entry",
+    "Foundations.FiniteSums": "algebra",
+    "Foundations.Analysis": "analysis",
+    "Foundations.MeasureTheory": "measure-theory",
+    "Foundations.Probability": "probability",
+    "LSV": "historical-lsv",
+    "FixedPointTheorems": "vendored-fixed-point",
+    "Examples": "examples",
+    "VerificationImports": "verification"
+  },
+  "allowed_imports": {
+    "algebra": ["algebra"],
+    "analysis": ["algebra", "analysis", "measure-theory"],
+    "measure-theory": ["algebra", "analysis", "measure-theory"],
+    "probability": ["algebra", "analysis", "measure-theory", "probability"],
+    "stochastic-calculus": ["algebra", "analysis", "measure-theory", "probability", "stochastic-calculus"],
+    "equations": ["algebra", "analysis", "measure-theory", "probability", "stochastic-calculus", "equations", "numerical-analysis", "vendored-fixed-point"],
+    "numerical-analysis": ["algebra", "analysis", "measure-theory", "probability", "stochastic-calculus", "equations", "numerical-analysis"],
+    "foundation-entry": ["algebra", "analysis", "measure-theory", "probability"],
+    "vendored-fixed-point": ["vendored-fixed-point"],
+    "finance": ["algebra", "analysis", "measure-theory", "probability", "stochastic-calculus", "equations", "numerical-analysis", "foundation-entry", "vendored-fixed-point", "historical-lsv", "finance"],
+    "historical-lsv": ["algebra", "analysis", "measure-theory", "probability", "stochastic-calculus", "equations", "numerical-analysis", "foundation-entry", "vendored-fixed-point", "historical-lsv"],
+    "library-entry": ["algebra", "analysis", "measure-theory", "probability", "stochastic-calculus", "equations", "numerical-analysis", "foundation-entry", "vendored-fixed-point", "finance"],
+    "examples": ["algebra", "analysis", "measure-theory", "probability", "stochastic-calculus", "equations", "numerical-analysis", "foundation-entry", "vendored-fixed-point", "historical-lsv", "finance", "library-entry", "examples"],
+    "verification": ["algebra", "analysis", "measure-theory", "probability", "stochastic-calculus", "equations", "numerical-analysis", "foundation-entry", "vendored-fixed-point", "historical-lsv", "finance", "library-entry", "examples", "verification"]
+  }
+}

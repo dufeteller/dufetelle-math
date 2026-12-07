@@ -81,7 +81,7 @@ theorem tendsto_toLp_of_square_error {Ω : Type*} [MeasurableSpace Ω]
     (hX : ∀ n,MemLp (X n) 2 μ) (hY : MemLp Y 2 μ)
     (he : Tendsto (fun n => ∫ ω,(X n ω-Y ω)^2 ∂μ) atTop (𝓝 0)) :
     Tendsto (fun n => (hX n).toLp (X n)) atTop (𝓝 (hY.toLp Y)) := by
-  apply (tendsto_toLp_two_iff_integral_norm_sub_sq hX hY).2
+  apply (DufetelleMath.MeasureTheory.tendsto_toLp_two_iff_integral_norm_sub_sq hX hY).2
   simpa only [Real.norm_eq_abs, sq_abs] using he
 
 end

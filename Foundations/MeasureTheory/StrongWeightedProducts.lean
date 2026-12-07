@@ -26,7 +26,7 @@ theorem weighted_products_subsequence_from_L1
       ∃ ns : ℕ → ℕ, StrictMono ns ∧
         Tendsto (fun n => ∫ x, |hn (ns n) x*pn (ns n) x-h x*p x| ∂μ) atTop (𝓝 0) := by
   obtain ⟨ns,hns,hpa⟩ := exists_subsequence_ae_of_L1 pn p hpn hp hpt
-  obtain ⟨hi,ht⟩ := weighted_products_L1 (fun n => pn (ns n)) (fun n => hn (ns n)) p h s C
+  obtain ⟨hi,ht⟩ := DufetelleMath.MeasureTheory.weighted_products_L1 (fun n => pn (ns n)) (fun n => hn (ns n)) p h s C
     hs (fun n => hpn (ns n)) hp (fun n => hhn (ns n)) hh (fun n => hpp (ns n)) hpa
     (hhae.mono (fun x hx => hx.comp hns.tendsto_atTop))
     (fun n => hpm (ns n)) (fun n => hbound (ns n)) (hpt.comp hns.tendsto_atTop)

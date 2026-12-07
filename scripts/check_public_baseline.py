@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import sys
 
+from library_inventory import read_declaration_renames
+
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "verification/audit"
 LOCAL = ROOT / "verification/local"
@@ -37,6 +39,9 @@ def main():
     ]
     expected = read_declarations(AUDIT / "public-declaration-baseline.tsv")
     current = read_declarations(LOCAL / "public-declaration-baseline.tsv")
+    renames = read_declaration_renames()
+    with (LOCAL / "public-unscoped-types.tsv").open(encoding="utf-8", newline="") as file:
+        normalized = {row["name"]: row["type_fingerprint"] for row in csv.DictReader(file, delimiter="\t")}
     issues = []
     for entry in historical:
         module = entry["module"]
@@ -45,10 +50,18 @@ def main():
         if not (ROOT / entry["file"]).is_file():
             issues.append(f"Historical source path missing: {entry['file']}")
     for name, old in expected.items():
-        if name not in current:
-            issues.append(f"Public declaration missing: {name}")
+        current_name = renames[name]["current"] if name in renames else name
+        if current_name not in current:
+            issues.append(f"Public declaration missing: {name} (expected {current_name})")
             continue
-        changed = [field for field, value in old.items() if current[name][field] != value]
+        if name in renames:
+            # Namespace changes affect Lean's generated binder scopes. Preserve
+            # every binder name and annotation using the pinned unscoped type.
+            actual = {**current[current_name], "type_fingerprint": normalized[current_name]}
+            wanted = {**old, "type_fingerprint": renames[name]["type_fingerprint"]}
+        else:
+            actual, wanted = current[current_name], old
+        changed = [field for field, value in wanted.items() if actual[field] != value]
         if changed:
             issues.append(f"Public declaration changed: {name} ({', '.join(changed)})")
     if issues:

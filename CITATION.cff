@@ -5,20 +5,17 @@ type: software
 authors:
   - family-names: Dufetelle
     given-names: Romain
-version: 1.0.0
-doi: 10.5281/zenodo.24694796
-date-released: 2026-11-30
+version: 2.0.0
 license: CC-BY-4.0
 url: https://github.com/dufeteller/dufetelle-math
 repository-code: https://github.com/dufeteller/dufetelle-math
 abstract: >-
-  Lean 4 formalization of calibrated weak existence for the real-valued factor
-  G0 branch of local stochastic volatility models, with reusable results in
-  stochastic analysis, weak differentiation, entropy, compactness and scalar
-  Fokker-Planck theory. The main point-state terminal constructs the original
-  weak SDE from coefficient assumptions. Other branches of the companion book
-  remain outside this terminal's scope. Original project material is CC BY 4.0;
-  identified third-party components retain their own licences.
+  Lean 4 library for analysis, measure theory, probability, stochastic
+  calculus, differential equations and numerical approximation. Applications
+  include calibrated weak existence and strong realization, fixed-moment
+  uniqueness and nonlinear uniqueness in specified periodic classes.
+  Original material is CC BY 4.0, with separate licences for identified
+  third-party components.
 keywords:
   - Lean 4
   - formal verification

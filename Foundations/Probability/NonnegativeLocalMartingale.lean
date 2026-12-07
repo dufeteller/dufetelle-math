@@ -94,7 +94,7 @@ theorem ae_nonnegative_local_martingale_of_constant_expectation
     (hX : Locally (fun Z=>Martingale Z ℱ μ) ℱ X μ)
     (hc : ∀s t,s≤t→(∫ω,X t ω ∂μ)=(∫ω,X s ω ∂μ)) :
     Martingale X ℱ μ :=
-  supermartingale_martingale_of_constant_expectation μ ℱ X
+  DufetelleMath.Probability.supermartingale_martingale_of_constant_expectation μ ℱ X
     (ae_nonnegative_local_martingale_supermartingale μ ℱ X hXa hXi hX0 hX) hc
 
 end

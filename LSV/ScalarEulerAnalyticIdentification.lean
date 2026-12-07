@@ -53,7 +53,7 @@ theorem scalarEuler_exists_identified_analytic_curve
     intro f hf hk t ht
     simpa only [hP0] using hPeq ⟨t,ht⟩ f hf hk
   have hEq : ∀ t∈Icc 0 d.T,scalarPathMarginal d.T hT.le P t=q t :=
-    scalar_fokkerPlanck_probability_curve_unique
+    DufetelleMath.PartialDifferentialEquations.scalar_fokker_planck_probability_curve_unique
       (scalarPathMarginal d.T hT.le P) q hPcont hq d.a d.a_measurable
       d.T d.amin d.amax hT d.amin_pos d.a_bounds hPE hqe (hP0.trans hq0.symm)
   refine ⟨P,σ,hσ,hPlim,hP0,⟨hPcont,p,hp,hp0,C,hC,?_,hPE⟩,?_,W,hWB,hWM,hW2,hWQ,hIto⟩

@@ -40,3 +40,9 @@ jobs:
 
       - name: Build and verify the library
         run: ./scripts/verify.sh
+
+      - name: Install from public GitHub in an independent Lean project
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 scripts/check_independent_client.py --git-revision "$SOURCE_SHA"

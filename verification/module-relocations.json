@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "modules": [
+    {
+      "historical": "LSV.AEProductEquality",
+      "canonical": "Foundations.MeasureTheory.ProductAlmostEverywhere"
+    },
+    {
+      "historical": "LSV.CharacteristicIteration",
+      "canonical": "Foundations.Analysis.ContractiveRecurrence"
+    },
+    {
+      "historical": "LSV.CharacteristicTaylorBound",
+      "canonical": "Foundations.Analysis.CharacteristicTaylorBound"
+    },
+    {
+      "historical": "LSV.ConvergingPairings",
+      "canonical": "Foundations.Analysis.ConvergingPairings"
+    },
+    {
+      "historical": "LSV.DensityMapIdentification",
+      "canonical": "Foundations.MeasureTheory.DensityIdentification"
+    },
+    {
+      "historical": "LSV.DiscreteGronwall",
+      "canonical": "Foundations.Analysis.DiscreteGronwall"
+    },
+    {
+      "historical": "LSV.FiniteHorizonBrownian",
+      "canonical": "DufetelleMath.Probability.FiniteHorizonBrownian"
+    },
+    {
+      "historical": "LSV.FiniteHorizonBrownianMartingales",
+      "canonical": "DufetelleMath.StochasticCalculus.BrownianMartingales"
+    },
+    {
+      "historical": "LSV.FiniteWeightedL1Bound",
+      "canonical": "Foundations.MeasureTheory.FiniteWeightedL1Bound"
+    },
+    {
+      "historical": "LSV.FiniteWeightedL1Error",
+      "canonical": "Foundations.MeasureTheory.FiniteWeightedL1Error"
+    },
+    {
+      "historical": "LSV.GaussianCharacteristicIndependence",
+      "canonical": "DufetelleMath.Probability.GaussianCharacteristic"
+    },
+    {
+      "historical": "LSV.IntervalAverageDifferentiation",
+      "canonical": "Foundations.MeasureTheory.IntervalAverageDifferentiation"
+    },
+    {
+      "historical": "LSV.MartingaleCharacteristicMoments",
+      "canonical": "DufetelleMath.StochasticCalculus.CharacteristicMoments"
+    },
+    {
+      "historical": "LSV.MartingaleCharacteristicPartition",
+      "canonical": "DufetelleMath.StochasticCalculus.CharacteristicPartition"
+    },
+    {
+      "historical": "LSV.MartingaleCharacteristicStep",
+      "canonical": "DufetelleMath.StochasticCalculus.CharacteristicStep"
+    },
+    {
+      "historical": "LSV.MartingaleGaussianCharacteristic",
+      "canonical": "DufetelleMath.StochasticCalculus.GaussianMartingaleCharacteristic"
+    },
+    {
+      "historical": "LSV.PlanarEllipticCholesky",
+      "canonical": "DufetelleMath.NumericalAnalysis.PlanarCholesky"
+    },
+    {
+      "historical": "LSV.PlanarPartialDerivativeContinuity",
+      "canonical": "Foundations.Analysis.PartialDerivativeContinuity"
+    },
+    {
+      "historical": "LSV.RelativeCompletedFiltration",
+      "canonical": "DufetelleMath.Probability.BrownianFiltrationCompletion"
+    },
+    {
+      "historical": "LSV.ScalarCompactC3Composition",
+      "canonical": "Foundations.Analysis.CompactDerivativeBounds"
+    },
+    {
+      "historical": "LSV.ScalarMomentErrorBounds",
+      "canonical": "Foundations.MeasureTheory.MomentErrorBounds"
+    },
+    {
+      "historical": "LSV.SpaceTimeL2Translations",
+      "canonical": "Foundations.MeasureTheory.SpaceTimeL2Translations"
+    },
+    {
+      "historical": "LSV.StrongExistence.ConditionalInverseMoment",
+      "canonical": "Foundations.Probability.ConditionalInverseMoment"
+    },
+    {
+      "historical": "LSV.StrongExistence.ConditionalPinsker",
+      "canonical": "Foundations.Probability.ConditionalPinsker"
+    },
+    {
+      "historical": "LSV.StrongExistence.ContinuousSpatialDerivatives",
+      "canonical": "Foundations.Analysis.ContinuousSpatialDerivatives"
+    },
+    {
+      "historical": "LSV.StrongExistence.EnergyFourierProjection",
+      "canonical": "Foundations.Analysis.HilbertProjection"
+    },
+    {
+      "historical": "LSV.StrongExistence.EnergyHilbertTrace",
+      "canonical": "Foundations.Analysis.HilbertModeContinuity"
+    },
+    {
+      "historical": "LSV.StrongExistence.EntropyRootConvergence",
+      "canonical": "Foundations.MeasureTheory.DensityRootConvergence"
+    },
+    {
+      "historical": "LSV.StrongExistence.EntropyWeakCompactness",
+      "canonical": "Foundations.Analysis.WeakHilbertCompactness"
+    },
+    {
+      "historical": "LSV.StrongExistence.FactorFirstCovariance",
+      "canonical": "DufetelleMath.StochasticCalculus.CovarianceFactorization"
+    },
+    {
+      "historical": "LSV.StrongExistence.Lemma1512",
+      "canonical": "LSV.Periodic.Entropy.FourierAdmissibility"
+    },
+    {
+      "historical": "LSV.StrongExistence.Lemma153",
+      "canonical": "LSV.Calibration.ConditionalSobolev.Regularity"
+    },
+    {
+      "historical": "LSV.StrongExistence.Lemma156",
+      "canonical": "DufetelleMath.PartialDifferentialEquations.MarginalFluxCoercivity"
+    },
+    {
+      "historical": "LSV.StrongExistence.OrnsteinUhlenbeckFactor",
+      "canonical": "DufetelleMath.StochasticDifferentialEquations.LinearAdditive"
+    },
+    {
+      "historical": "LSV.StrongExistence.PeriodicPathLift",
+      "canonical": "DufetelleMath.Probability.PeriodicPathLift"
+    },
+    {
+      "historical": "LSV.StrongExistence.Proposition151",
+      "canonical": "LSV.StrongExistence.FixedMomentRealization"
+    },
+    {
+      "historical": "LSV.StrongExistence.Proposition1510",
+      "canonical": "LSV.Periodic.Entropy.ClassicalUniqueness"
+    },
+    {
+      "historical": "LSV.StrongExistence.Proposition1513",
+      "canonical": "LSV.Periodic.Entropy.WeakStrongEstimate"
+    },
+    {
+      "historical": "LSV.StrongExistence.Proposition1513Fourier",
+      "canonical": "LSV.Periodic.Entropy.FourierComparison"
+    },
+    {
+      "historical": "LSV.StrongExistence.Proposition1513General",
+      "canonical": "LSV.Periodic.Entropy.WeakStrongUniqueness"
+    },
+    {
+      "historical": "LSV.StrongExistence.Proposition154",
+      "canonical": "LSV.StrongExistence.CalibratedExponentialRealization"
+    },
+    {
+      "historical": "LSV.StrongExistence.Proposition154Exact",
+      "canonical": "LSV.StrongExistence.CalibratedLogRealization"
+    },
+    {
+      "historical": "LSV.StrongExistence.Proposition157",
+      "canonical": "LSV.Periodic.CommonMarginal.Uniqueness"
+    },
+    {
+      "historical": "LSV.StrongExistence.Proposition157Assembly",
+      "canonical": "LSV.Periodic.CommonMarginal.Assembly"
+    },
+    {
+      "historical": "LSV.StrongExistence.Proposition157Bridge",
+      "canonical": "LSV.Periodic.CommonMarginal.WeakEnergyBridge"
+    },
+    {
+      "historical": "LSV.StrongExistence.Proposition157Divergence",
+      "canonical": "LSV.Periodic.CommonMarginal.Divergence"
+    },
+    {
+      "historical": "LSV.StrongExistence.Proposition157Energy",
+      "canonical": "LSV.Periodic.CommonMarginal.Energy"
+    },
+    {
+      "historical": "LSV.StrongExistence.Proposition157Flux",
+      "canonical": "LSV.Periodic.CommonMarginal.Flux"
+    },
+    {
+      "historical": "LSV.StrongExistence.Proposition157FourierEnergy",
+      "canonical": "LSV.Periodic.CommonMarginal.FourierEnergy"
+    },
+    {
+      "historical": "LSV.StrongExistence.Proposition157Marginal",
+      "canonical": "LSV.Periodic.CommonMarginal.Marginal"
+    },
+    {
+      "historical": "LSV.StrongExistence.Proposition157PeriodicFlux",
+      "canonical": "LSV.Periodic.CommonMarginal.PeriodicFlux"
+    },
+    {
+      "historical": "LSV.StrongExistence.Proposition157Rectangle",
+      "canonical": "LSV.Periodic.CommonMarginal.OneTimeLaws"
+    },
+    {
+      "historical": "LSV.StrongExistence.Proposition157Scalar",
+      "canonical": "LSV.Periodic.CommonMarginal.ScalarProjection"
+    },
+    {
+      "historical": "LSV.StrongExistence.SmoothTimeScaledSeries",
+      "canonical": "Foundations.Analysis.SmoothTimeScaledSeries"
+    },
+    {
+      "historical": "LSV.StrongExistence.StochasticTimeRestart",
+      "canonical": "DufetelleMath.StochasticCalculus.DeterministicRestart"
+    },
+    {
+      "historical": "LSV.UniformIntervalSubdivision",
+      "canonical": "Foundations.Analysis.UniformIntervalSubdivision"
+    }
+  ]
+}

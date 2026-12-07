@@ -3,7 +3,7 @@ import LSV
 /- Inventory audit of representative statements; no novelty claim. -/
 
 -- 1. Unbounded weighted products
-#print axioms LSV.weighted_products_L1
+#print axioms DufetelleMath.MeasureTheory.weighted_products_L1
 
 -- 2. Entropy convergence by Vitali
 #print axioms LSV.entropy_vitali_Lp
@@ -13,7 +13,7 @@ import LSV
 #print axioms LSV.global_entropy_L1
 
 -- 4. Strong convergence of all density roots
-#print axioms LSV.density_root_strong_convergence
+#print axioms DufetelleMath.MeasureTheory.density_root_strong_convergence
 #print axioms LSV.same_density_all_root_limits
 
 -- 5. Weak chain rule for density roots
@@ -85,7 +85,7 @@ import LSV
 
 -- 25. A measurable positive completion of the conditional moment
 #print axioms LSV.Calibration.completedConditionalMoment_measurable
-#print axioms LSV.Calibration.completedConditionalMoment_calibration
+#print axioms DufetelleMath.Probability.completed_conditional_moment_calibration
 
 -- 26. Strong existence for the scalar target diffusion
 #print axioms LSV.OriginalLSVCoefficientValues.scalarSDE_exists_strong_solution
@@ -97,7 +97,7 @@ import LSV
 #print axioms LSV.OriginalLSVCoefficientValues.scalarApproximation_strong_L2_convergence
 
 -- 29. Uniqueness of scalar probability-valued Fokker–Planck curves
-#print axioms LSV.scalar_fokkerPlanck_probability_curve_unique
+#print axioms DufetelleMath.PartialDifferentialEquations.scalar_fokker_planck_probability_curve_unique
 
 -- 30. Uniform moments of the scalar score
 #print axioms LSV.SmoothPeriodicScalarCurve.score_all_moments_uniform
@@ -168,7 +168,7 @@ import LSV
 #print axioms LSV.OriginalLSVCoefficientValues.planar_smooth_generator_local_martingale_of_compact_tests
 
 -- 51. Path-space tightness from fourth moments
-#print axioms LSV.continuousPath_isTight_of_fourth_moment
+#print axioms DufetelleMath.Probability.continuous_path_tightness_of_fourth_moment
 
 -- 52. Tightness by uniform approximation in probability
 #print axioms LSV.isTight_of_uniform_approximation_in_probability

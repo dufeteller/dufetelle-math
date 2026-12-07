@@ -71,11 +71,71 @@ private def historicalModule (origin : Name) : Name :=
   | `Foundations.Probability.DoobL2Finite => `LSV.DoobL2Finite
   | `Foundations.Probability.DoobL2Continuous => `LSV.DoobL2Continuous
   | `LSV.Probability.LevyCharacterization => `LSV.LocalizedLevyCharacterization
+  | `Foundations.Probability.FiniteIncrementReconstruction => `LSV.FiniteIncrementReconstruction
+  | `Foundations.Probability.MartingaleQuadraticIncrement => `LSV.MartingaleQuadraticIncrement
+  | `Foundations.Probability.QuadraticPartitionOrthogonality => `LSV.QuadraticPartitionOrthogonality
   | `Foundations.Probability.RelativeCompletion => `LSV.RelativeCompletedFiltration
   | `Foundations.Analysis.WeightedDerivativeStrongLimit => `LSV.WeightedDerivativeStrongLimit
   | `Foundations.Analysis.WeightedDistribution => `LSV.WeightedDistribution
   | `Foundations.Analysis.WeightedWeakDerivative => `LSV.WeightedWeakDerivative
   | `Foundations.MeasureTheory.QuadraticTesting => `LSV.WeakEntropyLimit
+  | `Foundations.MeasureTheory.ProductAlmostEverywhere => `LSV.AEProductEquality
+  | `Foundations.MeasureTheory.DensityIdentification => `LSV.DensityMapIdentification
+  | `Foundations.MeasureTheory.FiniteWeightedL1Bound => `LSV.FiniteWeightedL1Bound
+  | `Foundations.MeasureTheory.FiniteWeightedL1Error => `LSV.FiniteWeightedL1Error
+  | `Foundations.MeasureTheory.IntervalAverageDifferentiation => `LSV.IntervalAverageDifferentiation
+  | `Foundations.MeasureTheory.SpaceTimeL2Translations => `LSV.SpaceTimeL2Translations
+  | `Foundations.MeasureTheory.DensityRootConvergence => `LSV.StrongExistence.EntropyRootConvergence
+  | `Foundations.Probability.ConditionalInverseMoment => `LSV.StrongExistence.ConditionalInverseMoment
+  | `Foundations.Probability.ConditionalPinsker => `LSV.StrongExistence.ConditionalPinsker
+  | `Foundations.Analysis.ConvergingPairings => `LSV.ConvergingPairings
+  | `Foundations.Analysis.DiscreteGronwall => `LSV.DiscreteGronwall
+  | `Foundations.Analysis.CharacteristicTaylorBound => `LSV.CharacteristicTaylorBound
+  | `Foundations.Analysis.PartialDerivativeContinuity => `LSV.PlanarPartialDerivativeContinuity
+  | `Foundations.Analysis.CompactDerivativeBounds => `LSV.ScalarCompactC3Composition
+  | `Foundations.Analysis.ContinuousSpatialDerivatives => `LSV.StrongExistence.ContinuousSpatialDerivatives
+  | `Foundations.Analysis.HilbertProjection => `LSV.StrongExistence.EnergyFourierProjection
+  | `Foundations.Analysis.HilbertModeContinuity => `LSV.StrongExistence.EnergyHilbertTrace
+  | `Foundations.Analysis.WeakHilbertCompactness => `LSV.StrongExistence.EntropyWeakCompactness
+  | `Foundations.Analysis.SmoothTimeScaledSeries => `LSV.StrongExistence.SmoothTimeScaledSeries
+  | `DufetelleMath.Probability.PeriodicPathLift => `LSV.StrongExistence.PeriodicPathLift
+  | `DufetelleMath.StochasticCalculus.CovarianceFactorization => `LSV.StrongExistence.FactorFirstCovariance
+  | `DufetelleMath.StochasticDifferentialEquations.LinearAdditive => `LSV.StrongExistence.OrnsteinUhlenbeckFactor
+  | `DufetelleMath.NumericalAnalysis.PlanarCholesky => `LSV.PlanarEllipticCholesky
+  | `LSV.Calibration.ConditionalSobolev.Regularity => `LSV.StrongExistence.Lemma153
+  | `DufetelleMath.PartialDifferentialEquations.MarginalFluxCoercivity => `LSV.StrongExistence.Lemma156
+  | `LSV.Periodic.Entropy.FourierAdmissibility => `LSV.StrongExistence.Lemma1512
+  | `LSV.StrongExistence.FixedMomentRealization => `LSV.StrongExistence.Proposition151
+  | `LSV.StrongExistence.CalibratedExponentialRealization => `LSV.StrongExistence.Proposition154
+  | `LSV.StrongExistence.CalibratedLogRealization => `LSV.StrongExistence.Proposition154Exact
+  | `LSV.Periodic.CommonMarginal.PeriodicFlux => `LSV.StrongExistence.Proposition157PeriodicFlux
+  | `LSV.Periodic.CommonMarginal.Energy => `LSV.StrongExistence.Proposition157Energy
+  | `LSV.Periodic.CommonMarginal.FourierEnergy => `LSV.StrongExistence.Proposition157FourierEnergy
+  | `LSV.Periodic.CommonMarginal.Flux => `LSV.StrongExistence.Proposition157Flux
+  | `LSV.Periodic.CommonMarginal.ScalarProjection => `LSV.StrongExistence.Proposition157Scalar
+  | `LSV.Periodic.CommonMarginal.OneTimeLaws => `LSV.StrongExistence.Proposition157Rectangle
+  | `LSV.Periodic.CommonMarginal.Divergence => `LSV.StrongExistence.Proposition157Divergence
+  | `LSV.Periodic.CommonMarginal.WeakEnergyBridge => `LSV.StrongExistence.Proposition157Bridge
+  | `LSV.Periodic.CommonMarginal.Assembly => `LSV.StrongExistence.Proposition157Assembly
+  | `LSV.Periodic.CommonMarginal.Marginal => `LSV.StrongExistence.Proposition157Marginal
+  | `LSV.Periodic.CommonMarginal.Uniqueness => `LSV.StrongExistence.Proposition157
+  | `LSV.Periodic.Entropy.ClassicalUniqueness => `LSV.StrongExistence.Proposition1510
+  | `LSV.Periodic.Entropy.FourierComparison => `LSV.StrongExistence.Proposition1513Fourier
+  | `LSV.Periodic.Entropy.WeakStrongEstimate => `LSV.StrongExistence.Proposition1513
+  | `LSV.Periodic.Entropy.WeakStrongUniqueness => `LSV.StrongExistence.Proposition1513General
+  | `DufetelleMath.Probability.GaussianCharacteristic => `LSV.GaussianCharacteristicIndependence
+  | `DufetelleMath.StochasticCalculus.BrownianCharacterization => `LSV.FiniteHorizonBrownian
+  | `DufetelleMath.Probability.FiniteHorizonBrownian => `LSV.FiniteHorizonBrownian
+  | `DufetelleMath.Probability.BrownianFiltrationCompletion => `LSV.RelativeCompletedFiltration
+  | `DufetelleMath.StochasticCalculus.BrownianMartingales => `LSV.FiniteHorizonBrownianMartingales
+  | `DufetelleMath.StochasticCalculus.DeterministicRestart => `LSV.StrongExistence.StochasticTimeRestart
+  | `Foundations.Analysis.ContractiveRecurrence => `LSV.CharacteristicIteration
+  | `Foundations.Analysis.UniformIntervalSubdivision => `LSV.UniformIntervalSubdivision
+  | `Foundations.MeasureTheory.MomentErrorBounds => `LSV.ScalarMomentErrorBounds
+  | `DufetelleMath.StochasticCalculus.CharacteristicMoments => `LSV.MartingaleCharacteristicMoments
+  | `DufetelleMath.StochasticCalculus.CharacteristicStep => `LSV.MartingaleCharacteristicStep
+  | `DufetelleMath.StochasticCalculus.CharacteristicPartition => `LSV.MartingaleCharacteristicPartition
+  | `DufetelleMath.StochasticCalculus.GaussianMartingaleCharacteristic => `LSV.MartingaleGaussianCharacteristic
   | _ => origin
 
 -- Imported macro scopes contain module names separated by numeric scopes.
@@ -133,11 +193,12 @@ run_cmd do
       | some index =>
           let moduleName := env.allImportedModuleNames[index.toNat]!
           (`LSV).isPrefixOf moduleName || (`Foundations).isPrefixOf moduleName ||
-            (`FixedPointTheorems).isPrefixOf moduleName
+            (`FixedPointTheorems).isPrefixOf moduleName || (`DufetelleMath).isPrefixOf moduleName
       | none => false
   let declarations := declarations.mergeSort fun a b => Name.quickLt a.1 b.1
   let allowed := [`Classical.choice, `propext, `Quot.sound]
   let mut rows := ["name\tkind\tuniverse_parameters\ttype_fingerprint\ttransitive_axioms"]
+  let mut unscoped := ["name\ttype_fingerprint"]
   for (name, info) in declarations do
     let axioms ← collectAxioms name
     for dependency in axioms do
@@ -145,18 +206,24 @@ run_cmd do
         logError m!"{name} uses an unexpected axiom: {dependency}"
     let some index := env.getModuleIdxFor? name | throwError "Missing module for {name}"
     let origin := env.allImportedModuleNames[index.toNat]!
-    -- Lean generates this congruence lemma in the first module that uses it.
-    -- Its binder scopes come from the declaration of weightedTestMap.
+    -- Congruence lemmas can first be generated in an importing module.
+    -- For these relocated declarations, the binder scopes come from their definitions.
     let binderOrigin :=
       if name == `LSV.weightedTestMap.congr_simp then
         `Foundations.Analysis.WeightedWeakDerivative
+      else if name == `LSV.FiniteHorizonBrownian.congr_simp then
+        `DufetelleMath.Probability.FiniteHorizonBrownian
       else origin
     let fingerprint := interfaceHash
       (historicalBinder binderOrigin (historicalModule binderOrigin)) info.type
     rows := s!"{name}\t{declarationKind info}\t{info.levelParams}\t{fingerprint}\t{axioms.toList}" :: rows
+    let unscopedFingerprint := interfaceHash Name.eraseMacroScopes info.type
+    unscoped := s!"{name}\t{unscopedFingerprint}" :: unscoped
   let output := "verification/local/public-declaration-baseline.tsv"
   IO.FS.createDirAll "verification/local"
   let modules := env.allImportedModuleNames.toList.map Name.toString
   IO.FS.writeFile "verification/local/loaded-modules.txt" (String.intercalate "\n" modules ++ "\n")
   IO.FS.writeFile output <| String.intercalate "\n" rows.reverse ++ "\n"
+  IO.FS.writeFile "verification/local/public-unscoped-types.tsv" <|
+    String.intercalate "\n" unscoped.reverse ++ "\n"
   logInfo m!"Recorded {declarations.length} public declaration types and axiom sets in {output}"

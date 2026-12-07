@@ -31,7 +31,7 @@ theorem toLp_two_norm_sq {f : Ω → E} (hf : MemLp f 2 μ) :
   exact Real.sq_sqrt (integral_nonneg (fun _ => sq_nonneg _))
 
 /-- Convergence in `L²` along a filter is equivalent to vanishing mean-square error. -/
-theorem tendsto_toLp_two_iff_integral_norm_sub_sq {ι : Type*} {l : Filter ι}
+theorem _root_.DufetelleMath.MeasureTheory.tendsto_toLp_two_iff_integral_norm_sub_sq {ι : Type*} {l : Filter ι}
     {X : ι → Ω → E} {Y : Ω → E} (hX : ∀ i, MemLp (X i) 2 μ) (hY : MemLp Y 2 μ) :
     Tendsto (fun i => (hX i).toLp (X i)) l (𝓝 (hY.toLp Y)) ↔
       Tendsto (fun i => ∫ ω, ‖X i ω - Y ω‖ ^ 2 ∂μ) l (𝓝 0) := by
@@ -52,7 +52,7 @@ theorem tendsto_integral_norm_sq_of_integral_norm_sub_sq {ι : Type*} {l : Filte
     {X : ι → Ω → E} {Y : Ω → E} (hX : ∀ i, MemLp (X i) 2 μ) (hY : MemLp Y 2 μ)
     (h : Tendsto (fun i => ∫ ω, ‖X i ω - Y ω‖ ^ 2 ∂μ) l (𝓝 0)) :
     Tendsto (fun i => ∫ ω, ‖X i ω‖ ^ 2 ∂μ) l (𝓝 (∫ ω, ‖Y ω‖ ^ 2 ∂μ)) := by
-  have hLp := (tendsto_toLp_two_iff_integral_norm_sub_sq hX hY).2 h
+  have hLp := (DufetelleMath.MeasureTheory.tendsto_toLp_two_iff_integral_norm_sub_sq hX hY).2 h
   simpa only [toLp_two_norm_sq] using hLp.norm.pow 2
 
 end LSV

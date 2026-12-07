@@ -21,7 +21,7 @@ theorem conditionalExpectation_of_pair_law
       κ[V|MeasurableSpace.comap (Prod.fst : X×Y→X) inferInstance]) :
     (fun ω=>M (Z ω).1)=ᵐ[μ]
       μ[fun ω=>V (Z ω)|MeasurableSpace.comap (fun ω=>(Z ω).1) inferInstance] :=
-  conditionalExpectation_of_observable_law μ κ Z hZ hLaw Prod.fst
+  DufetelleMath.MeasureTheory.conditional_expectation_of_observable_law μ κ Z hZ hLaw Prod.fst
     measurable_fst V M hMm.stronglyMeasurable hVi he
 
 end

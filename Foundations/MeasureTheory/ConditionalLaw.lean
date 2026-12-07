@@ -16,7 +16,7 @@ namespace LSV
 /-- Pull a conditional mean back from the law of `Z`, conditioning on the
 pullback of the same observable. Integrability of the specified conditional
 mean follows from its almost-everywhere identification. -/
-theorem conditionalExpectation_of_observable_law
+theorem _root_.DufetelleMath.MeasureTheory.conditional_expectation_of_observable_law
     {Ω E X F : Type*} [MeasurableSpace Ω] [MeasurableSpace E] [MeasurableSpace X]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
     (μ : Measure Ω) [IsFiniteMeasure μ] (κ : Measure E) [IsFiniteMeasure κ]

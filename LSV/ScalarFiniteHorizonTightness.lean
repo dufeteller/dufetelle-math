@@ -45,7 +45,7 @@ theorem continuousPath_finiteHorizon_isTight_of_fourth_moment
     · apply congrArg ENNReal.ofReal
       change C*T^2*(t.1-s.1)^2=C*(T*t.1-T*s.1)^2
       ring
-  have ht := continuousPath_isTight_of_fourth_moment Q μ₀ (C*T^2) (by positivity) hi hmoment
+  have ht := DufetelleMath.Probability.continuous_path_tightness_of_fourth_moment Q μ₀ (C*T^2) (by positivity) hi hmoment
   have hback := ht.map (scalarPathFromUnit_continuous T hT)
   have he : Measure.map (scalarPathFromUnit T hT) ''
       range (fun i=>(Q i:Measure C(ScalarUnitTime,ℝ))) =

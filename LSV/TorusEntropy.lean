@@ -60,22 +60,18 @@ theorem score_mass_zero (d : TorusLSVData) (x : ℝ) :
   field_simp [ne_of_gt (d.q_pos x)]
   <;> ring
 
-/-- Centering estimate, derived from the primitive density, not assumed. -/
-theorem conditional_centering_estimates (d : TorusLSVData) (x : ℝ) :
-    0 ≤ d.K x ∧ d.q x*(d.m x)^2 ≤ d.K x*d.dxEnergy x := by
+/-- The reciprocal-weight flux correction is the conditional score mean.
+This identity also retains the sign of the correction in the full entropy balance. -/
+theorem centered_reciprocal_pairing (d : TorusLSVData) (x : ℝ) :
+    (∫ y in Icc 0 d.Ly, (d.w (x,y)*d.p (x,y))*(d.f (x,y)-d.m x)*
+      ((d.w (x,y))⁻¹-1)) = -d.q x*d.m x := by
   let μ := volume.restrict (Icc 0 d.Ly)
   have cp := d.sp.continuous
   have cw := d.smooth_w.continuous
   have cf := d.smooth_f.continuous
-  have ciw : Continuous (fun z => (d.w z)⁻¹) := cw.inv₀ (fun z => ne_of_gt (d.w_pos z))
   have hcross : (fun y => (d.w (x,y)*d.p (x,y))*(d.f (x,y)-d.m x)*((d.w (x,y))⁻¹-1)) =
       (fun y => d.p (x,y)*d.f (x,y)-d.w (x,y)*d.p (x,y)*d.f (x,y)+
         d.m x*(d.w (x,y)*d.p (x,y)-d.p (x,y))) := by
-    funext y
-    field_simp [ne_of_gt (d.w_pos (x,y))]
-    <;> ring
-  have hbb : (fun y => (d.w (x,y)*d.p (x,y))*((d.w (x,y))⁻¹-1)^2) =
-      (fun y => d.p (x,y)/(d.w (x,y))-2*d.p (x,y)+d.w (x,y)*d.p (x,y)) := by
     funext y
     field_simp [ne_of_gt (d.w_pos (x,y))]
     <;> ring
@@ -84,19 +80,34 @@ theorem conditional_centering_estimates (d : TorusLSVData) (x : ℝ) :
     d.slice_integrable ((cw.mul cp).mul cf) x
   have hwp : Integrable (fun y => d.w (x,y)*d.p (x,y)) μ := d.slice_integrable (cw.mul cp) x
   have hp : Integrable (fun y => d.p (x,y)) μ := d.slice_integrable cp x
-  have hcrossval : (∫ y, (d.w (x,y)*d.p (x,y))*(d.f (x,y)-d.m x)*
-      ((d.w (x,y))⁻¹-1) ∂μ) = -d.q x*d.m x := by
-    have hdiff : Integrable (fun y => d.p (x,y)*d.f (x,y)-d.w (x,y)*d.p (x,y)*d.f (x,y)) μ := hf.sub hwf
-    have hsub : Integrable (fun y => d.w (x,y)*d.p (x,y)-d.p (x,y)) μ := hwp.sub hp
-    rw [hcross,integral_add hdiff (hsub.const_mul (d.m x)),
-      integral_sub hf hwf,integral_const_mul,integral_sub hwp hp]
-    change (∫ y in Icc 0 d.Ly, d.p (x,y)*d.f (x,y))-
-      marginal d.Ly (fun z => d.w z*d.p z*d.f z) x+
-      d.m x*((∫ y in Icc 0 d.Ly, d.w (x,y)*d.p (x,y))-d.q x) = _
-    rw [d.score_mass_zero,d.calibration_mass]
-    dsimp [m]
-    field_simp [ne_of_gt (d.q_pos x)]
+  have hdiff : Integrable (fun y => d.p (x,y)*d.f (x,y)-d.w (x,y)*d.p (x,y)*d.f (x,y)) μ := hf.sub hwf
+  have hsub : Integrable (fun y => d.w (x,y)*d.p (x,y)-d.p (x,y)) μ := hwp.sub hp
+  rw [hcross,integral_add hdiff (hsub.const_mul (d.m x)),
+    integral_sub hf hwf,integral_const_mul,integral_sub hwp hp]
+  change (∫ y in Icc 0 d.Ly, d.p (x,y)*d.f (x,y))-
+    marginal d.Ly (fun z => d.w z*d.p z*d.f z) x+
+    d.m x*((∫ y in Icc 0 d.Ly, d.w (x,y)*d.p (x,y))-d.q x) = _
+  rw [d.score_mass_zero,d.calibration_mass]
+  dsimp [m]
+  field_simp [ne_of_gt (d.q_pos x)]
+  <;> ring
+
+/-- Centering estimate, derived from the primitive density, not assumed. -/
+theorem conditional_centering_estimates (d : TorusLSVData) (x : ℝ) :
+    0 ≤ d.K x ∧ d.q x*(d.m x)^2 ≤ d.K x*d.dxEnergy x := by
+  let μ := volume.restrict (Icc 0 d.Ly)
+  have cp := d.sp.continuous
+  have cw := d.smooth_w.continuous
+  have cf := d.smooth_f.continuous
+  have ciw : Continuous (fun z => (d.w z)⁻¹) := cw.inv₀ (fun z => ne_of_gt (d.w_pos z))
+  have hbb : (fun y => (d.w (x,y)*d.p (x,y))*((d.w (x,y))⁻¹-1)^2) =
+      (fun y => d.p (x,y)/(d.w (x,y))-2*d.p (x,y)+d.w (x,y)*d.p (x,y)) := by
+    funext y
+    field_simp [ne_of_gt (d.w_pos (x,y))]
     <;> ring
+  have hwp : Integrable (fun y => d.w (x,y)*d.p (x,y)) μ := d.slice_integrable (cw.mul cp) x
+  have hp : Integrable (fun y => d.p (x,y)) μ := d.slice_integrable cp x
+  have hcrossval := d.centered_reciprocal_pairing x
   have hbbval : (∫ y, (d.w (x,y)*d.p (x,y))*((d.w (x,y))⁻¹-1)^2 ∂μ) =
       d.q x*d.K x := by
     have hdiv : Integrable (fun y => d.p (x,y)/d.w (x,y)) μ :=

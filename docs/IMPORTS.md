@@ -1,5 +1,11 @@
 # Imports and compatibility
 
+For exploration, use the `DufetelleMath` aggregate. For a proof or a lean client
+dependency, prefer the direct module listed in the [scientific catalogue](../science/CATALOGUE.md).
+For the full set of disciplinary entries see the [mathematical map](../AI/MATHEMATICAL_MAP.md).
+The [migration guide](MIGRATION_2.0.md) records the historical and focused imports.
+
+
 Import the defining module when you need a single result. The grouped
 foundations `Foundations.Analysis`, `Foundations.MeasureTheory`, and
 `Foundations.Probability` expose their domains without loading the LSV
@@ -8,6 +14,8 @@ The top-level `LSV` remains available for projects that use its broad interface.
 
 | Use | Recommended Lean import |
 | --- | --- |
+| Finite discrete Gronwall | `Foundations.Analysis.DiscreteGronwall` |
+| Brownian restart at a deterministic time | `DufetelleMath.StochasticCalculus.DeterministicRestart` |
 | Weighted product convergence | `Foundations.MeasureTheory.WeightedProducts` |
 | Calibrated flux when the limit marginal may vanish | `Foundations.MeasureTheory.CalibratedFluxConvergence` |
 | Strong convergence of all density roots | `Foundations.MeasureTheory.DensityRoots` |
@@ -35,17 +43,16 @@ The top-level `LSV` remains available for projects that use its broad interface.
 
 ## Migrating existing clients
 
-Existing imports and public names continue to resolve. An application that
-formerly imported `LSV.WeightedProducts`, `LSV.DensityRootStrongConvergence`,
-or `LSV.TightnessUniformApproximation` can use the corresponding foundation
-module in the table when it only needs the generic theorem. Keep explicit imports
-for other declarations previously inherited through the historical module.
+Historical module imports still resolve. Update references to renamed results
+to their one official name. For example, after importing
+`Foundations.Analysis.DiscreteGronwall`, write
+`DufetelleMath.Analysis.finite_discrete_gronwall_exp`. The module path controls
+what Lean loads, and the namespace determines the declaration name.
+The [rename manifest](../verification/declaration-renames.json) lists the
+former spellings, current names and defining modules.
 
-Foundational declarations retain their established `LSV` namespace. The module
-path determines the imports; the namespace determines how Lean resolves the
-declaration name. For the coupled existence theorem, use the entry point in
-`LSV.MainTheorems` to obtain the versions with the strict density property.
-The original declarations remain available at their historical names and paths.
+For the coupled existence theorem, the entry point in `LSV.MainTheorems`
+provides the versions with the strict density property.
 [Statement comparison and scope](G0_FORMAL_SCOPE.md)
 
 The earlier Heston paths `LSV.Heston.Steps.*` and `LSV.Heston.Preparation.*`

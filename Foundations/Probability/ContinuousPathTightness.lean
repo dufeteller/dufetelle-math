@@ -164,7 +164,7 @@ theorem continuousPath_isTight_of_tight_initial_laws_of_fourth_moment {ι : Type
 
 /-- Fourth-increment bounds imply tightness when the initial law is common.
 No moment of the initial law is needed. -/
-theorem continuousPath_isTight_of_fourth_moment {ι : Type*}
+theorem _root_.DufetelleMath.Probability.continuous_path_tightness_of_fourth_moment {ι : Type*}
     (μ : ι → ProbabilityMeasure C(ScalarUnitTime,ℝ)) (μ₀ : ProbabilityMeasure ℝ)
     (C : ℝ) (hC : 0≤C)
     (hinit : ∀ i,(μ i).map (fun f=>f ⟨0,by norm_num⟩)=μ₀)

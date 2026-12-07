@@ -40,7 +40,7 @@ run_cmd do
   let declarations := env.constants.toList.filterMap fun (name, info) =>
     let origin := moduleFor env name
     if (`LSV).isPrefixOf origin || (`Foundations).isPrefixOf origin ||
-        (`FixedPointTheorems).isPrefixOf origin then
+        (`FixedPointTheorems).isPrefixOf origin || (`DufetelleMath).isPrefixOf origin then
       some (name, origin, info)
     else none
   let declarations := declarations.mergeSort (fun left right => Name.quickLt left.1 right.1)

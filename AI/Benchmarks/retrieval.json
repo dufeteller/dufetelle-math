@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "top_k": 5,
+  "minimum_hits": 9,
+  "tasks": [
+    {"query": "finite discrete Gronwall exponential stability", "domain": "analysis", "expected": "dfm.analysis.discrete-gronwall"},
+    {"query": "mixed Sobolev closure absolutely continuous interval sections", "domain": "analysis", "expected": "dfm.analysis.mixed-sobolev-closure"},
+    {"query": "unbounded weighted products strong L1 convergence", "domain": "measure-theory", "expected": "dfm.measure.weighted-l1-products"},
+    {"query": "simultaneous density roots strong convergence", "domain": "measure-theory", "expected": "dfm.measure.all-density-roots"},
+    {"query": "continuous path tightness fourth moment increments", "domain": "probability", "expected": "dfm.probability.path-tightness-fourth-moment"},
+    {"query": "restart Brownian deterministic time filtration", "domain": "stochastic-calculus", "expected": "dfm.stochastic.brownian-restart"},
+    {"query": "pathwise uniqueness positive CIR square root", "domain": "stochastic-differential-equations", "expected": "dfm.sde.cir-pathwise-uniqueness"},
+    {"query": "smoothed scalar diffusion approximation strong L2", "domain": "numerical-analysis", "expected": "dfm.numerics.scalar-euler-stability"},
+    {"query": "fixed moment uniqueness in law prescribed price curve", "domain": "mathematical-finance", "expected": "dfm.calibration.fixed-moment-law-uniqueness"},
+    {"query": "Heston weak existence positive factor inverse moment", "domain": "mathematical-finance", "expected": "dfm.calibration.heston-weak-existence"},
+    {"query": "coercivity calibrated flux zero mean direction", "domain": "partial-differential-equations", "expected": "dfm.pde.marginal-flux-coercivity"},
+    {"query": "Fourier limit entropy admissibility initial entropy", "domain": "partial-differential-equations", "expected": "dfm.pde.fourier-entropy-admissibility"},
+    {"query": "nonlinear uniqueness periodic regular common marginal compact", "domain": "partial-differential-equations", "expected": "dfm.pde.regular-common-marginal-uniqueness"}
+  ]
+}

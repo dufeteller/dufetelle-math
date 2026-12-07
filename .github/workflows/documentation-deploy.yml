@@ -1,7 +1,12 @@
-name: Deploy qualified 1.0.0 documentation
+name: Deploy qualified DufetelleMath documentation
 
 on:
   workflow_dispatch:
+    inputs:
+      documentation_run:
+        description: Successful Documentation build run for this commit
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -12,17 +17,28 @@ concurrency:
 
 jobs:
   package:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          ref: docs-v1.0.0
-          persist-credentials: false
-      - name: Verify the static files
+      - name: Retrieve the documentation qualified for this exact commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DOCUMENTATION_RUN: ${{ inputs.documentation_run }}
         run: |
-          cd site
-          sha256sum --quiet --strict --check ../site.sha256
-      - name: Upload the qualified site
+          [[ "$DOCUMENTATION_RUN" =~ ^[0-9]+$ ]]
+          qualified_sha="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$DOCUMENTATION_RUN" \
+            --jq 'select(.conclusion == "success" and .path == ".github/workflows/documentation-build.yml") | .head_sha')"
+          test "$qualified_sha" = "$GITHUB_SHA"
+          gh run download "$DOCUMENTATION_RUN" --repo "$GITHUB_REPOSITORY" \
+            --name github-pages --dir "$RUNNER_TEMP/qualified-docs"
+          mkdir site
+          tar -xf "$RUNNER_TEMP/qualified-docs/artifact.tar" -C site
+          test "$(cat site/dufetellemath-revision.txt)" = "$GITHUB_SHA"
+          test -s site/index.html
+      - name: Upload the qualified site for deployment
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
         with:
           path: site

@@ -1,5 +1,13 @@
 # Reading DufetelleMath
 
+Use the [scientific catalogue](../science/CATALOGUE.md) for precise
+statements across disciplines, the [architecture](../ARCHITECTURE.md)
+for dependency decisions and the [AI guide](../AI/README.md) for
+machine-readable lookup. Generate complete local API documentation with
+`python3 scripts/build_documentation.py` from the repository root.
+It writes the local reference below `docbuild/.lake/build/doc`.
+
+
 ## Choose a reading path
 
 - **Read the mathematical statements.** Each guide gives the coefficient and

@@ -17,14 +17,14 @@ def planarGaussianEnvelopeConstant (K I : ℝ) : ℝ :=
 /-- C3 bounds of the whitening quadratic have degree two in the
 observation point. The bounds are obtained by actual product rules; no
 Gaussian derivative or polynomial representation is assumed. -/
-theorem planarGaussianQuadratic_uniform_C3_bound
+theorem planarGaussianQuadratic_uniform_derivative_bound {k : ℕ} (hk : k ≤ 3)
     (mx my a b c : (ℝ × ℝ) → ℝ) (K I : ℝ)
-    (hmx : GaussianProfileC3Bound mx K) (hmy : GaussianProfileC3Bound my K)
-    (hb : GaussianProfileC3Bound b K)
-    (hia : GaussianProfileC3Bound (fun x => (a x)⁻¹) I)
-    (hic : GaussianProfileC3Bound (fun x => (c x)⁻¹) I) :
+    (hmx : GaussianProfileDerivativeBound k mx K) (hmy : GaussianProfileDerivativeBound k my K)
+    (hb : GaussianProfileDerivativeBound k b K)
+    (hia : GaussianProfileDerivativeBound k (fun x => (a x)⁻¹) I)
+    (hic : GaussianProfileDerivativeBound k (fun x => (c x)⁻¹) I) :
     ∀z : ℝ × ℝ,
-      GaussianProfileC3Bound
+      GaussianProfileDerivativeBound k
         (fun x => -planarGaussianQuadratic (mx x) (my x) (a x) (b x) (c x) z/2)
         (planarGaussianQuadraticC3Budget K I*(1+‖z‖)^2) := by
   let U := 8*(1+K)*I
@@ -34,29 +34,29 @@ theorem planarGaussianQuadratic_uniform_C3_bound
   have hU : 0≤U := by dsimp [U]; positivity
   have hV : 0≤V := by dsimp [V]; positivity
   intro z
-  change GaussianProfileC3Bound _ ((4*(U^2+V^2))*(1+‖z‖)^2)
+  change GaussianProfileDerivativeBound k _ ((4*(U^2+V^2))*(1+‖z‖)^2)
   let s := 1+‖z‖
   have hs : 1≤s := by dsimp [s]; linarith [norm_nonneg z]
   have hx : |z.1|≤‖z‖ := le_max_left _ _
   have hy : |z.2|≤‖z‖ := le_max_right _ _
-  have hbaseX : GaussianProfileC3Bound (fun x => z.1-mx x) ((1+K)*s) := by
-    apply ((GaussianProfileC3Bound.const z.1).sub hmx).mono
+  have hbaseX : GaussianProfileDerivativeBound k (fun x => z.1-mx x) ((1+K)*s) := by
+    apply ((GaussianProfileDerivativeBound.const z.1).sub hmx).mono
     dsimp [s]
     nlinarith [mul_nonneg hK (norm_nonneg z)]
-  have hbaseY : GaussianProfileC3Bound (fun x => z.2-my x) ((1+K)*s) := by
-    apply ((GaussianProfileC3Bound.const z.2).sub hmy).mono
+  have hbaseY : GaussianProfileDerivativeBound k (fun x => z.2-my x) ((1+K)*s) := by
+    apply ((GaussianProfileDerivativeBound.const z.2).sub hmy).mono
     dsimp [s]
     nlinarith [mul_nonneg hK (norm_nonneg z)]
-  have hu : GaussianProfileC3Bound (fun x => (z.1-mx x)/a x) (U*s) := by
+  have hu : GaussianProfileDerivativeBound k (fun x => (z.1-mx x)/a x) (U*s) := by
     convert hbaseX.mul hia using 1
     · ext x; exact div_eq_mul_inv _ _
     · dsimp [U]; ring
-  have hv : GaussianProfileC3Bound
+  have hv : GaussianProfileDerivativeBound k
       (fun x => (z.2-my x-b x*((z.1-mx x)/a x))/c x) (V*s) := by
-    convert (hbaseY.sub (hb.mul hu)).mul hic using 1
+    convert (hbaseY.sub (hb.mul hu hk)).mul hic hk using 1
     · ext x; exact div_eq_mul_inv _ _
     · dsimp [V]; ring
-  have hh := ((hu.mul hu).add (hv.mul hv)).const_mul (-(1/2))
+  have hh := ((hu.mul hu hk).add (hv.mul hv hk)).const_mul (-(1/2))
   convert hh using 1
   · ext x
     unfold planarGaussianQuadratic
@@ -69,26 +69,26 @@ theorem planarGaussianQuadratic_uniform_C3_bound
 envelope for all true spatial derivatives through order three. Here the
 inverse-pivot C3 budgets are an intermediate algebraic input; the final
 wrapper derives them from compact positive pivot ranges. -/
-theorem planarTriangularGaussianDensity_derivative_envelope_of_inverse_bounds
+theorem planarTriangularGaussianDensity_derivative_envelope_of_inverse_order {k : ℕ} (hk : k ≤ 3)
     (mx my a b c : (ℝ × ℝ) → ℝ) (K I M : ℝ)
-    (hmx : GaussianProfileC3Bound mx K) (hmy : GaussianProfileC3Bound my K)
-    (hb : GaussianProfileC3Bound b K)
-    (hia : GaussianProfileC3Bound (fun x => (a x)⁻¹) I)
-    (hic : GaussianProfileC3Bound (fun x => (c x)⁻¹) I)
+    (hmx : GaussianProfileDerivativeBound k mx K) (hmy : GaussianProfileDerivativeBound k my K)
+    (hb : GaussianProfileDerivativeBound k b K)
+    (hia : GaussianProfileDerivativeBound k (fun x => (a x)⁻¹) I)
+    (hic : GaussianProfileDerivativeBound k (fun x => (c x)⁻¹) I)
     (ha : ∀x,0<a x) (hc : ∀x,0<c x) (hM : 0≤M)
     (hvalues : ∀x, |mx x|≤M ∧ |my x|≤M ∧ |a x|≤M ∧ |b x|≤M ∧ |c x|≤M) :
-    ∀z x : ℝ × ℝ, ∀n : ℕ, n≤3 →
+    ∀z x : ℝ × ℝ, ∀n : ℕ, n≤k →
       ‖iteratedFDeriv ℝ n
         (fun y => planarTriangularGaussianDensity (mx y) (my y) (a y) (b y) (c y) z) x‖ ≤
         planarGaussianEnvelopeConstant K I*(1+‖z‖)^6*
           Real.exp (-(1/(6*(1+M)^2))*‖z‖^2) := by
   let B := planarGaussianQuadraticC3Budget K I
   have hB : 0≤B := by dsimp [B, planarGaussianQuadraticC3Budget]; positivity
-  have hq := planarGaussianQuadratic_uniform_C3_bound mx my a b c K I hmx hmy hb hia hic
+  have hq := planarGaussianQuadratic_uniform_derivative_bound hk mx my a b c K I hmx hmy hb hia hic
   let P := |(2*Real.pi)⁻¹| * (8*I*I)
   let p : (ℝ × ℝ) → ℝ := fun x => (2*Real.pi)⁻¹*(a x)⁻¹*(c x)⁻¹
-  have hp : GaussianProfileC3Bound p P := by
-    convert (hia.mul hic).const_mul ((2*Real.pi)⁻¹) using 1
+  have hp : GaussianProfileDerivativeBound k p P := by
+    convert (hia.mul hic hk).const_mul ((2*Real.pi)⁻¹) using 1
     ext x
     dsimp [p]
     ring
@@ -106,7 +106,7 @@ theorem planarTriangularGaussianDensity_derivative_envelope_of_inverse_bounds
     funext y
     exact planarTriangularGaussianDensity_eq_quadratic _ _ _ _ _ (ha y) (hc y) z
   rw [he]
-  have h := gaussianProfileC3_mul_exp_bound p _ P (B*s^2) hp (hq z) x n hn
+  have h := gaussianProfile_mul_exp_bound p _ P (B*s^2) hp (hq z) x n hn hk
   have hv := hvalues x
   have htail := planarGaussianQuadratic_exp_envelope _ _ _ _ _ M (ha x) (hc x) hM
     hv.1 hv.2.1 hv.2.2.1 hv.2.2.2.1 hv.2.2.2.2 z
@@ -124,6 +124,36 @@ theorem planarTriangularGaussianDensity_derivative_envelope_of_inverse_bounds
       dsimp [s]
       gcongr
       linarith
+
+theorem planarGaussianQuadratic_uniform_C3_bound
+    (mx my a b c : (ℝ × ℝ) → ℝ) (K I : ℝ)
+    (hmx : GaussianProfileC3Bound mx K) (hmy : GaussianProfileC3Bound my K)
+    (hb : GaussianProfileC3Bound b K)
+    (hia : GaussianProfileC3Bound (fun x => (a x)⁻¹) I)
+    (hic : GaussianProfileC3Bound (fun x => (c x)⁻¹) I) :
+    ∀z : ℝ × ℝ,
+      GaussianProfileC3Bound
+        (fun x => -planarGaussianQuadratic (mx x) (my x) (a x) (b x) (c x) z/2)
+        (planarGaussianQuadraticC3Budget K I*(1+‖z‖)^2) :=
+  fun z => (planarGaussianQuadratic_uniform_derivative_bound le_rfl mx my a b c K I
+    hmx.toDerivativeBound hmy.toDerivativeBound hb.toDerivativeBound hia.toDerivativeBound hic.toDerivativeBound z).toC3
+
+theorem planarTriangularGaussianDensity_derivative_envelope_of_inverse_bounds
+    (mx my a b c : (ℝ × ℝ) → ℝ) (K I M : ℝ)
+    (hmx : GaussianProfileC3Bound mx K) (hmy : GaussianProfileC3Bound my K)
+    (hb : GaussianProfileC3Bound b K)
+    (hia : GaussianProfileC3Bound (fun x => (a x)⁻¹) I)
+    (hic : GaussianProfileC3Bound (fun x => (c x)⁻¹) I)
+    (ha : ∀x,0<a x) (hc : ∀x,0<c x) (hM : 0≤M)
+    (hvalues : ∀x, |mx x|≤M ∧ |my x|≤M ∧ |a x|≤M ∧ |b x|≤M ∧ |c x|≤M) :
+    ∀z x : ℝ × ℝ, ∀n : ℕ, n≤3 →
+      ‖iteratedFDeriv ℝ n
+        (fun y => planarTriangularGaussianDensity (mx y) (my y) (a y) (b y) (c y) z) x‖ ≤
+        planarGaussianEnvelopeConstant K I*(1+‖z‖)^6*
+          Real.exp (-(1/(6*(1+M)^2))*‖z‖^2) :=
+  planarTriangularGaussianDensity_derivative_envelope_of_inverse_order le_rfl mx my a b c K I M
+    hmx.toDerivativeBound hmy.toDerivativeBound hb.toDerivativeBound hia.toDerivativeBound hic.toDerivativeBound
+    ha hc hM hvalues
 
 end
 end LSV

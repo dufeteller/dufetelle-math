@@ -125,9 +125,9 @@ theorem planarContinuousPath_isTight_of_fourth_moment {ι : Type*}
     rw [lintegral_map (by fun_prop) planarUnitPathSnd_continuous.measurable]
     exact hY i s t
   exact planarContinuousPath_isTight_of_coordinate_tight P
-    (continuousPath_isTight_of_fourth_moment (fun i=>(P i).map planarUnitPathFst)
+    (DufetelleMath.Probability.continuous_path_tightness_of_fourth_moment (fun i=>(P i).map planarUnitPathFst)
       (μ₀.map Prod.fst) C hC hXi hXm)
-    (continuousPath_isTight_of_fourth_moment (fun i=>(P i).map planarUnitPathSnd)
+    (DufetelleMath.Probability.continuous_path_tightness_of_fourth_moment (fun i=>(P i).map planarUnitPathSnd)
       (μ₀.map Prod.snd) C hC hYi hYm)
 
 end

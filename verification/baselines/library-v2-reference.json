@@ -1,0 +1,28 @@
+{
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "base_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
+  "contract_sha256": "bd5295a77d400b63aa5531b6ca340e88d8d59dc92d4f7d9f9ec3f6f5407a60fc",
+  "counts": {
+    "documented": 5643,
+    "instances_with_priority": 119,
+    "internal": 5137,
+    "located": 11790,
+    "private": 1127,
+    "public": 12193,
+    "simp": 152,
+    "statement_edges": 565472,
+    "value_edges": 1522944
+  },
+  "declarations": 18457,
+  "historical_strong_realization_declarations": 1435,
+  "lean": "leanprover/lean4:v4.34.0",
+  "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
+  "modules": 2344,
+  "protected_declarations": 12193,
+  "schema": 1,
+  "source_sha256": "8a73573cddb6d04aa9658adef33c9dfd831568205712ad345975447329c7c3aa"
+}

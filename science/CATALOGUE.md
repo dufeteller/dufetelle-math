@@ -1,0 +1,528 @@
+# Scientific catalogue
+
+These entries cover major formal results and reusable tools. Their permanent
+IDs identify results independently of Lean names and module locations.
+The [registry](registry.json) supplies the editorial descriptions.
+Lean supplies the precise types, axiom sets and dependencies.
+
+Levels A and B designate major results and reusable tools. The compiled
+index also covers structural and technical declarations.
+
+[Local lookup and certified signatures](../AI/README.md) ·
+[Proof strategies](../AI/PROOF_STRATEGIES.md) · [Limits](../AI/LIMITATIONS.md)
+
+- [Analysis](#analysis)
+- [Measure theory](#measure-theory)
+- [Probability](#probability)
+- [Stochastic calculus](#stochastic-calculus)
+- [Stochastic differential equations](#stochastic-differential-equations)
+- [Partial differential equations](#partial-differential-equations)
+- [Numerical analysis](#numerical-analysis)
+- [Mathematical finance](#mathematical-finance)
+
+## Analysis
+
+### Finite discrete Gronwall inequality
+
+`dfm.analysis.discrete-gronwall` · Level B · Certified
+
+**Hypotheses.** A real sequence on a finite index range obeys the cumulative bound with nonnegative constants e and c.
+
+**Conclusion.** Each admissible term is bounded by the exponential majorant with initial scale e.
+
+**Formal proof.** Induct on the index using the finite geometric comparison, then bound powers of 1+c by the exponential.
+
+**Scope.** Check the index range and the actual cumulative inequality before applying the bound.
+
+Lean declaration `DufetelleMath.Analysis.finite_discrete_gronwall_exp`
+after `import Foundations.Analysis.DiscreteGronwall`. [Lean source](../Foundations/Analysis/DiscreteGronwall.lean)
+
+This result was already indexed in release 1.0.0.
+
+[Compiled application](../Examples/DisciplinaryAnalysis.lean)
+
+### Mixed Sobolev closure for interval sections
+
+`dfm.analysis.mixed-sobolev-closure` · Level B · Certified
+
+**Hypotheses.** Take an ordered real interval and a sigma-finite parameter measure. Supply the measurable approximating sections, their derivative fields and the mixed bounds specified by the theorem, with almost-everywhere convergence on the same sequence.
+
+**Conclusion.** The limit has absolutely continuous representatives on almost every section, a jointly measurable derivative, and the controlled mixed norm.
+
+**Formal proof.** Build scalar primitive representatives, recover a measurable derivative by difference quotients, then use sectional lower semicontinuity and Fatou in the parameter.
+
+**Scope.** This is one-dimensional in the differentiated variable. The energy and convergence hypotheses refer to the same sequence.
+
+Lean declaration `DufetelleMath.Analysis.mixed_sobolev_primitive_closure`
+after `import Foundations.Analysis.MixedSobolevPrimitiveClosure`. [Lean source](../Foundations/Analysis/MixedSobolevPrimitiveClosure.lean)
+
+
+## Measure theory
+
+### Simultaneous strong convergence of density roots
+
+`dfm.measure.all-density-roots` · Level B · Certified
+
+**Hypotheses.** Take nonnegative measurable integrable densities with L¹ convergence, and fix any real exponent r ≥ 1.
+
+**Conclusion.** The rth roots belong to Lʳ and converge strongly in Lʳ along the same sequence.
+
+**Formal proof.** Apply the scalar root power inequality and integrate it against the common measure.
+
+**Scope.** Gradient convergence uses a separate weak derivative or dissipation argument.
+
+Lean declaration `DufetelleMath.MeasureTheory.density_root_strong_convergence`
+after `import Foundations.MeasureTheory.DensityRoots`. [Lean source](../Foundations/MeasureTheory/DensityRoots.lean)
+
+This result was already indexed in release 1.0.0.
+
+### Strong convergence of weighted products
+
+`dfm.measure.weighted-l1-products` · Level B · Certified
+
+**Hypotheses.** Nonnegative integrable densities converge both almost everywhere and in L¹. The multipliers converge almost everywhere, and their powers of order s > 1 have a uniform weighted integral bound.
+
+**Conclusion.** The limit product is integrable and the products converge strongly in L¹.
+
+**Formal proof.** Split each multiplier at a finite level, use strong density convergence on the bounded term and use the s-moment for uniform tails.
+
+**Scope.** Density convergence alone gives no uniform control for unbounded multipliers.
+
+Lean declaration `DufetelleMath.MeasureTheory.weighted_products_L1`
+after `import Foundations.MeasureTheory.WeightedProducts`. [Lean source](../Foundations/MeasureTheory/WeightedProducts.lean)
+
+This result was already indexed in release 1.0.0.
+
+
+## Probability
+
+### Calibration by a positive measurable conditional moment
+
+`dfm.probability.conditional-calibration` · Level B · Certified
+
+**Hypotheses.** Use the density, measurable weight and fibre measures of the conditional-moment construction. The price and weighted fibre masses determine the quotient where its denominator is valid.
+
+**Conclusion.** The quotient density is integrable and nonnegative. It has exactly the original mass on almost every fibre and in the full product measure.
+
+**Formal proof.** Integrate fibre by fibre, identify the ratio on positive-mass fibres, and use the zero-mass convention on the remaining fibres.
+
+**Scope.** The assertion is a measure identity. It leaves freedom to choose versions on null fibres.
+
+Lean declaration `DufetelleMath.Probability.completed_conditional_moment_calibration`
+after `import Foundations.MeasureTheory.BorelCompletedCalibration`. [Lean source](../Foundations/MeasureTheory/BorelCompletedCalibration.lean)
+
+This result was already indexed in release 1.0.0.
+
+### Continuous-path tightness from fourth moments
+
+`dfm.probability.path-tightness-fourth-moment` · Level B · Certified
+
+**Hypotheses.** Supply probability laws on the continuous path space, an initial-value moment bound, and the uniform fourth-moment increment estimate in the signature.
+
+**Conclusion.** The family of path laws is tight in the continuous-path topology.
+
+**Formal proof.** Control increments on finite grids and extract compact sets with a common modulus and bounded initial values.
+
+**Scope.** An increment estimate alone leaves the initial-value distributions uncontrolled.
+
+Lean declaration `DufetelleMath.Probability.continuous_path_tightness_of_fourth_moment`
+after `import Foundations.Probability.ContinuousPathTightness`. [Lean source](../Foundations/Probability/ContinuousPathTightness.lean)
+
+This result was already indexed in release 1.0.0.
+
+
+## Stochastic calculus
+
+### Brownian restart at a deterministic time
+
+`dfm.stochastic.brownian-restart` · Level B · Certified
+
+**Hypotheses.** Given finite-horizon Brownian motion and a deterministic r ∈ [0,T], shift time by r and use the shifted filtration.
+
+**Conclusion.** The increments after r, based at zero, form a Brownian motion on [0,T−r].
+
+**Formal proof.** Translate increment laws and past independence, then transfer adaptedness and path continuity.
+
+**Scope.** The statement concerns deterministic r. Certified stochastic integral restart uses additional integral data.
+
+Lean declaration `DufetelleMath.StochasticCalculus.brownian_restart`
+after `import DufetelleMath.StochasticCalculus.DeterministicRestart`. [Lean source](../DufetelleMath/StochasticCalculus/DeterministicRestart.lean)
+
+[Compiled application](../Examples/DisciplinaryProbability.lean)
+
+### Deterministic restart of a local Itô integral
+
+`dfm.stochastic.local-ito-restart` · Level B · Certified
+
+**Hypotheses.** Start with a genuine local unit-clock Itô integral, the Brownian and completion data in the signature, and a deterministic time inside the horizon.
+
+**Conclusion.** The post-restart displacement is the local Itô integral of the shifted integrand with respect to the restarted Brownian motion.
+
+**Formal proof.** Shift the filtration and stopping times, transport the squared-integrand clock, and reidentify the restarted integral via its martingale and bracket properties.
+
+**Scope.** The certificate belongs to the given integral. A general optional-time restart requires a separate result.
+
+Lean declaration `LSV.OriginalLSVCoefficientValues.IsContinuousLocalUnitClockItoIntegral.restart`
+after `import LSV.StrongExistence.LocalItoRestart`. [Lean source](../LSV/StrongExistence/LocalItoRestart.lean)
+
+
+## Stochastic differential equations
+
+### Pathwise uniqueness in the strictly positive CIR class
+
+`dfm.sde.cir-pathwise-uniqueness` · Level B · Certified
+
+**Hypotheses.** Both continuous adapted factor paths are positive throughout the finite horizon, share initial value and Brownian driver, and satisfy the two genuine local Itô equations for the same linear mean-reverting drift and square-root diffusion.
+
+**Conclusion.** The paths are indistinguishable as continuous functions on the horizon.
+
+**Formal proof.** Stop both paths on the same compact positive interval and on common integrability stops, compare under local Lipschitz coefficients, and use positivity and continuity to exhaust the horizon.
+
+**Scope.** Positivity is an input to this comparison. The theorem does not show existence or boundary inaccessibility from arbitrary initial data.
+
+Lean declaration `LSV.OriginalLSVCoefficientValues.cir_positive_pathwise_unique`
+after `import LSV.StrongExistence.CIRFactorIto`. [Lean source](../LSV/StrongExistence/CIRFactorIto.lean)
+
+
+## Partial differential equations
+
+### Energy-class criteria for periodic calibrated entropy admissibility
+
+`dfm.pde.energy-class-entropy` · Level A · Certified
+
+**Hypotheses.** Use the documented periodic weak energy class, original coefficients on the closed cylinder, the scalar elliptic assumptions and the density and current integrability in the signature.
+
+**Conclusion.** The same density and conditional moment satisfy the periodic conditional entropy identity with the original initial trace, and hence the entropy admissibility predicate.
+
+**Formal proof.** Identify the scalar marginal and weak log-moment score, construct the divergence current and apply the weak chain and energy identities with the original trace. Use the resulting identity to derive admissibility.
+
+**Scope.** The estimates concern periodic energy-class solutions satisfying those hypotheses.
+
+Lean declaration `DufetelleMath.MathematicalFinance.energy_class_entropy_admissibility`
+after `import LSV.StrongExistence.EnergyEntropyAdmissibility`. [Lean source](../LSV/StrongExistence/EnergyEntropyAdmissibility.lean)
+
+[Related Lean applications](../AI/Domains/PDE.md)
+
+### Entropy admissibility of selected periodic Fourier limits
+
+`dfm.pde.fourier-entropy-admissibility` · Level A · Certified
+
+**Hypotheses.** Use the selected finite-density sequence with the common Fourier limit and the comparison budgets stated in the theorem. The conditional fields and initial trace belong to that same limit.
+
+**Conclusion.** The selected limit satisfies the periodic entropy admissibility bounds, with the density, weak derivatives of its square root, entropy control and the initial entropy term.
+
+**Formal proof.** Use time quadrature at the initial endpoint, extract signed fields on the same subsequence, identify them on positive densities and use lower semicontinuity for the quadratic entropy production.
+
+**Scope.** Claims about a different approximation class or subsequence require a separate consistency argument.
+
+Lean declaration `DufetelleMath.MathematicalFinance.fourier_limit_entropy_admissibility`
+after `import LSV.Periodic.Entropy.FourierAdmissibility`. [Lean source](../LSV/Periodic/Entropy/FourierAdmissibility.lean)
+
+[Related Lean applications](../AI/Domains/PDE.md)
+
+### Nonlinear uniqueness for regular periodic calibrated densities
+
+`dfm.pde.regular-common-marginal-uniqueness` · Level A · Certified
+
+**Hypotheses.** Compare two solutions of the periodic forward equation with their own conditional moments and common initial density. Require zero correlation, smooth cylindrical price and factor coefficients, positive ellipticity, variance close to one with strictly positive coercivity constant, uniformly bounded L² conditional fibre densities, L² weak derivatives and the comparison solution’s stated L² budget for its essential spatial bound.
+
+**Conclusion.** The densities agree almost everywhere and the narrowly continuous one-time law curves agree at every time including the initial trace.
+
+**Formal proof.** Identify their common scalar marginal and weak derivative, differentiate the calibrated flux and subtract both forward equations with the same initial trace. Apply the zero-marginal coercive estimate inside the weak energy identity and close by Gronwall.
+
+**Scope.** The result uses the periodic regular class and quantitative small oscillation. The path-law comparison needs stochastic reconstruction and law transport.
+
+Lean declaration `DufetelleMath.MathematicalFinance.regular_common_marginal_uniqueness`
+after `import LSV.Periodic.CommonMarginal.Uniqueness`. [Lean source](../LSV/Periodic/CommonMarginal/Uniqueness.lean)
+
+[Related Lean applications](../LSV/StrongExistence/PeriodicUniquenessExample.lean)
+
+### Periodic calibrated weak–strong uniqueness
+
+`dfm.pde.periodic-weak-strong-uniqueness` · Level A · Certified
+
+**Hypotheses.** Compare a periodic Fisher/entropy-admissible weak density with a positive classical comparator for the same smooth coefficients, elliptic price and variance bounds, |ρ|<1 and a common initial density. The weak equation uses the weak density’s actual conditional moment and original marginal.
+
+**Conclusion.** The densities are equal almost everywhere and the associated one-time law curves are equal for all times.
+
+**Formal proof.** Derive the common scalar marginal and its gradient from the weak equation, pair the weak entropy inequality with the classical equation, and use the relative entropy differential comparison with initial trace.
+
+**Scope.** Admissibility is an explicit hypothesis. Some weak energy solutions and selected Fourier limits have separate admissibility theorems.
+
+Lean declaration `DufetelleMath.MathematicalFinance.periodic_calibrated_weak_strong_uniqueness`
+after `import LSV.Periodic.Entropy.WeakStrongUniqueness`. [Lean source](../LSV/Periodic/Entropy/WeakStrongUniqueness.lean)
+
+[Related Lean applications](../AI/Domains/PDE.md)
+
+### Relative entropy uniqueness for positive classical periodic solutions
+
+`dfm.pde.periodic-classical-entropy-uniqueness` · Level A · Certified
+
+**Hypotheses.** Use positive classical periodic calibrated solution records for the same smooth coefficient family and initial density, the spatial jets and ellipticity/correlation conditions in the signature.
+
+**Conclusion.** The classical densities coincide throughout the closed periodic cylinder.
+
+**Formal proof.** Project the forward equations to the common smooth scalar marginal, derive the conditional relative entropy identity, control the moment error with conditional Pinsker and apply Gronwall.
+
+**Scope.** The theorem compares classical positive solutions. It does not include arbitrary rough density solutions.
+
+Lean declaration `DufetelleMath.MathematicalFinance.classical_relative_entropy_uniqueness`
+after `import LSV.Periodic.Entropy.ClassicalUniqueness`. [Lean source](../LSV/Periodic/Entropy/ClassicalUniqueness.lean)
+
+[Related Lean applications](../AI/Domains/PDE.md)
+
+### Coercivity of calibrated flux on marginal-preserving directions
+
+`dfm.pde.marginal-flux-coercivity` · Level B · Certified
+
+**Hypotheses.** On a factor fibre (0,L] with unnormalised Lebesgue measure, v lies in [1−δ,1+δ] almost everywhere, 0≤δ<1, π is a probability density in L² with norm at most P, and z∈L² has zero integral.
+
+**Conclusion.** The derivative of the normalised flux obeys ⟨z,Tπz⟩≥c‖z‖², where c=(1−δ)/(1+δ)−((1+δ)δP√L)/(1−δ)².
+
+**Formal proof.** Split the tangent operator into multiplication and a rank-one correction. Use the zero integral to replace v by v−1 in the correction and apply Cauchy–Schwarz.
+
+**Scope.** The displayed constant can be nonpositive. Diffusive energy estimates require its strict positivity as a separate inequality.
+
+Lean declaration `DufetelleMath.PartialDifferentialEquations.marginal_preserving_flux_coercivity`
+after `import DufetelleMath.PartialDifferentialEquations.MarginalFluxCoercivity`. [Lean source](../DufetelleMath/PartialDifferentialEquations/MarginalFluxCoercivity.lean)
+
+[Related Lean applications](../AI/Domains/PDE.md)
+
+### Uniqueness for scalar probability-valued forward curves
+
+`dfm.pde.scalar-forward-uniqueness` · Level B · Certified
+
+**Hypotheses.** Use probability-valued curves with common initial law and the scalar forward solution certificates for the same uniformly elliptic coefficients under the signature’s regularity assumptions.
+
+**Conclusion.** The two curves agree on the time interval in the theorem.
+
+**Formal proof.** Apply the scalar distributional uniqueness argument to the weak equations, retaining the initial term and weak continuity of the measure curves.
+
+**Scope.** Scalar uniqueness of the marginal supplies no uniqueness of a calibrated joint law.
+
+Lean declaration `DufetelleMath.PartialDifferentialEquations.scalar_fokker_planck_probability_curve_unique`
+after `import LSV.ScalarFokkerPlanckUniqueness`. [Lean source](../LSV/ScalarFokkerPlanckUniqueness.lean)
+
+This result was already indexed in release 1.0.0.
+
+[Related Lean applications](../AI/Domains/PDE.md)
+
+
+## Numerical analysis
+
+### Strong stability of smoothed scalar diffusion approximations
+
+`dfm.numerics.scalar-euler-stability` · Level B · Certified
+
+**Hypotheses.** The bounded positive local variance has bounded first and second weak price derivatives and continuous spatial sections. Couple solutions of the original and the smoothed scalar equations under a common martingale Brownian driver with the stated square compensator. Initial differences are in L² and converge to zero in L².
+
+**Conclusion.** The scalar approximations converge strongly in the theorem’s L² path norm.
+
+**Formal proof.** Separate coefficient approximation errors from path differences on the common Brownian base, use the martingale estimates, and close the stability inequality.
+
+**Scope.** This is a common-driver stability result for smooth coefficient approximations. It does not assert an Euler time-discretization rate.
+
+Lean declaration `LSV.OriginalLSVCoefficientValues.scalarApproximation_strong_L2_convergence`
+after `import LSV.ScalarApproximationStability`. [Lean source](../LSV/ScalarApproximationStability.lean)
+
+This result was already indexed in release 1.0.0.
+
+
+## Mathematical finance
+
+### Calibrated strong realization for the positive-factor profile
+
+`dfm.calibration.positive-strong-realization` · Level A · Certified
+
+**Hypotheses.** Use the positive-factor weak data and its original joint initial moment class, with ν>max(1,γ+ω). In addition, the strong input requires a uniform time bound on the price-Lipschitz constant of correlation on each compact subset of ℝ×(0,∞).
+
+**Conclusion.** The physical path law of the same selected weak solution is strongly realized, with its own moment and positive-domain pathwise uniqueness in the stated class.
+
+**Formal proof.** Use direct/inverse moments to exhaust compact positive intervals and supply the reciprocal moment estimates for that same solution, then apply local factor comparison and the log-price realization theorem.
+
+**Scope.** The conclusion preserves the selected law and the interval (0,∞). It leaves the global nonlinear problem open.
+
+Lean declaration `LSV.PositiveFactor.positive_factor_calibrated_strong_log_realization`
+after `import LSV.StrongExistence.PositiveProfileStrongExistence`. [Lean source](../LSV/StrongExistence/PositiveProfileStrongExistence.lean)
+
+[Related Lean applications](../AI/Domains/MathematicalFinance.md)
+
+### Calibrated strong realization for the real-factor profile
+
+`dfm.calibration.real-strong-realization` · Level A · Certified
+
+**Hypotheses.** Use the real coefficient and initial-law contract of calibrated weak existence, the derivative and regularity hypotheses in the actual signature, and almost-everywhere-in-time local Lipschitz regularity of log variance in the factor variable.
+
+**Conclusion.** One chosen weak solution retains its path law, calibration moment, price-density properties and a strong log-price realization with the recorded uniqueness class.
+
+**Formal proof.** Discharge the sectional regularity from the same weak solution’s moment and density bounds. Prove the local scalar factor comparison, then apply the specified-law strong realization theorem.
+
+**Scope.** Use the exact factor and correlation hypotheses of the real profile. A general multidimensional Sobolev-drift theorem is unnecessary to apply this result.
+
+Lean declaration `LSV.OriginalLSVCoefficientValues.real_factor_calibrated_strong_log_realization`
+after `import LSV.StrongExistence.RealProfileStrongExistence`. [Lean source](../LSV/StrongExistence/RealProfileStrongExistence.lean)
+
+[Related Lean applications](../Examples/ConstantCoefficients.lean)
+
+### Calibrated weak existence with a positive factor
+
+`dfm.calibration.positive-weak-existence` · Level A · Certified
+
+**Hypotheses.** The factor drift is bounded below by A−By and has linear absolute growth. The diffusion is s(t,y)√y, with positive polynomial lower bound, upper bound s₊, and the stated local Lipschitz and derivative controls. Variance is positive with the lower and upper polynomial/inverse-power envelopes in y after removing a deterministic time factor. Log variance and correlation have the specified local factor regularity. Correlation is bounded away from ±1. The initial factor is positive, has all positive moments and all inverse moments of order below ν. The general positive initial price contract has all polynomial log-price and positive price-exponential moments.
+
+**Conclusion.** There exists a calibrated weak solution with the stated positive-factor Sobolev regularity and its original joint initial law.
+
+**Formal proof.** Regularize and approximate on compact factor ranges, propagate positive/inverse moments, and identify the limiting conditional quotient and fluxes before reconstructing the local stochastic equations.
+
+**Scope.** The threshold is ν=2A/s₊²>max(1,γ+ω), where γ and ω govern the variance envelopes near zero. The Heston adapter has its own weaker price moment contract.
+
+Lean declaration `LSV.PositiveFactor.positive_factor_calibrated_weak_existence`
+after `import LSV.MainTheorems.PositiveFactorCalibratedWeakExistence`. [Lean source](../LSV/MainTheorems/PositiveFactorCalibratedWeakExistence.lean)
+
+[Related Lean applications](../AI/Domains/MathematicalFinance.md)
+
+### Calibrated weak existence with a real factor
+
+`dfm.calibration.real-weak-existence` · Level A · Certified
+
+**Hypotheses.** On a positive finite horizon the measurable real-factor coefficients have bounded positive price/factor diffusion, sub-Gaussian factor drift and inverse factor diffusivity, a one-sided drift bound, subquadratic log variance, and correlation bounded away from ±1. The input also includes the classical source derivative bounds, bounded weak first and second price derivatives of local variance and spatial continuity. The joint initial law has E[eˣ] and E[e²λʸ²] finite, λ>0.
+
+**Conclusion.** A single canonical calibrated weak solution carries the stated generator fluxes and a jointly Borel strictly positive log-price density for all positive times.
+
+**Formal proof.** Approximate on periodic domains, extract a common limit with weighted flux identities, reconstruct the martingale/Brownian equations, and identify the price-density version for the same law.
+
+**Scope.** No independence of the initial coordinates is imposed. The conclusion supplies a selected law without general nonlinear uniqueness.
+
+Lean declaration `LSV.OriginalLSVCoefficientValues.calibrated_weak_existence`
+after `import LSV.MainTheorems.CalibratedWeakExistence`. [Lean source](../LSV/MainTheorems/CalibratedWeakExistence.lean)
+
+[Related Lean applications](../Examples/ConstantCoefficients.lean)
+
+### Fixed-moment uniqueness in law at a prescribed price curve
+
+`dfm.calibration.fixed-moment-law-uniqueness` · Level A · Certified
+
+**Hypotheses.** Two weak log-price/factor solutions live on possibly different bases. The first is calibrated, the second uses the same fixed M, and both share the joint initial law and the prescribed log-price marginal for almost every positive time. Use the specified-law realization assumptions.
+
+**Conclusion.** The distributions of the entire continuous (log-price, factor) paths agree.
+
+**Formal proof.** Extend marginal equality to every time by continuity, realize both laws on the same common Brownian inputs, and apply the fixed-moment pathwise comparison.
+
+**Scope.** A common price curve alone gives no equality of two independently chosen conditional moments.
+
+Lean declaration `LSV.OriginalLSVCoefficientValues.fixed_moment_weak_uniqueness_at_price_curve`
+after `import LSV.StrongExistence.FixedMomentLawUniqueness`. [Lean source](../LSV/StrongExistence/FixedMomentLawUniqueness.lean)
+
+[Related Lean applications](../AI/Domains/MathematicalFinance.md)
+
+### Heston–LSV calibrated weak existence
+
+`dfm.calibration.heston-weak-existence` · Level A · Certified
+
+**Hypotheses.** Use the local variance and CIR parameter records, including the Feller threshold. An arbitrary joint initial law must give a positive factor, every positive integer factor moment, all inverse moments of order 0<p<ν, and finite E[eˣ].
+
+**Conclusion.** The solution uses the quotient y/M, has prescribed local-variance marginals and retains the original CIR law and instantaneous correlation. The true price martingale and positive-factor Sobolev properties are carried by this same solution.
+
+**Formal proof.** Embed CIR into the common positive-factor construction and transfer its conditional quotient and Brownian identities to the Heston record.
+
+**Scope.** Weak existence by itself supplies no unrestricted nonlinear uniqueness or solution on a prescribed Brownian base.
+
+Lean declaration `LSV.Heston.heston_calibrated_weak_existence`
+after `import LSV.MainTheorems.HestonCalibratedWeakExistence`. [Lean source](../LSV/MainTheorems/HestonCalibratedWeakExistence.lean)
+
+[Related Lean applications](../Examples/Heston.lean)
+
+### Pathwise uniqueness for planar equations with a fixed conditional moment
+
+`dfm.calibration.fixed-moment-pathwise-uniqueness` · Level A · Certified
+
+**Hypotheses.** Use the fixed planar coefficients, local one-sided drift and diffusion comparisons in the theorem, a common Brownian base and equal joint initial states.
+
+**Conclusion.** The continuous paths of the two solutions agree almost surely.
+
+**Formal proof.** Rotate the correlated drivers, take a common compact exit, and apply the stopped quadratic difference identity with the signed drift term and covariance before Gronwall.
+
+**Scope.** Both equations use the same coefficient field and the same conditional moment.
+
+Lean declaration `DufetelleMath.MathematicalFinance.fixed_conditional_moment_pathwise_uniqueness`
+after `import LSV.StrongExistence.FixedMomentRealization`. [Lean source](../LSV/StrongExistence/FixedMomentRealization.lean)
+
+[Related Lean applications](../AI/Domains/MathematicalFinance.md)
+
+### Periodic calibrated path-law uniqueness against an entropy competitor
+
+`dfm.calibration.periodic-path-law-uniqueness` · Level A · Certified
+
+**Hypotheses.** Supply the positive classical comparator and the periodic entropy-admissible stochastic competitor in the signature, with common initial density and the required correlated stochastic integral certificates.
+
+**Conclusion.** The two continuous path laws agree on the torus in the specified comparison.
+
+**Formal proof.** Use weak–strong entropy uniqueness to identify one-time laws and occupation, identify their moments on that common measure, and transfer the competing Itô equations to a fixed-moment comparison.
+
+**Scope.** Spatial periodicity and the specified entropy and stochastic certificates are essential to this scope.
+
+Lean declaration `LSV.ClassicalCalibratedPeriodicSolution.comparator_entropy_path_law_eq`
+after `import LSV.StrongExistence.PeriodicEntropyCorrelatedUniqueness`. [Lean source](../LSV/StrongExistence/PeriodicEntropyCorrelatedUniqueness.lean)
+
+[Related Lean applications](../AI/Domains/MathematicalFinance.md)
+
+### Reciprocal conditional moment regularity
+
+`dfm.calibration.reciprocal-moment-regularity` · Level A · Certified
+
+**Hypotheses.** On a compact price interval strictly inside the weak derivative interval, use a sigma-finite time measure and the limiting centred conditional-fibre field. Require the distributional identity ∂ₓM=M(centred mean+price mean), centring, a strictly positive finite lower bound of the marginal density and fibre marginal mass ≤1. Require finite joint centred and price energies and an essentially uniform marginally weighted inverse moment budget of order β>1.
+
+**Conclusion.** The reciprocal square root of M has the mixed Sobolev regularity at exponent p=2β/(1+β), with absolutely continuous sections and the common limiting moment.
+
+**Formal proof.** Apply sectional centring and Hölder to control the reciprocal derivative. Pass to mixed sectional bounds using one selected limit with the same marginal lower bound, and reconstruct measurable absolutely continuous sections.
+
+**Scope.** The positive-time application uses bounds on each compact slab separately. The statement gives no uniform bound through time zero.
+
+Lean declaration `DufetelleMath.MathematicalFinance.reciprocal_conditional_moment_regularity`
+after `import LSV.Calibration.ConditionalSobolev.Regularity`. [Lean source](../LSV/Calibration/ConditionalSobolev/Regularity.lean)
+
+[Related Lean applications](../AI/Domains/MathematicalFinance.md)
+
+### Stochastic superposition of a positive classical periodic comparator
+
+`dfm.calibration.periodic-comparator-superposition` · Level A · Certified
+
+**Hypotheses.** Take a positive classical calibrated comparator with the coefficient, regularity, periodicity and ellipticity conditions of the signature.
+
+**Conclusion.** There is a canonical torus path law with the given one-time comparator laws and the stated torus stochastic equation.
+
+**Formal proof.** Build the diffusion from the forward curves, reconstruct the drivers and prove the conditional-moment identity on the common occupation.
+
+**Scope.** The theorem constructs a comparator law from its regular density. Strong realization is a separate theorem.
+
+Lean declaration `LSV.ClassicalCalibratedPeriodicSolution.exists_comparator_torus_equation`
+after `import LSV.StrongExistence.PeriodicClassicalWeakLaw`. [Lean source](../LSV/StrongExistence/PeriodicClassicalWeakLaw.lean)
+
+[Related Lean applications](../AI/Domains/MathematicalFinance.md)
+
+### Strong realization of a specified calibrated weak log-price law
+
+`dfm.calibration.strong-realization` · Level A · Certified
+
+**Hypotheses.** Start from a weak log-price/factor solution on any probability base, with continuous adapted state paths inside an open factor domain and its correlated Brownian Itô equations. Its moment M has exact calibration and inverse-square-root mixed Sobolev bounds for p>1 on compact positive-time slabs. Require the signature’s scalar local-variance smoothness, bounded price derivatives, correlation bound and local price regularity of √v and correlation, and the specified local factor comparison.
+
+**Conclusion.** The calibrated weak law is realized strongly on the prescribed Brownian base with the same initial joint law and fixed M. Pathwise uniqueness holds in the class with the prescribed log-price marginal curve.
+
+**Formal proof.** Apply exponential Itô under trajectorywise finite energy, infer the scalar weak forward equation by calibration, rotate the drivers and put state and Brownian paths on one space. Couple conditionally, stop common compact regions, contract with the prescribed densities and use diagonalization to obtain the adapted map.
+
+**Scope.** This is a fixed-law realization and a fixed-moment uniqueness class. It does not compare the nonlinear moments attached to arbitrary competitors.
+
+Lean declaration `DufetelleMath.MathematicalFinance.calibrated_strong_log_realization`
+after `import LSV.StrongExistence.CalibratedLogRealization`. [Lean source](../LSV/StrongExistence/CalibratedLogRealization.lean)
+
+[Related Lean applications](../AI/Domains/MathematicalFinance.md)
+
+## Open questions
+
+### Unrestricted nonlinear uniqueness on the whole state space
+
+Equality of laws with possibly different conditional moments on noncompact domains is open here. The certified nonlinear comparisons use a prescribed periodic regular or entropy class.
+
+### Optional-time restart for general stochastic integrals
+
+The indexed restart principles concern deterministic times and the local clocks specified in their statements.

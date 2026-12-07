@@ -10,7 +10,7 @@ noncomputable section
 
 /-- Exponential composition is derived by a compact-range Lipschitz bound,
 not assumed as an additional regularity property of an entropy transform. -/
-theorem absolutelyContinuous_exp {f : ℝ → ℝ} {a b : ℝ}
+theorem _root_.DufetelleMath.Analysis.absolutelyContinuous_exp {f : ℝ → ℝ} {a b : ℝ}
     (hf : AbsolutelyContinuousOnInterval f a b) :
     AbsolutelyContinuousOnInterval (fun t => Real.exp (f t)) a b := by
   obtain ⟨C,hC⟩ := hf.exists_bound

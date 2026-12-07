@@ -6,7 +6,7 @@ conclusions represented by the Lean statements.
 
 ## Reproduce the current checks
 
-Install Git, Python 3, and `elan`. The toolchain and dependency commits are
+Install Git, Python 3.11 or later, and `elan`. The toolchain and dependency commits are
 pinned in `lean-toolchain`, `MATHLIB_REV`, and `lake-manifest.json`.
 
 ```sh
@@ -15,11 +15,16 @@ lake exe cache get
 ./scripts/verify.sh
 ```
 
-The verification script builds the libraries, elaborates registered signature
-checks, reports transitive axioms for the registered theorem sets, and checks
-local Markdown links. It also generates a compressed graph of elaborated direct
-dependencies between declarations. It writes run logs and graph files to the
-ignored directory `verification/local/`.
+The verification script builds every configured library module, including
+compatibility modules outside the umbrella imports. Lean inventories the
+compiled declarations, checks their transitive axioms, and compares public
+types, definitions, and selected interface attributes to the protected
+reference. The script also runs the historical checks and validates local
+Markdown links. It writes generated data and logs to `verification/local/`.
+
+To run the compiled library audit on its own, use
+`python3 scripts/library_inventory.py`.
+
 
 ## Mathematical changes
 

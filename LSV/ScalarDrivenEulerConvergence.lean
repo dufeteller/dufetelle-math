@@ -29,7 +29,7 @@ theorem scalarCoupledEuler_uniform_error_bound (d : OriginalLSVCoefficientValues
   have hC : 0≤C := by dsimp only [C]; exact add_nonneg (by positivity) (div_nonneg (by positivity) (mul_nonneg (by norm_num) d.amin_pos.le))
   have hh : 0≤h := (d.scalarEulerMesh_pos hT n).le
   obtain ⟨hmem,hgrid,htime⟩ := d.scalarCoupledEuler_energy_budget hT L hL P W hW n r hR
-  have hg := finite_discrete_gronwall_exp E (n+1) (3*r) (C*h) (by positivity) (mul_nonneg hC hh) hgrid
+  have hg := DufetelleMath.Analysis.finite_discrete_gronwall_exp E (n+1) (3*r) (C*h) (by positivity) (mul_nonneg hC hh) hgrid
   have hgridbound (k) (hk : k≤n+1) : E k≤3*r*Real.exp (C*d.T) := by
     have ht : h*(k:ℝ)≤d.T := by
       have he := d.scalarEulerMesh_covers n

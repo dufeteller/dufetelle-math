@@ -51,6 +51,15 @@ run_logged source-audit python3 scripts/audit_sources.py
 run_logged build python3 scripts/measure_build.py "$log_dir/build-resources.json" \
   lake build VerificationImports
 run_logged dependency-versions python3 scripts/check_dependency_versions.py
+run_logged library-inventory python3 scripts/library_inventory.py
+run_logged architecture-boundary python3 scripts/check_architecture.py
+
+run_logged scientific-catalogue python3 scripts/render_science_catalogue.py --check
+run_logged permanent-scientific-ids python3 scripts/check_scientific_ids.py
+run_logged knowledge-index python3 scripts/knowledge_index.py --check-imports
+run_logged knowledge-benchmark python3 scripts/benchmark_knowledge.py
+run_logged disciplined-import check_import DufetelleMath.StochasticCalculus.BrownianCharacterization LSV.FiniteHorizonBrownian
+run_logged brownian-compatibility lake env lean verification/BrownianCompatibility.lean
 run_logged foundation-boundary lake env lean scripts/CheckFoundations.lean
 run_logged g0-entry-import check_import LSV.MainTheorems.CalibratedWeakExistence LSV.OriginalLSVCoefficientValues.calibrated_weak_existence_point
 run_logged positive-factor-entry-import check_import LSV.MainTheorems.PositiveFactorCalibratedWeakExistence LSV.PositiveFactor.positive_factor_calibrated_weak_existence
@@ -63,12 +72,12 @@ run_logged examples lake build Examples
 run_logged public-declaration-baseline lake env lean scripts/PublicDeclarationBaseline.lean
 run_logged public-declaration-compatibility python3 scripts/check_public_baseline.py
 run_logged nonlinear-sources-import check_import LSV.NonlinearSources LSV.bounded_multiplier_L1
-run_logged weighted-products-import check_import LSV.WeightedProducts LSV.weighted_products_L1
+run_logged weighted-products-import check_import LSV.WeightedProducts DufetelleMath.MeasureTheory.weighted_products_L1
 run_logged weighted-holder-import check_import LSV.WeightedHolderBudgets LSV.nonnegative_memLp_of_power
 run_logged density-roots-import check_import LSV.DensityRootStrongConvergence LSV.same_density_all_root_limits
 run_logged conditional-law-import check_import LSV.ConditionalExpectationLawTransport LSV.conditionalExpectation_of_pair_law
 run_logged tightness-import check_import LSV.TightnessUniformApproximation LSV.isTight_of_uniform_approximation_in_probability
-run_logged supermartingale-import check_import LSV.SupermartingaleConstantExpectation LSV.supermartingale_martingale_of_constant_expectation
+run_logged supermartingale-import check_import LSV.SupermartingaleConstantExpectation DufetelleMath.Probability.supermartingale_martingale_of_constant_expectation
 run_logged nonnegative-local-martingale-import check_import LSV.NonnegativeLocalSupermartingale LSV.nonnegative_local_martingale_of_constant_expectation
 run_logged catalogue python3 scripts/check_catalogue.py
 run_logged signatures lake env lean Inspect.lean
@@ -99,7 +108,7 @@ root, logs = map(Path, sys.argv[1:])
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 issues, axiom_names, counts = [], set(), {}
 
-for name in ("build", "foundation-boundary", "examples", "public-declaration-baseline", "signatures", "main-theorem-baseline", "axioms", "vendor-axioms", "main-theorem-axioms", "inventory-axioms", "heston-axioms", "positive-factor-axioms", "flux-estimates-axioms", "declaration-graph", "docs"):
+for name in ("build", "library-inventory", "foundation-boundary", "examples", "public-declaration-baseline", "signatures", "main-theorem-baseline", "axioms", "vendor-axioms", "main-theorem-axioms", "inventory-axioms", "heston-axioms", "positive-factor-axioms", "flux-estimates-axioms", "declaration-graph", "docs"):
     text = (logs / (name + ".txt")).read_text(encoding="utf-8")
     if re.search(r"warning: [^\n]*declaration uses .?sorry\b", text):
         issues.append(name + ": Lean reported a declaration with a proof hole")
@@ -209,6 +218,9 @@ summary = {
     "unexpected_axioms": unexpected,
     "documentation_link_check": doc_link_counts,
     "declaration_dependency_graph": graph_counts,
+    "compiled_library_inventory": json.loads(
+        (logs / "library-inventory/summary.json").read_text(encoding="utf-8")
+    ),
     "declaration_inventory": json.loads(
         (logs / "declaration-inventory-summary.json").read_text(encoding="utf-8")
     ),

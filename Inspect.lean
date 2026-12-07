@@ -26,7 +26,7 @@ import LSV
 #check LSV.entropy_Hx_source_L1
 #check LSV.weighted_marginal_ae_subsequence
 
-#check LSV.weighted_products_L1
+#check DufetelleMath.MeasureTheory.weighted_products_L1
 #check LSV.global_entropy_L1
 #check LSV.book_cylinder_entropy_L1
 #check LSV.absolute_entropy_tail
@@ -1420,7 +1420,7 @@ import LSV
 #check LSV.SelectedFiniteDensitySequence.local_actual_source_from_scalar_budget
 #check LSV.SelectedFiniteDensitySequence.local_actual_source_time_budget
 #check LSV.SelectedFiniteDensitySequence.local_actual_entropy_source_budget
-#check LSV.absolutelyContinuous_exp
+#check DufetelleMath.Analysis.absolutelyContinuous_exp
 #check LSV.entropy_entry_absolutelyContinuous
 #check LSV.entropy_entry_from_energy_AC
 #check LSV.entropy_energy_integral_AC
@@ -3343,7 +3343,7 @@ import LSV
 #check LSV.scalarGridBadSet_bound
 #check LSV.scalarGridBadUnion_bound
 #check LSV.scalarGridCompactSet_compl_bound
-#check LSV.continuousPath_isTight_of_fourth_moment
+#check DufetelleMath.Probability.continuous_path_tightness_of_fourth_moment
 #check LSV.scalarTimeScale
 #check LSV.scalarTimeUnscale
 #check LSV.scalarPathToUnit
@@ -3828,7 +3828,7 @@ import LSV
 
 -- Recursive Euler convergence and measurable causal solution factorization.
 #check LSV.finite_discrete_gronwall
-#check LSV.finite_discrete_gronwall_exp
+#check DufetelleMath.Analysis.finite_discrete_gronwall_exp
 #check LSV.elementaryMartingaleProcess_grid_prefix
 #check LSV.elementaryMartingaleProcess_sub_coeff
 #check LSV.OriginalLSVCoefficientValues.uniformStepProcess_grid_energy
@@ -4126,7 +4126,7 @@ import LSV
 #check LSV.scalar_resolvent_time_primitive_ae
 #check LSV.scalar_density_flux_spacetime_L2
 #check LSV.scalar_resolvent_temporal_tests_unique_L2
-#check LSV.scalar_fokkerPlanck_probability_curve_unique
+#check DufetelleMath.PartialDifferentialEquations.scalar_fokker_planck_probability_curve_unique
 #check LSV.OriginalLSVCoefficientValues.scalarEuler_exists_identified_analytic_curve
 #check LSV.OriginalLSVCoefficientValues.scalarEuler_limit_occupation_L2
 #check LSV.OriginalLSVCoefficientValues.scalarEuler_exists_ito_occupation_L2
@@ -5295,7 +5295,7 @@ import LSV
 #check LSV.Calibration.completedConditionalMoment_positive
 #check LSV.Calibration.completedConditionalMoment_measurable
 #check LSV.Calibration.completedConditionalMoment_ae_identification
-#check LSV.Calibration.completedConditionalMoment_calibration
+#check DufetelleMath.Probability.completed_conditional_moment_calibration
 #check LSV.OriginalLSVCoefficientValues.wholeSpaceConditionalMoment
 #check LSV.OriginalLSVCoefficientValues.periodicEntropyFamily_limit_conditional_moment
 #check LSV.wholeSpaceCalibratedFlux
@@ -5334,7 +5334,7 @@ import LSV
 #check LSV.OriginalLSVCoefficientValues.periodicEntropyFamily_limit_factor_derivative
 #check LSV.density_root_distance_power_le
 #check LSV.density_root_memLp
-#check LSV.density_root_strong_convergence
+#check DufetelleMath.MeasureTheory.density_root_strong_convergence
 #check LSV.same_density_all_root_limits
 #check LSV.centered_raw_fisher_bound
 #check LSV.calibrated_inverse_weight_mean_ge_one
@@ -5549,7 +5549,7 @@ import LSV
 #check LSV.scalar_exponential_conservation
 #check LSV.scalar_gaussian_price_expectation
 #check LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.price_expectation
-#check LSV.supermartingale_martingale_of_constant_expectation
+#check DufetelleMath.Probability.supermartingale_martingale_of_constant_expectation
 #check LSV.nonnegative_local_martingale_supermartingale
 #check LSV.nonnegative_local_martingale_of_constant_expectation
 #check LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.price_martingale
