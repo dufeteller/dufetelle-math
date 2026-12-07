@@ -7,6 +7,7 @@ import Examples.DisciplinaryAnalysis
 import Examples.DisciplinaryProbability
 import Examples.CertifiedTwoFixingPrice
 import Examples.V13Dependence
+import Examples.ArchivedV13Faces
 
 /-!
 # Compiled examples

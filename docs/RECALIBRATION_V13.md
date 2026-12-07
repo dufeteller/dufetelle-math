@@ -41,6 +41,7 @@ seront vérifiés séparément de la logique du solveur.
 | §56.4, équation (18) | [`AffineLine.verifyIcc_sound`](../Foundations/Optimization/AffineDomination.lean) et `verifyIci_sound` | Tests exécutables de domination affine sur tout intervalle fermé et toute demi-droite, avec pente de queue. La décomposition de la couverture et l'intégration restent à raccorder. |
 | Théorème 56.1 | [`TwoTimeCellMoments.compress_partition_laws`](../DufetelleMath/MathematicalFinance/TwoTimeCellLaws.lean) | Pour un ou plusieurs modèles, les intégrales de masse et de premier moment satisfont les contraintes strictes, et tout tableau admissible se reconstruit en une martingale réelle finie. La compression préserve toutes les espérances compatibles et l'égalité des lois marginales entre modèles. |
 | Théorème 56.1, reconstruction barycentrique | [`atomMass_sum` et `atomMass_moment`](../Foundations/MeasureTheory/BarycentricWeights.lean) | Deux points ordonnés conservent la masse et le premier moment avec des poids non négatifs. Le cas de deux points identiques et la linéarité de la masse haute sont couverts. |
+| Lemme 56.2, réduction des faces | [`reduce_strictAffineFeasible`](../Foundations/Optimization/AffineFaceReduction.lean) et [`verifyUpper_after_faces_sound_real`](../Foundations/Optimization/FaceCertificate.lean) | La fermeture de l'ensemble strict coïncide avec la région réduite. Sur une région compacte, le maximum réduit est le supremum physique. Un certificat rationnel vérifie chaque suppression et la borne finale. La construction générale de témoins rationnels proches de l'optimum reste ouverte. |
 | §56.3, seuil verrouillé | [`strictDigital_price_eq_zero_of_zero_put`](../DufetelleMath/MathematicalFinance/ZeroPutBoundary.lean) | Des puts nuls au forward immobilisent les deux fixings pour toute loi intégrable du marché indiqué. La digitale stricte au seuil vaut zéro. |
 
 ## Instances effectivement vérifiées
@@ -57,9 +58,12 @@ seront vérifiés séparément de la logique du solveur.
   physiques. La différence des vraies espérances du paiement est (1/20).
 - [Atome physique du dossier `faces_v13.json`](../Examples/CertifiedTwoFixingPrice.lean).
   L'atome ((1,1)) de masse un passe le contrôle des deux puts à prix nul et
-  donne le prix zéro pour la digitale stricte. La suite des duaux de
-  suppression de faces reste à vérifier. Les 36 configurations SPX et les
-  288 décisions V12 restent à certifier.
+  donne le prix zéro pour la digitale stricte. Le
+  [rejeu des faces archivées](../Examples/ArchivedV13Faces.lean) contrôle
+  le dual initial, les quatre certificats de suppression et le dual final.
+  Une solution relâchée construite à la limite latérale atteint un et
+  l'atome physique atteint zéro. Les 36 configurations SPX et les 288
+  décisions V12 restent à certifier.
 
 Les tests numériques déclarés utilisent `decide +kernel`. La décision
 exécutable et le théorème de correction restent utilisables séparément.
@@ -81,6 +85,14 @@ ciblé couvre leurs 181 déclarations. L'inventaire de cette étape recense
 18 930 déclarations sur 2 433 modules, maintient les 12 193 déclarations
 protégées et retrouve uniquement les trois axiomes autorisés.
 
+## Vérification de la réduction des faces
+
+Le lot compile avec les exemples. L'inventaire associé recense 18 998
+déclarations sur 2 436 modules et retrouve les 12 193 déclarations
+protégées. L'audit ciblé couvre 68 déclarations supplémentaires, dont le
+rejeu exact des quatre suppressions de l'archive. Les trois axiomes
+standards sont les seuls figurant dans le contrôle.
+
 ## Chemin des sections 53 à 58
 
 | Référence | Dépendances à formaliser ou à raccorder | Difficulté et réemploi |
@@ -91,7 +103,7 @@ protégées et retrouve uniquement les trois axiomes autorisés.
 | 53.3 et 54.1–2 | Deux lois témoins, convexité des puts en strike, ressources de masse des butterflies | Élevée. Valorisation robuste à un fixing. |
 | 55, résultats V12 | Raccord aux données historiques, conversion exacte et rejeu | Élevée. Validation du vérificateur sur les cas originaux. |
 | 56.1, compression | Théorème formalisé. Reste à combiner la compression avec les contraintes de bandes du programme de marché. | Réduction exacte du domaine continu lorsque les paiements ont la forme du théorème. |
-| 56.2, réduction des faces | Certificats de maximum nul, convexité, point d'ancrage et argument de densité | Élevée. Contraintes exactes aux frontières et distinction maximum–supremum. |
+| 56.2, réduction des faces | Fermeture, supremum réel et rejeu des certificats obtenus. L'approximation générale par des points rationnels reste ouverte. | Contraintes exactes aux frontières et distinction entre maximum et supremum. |
 | (18), couvertures à deux dates | Séparer les morceaux en (x) et (y), vérifier les pentes et les seuils, puis annuler le gain dynamique par martingalité | Élevée. Portefeuilles semi-statiques négociables. |
 | 57.1, boîte commune | Historique, politique adaptative bornée, témoin commun et contraintes par requête | Moyenne. Certificats d'impossibilité indépendants du modèle. |
 | 57.2, enveloppes | Convexité du supremum de droites, maximum du défaut aux deux extrémités ou au croisement, borne de terminaison | Moyenne. Encadrement paramétrique uniforme. |

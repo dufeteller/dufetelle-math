@@ -327,6 +327,23 @@ This result was already indexed in release 1.0.0.
 
 ## Numerical analysis
 
+### Exact certificates for forced face constraints
+
+`dfm.optimization.forced-face-certificates` · Level B · Certified
+
+**Hypotheses.** The real vector satisfies the original interval constraints and the strict implications associated with the reserved rows. Verify the sequence of rational face certificates and the final upper certificate.
+
+**Conclusion.** The final objective bound applies to the original real vector.
+
+**Formal proof.** Each verified dual forces a consequent to be nonpositive. A nonnegative antecedent satisfying its strict implication must then vanish. Iterate and apply the final upper certificate.
+
+**Scope.** The caller supplies the physical implications associated with the chosen rows. The verifier checks the dual bounds and activation order on the specified problem.
+
+Lean declaration `DufetelleMath.Optimization.LinearProblem.verifyUpper_after_faces_sound_real`
+after `import Foundations.Optimization.FaceCertificate`. [Lean source](../Foundations/Optimization/FaceCertificate.lean)
+
+[Compiled application](../Examples/ArchivedV13Faces.lean)
+
 ### Rational certificates for real linear upper bounds
 
 `dfm.optimization.rational-dual-bound` · Level B · Certified

@@ -806,6 +806,29 @@
       "related": [
         "dfm.probability.rational-two-time-martingale"
       ]
+    },
+    {
+      "id": "dfm.optimization.forced-face-certificates",
+      "title": "Exact certificates for forced face constraints",
+      "domain": "numerical-analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Optimization.LinearProblem.verifyUpper_after_faces_sound_real",
+      "import_module": "Foundations.Optimization.FaceCertificate",
+      "keywords": [
+        "linear programming",
+        "face reduction",
+        "rational certificate",
+        "strict feasibility"
+      ],
+      "status": "certified",
+      "hypotheses": "The real vector satisfies the original interval constraints and the strict implications associated with the reserved rows. Verify the sequence of rational face certificates and the final upper certificate.",
+      "conclusion": "The final objective bound applies to the original real vector.",
+      "proof": "Each verified dual forces a consequent to be nonpositive. A nonnegative antecedent satisfying its strict implication must then vanish. Iterate and apply the final upper certificate.",
+      "limits": "The caller supplies the physical implications associated with the chosen rows. The verifier checks the dual bounds and activation order on the specified problem.",
+      "related": [
+        "dfm.optimization.rational-dual-bound"
+      ],
+      "example": "Examples/ArchivedV13Faces.lean"
     }
   ],
   "open_questions": [
