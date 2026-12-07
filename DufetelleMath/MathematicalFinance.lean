@@ -9,6 +9,7 @@ import DufetelleMath.MathematicalFinance.StrongRealization
 import DufetelleMath.MathematicalFinance.RationalTwoTimeMarket
 import DufetelleMath.MathematicalFinance.RationalPathTree
 import DufetelleMath.MathematicalFinance.TransportDualBound
+import DufetelleMath.MathematicalFinance.TransportPhysicalBound
 import DufetelleMath.MathematicalFinance.TwoTimeCellLaws
 import DufetelleMath.MathematicalFinance.ZeroPutBoundary
 import DufetelleMath.MathematicalFinance.AdaptiveQuoteLowerBound

@@ -611,6 +611,21 @@ after `import DufetelleMath.MathematicalFinance.ButterflyColumns`. [Lean source]
 
 [Compiled application](../Examples/ButterflyCertificates.lean)
 
+### Rational dual bounds for physical two-fixing martingales
+
+`dfm.finance.continuous-transport-upper-bound` · Level A · Certified
+
+**Hypotheses.** Use a finite partition for which the quoted, observed and target contracts have compatible affine pieces. The physical laws satisfy the specified quotes, signals and marginal links. A rational upper certificate is accepted.
+
+**Conclusion.** The signed sum of actual payoff integrals is at most the accepted bound.
+
+**Formal proof.** Extract physical cell moments, represent them using endpoint and terminal slope columns, and match the market, balance and signal constraints. Cast the rational matrix to the reals and apply weak duality.
+
+**Scope.** The mathematical bound applies to each compatible market description. A numerical application supplies and verifies that description and the signed multipliers.
+
+Lean declaration `DufetelleMath.MathematicalFinance.TransportProgram.verifyUpper_sound_for_laws`
+after `import DufetelleMath.MathematicalFinance.TransportPhysicalBound`. [Lean source](../DufetelleMath/MathematicalFinance/TransportPhysicalBound.lean)
+
 ### Reciprocal conditional moment regularity
 
 `dfm.calibration.reciprocal-moment-regularity` · Level A · Certified

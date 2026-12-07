@@ -1006,6 +1006,28 @@
         "dfm.finance.two-fixing-price-bounds"
       ],
       "example": "Examples/ArchivedSPXPrimal/February0939.lean"
+    },
+    {
+      "id": "dfm.finance.continuous-transport-upper-bound",
+      "title": "Rational dual bounds for physical two-fixing martingales",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.TransportProgram.verifyUpper_sound_for_laws",
+      "import_module": "DufetelleMath.MathematicalFinance.TransportPhysicalBound",
+      "keywords": [
+        "martingale optimal transport",
+        "continuous price bounds",
+        "market quotes",
+        "dual verification"
+      ],
+      "status": "certified",
+      "hypotheses": "Use a finite partition for which the quoted, observed and target contracts have compatible affine pieces. The physical laws satisfy the specified quotes, signals and marginal links. A rational upper certificate is accepted.",
+      "conclusion": "The signed sum of actual payoff integrals is at most the accepted bound.",
+      "proof": "Extract physical cell moments, represent them using endpoint and terminal slope columns, and match the market, balance and signal constraints. Cast the rational matrix to the reals and apply weak duality.",
+      "limits": "The mathematical bound applies to each compatible market description. A numerical application supplies and verifies that description and the signed multipliers.",
+      "related": [
+        "dfm.finance.sparse-two-fixing-market-witness"
+      ]
     }
   ],
   "open_questions": [

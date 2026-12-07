@@ -42,7 +42,7 @@ seront vérifiés séparément de la logique du solveur.
 | Théorème 54.1, projection et réalisation | [`projectOpenCells_atom_eq_putButterfly`](../DufetelleMath/MathematicalFinance/OneFixingCellProjection.lean) et [`ButterflyColumns.exists_realization_close`](../DufetelleMath/MathematicalFinance/ButterflyColumns.lean) | La projection des cellules préserve les puts et restitue la masse de chaque butterfly au sommet. Toute allocation faisable des colonnes se réalise à une précision arbitraire sur de vraies lois admissibles, avec moyenne et puts conservés exactement. |
 | Théorème 54.1, certificat du programme de masses | [`ButterflyBudget.verifyOptimum_sound_real`](../Foundations/Optimization/ButterflyBudget.lean) | Un certificat rationnel accepté donne un optimum pour les masses réelles. Les charges des cellules voisines sont cumulées sur les mêmes sommets. |
 | Corollaire 54.2, formules locales | [`resource_constraints_iff_le_availableMass`](../Foundations/Optimization/ButterflyBudget.lean), `independent_cells_maximum` et récompenses locales | Les formules de la masse disponible, des écarts au seuil et de la somme des maxima sur des ressources disjointes sont démontrées. Leur raccord aux extrema sur toutes les lois et le supremum de (16) restent ouverts. |
-| §56.4, équation (17) | [`LinearProblem.objective_le_of_dualResidual`](../Foundations/Optimization/LinearCertificate.lean) et [`transport_objective_le_dual`](../DufetelleMath/MathematicalFinance/TransportDualBound.lean) | Inégalité algébrique exacte pour des multiplicateurs signés, avec le budget de colonnes (4b+2h). Le raccord entre la compression de 56.1 et la matrice de chaque problème de marché reste à formaliser. |
+| §56.4, équation (17) | [`TransportProgram.exists_feasible_of_laws`](../DufetelleMath/MathematicalFinance/TransportPhysicalBound.lean), `verifyUpper_sound_for_laws` et [`transport_objective_le_dual`](../DufetelleMath/MathematicalFinance/TransportDualBound.lean) | Les lois physiques compatibles fournissent un vecteur faisable. La matrice conserve les prix et les marginales communes et utilise le budget (4b+2h). Les certificats rationnels s'appliquent aux prix réels, y compris les limites latérales et les colonnes de pente des queues. |
 | §56.4, vérificateur de bornes | [`verifyUpper_sound_real`](../Foundations/Optimization/RationalCertificate.lean) | Les tests rationnels de faisabilité et de borne supérieure sont exécutables. Une borne supérieure acceptée s'applique à tout vecteur réel admissible. Les intervalles peuvent avoir une borne infinie ou deux extrémités égales. |
 | §56.2 et §58.6, lois discrètes | [`IsRationalLaw.toMeasure`](../Foundations/Probability/RationalFiniteLaw.lean), [`RationalTwoTimeLaw.martingale`](../Foundations/Probability/RationalTwoTimeLaw.lean) | Les masses rationnelles normalisées donnent une mesure de probabilité. Les équations de lignes donnent la véritable espérance conditionnelle et la martingale Mathlib. Les marginales sont des mesures images. |
 | §56.4, contraintes de marché | [`RationalTwoTimeMarket.verify_sound`](../DufetelleMath/MathematicalFinance/RationalTwoTimeMarket.lean) et `verifyPriceBounds_sound` | Le témoin accepté est martingal et respecte les cotations sous sa mesure. Le double certificat borne uniformément les prix des arbres admissibles sur les grilles prescrites. |
@@ -172,7 +172,21 @@ axiomes standards.
 Les imports publics et les six dossiers compilent. La régénération
 depuis l'archive reproduit chacun des six fichiers Lean à l'octet près.
 L'audit des 1 988 déclarations des chemins et des dossiers retrouve
-uniquement `propext`, `Classical.choice` et `Quot.sound`.
+uniquement `propext`, `Classical.choice` et `Quot.sound`. La suite
+complète `scripts/verify.sh` a réussi sur ce lot avec 21 513
+déclarations sur 2 463 modules et 12 193 déclarations protégées
+compatibles.
+
+## Vérification du programme continu de transport
+
+La décomposition des cellules bornées et du rayon terminal, la
+construction de la matrice, son transport de ℚ vers ℝ et le passage
+des mesures de probabilité à une solution admissible compilent.
+L’audit des 197 déclarations du lot retrouve uniquement les trois
+axiomes standards. Le raccord s'applique dès que les partitions physiques et les
+coefficients affines des contrats sont vérifiés. La génération de ces
+coefficients depuis les dossiers historiques et le contrôle de leurs
+multiplicateurs archivés restent ouverts.
 
 ## Chemin des sections 53 à 58
 
@@ -184,7 +198,7 @@ uniquement `propext`, `Classical.choice` et `Quot.sound`.
 | 53.3, réemploi des témoins | Mélanges de lois physiques, facteur rationnel et certificat de regret compilés. Reste à rejouer les sélections historiques. | Élimination d'ensembles concurrents de cotations. |
 | 54.1–2, masses des butterflies | Les deux directions sont raccordées à prix exacts pour la description vérifiée. Restent la génération de cette description pour les contrats, l'existence du certificat rationnel général et le raccord de (16). | Valorisation robuste à prix exacts. |
 | 55, résultats V12 | Raccord aux données historiques, conversion exacte et rejeu | Élevée. Validation du vérificateur sur les cas originaux. |
-| 56.1, compression | Théorème formalisé. Reste à combiner la compression avec les contraintes de bandes du programme de marché. | Réduction exacte du domaine continu lorsque les paiements ont la forme du théorème. |
+| 56.1, compression | Théorème formalisé. La compression est raccordée aux bandes de marché et de signaux du programme extérieur. Reste à instancier les contrats historiques. | Réduction exacte du domaine continu lorsque les paiements ont la forme du théorème. |
 | 56.2, réduction des faces | Fermeture, supremum réel et rejeu des certificats obtenus. L'approximation générale par des points rationnels reste ouverte. | Contraintes exactes aux frontières et distinction entre maximum et supremum. |
 | (18), couvertures à deux dates | Domination affine séparable et intégration martingale compilées. Reste à vérifier les décompositions des portefeuilles archivés, y compris les valeurs contractuelles aux seuils. | Portefeuilles semi-statiques sur le domaine continu. |
 | 57.1, boîte commune | Proposition formalisée. Reste à instancier les paires et l'ancre des six historiques archivés. | Certificats d'impossibilité indépendants du modèle. |
@@ -197,5 +211,5 @@ cassure appartient à la cellule qui commence en ce point. Deux lois
 initiales aux marginales communes sont compressées ensemble. Leurs
 marginales reconstruites sont égales entre elles, comme dans la V13.
 Les marginales prescrites indépendamment du couple requièrent un traitement
-distinct. Le raccord de marché doit encore instancier les coefficients des
-payoffs et des cotations dans la matrice du certificat.
+distinct. Le raccord numérique doit encore vérifier que les clauses des
+contrats archivés donnent les coefficients utilisés dans les certificats.
