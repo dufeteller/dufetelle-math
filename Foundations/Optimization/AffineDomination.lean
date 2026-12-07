@@ -67,4 +67,46 @@ theorem AffineLine.verifyIci_sound (line : AffineLine ℚ) {l : ℚ}
     exact Rat.cast_nonneg.mpr hc.1
   · exact Rat.cast_nonneg.mpr hc.2
 
+/-- Test a finite interval or an unbounded interval with the given lower endpoint. -/
+def AffineLine.verifyFrom (line : AffineLine ℚ) (lower : ℚ) (upper : Option ℚ) : Bool :=
+  match upper with
+  | none => line.verifyIci lower
+  | some u => line.verifyIcc lower u
+
+theorem AffineLine.verifyFrom_sound (line : AffineLine ℚ) {lower : ℚ} {upper : Option ℚ}
+    (h : line.verifyFrom lower upper = true) {x : ℝ} (hlo : (lower : ℝ) ≤ x)
+    (hup : ∀ u ∈ upper, x ≤ (u : ℝ)) : 0 ≤ line.toReal.eval x := by
+  cases upper with
+  | none => exact line.verifyIci_sound h hlo
+  | some u => exact line.verifyIcc_sound h ⟨hlo, hup u (by simp)⟩
+
+private def AffineLine.shift (line : AffineLine ℚ) (c : ℚ) : AffineLine ℚ :=
+  ⟨line.slope, line.intercept + c⟩
+
+private theorem AffineLine.shift_toReal_eval (line : AffineLine ℚ) (c : ℚ) (x : ℝ) :
+    (line.shift c).toReal.eval x = line.toReal.eval x + c := by
+  simp [shift, toReal, eval, add_assoc]
+
+/-- Test separable affine domination using one split of the constant.
+A missing upper endpoint requires checking the slope of that tail. -/
+def AffineLine.verifySeparable (left right : AffineLine ℚ) (xlo ylo split : ℚ)
+    (xup yup : Option ℚ) : Bool :=
+  (left.shift (-split)).verifyFrom xlo xup && (right.shift split).verifyFrom ylo yup
+
+theorem AffineLine.verifySeparable_sound {left right : AffineLine ℚ} {xlo ylo split : ℚ}
+    {xup yup : Option ℚ} (h : left.verifySeparable right xlo ylo split xup yup = true)
+    {x y : ℝ} (hxlo : (xlo : ℝ) ≤ x) (hxup : ∀ u ∈ xup, x ≤ (u : ℝ))
+    (hylo : (ylo : ℝ) ≤ y) (hyup : ∀ u ∈ yup, y ≤ (u : ℝ)) :
+    0 ≤ left.toReal.eval x + right.toReal.eval y := by
+  obtain ⟨hx, hy⟩ := Bool.and_eq_true_iff.mp h
+  have hx' := (left.shift (-split)).verifyFrom_sound hx hxlo hxup
+  have hy' := (right.shift split).verifyFrom_sound hy hylo hyup
+  rw [shift_toReal_eval, Rat.cast_neg] at hx'
+  rw [shift_toReal_eval] at hy'
+  have hl : (split : ℝ) ≤ left.toReal.eval x :=
+    sub_nonneg.mp (by simpa [sub_eq_add_neg] using hx')
+  have hr : -(split : ℝ) ≤ right.toReal.eval y :=
+    sub_nonneg.mp (by simpa [sub_eq_add_neg] using hy')
+  simpa using add_le_add hl hr
+
 end DufetelleMath.Optimization

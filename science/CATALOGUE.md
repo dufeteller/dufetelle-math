@@ -596,6 +596,21 @@ after `import LSV.Calibration.ConditionalSobolev.Regularity`. [Lean source](../L
 
 [Related Lean applications](../AI/Domains/MathematicalFinance.md)
 
+### Semi-static put hedges on two-time martingale laws
+
+`dfm.finance.semi-static-put-hedge` · Level A · Certified
+
+**Hypotheses.** The nonnegative normalized fixings obey the conditional-mean equation and the stated put bands. A bounded measurable position is chosen from the first fixing. The semi-static payoff dominates the signed target on the entire nonnegative domain.
+
+**Conclusion.** The expected signed target is at most cash, forward cost and the signed bid–ask put costs.
+
+**Formal proof.** Pull the first-fixing position through conditional expectation to cancel the trading gain, then integrate the pointwise bound and price the static holdings.
+
+**Scope.** Pointwise domination is specific to the supplied portfolio and payoff.
+
+Lean declaration `DufetelleMath.MathematicalFinance.twoFixing_put_hedge_upper`
+after `import DufetelleMath.MathematicalFinance.SemiStaticHedge`. [Lean source](../DufetelleMath/MathematicalFinance/SemiStaticHedge.lean)
+
 ### Stochastic superposition of a positive classical periodic comparator
 
 `dfm.calibration.periodic-comparator-superposition` · Level A · Certified
@@ -644,6 +659,21 @@ after `import LSV.StrongExistence.CalibratedLogRealization`. [Lean source](../LS
 
 Lean declaration `DufetelleMath.MathematicalFinance.transport_objective_le_dual`
 after `import DufetelleMath.MathematicalFinance.TransportDualBound`. [Lean source](../DufetelleMath/MathematicalFinance/TransportDualBound.lean)
+
+### Worst compatible price diameter and minimax marking
+
+`dfm.finance.minimax-marking` · Level A · Certified
+
+**Hypotheses.** Models have bounded prices. Each requested signal is reported in an interval of prescribed maximum width. At least one admissible model exists.
+
+**Conclusion.** The midpoint of the conditional extrema achieves the optimal uniform absolute-error guarantee, half the worst diameter.
+
+**Formal proof.** Each pair satisfying the signal-gap bounds fits in a common reply box. Compare the uniform error at the two compatible prices and take the supremum.
+
+**Scope.** The result uses the specified universe of admissible models and allows any compatible reply.
+
+Lean declaration `DufetelleMath.MathematicalFinance.MarketInformation.midpoint_minimax`
+after `import DufetelleMath.MathematicalFinance.MarketInformation`. [Lean source](../DufetelleMath/MathematicalFinance/MarketInformation.lean)
 
 ## Open questions
 

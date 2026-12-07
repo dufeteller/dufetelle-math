@@ -141,7 +141,7 @@ section	type	référence	label	page	titre	dépendances explicites	statut	déclar
 51	théorème	51.1	th:energie11	154	Boule de courbes à horizon fixé	—	Non commencé	—
 52	section	52	sec:calcul11	155	Revalorisation sous calibration exacte de courbes continues	—	Recensement des résultats	—
 53	section	53	sec:rfq12	166	Que vaut une cotation supplémentaire pour un produit à seuil ?	—	Recensement des résultats	—
-53	théorème	53.1	th:deuxlois12	166	Diamètre avant réception de la réponse	—	Non commencé	—
+53	théorème	53.1	th:deuxlois12	166	Diamètre avant réception de la réponse	—	Théorème intégralement formalisé; principe générique de décision sur des modèles et prix bornés	DufetelleMath.MathematicalFinance.MarketInformation.worstDiameter_eq_supremum_boxes; midpoint_minimax; worstDiameter_mono_information; worstDiameter_le_iff_separates
 53	lemme	53.2	lem:ferme12	167	Exactitude de la fermeture	—	Non commencé	—
 53	proposition	53.3	prop:temoins12	168	Réemploi de deux lois pour éliminer des concurrents	—	Non commencé	—
 53	identité ou inégalité numérotée	14	eq:dual12	168	—	—	Non commencé	—
@@ -155,7 +155,7 @@ section	type	référence	label	page	titre	dépendances explicites	statut	déclar
 56	lemme	56.2	lem:faces13	178	Réduction des faces pour les cellules semi-ouvertes	—	Formalisation partielle: fermeture et valeur supérieure réelle; vérificateur de suppressions certifié; quatre suppressions et valeurs archivées vérifiées; approximation rationnelle générale ouverte	DufetelleMath.Optimization.reduce_strictAffineFeasible; exists_isMaxOn_isLUB_of_closure_eq; LinearProblem.verifyUpper_after_faces_sound_real; DufetelleMath.Examples.V13LockedFaces.four_faces_verified
 56	identité ou inégalité numérotée	16	eq:dep13	176	—	—	Non commencé	—
 56	identité ou inégalité numérotée	17	eq:dual13	179	—	—	Inégalité finie formalisée et vérificateur certifié; raccord aux lois générales en cours	DufetelleMath.MathematicalFinance.transport_objective_le_dual; DufetelleMath.Optimization.LinearProblem.verifyUpper_sound_real
-56	identité ou inégalité numérotée	18	eq:hedge13	179	—	—	Formalisation partielle: domination affine locale	DufetelleMath.Optimization.AffineLine.verifyIcc_sound; DufetelleMath.Optimization.AffineLine.verifyIci_sound
+56	identité ou inégalité numérotée	18	eq:hedge13	179	—	—	Domination affine séparable exécutable et intégration martingale compilées; portefeuilles historiques ouverts	DufetelleMath.Optimization.AffineLine.verifySeparable_sound; DufetelleMath.MathematicalFinance.twoFixing_put_hedge_upper
 57	section	57	sec:achat13	179	Combien de cotations faut-il, même si les demandes sont adaptatives ?	—	Recensement des résultats	—
 57	proposition	57.1	prop:arbre13	180	Un historique de réponses commun contre toutes les politiques	—	Théorème intégralement formalisé; historiques numériques à rejouer	DufetelleMath.MathematicalFinance.QuotePolicy.not_guarantees_of_common_box
 57	proposition	57.2	prop:ruban13	181	Enveloppe certifiée entre deux coupons	—	Théorème intégralement formalisé; vérificateur exécutable certifié; tests indépendants vérifiés	DufetelleMath.Optimization.ConvexEnvelope.bounds; affine_gap_le_of_endpoints_crossing; subdivision_terminates; SegmentCertificate.verifyWidth_mark_sound

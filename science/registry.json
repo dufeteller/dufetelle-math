@@ -870,6 +870,50 @@
       "limits": "The validity of the exterior endpoint bounds and of the lower witnesses is supplied by the calling problem.",
       "related": [],
       "example": "Examples/CertifiedConvexEnvelope.lean"
+    },
+    {
+      "id": "dfm.finance.minimax-marking",
+      "title": "Worst compatible price diameter and minimax marking",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.MarketInformation.midpoint_minimax",
+      "import_module": "DufetelleMath.MathematicalFinance.MarketInformation",
+      "keywords": [
+        "bid ask",
+        "information acquisition",
+        "minimax",
+        "robust pricing"
+      ],
+      "status": "certified",
+      "hypotheses": "Models have bounded prices. Each requested signal is reported in an interval of prescribed maximum width. At least one admissible model exists.",
+      "conclusion": "The midpoint of the conditional extrema achieves the optimal uniform absolute-error guarantee, half the worst diameter.",
+      "proof": "Each pair satisfying the signal-gap bounds fits in a common reply box. Compare the uniform error at the two compatible prices and take the supremum.",
+      "limits": "The result uses the specified universe of admissible models and allows any compatible reply.",
+      "related": [
+        "dfm.finance.adaptive-quote-lower-bound"
+      ]
+    },
+    {
+      "id": "dfm.finance.semi-static-put-hedge",
+      "title": "Semi-static put hedges on two-time martingale laws",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.twoFixing_put_hedge_upper",
+      "import_module": "DufetelleMath.MathematicalFinance.SemiStaticHedge",
+      "keywords": [
+        "bid ask",
+        "hedging",
+        "martingale optimal transport",
+        "conditional expectation"
+      ],
+      "status": "certified",
+      "hypotheses": "The nonnegative normalized fixings obey the conditional-mean equation and the stated put bands. A bounded measurable position is chosen from the first fixing. The semi-static payoff dominates the signed target on the entire nonnegative domain.",
+      "conclusion": "The expected signed target is at most cash, forward cost and the signed bid–ask put costs.",
+      "proof": "Pull the first-fixing position through conditional expectation to cancel the trading gain, then integrate the pointwise bound and price the static holdings.",
+      "limits": "Pointwise domination is specific to the supplied portfolio and payoff.",
+      "related": [
+        "dfm.finance.two-time-martingale-compression"
+      ]
     }
   ],
   "open_questions": [

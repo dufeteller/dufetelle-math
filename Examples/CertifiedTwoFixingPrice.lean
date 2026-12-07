@@ -95,6 +95,12 @@ example : (Interval.mk none none : Interval ℚ).support 0 = some 0 := by decide
 example : (AffineLine.mk (-1) 2 : AffineLine ℚ).verifyIcc 0 2 = true := by decide +kernel
 example : (AffineLine.mk (-1) 2 : AffineLine ℚ).verifyIci 0 = false := by decide +kernel
 
+example : (AffineLine.mk 1 (-1) : AffineLine ℚ).verifySeparable (AffineLine.mk 0 1)
+    0 0 (-1) (some 2) none = true := by decide +kernel
+
+example : (AffineLine.mk 1 (-1) : AffineLine ℚ).verifySeparable (AffineLine.mk 0 1)
+    0 0 0 (some 2) none = false := by decide +kernel
+
 end DufetelleMath.Examples.CertifiedTwoFixingPrice
 
 /-! The physical witness from `faces_v13.json`, with its actual strict
