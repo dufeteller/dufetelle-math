@@ -23,4 +23,5 @@ import Examples
 import DufetelleMath.Optimization
 import Foundations.MeasureTheory.BarycentricWeights
 import DufetelleMath.MathematicalFinance.TransportDualBound
+import DufetelleMath.MathematicalFinance.TwoTimeCellLaws
 import DufetelleMath.MathematicalFinance.ZeroPutBoundary

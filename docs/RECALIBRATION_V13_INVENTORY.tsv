@@ -151,7 +151,7 @@ section	type	référence	label	page	titre	dépendances explicites	statut	déclar
 54	corollaire	54.2	cor:quatre12	169	Une formule à quatre strikes par seuil	—	Non commencé	—
 55	section	55	sec:tests12	171	Validation sur des fourchettes SPX et coût du certificat	—	Recensement des résultats	—
 56	section	56	sec:mart13	176	Deux fixings et deux martingales aux mêmes courbes de vanilles	—	Recensement des résultats	—
-56	théorème	56.1	th:couple13	177	Compression de deux arbres à marginales communes	eq:dep13	Formalisation partielle: mesures finies, martingale, marginales, équilibrage barycentrique; exemple à six chemins vérifié	DufetelleMath.Probability.RationalTwoTimeLaw.martingale; DufetelleMath.MeasureTheory.atomMass_moment; DufetelleMath.Examples.V13Dependence.digital_price_gap
+56	théorème	56.1	th:couple13	177	Compression de deux arbres à marginales communes	eq:dep13	Théorème intégralement formalisé; exemple à six chemins vérifié	DufetelleMath.MathematicalFinance.TwoTimeCellMoments.compress_partition_laws; ofLaws_valid; martingale_law; integral_payoff_law
 56	lemme	56.2	lem:faces13	178	Réduction des faces pour les cellules semi-ouvertes	—	Non commencé	—
 56	identité ou inégalité numérotée	16	eq:dep13	176	—	—	Non commencé	—
 56	identité ou inégalité numérotée	17	eq:dual13	179	—	—	Inégalité finie formalisée et vérificateur certifié; raccord aux lois générales en cours	DufetelleMath.MathematicalFinance.transport_objective_le_dual; DufetelleMath.Optimization.LinearProblem.verifyUpper_sound_real

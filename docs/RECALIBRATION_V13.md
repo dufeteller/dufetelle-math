@@ -34,12 +34,13 @@ seront vérifiés séparément de la logique du solveur.
 
 | Source V13 | Déclaration ou module | Garantie |
 | --- | --- | --- |
-| §56.4, équation (17) | [`LinearProblem.objective_le_of_dualResidual`](../Foundations/Optimization/LinearCertificate.lean) et [`transport_objective_le_dual`](../DufetelleMath/MathematicalFinance/TransportDualBound.lean) | Inégalité algébrique exacte pour des multiplicateurs signés, avec le budget de colonnes (4b+2h). La majoration des lois générales dépend encore de 56.1. |
+| §56.4, équation (17) | [`LinearProblem.objective_le_of_dualResidual`](../Foundations/Optimization/LinearCertificate.lean) et [`transport_objective_le_dual`](../DufetelleMath/MathematicalFinance/TransportDualBound.lean) | Inégalité algébrique exacte pour des multiplicateurs signés, avec le budget de colonnes (4b+2h). Le raccord entre la compression de 56.1 et la matrice de chaque problème de marché reste à formaliser. |
 | §56.4, vérificateur de bornes | [`verifyUpper_sound_real`](../Foundations/Optimization/RationalCertificate.lean) | Les tests rationnels de faisabilité et de borne supérieure sont exécutables. Une borne supérieure acceptée s'applique à tout vecteur réel admissible. Les intervalles peuvent avoir une borne infinie ou deux extrémités égales. |
 | §56.2 et §58.6, lois discrètes | [`IsRationalLaw.toMeasure`](../Foundations/Probability/RationalFiniteLaw.lean), [`RationalTwoTimeLaw.martingale`](../Foundations/Probability/RationalTwoTimeLaw.lean) | Les masses rationnelles normalisées donnent une mesure de probabilité. Les équations de lignes donnent la véritable espérance conditionnelle et la martingale Mathlib. Les marginales sont des mesures images. |
 | §56.4, contraintes de marché | [`RationalTwoTimeMarket.verify_sound`](../DufetelleMath/MathematicalFinance/RationalTwoTimeMarket.lean) et `verifyPriceBounds_sound` | Le témoin accepté est martingal et respecte les cotations sous sa mesure. Le double certificat borne uniformément les prix des arbres admissibles sur les grilles prescrites. |
 | §56.4, équation (18) | [`AffineLine.verifyIcc_sound`](../Foundations/Optimization/AffineDomination.lean) et `verifyIci_sound` | Tests exécutables de domination affine sur tout intervalle fermé et toute demi-droite, avec pente de queue. La décomposition de la couverture et l'intégration restent à raccorder. |
-| §56.2, reconstruction barycentrique | [`atomMass_sum` et `atomMass_moment`](../Foundations/MeasureTheory/BarycentricWeights.lean) | Deux points ordonnés conservent la masse et le premier moment avec des poids non négatifs. Le cas de deux points identiques et la linéarité de la masse haute sont couverts. |
+| Théorème 56.1 | [`TwoTimeCellMoments.compress_partition_laws`](../DufetelleMath/MathematicalFinance/TwoTimeCellLaws.lean) | Pour un ou plusieurs modèles, les intégrales de masse et de premier moment satisfont les contraintes strictes, et tout tableau admissible se reconstruit en une martingale réelle finie. La compression préserve toutes les espérances compatibles et l'égalité des lois marginales entre modèles. |
+| Théorème 56.1, reconstruction barycentrique | [`atomMass_sum` et `atomMass_moment`](../Foundations/MeasureTheory/BarycentricWeights.lean) | Deux points ordonnés conservent la masse et le premier moment avec des poids non négatifs. Le cas de deux points identiques et la linéarité de la masse haute sont couverts. |
 | §56.3, seuil verrouillé | [`strictDigital_price_eq_zero_of_zero_put`](../DufetelleMath/MathematicalFinance/ZeroPutBoundary.lean) | Des puts nuls au forward immobilisent les deux fixings pour toute loi intégrable du marché indiqué. La digitale stricte au seuil vaut zéro. |
 
 ## Instances effectivement vérifiées
@@ -73,6 +74,13 @@ contrôle également les 289 déclarations Lean produites par les onze
 nouveaux fichiers, y compris les exemples. Les seuls axiomes rencontrés
 sont `propext`, `Classical.choice` et `Quot.sound`.
 
+## Vérification de la compression
+
+Les imports publics et les six modules de compression compilent. L'audit
+ciblé couvre leurs 181 déclarations. L'inventaire de cette étape recense
+18 930 déclarations sur 2 433 modules, maintient les 12 193 déclarations
+protégées et retrouve uniquement les trois axiomes autorisés.
+
 ## Chemin des sections 53 à 58
 
 | Référence | Dépendances à formaliser ou à raccorder | Difficulté et réemploi |
@@ -82,16 +90,18 @@ sont `propext`, `Classical.choice` et `Quot.sound`.
 | (14) et (15), couverture | Domination affine, intégration avec le signe bid–ask, certificat dual | Moyenne. Couvertures et prix rapides. |
 | 53.3 et 54.1–2 | Deux lois témoins, convexité des puts en strike, ressources de masse des butterflies | Élevée. Valorisation robuste à un fixing. |
 | 55, résultats V12 | Raccord aux données historiques, conversion exacte et rejeu | Élevée. Validation du vérificateur sur les cas originaux. |
-| 56.1, compression | Intégrales sur cellules semi-ouvertes, barycentre vivant, sélection du maximum commun en (y), reconstruction des poids et des deux lois | Élevée. Réduction exacte du domaine continu avec paiements affines sur les cellules. |
+| 56.1, compression | Théorème formalisé. Reste à combiner la compression avec les contraintes de bandes du programme de marché. | Réduction exacte du domaine continu lorsque les paiements ont la forme du théorème. |
 | 56.2, réduction des faces | Certificats de maximum nul, convexité, point d'ancrage et argument de densité | Élevée. Contraintes exactes aux frontières et distinction maximum–supremum. |
 | (18), couvertures à deux dates | Séparer les morceaux en (x) et (y), vérifier les pentes et les seuils, puis annuler le gain dynamique par martingalité | Élevée. Portefeuilles semi-statiques négociables. |
 | 57.1, boîte commune | Historique, politique adaptative bornée, témoin commun et contraintes par requête | Moyenne. Certificats d'impossibilité indépendants du modèle. |
 | 57.2, enveloppes | Convexité du supremum de droites, maximum du défaut aux deux extrémités ou au croisement, borne de terminaison | Moyenne. Encadrement paramétrique uniforme. |
 | 58, expériences V13 | Marchés et témoins exacts, matrices LP, certificats de faces, réponses communes et enveloppes | Élevée. Validation empirique de la portée annoncée. |
 
-Le raccord prioritaire de 56.1 consiste à représenter les cellules et à
-choisir le maximum des barycentres vivants dans chaque cellule terminale.
-L'étape suivante agrège les poids barycentriques avec les marges communes.
-La direction des lois générales vers les masses de cellules pourra
-réutiliser les intégrales et le
-[transport d'espérance conditionnelle](../LSV/ConditionalExpectationLawTransport.lean).
+Le théorème 56.1 couvre les masses et les nœuds réels. La cellule
+terminale peut être non bornée et un atome placé exactement sur une
+cassure appartient à la cellule qui commence en ce point. Deux lois
+initiales aux marginales communes sont compressées ensemble. Leurs
+marginales reconstruites sont égales entre elles, comme dans la V13.
+Les marginales prescrites indépendamment du couple requièrent un traitement
+distinct. Le raccord de marché doit encore instancier les coefficients des
+payoffs et des cotations dans la matrice du certificat.

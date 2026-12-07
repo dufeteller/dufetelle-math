@@ -447,6 +447,21 @@ after `import DufetelleMath.MathematicalFinance.RationalTwoTimeMarket`. [Lean so
 
 [Compiled application](../Examples/CertifiedTwoFixingPrice.lean)
 
+### Finite compression of two-time martingale laws
+
+`dfm.finance.two-time-martingale-compression` · Level A · Certified
+
+**Hypotheses.** Use finite half-open partitions of the nonnegative axis and integrable two-time martingale laws with terminal mean one. Compatible payoffs have an initial affine part and a terminal affine part in each rectangle, with the initial slope constant along each row.
+
+**Conclusion.** One initial node and two terminal nodes per cell suffice to preserve all compatible payoff expectations and equality of marginal laws between the reconstructed models.
+
+**Formal proof.** Extract masses and first moments by set integrals, use conditional expectation for the row means, and share the maximum live terminal barycentre across the models. Two nonnegative weights in each rectangle preserve its mass and first moment.
+
+**Scope.** The common reconstructed marginal laws may differ from the original marginal laws. The theorem preserves the stated cell statistics and compatible expectations.
+
+Lean declaration `DufetelleMath.MathematicalFinance.TwoTimeCellMoments.compress_partition_laws`
+after `import DufetelleMath.MathematicalFinance.TwoTimeCellLaws`. [Lean source](../DufetelleMath/MathematicalFinance/TwoTimeCellLaws.lean)
+
 ### Fixed-moment uniqueness in law at a prescribed price curve
 
 `dfm.calibration.fixed-moment-law-uniqueness` · Level A · Certified

@@ -783,6 +783,29 @@
         "dfm.probability.rational-two-time-martingale"
       ],
       "example": "Examples/CertifiedTwoFixingPrice.lean"
+    },
+    {
+      "id": "dfm.finance.two-time-martingale-compression",
+      "title": "Finite compression of two-time martingale laws",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.TwoTimeCellMoments.compress_partition_laws",
+      "import_module": "DufetelleMath.MathematicalFinance.TwoTimeCellLaws",
+      "keywords": [
+        "market information",
+        "martingale optimal transport",
+        "half-open cells",
+        "common marginals",
+        "piecewise affine payoff"
+      ],
+      "status": "certified",
+      "hypotheses": "Use finite half-open partitions of the nonnegative axis and integrable two-time martingale laws with terminal mean one. Compatible payoffs have an initial affine part and a terminal affine part in each rectangle, with the initial slope constant along each row.",
+      "conclusion": "One initial node and two terminal nodes per cell suffice to preserve all compatible payoff expectations and equality of marginal laws between the reconstructed models.",
+      "proof": "Extract masses and first moments by set integrals, use conditional expectation for the row means, and share the maximum live terminal barycentre across the models. Two nonnegative weights in each rectangle preserve its mass and first moment.",
+      "limits": "The common reconstructed marginal laws may differ from the original marginal laws. The theorem preserves the stated cell statistics and compatible expectations.",
+      "related": [
+        "dfm.probability.rational-two-time-martingale"
+      ]
     }
   ],
   "open_questions": [
