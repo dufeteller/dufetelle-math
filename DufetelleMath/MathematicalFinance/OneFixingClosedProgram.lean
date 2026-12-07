@@ -176,16 +176,19 @@ theorem slopeBound_put_le (k : K) : D.slopeBound (D.put k) ≤ D.putSlopeBound :
   Finset.single_le_sum (fun j _ => D.slopeBound_nonneg (D.put j)) (Finset.mem_univ k)
 
 omit [Fintype S] in
-/-- The perturbed and corrected law is admissible and its prices are the
-usual mixed prices of the physical seed and the strict anchor. -/
-theorem realize_with_anchor (a : D.Anchor) {w : Columns → ℝ} (hw : D.Feasible w)
+/-- Record the exact measure of the admissible approximation as well as its prices. -/
+private theorem realize_with_anchor_measure (a : D.Anchor) {w : Columns → ℝ} (hw : D.Feasible w)
     {t δ : ℝ} (ht : 0 < t) (ht1 : t ≤ 1) (hδ : 0 < δ)
     (hu : ∀ i u, u ∈ (D.partition.cell i).upper → δ < u - (D.partition.cell i).lower)
     (hr : δ < t * (a.law.val : Measure ℝ).real {a.reserve} * (a.reserve - a.cutoff))
     (hmargin : ∀ k,
       let q := D.market.putPrice a.law (D.market.strikes k)
       D.putSlopeBound * δ ≤ t * (q - D.lower k) ∧ D.putSlopeBound * δ ≤ t * (D.upper k - q)) :
-    ∃ law : D.market.Law, ∀ p : ClosurePayoff D.partition,
+    ∃ law : D.market.Law,
+      (law.val : Measure ℝ) = OneFixingMarket.correctedAnchorMix
+        (shiftedLaw D.partition hw.2.1 δ) a.law.val a.reserve t
+        (∑ c, excessMoment D.partition w c) (shiftError D.partition w δ) ∧
+      ∀ p : ClosurePayoff D.partition,
       D.market.price law p.payoff =
         (1 - t) * (∫ x, p.payoff x ∂(shiftedLaw D.partition hw.2.1 δ : Measure ℝ)) +
         t * D.market.price a.law p.payoff := by
@@ -224,13 +227,30 @@ theorem realize_with_anchor (a : D.Anchor) {w : Columns → ℝ} (hw : D.Feasibl
       (integrable_shiftedLaw D.partition hw.2.1 δ measurable_id) hmean
       D.lower D.upper (fun k => D.closedPrice (D.put k) w)
       D.bands hw.2.2.2 a.strike_le_cutoff hputerror hmargin
-  refine ⟨⟨μ.toProbabilityMeasure, hμ⟩, fun p => ?_⟩
+  refine ⟨⟨μ.toProbabilityMeasure, hμ⟩, rfl, fun p => ?_⟩
   have hdest : a.cutoff < OneFixingMarket.correctedAnchorDestination
       (a.law.val : Measure ℝ) a.reserve t gap error :=
     closure_reserve_gt ht ht1 a.reserve_mass hg hsmall
   exact OneFixingMarket.integral_correctedAnchorMix_of_tail seed a.law.val ht.le ht1
     (integrable_shiftedLaw D.partition hw.2.1 δ p.measurable) (p.integrable D.market a.law)
     (p.eq_past_cutoff a.cutoff_nonnegative a.lower_le_cutoff a.upper_le_cutoff hdest a.reserve_gt)
+
+omit [Fintype S] in
+/-- The perturbed and corrected law is admissible and its prices are the
+usual mixed prices of the physical seed and the strict anchor. -/
+theorem realize_with_anchor (a : D.Anchor) {w : Columns → ℝ} (hw : D.Feasible w)
+    {t δ : ℝ} (ht : 0 < t) (ht1 : t ≤ 1) (hδ : 0 < δ)
+    (hu : ∀ i u, u ∈ (D.partition.cell i).upper → δ < u - (D.partition.cell i).lower)
+    (hr : δ < t * (a.law.val : Measure ℝ).real {a.reserve} * (a.reserve - a.cutoff))
+    (hmargin : ∀ k,
+      let q := D.market.putPrice a.law (D.market.strikes k)
+      D.putSlopeBound * δ ≤ t * (q - D.lower k) ∧ D.putSlopeBound * δ ≤ t * (D.upper k - q)) :
+    ∃ law : D.market.Law, ∀ p : ClosurePayoff D.partition,
+      D.market.price law p.payoff =
+        (1 - t) * (∫ x, p.payoff x ∂(shiftedLaw D.partition hw.2.1 δ : Measure ℝ)) +
+        t * D.market.price a.law p.payoff := by
+  obtain ⟨law, -, hprice⟩ := D.realize_with_anchor_measure a hw ht ht1 hδ hu hr hmargin
+  exact ⟨law, hprice⟩
 
 /-- Compatibility after receiving new quotations, stated as price differences. -/
 def PhysicalPair (lo hi : D.market.Law) : Prop :=
@@ -243,9 +263,16 @@ def ClosedPair (lo hi : Columns → ℝ) : Prop :=
 
 /-- Two closed feasible vectors can be approached by physical prices while
 honoring the same forward, old quote bands and acquired quote widths. -/
-theorem exists_physicalPair_close (a : D.Anchor) {w v : Columns → ℝ} (h : D.ClosedPair w v)
+theorem exists_physicalPair_close_with (a : D.Anchor) {w v : Columns → ℝ} (h : D.ClosedPair w v)
+    (P : Measure ℝ → Prop)
+    (hp : ∀ n : ℕ, P (OneFixingMarket.correctedAnchorMix
+      (shiftedLaw D.partition h.1.2.1 ((mixStep n) ^ 2)) a.law.val a.reserve (mixStep n)
+      (∑ c, excessMoment D.partition w c) (shiftError D.partition w ((mixStep n) ^ 2))))
+    (hq : ∀ n : ℕ, P (OneFixingMarket.correctedAnchorMix
+      (shiftedLaw D.partition h.2.1.2.1 ((mixStep n) ^ 2)) a.law.val a.reserve (mixStep n)
+      (∑ c, excessMoment D.partition v c) (shiftError D.partition v ((mixStep n) ^ 2))))
     {ε : ℝ} (hε : 0 < ε) :
-    ∃ lo hi : D.market.Law, D.PhysicalPair lo hi ∧
+    ∃ lo hi : D.market.Law, P lo.val ∧ P hi.val ∧ D.PhysicalPair lo hi ∧
       |(D.market.price lo D.target.payoff - D.market.price hi D.target.payoff) -
         (D.closedPrice D.target w - D.closedPrice D.target v)| < ε := by
   let δ (n : ℕ) := (mixStep n) ^ 2
@@ -288,14 +315,14 @@ theorem exists_physicalPair_close (a : D.Anchor) {w v : Columns → ℝ} (h : D.
   have ht := mixStep_pos n
   have ht1 := mixStep_le_one n
   have hδ : 0 < δ n := pow_pos ht 2
-  obtain ⟨lo, hlo⟩ := D.realize_with_anchor a h.1 ht ht1 hδ hwidth hreserve hmargin
-  obtain ⟨hi, hhi⟩ := D.realize_with_anchor a h.2.1 ht ht1 hδ hwidth hreserve hmargin
+  obtain ⟨lo, hloμ, hlo⟩ := D.realize_with_anchor_measure a h.1 ht ht1 hδ hwidth hreserve hmargin
+  obtain ⟨hi, hhiμ, hhi⟩ := D.realize_with_anchor_measure a h.2.1 ht ht1 hδ hwidth hreserve hmargin
   have happrox {z : Columns → ℝ} (hz : D.Feasible z) (p : ClosurePayoff D.partition) :
       |(∫ x, p.payoff x ∂(shiftedLaw D.partition hz.2.1 (δ n) : Measure ℝ)) -
         D.closedPrice p z| ≤ D.slopeBound p * δ n :=
     integral_shiftedLaw_error D.partition hz.2.1 hz.1 hδ hwidth p.payoff p.measurable
       p.pieces p.compatible (D.slopeBound_nonneg p) (D.abs_slope_le p) p.tailSlope
-  refine ⟨lo, hi, ?_, ?_⟩
+  refine ⟨lo, hi, hloμ.symm ▸ hp n, hhiμ.symm ▸ hq n, ?_, ?_⟩
   · intro j
     rw [hlo, hhi]
     exact closure_signal_le ht.le ht1 (h.2.2 j)
@@ -310,6 +337,16 @@ theorem exists_physicalPair_close (a : D.Anchor) {w v : Columns → ℝ} (h : D.
       _ ≤ |D.market.price lo D.target.payoff - D.closedPrice D.target w| +
           |-(D.market.price hi D.target.payoff - D.closedPrice D.target v)| := abs_add_le _ _
       _ < ε := by rw [abs_neg]; linarith
+
+/-- Physical pairs approximate the objective while satisfying all quoted bands and widths. -/
+theorem exists_physicalPair_close (a : D.Anchor) {w v : Columns → ℝ} (h : D.ClosedPair w v)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ lo hi : D.market.Law, D.PhysicalPair lo hi ∧
+      |(D.market.price lo D.target.payoff - D.market.price hi D.target.payoff) -
+        (D.closedPrice D.target w - D.closedPrice D.target v)| < ε := by
+  obtain ⟨lo, hi, -, -, hp, hprice⟩ := D.exists_physicalPair_close_with a h
+    (fun _ => True) (fun _ => trivial) (fun _ => trivial) hε
+  exact ⟨lo, hi, hp, hprice⟩
 
 end OneFixingClosedProgram
 
