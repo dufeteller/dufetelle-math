@@ -336,6 +336,18 @@ Le rejeu reproduit les six fichiers à l’octet près. La bibliothèque et
 les exemples compilent. Les 1 390 déclarations auditées dépendent
 uniquement de `propext`, `Classical.choice` et `Quot.sound`.
 
+## Vérification du contre-exemple de sous-modularité
+
+Pour le relevé SPX du 25 août 2023 à 15 h 45, Lean accepte les huit
+couples de lois et les huit duaux des sous-ensembles de jambes. Chaque
+borne extérieure s’applique à toutes les lois de marché compatibles
+avec les largeurs des demandes. Le gain du coupon seul est strictement
+compris entre 67,0908 et 67,0909 points de base. Après le rappel, il est
+strictement compris entre 169,0554 et 169,0555 points de base. Les
+314 déclarations auditées dépendent seulement des trois axiomes standards.
+[Contre-exemple](../Examples/ArchivedSPXSignalDiameters/DiminishingReturns.lean) ·
+[script de rejeu](../scripts/import_v13_spx_signal_diameters.py).
+
 ## Vérification du calcul relatif en fibre
 
 Le module compile et ses 59 déclarations utilisent `propext`,
