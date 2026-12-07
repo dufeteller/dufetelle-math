@@ -752,6 +752,23 @@ after `import DufetelleMath.MathematicalFinance.TransportDualBound`. [Lean sourc
 Lean declaration `DufetelleMath.MathematicalFinance.MarketInformation.midpoint_minimax`
 after `import DufetelleMath.MathematicalFinance.MarketInformation`. [Lean source](../DufetelleMath/MathematicalFinance/MarketInformation.lean)
 
+### Attained continuous price bound for the archived SPX autocall
+
+`dfm.finance.archived-spx-february-optimum` · Level B · Certified
+
+**Hypotheses.** The original February 2 SPX snapshot with March 18 and April 14 expiries, normalized forwards and twenty-two retained put quotes.
+
+**Conclusion.** The exact maximum is 9905782283/9506875000. The signed rational dual bounds all physical compatible martingale laws, and the original twenty-five-path law attains it.
+
+**Formal proof.** Compile the inclusive barrier and put pieces, verify the continuous transport dual, and identify the original path price under its real martingale measure.
+
+**Scope.** The result is for this dated market, its quoted put bands and the stated discounted autocall. The companion historical modules verify the remaining continuous upper certificates.
+
+Lean declaration `DufetelleMath.Examples.ArchivedSPXDual.ExactFebruaryPrice.exact_optimum`
+after `import Examples.ArchivedSPXDual.ExactFebruaryPrice`. [Lean source](../Examples/ArchivedSPXDual/ExactFebruaryPrice.lean)
+
+[Compiled application](../Examples/ArchivedSPXDual/February0939.lean)
+
 ### Exact market verification for a finite path list
 
 `dfm.finance.sparse-two-fixing-market-witness` · Level B · Certified

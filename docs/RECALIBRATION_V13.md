@@ -49,6 +49,7 @@ seront vérifiés séparément de la logique du solveur.
 | §56.4, contraintes de marché | [`RationalTwoTimeMarket.verify_sound`](../DufetelleMath/MathematicalFinance/RationalTwoTimeMarket.lean) et `verifyPriceBounds_sound` | Le témoin accepté est martingal et respecte les cotations sous sa mesure. Le double certificat borne uniformément les prix des arbres admissibles sur les grilles prescrites. |
 | §§56 et 58, témoins sur listes de chemins | [`RationalPathTree.verifyNormalizedMarket_sound`](../DufetelleMath/MathematicalFinance/RationalPathTree.lean), `normalized_of_verifyNormalizedMarket` et `verifyCommonMarginals_sound` | Le vérificateur calcule la martingalité, les 22 puts et les prix sur les chemins fournis. Les lois associées sont non négatives presque sûrement, de moyenne un aux deux fixings. Les marginales sont comparées comme mesures images, après agrégation des chemins de même valeur terminale. |
 | §56.4, compilation des contrats | [`RationalCutGrid.partition`](../Foundations/MeasureTheory/RationalCutGrid.lean), [`ThresholdPayoff.compatible_of_verifyPieces`](../DufetelleMath/MathematicalFinance/ThresholdPayoff.lean) et [coefficients des puts](../DufetelleMath/MathematicalFinance/TransportPutPieces.lean) | Une grille rationnelle croissante depuis zéro partitionne le demi-axe, y compris la queue. Lean vérifie que chaque branche des contrats conserve ses valeurs réelles sur les cellules physiques. |
+| §56.4, vérification des colonnes | [`TransportProgram.verifyTransportUpper_eq`](../DufetelleMath/MathematicalFinance/TransportProgram.lean) | Pour les chemins, le calcul du résidu utilise les trois lignes de bilan concernées et les lignes de signaux. Lean prouve son identité avec le contrôle de toute la matrice. |
 | §56.4, équation (18) | [`AffineLine.verifySeparable_sound`](../Foundations/Optimization/AffineDomination.lean) et [`twoFixing_put_hedge_upper`](../DufetelleMath/MathematicalFinance/SemiStaticHedge.lean) | La domination affine séparable est vérifiée sur chaque rectangle réel, borné ou non. L'intégration sous la martingale annule le gain de la position bornée et conserve le coût signé des puts aux fourchettes. Les décompositions et portefeuilles historiques restent à rejouer. |
 | Théorème 56.1 | [`TwoTimeCellMoments.compress_partition_laws`](../DufetelleMath/MathematicalFinance/TwoTimeCellLaws.lean) | Pour un ou plusieurs modèles, les intégrales de masse et de premier moment satisfont les contraintes strictes, et tout tableau admissible se reconstruit en une martingale réelle finie. La compression préserve toutes les espérances compatibles et l'égalité des lois marginales entre modèles. |
 | Théorème 56.1, reconstruction barycentrique | [`atomMass_sum` et `atomMass_moment`](../Foundations/MeasureTheory/BarycentricWeights.lean) | Deux points ordonnés conservent la masse et le premier moment avec des poids non négatifs. Le cas de deux points identiques et la linéarité de la masse haute sont couverts. |
@@ -81,7 +82,8 @@ seront vérifiés séparément de la logique du solveur.
   échéances du 18 mars et du 14 avril. Les 25 masses d'origine donnent
   une vraie martingale, vérifient les 22 fourchettes retenues et
   reproduisent exactement le prix (9905782283/9506875000).
-  Le dual correspondant reste à rejouer.
+  Le [certificat continu et la loi qui l’atteint](../Examples/ArchivedSPXDual/ExactFebruaryPrice.lean)
+  donnent aussi un maximum physique égal à cette fraction.
 - Les témoins primaux des 36 configurations SPX, pour les deux contrats,
   ont été vérifiés à partir de `experiences_v13.json` et de
   `marches_v13.json`. Les six dossiers sont ceux du
@@ -97,7 +99,16 @@ seront vérifiés séparément de la logique du solveur.
   communes. Les 22 puts de chaque cas sont normalisés à partir des prix
   archivés. Le [script de rejeu](../scripts/import_v13_spx_witnesses.py)
   vérifie l'empreinte des deux fichiers sources et régénère les données
-  Lean. Les bornes d'optimalité sur le domaine continu restent ouvertes.
+  Lean.
+- Les 216 certificats duaux historiques sont vérifiés en fractions
+  exactes. Pour chaque configuration et chaque contrat, ils couvrent
+  le prix haut, le prix bas et le plus grand écart à marginales communes.
+  Chaque borne s’écarte de son témoin physique d’au plus (1/100000) du
+  nominal. Les bornes portent sur toutes les lois martingales
+  normalisées compatibles avec les 22 puts de la configuration.
+  [Contrats et correction continue](../Examples/ArchivedSPXDual/Common.lean) ·
+  [dossiers Lean](../Examples/ArchivedSPXDual/February0939.lean) ·
+  [script de rejeu](../scripts/import_v13_spx_duals.py).
 - [Deux exemples de butterflies de la V13, §54](../Examples/ButterflyCertificates.lean).
   Les lois du graphique de seuil 4340 ont la moyenne et les prix de puts
   annoncés. Lean retrouve sous leurs mesures les prix digitaux (1) et
@@ -109,8 +120,8 @@ seront vérifiés séparément de la logique du solveur.
   sur un exemple où l'écart vaut zéro aux deux extrémités. Il couvre aussi
   le cas parallèle et rejette un segment dégénéré.
 
-Les 288 décisions V12 et le contrôle des duaux des 36 configurations
-SPX restent ouverts.
+Les 288 décisions V12, les portefeuilles semi-statiques et les autres
+familles d’expériences V13 restent à rejouer.
 
 Les tests numériques déclarés utilisent `decide +kernel`. La décision
 exécutable et le théorème de correction restent utilisables séparément.
@@ -186,9 +197,9 @@ construction de la matrice, son transport de ℚ vers ℝ et le passage
 des mesures de probabilité à une solution admissible compilent.
 L’audit des 197 déclarations du lot retrouve uniquement les trois
 axiomes standards. Le raccord s'applique dès que les partitions physiques et les
-coefficients affines des contrats sont vérifiés. La génération de ces
-coefficients depuis les dossiers historiques et le contrôle de leurs
-multiplicateurs archivés restent ouverts.
+coefficients affines des contrats sont vérifiés. Les deux contrats du panel SPX historique ont été raccordés à ce
+résultat. La couverture des dossiers de stress, des cotations ajoutées
+et des portefeuilles semi-statiques reste ouverte.
 
 Le compilateur des seuils et des puts vérifie aussi la séparation des
 branches sur toute leur cellule. [La sélection de lignes](../Foundations/Optimization/CertificateRowSelection.lean)
@@ -212,6 +223,17 @@ Le lot suivant sur la réserve à un fixing, la fermeture des cônes de
 type fini et les duaux rationnels compile. Ses 67 déclarations
 n’utilisent que les trois axiomes standards.
 
+## Vérification des bornes continues SPX
+
+Les six dossiers des duaux historiques ont compilé. Pour chacun des
+216 résultats, une preuve Lean contrôle les pièces des contrats, les
+multiplicateurs et la distance au témoin primal. Le théorème de
+correction est instancié à chaque résultat. Le premier autocall de
+février est en outre certifié avec un maximiseur physique explicite.
+La régénération reproduit les six fichiers à l’octet près. L’audit
+porte sur 4 245 déclarations et ne trouve que les trois axiomes
+standards.
+
 ## Chemin des sections 53 à 58
 
 | Référence | Dépendances à formaliser ou à raccorder | Difficulté et réemploi |
@@ -222,12 +244,12 @@ n’utilisent que les trois axiomes standards.
 | 53.3, réemploi des témoins | Mélanges de lois physiques, facteur rationnel et certificat de regret compilés. Reste à rejouer les sélections historiques. | Élimination d'ensembles concurrents de cotations. |
 | 54.1–2, masses des butterflies | Les deux directions sont raccordées à prix exacts pour la description vérifiée. L’existence du certificat rationnel est établie. Restent la génération de la description des contrats et la formule du supremum atomique. | Valorisation robuste à prix exacts. |
 | 55, résultats V12 | Raccord aux données historiques, conversion exacte et rejeu | Élevée. Validation du vérificateur sur les cas originaux. |
-| 56.1, compression | Théorème formalisé. La compression est raccordée aux bandes de marché et de signaux du programme extérieur. Reste à instancier les contrats historiques. | Réduction exacte du domaine continu lorsque les paiements ont la forme du théorème. |
+| 56.1, compression | Théorème formalisé. La compression est raccordée aux bandes de marché et de signaux du programme extérieur. Les deux contrats historiques sont instanciés. Les autres familles de contrats restent à raccorder. | Réduction exacte du domaine continu lorsque les paiements ont la forme du théorème. |
 | 56.2, réduction des faces | Fermeture réelle, approche par des témoins rationnels physiques et rejeu des certificats de faces obtenus. | Contraintes exactes aux frontières et distinction entre maximum et supremum. |
 | (18), couvertures à deux dates | Domination affine séparable et intégration martingale compilées. Reste à vérifier les décompositions des portefeuilles archivés, y compris les valeurs contractuelles aux seuils. | Portefeuilles semi-statiques sur le domaine continu. |
 | 57.1, boîte commune | Proposition formalisée. Reste à instancier les paires et l'ancre des six historiques archivés. | Certificats d'impossibilité indépendants du modèle. |
 | 57.2, enveloppes | Encadrement, contrôle du défaut, vérificateur de largeur et taux d'arrêt compilés. Reste à vérifier les enveloppes SPX archivées et à raccorder le producteur de subdivisions. | Encadrement paramétrique uniforme. |
-| 58, expériences V13 | Témoins primaux des 36 marchés vérifiés pour les deux contrats. Restent les duaux historiques, les réponses communes et les enveloppes. | Élevée. Validation empirique de la portée annoncée. |
+| 58, expériences V13 | Témoins primaux et 216 duaux historiques vérifiés. Restent les réponses communes, les couvertures et les enveloppes. | Élevée. Validation empirique de la portée annoncée. |
 
 Le théorème 56.1 couvre les masses et les nœuds réels. La cellule
 terminale peut être non bornée et un atome placé exactement sur une
@@ -235,5 +257,4 @@ cassure appartient à la cellule qui commence en ce point. Deux lois
 initiales aux marginales communes sont compressées ensemble. Leurs
 marginales reconstruites sont égales entre elles, comme dans la V13.
 Les marginales prescrites indépendamment du couple requièrent un traitement
-distinct. Le raccord numérique doit encore vérifier que les clauses des
-contrats archivés donnent les coefficients utilisés dans les certificats.
+distinct. Le compilateur vérifie les clauses des deux contrats du panel historique.

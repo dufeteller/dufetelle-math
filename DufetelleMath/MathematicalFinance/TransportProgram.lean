@@ -356,6 +356,83 @@ theorem linearProblem_toReal (T : TransportProgram ℚ B H I J Q S) :
 
 end Rational
 
+section ColumnResidual
+
+variable [Fintype Q] [Fintype S]
+  (T : TransportProgram ℚ B H I J Q S)
+
+/-- Model-path columns touch three balance rows and the signal rows.
+Aggregate columns retain the general transpose formula. -/
+def columnMultiplier (y : Row → ℚ) (c : Col) : ℚ :=
+  match c with
+  | .inl a => transposeMultiply T.linearProblem.matrix y (.inl a)
+  | .inr (h, (i, jb)) =>
+    y (.inr (.inl (h, .inl jb))) +
+      (T.terminalCell jb.1).columnMass jb.2 * y (.inr (.inl (h, .inr (i, false)))) +
+      (T.terminalCell jb.1).columnMoment jb.2 * y (.inr (.inl (h, .inr (i, true)))) +
+      ∑ s, T.path (T.signal s h) i jb * y (.inr (.inr s))
+
+omit [Fintype B] [Fintype H] [Fintype I] [Fintype J] [Fintype Q] [Fintype S] in
+private theorem aggregate_matrix_path_zero (r : B × (Bool ⊕ ((I × Bool) ⊕ Q)))
+    (h : H) (i : I) (jb : J × Bool) :
+    T.matrix (.inl r) (.inr (h, (i, jb))) = 0 := by
+  rcases r with ⟨b, f | ⟨k, f⟩ | q⟩
+  · cases f <;> simp [matrix, aggregate]
+  · cases f
+    · simp [matrix, aggregate]
+    · cases hu : (T.initialCell k).upper <;> simp [matrix, aggregate, hu]
+  · simp [matrix, aggregate]
+
+theorem columnMultiplier_eq (y : Row → ℚ) (c : Col) :
+    T.columnMultiplier y c = transposeMultiply T.linearProblem.matrix y c := by
+  rcases c with a | ⟨h, i, jb⟩
+  · rfl
+  · simp only [columnMultiplier, transposeMultiply, linearProblem, Fintype.sum_sum_type,
+      aggregate_matrix_path_zero, zero_mul, Finset.sum_const_zero, zero_add]
+    apply congrArg₂ (· + ·) _ _
+    swap
+    · simp [matrix]
+    rw [Fintype.sum_prod_type, Finset.sum_eq_single h]
+    · simp only [Fintype.sum_sum_type]
+      have hterm :
+          (∑ k : J × Bool, T.matrix (.inr (.inl (h, .inl k))) (.inr (h, i, jb)) *
+            y (.inr (.inl (h, .inl k)))) = y (.inr (.inl (h, .inl jb))) := by
+        simp [matrix, model, aggregate, pick, ite_mul]
+      have hrows (k : I) (f : Bool) :
+          T.matrix (.inr (.inl (h, .inr (k, f)))) (.inr (h, i, jb)) =
+            pick k i * (if f then (T.terminalCell jb.1).columnMoment jb.2
+              else (T.terminalCell jb.1).columnMass jb.2) := by
+        cases f <;> simp [matrix, model, aggregate]
+      rw [hterm]
+      simp only [Fintype.sum_prod_type, hrows, Fintype.sum_bool, Bool.false_eq_true,
+        ↓reduceIte, pick, ite_mul, one_mul, zero_mul]
+      simp only [Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte, Finset.sum_add_distrib]
+      ac_rfl
+    · intro k _ hne
+      have hh (r : (J × Bool) ⊕ (I × Bool)) :
+          T.matrix (.inr (.inl (k, r))) (.inr (h, i, jb)) = 0 := by
+        rcases r with m | ⟨i', f⟩
+        · simp [matrix, model, aggregate, Ne.symm hne]
+        · cases f <;> simp [matrix, model, aggregate, Ne.symm hne]
+      simp [hh]
+    · simp
+
+/-- Verify a transport upper certificate without recomputing zero path-column entries. -/
+def verifyTransportUpper (certificate : UpperCertificate Row ℚ) (bound : ℚ) : Bool :=
+  let p := T.linearProblem
+  decide ((∀ i, (p.rows i).support (certificate.multiplier i) = some (certificate.rowCap i)) ∧
+    0 ≤ certificate.residualBound ∧
+    (∀ j, p.objective j - T.columnMultiplier certificate.multiplier j ≤ certificate.residualBound) ∧
+    p.dualBound certificate ≤ bound)
+
+theorem verifyTransportUpper_eq (certificate : UpperCertificate Row ℚ) (bound : ℚ) :
+    T.verifyTransportUpper certificate bound = T.linearProblem.verifyUpper certificate bound := by
+  apply Bool.eq_iff_iff.mpr
+  rw [T.linearProblem.verifyUpper_eq_true]
+  simp only [verifyTransportUpper, decide_eq_true_eq, T.columnMultiplier_eq, LinearProblem.ValidUpper]
+
+end ColumnResidual
+
 end TransportProgram
 
 end DufetelleMath.MathematicalFinance

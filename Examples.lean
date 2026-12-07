@@ -15,6 +15,13 @@ import Examples.ArchivedSPXPrimal.February0939
 import Examples.ArchivedSPXPrimal.September1030
 import Examples.ArchivedSPXPrimal.September1330
 import Examples.ArchivedSPXPrimal.September1530
+import Examples.ArchivedSPXDual.August1545
+import Examples.ArchivedSPXDual.AugustClose
+import Examples.ArchivedSPXDual.ExactFebruaryPrice
+import Examples.ArchivedSPXDual.February0939
+import Examples.ArchivedSPXDual.September1030
+import Examples.ArchivedSPXDual.September1330
+import Examples.ArchivedSPXDual.September1530
 import Examples.CertifiedConvexEnvelope
 import Examples.OneFixingCertificates
 import Examples.ButterflyCertificates

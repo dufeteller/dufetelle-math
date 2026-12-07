@@ -1072,6 +1072,30 @@
         "dfm.optimization.rational-active-face-approximation",
         "dfm.finance.exact-grid-butterfly-extrema"
       ]
+    },
+    {
+      "id": "dfm.finance.archived-spx-february-optimum",
+      "title": "Attained continuous price bound for the archived SPX autocall",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.Examples.ArchivedSPXDual.ExactFebruaryPrice.exact_optimum",
+      "import_module": "Examples.ArchivedSPXDual.ExactFebruaryPrice",
+      "keywords": [
+        "SPX",
+        "martingale optimal transport",
+        "autocall",
+        "February 2022"
+      ],
+      "status": "certified",
+      "hypotheses": "The original February 2 SPX snapshot with March 18 and April 14 expiries, normalized forwards and twenty-two retained put quotes.",
+      "conclusion": "The exact maximum is 9905782283/9506875000. The signed rational dual bounds all physical compatible martingale laws, and the original twenty-five-path law attains it.",
+      "proof": "Compile the inclusive barrier and put pieces, verify the continuous transport dual, and identify the original path price under its real martingale measure.",
+      "limits": "The result is for this dated market, its quoted put bands and the stated discounted autocall. The companion historical modules verify the remaining continuous upper certificates.",
+      "related": [
+        "dfm.finance.continuous-transport-upper-bound",
+        "dfm.finance.sparse-two-fixing-market-witness"
+      ],
+      "example": "Examples/ArchivedSPXDual/February0939.lean"
     }
   ],
   "open_questions": [
