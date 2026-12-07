@@ -1,0 +1,155 @@
+<html lang="en"><head><meta charset="UTF-8"></meta><meta name="viewport" content="width=device-width, initial-scale=1"></meta><link rel="stylesheet" href=".././style.css"></link><link rel="icon" href=".././favicon.svg"></link><link rel="mask-icon" href=".././favicon.svg" color="#000000"></link><link rel="prefetch" href=".././/declarations/declaration-data.bmp" as="image"></link><title>LSV.MeasurableSolutionLawTransfer</title><script defer="true" src=".././mathjax-config.js"></script><script defer="true" src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="true" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script><script>const SITE_ROOT=".././";</script><script>const MODULE_NAME="LSV.MeasurableSolutionLawTransfer";</script><script type="module" src=".././jump-src.js"></script><script type="module" src=".././search.js"></script><script type="module" src=".././expand-nav.js"></script><script type="module" src=".././how-about.js"></script><script type="module" src=".././instances.js"></script><script type="module" src=".././importedBy.js"></script></head><body><input id="nav_toggle" type="checkbox"></input><header><h1><label for="nav_toggle"></label><span>Documentation</span></h1><h2 class="header_filename break_within"><span class="name">LSV</span>.<span class="name">MeasurableSolutionLawTransfer</span></h2><form id="search_form"><input type="text" name="q" autocomplete="off"></input>&#32;<button id="search_button" onclick="javascript: form.action='.././search.html';">Search</button></form></header><nav class="internal_nav"><p><a href="#top">return to top</a></p><p class="gh_nav_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/f3dac839554be5f49c8a8a6a1ead6a9a7c5f63a2/LSV/MeasurableSolutionLawTransfer.lean">source</a></p><div class="imports"><details><summary>Imports</summary><ul><li><a href=".././Init.html">Init</a></li><li><a href=".././LSV/ScalarSolutionMapExistence.html">LSV.ScalarSolutionMapExistence</a></li></ul></details><details><summary>Imported by</summary><ul id="imported-by-LSV.MeasurableSolutionLawTransfer" class="imported-by-list"></ul></details></div><div class="nav_link"><a class="break_within" href="#LSV.measurable_factor_joint_law_transfer"><span class="name">LSV</span>.<span class="name">measurable_factor_joint_law_transfer</span></a></div><div class="nav_link"><a class="break_within" href="#LSV.measurable_factor_law_transfer"><span class="name">LSV</span>.<span class="name">measurable_factor_law_transfer</span></a></div><div class="nav_link"><a class="break_within" href="#LSV.measurable_factor_input_recovery"><span class="name">LSV</span>.<span class="name">measurable_factor_input_recovery</span></a></div><div class="nav_link"><a class="break_within" href="#LSV.continuous_solution_past_factor_transfer"><span class="name">LSV</span>.<span class="name">continuous_solution_past_factor_transfer</span></a></div></nav><main>
+<div class="decl" id="LSV.measurable_factor_joint_law_transfer"><div class="theorem"><div class="gh_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/f3dac839554be5f49c8a8a6a1ead6a9a7c5f63a2/LSV/MeasurableSolutionLawTransfer.lean">source</a></div><div class="decl_header"><span class="decl_kind">theorem</span>
+<span class="decl_name"><a class="break_within" href=".././LSV/MeasurableSolutionLawTransfer.html#LSV.measurable_factor_joint_law_transfer"><span class="name">LSV</span>.<span class="name">measurable_factor_joint_law_transfer</span></a></span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω</span> : <a href=".././foundational_types.html">Type</a> u_1}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω'</span> : <a href=".././foundational_types.html">Type</a> u_2}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">E</span> : <a href=".././foundational_types.html">Type</a> u_3}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Y</span> : <a href=".././foundational_types.html">Type</a> u_4}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Ω</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Ω'</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">E</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Y</span></span>]</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">μ</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/Measure/MeasureSpaceDef.html#MeasureTheory.Measure">MeasureTheory.Measure</a> <span class="fn">Ω</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">ν</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/Measure/MeasureSpaceDef.html#MeasureTheory.Measure">MeasureTheory.Measure</a> <span class="fn">Ω'</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">I</span> : <span class="fn"><span class="fn">Ω</span> → <span class="fn">E</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hI</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#Measurable">Measurable</a> <span class="fn">I</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">J</span> : <span class="fn"><span class="fn">Ω'</span> → <span class="fn">E</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hJ</span> : <span class="fn"><a href=".././Mathlib/Probability/HasLaw.html#ProbabilityTheory.HasLaw">ProbabilityTheory.HasLaw</a> <span class="fn">J</span> <span class="fn">(<a href=".././Mathlib/MeasureTheory/Measure/Map.html#MeasureTheory.Measure.map">MeasureTheory.Measure.map</a> <span class="fn">I</span> <span class="fn">μ</span>)</span> <span class="fn">ν</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">X</span> : <span class="fn"><span class="fn">Ω</span> → <span class="fn">Y</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hX</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#Measurable">Measurable</a> <span class="fn">X</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">F</span> : <span class="fn"><span class="fn">E</span> → <span class="fn">Y</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hF</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#Measurable">Measurable</a> <span class="fn">F</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">he</span> : <span class="fn"><span class="fn">X</span> =ᵐ[<span class="fn">μ</span>] <span class="fn">F</span> <a href=".././Init/Prelude.html#Function.comp">∘</a> <span class="fn">I</span></span>)</span></span>
+<span class="decl_args"> :</span><div class="decl_type"><span class="fn"><a href=".././Mathlib/Probability/HasLaw.html#ProbabilityTheory.HasLaw">ProbabilityTheory.HasLaw</a> <span class="fn">(fun (<span class="fn">ω</span> : <span class="fn">Ω'</span>) =&gt; <a href=".././Init/Prelude.html#Prod.mk">(</a><span class="fn"><span class="fn">J</span> <span class="fn">ω</span></span><a href=".././Init/Prelude.html#Prod.mk">,</a> <span class="fn"><span class="fn">F</span> <span class="fn">(<span class="fn">J</span> <span class="fn">ω</span>)</span></span><a href=".././Init/Prelude.html#Prod.mk">)</a>)</span> <span class="fn">(<a href=".././Mathlib/MeasureTheory/Measure/Map.html#MeasureTheory.Measure.map">MeasureTheory.Measure.map</a> <span class="fn">(fun (<span class="fn">ω</span> : <span class="fn">Ω</span>) =&gt; <a href=".././Init/Prelude.html#Prod.mk">(</a><span class="fn"><span class="fn">I</span> <span class="fn">ω</span></span><a href=".././Init/Prelude.html#Prod.mk">,</a> <span class="fn"><span class="fn">X</span> <span class="fn">ω</span></span><a href=".././Init/Prelude.html#Prod.mk">)</a>)</span> <span class="fn">μ</span>)</span> <span class="fn">ν</span></span></div></div><p>Once a measurable path map is known on one input law, applying it to
+any other input with that law gives the same joint input/solution law.</p></div></div><div class="decl" id="LSV.measurable_factor_law_transfer"><div class="theorem"><div class="gh_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/f3dac839554be5f49c8a8a6a1ead6a9a7c5f63a2/LSV/MeasurableSolutionLawTransfer.lean">source</a></div><div class="decl_header"><span class="decl_kind">theorem</span>
+<span class="decl_name"><a class="break_within" href=".././LSV/MeasurableSolutionLawTransfer.html#LSV.measurable_factor_law_transfer"><span class="name">LSV</span>.<span class="name">measurable_factor_law_transfer</span></a></span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω</span> : <a href=".././foundational_types.html">Type</a> u_1}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω'</span> : <a href=".././foundational_types.html">Type</a> u_2}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">E</span> : <a href=".././foundational_types.html">Type</a> u_3}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Y</span> : <a href=".././foundational_types.html">Type</a> u_4}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Ω</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Ω'</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">E</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Y</span></span>]</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">μ</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/Measure/MeasureSpaceDef.html#MeasureTheory.Measure">MeasureTheory.Measure</a> <span class="fn">Ω</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">ν</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/Measure/MeasureSpaceDef.html#MeasureTheory.Measure">MeasureTheory.Measure</a> <span class="fn">Ω'</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">I</span> : <span class="fn"><span class="fn">Ω</span> → <span class="fn">E</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hI</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#Measurable">Measurable</a> <span class="fn">I</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">J</span> : <span class="fn"><span class="fn">Ω'</span> → <span class="fn">E</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hJ</span> : <span class="fn"><a href=".././Mathlib/Probability/HasLaw.html#ProbabilityTheory.HasLaw">ProbabilityTheory.HasLaw</a> <span class="fn">J</span> <span class="fn">(<a href=".././Mathlib/MeasureTheory/Measure/Map.html#MeasureTheory.Measure.map">MeasureTheory.Measure.map</a> <span class="fn">I</span> <span class="fn">μ</span>)</span> <span class="fn">ν</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">X</span> : <span class="fn"><span class="fn">Ω</span> → <span class="fn">Y</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hX</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#Measurable">Measurable</a> <span class="fn">X</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">F</span> : <span class="fn"><span class="fn">E</span> → <span class="fn">Y</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hF</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#Measurable">Measurable</a> <span class="fn">F</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">he</span> : <span class="fn"><span class="fn">X</span> =ᵐ[<span class="fn">μ</span>] <span class="fn">F</span> <a href=".././Init/Prelude.html#Function.comp">∘</a> <span class="fn">I</span></span>)</span></span>
+<span class="decl_args"> :</span><div class="decl_type"><span class="fn"><a href=".././Mathlib/Probability/HasLaw.html#ProbabilityTheory.HasLaw">ProbabilityTheory.HasLaw</a> (<span class="fn">F</span> <a href=".././Init/Prelude.html#Function.comp">∘</a> <span class="fn">J</span>) <span class="fn">(<a href=".././Mathlib/MeasureTheory/Measure/Map.html#MeasureTheory.Measure.map">MeasureTheory.Measure.map</a> <span class="fn">X</span> <span class="fn">μ</span>)</span> <span class="fn">ν</span></span></div></div><p>The path law itself transfers. This lemma does not assert that an
+Itô integral transfers without checking its predictable approximants.</p></div></div><div class="decl" id="LSV.measurable_factor_input_recovery"><div class="theorem"><div class="gh_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/f3dac839554be5f49c8a8a6a1ead6a9a7c5f63a2/LSV/MeasurableSolutionLawTransfer.lean">source</a></div><div class="decl_header"><span class="decl_kind">theorem</span>
+<span class="decl_name"><a class="break_within" href=".././LSV/MeasurableSolutionLawTransfer.html#LSV.measurable_factor_input_recovery"><span class="name">LSV</span>.<span class="name">measurable_factor_input_recovery</span></a></span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω</span> : <a href=".././foundational_types.html">Type</a> u_1}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω'</span> : <a href=".././foundational_types.html">Type</a> u_2}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">E</span> : <a href=".././foundational_types.html">Type</a> u_3}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Ω</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Ω'</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">E</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Constructions.html#MeasurableEq">MeasurableEq</a> <span class="fn">E</span></span>]</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">μ</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/Measure/MeasureSpaceDef.html#MeasureTheory.Measure">MeasureTheory.Measure</a> <span class="fn">Ω</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">ν</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/Measure/MeasureSpaceDef.html#MeasureTheory.Measure">MeasureTheory.Measure</a> <span class="fn">Ω'</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">I</span> : <span class="fn"><span class="fn">Ω</span> → <span class="fn">E</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hI</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#Measurable">Measurable</a> <span class="fn">I</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">J</span> : <span class="fn"><span class="fn">Ω'</span> → <span class="fn">E</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hJ</span> : <span class="fn"><a href=".././Mathlib/Probability/HasLaw.html#ProbabilityTheory.HasLaw">ProbabilityTheory.HasLaw</a> <span class="fn">J</span> <span class="fn">(<a href=".././Mathlib/MeasureTheory/Measure/Map.html#MeasureTheory.Measure.map">MeasureTheory.Measure.map</a> <span class="fn">I</span> <span class="fn">μ</span>)</span> <span class="fn">ν</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">F</span> : <span class="fn"><span class="fn">E</span> → <span class="fn">Ω</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hF</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#Measurable">Measurable</a> <span class="fn">F</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">he</span> : <span class="fn"><a href=".././Mathlib/Order/Filter/Defs.html#Filter.Eventually">∀ᵐ</a> (<span class="fn">ω</span> : <span class="fn">Ω</span>) <a href=".././Mathlib/Order/Filter/Defs.html#Filter.Eventually">∂</a><span class="fn">μ</span><a href=".././Mathlib/Order/Filter/Defs.html#Filter.Eventually">,</a> <span class="fn"><span class="fn">F</span> <span class="fn">(<span class="fn">I</span> <span class="fn">ω</span>)</span></span> <a href=".././Init/Prelude.html#Eq">=</a> <span class="fn">ω</span></span>)</span></span>
+<span class="decl_args"> :</span><div class="decl_type"><span class="fn"><a href=".././Mathlib/Order/Filter/Defs.html#Filter.Eventually">∀ᵐ</a> (<span class="fn">ω</span> : <span class="fn">Ω'</span>) <a href=".././Mathlib/Order/Filter/Defs.html#Filter.Eventually">∂</a><span class="fn">ν</span><a href=".././Mathlib/Order/Filter/Defs.html#Filter.Eventually">,</a> <span class="fn"><span class="fn">I</span> <span class="fn">(<span class="fn">F</span> <span class="fn">(<span class="fn">J</span> <span class="fn">ω</span>)</span>)</span></span> <a href=".././Init/Prelude.html#Eq">=</a> <span class="fn"><span class="fn">J</span> <span class="fn">ω</span></span></span></div></div><p>If the source path is recovered from its input, the input itself is
+recovered after transferring that path map. This keeps the driving noise
+and initial state coupled to the very same transported solution.</p></div></div><div class="decl" id="LSV.continuous_solution_past_factor_transfer"><div class="theorem"><div class="gh_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/f3dac839554be5f49c8a8a6a1ead6a9a7c5f63a2/LSV/MeasurableSolutionLawTransfer.lean">source</a></div><div class="decl_header"><span class="decl_kind">theorem</span>
+<span class="decl_name"><a class="break_within" href=".././LSV/MeasurableSolutionLawTransfer.html#LSV.continuous_solution_past_factor_transfer"><span class="name">LSV</span>.<span class="name">continuous_solution_past_factor_transfer</span></a></span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω</span> : <a href=".././foundational_types.html">Type</a> u_1}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω'</span> : <a href=".././foundational_types.html">Type</a> u_2}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Ω</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Ω'</span></span>]</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">μ</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/Measure/MeasureSpaceDef.html#MeasureTheory.Measure">MeasureTheory.Measure</a> <span class="fn">Ω</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">ν</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/Measure/MeasureSpaceDef.html#MeasureTheory.Measure">MeasureTheory.Measure</a> <span class="fn">Ω'</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">T</span> : <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">I</span> : <span class="fn"><span class="fn">Ω</span> → <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a> <a href=".././Init/Prelude.html#Prod">×</a> <a href=".././Mathlib/Topology/ContinuousMap/Defs.html#ContinuousMap">C(</a><span class="fn">↑<span class="fn">(<a href=".././Mathlib/Order/Interval/Set/Defs.html#Set.Icc">Set.Icc</a> <span class="fn">0</span> <span class="fn">T</span>)</span></span><a href=".././Mathlib/Topology/ContinuousMap/Defs.html#ContinuousMap">,</a> <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a><a href=".././Mathlib/Topology/ContinuousMap/Defs.html#ContinuousMap">)</a></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hI</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#Measurable">Measurable</a> <span class="fn">I</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">J</span> : <span class="fn"><span class="fn">Ω'</span> → <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a> <a href=".././Init/Prelude.html#Prod">×</a> <a href=".././Mathlib/Topology/ContinuousMap/Defs.html#ContinuousMap">C(</a><span class="fn">↑<span class="fn">(<a href=".././Mathlib/Order/Interval/Set/Defs.html#Set.Icc">Set.Icc</a> <span class="fn">0</span> <span class="fn">T</span>)</span></span><a href=".././Mathlib/Topology/ContinuousMap/Defs.html#ContinuousMap">,</a> <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a><a href=".././Mathlib/Topology/ContinuousMap/Defs.html#ContinuousMap">)</a></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hJ</span> : <span class="fn"><a href=".././Mathlib/Probability/HasLaw.html#ProbabilityTheory.HasLaw">ProbabilityTheory.HasLaw</a> <span class="fn">J</span> <span class="fn">(<a href=".././Mathlib/MeasureTheory/Measure/Map.html#MeasureTheory.Measure.map">MeasureTheory.Measure.map</a> <span class="fn">I</span> <span class="fn">μ</span>)</span> <span class="fn">ν</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">F</span> : <span class="fn"><a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a> <a href=".././Init/Prelude.html#Prod">×</a> <a href=".././Mathlib/Topology/ContinuousMap/Defs.html#ContinuousMap">C(</a><span class="fn">↑<span class="fn">(<a href=".././Mathlib/Order/Interval/Set/Defs.html#Set.Icc">Set.Icc</a> <span class="fn">0</span> <span class="fn">T</span>)</span></span><a href=".././Mathlib/Topology/ContinuousMap/Defs.html#ContinuousMap">,</a> <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a><a href=".././Mathlib/Topology/ContinuousMap/Defs.html#ContinuousMap">)</a> → <a href=".././Mathlib/Topology/ContinuousMap/Defs.html#ContinuousMap">C(</a><span class="fn">↑<span class="fn">(<a href=".././Mathlib/Order/Interval/Set/Defs.html#Set.Icc">Set.Icc</a> <span class="fn">0</span> <span class="fn">T</span>)</span></span><a href=".././Mathlib/Topology/ContinuousMap/Defs.html#ContinuousMap">,</a> <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a><a href=".././Mathlib/Topology/ContinuousMap/Defs.html#ContinuousMap">)</a></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hF</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#Measurable">Measurable</a> <span class="fn">F</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">t</span> : <span class="fn">↑<span class="fn">(<a href=".././Mathlib/Order/Interval/Set/Defs.html#Set.Icc">Set.Icc</a> <span class="fn">0</span> <span class="fn">T</span>)</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">f</span> : <span class="fn"><a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a> <a href=".././Init/Prelude.html#Prod">×</a> <a href=".././Mathlib/Topology/ContinuousMap/Defs.html#ContinuousMap">C(</a><span class="fn">↑<span class="fn">(<a href=".././Mathlib/Order/Interval/Set/Defs.html#Set.Icc">Set.Icc</a> <span class="fn">0</span> <span class="fn">T</span>)</span></span><a href=".././Mathlib/Topology/ContinuousMap/Defs.html#ContinuousMap">,</a> <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a><a href=".././Mathlib/Topology/ContinuousMap/Defs.html#ContinuousMap">)</a> → <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hf</span> : <span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#Measurable">Measurable</a> <span class="fn">f</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">he</span> : <span class="fn"><a href=".././Mathlib/Order/Filter/Defs.html#Filter.Eventually">∀ᵐ</a> (<span class="fn">ω</span> : <span class="fn">Ω</span>) <a href=".././Mathlib/Order/Filter/Defs.html#Filter.Eventually">∂</a><span class="fn">μ</span><a href=".././Mathlib/Order/Filter/Defs.html#Filter.Eventually">,</a> <span class="fn"><span class="fn">(<span class="fn">F</span> <span class="fn">(<span class="fn">I</span> <span class="fn">ω</span>)</span>)</span> <span class="fn">t</span></span> <a href=".././Init/Prelude.html#Eq">=</a> <span class="fn"><span class="fn">f</span> <a href=".././Init/Prelude.html#Prod.mk">(</a><span class="fn"><span class="fn">(<span class="fn">I</span> <span class="fn">ω</span>)</span>.1</span><a href=".././Init/Prelude.html#Prod.mk">,</a> <span class="fn"><a href=".././LSV/ScalarNaturalPathFiltration.html#LSV.scalarStoppedPath">scalarStoppedPath</a> <span class="fn">t</span> <span class="fn"><span class="fn">(<span class="fn">I</span> <span class="fn">ω</span>)</span>.2</span></span><a href=".././Init/Prelude.html#Prod.mk">)</a></span></span>)</span></span>
+<span class="decl_args"> :</span><div class="decl_type"><span class="fn"><a href=".././Mathlib/MeasureTheory/Function/StronglyMeasurable/AEStronglyMeasurable.html#MeasureTheory.AEStronglyMeasurable">MeasureTheory.AEStronglyMeasurable</a> <span class="fn">(fun (<span class="fn">ω</span> : <span class="fn">Ω'</span>) =&gt; <span class="fn"><span class="fn">(<span class="fn">F</span> <span class="fn">(<span class="fn">J</span> <span class="fn">ω</span>)</span>)</span> <span class="fn">t</span></span>)</span> <span class="fn">ν</span></span></div></div><p>Past-only coordinate versions transfer under equality of input laws.
+The result is adaptation up to null sets, without assuming completeness
+of a given ambient probability space.</p></div></div></main>
+<nav class="nav"><iframe src=".././navbar.html" class="navframe" frameBorder="0"></iframe></nav></body></html>

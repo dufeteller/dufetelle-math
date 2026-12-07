@@ -1,0 +1,134 @@
+<html lang="en"><head><meta charset="UTF-8"></meta><meta name="viewport" content="width=device-width, initial-scale=1"></meta><link rel="stylesheet" href=".././style.css"></link><link rel="icon" href=".././favicon.svg"></link><link rel="mask-icon" href=".././favicon.svg" color="#000000"></link><link rel="prefetch" href=".././/declarations/declaration-data.bmp" as="image"></link><title>LSV.LocalizedEnergyStoppingTimes</title><script defer="true" src=".././mathjax-config.js"></script><script defer="true" src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="true" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script><script>const SITE_ROOT=".././";</script><script>const MODULE_NAME="LSV.LocalizedEnergyStoppingTimes";</script><script type="module" src=".././jump-src.js"></script><script type="module" src=".././search.js"></script><script type="module" src=".././expand-nav.js"></script><script type="module" src=".././how-about.js"></script><script type="module" src=".././instances.js"></script><script type="module" src=".././importedBy.js"></script></head><body><input id="nav_toggle" type="checkbox"></input><header><h1><label for="nav_toggle"></label><span>Documentation</span></h1><h2 class="header_filename break_within"><span class="name">LSV</span>.<span class="name">LocalizedEnergyStoppingTimes</span></h2><form id="search_form"><input type="text" name="q" autocomplete="off"></input>&#32;<button id="search_button" onclick="javascript: form.action='.././search.html';">Search</button></form></header><nav class="internal_nav"><p><a href="#top">return to top</a></p><p class="gh_nav_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/f3dac839554be5f49c8a8a6a1ead6a9a7c5f63a2/LSV/LocalizedEnergyStoppingTimes.lean">source</a></p><div class="imports"><details><summary>Imports</summary><ul><li><a href=".././Init.html">Init</a></li><li><a href=".././LSV/LocalizedPredictableFiniteEnergy.html">LSV.LocalizedPredictableFiniteEnergy</a></li><li><a href=".././Mathlib/Probability/Process/Stopping.html">Mathlib.Probability.Process.Stopping</a></li><li><a href=".././Mathlib/Topology/Order/IntermediateValue.html">Mathlib.Topology.Order.IntermediateValue</a></li><li><a href=".././Mathlib/Topology/Order/Monotone.html">Mathlib.Topology.Order.Monotone</a></li></ul></details><details><summary>Imported by</summary><ul id="imported-by-LSV.LocalizedEnergyStoppingTimes" class="imported-by-list"></ul></details></div><div class="nav_link"><a class="break_within" href="#LSV.energyLevelStop"><span class="name">LSV</span>.<span class="name">energyLevelStop</span></a></div><div class="nav_link"><a class="break_within" href="#LSV.energyLevelStop_le_iff"><span class="name">LSV</span>.<span class="name">energyLevelStop_le_iff</span></a></div><div class="nav_link"><a class="break_within" href="#LSV.energyLevelStop_isStoppingTime"><span class="name">LSV</span>.<span class="name">energyLevelStop_isStoppingTime</span></a></div><div class="nav_link"><a class="break_within" href="#LSV.energyLevelStop_value_le"><span class="name">LSV</span>.<span class="name">energyLevelStop_value_le</span></a></div><div class="nav_link"><a class="break_within" href="#LSV.energyLevelStop_mono_level"><span class="name">LSV</span>.<span class="name">energyLevelStop_mono_level</span></a></div><div class="nav_link"><a class="break_within" href="#LSV.energyLevelStop_eq_top_of_total_lt"><span class="name">LSV</span>.<span class="name">energyLevelStop_eq_top_of_total_lt</span></a></div><div class="nav_link"><a class="break_within" href="#LSV.energyLevelStop_exhausts"><span class="name">LSV</span>.<span class="name">energyLevelStop_exhausts</span></a></div></nav><main>
+<div class="decl" id="LSV.energyLevelStop"><div class="def"><div class="gh_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/f3dac839554be5f49c8a8a6a1ead6a9a7c5f63a2/LSV/LocalizedEnergyStoppingTimes.lean">source</a></div><div class="decl_header"><span class="decl_kind">def</span>
+<span class="decl_name"><a class="break_within" href=".././LSV/LocalizedEnergyStoppingTimes.html#LSV.energyLevelStop"><span class="name">LSV</span>.<span class="name">energyLevelStop</span></a></span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω</span> : <a href=".././foundational_types.html">Type</a> u_1}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">ι</span> : <a href=".././foundational_types.html">Type</a> u_2}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/Order/CompleteLattice/Defs.html#CompleteLinearOrder">CompleteLinearOrder</a> <span class="fn">ι</span></span>]</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">A</span> : <span class="fn"><span class="fn">ι</span> → <span class="fn"><span class="fn">Ω</span> → <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a></span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">R</span> : <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">ω</span> : <span class="fn">Ω</span>)</span></span>
+<span class="decl_args"> :</span><div class="decl_type"><span class="fn">ι</span></div></div><p>First crossing of an energy level, capped at the terminal time. Empty
+crossing sets have infimum equal to the terminal time in the complete order.</p><details><summary>Equations</summary><ul class="equations"><li class="equation"><span class="fn"><a href=".././LSV/LocalizedEnergyStoppingTimes.html#LSV.energyLevelStop">LSV.energyLevelStop</a> <span class="fn">A</span> <span class="fn">R</span> <span class="fn">ω</span></span> <a href=".././Init/Prelude.html#Eq">=</a> <span class="fn"><a href=".././Mathlib/Order/SetNotation.html#InfSet.sInf">sInf</a> <a href=".././Mathlib/Data/Set/Defs.html#Set.ofPred">{</a><span class="fn">t</span> <a href=".././Mathlib/Data/Set/Defs.html#Set.ofPred">:</a> <span class="fn">ι</span> <a href=".././Mathlib/Data/Set/Defs.html#Set.ofPred">|</a> <span class="fn">R</span> <a href=".././Init/Prelude.html#LE.le">≤</a> <span class="fn"><span class="fn">A</span> <span class="fn">t</span> <span class="fn">ω</span></span><a href=".././Mathlib/Data/Set/Defs.html#Set.ofPred">}</a></span></li></ul></details><details id="instances-for-list-LSV.energyLevelStop" class="instances-for-list"><summary>Instances For</summary><ul class="instances-for-enum"></ul></details></div></div><div class="decl" id="LSV.energyLevelStop_le_iff"><div class="theorem"><div class="gh_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/f3dac839554be5f49c8a8a6a1ead6a9a7c5f63a2/LSV/LocalizedEnergyStoppingTimes.lean">source</a></div><div class="decl_header"><span class="decl_kind">theorem</span>
+<span class="decl_name"><a class="break_within" href=".././LSV/LocalizedEnergyStoppingTimes.html#LSV.energyLevelStop_le_iff"><span class="name">LSV</span>.<span class="name">energyLevelStop_le_iff</span></a></span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω</span> : <a href=".././foundational_types.html">Type</a> u_1}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">ι</span> : <a href=".././foundational_types.html">Type</a> u_2}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/Order/CompleteLattice/Defs.html#CompleteLinearOrder">CompleteLinearOrder</a> <span class="fn">ι</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/Topology/Defs/Basic.html#TopologicalSpace">TopologicalSpace</a> <span class="fn">ι</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/Topology/Order/Basic.html#OrderTopology">OrderTopology</a> <span class="fn">ι</span></span>]</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">A</span> : <span class="fn"><span class="fn">ι</span> → <span class="fn"><span class="fn">Ω</span> → <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a></span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hc</span> : <span class="fn">∀ (<span class="fn">ω</span> : <span class="fn">Ω</span>), <span class="fn"><a href=".././Mathlib/Topology/Defs/Basic.html#Continuous">Continuous</a> <span class="fn">fun (<span class="fn">x</span> : <span class="fn">ι</span>) =&gt; <span class="fn"><span class="fn">A</span> <span class="fn">x</span> <span class="fn">ω</span></span></span></span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hm</span> : <span class="fn">∀ (<span class="fn">ω</span> : <span class="fn">Ω</span>), <span class="fn"><a href=".././Mathlib/Order/Monotone/Defs.html#Monotone">Monotone</a> <span class="fn">fun (<span class="fn">x</span> : <span class="fn">ι</span>) =&gt; <span class="fn"><span class="fn">A</span> <span class="fn">x</span> <span class="fn">ω</span></span></span></span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">R</span> : <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">ω</span> : <span class="fn">Ω</span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">t</span> : <span class="fn">ι</span>)</span></span>
+<span class="decl_args"> :</span><div class="decl_type"><span class="fn"><a href=".././LSV/LocalizedEnergyStoppingTimes.html#LSV.energyLevelStop">energyLevelStop</a> <span class="fn">A</span> <span class="fn">R</span> <span class="fn">ω</span></span> <a href=".././Init/Prelude.html#LE.le">≤</a> <span class="fn">t</span> <a href=".././Init/Core.html#Iff">↔</a> <span class="fn">t</span> <a href=".././Init/Prelude.html#Eq">=</a> <a href=".././Mathlib/Order/Notation.html#Top.top">⊤</a> <a href=".././Init/Prelude.html#Or">∨</a> <span class="fn">R</span> <a href=".././Init/Prelude.html#LE.le">≤</a> <span class="fn"><span class="fn">A</span> <span class="fn">t</span> <span class="fn">ω</span></span></div></div></div></div><div class="decl" id="LSV.energyLevelStop_isStoppingTime"><div class="theorem"><div class="gh_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/f3dac839554be5f49c8a8a6a1ead6a9a7c5f63a2/LSV/LocalizedEnergyStoppingTimes.lean">source</a></div><div class="decl_header"><span class="decl_kind">theorem</span>
+<span class="decl_name"><a class="break_within" href=".././LSV/LocalizedEnergyStoppingTimes.html#LSV.energyLevelStop_isStoppingTime"><span class="name">LSV</span>.<span class="name">energyLevelStop_isStoppingTime</span></a></span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω</span> : <a href=".././foundational_types.html">Type</a> u_1}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">ι</span> : <a href=".././foundational_types.html">Type</a> u_2}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Ω</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/Order/CompleteLattice/Defs.html#CompleteLinearOrder">CompleteLinearOrder</a> <span class="fn">ι</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/Topology/Defs/Basic.html#TopologicalSpace">TopologicalSpace</a> <span class="fn">ι</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/Topology/Order/Basic.html#OrderTopology">OrderTopology</a> <span class="fn">ι</span></span>]</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">ℱ</span> : <span class="fn"><a href=".././Mathlib/Probability/Process/Filtration.html#MeasureTheory.Filtration">MeasureTheory.Filtration</a> <span class="fn">ι</span> <a href=".././Init/Prelude.html#inferInstance">inferInstance</a></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">A</span> : <span class="fn"><span class="fn">ι</span> → <span class="fn"><span class="fn">Ω</span> → <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a></span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">ha</span> : <span class="fn"><a href=".././Mathlib/Probability/Process/Adapted.html#MeasureTheory.StronglyAdapted">MeasureTheory.StronglyAdapted</a> <span class="fn">ℱ</span> <span class="fn">A</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hc</span> : <span class="fn">∀ (<span class="fn">ω</span> : <span class="fn">Ω</span>), <span class="fn"><a href=".././Mathlib/Topology/Defs/Basic.html#Continuous">Continuous</a> <span class="fn">fun (<span class="fn">x</span> : <span class="fn">ι</span>) =&gt; <span class="fn"><span class="fn">A</span> <span class="fn">x</span> <span class="fn">ω</span></span></span></span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hm</span> : <span class="fn">∀ (<span class="fn">ω</span> : <span class="fn">Ω</span>), <span class="fn"><a href=".././Mathlib/Order/Monotone/Defs.html#Monotone">Monotone</a> <span class="fn">fun (<span class="fn">x</span> : <span class="fn">ι</span>) =&gt; <span class="fn"><span class="fn">A</span> <span class="fn">x</span> <span class="fn">ω</span></span></span></span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">R</span> : <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a>)</span></span>
+<span class="decl_args"> :</span><div class="decl_type"><span class="fn"><a href=".././Mathlib/Probability/Process/Stopping.html#MeasureTheory.IsStoppingTime">MeasureTheory.IsStoppingTime</a> <span class="fn">ℱ</span> <span class="fn">fun (<span class="fn">ω</span> : <span class="fn">Ω</span>) =&gt; <span class="fn">↑<span class="fn">(<a href=".././LSV/LocalizedEnergyStoppingTimes.html#LSV.energyLevelStop">energyLevelStop</a> <span class="fn">A</span> <span class="fn">R</span> <span class="fn">ω</span>)</span></span></span></span></div></div><p>Energy-level crossing times are stopping times without right-continuity
+or completeness of the filtration. Continuity and monotonicity of the energy
+paths supply the exact level-set identity.</p></div></div><div class="decl" id="LSV.energyLevelStop_value_le"><div class="theorem"><div class="gh_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/f3dac839554be5f49c8a8a6a1ead6a9a7c5f63a2/LSV/LocalizedEnergyStoppingTimes.lean">source</a></div><div class="decl_header"><span class="decl_kind">theorem</span>
+<span class="decl_name"><a class="break_within" href=".././LSV/LocalizedEnergyStoppingTimes.html#LSV.energyLevelStop_value_le"><span class="name">LSV</span>.<span class="name">energyLevelStop_value_le</span></a></span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω</span> : <a href=".././foundational_types.html">Type</a> u_1}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">ι</span> : <a href=".././foundational_types.html">Type</a> u_2}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/Order/CompleteLattice/Defs.html#CompleteLinearOrder">CompleteLinearOrder</a> <span class="fn">ι</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/Topology/Defs/Basic.html#TopologicalSpace">TopologicalSpace</a> <span class="fn">ι</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/Topology/Order/Basic.html#OrderTopology">OrderTopology</a> <span class="fn">ι</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/Order/Basic.html#DenselyOrdered">DenselyOrdered</a> <span class="fn">ι</span></span>]</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">A</span> : <span class="fn"><span class="fn">ι</span> → <span class="fn"><span class="fn">Ω</span> → <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a></span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hc</span> : <span class="fn">∀ (<span class="fn">ω</span> : <span class="fn">Ω</span>), <span class="fn"><a href=".././Mathlib/Topology/Defs/Basic.html#Continuous">Continuous</a> <span class="fn">fun (<span class="fn">x</span> : <span class="fn">ι</span>) =&gt; <span class="fn"><span class="fn">A</span> <span class="fn">x</span> <span class="fn">ω</span></span></span></span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">R</span> : <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">ω</span> : <span class="fn">Ω</span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hzero</span> : <span class="fn"><span class="fn">A</span> <a href=".././Mathlib/Order/Notation.html#Bot.bot">⊥</a> <span class="fn">ω</span></span> <a href=".././Init/Prelude.html#LE.le">≤</a> <span class="fn">R</span>)</span></span>
+<span class="decl_args"> :</span><div class="decl_type"><span class="fn"><span class="fn">A</span> <span class="fn">(<a href=".././LSV/LocalizedEnergyStoppingTimes.html#LSV.energyLevelStop">energyLevelStop</a> <span class="fn">A</span> <span class="fn">R</span> <span class="fn">ω</span>)</span> <span class="fn">ω</span></span> <a href=".././Init/Prelude.html#LE.le">≤</a> <span class="fn">R</span></div></div><p>The energy cannot overshoot its localization level at the first crossing.
+This uses continuity, not any regularity of the integrand generating the energy.</p></div></div><div class="decl" id="LSV.energyLevelStop_mono_level"><div class="theorem"><div class="gh_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/f3dac839554be5f49c8a8a6a1ead6a9a7c5f63a2/LSV/LocalizedEnergyStoppingTimes.lean">source</a></div><div class="decl_header"><span class="decl_kind">theorem</span>
+<span class="decl_name"><a class="break_within" href=".././LSV/LocalizedEnergyStoppingTimes.html#LSV.energyLevelStop_mono_level"><span class="name">LSV</span>.<span class="name">energyLevelStop_mono_level</span></a></span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω</span> : <a href=".././foundational_types.html">Type</a> u_1}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">ι</span> : <a href=".././foundational_types.html">Type</a> u_2}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/Order/CompleteLattice/Defs.html#CompleteLinearOrder">CompleteLinearOrder</a> <span class="fn">ι</span></span>]</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">A</span> : <span class="fn"><span class="fn">ι</span> → <span class="fn"><span class="fn">Ω</span> → <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a></span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">ω</span> : <span class="fn">Ω</span>)</span></span>
+<span class="decl_args"> :</span><div class="decl_type"><span class="fn"><a href=".././Mathlib/Order/Monotone/Defs.html#Monotone">Monotone</a> <span class="fn">fun (<span class="fn">R</span> : <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a>) =&gt; <span class="fn"><a href=".././LSV/LocalizedEnergyStoppingTimes.html#LSV.energyLevelStop">energyLevelStop</a> <span class="fn">A</span> <span class="fn">R</span> <span class="fn">ω</span></span></span></span></div></div></div></div><div class="decl" id="LSV.energyLevelStop_eq_top_of_total_lt"><div class="theorem"><div class="gh_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/f3dac839554be5f49c8a8a6a1ead6a9a7c5f63a2/LSV/LocalizedEnergyStoppingTimes.lean">source</a></div><div class="decl_header"><span class="decl_kind">theorem</span>
+<span class="decl_name"><a class="break_within" href=".././LSV/LocalizedEnergyStoppingTimes.html#LSV.energyLevelStop_eq_top_of_total_lt"><span class="name">LSV</span>.<span class="name">energyLevelStop_eq_top_of_total_lt</span></a></span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω</span> : <a href=".././foundational_types.html">Type</a> u_1}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">ι</span> : <a href=".././foundational_types.html">Type</a> u_2}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/Order/CompleteLattice/Defs.html#CompleteLinearOrder">CompleteLinearOrder</a> <span class="fn">ι</span></span>]</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">A</span> : <span class="fn"><span class="fn">ι</span> → <span class="fn"><span class="fn">Ω</span> → <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a></span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hm</span> : <span class="fn">∀ (<span class="fn">ω</span> : <span class="fn">Ω</span>), <span class="fn"><a href=".././Mathlib/Order/Monotone/Defs.html#Monotone">Monotone</a> <span class="fn">fun (<span class="fn">x</span> : <span class="fn">ι</span>) =&gt; <span class="fn"><span class="fn">A</span> <span class="fn">x</span> <span class="fn">ω</span></span></span></span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">R</span> : <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">ω</span> : <span class="fn">Ω</span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hR</span> : <span class="fn"><span class="fn">A</span> <a href=".././Mathlib/Order/Notation.html#Top.top">⊤</a> <span class="fn">ω</span></span> <a href=".././Init/Prelude.html#LT.lt">&lt;</a> <span class="fn">R</span>)</span></span>
+<span class="decl_args"> :</span><div class="decl_type"><span class="fn"><a href=".././LSV/LocalizedEnergyStoppingTimes.html#LSV.energyLevelStop">energyLevelStop</a> <span class="fn">A</span> <span class="fn">R</span> <span class="fn">ω</span></span> <a href=".././Init/Prelude.html#Eq">=</a> <a href=".././Mathlib/Order/Notation.html#Top.top">⊤</a></div></div><p>Once the threshold exceeds the total path energy, the capped stopping
+time is exactly the terminal time. This is a pathwise exhaustion, not merely
+convergence in probability.</p></div></div><div class="decl" id="LSV.energyLevelStop_exhausts"><div class="theorem"><div class="gh_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/f3dac839554be5f49c8a8a6a1ead6a9a7c5f63a2/LSV/LocalizedEnergyStoppingTimes.lean">source</a></div><div class="decl_header"><span class="decl_kind">theorem</span>
+<span class="decl_name"><a class="break_within" href=".././LSV/LocalizedEnergyStoppingTimes.html#LSV.energyLevelStop_exhausts"><span class="name">LSV</span>.<span class="name">energyLevelStop_exhausts</span></a></span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω</span> : <a href=".././foundational_types.html">Type</a> u_1}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">ι</span> : <a href=".././foundational_types.html">Type</a> u_2}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href=".././Mathlib/Order/CompleteLattice/Defs.html#CompleteLinearOrder">CompleteLinearOrder</a> <span class="fn">ι</span></span>]</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">A</span> : <span class="fn"><span class="fn">ι</span> → <span class="fn"><span class="fn">Ω</span> → <a href=".././Mathlib/Basic/Real/Basic.html#Real">ℝ</a></span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hm</span> : <span class="fn">∀ (<span class="fn">ω</span> : <span class="fn">Ω</span>), <span class="fn"><a href=".././Mathlib/Order/Monotone/Defs.html#Monotone">Monotone</a> <span class="fn">fun (<span class="fn">x</span> : <span class="fn">ι</span>) =&gt; <span class="fn"><span class="fn">A</span> <span class="fn">x</span> <span class="fn">ω</span></span></span></span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">ω</span> : <span class="fn">Ω</span>)</span></span>
+<span class="decl_args"> :</span><div class="decl_type"><span class="fn">∃ (<span class="fn">N</span> : <a href=".././Init/Prelude.html#Nat">ℕ</a>), <span class="fn">∀ <span class="fn">n</span> ≥ <span class="fn">N</span>, <span class="fn"><a href=".././LSV/LocalizedEnergyStoppingTimes.html#LSV.energyLevelStop">energyLevelStop</a> <span class="fn">A</span> (<span class="fn">↑<span class="fn">n</span></span> <a href=".././Init/Prelude.html#HAdd.hAdd">+</a> <span class="fn">1</span>) <span class="fn">ω</span></span> <a href=".././Init/Prelude.html#Eq">=</a> <a href=".././Mathlib/Order/Notation.html#Top.top">⊤</a></span></span></div></div></div></div></main>
+<nav class="nav"><iframe src=".././navbar.html" class="navframe" frameBorder="0"></iframe></nav></body></html>

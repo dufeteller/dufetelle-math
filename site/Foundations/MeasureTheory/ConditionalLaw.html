@@ -1,0 +1,57 @@
+<html lang="en"><head><meta charset="UTF-8"></meta><meta name="viewport" content="width=device-width, initial-scale=1"></meta><link rel="stylesheet" href="../.././style.css"></link><link rel="icon" href="../.././favicon.svg"></link><link rel="mask-icon" href="../.././favicon.svg" color="#000000"></link><link rel="prefetch" href="../.././/declarations/declaration-data.bmp" as="image"></link><title>Foundations.MeasureTheory.ConditionalLaw</title><script defer="true" src="../.././mathjax-config.js"></script><script defer="true" src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="true" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script><script>const SITE_ROOT="../.././";</script><script>const MODULE_NAME="Foundations.MeasureTheory.ConditionalLaw";</script><script type="module" src="../.././jump-src.js"></script><script type="module" src="../.././search.js"></script><script type="module" src="../.././expand-nav.js"></script><script type="module" src="../.././how-about.js"></script><script type="module" src="../.././instances.js"></script><script type="module" src="../.././importedBy.js"></script></head><body><input id="nav_toggle" type="checkbox"></input><header><h1><label for="nav_toggle"></label><span>Documentation</span></h1><h2 class="header_filename break_within"><span class="name">Foundations</span>.<span class="name">MeasureTheory</span>.<span class="name">ConditionalLaw</span></h2><form id="search_form"><input type="text" name="q" autocomplete="off"></input>&#32;<button id="search_button" onclick="javascript: form.action='../.././search.html';">Search</button></form></header><nav class="internal_nav"><p><a href="#top">return to top</a></p><p class="gh_nav_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/f3dac839554be5f49c8a8a6a1ead6a9a7c5f63a2/Foundations/MeasureTheory/ConditionalLaw.lean">source</a></p><div class="imports"><details><summary>Imports</summary><ul><li><a href="../.././Init.html">Init</a></li><li><a href="../.././Mathlib/MeasureTheory/Function/ConditionalExpectation/Basic.html">Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic</a></li></ul></details><details><summary>Imported by</summary><ul id="imported-by-Foundations.MeasureTheory.ConditionalLaw" class="imported-by-list"></ul></details></div><div class="nav_link"><a class="break_within" href="#DufetelleMath.MeasureTheory.conditional_expectation_of_observable_law"><span class="name">DufetelleMath</span>.<span class="name">MeasureTheory</span>.<span class="name">conditional_expectation_of_observable_law</span></a></div></nav><main>
+<div class="mod_doc"><h1 id="Conditional-expectation-under-transport-of-a-law" class="markdown-heading">Conditional expectation under transport of a law <a class="hover-link" href="#Conditional-expectation-under-transport-of-a-law">#</a></h1><p>A conditional mean identified under a pushforward law can be pulled back
+along the measurable map defining that law. The conditioning observable
+is transported along the same map. The result applies to integrable
+Banach-valued variables on finite measure spaces.</p></div><div class="decl" id="DufetelleMath.MeasureTheory.conditional_expectation_of_observable_law"><div class="theorem"><div class="gh_link"><a href="https://github.com/dufeteller/dufetelle-math/blob/f3dac839554be5f49c8a8a6a1ead6a9a7c5f63a2/Foundations/MeasureTheory/ConditionalLaw.lean">source</a></div><div class="decl_header"><span class="decl_kind">theorem</span>
+<span class="decl_name"><a class="break_within" href="../.././Foundations/MeasureTheory/ConditionalLaw.html#DufetelleMath.MeasureTheory.conditional_expectation_of_observable_law"><span class="name">DufetelleMath</span>.<span class="name">MeasureTheory</span>.<span class="name">conditional_expectation_of_observable_law</span></a></span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">Ω</span> : <a href="../.././foundational_types.html">Type</a> u_1}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">E</span> : <a href="../.././foundational_types.html">Type</a> u_2}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">X</span> : <a href="../.././foundational_types.html">Type</a> u_3}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">{<span class="fn">F</span> : <a href="../.././foundational_types.html">Type</a> u_4}</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href="../.././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">Ω</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href="../.././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">E</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href="../.././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#MeasurableSpace">MeasurableSpace</a> <span class="fn">X</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href="../.././Mathlib/Analysis/Normed/Group/Defs.html#NormedAddCommGroup">NormedAddCommGroup</a> <span class="fn">F</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href="../.././Mathlib/Analysis/Normed/Module/Basic.html#NormedSpace">NormedSpace</a> <a href="../.././Mathlib/Basic/Real/Basic.html#Real">ℝ</a> <span class="fn">F</span></span>]</span></span>
+</span><span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href="../.././Mathlib/Topology/UniformSpace/Cauchy.html#CompleteSpace">CompleteSpace</a> <span class="fn">F</span></span>]</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">μ</span> : <span class="fn"><a href="../.././Mathlib/MeasureTheory/Measure/MeasureSpaceDef.html#MeasureTheory.Measure">MeasureTheory.Measure</a> <span class="fn">Ω</span></span>)</span></span>
+<span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href="../.././Mathlib/MeasureTheory/Measure/Typeclasses/Finite.html#MeasureTheory.IsFiniteMeasure">MeasureTheory.IsFiniteMeasure</a> <span class="fn">μ</span></span>]</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">κ</span> : <span class="fn"><a href="../.././Mathlib/MeasureTheory/Measure/MeasureSpaceDef.html#MeasureTheory.Measure">MeasureTheory.Measure</a> <span class="fn">E</span></span>)</span></span>
+<span class="impl_arg"><span class="decl_args">
+<span class="fn">[<span class="fn"><a href="../.././Mathlib/MeasureTheory/Measure/Typeclasses/Finite.html#MeasureTheory.IsFiniteMeasure">MeasureTheory.IsFiniteMeasure</a> <span class="fn">κ</span></span>]</span></span>
+</span><span class="decl_args">
+<span class="fn">(<span class="fn">Z</span> : <span class="fn"><span class="fn">Ω</span> → <span class="fn">E</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hZ</span> : <span class="fn"><a href="../.././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#Measurable">Measurable</a> <span class="fn">Z</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hLaw</span> : <span class="fn"><a href="../.././Mathlib/MeasureTheory/Measure/Map.html#MeasureTheory.Measure.map">MeasureTheory.Measure.map</a> <span class="fn">Z</span> <span class="fn">μ</span></span> <a href="../.././Init/Prelude.html#Eq">=</a> <span class="fn">κ</span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">g</span> : <span class="fn"><span class="fn">E</span> → <span class="fn">X</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hg</span> : <span class="fn"><a href="../.././Mathlib/MeasureTheory/MeasurableSpace/Defs.html#Measurable">Measurable</a> <span class="fn">g</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">V</span> : <span class="fn"><span class="fn">E</span> → <span class="fn">F</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">M</span> : <span class="fn"><span class="fn">X</span> → <span class="fn">F</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hM</span> : <span class="fn"><a href="../.././Mathlib/MeasureTheory/Function/StronglyMeasurable/Basic.html#MeasureTheory.StronglyMeasurable">MeasureTheory.StronglyMeasurable</a> <span class="fn">M</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">hV</span> : <span class="fn"><a href="../.././Mathlib/MeasureTheory/Function/L1Space/Integrable.html#MeasureTheory.Integrable">MeasureTheory.Integrable</a> <span class="fn">V</span> <span class="fn">κ</span></span>)</span></span>
+<span class="decl_args">
+<span class="fn">(<span class="fn">he</span> : <span class="fn"><span class="fn">M</span> <a href="../.././Init/Prelude.html#Function.comp">∘</a> <span class="fn">g</span> =ᵐ[<span class="fn">κ</span>] <span class="fn">κ</span><a href="../.././Mathlib/MeasureTheory/Function/ConditionalExpectation/Basic.html#MeasureTheory.condExp">[</a><span class="fn">V</span> <a href="../.././Mathlib/MeasureTheory/Function/ConditionalExpectation/Basic.html#MeasureTheory.condExp">|</a> <span class="fn"><a href="../.././Mathlib/MeasureTheory/MeasurableSpace/Basic.html#MeasurableSpace.comap">MeasurableSpace.comap</a> <span class="fn">g</span> <a href="../.././Init/Prelude.html#inferInstance">inferInstance</a></span><a href="../.././Mathlib/MeasureTheory/Function/ConditionalExpectation/Basic.html#MeasureTheory.condExp">]</a></span>)</span></span>
+<span class="decl_args"> :</span><div class="decl_type"><span class="fn"><span class="fn">M</span> <a href="../.././Init/Prelude.html#Function.comp">∘</a> <span class="fn">g</span> <a href="../.././Init/Prelude.html#Function.comp">∘</a> <span class="fn">Z</span> =ᵐ[<span class="fn">μ</span>] <span class="fn">μ</span><a href="../.././Mathlib/MeasureTheory/Function/ConditionalExpectation/Basic.html#MeasureTheory.condExp">[</a><span class="fn">V</span> <a href="../.././Init/Prelude.html#Function.comp">∘</a> <span class="fn">Z</span> <a href="../.././Mathlib/MeasureTheory/Function/ConditionalExpectation/Basic.html#MeasureTheory.condExp">|</a> <span class="fn"><a href="../.././Mathlib/MeasureTheory/MeasurableSpace/Basic.html#MeasurableSpace.comap">MeasurableSpace.comap</a> (<span class="fn">g</span> <a href="../.././Init/Prelude.html#Function.comp">∘</a> <span class="fn">Z</span>) <a href="../.././Init/Prelude.html#inferInstance">inferInstance</a></span><a href="../.././Mathlib/MeasureTheory/Function/ConditionalExpectation/Basic.html#MeasureTheory.condExp">]</a></span></div></div><p>Pull a conditional mean back from the law of <code>Z</code>, conditioning on the
+pullback of the same observable. Integrability of the specified conditional
+mean follows from its almost-everywhere identification.</p></div></div></main>
+<nav class="nav"><iframe src="../.././navbar.html" class="navframe" frameBorder="0"></iframe></nav></body></html>
