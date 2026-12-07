@@ -914,6 +914,29 @@
       "related": [
         "dfm.finance.two-time-martingale-compression"
       ]
+    },
+    {
+      "id": "dfm.finance.one-fixing-witness-reuse",
+      "title": "Reuse of one-fixing price witnesses across quote sets",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.MarketInformation.oneFixing_witness_bound",
+      "import_module": "DufetelleMath.MathematicalFinance.MarketWitnessReuse",
+      "keywords": [
+        "robust valuation",
+        "minimax",
+        "put quotes",
+        "convex mixtures"
+      ],
+      "status": "certified",
+      "hypotheses": "Two admissible one-fixing probability laws have the market forward and satisfy the observed put bands. The measurable target payoff is bounded on the nonnegative axis.",
+      "conclusion": "An exactly computable mixing factor times the price gap is a lower bound for the worst diameter of every specified alternative quote set.",
+      "proof": "Mix the two admissible laws with swapped weights. The old put constraints survive convex mixing while the selected differences scale by the desired factor.",
+      "limits": "The bound uses the supplied witness pair and does not assume this pair is extremal.",
+      "related": [
+        "dfm.finance.minimax-marking"
+      ],
+      "example": "Examples/OneFixingCertificates.lean"
     }
   ],
   "open_questions": [

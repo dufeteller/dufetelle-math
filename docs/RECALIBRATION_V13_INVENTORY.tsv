@@ -143,9 +143,9 @@ section	type	référence	label	page	titre	dépendances explicites	statut	déclar
 53	section	53	sec:rfq12	166	Que vaut une cotation supplémentaire pour un produit à seuil ?	—	Recensement des résultats	—
 53	théorème	53.1	th:deuxlois12	166	Diamètre avant réception de la réponse	—	Théorème intégralement formalisé; principe générique de décision sur des modèles et prix bornés	DufetelleMath.MathematicalFinance.MarketInformation.worstDiameter_eq_supremum_boxes; midpoint_minimax; worstDiameter_mono_information; worstDiameter_le_iff_separates
 53	lemme	53.2	lem:ferme12	167	Exactitude de la fermeture	—	Non commencé	—
-53	proposition	53.3	prop:temoins12	168	Réemploi de deux lois pour éliminer des concurrents	—	Non commencé	—
-53	identité ou inégalité numérotée	14	eq:dual12	168	—	—	Non commencé	—
-53	identité ou inégalité numérotée	15	eq:online12	168	—	—	Non commencé	—
+53	proposition	53.3	prop:temoins12	168	Réemploi de deux lois pour éliminer des concurrents	—	Théorème intégralement formalisé; facteur de mélange exécutable et jeux de tests certifiés	DufetelleMath.MathematicalFinance.MarketInformation.oneFixing_witness_bound; regret_le; witnessScale
+53	identité ou inégalité numérotée	14	eq:dual12	168	—	—	Inégalité intégralement formalisée sous domination point par point; optimalité duale générale ouverte	DufetelleMath.MathematicalFinance.OneFixingMarket.worstDiameter_le_hedge
+53	identité ou inégalité numérotée	15	eq:online12	168	—	—	Inégalité et atteinte des deux extrema du terme linéaire intégralement formalisées	DufetelleMath.MathematicalFinance.OneFixingMarket.price_mem_hedge_box; quoteBox_cost_attained
 54	section	54	sec:grilles12	169	Le risque qui subsiste avec des vanilles de prix exact	—	Recensement des résultats	—
 54	théorème	54.1	th:cellules12	169	Deux programmes locaux sur les masses des butterflies	—	Non commencé	—
 54	corollaire	54.2	cor:quatre12	169	Une formule à quatre strikes par seuil	—	Non commencé	—

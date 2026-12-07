@@ -10,6 +10,7 @@ import Examples.V13Dependence
 import Examples.ArchivedV13Faces
 import Examples.ArchivedSPXWitness
 import Examples.CertifiedConvexEnvelope
+import Examples.OneFixingCertificates
 
 /-!
 # Compiled examples

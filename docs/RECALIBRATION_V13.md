@@ -35,6 +35,9 @@ seront vérifiés séparément de la logique du solveur.
 | Source V13 | Déclaration ou module | Garantie |
 | --- | --- | --- |
 | Théorème 53.1 et §57 | [`MarketInformation.worstDiameter_eq_supremum_boxes`](../DufetelleMath/MathematicalFinance/MarketInformation.lean) et `midpoint_minimax` | Le supremum des diamètres après réponse est le supremum sur les couples de modèles compatibles. Le milieu conditionnel atteint l'erreur uniforme minimale, égale à la moitié du pire diamètre. La monotonie et le critère non adaptatif de séparation sont formalisés. |
+| §53, lois à un fixing | [`OneFixingMarket.martingale`](../DufetelleMath/MathematicalFinance/OneFixingMarket.lean) et `convex_profiles` | L'univers contient les mesures de probabilité de support non négatif, de moyenne et de prix de puts prescrits. Chacune donne la martingale à un pas du manuscrit. Les mélanges admissibles réalisent les combinaisons convexes de tous les prix. |
+| Équations (14) et (15) | [`OneFixingMarket.worstDiameter_le_hedge`](../DufetelleMath/MathematicalFinance/OneFixingHedge.lean), `price_mem_hedge_box` | Les dominations point par point impliquent la borne avant réponse et l'intervalle après réponse. Les extrema du terme linéaire sont obtenus aux coins selon le signe de chaque position. L'optimalité du dual général dépend encore du lemme 53.2 et de la dualité forte. |
+| Proposition 53.3 | [`MarketInformation.oneFixing_witness_bound`](../DufetelleMath/MathematicalFinance/MarketWitnessReuse.lean) et `regret_le` | Le facteur calculable de mélange recycle deux lois physiques sur tout ensemble concurrent. Deux ensembles de bornes donnent le certificat déterministe de regret. |
 | §56.4, équation (17) | [`LinearProblem.objective_le_of_dualResidual`](../Foundations/Optimization/LinearCertificate.lean) et [`transport_objective_le_dual`](../DufetelleMath/MathematicalFinance/TransportDualBound.lean) | Inégalité algébrique exacte pour des multiplicateurs signés, avec le budget de colonnes (4b+2h). Le raccord entre la compression de 56.1 et la matrice de chaque problème de marché reste à formaliser. |
 | §56.4, vérificateur de bornes | [`verifyUpper_sound_real`](../Foundations/Optimization/RationalCertificate.lean) | Les tests rationnels de faisabilité et de borne supérieure sont exécutables. Une borne supérieure acceptée s'applique à tout vecteur réel admissible. Les intervalles peuvent avoir une borne infinie ou deux extrémités égales. |
 | §56.2 et §58.6, lois discrètes | [`IsRationalLaw.toMeasure`](../Foundations/Probability/RationalFiniteLaw.lean), [`RationalTwoTimeLaw.martingale`](../Foundations/Probability/RationalTwoTimeLaw.lean) | Les masses rationnelles normalisées donnent une mesure de probabilité. Les équations de lignes donnent la véritable espérance conditionnelle et la martingale Mathlib. Les marginales sont des mesures images. |
@@ -115,14 +118,22 @@ L'inventaire associé recense 19 140 déclarations sur 2 440 modules,
 maintient les 12 193 déclarations protégées et retrouve uniquement
 les trois axiomes standards.
 
+## Vérification des bornes à un fixing
+
+Les imports et exemples compilent. L'audit ciblé couvre 90 déclarations.
+Les tests rationnels vérifient le facteur de mélange en présence de
+signaux identiques, de largeur nulle et de catalogue vide. Les seuls
+axiomes trouvés sont les trois axiomes standards.
+
 ## Chemin des sections 53 à 58
 
 | Référence | Dépendances à formaliser ou à raccorder | Difficulté et réemploi |
 | --- | --- | --- |
 | 53.1 et 57, diamètre et minimax | Théorème, réduction aux couples, monotonicité et séparation non adaptative compilés. | Cadre générique pour les prix et les signaux d'une famille de lois admissibles. |
 | 53.2, fermeture | Ancrage, stricte faisabilité, atomes aux seuils, queues et contraintes exactes | Élevée. Retour d'un problème fermé aux modèles physiques. |
-| (14) et (15), couverture | Domination affine, intégration avec le signe bid–ask, certificat dual | Moyenne. Couvertures et prix rapides. |
-| 53.3 et 54.1–2 | Deux lois témoins, convexité des puts en strike, ressources de masse des butterflies | Élevée. Valorisation robuste à un fixing. |
+| (14) et (15), couverture | Bornes avant et après réponse établies sous domination point par point. Reste à raccorder les preuves de domination et les certificats optimaux des dossiers historiques. | Couvertures et prix rapides sur le domaine continu. |
+| 53.3, réemploi des témoins | Mélanges de lois physiques, facteur rationnel et certificat de regret compilés. Reste à rejouer les sélections historiques. | Élimination d'ensembles concurrents de cotations. |
+| 54.1–2, masses des butterflies | Projection des lois, déplacements latéraux et optimisation des ressources communes. | Valorisation robuste à prix exacts. |
 | 55, résultats V12 | Raccord aux données historiques, conversion exacte et rejeu | Élevée. Validation du vérificateur sur les cas originaux. |
 | 56.1, compression | Théorème formalisé. Reste à combiner la compression avec les contraintes de bandes du programme de marché. | Réduction exacte du domaine continu lorsque les paiements ont la forme du théorème. |
 | 56.2, réduction des faces | Fermeture, supremum réel et rejeu des certificats obtenus. L'approximation générale par des points rationnels reste ouverte. | Contraintes exactes aux frontières et distinction entre maximum et supremum. |

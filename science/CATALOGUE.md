@@ -675,6 +675,23 @@ after `import DufetelleMath.MathematicalFinance.TransportDualBound`. [Lean sourc
 Lean declaration `DufetelleMath.MathematicalFinance.MarketInformation.midpoint_minimax`
 after `import DufetelleMath.MathematicalFinance.MarketInformation`. [Lean source](../DufetelleMath/MathematicalFinance/MarketInformation.lean)
 
+### Reuse of one-fixing price witnesses across quote sets
+
+`dfm.finance.one-fixing-witness-reuse` · Level B · Certified
+
+**Hypotheses.** Two admissible one-fixing probability laws have the market forward and satisfy the observed put bands. The measurable target payoff is bounded on the nonnegative axis.
+
+**Conclusion.** An exactly computable mixing factor times the price gap is a lower bound for the worst diameter of every specified alternative quote set.
+
+**Formal proof.** Mix the two admissible laws with swapped weights. The old put constraints survive convex mixing while the selected differences scale by the desired factor.
+
+**Scope.** The bound uses the supplied witness pair and does not assume this pair is extremal.
+
+Lean declaration `DufetelleMath.MathematicalFinance.MarketInformation.oneFixing_witness_bound`
+after `import DufetelleMath.MathematicalFinance.MarketWitnessReuse`. [Lean source](../DufetelleMath/MathematicalFinance/MarketWitnessReuse.lean)
+
+[Compiled application](../Examples/OneFixingCertificates.lean)
+
 ## Open questions
 
 ### Unrestricted nonlinear uniqueness on the whole state space
