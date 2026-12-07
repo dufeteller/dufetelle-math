@@ -2,9 +2,9 @@ section	type	référence	label	page	titre	dépendances explicites	statut	déclar
 1	section	1	sec:prior	4	Problème, antécédents et question de priorité	—	Recensement des résultats	—
 1	identité ou inégalité numérotée	1	eq:N	4	—	—	Non commencé	—
 2	section	2	sec:fibre	5	Calcul exact en fibre et obstacle en norme de masse	—	Recensement des résultats	—
-2	lemme	2.1	lem:relative	5	Carte relative sans minorant de $M$	—	Non commencé	—
+2	lemme	2.1	lem:relative	5	Carte relative sans minorant de $M$	—	Partiel : quotient exact et reste intégré de chaque fibre vérifiés à 32 e² q; carte analytique globale et flux croisé ouverts	DufetelleMath.MathematicalFinance.RelativeFlux.flux_relative_remainder; integral_relativeRemainder
 2	proposition	2.2	prop:obstacle	5	Échec en $L^1$, à marginale fixée	—	Non commencé	—
-2	identité ou inégalité numérotée	2	eq:ell	5	—	—	Non commencé	—
+2	identité ou inégalité numérotée	2	eq:ell	5	—	—	Certifié : dérivée exacte en fibre, deux expressions de la variation du moment, terme de variance centré et intégrale de la variation	DufetelleMath.MathematicalFinance.RelativeFlux.hasDerivAt_flux; densityVariation_eq; densityMomentVariation_eq; varianceVariation_eq; integral_fluxVariation
 3	section	3	sec:main	6	Branche de calibration et espaces fonctionnels	—	Recensement des résultats	—
 3	théorème	3.1	th:main	6	Recalibration différentielle exacte périodique	eq:N, sec:constants	Non commencé	—
 4	section	4	sec:inv	6	L'isomorphisme pour la tangente non locale	—	Recensement des résultats	—

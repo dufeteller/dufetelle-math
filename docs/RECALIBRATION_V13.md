@@ -34,6 +34,7 @@ seront vérifiés séparément de la logique du solveur.
 
 | Source V13 | Déclaration ou module | Garantie |
 | --- | --- | --- |
+| §2, formule (2) et reste relatif | [`RelativeFlux.hasDerivAt_flux`](../DufetelleMath/MathematicalFinance/RelativeCalibrationFlux.lean), `densityMomentVariation_eq`, `varianceVariation_eq` et `integral_relativeRemainder` | Les dérivées sont celles du flux défini par les intégrales de masse et de moment. La dérivée conserve la variation marginale, la variance est centrée sous le poids prescrit et le changement d’échelle se simplifie. La norme intégrée du reste sur une fibre est majorée par `32 e² q` sous `e ≤ 1/16`, sans minorant uniforme du moment moyen. |
 | Théorème 53.1 et §57 | [`MarketInformation.worstDiameter_eq_supremum_boxes`](../DufetelleMath/MathematicalFinance/MarketInformation.lean) et `midpoint_minimax` | Le supremum des diamètres après réponse est le supremum sur les couples de modèles compatibles. Le milieu conditionnel atteint l'erreur uniforme minimale, égale à la moitié du pire diamètre. La monotonie et le critère non adaptatif de séparation sont formalisés. |
 | §53, lois à un fixing | [`OneFixingMarket.martingale`](../DufetelleMath/MathematicalFinance/OneFixingMarket.lean) et `convex_profiles` | L'univers contient les mesures de probabilité de support non négatif, de moyenne et de prix de puts prescrits. Chacune donne la martingale à un pas du manuscrit. Les mélanges admissibles réalisent les combinaisons convexes de tous les prix. |
 | Lemme 53.2, fermeture réelle | [`OneFixingClosedProgram.exists_closed_max_isLUB_physical`](../DufetelleMath/MathematicalFinance/OneFixingClosedExtrema.lean) | La compression conserve les valeurs ponctuelles, les paiements affines et le moment de queue. Pour une ancre stricte et des largeurs positives, le maximum du programme fini est le supremum physique. Des couples de lois approchent la valeur maximale tout en conservant exactement le forward et en respectant toutes les bandes et largeurs. |
@@ -334,6 +335,15 @@ de lois définies sur des espaces probabilisés distincts.
 Le rejeu reproduit les six fichiers à l’octet près. La bibliothèque et
 les exemples compilent. Les 1 390 déclarations auditées dépendent
 uniquement de `propext`, `Classical.choice` et `Quot.sound`.
+
+## Vérification du calcul relatif en fibre
+
+Le module compile et ses 59 déclarations utilisent `propext`,
+`Classical.choice` et `Quot.sound`. Le reste est estimé par développement
+algébrique du produit et minoration du dénominateur normalisé. La preuve
+s’applique aux poids mesurables sous leur mesure réelle. L’analyticité de
+la carte sur l’espace de Banach de perturbations globales et l’estimation
+de son flux croisé à racine carrée restent à établir.
 
 ## Chemin des sections 53 à 58
 
