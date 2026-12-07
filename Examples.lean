@@ -36,6 +36,7 @@ import Examples.ArchivedSPXRibbons.AugustClose
 import Examples.ArchivedSPXRibbons.September1030
 import Examples.ArchivedSPXRibbons.September1330
 import Examples.ArchivedSPXRibbons.September1530
+import Examples.ArchivedSPXParity
 import Examples.ArchivedSPXRibbons.Checks
 import Examples.ArchivedSPXRibbons.CanonicalFixingLaw
 import Examples.ArchivedSPXDual.February0939

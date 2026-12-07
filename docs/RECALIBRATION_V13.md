@@ -41,6 +41,7 @@ seront vérifiés séparément de la logique du solveur.
 | Équations (14) et (15) | [`OneFixingMarket.worstDiameter_le_hedge`](../DufetelleMath/MathematicalFinance/OneFixingHedge.lean), `price_mem_hedge_box` | Les dominations point par point impliquent la borne avant réponse et l'intervalle après réponse. Les extrema du terme linéaire sont obtenus aux coins selon le signe de chaque position. L’optimalité du portefeuille dual reste à déduire du programme compact et de la dualité forte. |
 | §53.3, certificat exact du programme fermé | [`RationalData.verifyExact_isLUB`](../DufetelleMath/MathematicalFinance/OneFixingExactCertificate.lean) et `exists_verified_exact` | La faisabilité primale, la domination duale et l’égalité des valeurs sont vérifiées par fractions exactes. Tout certificat accepté donne le supremum physique sous ancre stricte. Un couple de certificats existe pour les données rationnelles avec ancre stricte, même réelle. Le raccord des multiplicateurs au coût du portefeuille signé de (14) reste ouvert. |
 | Proposition 53.3 | [`MarketInformation.oneFixing_witness_bound`](../DufetelleMath/MathematicalFinance/MarketWitnessReuse.lean) et `regret_le` | Le facteur calculable de mélange recycle deux lois physiques sur tout ensemble concurrent. Deux ensembles de bornes donnent le certificat déterministe de regret. |
+| §§55 et 58, ajustement de parité | [`AffineLeastSquares.verify_sound`](../Foundations/Optimization/AffineLeastSquares.lean) et [`ArchivedSPXParity.optimal`](../Examples/ArchivedSPXParity.lean) | Les 36 estimations du forward et de l’actualisation satisfont exactement les deux équations normales sur les cinq strikes connus. La preuve compare l’ajustement à tous les coefficients affines réels. |
 | Théorème 54.1, extrema à prix exacts | [`OneFixingMarket.exact_grid_butterfly_extrema`](../DufetelleMath/MathematicalFinance/ButterflyPricing.lean) | Pour une grille et une description affine vérifiée, Lean déduit l'infimum et le supremum physiques des deux LP compacts. La loi de référence et les capacités se déduisent des prix de puts et d'une loi admissible par projection. La génération de la description depuis tous les contrats reste ouverte. |
 | Théorème 54.1, projection et réalisation | [`projectOpenCells_atom_eq_putButterfly`](../DufetelleMath/MathematicalFinance/OneFixingCellProjection.lean) et [`ButterflyColumns.exists_realization_close`](../DufetelleMath/MathematicalFinance/ButterflyColumns.lean) | La projection des cellules préserve les puts et restitue la masse de chaque butterfly au sommet. Toute allocation faisable des colonnes se réalise à une précision arbitraire sur de vraies lois admissibles, avec moyenne et puts conservés exactement. |
 | Théorème 54.1, certificat du programme de masses | [`ButterflyBudget.verifyOptimum_sound_real`](../Foundations/Optimization/ButterflyBudget.lean) | Un certificat rationnel accepté donne un optimum pour les masses réelles. Les charges des cellules voisines sont cumulées sur les mêmes sommets. [Un couple rationnel primal-dual existe](../Foundations/Optimization/ButterflyRationalOptimum.lean) pour les données rationnelles avec capacités non négatives et colonnes normalisées. |
@@ -292,6 +293,16 @@ avec une erreur maximale de 7,5 points de base pour des spreads de
 5 points de base. Le [script de rejeu](../scripts/import_v13_spx_replies.py)
 régénère les six fichiers à l’octet près. L’audit des 452 déclarations
 trouve seulement les trois axiomes standards.
+
+## Vérification des régressions de parité SPX
+
+Les 12 chaînes V12 suivies des 24 chaînes V13 utilisent leurs cinq
+observations de parité d’origine. Pour chaque chaîne, Lean contrôle les
+deux équations normales en fractions exactes et la positivité du forward
+et du facteur d’actualisation. Une constante volontairement perturbée est
+rejetée. Le [script de rejeu](../scripts/import_spx_parity.py) vérifie les
+empreintes des deux archives de données. Les 90 déclarations compilées
+sont auditées sur les trois axiomes standards.
 
 ## Vérification des enveloppes de coupon du §57.2
 

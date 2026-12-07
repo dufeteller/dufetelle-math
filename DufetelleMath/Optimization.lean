@@ -7,5 +7,6 @@ import Foundations.Optimization.AffineFaceReduction
 import Foundations.Optimization.FaceCertificate
 import Foundations.Optimization.ConvexEnvelope
 import Foundations.Optimization.ButterflyExtrema
+import Foundations.Optimization.AffineLeastSquares
 
 /-! Finite linear certificates and affine domination on continuous domains. -/
