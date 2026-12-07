@@ -52,7 +52,7 @@ seront vérifiés séparément de la logique du solveur.
 | §§56 et 58, témoins sur listes de chemins | [`RationalPathTree.verifyNormalizedMarket_sound`](../DufetelleMath/MathematicalFinance/RationalPathTree.lean), `normalized_of_verifyNormalizedMarket` et `verifyCommonMarginals_sound` | Le vérificateur calcule la martingalité, les 22 puts et les prix sur les chemins fournis. Les lois associées sont non négatives presque sûrement, de moyenne un aux deux fixings. Les marginales sont comparées comme mesures images, après agrégation des chemins de même valeur terminale. |
 | §56.4, compilation des contrats | [`RationalCutGrid.partition`](../Foundations/MeasureTheory/RationalCutGrid.lean), [`ThresholdPayoff.compatible_of_verifyPieces`](../DufetelleMath/MathematicalFinance/ThresholdPayoff.lean) et [coefficients des puts](../DufetelleMath/MathematicalFinance/TransportPutPieces.lean) | Une grille rationnelle croissante depuis zéro partitionne le demi-axe, y compris la queue. Lean vérifie que chaque branche des contrats conserve ses valeurs réelles sur les cellules physiques. |
 | §56.4, vérification des colonnes | [`TransportProgram.verifyTransportUpper_eq`](../DufetelleMath/MathematicalFinance/TransportProgram.lean) | Pour les chemins, le calcul du résidu utilise les trois lignes de bilan concernées et les lignes de signaux. Lean prouve son identité avec le contrôle de toute la matrice. |
-| §56.4, équation (18) | [`AffineLine.verifySeparable_sound`](../Foundations/Optimization/AffineDomination.lean) et [`twoFixing_put_hedge_upper`](../DufetelleMath/MathematicalFinance/SemiStaticHedge.lean) | La domination affine séparable est vérifiée sur chaque rectangle réel, borné ou non. L'intégration sous la martingale annule le gain de la position bornée et conserve le coût signé des puts aux fourchettes. Les décompositions et portefeuilles historiques restent à rejouer. |
+| §56.4, équation (18) | [`TwoFixingHedge.Instance.price_bound`](../DufetelleMath/MathematicalFinance/TwoFixingHedgeCertificate.lean) | Le vérificateur déduit les pièces affines des puts, de la stratégie et du contrat. Il vérifie la domination sur tous les rectangles, les deux côtés des seuils et les pentes des queues. L’intégration sous la martingale annule le gain de la position bornée. Le coût affiché est exactement celui des positions signées. |
 | Théorème 56.1 | [`TwoTimeCellMoments.compress_partition_laws`](../DufetelleMath/MathematicalFinance/TwoTimeCellLaws.lean) | Pour un ou plusieurs modèles, les intégrales de masse et de premier moment satisfont les contraintes strictes, et tout tableau admissible se reconstruit en une martingale réelle finie. La compression préserve toutes les espérances compatibles et l'égalité des lois marginales entre modèles. |
 | Théorème 56.1, reconstruction barycentrique | [`atomMass_sum` et `atomMass_moment`](../Foundations/MeasureTheory/BarycentricWeights.lean) | Deux points ordonnés conservent la masse et le premier moment avec des poids non négatifs. Le cas de deux points identiques et la linéarité de la masse haute sont couverts. |
 | Lemme 56.2, réduction des faces | [`reduce_rationalPolyhedron_strictFaces`](../Foundations/Optimization/RationalFaceApproximation.lean), [`exists_rat_isMaxOn_rationalPolyhedron`](../Foundations/Optimization/RationalPolyhedronOptimum.lean) et [`verifyUpper_after_faces_sound_real`](../Foundations/Optimization/FaceCertificate.lean) | La fermeture des points physiques réels et rationnels est la face réduite. On peut produire des témoins rationnels physiques à toute précision positive. Un polytope rationnel compact non vide admet aussi un maximiseur rationnel de tout objectif linéaire. |
@@ -261,6 +261,22 @@ utilise les vrais prix sous les lois martingales à un fixing. Le supremum
 est `4/3`, l’infimum `2/3` et le diamètre `2/3`. La somme des deux
 diamètres calculés séparément vaut `4/3`.
 
+## Vérification des couvertures semi-statiques SPX
+
+Le [rejeu des portefeuilles](../scripts/import_v13_spx_hedges.py)
+régénère six fichiers Lean à partir de `couvertures_v13.json`,
+`marches_v13.json` et `experiences_v13.json`, dont les empreintes sont
+vérifiées. Lean accepte les 204 portefeuilles des 102 cas d’origine,
+en haut et en bas. Cela couvre les 72 cas historiques, 12 grilles de
+strikes et 18 cas de stress. Les coûts sont à au plus 0,1 point de
+base de leur valeur primale signée. Pour 144 comparaisons, cette
+valeur est celle d’une loi physique déjà certifiée. Pour les 60
+comparaisons de stress et de strikes, la valeur primale est la
+fraction archivée, dont le témoin physique reste à rejouer. Chaque
+portefeuille fournit une borne réelle indépendamment de ce rejeu.
+L’audit des 2 734 déclarations trouve seulement les trois axiomes
+standards.
+
 ## Chemin des sections 53 à 58
 
 | Référence | Dépendances à formaliser ou à raccorder | Difficulté et réemploi |
@@ -273,7 +289,7 @@ diamètres calculés séparément vaut `4/3`.
 | 55, résultats V12 | Raccord aux données historiques, conversion exacte et rejeu | Élevée. Validation du vérificateur sur les cas originaux. |
 | 56.1, compression | Théorème formalisé. La compression est raccordée aux bandes de marché et de signaux du programme extérieur. Les deux contrats historiques sont instanciés. Les autres familles de contrats restent à raccorder. | Réduction exacte du domaine continu lorsque les paiements ont la forme du théorème. |
 | 56.2, réduction des faces | Fermeture réelle, approche par des témoins rationnels physiques et rejeu des certificats de faces obtenus. | Contraintes exactes aux frontières et distinction entre maximum et supremum. |
-| (18), couvertures à deux dates | Domination affine séparable et intégration martingale compilées. Reste à vérifier les décompositions des portefeuilles archivés, y compris les valeurs contractuelles aux seuils. | Portefeuilles semi-statiques sur le domaine continu. |
+| (18), couvertures à deux dates | Les 204 décompositions et coûts des portefeuilles d’origine sont certifiés, avec seuils et contrôle continu des queues. Les 60 témoins primaux des variantes de strikes et de stress restent à rejouer. | Portefeuilles semi-statiques sur le domaine continu. |
 | 57.1, boîte commune | Proposition formalisée. Reste à instancier les paires et l'ancre des six historiques archivés. | Certificats d'impossibilité indépendants du modèle. |
 | 57.2, enveloppes | Encadrement, contrôle du défaut, vérificateur de largeur et taux d'arrêt compilés. Reste à vérifier les enveloppes SPX archivées et à raccorder le producteur de subdivisions. | Encadrement paramétrique uniforme. |
 | 58, expériences V13 | Témoins primaux et 216 duaux historiques vérifiés. Restent les réponses communes, les couvertures et les enveloppes. | Élevée. Validation empirique de la portée annoncée. |

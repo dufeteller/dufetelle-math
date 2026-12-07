@@ -22,6 +22,6 @@ import DufetelleMath.MathematicalFinance.OneFixingHedge
 import DufetelleMath.MathematicalFinance.OneFixingCellProjection
 import DufetelleMath.MathematicalFinance.ButterflyReconstruction
 import DufetelleMath.MathematicalFinance.ButterflyIndependentGrid
-import DufetelleMath.MathematicalFinance.SemiStaticHedge
+import DufetelleMath.MathematicalFinance.TwoFixingHedgeCertificate
 
 /-! Calibration, local stochastic volatility and strong realization. -/
