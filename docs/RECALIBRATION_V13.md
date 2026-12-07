@@ -44,7 +44,7 @@ seront vérifiés séparément de la logique du solveur.
 | Théorème 54.1, extrema à prix exacts | [`OneFixingMarket.exact_grid_butterfly_extrema`](../DufetelleMath/MathematicalFinance/ButterflyPricing.lean) | Pour une grille et une description affine vérifiée, Lean déduit l'infimum et le supremum physiques des deux LP compacts. La loi de référence et les capacités se déduisent des prix de puts et d'une loi admissible par projection. La génération de la description depuis tous les contrats reste ouverte. |
 | Théorème 54.1, projection et réalisation | [`projectOpenCells_atom_eq_putButterfly`](../DufetelleMath/MathematicalFinance/OneFixingCellProjection.lean) et [`ButterflyColumns.exists_realization_close`](../DufetelleMath/MathematicalFinance/ButterflyColumns.lean) | La projection des cellules préserve les puts et restitue la masse de chaque butterfly au sommet. Toute allocation faisable des colonnes se réalise à une précision arbitraire sur de vraies lois admissibles, avec moyenne et puts conservés exactement. |
 | Théorème 54.1, certificat du programme de masses | [`ButterflyBudget.verifyOptimum_sound_real`](../Foundations/Optimization/ButterflyBudget.lean) | Un certificat rationnel accepté donne un optimum pour les masses réelles. Les charges des cellules voisines sont cumulées sur les mêmes sommets. [Un couple rationnel primal-dual existe](../Foundations/Optimization/ButterflyRationalOptimum.lean) pour les données rationnelles avec capacités non négatives et colonnes normalisées. |
-| Corollaire 54.2, formules locales | [`resource_constraints_iff_le_availableMass`](../Foundations/Optimization/ButterflyBudget.lean), `independent_cells_maximum` et récompenses locales | Les formules de la masse disponible, des écarts au seuil et de la somme des maxima sur des ressources disjointes sont démontrées. Leur raccord aux extrema sur toutes les lois et le supremum de (16) restent ouverts. |
+| Corollaire 54.2 et équation (16) | [`IndependentGrid.exact_price_diameter`](../DufetelleMath/MathematicalFinance/ButterflyIndependentGrid.lean) et `worst_revealed_diameter` | Lean construit les fragments d’un saut inclus et d’une cassure de put. À prix exacts, le diamètre est la somme des contributions de quatre strikes pour les cellules sans sommet partagé. Avec des fourchettes initiales compatibles, le pire diamètre après révélation exacte est le supremum du prix du paiement atomique pondéré. |
 | §56.4, équation (17) | [`TransportProgram.exists_feasible_of_laws`](../DufetelleMath/MathematicalFinance/TransportPhysicalBound.lean), `verifyUpper_sound_for_laws` et [`transport_objective_le_dual`](../DufetelleMath/MathematicalFinance/TransportDualBound.lean) | Les lois physiques compatibles fournissent un vecteur faisable. La matrice conserve les prix et les marginales communes et utilise le budget (4b+2h). Les certificats rationnels s'appliquent aux prix réels, y compris les limites latérales et les colonnes de pente des queues. |
 | §56.4, vérificateur de bornes | [`verifyUpper_sound_real`](../Foundations/Optimization/RationalCertificate.lean) | Les tests rationnels de faisabilité et de borne supérieure sont exécutables. Une borne supérieure acceptée s'applique à tout vecteur réel admissible. Les intervalles peuvent avoir une borne infinie ou deux extrémités égales. |
 | §56.2 et §58.6, lois discrètes | [`IsRationalLaw.toMeasure`](../Foundations/Probability/RationalFiniteLaw.lean), [`RationalTwoTimeLaw.martingale`](../Foundations/Probability/RationalTwoTimeLaw.lean) | Les masses rationnelles normalisées donnent une mesure de probabilité. Les équations de lignes donnent la véritable espérance conditionnelle et la martingale Mathlib. Les marginales sont des mesures images. |
@@ -248,6 +248,19 @@ certificats exacts et de son raccord au supremum passent le même audit.
 Un exemple exécutable accepte un optimum à variable libre négative et
 rejette un témoin qui viole la borne supérieure.
 
+La vérification complète du dépôt sur le lot des certificats à un fixing
+est passée sur 26 519 déclarations et 2 499 modules. Les 12 193
+références protégées sont conservées.
+
+## Vérification de la formule à quatre strikes
+
+La bibliothèque et les exemples compilent. L’audit des 198 déclarations
+du lot trouve seulement les trois axiomes standards. Le
+[contre-exemple des cellules à sommet commun](../Examples/SharedButterflyPrices.lean)
+utilise les vrais prix sous les lois martingales à un fixing. Le supremum
+est `4/3`, l’infimum `2/3` et le diamètre `2/3`. La somme des deux
+diamètres calculés séparément vaut `4/3`.
+
 ## Chemin des sections 53 à 58
 
 | Référence | Dépendances à formaliser ou à raccorder | Difficulté et réemploi |
@@ -256,7 +269,7 @@ rejette un témoin qui viole la borne supérieure.
 | 53.2, fermeture | Égalité entre le maximum fermé et le supremum physique, optimum rationnel et approximation par des couples physiques rationnels certifiés. | Élevée. Retour d'un problème fermé aux modèles physiques. |
 | (14) et (15), couverture | Bornes avant et après réponse établies sous domination point par point. Reste à raccorder les preuves de domination et les certificats optimaux des dossiers historiques. | Couvertures et prix rapides sur le domaine continu. |
 | 53.3, réemploi des témoins | Mélanges de lois physiques, facteur rationnel et certificat de regret compilés. Reste à rejouer les sélections historiques. | Élimination d'ensembles concurrents de cotations. |
-| 54.1–2, masses des butterflies | Les deux directions sont raccordées à prix exacts pour la description vérifiée. L’existence du certificat rationnel est établie. Restent la génération de la description des contrats et la formule du supremum atomique. | Valorisation robuste à prix exacts. |
+| 54.1–2, masses des butterflies | Les deux directions à prix exacts et l’existence du certificat rationnel sont établies. La génération des fragments, la formule du supremum atomique et le contre-exemple à sommet commun sont certifiés pour les seuils isolés du corollaire. Restent les autres familles de contrats à fragments multiples. | Valorisation robuste à prix exacts. |
 | 55, résultats V12 | Raccord aux données historiques, conversion exacte et rejeu | Élevée. Validation du vérificateur sur les cas originaux. |
 | 56.1, compression | Théorème formalisé. La compression est raccordée aux bandes de marché et de signaux du programme extérieur. Les deux contrats historiques sont instanciés. Les autres familles de contrats restent à raccorder. | Réduction exacte du domaine continu lorsque les paiements ont la forme du théorème. |
 | 56.2, réduction des faces | Fermeture réelle, approche par des témoins rationnels physiques et rejeu des certificats de faces obtenus. | Contraintes exactes aux frontières et distinction entre maximum et supremum. |

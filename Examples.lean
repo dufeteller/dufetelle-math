@@ -25,6 +25,7 @@ import Examples.ArchivedSPXDual.September1530
 import Examples.CertifiedConvexEnvelope
 import Examples.OneFixingCertificates
 import Examples.ButterflyCertificates
+import Examples.SharedButterflyPrices
 
 /-!
 # Compiled examples
