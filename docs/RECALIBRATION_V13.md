@@ -59,7 +59,7 @@ seront vérifiés séparément de la logique du solveur.
 | §56.3, seuil verrouillé | [`strictDigital_price_eq_zero_of_zero_put`](../DufetelleMath/MathematicalFinance/ZeroPutBoundary.lean) | Des puts nuls au forward immobilisent les deux fixings pour toute loi intégrable du marché indiqué. La digitale stricte au seuil vaut zéro. |
 
 | Proposition 57.1 | [`QuotePolicy.not_guarantees_of_common_box`](../DufetelleMath/MathematicalFinance/AdaptiveQuoteLowerBound.lean) | Dans le régime du manuscrit où le budget ne dépasse pas le nombre d'instruments, une même boîte réalisable fournit une branche sur laquelle deux modèles séparés restent compatibles. La preuve couvre les répétitions de demandes et une graine fixée. |
-| Proposition 57.2 | [`ConvexEnvelope.bounds`](../Foundations/Optimization/ConvexEnvelope.lean), `affine_gap_le_of_endpoints_crossing`, `subdivision_terminates` et `SegmentCertificate.verifyWidth_mark_sound` | La corde et les deux droites encadrent la valeur. Le contrôle aux extrémités et au croisement donne une garantie sur tout le segment réel. La preuve de terminaison utilise la réduction de longueur au facteur 3/4. |
+| Proposition 57.2 | [`ConvexEnvelope.bounds`](../Foundations/Optimization/ConvexEnvelope.lean), [`adaptiveSegments_sound`](../Foundations/Optimization/AdaptiveConvexEnvelope.lean) et [`Table.mark_sound`](../Foundations/Optimization/ConvexEnvelopeTable.lean) | La corde et deux témoins affines encadrent la valeur. Le test aux extrémités et au croisement couvre tout le segment réel. L’algorithme de subdivision produit une couverture vérifiée et termine si l’erreur des nœuds reste strictement inférieure à la tolérance et si les pentes des témoins sont uniformément bornées. |
 
 ## Instances effectivement vérifiées
 
@@ -293,6 +293,25 @@ avec une erreur maximale de 7,5 points de base pour des spreads de
 régénère les six fichiers à l’octet près. L’audit des 452 déclarations
 trouve seulement les trois axiomes standards.
 
+## Vérification des enveloppes de coupon du §57.2
+
+Les six dossiers de `ruban_v13.json` fournissent 30 bornes supérieures
+sur le domaine continu et 60 lois martingales sur 1 760 chemins. À chaque
+nœud les deux lois du témoin ont les mêmes marginales physiques. Les
+24 segments couvrent tous les coupons réels de 0 à 16 %, extrémités
+incluses. Le test de largeur accepte une tolérance de 0,25 point de base
+et la marque au milieu a une erreur uniforme d’au plus 0,125 point de
+base. Le passage par la loi jointe des deux prix conserve les marginales,
+la martingalité et le prix de chaque paiement. Il autorise la comparaison
+de lois définies sur des espaces probabilisés distincts.
+[Correction continue](../Examples/ArchivedSPXRibbons/Common.lean) ·
+[loi canonique](../Examples/ArchivedSPXRibbons/CanonicalFixingLaw.lean) ·
+[premier dossier](../Examples/ArchivedSPXRibbons/February0939.lean) ·
+[script de rejeu](../scripts/import_v13_spx_ribbons.py).
+Le rejeu reproduit les six fichiers à l’octet près. La bibliothèque et
+les exemples compilent. Les 1 390 déclarations auditées dépendent
+uniquement de `propext`, `Classical.choice` et `Quot.sound`.
+
 ## Chemin des sections 53 à 58
 
 | Référence | Dépendances à formaliser ou à raccorder | Difficulté et réemploi |
@@ -307,8 +326,8 @@ trouve seulement les trois axiomes standards.
 | 56.2, réduction des faces | Fermeture réelle, approche par des témoins rationnels physiques et rejeu des certificats de faces obtenus. | Contraintes exactes aux frontières et distinction entre maximum et supremum. |
 | (18), couvertures à deux dates | Les 204 décompositions et coûts des portefeuilles d’origine sont certifiés, avec seuils et contrôle continu des queues. Les 60 témoins primaux des variantes de strikes et de stress restent à rejouer. | Portefeuilles semi-statiques sur le domaine continu. |
 | 57.1, boîte commune | Proposition et six historiques certifiés. La réplication à trois demandes sous la largeur de 5 points de base est établie. | Certificats d'impossibilité indépendants du modèle. |
-| 57.2, enveloppes | Encadrement, contrôle du défaut, vérificateur de largeur et taux d'arrêt compilés. Reste à vérifier les enveloppes SPX archivées et à raccorder le producteur de subdivisions. | Encadrement paramétrique uniforme. |
-| 58, expériences V13 | Témoins primaux et 216 duaux historiques vérifiés. Restent les réponses communes, les couvertures et les enveloppes. | Élevée. Validation empirique de la portée annoncée. |
+| 57.2, enveloppes | Producteur de subdivisions certifié et six enveloppes SPX validées à 0,25 point de base de largeur. La marque de chaque coupon rationnel est calculable. | Encadrement paramétrique uniforme. |
+| 58, expériences V13 | Témoins historiques, 216 duaux, réponses communes, 204 couvertures et six enveloppes vérifiés. Restent notamment les témoins des variantes et les expériences de coût de calcul. | Élevée. Validation empirique de la portée annoncée. |
 
 Le théorème 56.1 couvre les masses et les nœuds réels. La cellule
 terminale peut être non bornée et un atome placé exactement sur une

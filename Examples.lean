@@ -30,6 +30,14 @@ import Examples.ArchivedSPXReplies.AugustClose
 import Examples.ArchivedSPXReplies.September1030
 import Examples.ArchivedSPXReplies.September1330
 import Examples.ArchivedSPXReplies.September1530
+import Examples.ArchivedSPXRibbons.February0939
+import Examples.ArchivedSPXRibbons.August1545
+import Examples.ArchivedSPXRibbons.AugustClose
+import Examples.ArchivedSPXRibbons.September1030
+import Examples.ArchivedSPXRibbons.September1330
+import Examples.ArchivedSPXRibbons.September1530
+import Examples.ArchivedSPXRibbons.Checks
+import Examples.ArchivedSPXRibbons.CanonicalFixingLaw
 import Examples.ArchivedSPXDual.February0939
 import Examples.ArchivedSPXDual.September1030
 import Examples.ArchivedSPXDual.September1330

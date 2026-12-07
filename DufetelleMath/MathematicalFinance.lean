@@ -14,6 +14,8 @@ import DufetelleMath.MathematicalFinance.TransportPutPieces
 import DufetelleMath.MathematicalFinance.TwoTimeCellLaws
 import DufetelleMath.MathematicalFinance.ZeroPutBoundary
 import DufetelleMath.MathematicalFinance.AdaptiveQuoteLowerBound
+import Foundations.Optimization.ConvexEnvelopeTable
+import Foundations.Optimization.AdaptiveConvexEnvelope
 import DufetelleMath.MathematicalFinance.MarketInformation
 import DufetelleMath.MathematicalFinance.MarketWitnessReuse
 import DufetelleMath.MathematicalFinance.OneFixingClosure
