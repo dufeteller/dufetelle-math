@@ -44,6 +44,9 @@ seront vérifiés séparément de la logique du solveur.
 | Lemme 56.2, réduction des faces | [`reduce_strictAffineFeasible`](../Foundations/Optimization/AffineFaceReduction.lean) et [`verifyUpper_after_faces_sound_real`](../Foundations/Optimization/FaceCertificate.lean) | La fermeture de l'ensemble strict coïncide avec la région réduite. Sur une région compacte, le maximum réduit est le supremum physique. Un certificat rationnel vérifie chaque suppression et la borne finale. La construction générale de témoins rationnels proches de l'optimum reste ouverte. |
 | §56.3, seuil verrouillé | [`strictDigital_price_eq_zero_of_zero_put`](../DufetelleMath/MathematicalFinance/ZeroPutBoundary.lean) | Des puts nuls au forward immobilisent les deux fixings pour toute loi intégrable du marché indiqué. La digitale stricte au seuil vaut zéro. |
 
+| Proposition 57.1 | [`QuotePolicy.not_guarantees_of_common_box`](../DufetelleMath/MathematicalFinance/AdaptiveQuoteLowerBound.lean) | Dans le régime du manuscrit où le budget ne dépasse pas le nombre d'instruments, une même boîte réalisable fournit une branche sur laquelle deux modèles séparés restent compatibles. La preuve couvre les répétitions de demandes et une graine fixée. |
+| Proposition 57.2 | [`ConvexEnvelope.bounds`](../Foundations/Optimization/ConvexEnvelope.lean), `affine_gap_le_of_endpoints_crossing`, `subdivision_terminates` et `SegmentCertificate.verifyWidth_mark_sound` | La corde et les deux droites encadrent la valeur. Le contrôle aux extrémités et au croisement donne une garantie sur tout le segment réel. La preuve de terminaison utilise la réduction de longueur au facteur 3/4. |
+
 ## Instances effectivement vérifiées
 
 - [Exemple indépendant de put–call](../Examples/CertifiedTwoFixingPrice.lean)
@@ -62,8 +65,19 @@ seront vérifiés séparément de la logique du solveur.
   [rejeu des faces archivées](../Examples/ArchivedV13Faces.lean) contrôle
   le dual initial, les quatre certificats de suppression et le dual final.
   Une solution relâchée construite à la limite latérale atteint un et
-  l'atome physique atteint zéro. Les 36 configurations SPX et les 288
-  décisions V12 restent à certifier.
+  l'atome physique atteint zéro.
+- [Témoin SPX du 2 février 2022 à 09 h 39 New York](../Examples/ArchivedSPXWitness.lean),
+  échéances du 18 mars et du 14 avril. Les 25 masses d'origine donnent
+  une vraie martingale, vérifient les 22 fourchettes retenues et
+  reproduisent exactement le prix (9905782283/9506875000).
+  Le dual correspondant et les autres configurations historiques restent à rejouer.
+- [Test du maximum intérieur d'une enveloppe](../Examples/CertifiedConvexEnvelope.lean).
+  Le vérificateur accepte la largeur exacte de (1/2) et rejette (1/4)
+  sur un exemple où l'écart vaut zéro aux deux extrémités. Il couvre aussi
+  le cas parallèle et rejette un segment dégénéré.
+
+Les 288 décisions V12 et la certification complète des 36 configurations
+SPX restent ouvertes.
 
 Les tests numériques déclarés utilisent `decide +kernel`. La décision
 exécutable et le théorème de correction restent utilisables séparément.
@@ -93,6 +107,13 @@ protégées. L'audit ciblé couvre 68 déclarations supplémentaires, dont le
 rejeu exact des quatre suppressions de l'archive. Les trois axiomes
 standards sont les seuls figurant dans le contrôle.
 
+## Vérification de l'acquisition et des enveloppes
+
+Le lot compile avec les exemples. L'audit ciblé couvre 142 déclarations.
+L'inventaire associé recense 19 140 déclarations sur 2 440 modules,
+maintient les 12 193 déclarations protégées et retrouve uniquement
+les trois axiomes standards.
+
 ## Chemin des sections 53 à 58
 
 | Référence | Dépendances à formaliser ou à raccorder | Difficulté et réemploi |
@@ -105,8 +126,8 @@ standards sont les seuls figurant dans le contrôle.
 | 56.1, compression | Théorème formalisé. Reste à combiner la compression avec les contraintes de bandes du programme de marché. | Réduction exacte du domaine continu lorsque les paiements ont la forme du théorème. |
 | 56.2, réduction des faces | Fermeture, supremum réel et rejeu des certificats obtenus. L'approximation générale par des points rationnels reste ouverte. | Contraintes exactes aux frontières et distinction entre maximum et supremum. |
 | (18), couvertures à deux dates | Séparer les morceaux en (x) et (y), vérifier les pentes et les seuils, puis annuler le gain dynamique par martingalité | Élevée. Portefeuilles semi-statiques négociables. |
-| 57.1, boîte commune | Historique, politique adaptative bornée, témoin commun et contraintes par requête | Moyenne. Certificats d'impossibilité indépendants du modèle. |
-| 57.2, enveloppes | Convexité du supremum de droites, maximum du défaut aux deux extrémités ou au croisement, borne de terminaison | Moyenne. Encadrement paramétrique uniforme. |
+| 57.1, boîte commune | Proposition formalisée. Reste à instancier les paires et l'ancre des six historiques archivés. | Certificats d'impossibilité indépendants du modèle. |
+| 57.2, enveloppes | Encadrement, contrôle du défaut, vérificateur de largeur et taux d'arrêt compilés. Reste à vérifier les enveloppes SPX archivées et à raccorder le producteur de subdivisions. | Encadrement paramétrique uniforme. |
 | 58, expériences V13 | Marchés et témoins exacts, matrices LP, certificats de faces, réponses communes et enveloppes | Élevée. Validation empirique de la portée annoncée. |
 
 Le théorème 56.1 couvre les masses et les nœuds réels. La cellule

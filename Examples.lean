@@ -8,6 +8,8 @@ import Examples.DisciplinaryProbability
 import Examples.CertifiedTwoFixingPrice
 import Examples.V13Dependence
 import Examples.ArchivedV13Faces
+import Examples.ArchivedSPXWitness
+import Examples.CertifiedConvexEnvelope
 
 /-!
 # Compiled examples

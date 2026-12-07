@@ -327,6 +327,23 @@ This result was already indexed in release 1.0.0.
 
 ## Numerical analysis
 
+### Checked uniform width of convex envelopes
+
+`dfm.optimization.checked-convex-envelope` · Level B · Certified
+
+**Hypotheses.** A convex value is bounded above at two endpoints and below by two affine witnesses. The rational width check accepts the segment.
+
+**Conclusion.** The midpoint of the two bounds has error at most half the stated width at every real point of the segment.
+
+**Formal proof.** Convexity supplies the upper chord. The gap is affine on either side of at most one crossing, reducing the width check to finitely many exact evaluations.
+
+**Scope.** The validity of the exterior endpoint bounds and of the lower witnesses is supplied by the calling problem.
+
+Lean declaration `DufetelleMath.Optimization.ConvexEnvelope.SegmentCertificate.verifyWidth_mark_sound`
+after `import Foundations.Optimization.ConvexEnvelope`. [Lean source](../Foundations/Optimization/ConvexEnvelope.lean)
+
+[Compiled application](../Examples/CertifiedConvexEnvelope.lean)
+
 ### Exact certificates for forced face constraints
 
 `dfm.optimization.forced-face-certificates` · Level B · Certified
@@ -463,6 +480,21 @@ Lean declaration `DufetelleMath.MathematicalFinance.RationalTwoTimeMarket.verify
 after `import DufetelleMath.MathematicalFinance.RationalTwoTimeMarket`. [Lean source](../DufetelleMath/MathematicalFinance/RationalTwoTimeMarket.lean)
 
 [Compiled application](../Examples/CertifiedTwoFixingPrice.lean)
+
+### Common quote boxes defeat adaptive marking policies
+
+`dfm.finance.adaptive-quote-lower-bound` · Level A · Certified
+
+**Hypotheses.** A full reply box is feasible for one model. Each set of b instruments admits a price-separated pair compatible with that same box. The request budget b is at most the catalogue size.
+
+**Conclusion.** No deterministic policy with that budget guarantees absolute error at most half the prescribed pair separation.
+
+**Formal proof.** Follow the branch induced by the common replies, extend its visited set to size b, and apply the separation inequality to the two models inducing that branch.
+
+**Scope.** The conclusion is uniform over compatible replies and models. It also applies with a fixed seed.
+
+Lean declaration `DufetelleMath.MathematicalFinance.QuotePolicy.not_guarantees_of_common_box`
+after `import DufetelleMath.MathematicalFinance.AdaptiveQuoteLowerBound`. [Lean source](../DufetelleMath/MathematicalFinance/AdaptiveQuoteLowerBound.lean)
 
 ### Finite compression of two-time martingale laws
 

@@ -157,7 +157,7 @@ section	type	référence	label	page	titre	dépendances explicites	statut	déclar
 56	identité ou inégalité numérotée	17	eq:dual13	179	—	—	Inégalité finie formalisée et vérificateur certifié; raccord aux lois générales en cours	DufetelleMath.MathematicalFinance.transport_objective_le_dual; DufetelleMath.Optimization.LinearProblem.verifyUpper_sound_real
 56	identité ou inégalité numérotée	18	eq:hedge13	179	—	—	Formalisation partielle: domination affine locale	DufetelleMath.Optimization.AffineLine.verifyIcc_sound; DufetelleMath.Optimization.AffineLine.verifyIci_sound
 57	section	57	sec:achat13	179	Combien de cotations faut-il, même si les demandes sont adaptatives ?	—	Recensement des résultats	—
-57	proposition	57.1	prop:arbre13	180	Un historique de réponses commun contre toutes les politiques	—	Non commencé	—
-57	proposition	57.2	prop:ruban13	181	Enveloppe certifiée entre deux coupons	—	Non commencé	—
-58	section	58	sec:result13	182	Validation de l'autocall, tests de robustesse et coût de calcul	—	Recensement des résultats	—
+57	proposition	57.1	prop:arbre13	180	Un historique de réponses commun contre toutes les politiques	—	Théorème intégralement formalisé; historiques numériques à rejouer	DufetelleMath.MathematicalFinance.QuotePolicy.not_guarantees_of_common_box
+57	proposition	57.2	prop:ruban13	181	Enveloppe certifiée entre deux coupons	—	Théorème intégralement formalisé; vérificateur exécutable certifié; tests indépendants vérifiés	DufetelleMath.Optimization.ConvexEnvelope.bounds; affine_gap_le_of_endpoints_crossing; subdivision_terminates; SegmentCertificate.verifyWidth_mark_sound
+58	section	58	sec:result13	182	Validation de l'autocall, tests de robustesse et coût de calcul	—	Instances numériques partiellement vérifiées: témoin primal SPX 2022-02-02, 09:39, échéances mars–avril; autres configurations et duaux ouverts	DufetelleMath.Examples.ArchivedSPXWitness.archived_measure_price
 A	section	A	sec:boundB	187	Majorer la norme inverse avant de chiffrer un risque	—	Recensement des résultats	—

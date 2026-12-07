@@ -10,5 +10,6 @@ import DufetelleMath.MathematicalFinance.RationalTwoTimeMarket
 import DufetelleMath.MathematicalFinance.TransportDualBound
 import DufetelleMath.MathematicalFinance.TwoTimeCellLaws
 import DufetelleMath.MathematicalFinance.ZeroPutBoundary
+import DufetelleMath.MathematicalFinance.AdaptiveQuoteLowerBound
 
 /-! Calibration, local stochastic volatility and strong realization. -/

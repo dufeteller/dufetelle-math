@@ -829,6 +829,47 @@
         "dfm.optimization.rational-dual-bound"
       ],
       "example": "Examples/ArchivedV13Faces.lean"
+    },
+    {
+      "id": "dfm.finance.adaptive-quote-lower-bound",
+      "title": "Common quote boxes defeat adaptive marking policies",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.QuotePolicy.not_guarantees_of_common_box",
+      "import_module": "DufetelleMath.MathematicalFinance.AdaptiveQuoteLowerBound",
+      "keywords": [
+        "adaptive policy",
+        "bid ask",
+        "information acquisition",
+        "minimax"
+      ],
+      "status": "certified",
+      "hypotheses": "A full reply box is feasible for one model. Each set of b instruments admits a price-separated pair compatible with that same box. The request budget b is at most the catalogue size.",
+      "conclusion": "No deterministic policy with that budget guarantees absolute error at most half the prescribed pair separation.",
+      "proof": "Follow the branch induced by the common replies, extend its visited set to size b, and apply the separation inequality to the two models inducing that branch.",
+      "limits": "The conclusion is uniform over compatible replies and models. It also applies with a fixed seed.",
+      "related": []
+    },
+    {
+      "id": "dfm.optimization.checked-convex-envelope",
+      "title": "Checked uniform width of convex envelopes",
+      "domain": "numerical-analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Optimization.ConvexEnvelope.SegmentCertificate.verifyWidth_mark_sound",
+      "import_module": "Foundations.Optimization.ConvexEnvelope",
+      "keywords": [
+        "convex envelope",
+        "affine witness",
+        "uniform error",
+        "parametric pricing"
+      ],
+      "status": "certified",
+      "hypotheses": "A convex value is bounded above at two endpoints and below by two affine witnesses. The rational width check accepts the segment.",
+      "conclusion": "The midpoint of the two bounds has error at most half the stated width at every real point of the segment.",
+      "proof": "Convexity supplies the upper chord. The gap is affine on either side of at most one crossing, reducing the width check to finitely many exact evaluations.",
+      "limits": "The validity of the exterior endpoint bounds and of the lower witnesses is supplied by the calling problem.",
+      "related": [],
+      "example": "Examples/CertifiedConvexEnvelope.lean"
     }
   ],
   "open_questions": [

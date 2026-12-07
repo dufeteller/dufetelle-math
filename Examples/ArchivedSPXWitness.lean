@@ -1,0 +1,163 @@
+import DufetelleMath.MathematicalFinance.RationalTwoTimeMarket
+import Mathlib.Data.Fin.VecNotation
+
+/-!
+# An original SPX autocall witness
+
+This is the high-side law for the 2022-02-02 09:39 New York snapshot,
+March 18 and April 14 expiries, with the archived step of two.
+The fractions and bands come from the supplied V13 files.
+The SHA-256 values of `experiences_v13.json` and `marches_v13.json` are
+`970ab4fb6534658318a8f5ac499d3c564dec6dd591e92ea4272d0a84f65bdd13` and
+`f531a2dd68b452f1e191d39dff247c820318441d963155e4f1f0f08ecc9d0760`.
+-/
+
+namespace DufetelleMath.Examples.ArchivedSPXWitness
+
+open DufetelleMath.MathematicalFinance DufetelleMath.Probability MeasureTheory
+
+private def forward (last : Bool) : ℚ := if last then (11403275 / 2498) else (2607600 / 571)
+private def discount (last : Bool) : ℚ := if last then (1249 / 1250) else (3997 / 4000)
+
+private structure PutQuote where
+  last : Bool
+  strike : ℚ
+  bid : ℚ
+  ask : ℚ
+
+private def puts : Fin 22 → PutQuote := ![
+  ⟨false, 3900, (159 / 10), (81 / 5)⟩,
+  ⟨false, 4000, (104 / 5), (106 / 5)⟩,
+  ⟨false, 4100, (138 / 5), 28⟩,
+  ⟨false, 4200, (369 / 10), (373 / 10)⟩,
+  ⟨false, 4300, (99 / 2), (499 / 10)⟩,
+  ⟨false, 4400, (669 / 10), (337 / 5)⟩,
+  ⟨false, 4500, (456 / 5), (919 / 10)⟩,
+  ⟨false, 4600, (253 / 2), (636 / 5)⟩,
+  ⟨false, 4700, (881 / 5), (909 / 5)⟩,
+  ⟨false, 4800, 249, (1273 / 5)⟩,
+  ⟨false, 4900, (3371 / 10), 343⟩,
+  ⟨true, 3900, (157 / 5), (319 / 10)⟩,
+  ⟨true, 4000, (196 / 5), (397 / 10)⟩,
+  ⟨true, 4100, (491 / 10), (497 / 10)⟩,
+  ⟨true, 4200, (308 / 5), (623 / 10)⟩,
+  ⟨true, 4300, (155 / 2), (783 / 10)⟩,
+  ⟨true, 4400, (489 / 5), (493 / 5)⟩,
+  ⟨true, 4500, (1241 / 10), 125⟩,
+  ⟨true, 4600, (796 / 5), (1603 / 10)⟩,
+  ⟨true, 4700, (411 / 2), (1058 / 5)⟩,
+  ⟨true, 4800, (2677 / 10), (1383 / 5)⟩,
+  ⟨true, 4900, (3469 / 10), (3569 / 10)⟩]
+
+private def weights : List ((Fin 11 × Fin 16) × ℚ) := [
+  ((0, 0), (31415587470366815786658332453459210182629851508753131133582239 / 5583696032300703819352981728006987387006434210809940721477719040)),
+  ((0, 5), (31898515319063632011650749135248509510170853824342033 / 1649121744907770307231794829460084829257972783064622080)),
+  ((1, 0), (248691809541269690234523417686168586405680903236096708236263849 / 228931537324328856593472250848286482867263802643207569580586480640)),
+  ((1, 3), (1421026131915701509307581543437131710083002162882697859 / 67613991541218582596503588007863477999576884105649505280)),
+  ((2, 2), (7700210947746830272858912980984608927171055441077 / 223458231017313049760405803449875993124386555970816)),
+  ((2, 7), (12944489067578547513412206230568412371975686766875 / 1717835150945594070033119614020921697143721649025648)),
+  ((3, 0), (622306263511501603812366338194308661606346627250625 / 241297432312723816641272179703062787110990005152036671968)),
+  ((3, 4), (2821854622001617819174065972173536440905891117838125 / 422587447132616141228147425049146737497355525660309408)),
+  ((4, 2), (1409034408171447106100775175716205762366992834841 / 74486077005771016586801934483291997708128851990272)),
+  ((4, 8), (12333833940232269360780154501385026650324575194331 / 372430385028855082934009672416459988540644259951360)),
+  ((5, 6), (152151139044484828862758996530702380501063310760625 / 2576752726418391105049679421031382545715582473538472)),
+  ((5, 7), (3040600242306448989307380381472981987888213058125 / 245405021563656295719017087717274528163388807003664)),
+  ((5, 9), (635437141 / 20518422120)),
+  ((6, 1), (74851619088901868188707166764089289587549875 / 2934320654354229263074694955214433672062153332)),
+  ((6, 9), (261852065789 / 5560492394520)),
+  ((6, 11), (13425987508511328609731347407393207233131003 / 106470270477294240314756711001975096954359700)),
+  ((7, 10), (22750000 / 124898751)),
+  ((7, 12), (7367528577594891696614072827811153747000 / 1064702704772942403147567110019750969543597)),
+  ((7, 15), (48209814304783260782047663095882794353172071477 / 97128781886157398258020586692083805897778088641400)),
+  ((8, 0), (20230511278151 / 13758511681507320)),
+  ((8, 1), (52857152963630835860148790684536938268450125 / 2934320654354229263074694955214433672062153332)),
+  ((8, 14), (8115602800000 / 41682335272479)),
+  ((9, 13), (432390027468598595719778613337579043017277 / 2957507513258173342076575305610419359843325)),
+  ((9, 15), (50787197724035003983082435911861431175523489194673 / 59306834219687707376347370234186371881183300924438840)),
+  ((10, 15), (163 / 534275))]
+
+/-- Every nonzero path mass is the original rational fraction. -/
+def tree : RationalTwoTimeLaw (Fin 11) (Fin 16) where
+  initial := ![
+    (2841392150560912085069802129971396233127978975257090931508 / 3986603789393184022729788365901038586594171518329019685469),
+    (7423 / 8692),
+    (4088220771378600229312700464397026168481395108876 / 4620647604700227717278789416934353466748001631395),
+    (58492669 / 63600000),
+    (1801406846252866783626371114554261634405348222 / 1939452159836819945084470614488196103098432683),
+    (899409605275243346614596458632133226922328783207 / 938981100639684895901002143163708870084604983524),
+    (46527524106462401353549878247134978087693997 / 46681622805714284205386565466976187193853742),
+    (18727112516005982140355809163782482990566691513860 / 18412089944056992624847560335217366594087093471477),
+    (1319090689589342527660594722271213130402865286298385663 / 1259154762351290102742079894521292024686221792874883270),
+    (46601444409367918771632271718978545887486398947017172 / 43607475349667683754376423154904453658360029511260557),
+    4]
+  terminal := ![
+    0,
+    (374696253 / 438587500),
+    (1978416 / 2280655),
+    (409672 / 456131),
+    (5245798751 / 5701637500),
+    (419664 / 456131),
+    (5370698751 / 5701637500),
+    (5495598751 / 5701637500),
+    (439648 / 456131),
+    (449640 / 456131),
+    (5745398751 / 5701637500),
+    (469624 / 456131),
+    (5995198751 / 5701637500),
+    (479616 / 456131),
+    (470776827 / 438587500),
+    4]
+  mass point := (weights.lookup point).getD 0
+
+def market : RationalTwoTimeMarket (Fin 22) where
+  payoff i x y :=
+    let put := puts i
+    max (put.strike / forward put.last - if put.last then y else x) 0
+  quote i :=
+    let put := puts i
+    let scale := discount put.last * forward put.last
+    ⟨some (put.bid / scale), some (put.ask / scale)⟩
+
+/-- Discounted payoff with contractual weak barrier inequalities. -/
+def autocall (x y : ℚ) : ℚ :=
+  if forward false * x ≥ 4400 then (26 / 25) * discount false
+  else if forward true * y ≥ 3960 then (27 / 25) * discount true
+  else discount true * forward true * y / 4400
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 0 in
+theorem archived_market_accepts : market.verify tree = true := by decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 0 in
+theorem archived_price : RationalTwoTimeMarket.price tree autocall = (9905782283 / 9506875000) := by decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 0 in
+theorem normalized_observations :
+    (∀ i, 0 ≤ tree.initial i) ∧ (∀ j, 0 ≤ tree.terminal j) ∧
+    ∑ i, tree.initialMass i * tree.initial i = 1 := by decide +kernel
+
+section RealMeasure
+
+local instance (n : ℕ) : MeasurableSpace (Fin n) := ⊤
+local instance (n : ℕ) : MeasurableSingletonClass (Fin n) := ⟨fun _ => trivial⟩
+
+/-- The witness has the archived price under a genuine finite martingale measure. -/
+theorem archived_measure_price :
+    ∃ hLaw : IsRationalLaw tree.mass,
+      Martingale tree.process RationalTwoTimeLaw.filtration hLaw.toMeasure ∧
+      (∀ k, (market.quote k).toReal.Contains
+        (∫ ω : Fin 11 × Fin 16, (market.payoff k (tree.initial ω.1) (tree.terminal ω.2) : ℝ)
+          ∂hLaw.toMeasure)) ∧
+      (∫ ω : Fin 11 × Fin 16, (autocall (tree.initial ω.1) (tree.terminal ω.2) : ℝ)
+        ∂hLaw.toMeasure) = (9905782283 / 9506875000) := by
+  have ha := (market.verify_eq_true tree).mp archived_market_accepts
+  obtain ⟨hLaw, hmart, hquotes⟩ := RationalTwoTimeMarket.verify_sound archived_market_accepts
+  refine ⟨hLaw, hmart, hquotes, ?_⟩
+  rw [RationalTwoTimeMarket.integral_eq_price ha.1 autocall, archived_price]
+  norm_num
+
+end RealMeasure
+
+end DufetelleMath.Examples.ArchivedSPXWitness
