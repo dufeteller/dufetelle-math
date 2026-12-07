@@ -311,6 +311,7 @@ private theorem payoff_le_of_dual (y : Rows → ℝ) (hy : ∀ r, 0 ≤ y r)
     hedgeValue, staticHedge, id_eq, D.put_eq] at hvalue hn ⊢
   all_goals linarith
 
+omit [DecidableEq I] in
 /-- The minimum signed hedge cost in (14) is attained and is equal to the
 worst physical diameter under the strict anchor of Lemma 53.2 and positive widths. -/
 theorem exists_optimal_signed_hedge (anchor : D.Anchor) (strike : S → ℝ)
@@ -323,6 +324,7 @@ theorem exists_optimal_signed_hedge (anchor : D.Anchor) (strike : S → ℝ)
       D.market.hedgeCost upper + D.market.hedgeCost lower + (∑ j, |position j| * D.width j) =
         MarketInformation.worstDiameter Set.univ D.width (D.market.newPutValues strike)
           (fun μ => D.market.price μ D.target.payoff) := by
+  classical
   let _ : Nonempty D.market.Law := ⟨anchor.law⟩
   obtain ⟨y, hy, he, hlub⟩ := D.exists_dual anchor
   let upper := portfolio D y false
@@ -352,6 +354,7 @@ theorem exists_optimal_signed_hedge (anchor : D.Anchor) (strike : S → ℝ)
   · exact D.market.worstDiameter_le_hedge D.target.payoff strike D.width position upper lower
       (fun j => (D.width_pos j).le) (D.target.integrable D.market) hcU hcL hdomU hdomL
 
+omit [DecidableEq I] in
 /-- A signed optimal hedge produces the affine mark with the minimax radius. -/
 theorem exists_affine_mark_at_minimax_risk (anchor : D.Anchor) (strike : S → ℝ)
     (hs : ∀ j, (D.signal j).payoff = putPayoff (strike j)) :

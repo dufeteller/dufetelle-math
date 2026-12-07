@@ -39,6 +39,7 @@ import Examples.ArchivedSPXRibbons.September1530
 import Examples.ArchivedSPXParity
 import Examples.ArchivedSPXRibbons.Checks
 import Examples.ArchivedSPXRibbons.CanonicalFixingLaw
+import Examples.ArchivedSPXRibbons.Lipschitz
 import Examples.ArchivedSPXDual.February0939
 import Examples.ArchivedSPXDual.September1030
 import Examples.ArchivedSPXDual.September1330

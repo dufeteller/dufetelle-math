@@ -9,5 +9,6 @@ import Foundations.Optimization.ConvexEnvelope
 import Foundations.Optimization.ButterflyExtrema
 import Foundations.Optimization.AffineLeastSquares
 import Foundations.Optimization.RealPolyhedronDual
+import Foundations.Optimization.ConvexEnvelopeLipschitz
 
 /-! Finite linear certificates and affine domination on continuous domains. -/
