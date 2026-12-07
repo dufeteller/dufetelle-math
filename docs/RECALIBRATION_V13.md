@@ -47,6 +47,7 @@ seront vérifiés séparément de la logique du solveur.
 | §56.2 et §58.6, lois discrètes | [`IsRationalLaw.toMeasure`](../Foundations/Probability/RationalFiniteLaw.lean), [`RationalTwoTimeLaw.martingale`](../Foundations/Probability/RationalTwoTimeLaw.lean) | Les masses rationnelles normalisées donnent une mesure de probabilité. Les équations de lignes donnent la véritable espérance conditionnelle et la martingale Mathlib. Les marginales sont des mesures images. |
 | §56.4, contraintes de marché | [`RationalTwoTimeMarket.verify_sound`](../DufetelleMath/MathematicalFinance/RationalTwoTimeMarket.lean) et `verifyPriceBounds_sound` | Le témoin accepté est martingal et respecte les cotations sous sa mesure. Le double certificat borne uniformément les prix des arbres admissibles sur les grilles prescrites. |
 | §§56 et 58, témoins sur listes de chemins | [`RationalPathTree.verifyNormalizedMarket_sound`](../DufetelleMath/MathematicalFinance/RationalPathTree.lean), `normalized_of_verifyNormalizedMarket` et `verifyCommonMarginals_sound` | Le vérificateur calcule la martingalité, les 22 puts et les prix sur les chemins fournis. Les lois associées sont non négatives presque sûrement, de moyenne un aux deux fixings. Les marginales sont comparées comme mesures images, après agrégation des chemins de même valeur terminale. |
+| §56.4, compilation des contrats | [`RationalCutGrid.partition`](../Foundations/MeasureTheory/RationalCutGrid.lean), [`ThresholdPayoff.compatible_of_verifyPieces`](../DufetelleMath/MathematicalFinance/ThresholdPayoff.lean) et [coefficients des puts](../DufetelleMath/MathematicalFinance/TransportPutPieces.lean) | Une grille rationnelle croissante depuis zéro partitionne le demi-axe, y compris la queue. Lean vérifie que chaque branche des contrats conserve ses valeurs réelles sur les cellules physiques. |
 | §56.4, équation (18) | [`AffineLine.verifySeparable_sound`](../Foundations/Optimization/AffineDomination.lean) et [`twoFixing_put_hedge_upper`](../DufetelleMath/MathematicalFinance/SemiStaticHedge.lean) | La domination affine séparable est vérifiée sur chaque rectangle réel, borné ou non. L'intégration sous la martingale annule le gain de la position bornée et conserve le coût signé des puts aux fourchettes. Les décompositions et portefeuilles historiques restent à rejouer. |
 | Théorème 56.1 | [`TwoTimeCellMoments.compress_partition_laws`](../DufetelleMath/MathematicalFinance/TwoTimeCellLaws.lean) | Pour un ou plusieurs modèles, les intégrales de masse et de premier moment satisfont les contraintes strictes, et tout tableau admissible se reconstruit en une martingale réelle finie. La compression préserve toutes les espérances compatibles et l'égalité des lois marginales entre modèles. |
 | Théorème 56.1, reconstruction barycentrique | [`atomMass_sum` et `atomMass_moment`](../Foundations/MeasureTheory/BarycentricWeights.lean) | Deux points ordonnés conservent la masse et le premier moment avec des poids non négatifs. Le cas de deux points identiques et la linéarité de la masse haute sont couverts. |
@@ -187,6 +188,13 @@ axiomes standards. Le raccord s'applique dès que les partitions physiques et le
 coefficients affines des contrats sont vérifiés. La génération de ces
 coefficients depuis les dossiers historiques et le contrôle de leurs
 multiplicateurs archivés restent ouverts.
+
+Le compilateur des seuils et des puts vérifie aussi la séparation des
+branches sur toute leur cellule. [La sélection de lignes](../Foundations/Optimization/CertificateRowSelection.lean)
+permet de contrôler un dual creux en conservant la garantie sur tout
+vecteur réel admissible du programme complet.
+L’audit du compilateur et de la sélection couvre 285 déclarations
+et retrouve uniquement les trois axiomes standards.
 
 ## Chemin des sections 53 à 58
 

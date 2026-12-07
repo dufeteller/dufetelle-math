@@ -33,6 +33,16 @@ structure TransportProgram (R B H I J Q S : Type*) [LT R] where
   signalBand : S → Interval R
   payoff : H → PayoffPieces R I J
 
+/-- Interpret the affine payoff coefficients as real numbers. -/
+noncomputable def TwoTimeCellMoments.PayoffPieces.toReal {I J : Type*} (p : PayoffPieces ℚ I J) : PayoffPieces ℝ I J :=
+  ⟨fun i => p.constant i, fun i => p.initialSlope i,
+    fun i j => p.terminalConstant i j, fun i j => p.terminalSlope i j⟩
+
+/-- Interpret the affine marginal coefficients as real numbers. -/
+noncomputable def MarginalPieces.toReal {I J : Type*} (p : MarginalPieces ℚ I J) : MarginalPieces ℝ I J :=
+  ⟨fun i => p.firstConstant i, fun i => p.firstSlope i,
+    fun j => p.lastConstant j, fun j => p.lastSlope j⟩
+
 namespace TransportProgram
 
 variable {R B H I J Q S : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
@@ -257,24 +267,16 @@ theorem feasible_transportVector [Fintype Q] [Fintype S] (hD : D.Valid)
 
 section Rational
 
-private noncomputable def castPayoff (p : PayoffPieces ℚ I J) : PayoffPieces ℝ I J :=
-  ⟨fun i => p.constant i, fun i => p.initialSlope i,
-    fun i j => p.terminalConstant i j, fun i j => p.terminalSlope i j⟩
-
-private noncomputable def castQuote (p : MarginalPieces ℚ I J) : MarginalPieces ℝ I J :=
-  ⟨fun i => p.firstConstant i, fun i => p.firstSlope i,
-    fun j => p.lastConstant j, fun j => p.lastSlope j⟩
-
 /-- Rational partitions, coefficients and intervals interpreted over the real numbers. -/
 noncomputable def toReal (T : TransportProgram ℚ B H I J Q S) : TransportProgram ℝ B H I J Q S where
   initialCell i := (T.initialCell i).toReal
   terminalCell j := (T.terminalCell j).toReal
   block := T.block
-  quote q := castQuote (T.quote q)
+  quote q := (T.quote q).toReal
   quoteBand b q := (T.quoteBand b q).toReal
-  signal s h := castPayoff (T.signal s h)
+  signal s h := (T.signal s h).toReal
   signalBand s := (T.signalBand s).toReal
-  payoff h := castPayoff (T.payoff h)
+  payoff h := (T.payoff h).toReal
 
 private theorem cast_pick {A : Type*} [DecidableEq A] (a b : A) :
     ((pick a b : ℚ) : ℝ) = pick a b := by
@@ -303,15 +305,15 @@ omit [DecidableEq B] [DecidableEq H] [DecidableEq I] [DecidableEq J]
   [Fintype B] [Fintype H] [Fintype I] [Fintype J] in
 private theorem cast_path (T : TransportProgram ℚ B H I J Q S)
     (p : PayoffPieces ℚ I J) (i : I) (jb : J × Bool) :
-    (T.path p i jb : ℝ) = T.toReal.path (castPayoff p) i jb := by
-  simp [path, toReal, castPayoff, HalfOpenCell.cast_columnMass, HalfOpenCell.cast_columnMoment]
+    (T.path p i jb : ℝ) = T.toReal.path (p.toReal) i jb := by
+  simp [path, toReal, PayoffPieces.toReal, HalfOpenCell.cast_columnMass, HalfOpenCell.cast_columnMoment]
 
 omit [DecidableEq B] [DecidableEq H] [DecidableEq I] [DecidableEq J]
   [Fintype B] [Fintype H] [Fintype I] [Fintype J] in
 private theorem cast_last (T : TransportProgram ℚ B H I J Q S)
     (p : MarginalPieces ℚ I J) (jb : J × Bool) :
-    (T.last p jb : ℝ) = T.toReal.last (castQuote p) jb := by
-  simp [last, toReal, castQuote, HalfOpenCell.cast_columnMass, HalfOpenCell.cast_columnMoment]
+    (T.last p jb : ℝ) = T.toReal.last (p.toReal) jb := by
+  simp [last, toReal, MarginalPieces.toReal, HalfOpenCell.cast_columnMass, HalfOpenCell.cast_columnMoment]
 
 omit [Fintype I] [Fintype J] in
 /-- Building the outer matrix and interpreting its rational coefficients commute. -/
