@@ -5,6 +5,8 @@ import Examples.PeriodicCurve
 import Examples.Heston
 import Examples.DisciplinaryAnalysis
 import Examples.DisciplinaryProbability
+import Examples.CertifiedTwoFixingPrice
+import Examples.V13Dependence
 
 /-!
 # Compiled examples

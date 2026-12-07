@@ -1,0 +1,97 @@
+# Recalibration LSV V13
+
+La branche `recalibration-lsv-v13` part de `7d820b4`, le `main` public
+au début du chantier. Le tag `v2.0.0` désigne le commit
+`f3dac839554be5f49c8a8a6a1ead6a9a7c5f63a2`. Les deux commits diffèrent
+dans le README et les métadonnées de citation. Le compilateur est Lean
+4.34.0 et Mathlib est épinglé à `5ed2965256430c3649e86755f9576b54eca72435`.
+
+## Sources et inventaire
+
+Le PDF V13 de 191 pages a pour SHA-256
+`d0306764d485a184200512981cf08f6f02e5390abb912dcb35db3d1175ceb188`.
+Le PDF du projet de rédaction correspond octet pour octet au PDF transmis.
+La source TeX correspond à celle de l'archive de calcul V13. Le SHA-256
+de la source est `5ebc093bc21dbb6727fefad99c170637545e2891624044321872703b5c6f4a36`.
+
+L'[inventaire TSV](RECALIBRATION_V13_INVENTORY.tsv) recense les 58 sections,
+l'annexe A, les 85 énoncés déclarés dans les environnements de théorème,
+proposition, lemme ou corollaire, et les 18 équations numérotées. Les
+renvois entre labels viennent de la source TeX. Le recensement des
+algorithmes, contre-exemples et identités non numérotés et leur analyse
+mathématique restent en cours. Les entrées en prose prioritaires sont
+suivies explicitement ci-dessous.
+
+Les archives locales `Sources_et_calculs_V12.zip` et
+`Sources_et_calculs_V13.zip` sont disponibles. La V12 contient notamment
+`resultats_rfq.json` et `repli_rfq.json`. La V13 contient
+`experiences_v13.json`, `marches_v13.json`, `arbre_v13.json`,
+`acquisition_v13.json`, `couvertures_v13.json` et `ruban_v13.json`.
+Les fractions des témoins, leur marché et la portée des certificats
+seront vérifiés séparément de la logique du solveur.
+
+## Résultats compilés
+
+| Source V13 | Déclaration ou module | Garantie |
+| --- | --- | --- |
+| §56.4, équation (17) | [`LinearProblem.objective_le_of_dualResidual`](../Foundations/Optimization/LinearCertificate.lean) et [`transport_objective_le_dual`](../DufetelleMath/MathematicalFinance/TransportDualBound.lean) | Inégalité algébrique exacte pour des multiplicateurs signés, avec le budget de colonnes (4b+2h). La majoration des lois générales dépend encore de 56.1. |
+| §56.4, vérificateur de bornes | [`verifyUpper_sound_real`](../Foundations/Optimization/RationalCertificate.lean) | Les tests rationnels de faisabilité et de borne supérieure sont exécutables. Une borne supérieure acceptée s'applique à tout vecteur réel admissible. Les intervalles peuvent avoir une borne infinie ou deux extrémités égales. |
+| §56.2 et §58.6, lois discrètes | [`IsRationalLaw.toMeasure`](../Foundations/Probability/RationalFiniteLaw.lean), [`RationalTwoTimeLaw.martingale`](../Foundations/Probability/RationalTwoTimeLaw.lean) | Les masses rationnelles normalisées donnent une mesure de probabilité. Les équations de lignes donnent la véritable espérance conditionnelle et la martingale Mathlib. Les marginales sont des mesures images. |
+| §56.4, contraintes de marché | [`RationalTwoTimeMarket.verify_sound`](../DufetelleMath/MathematicalFinance/RationalTwoTimeMarket.lean) et `verifyPriceBounds_sound` | Le témoin accepté est martingal et respecte les cotations sous sa mesure. Le double certificat borne uniformément les prix des arbres admissibles sur les grilles prescrites. |
+| §56.4, équation (18) | [`AffineLine.verifyIcc_sound`](../Foundations/Optimization/AffineDomination.lean) et `verifyIci_sound` | Tests exécutables de domination affine sur tout intervalle fermé et toute demi-droite, avec pente de queue. La décomposition de la couverture et l'intégration restent à raccorder. |
+| §56.2, reconstruction barycentrique | [`atomMass_sum` et `atomMass_moment`](../Foundations/MeasureTheory/BarycentricWeights.lean) | Deux points ordonnés conservent la masse et le premier moment avec des poids non négatifs. Le cas de deux points identiques et la linéarité de la masse haute sont couverts. |
+| §56.3, seuil verrouillé | [`strictDigital_price_eq_zero_of_zero_put`](../DufetelleMath/MathematicalFinance/ZeroPutBoundary.lean) | Des puts nuls au forward immobilisent les deux fixings pour toute loi intégrable du marché indiqué. La digitale stricte au seuil vaut zéro. |
+
+## Instances effectivement vérifiées
+
+- [Exemple indépendant de put–call](../Examples/CertifiedTwoFixingPrice.lean)
+  avec une cotation exacte et un prix certifié de (1/2). Le témoin primal
+  atteint ce prix sous sa mesure de probabilité. Le noyau vérifie les deux
+  certificats duaux et les refus pour masse négative, masse non normalisée,
+  moyenne de ligne incorrecte, cotation hors fourchette, signe dual invalide,
+  prix supérieur trop optimiste et pente de queue incorrecte.
+- [Exemple à six chemins de la V13, §56.2](../Examples/V13Dependence.lean).
+  Les deux tableaux sont martingaux sous leurs mesures respectives. Le
+  vérificateur et son théorème établissent l'égalité des deux marginales
+  physiques. La différence des vraies espérances du paiement est (1/20).
+- [Atome physique du dossier `faces_v13.json`](../Examples/CertifiedTwoFixingPrice.lean).
+  L'atome ((1,1)) de masse un passe le contrôle des deux puts à prix nul et
+  donne le prix zéro pour la digitale stricte. La suite des duaux de
+  suppression de faces reste à vérifier. Les 36 configurations SPX et les
+  288 décisions V12 restent à certifier.
+
+Les tests numériques déclarés utilisent `decide +kernel`. La décision
+exécutable et le théorème de correction restent utilisables séparément.
+
+## Vérification du premier lot
+
+La suite locale complète `scripts/verify.sh` a réussi. Le contrôle de
+la bibliothèque compilée couvre 18 749 déclarations sur
+2 427 modules. Les 12 193 déclarations protégées de la 2.0.0 conservent
+leurs interfaces vérifiées. L'audit ciblé avec `scripts/CheckLeanProof.lean`
+contrôle également les 289 déclarations Lean produites par les onze
+nouveaux fichiers, y compris les exemples. Les seuls axiomes rencontrés
+sont `propext`, `Classical.choice` et `Quot.sound`.
+
+## Chemin des sections 53 à 58
+
+| Référence | Dépendances à formaliser ou à raccorder | Difficulté et réemploi |
+| --- | --- | --- |
+| 53.1 et 57, diamètre et minimax | Couples de lois, observation par intervalle, séparation des prix et milieu des extrema | Moyenne. Cadre générique d'acquisition d'information. |
+| 53.2, fermeture | Ancrage, stricte faisabilité, atomes aux seuils, queues et contraintes exactes | Élevée. Retour d'un problème fermé aux modèles physiques. |
+| (14) et (15), couverture | Domination affine, intégration avec le signe bid–ask, certificat dual | Moyenne. Couvertures et prix rapides. |
+| 53.3 et 54.1–2 | Deux lois témoins, convexité des puts en strike, ressources de masse des butterflies | Élevée. Valorisation robuste à un fixing. |
+| 55, résultats V12 | Raccord aux données historiques, conversion exacte et rejeu | Élevée. Validation du vérificateur sur les cas originaux. |
+| 56.1, compression | Intégrales sur cellules semi-ouvertes, barycentre vivant, sélection du maximum commun en (y), reconstruction des poids et des deux lois | Élevée. Réduction exacte du domaine continu avec paiements affines sur les cellules. |
+| 56.2, réduction des faces | Certificats de maximum nul, convexité, point d'ancrage et argument de densité | Élevée. Contraintes exactes aux frontières et distinction maximum–supremum. |
+| (18), couvertures à deux dates | Séparer les morceaux en (x) et (y), vérifier les pentes et les seuils, puis annuler le gain dynamique par martingalité | Élevée. Portefeuilles semi-statiques négociables. |
+| 57.1, boîte commune | Historique, politique adaptative bornée, témoin commun et contraintes par requête | Moyenne. Certificats d'impossibilité indépendants du modèle. |
+| 57.2, enveloppes | Convexité du supremum de droites, maximum du défaut aux deux extrémités ou au croisement, borne de terminaison | Moyenne. Encadrement paramétrique uniforme. |
+| 58, expériences V13 | Marchés et témoins exacts, matrices LP, certificats de faces, réponses communes et enveloppes | Élevée. Validation empirique de la portée annoncée. |
+
+Le raccord prioritaire de 56.1 consiste à représenter les cellules et à
+choisir le maximum des barycentres vivants dans chaque cellule terminale.
+L'étape suivante agrège les poids barycentriques avec les marges communes.
+La direction des lois générales vers les masses de cellules pourra
+réutiliser les intégrales et le
+[transport d'espérance conditionnelle](../LSV/ConditionalExpectationLawTransport.lean).

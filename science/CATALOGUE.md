@@ -96,6 +96,23 @@ This result was already indexed in release 1.0.0.
 
 ## Probability
 
+### A Mathlib martingale from verified rational row moments
+
+`dfm.probability.rational-two-time-martingale` · Level B · Certified
+
+**Hypotheses.** The rational joint mass table is normalized and nonnegative. Every row has terminal first moment equal to its mass times the initial value.
+
+**Conclusion.** The two-time process is a Mathlib martingale under the finite probability measure, with the initial node observed first.
+
+**Formal proof.** Construct the finite probability measure, then integrate the row identities on all events measurable at the first fixing.
+
+**Scope.** The table refers to a finite sample space with two observation times. Zero rows satisfy the weighted identity without division.
+
+Lean declaration `DufetelleMath.Probability.RationalTwoTimeLaw.martingale`
+after `import Foundations.Probability.RationalTwoTimeLaw`. [Lean source](../Foundations/Probability/RationalTwoTimeLaw.lean)
+
+[Compiled application](../Examples/V13Dependence.lean)
+
 ### Calibration by a positive measurable conditional moment
 
 `dfm.probability.conditional-calibration` · Level B · Certified
@@ -310,6 +327,21 @@ This result was already indexed in release 1.0.0.
 
 ## Numerical analysis
 
+### Rational certificates for real linear upper bounds
+
+`dfm.optimization.rational-dual-bound` · Level B · Certified
+
+**Hypotheses.** A signed rational multiplier has finite exact support bounds for the row intervals, a verified nonnegative upper bound on the residual, and a sufficient total budget. The real vector satisfies the associated primal constraints.
+
+**Conclusion.** Every such real vector has an objective value at most the accepted rational bound.
+
+**Formal proof.** Cast the support and residual inequalities from rationals and apply weak duality, including the total-mass correction.
+
+**Scope.** The result certifies a supplied upper bound on the specified feasible set. Feasibility and attainment require primal witnesses.
+
+Lean declaration `DufetelleMath.Optimization.LinearProblem.verifyUpper_sound_real`
+after `import Foundations.Optimization.RationalCertificate`. [Lean source](../Foundations/Optimization/RationalCertificate.lean)
+
 ### Strong stability of smoothed scalar diffusion approximations
 
 `dfm.numerics.scalar-euler-stability` · Level B · Certified
@@ -397,6 +429,23 @@ Lean declaration `LSV.OriginalLSVCoefficientValues.calibrated_weak_existence`
 after `import LSV.MainTheorems.CalibratedWeakExistence`. [Lean source](../LSV/MainTheorems/CalibratedWeakExistence.lean)
 
 [Related Lean applications](../Examples/ConstantCoefficients.lean)
+
+### Certified price bounds on a prescribed two-fixing grid
+
+`dfm.finance.two-fixing-price-bounds` · Level A · Certified
+
+**Hypotheses.** The grid and the rational market quote intervals are prescribed. The two signed objective certificates are accepted and the tree is admissible on those grids.
+
+**Conclusion.** Every admissible tree price lies between the two certified bounds.
+
+**Formal proof.** Embed the tree in the finite linear problem, with normalization, row balance and quote constraints. Apply weak duality to the payoff and to its negative.
+
+**Scope.** The grid fixes the actual fixing values. A bound for the continuous quadrant requires a separate argument.
+
+Lean declaration `DufetelleMath.MathematicalFinance.RationalTwoTimeMarket.verifyPriceBounds_sound`
+after `import DufetelleMath.MathematicalFinance.RationalTwoTimeMarket`. [Lean source](../DufetelleMath/MathematicalFinance/RationalTwoTimeMarket.lean)
+
+[Compiled application](../Examples/CertifiedTwoFixingPrice.lean)
 
 ### Fixed-moment uniqueness in law at a prescribed price curve
 
@@ -516,6 +565,21 @@ Lean declaration `DufetelleMath.MathematicalFinance.calibrated_strong_log_realiz
 after `import LSV.StrongExistence.CalibratedLogRealization`. [Lean source](../LSV/StrongExistence/CalibratedLogRealization.lean)
 
 [Related Lean applications](../AI/Domains/MathematicalFinance.md)
+
+### Two-fixing transport objective with a signed dual residual
+
+`dfm.finance.transport-dual-penalty` · Level A · Certified
+
+**Hypotheses.** The finite V13 aggregate columns and model columns satisfy their stated mass and moment budgets, the market intervals and a signed dual residual bound.
+
+**Conclusion.** The objective is bounded by the signed interval support sum plus (4b + 2h) times the defect bound.
+
+**Formal proof.** Sum the aggregate and model budgets and apply the generic interval-constrained weak duality theorem.
+
+**Scope.** The finite inequality is equation (17). Lifting it to all continuous laws uses the separate transport compression theorem.
+
+Lean declaration `DufetelleMath.MathematicalFinance.transport_objective_le_dual`
+after `import DufetelleMath.MathematicalFinance.TransportDualBound`. [Lean source](../DufetelleMath/MathematicalFinance/TransportDualBound.lean)
 
 ## Open questions
 

@@ -6,5 +6,8 @@ import LSV.MainTheorems.PositiveFactorCalibratedWeakExistence
 import DufetelleMath.MathematicalFinance.MomentRegularity
 import DufetelleMath.MathematicalFinance.PeriodicComparison
 import DufetelleMath.MathematicalFinance.StrongRealization
+import DufetelleMath.MathematicalFinance.RationalTwoTimeMarket
+import DufetelleMath.MathematicalFinance.TransportDualBound
+import DufetelleMath.MathematicalFinance.ZeroPutBoundary
 
 /-! Calibration, local stochastic volatility and strong realization. -/

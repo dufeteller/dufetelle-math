@@ -20,3 +20,7 @@ import LSV.OriginalCalibratedWeakExistenceAudit
 import LSV.PlanarAdjointIntegratedMoments
 import LSV.Guide
 import Examples
+import DufetelleMath.Optimization
+import Foundations.MeasureTheory.BarycentricWeights
+import DufetelleMath.MathematicalFinance.TransportDualBound
+import DufetelleMath.MathematicalFinance.ZeroPutBoundary

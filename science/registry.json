@@ -690,6 +690,99 @@
       "related": [
         "dfm.stochastic.brownian-restart"
       ]
+    },
+    {
+      "id": "dfm.optimization.rational-dual-bound",
+      "title": "Rational certificates for real linear upper bounds",
+      "domain": "numerical-analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Optimization.LinearProblem.verifyUpper_sound_real",
+      "import_module": "Foundations.Optimization.RationalCertificate",
+      "keywords": [
+        "linear optimization",
+        "weak duality",
+        "rational arithmetic",
+        "certified upper bound",
+        "dual residual"
+      ],
+      "status": "certified",
+      "hypotheses": "A signed rational multiplier has finite exact support bounds for the row intervals, a verified nonnegative upper bound on the residual, and a sufficient total budget. The real vector satisfies the associated primal constraints.",
+      "conclusion": "Every such real vector has an objective value at most the accepted rational bound.",
+      "proof": "Cast the support and residual inequalities from rationals and apply weak duality, including the total-mass correction.",
+      "limits": "The result certifies a supplied upper bound on the specified feasible set. Feasibility and attainment require primal witnesses.",
+      "related": [
+        "dfm.finance.transport-dual-penalty"
+      ]
+    },
+    {
+      "id": "dfm.probability.rational-two-time-martingale",
+      "title": "A Mathlib martingale from verified rational row moments",
+      "domain": "probability",
+      "tier": "B",
+      "name": "DufetelleMath.Probability.RationalTwoTimeLaw.martingale",
+      "import_module": "Foundations.Probability.RationalTwoTimeLaw",
+      "keywords": [
+        "rational probabilities",
+        "conditional mean",
+        "martingale",
+        "two fixings",
+        "finite measure"
+      ],
+      "status": "certified",
+      "hypotheses": "The rational joint mass table is normalized and nonnegative. Every row has terminal first moment equal to its mass times the initial value.",
+      "conclusion": "The two-time process is a Mathlib martingale under the finite probability measure, with the initial node observed first.",
+      "proof": "Construct the finite probability measure, then integrate the row identities on all events measurable at the first fixing.",
+      "limits": "The table refers to a finite sample space with two observation times. Zero rows satisfy the weighted identity without division.",
+      "related": [
+        "dfm.finance.two-fixing-price-bounds"
+      ],
+      "example": "Examples/V13Dependence.lean"
+    },
+    {
+      "id": "dfm.finance.transport-dual-penalty",
+      "title": "Two-fixing transport objective with a signed dual residual",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.transport_objective_le_dual",
+      "import_module": "DufetelleMath.MathematicalFinance.TransportDualBound",
+      "keywords": [
+        "martingale transport",
+        "dual defect",
+        "mass budget",
+        "V13 equation 17"
+      ],
+      "status": "certified",
+      "hypotheses": "The finite V13 aggregate columns and model columns satisfy their stated mass and moment budgets, the market intervals and a signed dual residual bound.",
+      "conclusion": "The objective is bounded by the signed interval support sum plus (4b + 2h) times the defect bound.",
+      "proof": "Sum the aggregate and model budgets and apply the generic interval-constrained weak duality theorem.",
+      "limits": "The finite inequality is equation (17). Lifting it to all continuous laws uses the separate transport compression theorem.",
+      "related": [
+        "dfm.optimization.rational-dual-bound"
+      ]
+    },
+    {
+      "id": "dfm.finance.two-fixing-price-bounds",
+      "title": "Certified price bounds on a prescribed two-fixing grid",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.RationalTwoTimeMarket.verifyPriceBounds_sound",
+      "import_module": "DufetelleMath.MathematicalFinance.RationalTwoTimeMarket",
+      "keywords": [
+        "robust pricing",
+        "bid ask",
+        "finite martingale",
+        "primal dual certificate"
+      ],
+      "status": "certified",
+      "hypotheses": "The grid and the rational market quote intervals are prescribed. The two signed objective certificates are accepted and the tree is admissible on those grids.",
+      "conclusion": "Every admissible tree price lies between the two certified bounds.",
+      "proof": "Embed the tree in the finite linear problem, with normalization, row balance and quote constraints. Apply weak duality to the payoff and to its negative.",
+      "limits": "The grid fixes the actual fixing values. A bound for the continuous quadrant requires a separate argument.",
+      "related": [
+        "dfm.optimization.rational-dual-bound",
+        "dfm.probability.rational-two-time-martingale"
+      ],
+      "example": "Examples/CertifiedTwoFixingPrice.lean"
     }
   ],
   "open_questions": [

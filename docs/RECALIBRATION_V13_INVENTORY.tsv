@@ -1,0 +1,163 @@
+section	type	référence	label	page	titre	dépendances explicites	statut	déclarations Lean
+1	section	1	sec:prior	4	Problème, antécédents et question de priorité	—	Recensement des résultats	—
+1	identité ou inégalité numérotée	1	eq:N	4	—	—	Non commencé	—
+2	section	2	sec:fibre	5	Calcul exact en fibre et obstacle en norme de masse	—	Recensement des résultats	—
+2	lemme	2.1	lem:relative	5	Carte relative sans minorant de $M$	—	Non commencé	—
+2	proposition	2.2	prop:obstacle	5	Échec en $L^1$, à marginale fixée	—	Non commencé	—
+2	identité ou inégalité numérotée	2	eq:ell	5	—	—	Non commencé	—
+3	section	3	sec:main	6	Branche de calibration et espaces fonctionnels	—	Recensement des résultats	—
+3	théorème	3.1	th:main	6	Recalibration différentielle exacte périodique	eq:N, sec:constants	Non commencé	—
+4	section	4	sec:inv	6	L'isomorphisme pour la tangente non locale	—	Recensement des résultats	—
+4	lemme	4.1	lem:center	7	Contrôle de la moyenne supprimée	—	Non commencé	—
+4	théorème	4.2	th:inverse	7	Inverse parabolique	—	Non commencé	—
+4	identité ou inégalité numérotée	3	eq:energy	7	—	—	Non commencé	—
+5	section	5	sec:constants	8	Construction, rayons de validité et constantes	—	Recensement des résultats	—
+5	identité ou inégalité numérotée	4	eq:radii	9	—	—	Non commencé	—
+5	identité ou inégalité numérotée	5	eq:constants	9	—	—	Non commencé	—
+6	section	6	sec:adj	9	Tangentes, adjoint continu et risque d'un portefeuille	—	Recensement des résultats	—
+6	théorème	6.1	th:adj	10	Représentation duale et densité de risque	—	Non commencé	—
+6	corollaire	6.2	—	—	Paiements à plusieurs dates sur le tore	—	Non commencé	—
+6	identité ou inégalité numérotée	6	eq:tangent	10	—	—	Non commencé	—
+6	identité ou inégalité numérotée	7	eq:gradient	10	—	—	Non commencé	—
+7	section	7	sec:vanilla	11	Sur la droite : résultat à départ ponctuel pour les vanilles	—	Recensement des résultats	—
+7	proposition	7.1	prop:line	11	Borne de risque après recalibration sur la droite	—	Non commencé	—
+8	section	8	sec:quotes	12	Des cotations aux sensibilités	—	Recensement des résultats	—
+9	section	9	sec:num	13	Sensibilités numériques et certificat de résidu	—	Recensement des résultats	—
+9	proposition	9.1	prop:disc	13	Erreur de sensibilité et consistance	—	Non commencé	—
+10	section	10	sec:open	14	Facteurs non compacts et questions ouvertes	—	Recensement des résultats	—
+11	section	11	sec:lean	15	Inventaire DufetelleMath et dépendances de preuve	—	Recensement des résultats	—
+12	section	12	sec:noncompact	18	Le poids conditionnel sur un domaine non compact	—	Recensement des résultats	—
+12	proposition	12.1	prop:loss	18	Perte d'exposant et constante optimale	—	Non commencé	—
+12	proposition	12.2	prop:outrace	19	Un contre-exemple avec marginale OU exactement gaussienne	—	Non commencé	—
+13	section	13	sec:realbranch	19	Branche exacte sur la droite pour un sous-profil de G0	—	Recensement des résultats	—
+13	théorème	13.1	th:real	19	Recalibration non compacte à retour de variance perturbatif	—	Non commencé	—
+13	corollaire	13.2	cor:radial	22	Une sous-classe positive avec facteur CIR	—	Non commencé	—
+13	corollaire	13.3	cor:multidatenoncompact	22	Adjoint et erreur pour des prix à plusieurs dates	th:real	Non commencé	—
+14	section	14	sec:comp	24	Un inverse tangent par compensation des flux en fibre	—	Recensement des résultats	—
+14	lemme	14.1	—	—	Référence produit exacte	—	Non commencé	—
+14	théorème	14.2	th:product	25	Tangente pondérée sur toute la bande de prix	—	Non commencé	—
+14	proposition	14.3	prop:oufail	27	Deux échecs précis pour la forme exponentielle OU	eq:compat	Non commencé	—
+14	identité ou inégalité numérotée	8	eq:compat	24	—	—	Non commencé	—
+14	identité ou inégalité numérotée	9	eq:noncompactenergy	25	—	—	Non commencé	—
+14	identité ou inégalité numérotée	10	eq:bilin	25	—	—	Non commencé	—
+15	section	15	sec:weakobservable	27	Une identité de risque pour deux lois recalibrées	—	Recensement des résultats	—
+15	proposition	15.1	prop:dualdef	28	Défaut dual exact, sans dérivée de la loi	cor:multidatenoncompact	Non commencé	—
+15	identité ou inégalité numérotée	11	eq:expost	28	—	—	Non commencé	—
+15	identité ou inégalité numérotée	12	eq:dualdef	28	—	—	Non commencé	—
+16	section	16	sec:summarynew	29	Portée des extensions et dépendances scientifiques	—	Recensement des résultats	—
+17	section	17	sec:finitecontrast	31	Branche de contraste fini et corrélation prescrite	—	Recensement des résultats	—
+17	théorème	17.1	th:arbit	31	Trace produit sur le domaine entier	sec:realbranch, sec:comp	Non commencé	—
+17	corollaire	17.2	cor:diracnew	33	Départ ponctuel et risque antérieur à la trace	th:arbit	Non commencé	—
+17	corollaire	17.3	cor:digitalnew	34	Coupons digitaux à dates discrètes	th:arbit, cor:diracnew, th:real	Non commencé	—
+18	section	18	sec:quotcancel	35	Reste de flux de Heston en topologie faible	—	Recensement des résultats	—
+18	proposition	18.1	prop:cancel	35	Défaut mesuré par les masses en fibre	sec:weakobservable, sec:comp	Non commencé	—
+18	proposition	18.2	prop:concentration	36	Concentration dans l'espace d'énergie de Heston	sec:comp, prop:cancel	Non commencé	—
+19	section	19	sec:cirbranch	36	Fermeture non linéaire autour du facteur CIR	—	Recensement des résultats	—
+19	théorème	19.1	th:cirbranch	37	Branche locale pour $v=y$, à corrélation fixée	sec:comp	Non commencé	—
+19	corollaire	19.2	cor:positivepert	40	Voisinage de facteurs positifs	th:cirbranch	Non commencé	—
+19	théorème	19.3	th:timecir	41	Surface de marché régulière et Heston à corrélation usuelle	th:cirbranch	Non commencé	—
+19	corollaire	19.4	—	—	Recalibration et contrôle d'observable sur les branches construites	th:arbit, th:cirbranch, th:timecir, cor:diracnew, cor:positivepert	Non commencé	—
+20	section	20	sec:adaptive	44	Décision de recalibration et certification numérique	—	Recensement des résultats	—
+20	proposition	20.1	prop:treebound	44	Borne calculable pour le prix mis à jour	—	Non commencé	—
+21	section	21	sec:statusv3	48	Portée, vérifications et questions encore ouvertes	—	Recensement des résultats	—
+22	section	22	sec:volterra4	49	Une branche exacte déterminée par une courbe de prix vanilles	—	Recensement des résultats	—
+22	lemme	22.1	lem:mom4	49	Noyaux de prix	—	Non commencé	—
+22	théorème	22.2	th:volterra4	49	Recalibration continue, unicité et adjoint	—	Non commencé	—
+23	section	23	sec:score4	51	Départ ponctuel et risques de coupons boréliens	—	Recensement des résultats	—
+23	théorème	23.1	th:score4	51	Observables multidates dans la branche de moments	th:volterra4	Non commencé	—
+24	section	24	sec:smile4	52	Plusieurs cotations de sourire par échéance, à départ ponctuel	—	Recensement des résultats	—
+24	théorème	24.1	th:smile4	52	Recalibration locale de cotations vanilles indépendantes	sec:volterra4	Non commencé	—
+24	corollaire	24.2	cor:gridfactor4	55	Critère commun aux profils réels et positifs	th:smile4	Non commencé	—
+24	corollaire	24.3	cor:puts4	55	Puts individuels dans des zones de strikes imposées	th:smile4	Non commencé	—
+24	théorème	24.4	th:fixedputs4	56	Strikes de puts fixés à l'avance pour Heston et exp--OU	th:smile4	Non commencé	—
+25	section	25	sec:cert4	57	Certification adaptative dans la diffusion	—	Recensement des résultats	—
+25	proposition	25.1	prop:dual4	58	Certificat du choc observé	—	Non commencé	—
+26	section	26	sec:prescrite4	59	Variance réalisée pour une surface prescrite indépendamment	—	Recensement des résultats	—
+26	proposition	26.1	prop:independent4	60	Encadrement par les vanilles et la loi marginale du facteur	—	Non commencé	—
+26	proposition	26.2	prop:calendar4	61	Calendrier dense et dérivation du prix	th:arbit, th:cirbranch, th:timecir	Non commencé	—
+27	section	27	sec:bench4	62	Portefeuille continu, comparaisons et état des résultats	—	Recensement des résultats	—
+28	section	28	sec:atm5	64	Une courbe entière de puts à la monnaie depuis le point initial	—	Recensement des résultats	—
+28	théorème	28.1	th:atm5	64	Recalibration différentielle d'une courbe de puts	—	Non commencé	—
+28	lemme	28.2	—	—	—	th:atm5	Non commencé	—
+29	section	29	sec:mix5	67	Prescrire simultanément la courbe ATM et des puts dans les ailes	—	Recensement des résultats	—
+29	théorème	29.1	th:mix5	67	Courbe en maturité et strikes indépendants	th:atm5, sec:atm5	Non commencé	—
+29	corollaire	29.2	cor:pred5	70	Corrélation prévisible et facteurs positifs au bord linéaire	th:atm5, th:mix5	Non commencé	—
+30	section	30	sec:reset5	72	Risque de rappel invisible à des puts et adjoint de fin de période	—	Recensement des résultats	—
+30	proposition	30.1	prop:mark5	72	Défaut dual dans une fenêtre terminale	th:mix5, sec:smile4	Non commencé	—
+30	corollaire	30.2	cor:invisible5	73	Deux modèles recalibrés aux mêmes vanilles avec deux prix de rappel	th:mix5	Non commencé	—
+31	section	31	sec:fourier5	73	Prix certifié d'une note à rappel après recalibration de deux puts	—	Recensement des résultats	—
+32	section	32	sec:mesures5	76	Mesures sur les puts cotés et limites d'identification	—	Recensement des résultats	—
+33	section	33	sec:ruban6	80	Prescrire plusieurs courbes de puts avec un facteur non compact	—	Recensement des résultats	—
+33	lemme	33.1	lem:mal6	81	Lissage quantitatif des variations	—	Non commencé	—
+33	théorème	33.2	th:ruban6	83	Courbes de puts multi-strikes à départ ponctuel	lem:mal6	Non commencé	—
+33	corollaire	33.3	cor:notefree6	84	Un prix de rappel libre malgré plusieurs courbes de puts complètes	th:ruban6, cor:invisible5	Non commencé	—
+33	identité ou inégalité numérotée	13	eq:occup6	80	—	—	Non commencé	—
+34	section	34	sec:mailles6	85	Stabilité de la calibration et du risque quand les échéances se densifient	—	Recensement des résultats	—
+34	théorème	34.1	th:gal6	85	Pivot de marché et convergence forte des adjoints	th:ruban6	Non commencé	—
+34	corollaire	34.2	cor:deplace6	87	Risque sur un marché déjà déplacé	th:gal6, cor:sing6	Non commencé	—
+34	corollaire	34.3	cor:sing6	88	Bord de puissance négative	th:ruban6, th:gal6	Non commencé	—
+35	section	35	sec:calcul6	90	Risque de courbe dans la diffusion de Heston	—	Recensement des résultats	—
+36	section	36	sec:spotcalc6	92	Quatre risques de sourire avec un levier physique dépendant du spot	—	Recensement des résultats	—
+37	section	37	sec:mesures6	94	Mesures, portée des garanties et problèmes ouverts	—	Recensement des résultats	—
+38	section	38	sec:origine7	98	Prescrire les ailes depuis zéro sur un marché pondéré	—	Recensement des résultats	—
+38	théorème	38.1	th:zero7	98	Courbes de puts depuis le départ ponctuel	cor:deplace6	Non commencé	—
+39	section	39	sec:critique7	100	Facteurs positifs au seuil de singularité de la variance	—	Recensement des résultats	—
+39	lemme	39.1	lem:budget7	100	Interpolation de l'intégrale au bord	—	Non commencé	—
+39	corollaire	39.2	cor:omega7	100	Pivot réflexif au bord critique	cor:sing6, th:gal6, th:zero7	Non commencé	—
+39	proposition	39.3	prop:strict7	101	Obstruction à corrélation négative constante	—	Non commencé	—
+40	section	40	sec:fenetre7	101	Un reste quadratique chiffré sur les quatre primes de Heston	—	Recensement des résultats	—
+40	lemme	40.1	lem:gap7	102	Enveloppe de variation indépendante du bruit réservé	—	Non commencé	—
+40	proposition	40.2	prop:rayon7	103	Capacité en primes et erreur duale	—	Non commencé	—
+41	section	41	sec:deplace7	103	Recalibration et revalorisation complètes dans Heston déplacé	—	Recensement des résultats	—
+42	section	42	sec:empirique7	106	Coûts, chocs observés et fourchettes de prime	—	Recensement des résultats	—
+43	section	43	sec:score8	110	Risque de corrélation à plusieurs dates pour un facteur autonome	—	Recensement des résultats	—
+43	théorème	43.1	th:score8	110	Reste uniforme pour les observations à dates fixes	—	Non commencé	—
+43	théorème	43.2	th:triangle8	111	Un strike par date, composante corrélée libre	—	Non commencé	—
+43	théorème	43.3	th:fixe8	113	Rang à corrélation fixée, un strike par maturité	th:score8	Non commencé	—
+43	corollaire	43.4	cor:profils8	114	Profils du livre et normalisation exacte	th:score8, th:triangle8, th:fixe8	Non commencé	—
+44	section	44	sec:niveaux8	115	Trois puts SPX à leur niveau observé	—	Recensement des résultats	—
+45	section	45	sec:choc8	118	Revalorisation certifiée dans les fourchettes de primes	—	Recensement des résultats	—
+45	proposition	45.1	prop:quad8	118	Correction quadratique sur la branche exacte	—	Non commencé	—
+46	section	46	sec:fenetres9	121	Plusieurs strikes à corrélation fixée avec des moments d'ordre fini	—	Recensement des résultats	—
+46	théorème	46.1	th:coll9	121	Loi des fixings et du bruit du facteur	—	Non commencé	—
+46	théorème	46.2	th:rank9	123	Marché fini à plusieurs strikes par maturité	—	Non commencé	—
+46	corollaire	46.3	cor:flux9	125	Limite de la variation du sourire entier sur une fenêtre finale	th:rank9, th:coll9	Non commencé	—
+46	proposition	46.4	prop:fourier9	126	Réponse d'un sourire complet dans le modèle à variance constante	—	Non commencé	—
+46	théorème	46.5	th:amont9	127	Borne uniforme jusqu'au fixing	th:coll9	Non commencé	—
+47	section	47	sec:affine9	129	Risque de modèle sur des cotations SPX à corrélation imposée	—	Recensement des résultats	—
+47	proposition	47.1	prop:minimax9	131	Borne d'identification du risque de modèle	—	Non commencé	—
+48	section	48	sec:flux10	134	Amplitude finie et recalibration de la surface à une date positive	—	Recensement des résultats	—
+48	théorème	48.1	th:finite10	134	Flux uniforme pour une perturbation finie	—	Non commencé	—
+48	théorème	48.2	th:jets10	135	Recalibration exacte de tout ordre temporel fini, autour d'une date positive	—	Non commencé	—
+48	corollaire	48.3	cor:arbre10	138	Extension à l'exp--OU et critère pour les facteurs du livre	th:jets10	Non commencé	—
+48	corollaire	48.4	cor:borel10	139	Contact d'ordre infini avec une variance locale externe	th:jets10, cor:arbre10	Non commencé	—
+48	proposition	48.5	prop:plat10	140	Deux sourires physiques distincts ayant les mêmes dérivées à tous les ordres	cor:borel10	Non commencé	—
+48	théorème	48.6	th:paniers10	142	Courbes de portefeuilles exactes et contact sur tous les strikes	th:jets10	Non commencé	—
+48	corollaire	48.7	cor:paniersou10	144	Correction sur la bande pour exp--OU	th:paniers10, cor:borel10, cor:arbre10	Non commencé	—
+49	section	49	sec:coeff10	145	Calcul validé des coefficients de surface et du risque de reset	—	Recensement des résultats	—
+50	section	50	sec:forme11	151	Une courbe externe sur tout horizon à contraste spatial fini	—	Recensement des résultats	—
+50	théorème	50.1	th:forme11	151	Courbe exacte globale et adjoint sur un facteur autonome	—	Non commencé	—
+51	section	51	sec:horizon11	153	Durée certifiée et risque sur deux courbes de marché dans Heston	—	Recensement des résultats	—
+51	théorème	51.1	th:energie11	154	Boule de courbes à horizon fixé	—	Non commencé	—
+52	section	52	sec:calcul11	155	Revalorisation sous calibration exacte de courbes continues	—	Recensement des résultats	—
+53	section	53	sec:rfq12	166	Que vaut une cotation supplémentaire pour un produit à seuil ?	—	Recensement des résultats	—
+53	théorème	53.1	th:deuxlois12	166	Diamètre avant réception de la réponse	—	Non commencé	—
+53	lemme	53.2	lem:ferme12	167	Exactitude de la fermeture	—	Non commencé	—
+53	proposition	53.3	prop:temoins12	168	Réemploi de deux lois pour éliminer des concurrents	—	Non commencé	—
+53	identité ou inégalité numérotée	14	eq:dual12	168	—	—	Non commencé	—
+53	identité ou inégalité numérotée	15	eq:online12	168	—	—	Non commencé	—
+54	section	54	sec:grilles12	169	Le risque qui subsiste avec des vanilles de prix exact	—	Recensement des résultats	—
+54	théorème	54.1	th:cellules12	169	Deux programmes locaux sur les masses des butterflies	—	Non commencé	—
+54	corollaire	54.2	cor:quatre12	169	Une formule à quatre strikes par seuil	—	Non commencé	—
+55	section	55	sec:tests12	171	Validation sur des fourchettes SPX et coût du certificat	—	Recensement des résultats	—
+56	section	56	sec:mart13	176	Deux fixings et deux martingales aux mêmes courbes de vanilles	—	Recensement des résultats	—
+56	théorème	56.1	th:couple13	177	Compression de deux arbres à marginales communes	eq:dep13	Formalisation partielle: mesures finies, martingale, marginales, équilibrage barycentrique; exemple à six chemins vérifié	DufetelleMath.Probability.RationalTwoTimeLaw.martingale; DufetelleMath.MeasureTheory.atomMass_moment; DufetelleMath.Examples.V13Dependence.digital_price_gap
+56	lemme	56.2	lem:faces13	178	Réduction des faces pour les cellules semi-ouvertes	—	Non commencé	—
+56	identité ou inégalité numérotée	16	eq:dep13	176	—	—	Non commencé	—
+56	identité ou inégalité numérotée	17	eq:dual13	179	—	—	Inégalité finie formalisée et vérificateur certifié; raccord aux lois générales en cours	DufetelleMath.MathematicalFinance.transport_objective_le_dual; DufetelleMath.Optimization.LinearProblem.verifyUpper_sound_real
+56	identité ou inégalité numérotée	18	eq:hedge13	179	—	—	Formalisation partielle: domination affine locale	DufetelleMath.Optimization.AffineLine.verifyIcc_sound; DufetelleMath.Optimization.AffineLine.verifyIci_sound
+57	section	57	sec:achat13	179	Combien de cotations faut-il, même si les demandes sont adaptatives ?	—	Recensement des résultats	—
+57	proposition	57.1	prop:arbre13	180	Un historique de réponses commun contre toutes les politiques	—	Non commencé	—
+57	proposition	57.2	prop:ruban13	181	Enveloppe certifiée entre deux coupons	—	Non commencé	—
+58	section	58	sec:result13	182	Validation de l'autocall, tests de robustesse et coût de calcul	—	Recensement des résultats	—
+A	section	A	sec:boundB	187	Majorer la norme inverse avant de chiffrer un risque	—	Recensement des résultats	—
