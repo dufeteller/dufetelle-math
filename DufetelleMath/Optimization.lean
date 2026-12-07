@@ -1,4 +1,5 @@
 import Foundations.Optimization.RationalCertificate
+import Foundations.Optimization.ButterflyRationalOptimum
 import Foundations.Optimization.RationalPolyhedronOptimum
 import Foundations.Optimization.CertificateRowSelection
 import Foundations.Optimization.AffineDomination

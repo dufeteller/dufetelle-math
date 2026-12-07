@@ -361,6 +361,21 @@ after `import Foundations.Optimization.FaceCertificate`. [Lean source](../Founda
 
 [Compiled application](../Examples/ArchivedV13Faces.lean)
 
+### Exact rational certificates for butterfly resources
+
+`dfm.optimization.rational-butterfly-optimum` · Level B · Certified
+
+**Hypotheses.** The capacities are rational and nonnegative. Every rational allocation column sums to one.
+
+**Conclusion.** A rational primal vector and rational nonnegative multipliers pass the exact optimum verifier.
+
+**Formal proof.** Choose a rational maximizer of the compact resource program. Separate the objective from the closed cone of tight normals if necessary, then choose rational multipliers on the active equalities and identify the equal primal and dual values.
+
+**Scope.** The theorem proves existence. The executable verifier checks a supplied pair independently of the optimizer.
+
+Lean declaration `DufetelleMath.Optimization.ButterflyBudget.exists_verified_optimum`
+after `import Foundations.Optimization.ButterflyRationalOptimum`. [Lean source](../Foundations/Optimization/ButterflyRationalOptimum.lean)
+
 ### Rational approximation on active faces
 
 `dfm.optimization.rational-active-face-approximation` · Level B · Certified

@@ -1050,6 +1050,28 @@
       "related": [
         "dfm.optimization.rational-dual-bound"
       ]
+    },
+    {
+      "id": "dfm.optimization.rational-butterfly-optimum",
+      "title": "Exact rational certificates for butterfly resources",
+      "domain": "numerical-analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Optimization.ButterflyBudget.exists_verified_optimum",
+      "import_module": "Foundations.Optimization.ButterflyRationalOptimum",
+      "keywords": [
+        "rational linear optimization",
+        "butterfly resources",
+        "complementary slackness"
+      ],
+      "status": "certified",
+      "hypotheses": "The capacities are rational and nonnegative. Every rational allocation column sums to one.",
+      "conclusion": "A rational primal vector and rational nonnegative multipliers pass the exact optimum verifier.",
+      "proof": "Choose a rational maximizer of the compact resource program. Separate the objective from the closed cone of tight normals if necessary, then choose rational multipliers on the active equalities and identify the equal primal and dual values.",
+      "limits": "The theorem proves existence. The executable verifier checks a supplied pair independently of the optimizer.",
+      "related": [
+        "dfm.optimization.rational-active-face-approximation",
+        "dfm.finance.exact-grid-butterfly-extrema"
+      ]
     }
   ],
   "open_questions": [
