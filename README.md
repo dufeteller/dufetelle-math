@@ -126,8 +126,8 @@ rev = "v2.0.0"
 
 ## Citation and licence
 
-[CITATION.cff](CITATION.cff) describes version 2.0.0. Cite version
-1.0.0 with its [version DOI](https://doi.org/10.5281/zenodo.24694796).
+[CITATION.cff](CITATION.cff) describes version 2.0.0. Cite this release
+using DOI `10.5281/zenodo.24922730`. [Version 2.0.0 on Zenodo](https://zenodo.org/records/24922730)
 Use the [concept DOI](https://doi.org/10.5281/zenodo.24694795) to refer to the project across releases.
 [Companion book](https://doi.org/10.5281/zenodo.23647895) ·
 [Research manuscript](https://doi.org/10.5281/zenodo.23594980)

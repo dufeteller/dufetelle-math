@@ -6,6 +6,7 @@ authors:
   - family-names: Dufetelle
     given-names: Romain
 version: 2.0.0
+doi: 10.5281/zenodo.24922730
 license: CC-BY-4.0
 url: https://github.com/dufeteller/dufetelle-math
 repository-code: https://github.com/dufeteller/dufetelle-math
