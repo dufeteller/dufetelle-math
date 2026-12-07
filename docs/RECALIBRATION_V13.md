@@ -39,6 +39,7 @@ seront vérifiés séparément de la logique du solveur.
 | Lemme 53.2, fermeture réelle | [`OneFixingClosedProgram.exists_closed_max_isLUB_physical`](../DufetelleMath/MathematicalFinance/OneFixingClosedExtrema.lean) | La compression conserve les valeurs ponctuelles, les paiements affines et le moment de queue. Pour une ancre stricte et des largeurs positives, le maximum du programme fini est le supremum physique. Des couples de lois approchent la valeur maximale tout en conservant exactement le forward et en respectant toutes les bandes et largeurs. |
 | Lemme 53.2, données rationnelles | [`RationalData.exists_rational_max_with_physical_approximation`](../DufetelleMath/MathematicalFinance/OneFixingRationalProgram.lean) | Pour des données rationnelles et une ancre stricte finie rationnelle, la matrice rationnelle a un maximiseur rationnel. Pour toute précision positive, des couples de lois admissibles à masses et supports rationnels approchent son objectif. La réserve est corrigée exactement et toutes les bandes et largeurs sont satisfaites. |
 | Équations (14) et (15) | [`OneFixingMarket.worstDiameter_le_hedge`](../DufetelleMath/MathematicalFinance/OneFixingHedge.lean), `price_mem_hedge_box` | Les dominations point par point impliquent la borne avant réponse et l'intervalle après réponse. Les extrema du terme linéaire sont obtenus aux coins selon le signe de chaque position. L’optimalité du portefeuille dual reste à déduire du programme compact et de la dualité forte. |
+| §53.3, certificat exact du programme fermé | [`RationalData.verifyExact_isLUB`](../DufetelleMath/MathematicalFinance/OneFixingExactCertificate.lean) et `exists_verified_exact` | La faisabilité primale, la domination duale et l’égalité des valeurs sont vérifiées par fractions exactes. Tout certificat accepté donne le supremum physique sous ancre stricte. Un couple de certificats existe pour les données rationnelles avec ancre stricte, même réelle. Le raccord des multiplicateurs au coût du portefeuille signé de (14) reste ouvert. |
 | Proposition 53.3 | [`MarketInformation.oneFixing_witness_bound`](../DufetelleMath/MathematicalFinance/MarketWitnessReuse.lean) et `regret_le` | Le facteur calculable de mélange recycle deux lois physiques sur tout ensemble concurrent. Deux ensembles de bornes donnent le certificat déterministe de regret. |
 | Théorème 54.1, extrema à prix exacts | [`OneFixingMarket.exact_grid_butterfly_extrema`](../DufetelleMath/MathematicalFinance/ButterflyPricing.lean) | Pour une grille et une description affine vérifiée, Lean déduit l'infimum et le supremum physiques des deux LP compacts. La loi de référence et les capacités se déduisent des prix de puts et d'une loi admissible par projection. La génération de la description depuis tous les contrats reste ouverte. |
 | Théorème 54.1, projection et réalisation | [`projectOpenCells_atom_eq_putButterfly`](../DufetelleMath/MathematicalFinance/OneFixingCellProjection.lean) et [`ButterflyColumns.exists_realization_close`](../DufetelleMath/MathematicalFinance/ButterflyColumns.lean) | La projection des cellules préserve les puts et restitue la masse de chaque butterfly au sommet. Toute allocation faisable des colonnes se réalise à une précision arbitraire sur de vraies lois admissibles, avec moyenne et puts conservés exactement. |
@@ -242,7 +243,10 @@ protégées et les imports historiques sont conservés.
 Le module de fermeture, les points d’entrée de la bibliothèque et les
 exemples compilent. L’audit des 459 déclarations du lot, qui couvre
 la fermeture réelle et la construction rationnelle, trouve seulement les
-trois axiomes standards.
+trois axiomes standards. Les dix déclarations du vérificateur de
+certificats exacts et de son raccord au supremum passent le même audit.
+Un exemple exécutable accepte un optimum à variable libre négative et
+rejette un témoin qui viole la borne supérieure.
 
 ## Chemin des sections 53 à 58
 
