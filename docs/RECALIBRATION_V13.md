@@ -345,6 +345,15 @@ uniquement de `propext`, `Classical.choice` et `Quot.sound`.
 
 ## Vérification du contre-exemple de sous-modularité
 
+Les six relevés de la V13 couvrent les huit sous-ensembles des trois
+jambes, soit 48 problèmes de diamètre avec une largeur de cotation de
+5 points de base du nominal. Chaque encadrement du supremum combine un
+dual applicable à toutes les lois de marché compatibles et un écart
+réalisé par deux lois martingales. Lean vérifie les écarts de prix sur
+chacune des jambes demandées. Le rejeu régénère les six fichiers à
+l’octet près. L’audit de 1 712 déclarations retrouve les trois axiomes
+standards.
+
 Pour le relevé SPX du 25 août 2023 à 15 h 45, Lean accepte les huit
 couples de lois et les huit duaux des sous-ensembles de jambes. Chaque
 borne extérieure s’applique à toutes les lois de marché compatibles
@@ -396,6 +405,7 @@ de Fréchet. L’audit des 73 déclarations retrouve les trois axiomes standards
 | 56.2, réduction des faces | Fermeture réelle, approche par des témoins rationnels physiques et rejeu des certificats de faces obtenus. | Contraintes exactes aux frontières et distinction entre maximum et supremum. |
 | (18), couvertures à deux dates | Les 204 décompositions et coûts des portefeuilles d’origine sont certifiés, avec seuils et contrôle continu des queues. Les 204 écarts au primal sont vérifiés sur les lois physiques, y compris les variantes de strikes et de stress. | Portefeuilles semi-statiques sur le domaine continu. |
 | 57.1, boîte commune | Proposition et six historiques certifiés. La réplication à trois demandes sous la largeur de 5 points de base est établie. | Certificats d'impossibilité indépendants du modèle. |
+| §57–58, diamètres par sélection de jambes | Les huit sélections pour chacun des six relevés sont certifiées sur le marché avec bandes de puts. Restent les autres largeurs et le cas avec les deux courbes marginales communes. | Comparaison des gains de cotation entre sélections. |
 | 57.2, enveloppes | Producteur de subdivisions certifié et six enveloppes SPX validées à 0,25 point de base de largeur. La marque de chaque coupon rationnel est calculable. La [borne lipschitzienne](../Examples/ArchivedSPXRibbons/Lipschitz.lean) en coupon vaut le facteur d’actualisation du dernier fixing. | Encadrement paramétrique uniforme. |
 | 58, expériences V13 | Témoins historiques et des variantes, 216 duaux, réponses communes, 204 couvertures et six enveloppes vérifiés. Les autres expériences sont suivies dans l’inventaire. | Élevée. Validation empirique de la portée annoncée. |
 

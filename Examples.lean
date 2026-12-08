@@ -47,6 +47,11 @@ import Examples.ArchivedSPXRibbons.Checks
 import Examples.ArchivedSPXRibbons.CanonicalFixingLaw
 import Examples.ArchivedSPXRibbons.Lipschitz
 import Examples.ArchivedSPXSignalDiameters.DiminishingReturns
+import Examples.ArchivedSPXSignalDiameters.February0939
+import Examples.ArchivedSPXSignalDiameters.AugustClose
+import Examples.ArchivedSPXSignalDiameters.September1030
+import Examples.ArchivedSPXSignalDiameters.September1330
+import Examples.ArchivedSPXSignalDiameters.September1530
 import Examples.ArchivedSPXDual.February0939
 import Examples.ArchivedSPXDual.September1030
 import Examples.ArchivedSPXDual.September1330
