@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
+import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Normed.Operator.Mul
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.MeasureTheory.Function.Holder
@@ -67,8 +68,9 @@ noncomputable def sqrtLpTop (f : Lp ℝ ∞ μ) : Lp ℝ ∞ μ := (sqrtLpTop_me
 theorem sqrtLpTop_ae (f : Lp ℝ ∞ μ) :
     (sqrtLpTop μ f : Z → ℝ) =ᵐ[μ] fun x => √(f x) := (sqrtLpTop_mem μ f).coeFn_toLp
 
-/-- The pointwise square root is real analytic near the constant one in `L∞`. -/
-theorem analyticAt_sqrtLpTop_one : AnalyticAt ℝ (sqrtLpTop μ) (oneLpTop μ) := by
+private theorem sqrtLpTop_analyticAndDeriv :
+    AnalyticAt ℝ (sqrtLpTop μ) (oneLpTop μ) ∧
+      HasStrictFDerivAt (sqrtLpTop μ) ((1 / 2 : ℝ) • ContinuousLinearMap.id ℝ (Lp ℝ ∞ μ)) (oneLpTop μ) := by
   let E := Lp ℝ ∞ μ
   let o := oneLpTop μ
   let square (f : E) := mulLpTop μ f f
@@ -97,10 +99,30 @@ theorem analyticAt_sqrtLpTop_one : AnalyticAt ℝ (sqrtLpTop μ) (oneLpTop μ) :
     rw [hx, show square f x = f x * f x from hsq, ← pow_two]
     rw [hsub, Pi.sub_apply, show o x = 1 from h1, Real.norm_eq_abs] at hn
     exact Real.sqrt_sq (by linarith [(abs_le.mp hn).1])
-  change AnalyticAt ℝ (sqrtLpTop μ) o
+  change AnalyticAt ℝ (sqrtLpTop μ) o ∧
+    HasStrictFDerivAt (sqrtLpTop μ) ((1 / 2 : ℝ) • ContinuousLinearMap.id ℝ E) o
   rw [← hsquare]
   have h : sqrtLpTop μ =ᶠ[𝓝 (square o)] hd.localInverse square D o := hd.localInverse_unique hleft
-  exact (analyticAt_localInverse_of_strict ha hd).congr h.symm
+  refine ⟨(analyticAt_localInverse_of_strict ha hd).congr h.symm,
+    (hd.to_localInverse.congr_of_eventuallyEq h.symm).congr_fderiv ?_⟩
+  apply ContinuousLinearMap.ext
+  intro x
+  change D.toLinearEquiv.symm x = (1 / 2 : ℝ) • x
+  simp [D, LinearEquiv.smulOfNeZero_symm_apply, one_div, Units.smul_def, Units.val_inv_eq_inv_val]
+
+/-- The pointwise square root is real analytic near the constant one in `L∞`. -/
+theorem analyticAt_sqrtLpTop_one : AnalyticAt ℝ (sqrtLpTop μ) (oneLpTop μ) :=
+  (sqrtLpTop_analyticAndDeriv μ).1
+
+/-- At the constant one, the square root has differential of multiplication by one half. -/
+theorem hasFDerivAt_sqrtLpTop_one :
+    HasFDerivAt (sqrtLpTop μ) ((1 / 2 : ℝ) • ContinuousLinearMap.id ℝ (Lp ℝ ∞ μ)) (oneLpTop μ) :=
+  (sqrtLpTop_analyticAndDeriv μ).2.hasFDerivAt
+
+@[simp] theorem sqrtLpTop_one : sqrtLpTop μ (oneLpTop μ) = oneLpTop μ := by
+  apply Lp.ext
+  filter_upwards [sqrtLpTop_ae μ (oneLpTop μ), oneLpTop_ae μ] with x hx h1
+  rw [hx, h1, Real.sqrt_one]
 
 /-- Bounded multiplier inversion applied to the constant one. -/
 noncomputable def invOneAddLpTop (f : Lp ℝ ∞ μ) : Lp ℝ ∞ μ :=
@@ -118,6 +140,34 @@ theorem analyticAt_invOneAddLpTop_zero : AnalyticAt ℝ (invOneAddLpTop μ) 0 :=
   have hcomp : AnalyticAt ℝ (fun f : E => Ring.inverse (1 + mulLpTop μ f)) 0 :=
     AnalyticAt.comp (f := fun f : E => 1 + mulLpTop μ f) hInv hfun
   exact ((ContinuousLinearMap.apply ℝ E (oneLpTop μ)).analyticAt _).comp hcomp
+
+@[simp] theorem invOneAddLpTop_zero : invOneAddLpTop μ 0 = oneLpTop μ := by
+  simp [invOneAddLpTop, Ring.inverse_one, one_apply_eq_self]
+
+private theorem hasFDerivAt_ringInverse_one {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
+    [HasSummableGeomSeries A] : HasFDerivAt (Ring.inverse : A → A) (-ContinuousLinearMap.id ℝ A) 1 := by
+  have h := (hasStrictFDerivAt_ringInverse (𝕜 := ℝ) (1 : Aˣ)).hasFDerivAt
+  have he : ContinuousLinearMap.mulLeftRight ℝ A 1 1 = ContinuousLinearMap.id ℝ A := by
+    apply ContinuousLinearMap.ext
+    intro x
+    simp [ContinuousLinearMap.mulLeftRight_apply]
+  simpa [he] using h
+
+/-- At zero, the differential of the reciprocal of `1 + f` is minus the identity. -/
+theorem hasFDerivAt_invOneAddLpTop_zero :
+    HasFDerivAt (invOneAddLpTop μ) (-ContinuousLinearMap.id ℝ (Lp ℝ ∞ μ)) 0 := by
+  let E := Lp ℝ ∞ μ
+  let F (f : E) : E →L[ℝ] E := 1 + mulLpTop μ f
+  have hF : HasFDerivAt F (mulLpTop μ) 0 := (mulLpTop μ).hasFDerivAt.const_add (1 : E →L[ℝ] E)
+  have hInv : HasFDerivAt (Ring.inverse : (E →L[ℝ] E) → (E →L[ℝ] E))
+      (-ContinuousLinearMap.id ℝ (E →L[ℝ] E)) (F 0) := by
+    simpa [F] using (hasFDerivAt_ringInverse_one (A := E →L[ℝ] E))
+  have heval := (ContinuousLinearMap.apply ℝ E (oneLpTop μ)).hasFDerivAt.comp 0 (hInv.comp 0 hF)
+  refine heval.congr_fderiv ?_
+  apply ContinuousLinearMap.ext
+  intro x
+  change -mulLpTop μ x (oneLpTop μ) = -x
+  rw [mulLpTop_one]
 
 /-- The analytic bounded inverse agrees with the pointwise reciprocal wherever
 `f` lies in the open unit ball. -/

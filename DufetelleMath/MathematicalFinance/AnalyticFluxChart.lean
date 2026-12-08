@@ -43,9 +43,7 @@ noncomputable def reducedFluxQuotient (P A : L∞ →L[ℝ] L∞) (r : L∞ × L
 
 @[simp] theorem reducedFluxQuotient_zero (P A : L∞ →L[ℝ] L∞) :
     reducedFluxQuotient P A 0 = oneLpTop μ := by
-  have h : invOneAddLpTop μ (0 : L∞) = oneLpTop μ := by
-    simp [invOneAddLpTop, Ring.inverse_one, one_apply_eq_self]
-  simp [reducedFluxQuotient, h, one_mulLpTop]
+  simp [reducedFluxQuotient, one_mulLpTop]
 
 /-- The denominator perturbation is uniformly small on the relative coordinate ball. -/
 theorem norm_momentPerturbation_lt_one {A : L∞ →L[ℝ] L∞} (hA : ‖A‖ ≤ 1) (r : L∞ × L∞)
@@ -134,6 +132,86 @@ theorem relativeFluxMultipliers_ae (P A : L∞ →L[ℝ] L∞) (hA : ‖A‖ ≤
   change mulLpTop μ us q z = _ ∧ mulLpTop μ us (sqrtLpTop μ q) z = _
   rw [hF, hG, show us z = _ from hu, Pi.add_apply, show o z = 1 from ho, hs, hqz]
   exact ⟨rfl, rfl⟩
+
+private theorem hasFDerivAt_mulTop_of_ones [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {f g : E → L∞} {f' g' : E →L[ℝ] L∞} {x : E}
+    (hf : HasFDerivAt f f' x) (hg : HasFDerivAt g g' x)
+    (hf₀ : f x = oneLpTop μ) (hg₀ : g x = oneLpTop μ) :
+    HasFDerivAt (fun z => mulLpTop μ (f z) (g z)) (f' + g') x := by
+  refine ((mulLpTop μ).hasFDerivAt_of_bilinear hf hg).congr_fderiv ?_
+  apply ContinuousLinearMap.ext
+  intro z
+  change mulLpTop μ (f x) (g' z) + mulLpTop μ (f' z) (g x) = f' z + g' z
+  rw [hf₀, hg₀, one_mulLpTop, mulLpTop_one, add_comm]
+
+private theorem hasFDerivAt_mulTop_of_zeros [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {f g : E → L∞} {f' g' : E →L[ℝ] L∞} {x : E}
+    (hf : HasFDerivAt f f' x) (hg : HasFDerivAt g g' x)
+    (hf₀ : f x = 0) (hg₀ : g x = 0) :
+    HasFDerivAt (fun z => mulLpTop μ (f z) (g z)) (0 : E →L[ℝ] L∞) x := by
+  refine ((mulLpTop μ).hasFDerivAt_of_bilinear hf hg).congr_fderiv ?_
+  apply ContinuousLinearMap.ext
+  intro z
+  change mulLpTop μ (f x) (g' z) + mulLpTop μ (f' z) (g x) = 0
+  rw [hf₀, hg₀, zero_mulTop, mulTop_zero, zero_add]
+
+private noncomputable def quotientDerivative (P A : L∞ →L[ℝ] L∞) : L∞ × L∞ →L[ℝ] L∞ :=
+  let U := ContinuousLinearMap.fst ℝ L∞ L∞
+  let J := ContinuousLinearMap.snd ℝ L∞ L∞
+  P.comp U + J - A.comp (U + J)
+
+private theorem hasFDerivAt_reducedFluxQuotient (P A : L∞ →L[ℝ] L∞) :
+    HasFDerivAt (reducedFluxQuotient P A) (quotientDerivative P A) 0 := by
+  let U := ContinuousLinearMap.fst ℝ L∞ L∞
+  let J := ContinuousLinearMap.snd ℝ L∞ L∞
+  let o := oneLpTop μ
+  have hU : HasFDerivAt (fun r : L∞ × L∞ => r.1) U 0 := U.hasFDerivAt
+  have hJ : HasFDerivAt (fun r : L∞ × L∞ => r.2) J 0 := J.hasFDerivAt
+  have hmul := hasFDerivAt_mulTop_of_zeros hU hJ rfl rfl
+  have hM : HasFDerivAt (momentPerturbation A) (A.comp (U + J)) 0 := by
+    change HasFDerivAt (fun r : L∞ × L∞ => A (r.1 + r.2 + mulLpTop μ r.1 r.2)) (A.comp (U + J)) 0
+    simpa only [add_zero, Function.comp_def, Pi.add_apply] using
+      A.hasFDerivAt.comp 0 ((hU.add hJ).add hmul)
+  have hP : HasFDerivAt (fun r : L∞ × L∞ => o + P r.1) (P.comp U) 0 :=
+    (P.hasFDerivAt.comp 0 hU).const_add o
+  have hN := hasFDerivAt_mulTop_of_ones hP (hJ.const_add o) (by simp [o]) (by simp [o])
+  have hI : HasFDerivAt (invOneAddLpTop μ) (-ContinuousLinearMap.id ℝ L∞) (momentPerturbation A 0) := by
+    rw [momentPerturbation_zero]
+    exact hasFDerivAt_invOneAddLpTop_zero μ
+  have hInv := hI.comp 0 hM
+  refine (hasFDerivAt_mulTop_of_ones hN hInv ?_ ?_).congr_fderiv ?_
+  · simp [one_mulLpTop, o]
+  · simp
+  · apply ContinuousLinearMap.ext
+    intro r
+    simp [quotientDerivative, U, J, sub_eq_add_neg, add_comm]
+
+/-- The diagonal and mixed first variations on the relative coordinates of the flux chart. -/
+noncomputable def analyticFluxDerivative (P A : L∞ →L[ℝ] L∞) (F G : L¹) :
+    L∞ × L∞ →L[ℝ] L¹ × L¹ :=
+  let U := ContinuousLinearMap.fst ℝ L∞ L∞
+  let H := quotientDerivative P A
+  ((weighLpTop F).comp (U + H)).prod ((weighLpTop G).comp (U + (1 / 2 : ℝ) • H))
+
+/-- The first-order terms in the relative flux formulas are the actual Fréchet differential. -/
+theorem hasFDerivAt_analyticFluxChart (P A : L∞ →L[ℝ] L∞) (F G : L¹) :
+    HasFDerivAt (analyticFluxChart P A F G) (analyticFluxDerivative P A F G) 0 := by
+  let U := ContinuousLinearMap.fst ℝ L∞ L∞
+  let o := oneLpTop μ
+  have hU : HasFDerivAt (fun r : L∞ × L∞ => o + r.1) U 0 := U.hasFDerivAt.const_add o
+  have hQ := hasFDerivAt_reducedFluxQuotient P A
+  have hS : HasFDerivAt (sqrtLpTop μ) ((1 / 2 : ℝ) • ContinuousLinearMap.id ℝ L∞)
+      (reducedFluxQuotient P A 0) := by
+    rw [reducedFluxQuotient_zero]
+    exact hasFDerivAt_sqrtLpTop_one μ
+  have hDi := hasFDerivAt_mulTop_of_ones hU hQ (by simp [o]) (reducedFluxQuotient_zero _ _)
+  have hMi := hasFDerivAt_mulTop_of_ones hU (hS.comp 0 hQ) (by simp [o]) (by simp)
+  have hd := (weighLpTop F).hasFDerivAt.comp 0 hDi
+  have hm := (weighLpTop G).hasFDerivAt.comp 0 hMi
+  refine (hd.prodMk hm).congr_fderiv ?_
+  apply ContinuousLinearMap.ext
+  intro r
+  rfl
 
 section Product
 

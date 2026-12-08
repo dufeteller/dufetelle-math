@@ -416,8 +416,12 @@ prix et traite les fibres de masse nulle. Les opérations d’inversion
 et de racine carrée sont analytiques sur les classes `L∞` près des
 constantes de référence. Leur composition avec les moyennes pondérées
 et la multiplication par les flux de référence donne la carte analytique
-sur les produits de mesures s-finies.
-L’audit de ce raccord couvre 109 déclarations et retrouve les trois
+sur les produits de mesures s-finies. La
+[`différentielle de Fréchet`](../DufetelleMath/MathematicalFinance/AnalyticFluxChart.lean)
+est calculée sur ces mêmes espaces. Si `C = P u + j − A(u + j)`, où
+`P` et `A` sont les moyennes normalisées de masse et de moment, les
+multiplicateurs de premier ordre sont `u + C` et `u + C/2`.
+L’audit de ce raccord couvre 126 déclarations et retrouve les trois
 axiomes standards.
 L’audit de 152 déclarations du calcul relatif, y compris le contre-exemple
 ci-dessous, retrouve seulement `propext`, `Classical.choice` et `Quot.sound`.
