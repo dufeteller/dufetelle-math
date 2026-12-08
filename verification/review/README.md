@@ -14,9 +14,9 @@ commands, generated lemmas, structure projections and local proof steps.
 Each row matches a written declaration to its compiled Lean name and owning
 module. Module hints and catalogue assignments are provisional.
 
-The current inventory contains 8,624 named propositions in 2,418 modules.
-The 20 reviewed rows comprise 10 historical statements and their 10 canonical
-counterparts. Each historical proof uses its canonical theorem.
+The current inventory contains 8,632 named propositions in 2,419 modules.
+The 43 reviewed rows cover the martingale and weighted-convolution families.
+Fifteen historical proofs use their canonical theorems.
 
 - [inventory.tsv](inventory.tsv) contains the generated inventory.
 - [decisions.jsonl](decisions.jsonl) records the manual review. Its key is the
@@ -81,6 +81,44 @@ python3 scripts/check_independent_client.py --proof verification/review/Primitiv
 
 The martingale proof still uses the simultaneous bound for integrability in
 time and law. A variant for unbounded drivers would require explicit joint
-integrability hypotheses for the terms in the Fubini identity. The next
-family is [weighted measure convolution](../../LSV/ScalarMeasureMollification.lean),
-followed by [exponential Sobolev transport](../../LSV/Analysis/ExponentialSobolevTransport.lean).
+integrability hypotheses for the terms in the Fubini identity.
+
+## Weighted measure convolution
+
+The [historical module](../../LSV/ScalarMeasureMollification.lean) pairs
+a kernel translate with a weighted probability measure. The reviewed users
+include the [occupation estimates](../../LSV/ScalarMollifiedOccupationConvergence.lean)
+and the [mollified resolvent evolution](../../LSV/ScalarMollifiedResolventEvolution.lean).
+The canonical definition is Mathlib's real convolution with the weight as
+the first factor and the given measure as the integration measure. The
+historical definition keeps the order of factors used by its clients.
+
+The slice, derivative and smoothness results take an L¹ weight, so they
+apply beyond uniformly bounded weights and probability measures. The mass
+identity accepts integrable kernels, using Mathlib's convolution and Fubini.
+Joint measurability takes a general s-finite kernel. Narrow continuity in
+the historical theorem supplies the measurable Markov kernel used there.
+The scalar evolution retains the weak equation for its specific generator.
+Monotonicity in the weight and uniform convolution bounds are recorded as
+open extraction candidates.
+
+| Module | After martingales | After convolution |
+| --- | ---: | ---: |
+| `LSV.ScalarMeasureMollification` | 2 / 549 / 497 | 3 / 550 / 497 |
+| `DufetelleMath.MeasureTheory` | 2 / 46 / 0 | 3 / 47 / 0 |
+| `DufetelleMath.MeasureTheory.WeightedConvolution` | — | 0 / 0 / 0 |
+
+The compiled graph check accepted 4,874 internal edges. The independent
+client exercises a Dirac measure and uses the derivative theorem with a
+general integrable weight.
+
+```sh
+lake build +LSV.ScalarMeasureMollification +DufetelleMath.MeasureTheory
+python3 scripts/check_independent_client.py --proof verification/review/WeightedConvolutionClient.lean
+```
+
+The next family is
+[exponential Sobolev transport](../../LSV/Analysis/ExponentialSobolevTransport.lean).
+The boundary cutoff uses local integrability of the transported root divided
+by the normal coordinate. This is the property to preserve in the general
+statement.
