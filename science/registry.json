@@ -669,6 +669,28 @@
       "example": "Examples/DisciplinaryProbability.lean"
     },
     {
+      "id": "dfm.stochastic.martingale-primitive-product",
+      "title": "Product correction for a bounded martingale and a time primitive",
+      "domain": "stochastic-calculus",
+      "tier": "B",
+      "name": "DufetelleMath.StochasticCalculus.martingalePrimitiveProduct_martingale_of_progressive",
+      "import_module": "DufetelleMath.StochasticCalculus.MartingalePrimitiveProduct",
+      "keywords": [
+        "martingale",
+        "progressive process",
+        "time primitive",
+        "integration by parts"
+      ],
+      "status": "certified",
+      "hypotheses": "The driver is a strongly progressive real martingale with an almost-sure bound simultaneous in time on a real interval. The progressive drift is integrable for the product of restricted Lebesgue measure and the law. The filtration is sigma-finite.",
+      "conclusion": "The product of the driver and the Lebesgue primitive of the drift, minus the Lebesgue integral of their pointwise product, is a martingale.",
+      "proof": "Apply Fubini on each past event, split the time interval and use conditional expectation to cancel the weighted martingale increments.",
+      "limits": "The driver has a deterministic bound almost surely. The proof permits discontinuous paths.",
+      "related": [
+        "dfm.stochastic.local-ito-restart"
+      ]
+    },
+    {
       "id": "dfm.stochastic.local-ito-restart",
       "title": "Deterministic restart of a local Itô integral",
       "domain": "stochastic-calculus",

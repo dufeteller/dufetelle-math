@@ -165,6 +165,21 @@ after `import DufetelleMath.StochasticCalculus.DeterministicRestart`. [Lean sour
 Lean declaration `LSV.OriginalLSVCoefficientValues.IsContinuousLocalUnitClockItoIntegral.restart`
 after `import LSV.StrongExistence.LocalItoRestart`. [Lean source](../LSV/StrongExistence/LocalItoRestart.lean)
 
+### Product correction for a bounded martingale and a time primitive
+
+`dfm.stochastic.martingale-primitive-product` · Level B · Certified
+
+**Hypotheses.** The driver is a strongly progressive real martingale with an almost-sure bound simultaneous in time on a real interval. The progressive drift is integrable for the product of restricted Lebesgue measure and the law. The filtration is sigma-finite.
+
+**Conclusion.** The product of the driver and the Lebesgue primitive of the drift, minus the Lebesgue integral of their pointwise product, is a martingale.
+
+**Formal proof.** Apply Fubini on each past event, split the time interval and use conditional expectation to cancel the weighted martingale increments.
+
+**Scope.** The driver has a deterministic bound almost surely. The proof permits discontinuous paths.
+
+Lean declaration `DufetelleMath.StochasticCalculus.martingalePrimitiveProduct_martingale_of_progressive`
+after `import DufetelleMath.StochasticCalculus.MartingalePrimitiveProduct`. [Lean source](../DufetelleMath/StochasticCalculus/MartingalePrimitiveProduct.lean)
+
 
 ## Stochastic differential equations
 

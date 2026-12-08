@@ -1,6 +1,7 @@
 import LSV.LocalizedPredictableIntegralConstruction
 import LSV.LocalizedPredictableDifferentiation
 import Mathlib.Probability.Process.Predictable
+import DufetelleMath.Probability.ProgressiveTimeIntegral
 
 open MeasureTheory ProbabilityTheory Set Filter
 open scoped Topology ENNReal
@@ -29,13 +30,7 @@ theorem progressiveRealExtension_measurable
     (ℱ : Filtration (Icc (0:ℝ) d.T) (inferInstance : MeasurableSpace Ω))
     (U : Icc (0:ℝ) d.T→Ω→ℝ) (hU : IsStronglyProgressive ℱ U) :
     Measurable (fun w : ℝ×Ω=>d.progressiveRealExtension hT U w.1 w.2) := by
-  let tT:Icc (0:ℝ) d.T:=⟨d.T,hT,le_rfl⟩
-  have hm : @Measurable (ℝ×Ω) (Iic tT×Ω)
-      ((inferInstance : MeasurableSpace ℝ).prod (ℱ tT))
-      ((inferInstance : MeasurableSpace (Iic tT)).prod (ℱ tT))
-      (fun w=>(⟨scalarTimeClamp d.T hT w.1,(scalarTimeClamp d.T hT w.1).2.2⟩,w.2)) :=
-    (((scalarTimeClamp d.T hT).measurable.comp measurable_fst).subtype_mk).prodMk measurable_snd
-  exact (((hU tT).comp_measurable hm).mono (sup_le_sup le_rfl (MeasurableSpace.comap_mono (ℱ.le tT)))).measurable
+  exact DufetelleMath.Probability.progressiveRealExtension_measurable hT ℱ U hU
 
 theorem predictablePastAverage_adapted
     (d : OriginalLSVCoefficientValues) (hT : 0≤d.T)

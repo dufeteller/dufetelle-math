@@ -15,6 +15,8 @@ The top-level `LSV` remains available for projects that use its broad interface.
 | Use | Recommended Lean import |
 | --- | --- |
 | Finite discrete Gronwall | `Foundations.Analysis.DiscreteGronwall` |
+| Weighted martingale increments and adapted time primitives | `DufetelleMath.Probability` |
+| Martingale product with a Lebesgue time primitive | `DufetelleMath.StochasticCalculus` |
 | Brownian restart at a deterministic time | `DufetelleMath.StochasticCalculus.DeterministicRestart` |
 | Weighted product convergence | `Foundations.MeasureTheory.WeightedProducts` |
 | Calibrated flux when the limit marginal may vanish | `Foundations.MeasureTheory.CalibratedFluxConvergence` |

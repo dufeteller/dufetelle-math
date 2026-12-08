@@ -1074,7 +1074,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.OriginalLSVCoefficientValues.martingalePrimitiveProduct_martingale` — [LSV/MartingalePrimitiveProduct.lean:270](LSV/MartingalePrimitiveProduct.lean#L270).
+- `LSV.OriginalLSVCoefficientValues.martingalePrimitiveProduct_martingale` — [LSV/MartingalePrimitiveProduct.lean:149](LSV/MartingalePrimitiveProduct.lean#L149).
 
 ### 50. From compact martingale tests to localized smooth tests
 

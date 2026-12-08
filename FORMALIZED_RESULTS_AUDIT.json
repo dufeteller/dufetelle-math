@@ -707,13 +707,13 @@
     {
       "name": "LSV.OriginalLSVCoefficientValues.martingalePrimitiveProduct_martingale",
       "file": "LSV/MartingalePrimitiveProduct.lean",
-      "line": 270,
+      "line": 149,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "c4efe21eb74622fa47aa3a48d892cb2f92a2390f03397d5bc51ca5b819373522"
+      "source_sha256": "7e49b6158897b0ec944d6d0f9664e916cb394434281d378cffd8263697f7b679"
     },
     {
       "name": "LSV.OriginalLSVCoefficientValues.planar_smooth_generator_local_martingale_of_compact_tests",

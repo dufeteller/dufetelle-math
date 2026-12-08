@@ -37,7 +37,8 @@ FINANCE_CHECKS = """
 """
 
 
-def check(source: Path, cache: Path, revision: str | None = None) -> None:
+def check(source: Path, cache: Path, revision: str | None = None,
+          proof_file: Path | None = None) -> None:
     with tempfile.TemporaryDirectory(prefix="dufetelle-independent-client-") as directory:
         root = Path(directory)
         toolchain = (source / "lean-toolchain").read_text(encoding="utf-8")
@@ -48,6 +49,8 @@ def check(source: Path, cache: Path, revision: str | None = None) -> None:
         else:
             dependency = f'git = "{PUBLIC_REPOSITORY}"\nrev = {json.dumps(revision)}'
             proof = CLIENT
+        if proof_file is not None:
+            proof = proof_file.read_text(encoding="utf-8")
         (root / "lakefile.toml").write_text(
             'name = "IndependentClient"\ndefaultTargets = ["IndependentClient"]\n\n'
             '[[require]]\nname = "DufetelleMath"\n' + dependency
@@ -83,8 +86,9 @@ def main() -> None:
     parser.add_argument("--source", type=Path, default=ROOT)
     parser.add_argument("--cache", type=Path, default=ROOT / ".lake/packages")
     parser.add_argument("--git-revision", help="Build a client of this full commit SHA from public GitHub.")
+    parser.add_argument("--proof", type=Path, help="Build and audit this standalone Lean client.")
     args = parser.parse_args()
-    check(args.source.resolve(strict=True), args.cache.resolve(strict=True), args.git_revision)
+    check(args.source.resolve(strict=True), args.cache.resolve(strict=True), args.git_revision, args.proof)
 
 
 if __name__ == "__main__":

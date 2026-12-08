@@ -2,5 +2,6 @@ import DufetelleMath.StochasticCalculus.CovarianceFactorization
 import DufetelleMath.StochasticCalculus.BrownianCharacterization
 import DufetelleMath.StochasticCalculus.BrownianMartingales
 import DufetelleMath.StochasticCalculus.DeterministicRestart
+import DufetelleMath.StochasticCalculus.MartingalePrimitiveProduct
 
 /-! Brownian characterization, martingale identities and restart, with covariance factorization. -/
