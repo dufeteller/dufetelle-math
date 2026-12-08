@@ -129,16 +129,19 @@ private theorem mean_add {w g h : Ω → ℝ} {a b : ℝ} (hw : Integrable w μ)
   simp only [mean, Pi.add_apply, mul_add, integral_add (integrable_weight_mul μ hw hg ha)
     (integrable_weight_mul μ hw hh hb), add_div]
 
-/-- Relative perturbations of density and variance preserve the fibrewise quadratic
-remainder, without a lower bound on the reference ratio of moment to mass. -/
-theorem flux_relative_remainder {p w u j : Ω → ℝ} {e : ℝ} (he : 0 ≤ e) (hsmall : e ≤ 1 / 16)
+/-- The perturbed flux factors through the normalized density and moment averages.
+The three averages are bounded in terms of the relative perturbation size. -/
+theorem flux_relative_eq_and_bounds {p w u j : Ω → ℝ} {e : ℝ} (he : 0 ≤ e) (hsmall : e ≤ 1 / 16)
     (hp : Integrable p μ) (hw : Integrable w μ) (hpn : ∀ᵐ x ∂μ, 0 ≤ p x) (hwn : ∀ᵐ x ∂μ, 0 ≤ w x)
     (hq : 0 < ∫ x, p x ∂μ) (hA : 0 < ∫ x, w x ∂μ)
     (hu : AEStronglyMeasurable u μ) (hj : AEStronglyMeasurable j μ)
     (huB : ∀ᵐ x ∂μ, |u x| ≤ e) (hjB : ∀ᵐ x ∂μ, |j x| ≤ e) :
-    ∀ᵐ x ∂μ,
-      |flux μ (fun y => p y * (1 + u y)) (fun y => w y * ((1 + u y) * (1 + j y))) x -
-        flux μ p w x * (1 + linearRatio μ p w u j x)| ≤ 32 * e ^ 2 * flux μ p w x := by
+    let a := mean μ p u
+    let b := mean μ w (u + j)
+    let c := mean μ w (u * j)
+    |a| ≤ e ∧ |b| ≤ 2 * e ∧ |c| ≤ e ^ 2 ∧
+      ∀ x, flux μ (fun y => p y * (1 + u y)) (fun y => w y * ((1 + u y) * (1 + j y))) x =
+        flux μ p w x * ((1 + a) * (1 + u x) * (1 + j x) / (1 + b + c)) := by
   let a := mean μ p u
   let b := mean μ w (u + j)
   let c := mean μ w (u * j)
@@ -174,14 +177,27 @@ theorem flux_relative_remainder {p w u j : Ω → ℝ} {e : ℝ} (he : 0 ≤ e) 
     have hmul := (div_eq_iff hA.ne').mp he'
     rw [hmul]
     ring
+  refine ⟨ha, hb, hc, fun x => ?_⟩
+  simp only [flux, hp', hw']
+  field_simp [hA.ne', hD.ne']
+  dsimp [a, b, c]
+  ring
+
+/-- Relative perturbations of density and variance preserve the fibrewise quadratic
+remainder, without a lower bound on the reference ratio of moment to mass. -/
+theorem flux_relative_remainder {p w u j : Ω → ℝ} {e : ℝ} (he : 0 ≤ e) (hsmall : e ≤ 1 / 16)
+    (hp : Integrable p μ) (hw : Integrable w μ) (hpn : ∀ᵐ x ∂μ, 0 ≤ p x) (hwn : ∀ᵐ x ∂μ, 0 ≤ w x)
+    (hq : 0 < ∫ x, p x ∂μ) (hA : 0 < ∫ x, w x ∂μ)
+    (hu : AEStronglyMeasurable u μ) (hj : AEStronglyMeasurable j μ)
+    (huB : ∀ᵐ x ∂μ, |u x| ≤ e) (hjB : ∀ᵐ x ∂μ, |j x| ≤ e) :
+    ∀ᵐ x ∂μ,
+      |flux μ (fun y => p y * (1 + u y)) (fun y => w y * ((1 + u y) * (1 + j y))) x -
+        flux μ p w x * (1 + linearRatio μ p w u j x)| ≤ 32 * e ^ 2 * flux μ p w x := by
+  obtain ⟨ha, hb, hc, hnew⟩ :=
+    flux_relative_eq_and_bounds μ he hsmall hp hw hpn hwn hq hA hu hj huB hjB
   filter_upwards [hwn, huB, hjB] with x hx hux hjx
   have horig : 0 ≤ flux μ p w x := mul_nonneg (div_nonneg hq.le hA.le) hx
-  have hnew : flux μ (fun y => p y * (1 + u y)) (fun y => w y * ((1 + u y) * (1 + j y))) x =
-      flux μ p w x * ((1 + a) * (1 + u x) * (1 + j x) / (1 + b + c)) := by
-    simp only [flux, hp', hw']
-    field_simp [hA.ne', hD.ne']
-  have hl : linearRatio μ p w u j x = a + u x + j x - b := rfl
-  rw [hnew, hl, ← mul_sub, abs_mul, abs_of_nonneg horig, mul_comm (32 * e ^ 2)]
+  rw [hnew x, linearRatio, ← mul_sub, abs_mul, abs_of_nonneg horig, mul_comm (32 * e ^ 2)]
   exact mul_le_mul_of_nonneg_left (relativeQuotient_remainder he hsmall ha hb hc hux hjx) horig
 
 /-- Actual remainder after applying the linear term in the relative coordinates. -/

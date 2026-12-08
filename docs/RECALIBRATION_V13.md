@@ -35,6 +35,7 @@ seront vérifiés séparément de la logique du solveur.
 | Source V13 | Déclaration ou module | Garantie |
 | --- | --- | --- |
 | §2, formule (2) et reste relatif | [`RelativeFlux.hasDerivAt_flux`](../DufetelleMath/MathematicalFinance/RelativeCalibrationFlux.lean), `densityMomentVariation_eq`, `varianceVariation_eq` et `integral_relativeRemainder` | Les dérivées sont celles du flux défini par les intégrales de masse et de moment. La dérivée conserve la variation marginale, la variance est centrée sous le poids prescrit et le changement d’échelle se simplifie. La norme intégrée du reste sur une fibre est majorée par `32 e² q` sous `e ≤ 1/16`, sans minorant uniforme du moment moyen. |
+| Lemme 2.1, restes sur le produit | [`RelativeFlux.integral_product_remainders`](../DufetelleMath/MathematicalFinance/RelativeFluxProduct.lean) | Les restes diagonal et croisé sont intégrables sur le produit et majorés respectivement par `32 e² ∫ q` et `40 e² ∫ q`. Les fibres de masse nulle contribuent zéro. Le moment pondéré n’a besoin d’être intégrable que sur presque chaque fibre. |
 | Proposition 2.2 | [`MassObstruction.not_differentiable_fixed_marginal`](../DufetelleMath/MathematicalFinance/FibreMassObstruction.lean) | Sur le carré unité, à marginale de prix uniforme et variance fixée entre 1 et 2, le flux n’admet pas de dérivée de Fréchet en norme de masse, même relativement aux densités comprises entre 1/2 et 3/2. Le rapport entre le reste et la perturbation vaut exactement 8/45 sur chaque bande de la suite. |
 | Théorème 53.1 et §57 | [`MarketInformation.worstDiameter_eq_supremum_boxes`](../DufetelleMath/MathematicalFinance/MarketInformation.lean) et `midpoint_minimax` | Le supremum des diamètres après réponse est le supremum sur les couples de modèles compatibles. Le milieu conditionnel atteint l'erreur uniforme minimale, égale à la moitié du pire diamètre. La monotonie et le critère non adaptatif de séparation sont formalisés. |
 | §53, lois à un fixing | [`OneFixingMarket.martingale`](../DufetelleMath/MathematicalFinance/OneFixingMarket.lean) et `convex_profiles` | L'univers contient les mesures de probabilité de support non négatif, de moyenne et de prix de puts prescrits. Chacune donne la martingale à un pas du manuscrit. Les mélanges admissibles réalisent les combinaisons convexes de tous les prix. |
@@ -351,12 +352,16 @@ strictement compris entre 169,0554 et 169,0555 points de base. Les
 
 ## Vérification du calcul relatif en fibre
 
-Le module compile et ses 59 déclarations utilisent `propext`,
-`Classical.choice` et `Quot.sound`. Le reste est estimé par développement
-algébrique du produit et minoration du dénominateur normalisé. La preuve
-s’applique aux poids mesurables sous leur mesure réelle. L’analyticité de
-la carte sur l’espace de Banach de perturbations globales et l’estimation
-de son flux croisé à racine carrée restent à établir.
+Le reste du flux diagonal est estimé par développement algébrique du
+produit et minoration du dénominateur normalisé. Le reste du
+[flux croisé](../DufetelleMath/MathematicalFinance/RelativeCrossFlux.lean)
+se ramène à l’identité quadratique du reste de la racine carrée. La
+moyenne géométrique de référence a une intégrale bornée par celle de la
+densité. La preuve sur le produit intègre ces deux estimations sur le
+prix et traite les fibres de masse nulle. L’analyticité de la carte sur
+l’espace de Banach des perturbations globales reste à établir.
+L’audit de 152 déclarations du calcul relatif, y compris le contre-exemple
+ci-dessous, retrouve seulement `propext`, `Classical.choice` et `Quot.sound`.
 
 La proposition 2.2 utilise les classes `L¹` de la mesure de Lebesgue
 restreinte au carré unité. Les perturbations conservent exactement la
