@@ -1,4 +1,5 @@
 import DufetelleMath.MathematicalFinance.RationalTwoTimeMarket
+import DufetelleMath.MathematicalFinance.RationalPathTree
 import Foundations.Optimization.AffineDomination
 import DufetelleMath.MathematicalFinance.ZeroPutBoundary
 
@@ -100,6 +101,25 @@ example : (AffineLine.mk 1 (-1) : AffineLine ℚ).verifySeparable (AffineLine.mk
 
 example : (AffineLine.mk 1 (-1) : AffineLine ℚ).verifySeparable (AffineLine.mk 0 1)
     0 0 0 (some 2) none = false := by decide +kernel
+
+private def pathPair : RationalPathTree Unit Bool :=
+  ⟨fun _ => 1, fun _ => (), fun b => if b then 2 else 0, fun _ => 1 / 2⟩
+
+private def reorderedPaths : RationalPathTree Unit Bool :=
+  { pathPair with terminal := pathPair.terminal ∘ Bool.not }
+
+private def narrowerPaths : RationalPathTree Unit Bool :=
+  { pathPair with terminal := fun b => if b then 3 / 2 else 1 / 2 }
+
+example : pathPair.verifyCommonMarginals reorderedPaths pathPair.terminal id Bool.not = true := by
+  decide +kernel
+
+example : narrowerPaths.verify = true := by decide +kernel
+
+/-- Valid martingales of the same initial law may have different terminal laws. -/
+example : pathPair.verifyCommonMarginals narrowerPaths
+    (Sum.elim pathPair.terminal narrowerPaths.terminal) Sum.inl Sum.inr = false := by
+  decide +kernel
 
 end DufetelleMath.Examples.CertifiedTwoFixingPrice
 
