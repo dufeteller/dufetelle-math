@@ -129,8 +129,8 @@ seront vérifiés séparément de la logique du solveur.
   sur un exemple où l'écart vaut zéro aux deux extrémités. Il couvre aussi
   le cas parallèle et rejette un segment dégénéré.
 
-Les 288 décisions V12 et les autres
-familles d’expériences V13 restent à rejouer.
+Les 288 décisions V12 de classement des demandes de cotation sont
+certifiées. L’inventaire suit les autres expériences V12 et V13.
 
 Les tests numériques déclarés utilisent `decide +kernel`. La décision
 exécutable et le théorème de correction restent utilisables séparément.
@@ -315,6 +315,20 @@ rejetée. Le [script de rejeu](../scripts/import_spx_parity.py) vérifie les
 empreintes des deux archives de données. Les 90 déclarations compilées
 sont auditées sur les trois axiomes standards.
 
+## Vérification des décisions RFQ V12
+
+Les douze relevés, les quatre paiements et les deux protocoles de
+largeur donnent 96 configurations. Lean certifie les 288 choix aux
+budgets de 1, 2 et 10 demandes. Pour chaque choix, la couverture
+signée borne le diamètre sur le domaine continu. Les mélanges de
+lois martingales donnent les minorants des 5 376 ensembles concurrents,
+avec un regret d’au plus `1/10000000` en unités terminales. Les
+1 104 lois des certificats portent sur 25 835 atomes d’origine.
+Le [script de rejeu](../scripts/import_v12_rfq_ranking.py) régénère
+les [dossiers Lean](../Examples/ArchivedRFQRanking/Row00.lean)
+à partir des archives à empreintes fixées. L’audit de 10 554
+déclarations retrouve les trois axiomes standards.
+
 ## Vérification du portefeuille optimal à un fixing
 
 La dualité réelle identifie les multiplicateurs des masses, des moments et
@@ -399,9 +413,9 @@ de Fréchet. L’audit des 73 déclarations retrouve les trois axiomes standards
 | 53.1 et 57, diamètre et minimax | Théorème, réduction aux couples, monotonicité et séparation non adaptative compilés. | Cadre générique pour les prix et les signaux d'une famille de lois admissibles. |
 | 53.2, fermeture | Égalité entre le maximum fermé et le supremum physique, optimum rationnel et approximation par des couples physiques rationnels certifiés. | Élevée. Retour d'un problème fermé aux modèles physiques. |
 | (14) et (15), couverture | Bornes avant et après réponse, coût optimal signé et marque affine établis. La formulation équivalente par oscillation du paiement résiduel est établie. Les portefeuilles historiques sont suivis séparément. | Couvertures et prix rapides sur le domaine continu. |
-| 53.3, réemploi des témoins | Mélanges de lois physiques, facteur rationnel et certificat de regret compilés. Reste à rejouer les sélections historiques. | Élimination d'ensembles concurrents de cotations. |
+| 53.3, réemploi des témoins | Mélanges de lois physiques, facteur rationnel, certificat de regret et 288 sélections historiques V12 vérifiés. | Élimination d'ensembles concurrents de cotations. |
 | 54.1–2, masses des butterflies | Les deux directions à prix exacts et l’existence du certificat rationnel sont établies. La génération des fragments, la formule du supremum atomique et le contre-exemple à sommet commun sont certifiés pour les seuils isolés du corollaire. Restent les autres familles de contrats à fragments multiples. | Valorisation robuste à prix exacts. |
-| 55, résultats V12 | Raccord aux données historiques, conversion exacte et rejeu | Élevée. Validation du vérificateur sur les cas originaux. |
+| 55, résultats V12 | Les 288 classements sont certifiés avec l’énumération de tous les concurrents. Les réponses et les autres expériences sont suivies séparément. | Élevée. Validation du vérificateur sur les cas originaux. |
 | 56.1, compression | Théorème formalisé. La compression est raccordée aux bandes de marché et de signaux du programme extérieur. Les deux contrats historiques sont instanciés. Les autres familles de contrats restent à raccorder. | Réduction exacte du domaine continu lorsque les paiements ont la forme du théorème. |
 | 56.2, réduction des faces | Fermeture réelle, approche par des témoins rationnels physiques et rejeu des certificats de faces obtenus. | Contraintes exactes aux frontières et distinction entre maximum et supremum. |
 | (18), couvertures à deux dates | Les 204 décompositions et coûts des portefeuilles d’origine sont certifiés, avec seuils et contrôle continu des queues. Les 204 écarts au primal sont vérifiés sur les lois physiques, y compris les variantes de strikes et de stress. | Portefeuilles semi-statiques sur le domaine continu. |
