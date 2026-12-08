@@ -275,11 +275,16 @@ régénère six fichiers Lean à partir de `couvertures_v13.json`,
 vérifiées. Lean accepte les 204 portefeuilles des 102 cas d’origine,
 en haut et en bas. Cela couvre les 72 cas historiques, 12 grilles de
 strikes et 18 cas de stress. Les coûts sont à au plus 0,1 point de
-base de leur valeur primale signée. Pour 144 comparaisons, cette
-valeur est celle d’une loi physique déjà certifiée. Pour les 60
-comparaisons de stress et de strikes, la valeur primale est la
-fraction archivée, dont le témoin physique reste à rejouer. Chaque
-portefeuille fournit une borne réelle indépendamment de ce rejeu.
+base de leur valeur primale signée. Lean vérifie cette valeur sous
+une loi martingale admissible pour chacune des 204 comparaisons.
+Les 60 [témoins des variantes de strikes et de stress](../Examples/ArchivedSPXVariants/September1530.lean)
+totalisent 1 549 chemins d’origine. Le
+[rejeu des témoins des variantes](../scripts/import_v13_spx_variant_witnesses.py)
+utilise les mêmes fourchettes de puts et les mêmes paiements signés
+que les couvertures. Le calcul du prix est une espérance sous la
+mesure de probabilité de chaque témoin.
+L’audit des 556 déclarations des variantes retrouve les trois axiomes
+standards.
 L’audit des 2 734 déclarations trouve seulement les trois axiomes
 standards. La vérification complète du dépôt sur ce lot est passée
 avec 29 451 déclarations et 2 513 modules. Les 12 193 déclarations
@@ -383,10 +388,10 @@ de Fréchet. L’audit des 73 déclarations retrouve les trois axiomes standards
 | 55, résultats V12 | Raccord aux données historiques, conversion exacte et rejeu | Élevée. Validation du vérificateur sur les cas originaux. |
 | 56.1, compression | Théorème formalisé. La compression est raccordée aux bandes de marché et de signaux du programme extérieur. Les deux contrats historiques sont instanciés. Les autres familles de contrats restent à raccorder. | Réduction exacte du domaine continu lorsque les paiements ont la forme du théorème. |
 | 56.2, réduction des faces | Fermeture réelle, approche par des témoins rationnels physiques et rejeu des certificats de faces obtenus. | Contraintes exactes aux frontières et distinction entre maximum et supremum. |
-| (18), couvertures à deux dates | Les 204 décompositions et coûts des portefeuilles d’origine sont certifiés, avec seuils et contrôle continu des queues. Les 60 témoins primaux des variantes de strikes et de stress restent à rejouer. | Portefeuilles semi-statiques sur le domaine continu. |
+| (18), couvertures à deux dates | Les 204 décompositions et coûts des portefeuilles d’origine sont certifiés, avec seuils et contrôle continu des queues. Les 204 écarts au primal sont vérifiés sur les lois physiques, y compris les variantes de strikes et de stress. | Portefeuilles semi-statiques sur le domaine continu. |
 | 57.1, boîte commune | Proposition et six historiques certifiés. La réplication à trois demandes sous la largeur de 5 points de base est établie. | Certificats d'impossibilité indépendants du modèle. |
 | 57.2, enveloppes | Producteur de subdivisions certifié et six enveloppes SPX validées à 0,25 point de base de largeur. La marque de chaque coupon rationnel est calculable. La [borne lipschitzienne](../Examples/ArchivedSPXRibbons/Lipschitz.lean) en coupon vaut le facteur d’actualisation du dernier fixing. | Encadrement paramétrique uniforme. |
-| 58, expériences V13 | Témoins historiques, 216 duaux, réponses communes, 204 couvertures et six enveloppes vérifiés. Restent notamment les témoins des variantes et les expériences de coût de calcul. | Élevée. Validation empirique de la portée annoncée. |
+| 58, expériences V13 | Témoins historiques et des variantes, 216 duaux, réponses communes, 204 couvertures et six enveloppes vérifiés. Les autres expériences sont suivies dans l’inventaire. | Élevée. Validation empirique de la portée annoncée. |
 
 Le théorème 56.1 couvre les masses et les nœuds réels. La cellule
 terminale peut être non bornée et un atome placé exactement sur une

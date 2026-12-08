@@ -30,5 +30,6 @@ import DufetelleMath.MathematicalFinance.OneFixingCellProjection
 import DufetelleMath.MathematicalFinance.ButterflyReconstruction
 import DufetelleMath.MathematicalFinance.ButterflyIndependentGrid
 import DufetelleMath.MathematicalFinance.TwoFixingHedgeCertificate
+import DufetelleMath.MathematicalFinance.TwoFixingWitnessPrice
 
 /-! Calibration, local stochastic volatility and strong realization. -/
