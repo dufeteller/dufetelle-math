@@ -17,6 +17,7 @@ import DufetelleMath.MathematicalFinance.AdaptiveQuoteLowerBound
 import Foundations.Optimization.ConvexEnvelopeTable
 import Foundations.Optimization.AdaptiveConvexEnvelope
 import DufetelleMath.MathematicalFinance.MarketInformation
+import DufetelleMath.MathematicalFinance.PutCurveDeterminesLaw
 import DufetelleMath.MathematicalFinance.MarketWitnessReuse
 import DufetelleMath.MathematicalFinance.OneFixingClosure
 import DufetelleMath.MathematicalFinance.OneFixingExactCertificate
