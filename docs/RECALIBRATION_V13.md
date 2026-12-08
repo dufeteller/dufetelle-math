@@ -329,6 +329,20 @@ les [dossiers Lean](../Examples/ArchivedRFQRanking/Row00.lean)
 à partir des archives à empreintes fixées. L’audit de 10 554
 déclarations retrouve les trois axiomes standards.
 
+## Vérification des réponses RFQ V12
+
+Lean certifie les 288 intervalles après les réponses du marché et
+les 576 extrema signés. Les couvertures dominent les paiements sur
+tout le demi-axe, y compris aux seuils. Les 576 lois d’origine
+sur 17 251 atomes réalisent les bornes intérieures. La différence
+entre les largeurs extérieure et intérieure est au plus
+`2/10000000` en unités terminales. La marque calculée avec le
+portefeuille initial est aussi évaluée en fractions exactes sous
+les fourchettes révélées. Le [script de rejeu](../scripts/import_v12_rfq_replies.py)
+régénère les [dossiers Lean](../Examples/ArchivedRFQReplies/Row00.lean)
+à l’octet près. L’audit de 6 588 déclarations retrouve les trois
+axiomes standards.
+
 ## Vérification du portefeuille optimal à un fixing
 
 La dualité réelle identifie les multiplicateurs des masses, des moments et
@@ -415,7 +429,7 @@ de Fréchet. L’audit des 73 déclarations retrouve les trois axiomes standards
 | (14) et (15), couverture | Bornes avant et après réponse, coût optimal signé et marque affine établis. La formulation équivalente par oscillation du paiement résiduel est établie. Les portefeuilles historiques sont suivis séparément. | Couvertures et prix rapides sur le domaine continu. |
 | 53.3, réemploi des témoins | Mélanges de lois physiques, facteur rationnel, certificat de regret et 288 sélections historiques V12 vérifiés. | Élimination d'ensembles concurrents de cotations. |
 | 54.1–2, masses des butterflies | Les deux directions à prix exacts et l’existence du certificat rationnel sont établies. La génération des fragments, la formule du supremum atomique et le contre-exemple à sommet commun sont certifiés pour les seuils isolés du corollaire. Restent les autres familles de contrats à fragments multiples. | Valorisation robuste à prix exacts. |
-| 55, résultats V12 | Les 288 classements sont certifiés avec l’énumération de tous les concurrents. Les réponses et les autres expériences sont suivies séparément. | Élevée. Validation du vérificateur sur les cas originaux. |
+| 55, résultats V12 | Les 288 classements sont certifiés avec l’énumération de tous les concurrents. Les 288 intervalles après réponse et leurs deux extrema sont également vérifiés. | Élevée. Validation du vérificateur sur les cas originaux. |
 | 56.1, compression | Théorème formalisé. La compression est raccordée aux bandes de marché et de signaux du programme extérieur. Les deux contrats historiques sont instanciés. Les autres familles de contrats restent à raccorder. | Réduction exacte du domaine continu lorsque les paiements ont la forme du théorème. |
 | 56.2, réduction des faces | Fermeture réelle, approche par des témoins rationnels physiques et rejeu des certificats de faces obtenus. | Contraintes exactes aux frontières et distinction entre maximum et supremum. |
 | (18), couvertures à deux dates | Les 204 décompositions et coûts des portefeuilles d’origine sont certifiés, avec seuils et contrôle continu des queues. Les 204 écarts au primal sont vérifiés sur les lois physiques, y compris les variantes de strikes et de stress. | Portefeuilles semi-statiques sur le domaine continu. |
