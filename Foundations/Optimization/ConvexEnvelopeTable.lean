@@ -1,5 +1,5 @@
 import Foundations.Optimization.ConvexEnvelope
-import Foundations.MeasureTheory.RationalCutGrid
+import Foundations.Optimization.RationalCutNodes
 
 /-! Simultaneous width guarantees for a finite sequence of convex envelope segments. -/
 
@@ -33,29 +33,8 @@ def segment (i : Fin (n + 1)) : SegmentCertificate where
 def verifyWidth (ε : ℚ) : Bool := decide (∀ i, (T.segment i).verifyWidth ε = true)
 
 theorem exists_segment {t : ℝ} (ht : t ∈ Icc (0 : ℝ) (T.grid.cut (Fin.last (n + 1)) : ℝ)) :
-    ∃ i, t ∈ Icc ((T.segment i).left : ℝ) ((T.segment i).right : ℝ) := by
-  have hmem : t ∈ (T.grid.cell (T.grid.partition.index t)).toReal := T.grid.partition.mem_index ht.1
-  generalize he : T.grid.partition.index t = j at hmem
-  clear he
-  have hl : (T.grid.cut j : ℝ) ≤ t := hmem.1
-  cases j using Fin.lastCases with
-  | last =>
-    have he := le_antisymm ht.2 hl
-    refine ⟨Fin.last n, ?_⟩
-    change t ∈ Icc (T.grid.cut (Fin.last n).castSucc : ℝ) (T.grid.cut (Fin.last n).succ : ℝ)
-    have hs : (Fin.last n).succ = Fin.last (n + 1) := Fin.succ_last n
-    rw [hs, he]
-    exact ⟨Rat.cast_le.mpr (T.grid.increasing.monotone (Fin.le_last _)), le_rfl⟩
-  | cast i =>
-    have hnext : (i.castSucc : Fin (n + 2)).val + 1 < n + 2 := Nat.succ_lt_succ i.isLt
-    have he : (⟨(i.castSucc : Fin (n + 2)).val + 1, hnext⟩ : Fin (n + 2)) = i.succ := rfl
-    have hb : (T.grid.cell i.castSucc).upper = some (T.grid.cut i.succ) := by
-      change (if h : (i.castSucc : Fin (n + 2)).val + 1 < n + 2 then
-        some (T.grid.cut ⟨i.castSucc.val + 1, h⟩) else none) = _
-      rw [dite_eq_left hnext, he]
-    have hu : (T.grid.cut i.succ : ℝ) ∈ (T.grid.cell i.castSucc).toReal.upper := by
-      simp [HalfOpenCell.toReal, hb]
-    exact ⟨i, hl, (hmem.2 _ hu).le⟩
+    ∃ i, t ∈ Icc ((T.segment i).left : ℝ) ((T.segment i).right : ℝ) :=
+  T.grid.exists_adjacent ht
 
 /-- Over the entire real table interval a segment encloses the price function
 and the midpoint has half the certified width as error. -/
@@ -71,7 +50,7 @@ theorem verifyWidth_sound (ε : ℚ) (h : T.verifyWidth ε = true) {V : ℝ → 
         (ε : ℝ) / 2 := by
   obtain ⟨i, hi⟩ := T.exists_segment ht
   have htests : ∀ i, (T.segment i).verifyWidth ε = true := of_decide_eq_true h
-  have hleft : 0 ≤ ((T.segment i).left : ℝ) := T.grid.partition.nonnegative i.castSucc
+  have hleft : 0 ≤ ((T.segment i).left : ℝ) := Rat.cast_nonneg.mpr (T.grid.cut_nonnegative i.castSucc)
   have hright : ((T.segment i).right : ℝ) ≤ (T.grid.cut (Fin.last (n + 1)) : ℝ) :=
     Rat.cast_le.mpr (T.grid.increasing.monotone (Fin.le_last _))
   have hsub : Icc ((T.segment i).left : ℝ) ((T.segment i).right : ℝ) ⊆
@@ -117,7 +96,7 @@ theorem mark_sound (ε : ℚ) (h : T.verifyWidth ε = true) {V : ℝ → ℝ}
     have hm : (t : ℝ) ∈ Icc ((T.segment i).left : ℝ) ((T.segment i).right : ℝ) :=
       ⟨Rat.cast_le.mpr hp.1, Rat.cast_le.mpr hp.2⟩
     have htests : ∀ i, (T.segment i).verifyWidth ε = true := of_decide_eq_true h
-    have hl : 0 ≤ ((T.segment i).left : ℝ) := T.grid.partition.nonnegative i.castSucc
+    have hl : 0 ≤ ((T.segment i).left : ℝ) := Rat.cast_nonneg.mpr (T.grid.cut_nonnegative i.castSucc)
     have hr : ((T.segment i).right : ℝ) ≤ (T.grid.cut (Fin.last (n + 1)) : ℝ) :=
       Rat.cast_le.mpr (T.grid.increasing.monotone (Fin.le_last _))
     have hsub := Icc_subset_Icc hl hr

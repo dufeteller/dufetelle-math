@@ -1,3 +1,4 @@
+import Foundations.Optimization.RationalCutNodes
 import Foundations.MeasureTheory.HalfOpenCellColumns
 import Foundations.MeasureTheory.HalfOpenCellIntegral
 
@@ -6,12 +7,6 @@ import Foundations.MeasureTheory.HalfOpenCellIntegral
 open scoped BigOperators
 
 namespace DufetelleMath.MeasureTheory
-
-/-- An ordered rational grid starting at zero. Every cut starts a physical cell. -/
-structure RationalCutGrid (n : ℕ) where
-  cut : Fin (n + 1) → ℚ
-  zero : cut 0 = 0
-  increasing : StrictMono cut
 
 namespace RationalCutGrid
 
