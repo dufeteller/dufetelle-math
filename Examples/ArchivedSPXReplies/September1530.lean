@@ -3,7 +3,7 @@ import Examples.ArchivedSPXReplies.Common
 
 /-! Generated from the exact V13 common reply at September1530. -/
 
-namespace DufetelleMath.Examples.ArchivedSPXPrimal.Information.September1530
+namespace DufetelleMath.Examples.ArchivedSPXPrimal.Information.September1530.Replies
 
 open MathematicalFinance _root_.MeasureTheory
 open DufetelleMath.Examples.ArchivedSPXPrimal.September1530
@@ -800,4 +800,4 @@ theorem two_requests_insufficient (policy : QuotePolicy (Fin 3) 2) :
     · exact separated1
     · exact separated2
 
-end DufetelleMath.Examples.ArchivedSPXPrimal.Information.September1530
+end DufetelleMath.Examples.ArchivedSPXPrimal.Information.September1530.Replies
