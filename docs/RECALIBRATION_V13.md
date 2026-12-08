@@ -35,6 +35,7 @@ seront vérifiés séparément de la logique du solveur.
 | Source V13 | Déclaration ou module | Garantie |
 | --- | --- | --- |
 | §2, formule (2) et reste relatif | [`RelativeFlux.hasDerivAt_flux`](../DufetelleMath/MathematicalFinance/RelativeCalibrationFlux.lean), `densityMomentVariation_eq`, `varianceVariation_eq` et `integral_relativeRemainder` | Les dérivées sont celles du flux défini par les intégrales de masse et de moment. La dérivée conserve la variation marginale, la variance est centrée sous le poids prescrit et le changement d’échelle se simplifie. La norme intégrée du reste sur une fibre est majorée par `32 e² q` sous `e ≤ 1/16`, sans minorant uniforme du moment moyen. |
+| Proposition 2.2 | [`MassObstruction.not_differentiable_fixed_marginal`](../DufetelleMath/MathematicalFinance/FibreMassObstruction.lean) | Sur le carré unité, à marginale de prix uniforme et variance fixée entre 1 et 2, le flux n’admet pas de dérivée de Fréchet en norme de masse, même relativement aux densités comprises entre 1/2 et 3/2. Le rapport entre le reste et la perturbation vaut exactement 8/45 sur chaque bande de la suite. |
 | Théorème 53.1 et §57 | [`MarketInformation.worstDiameter_eq_supremum_boxes`](../DufetelleMath/MathematicalFinance/MarketInformation.lean) et `midpoint_minimax` | Le supremum des diamètres après réponse est le supremum sur les couples de modèles compatibles. Le milieu conditionnel atteint l'erreur uniforme minimale, égale à la moitié du pire diamètre. La monotonie et le critère non adaptatif de séparation sont formalisés. |
 | §53, lois à un fixing | [`OneFixingMarket.martingale`](../DufetelleMath/MathematicalFinance/OneFixingMarket.lean) et `convex_profiles` | L'univers contient les mesures de probabilité de support non négatif, de moyenne et de prix de puts prescrits. Chacune donne la martingale à un pas du manuscrit. Les mélanges admissibles réalisent les combinaisons convexes de tous les prix. |
 | Lemme 53.2, fermeture réelle | [`OneFixingClosedProgram.exists_closed_max_isLUB_physical`](../DufetelleMath/MathematicalFinance/OneFixingClosedExtrema.lean) | La compression conserve les valeurs ponctuelles, les paiements affines et le moment de queue. Pour une ancre stricte et des largeurs positives, le maximum du programme fini est le supremum physique. Des couples de lois approchent la valeur maximale tout en conservant exactement le forward et en respectant toutes les bandes et largeurs. |
@@ -356,6 +357,14 @@ algébrique du produit et minoration du dénominateur normalisé. La preuve
 s’applique aux poids mesurables sous leur mesure réelle. L’analyticité de
 la carte sur l’espace de Banach de perturbations globales et l’estimation
 de son flux croisé à racine carrée restent à établir.
+
+La proposition 2.2 utilise les classes `L¹` de la mesure de Lebesgue
+restreinte au carré unité. Les perturbations conservent exactement la
+marginale de prix. Leur norme tend vers zéro avec la largeur des bandes.
+Le [lemme sur les directions concentrées](../Foundations/Analysis/ConcentratedRayObstruction.lean)
+impose la dérivée de toute application compatible avec les valeurs du
+flux sur ces directions. Le rapport exact de 8/45 contredit le reste
+de Fréchet. L’audit des 73 déclarations retrouve les trois axiomes standards.
 
 ## Chemin des sections 53 à 58
 
