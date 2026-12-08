@@ -78,6 +78,12 @@ import Examples.ArchivedSPXSignalDiameters.AugustClose
 import Examples.ArchivedSPXSignalDiameters.September1030
 import Examples.ArchivedSPXSignalDiameters.September1330
 import Examples.ArchivedSPXSignalDiameters.September1530
+import Examples.ArchivedSPXSignalDiameters.SpreadScan.August1545
+import Examples.ArchivedSPXSignalDiameters.SpreadScan.AugustClose
+import Examples.ArchivedSPXSignalDiameters.SpreadScan.February0939
+import Examples.ArchivedSPXSignalDiameters.SpreadScan.September1030
+import Examples.ArchivedSPXSignalDiameters.SpreadScan.September1330
+import Examples.ArchivedSPXSignalDiameters.SpreadScan.September1530
 import Examples.ArchivedSPXDual.February0939
 import Examples.ArchivedSPXDual.September1030
 import Examples.ArchivedSPXDual.September1330

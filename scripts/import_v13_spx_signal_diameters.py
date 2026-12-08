@@ -12,6 +12,7 @@ from import_v13_spx_witnesses import (
 )
 
 LEGS = {"rappel": 0, "coupon": 1, "perte": 2}
+SPREADS_SHA = "a80e6cd018deeefdfac4fe8c6b3aabbfc9a67efb63322aa30df919bcfefa955f"
 
 
 def row_labels(nx, ny, num_signals):
@@ -32,10 +33,10 @@ noncomputable def {label} : Model first last := modelOfTree {label}Tree {label}_
     ])
 
 
-def quote_record(rec, nx, ny):
+def quote_record(rec, nx, ny, *, name=None, exact_spread=False):
     legs = [LEGS[leg] for leg in rec['signals']]
     n = len(legs)
-    name = 'Legs' + (''.join(str(j) for j in legs) if legs else 'None')
+    name = name or 'Legs' + (''.join(str(j) for j in legs) if legs else 'None')
     rows = row_labels(nx, ny, n)
     cols = 4 * nx + 4 * ny + 4 * nx * ny
     if rec['dimensions'] != [len(rows), cols]:
@@ -94,10 +95,16 @@ theorem price_bound (p q : Model first last) (h : ∀ s, |p.signal (leg s) - q.s
     payout_pieces signal_pieces upper_accepted p q h
 
 theorem bracket : legDiameter first last (Set.range leg) width ∈ Set.Icc (lower : ℝ) (upper : ℝ) :=
-  diameter_bracket leg width lower upper high low price_gap signal_gaps price_bound
-
-end {name}'''
-    return '\n\n'.join([start, model(rec, 'high', hi_paths, initial), model(rec, 'low', lo_paths, initial), end])
+  diameter_bracket leg width lower upper high low price_gap signal_gaps price_bound'''
+    parts = [start, model(rec, 'high', hi_paths, initial), model(rec, 'low', lo_paths, initial), end]
+    if exact_spread and Fraction(rec['lower']) == Fraction(rec['upper']) == 3 * Fraction(rec['width']):
+        parts.append('''/-- The worst-case price diameter is three times the width of one leg. -/
+theorem diameter_eq_three_widths : legDiameter first last (Set.range leg) width = 3 * (width : ℝ) := by
+  have heq : legDiameter first last (Set.range leg) width = (lower : ℝ) :=
+    le_antisymm bracket.2 bracket.1
+  rw [heq]
+  norm_num [lower, width]''')
+    return '\n\n'.join(parts + [f'end {name}'])
 
 
 def generate_snapshot(row, entries, shard, example, trial):
@@ -137,21 +144,63 @@ abbrev quotedMarket := market first last'''
         *(quote_record(r, len(xs), len(ys)) for r in examples), footer]) + '\n'
 
 
+def generate_spread_scan(entries, shard, example):
+    row1, row2 = example['case']['rows']
+    first, last = entries[row1], entries[row2]
+    xs, ys = cuts(first, last, 'autocall')
+    records = example['records']
+    widths = [Fraction(r['width']) for r in records]
+    if widths != [Fraction(bp, 10000) for bp in (1, 5, 10, 20)]:
+        raise ValueError(f'unexpected spread widths for {shard}')
+    if any(r['mode'] != 'bandes' or r['signals'] != list(LEGS) for r in records):
+        raise ValueError(f'unexpected spread scan model for {shard}')
+    space = f'DufetelleMath.Examples.ArchivedSPXPrimal.Information.{shard}.SpreadScan'
+    header = f'''import Examples.ArchivedSPXSignalDiameters.{shard}
+
+/-! Physical price diameter certificates for the four original quote widths. -/
+
+namespace {space}
+
+open MathematicalFinance Optimization DufetelleMath.MeasureTheory _root_.MeasureTheory
+
+local instance (n : ℕ) : MeasurableSpace (Fin n) := ⊤
+local instance (n : ℕ) : MeasurableSingletonClass (Fin n) := ⟨fun _ => trivial⟩'''
+    return '\n\n'.join([header, *(
+        quote_record(r, len(xs), len(ys), name=f'Width{int(10000 * width)}', exact_spread=True)
+        for r, width in zip(records, widths, strict=True)
+    ), f'end {space}']) + '\n'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive', type=Path)
-    parser.add_argument('--out', type=Path, default=Path('Examples/ArchivedSPXSignalDiameters'))
-    parser.add_argument('--counterexample-only', action='store_true')
+    parser.add_argument('--out', type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--counterexample-only', action='store_true')
+    mode.add_argument('--spread-scan', action='store_true')
     args = parser.parse_args()
+    if args.out is None:
+        args.out = Path('Examples/ArchivedSPXSignalDiameters')
+        if args.spread_scan:
+            args.out /= 'SpreadScan'
     with ZipFile(args.archive) as source:
         market_rows = arch_read(source, 'marches_v13.json', MARKETS_SHA)['rows']
-        experiments = arch_read(source, 'experiences_v13.json', EXPERIMENTS_SHA)
-    by_row = {e['case']['rows'][0]: e for e in experiments if e['case']['group'] == 'information'}
+        if args.spread_scan:
+            experiments = arch_read(source, 'spreads_v13.json', SPREADS_SHA)
+        else:
+            experiments = [e for e in arch_read(source, 'experiences_v13.json', EXPERIMENTS_SHA)
+                           if e['case']['group'] == 'information']
+    by_row = {e['case']['rows'][0]: e for e in experiments}
     args.out.mkdir(parents=True, exist_ok=True)
     for i, shard in enumerate(SHARDS):
         if args.counterexample_only and i != 1:
             continue
-        (args.out / f'{shard}.lean').write_text(generate_snapshot(i * 4, market_rows, shard, by_row[i * 4], args.counterexample_only))
+        example = by_row[i * 4]
+        if args.spread_scan:
+            content = generate_spread_scan(market_rows, shard, example)
+        else:
+            content = generate_snapshot(i * 4, market_rows, shard, example, args.counterexample_only)
+        (args.out / f'{shard}.lean').write_text(content)
 
 
 if __name__ == '__main__':
