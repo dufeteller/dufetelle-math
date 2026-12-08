@@ -367,6 +367,12 @@ prix et traite les fibres de masse nulle. L’analyticité de la carte sur
 l’espace de Banach des perturbations globales reste à établir.
 L’audit de 152 déclarations du calcul relatif, y compris le contre-exemple
 ci-dessous, retrouve seulement `propext`, `Classical.choice` et `Quot.sound`.
+Les [moyennes pondérées par fibre](../DufetelleMath/MathematicalFinance/FibreBoundedMean.lean)
+sont des opérateurs linéaires de norme au plus un sur les classes
+`L∞` du produit. Leurs représentants coïncident presque partout avec les
+intégrales normalisées. La contraction reste valable avec un moment de
+référence qui peut tendre vers zéro. Les 19 déclarations du module ont
+été auditées sur les mêmes axiomes.
 
 La proposition 2.2 utilise les classes `L¹` de la mesure de Lebesgue
 restreinte au carré unité. Les perturbations conservent exactement la
