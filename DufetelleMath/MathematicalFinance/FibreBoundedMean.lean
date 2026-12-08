@@ -1,5 +1,5 @@
 import DufetelleMath.MathematicalFinance.RelativeCalibrationFlux
-import Mathlib.MeasureTheory.Function.LpSpace.Basic
+import Foundations.Analysis.LpTopAnalytic
 import Mathlib.MeasureTheory.Integral.Prod
 
 /-! Weighted fibre averages on essentially bounded perturbations. -/
@@ -12,12 +12,6 @@ namespace DufetelleMath.MathematicalFinance.RelativeFlux
 variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
   {μ : Measure X} {ν : Measure Y} [SFinite ν]
 
-private theorem ae_norm_le_lpTop_norm {Z : Type*} [MeasurableSpace Z] {m : Measure Z}
-    (f : Lp ℝ ∞ m) : ∀ᵐ z ∂m, ‖f z‖ ≤ ‖f‖ := by
-  have h := enorm_ae_le_eLpNormEssSup f m
-  rw [← eLpNorm_exponent_top (Lp.aestronglyMeasurable f), ← Lp.enorm_def] at h
-  exact h.mono fun _ hz => enorm_le_iff_norm_le.mp hz
-
 /-- The normalized average over the factor coordinate, lifted to the product. -/
 noncomputable def liftedMean (w g : X × Y → ℝ) (z : X × Y) : ℝ :=
   mean ν (fun y => w (z.1, y)) (fun y => g (z.1, y))
@@ -28,7 +22,7 @@ private theorem boundedMean_abs_le {w : X × Y → ℝ}
   refine Measure.quasiMeasurePreserving_fst.ae (p := fun x =>
     |mean ν (fun y => w (x, y)) (fun y => f (x, y))| ≤ ‖f‖) ?_
   filter_upwards [hwInt, Measure.ae_ae_of_ae_prod hn, (Lp.aestronglyMeasurable f).prodMk_left,
-    Measure.ae_ae_of_ae_prod (ae_norm_le_lpTop_norm f)] with x hwx hnx hfx hb
+    Measure.ae_ae_of_ae_prod (DufetelleMath.Analysis.ae_norm_le_norm_LpTop _ f)] with x hwx hnx hfx hb
   by_cases hpos : 0 < ∫ y, w (x, y) ∂ν
   · exact abs_mean_le ν hwx hnx hpos hfx (by simpa only [Real.norm_eq_abs] using hb)
   · have hzero := le_antisymm (not_lt.mp hpos) (integral_nonneg_of_ae hnx)
@@ -49,8 +43,8 @@ private theorem boundedMean_add {w : X × Y → ℝ}
       mean ν (fun y => w (x, y)) (fun y => f (x, y)) + mean ν (fun y => w (x, y)) (fun y => g (x, y))) ?_
   filter_upwards [hwInt, Measure.ae_ae_of_ae_prod (Lp.coeFn_add f g),
     (Lp.aestronglyMeasurable f).prodMk_left, (Lp.aestronglyMeasurable g).prodMk_left,
-    Measure.ae_ae_of_ae_prod (ae_norm_le_lpTop_norm f),
-    Measure.ae_ae_of_ae_prod (ae_norm_le_lpTop_norm g)] with x hwx hfg hfx hgx hfb hgb
+    Measure.ae_ae_of_ae_prod (DufetelleMath.Analysis.ae_norm_le_norm_LpTop _ f),
+    Measure.ae_ae_of_ae_prod (DufetelleMath.Analysis.ae_norm_le_norm_LpTop _ g)] with x hwx hfg hfx hgx hfb hgb
   unfold mean
   rw [← add_div, ← integral_add (hwx.mul_bdd hfx hfb) (hwx.mul_bdd hgx hgb)]
   congr 1
