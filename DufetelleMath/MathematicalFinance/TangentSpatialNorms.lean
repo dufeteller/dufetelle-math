@@ -63,7 +63,7 @@ theorem tangent_unit_fibreIntegral_eq (F : ℝ × ℝ → ℝ) (cF : Continuous 
   simp_rw [intervalIntegral.integral_of_le zero_le_one, ← integral_Icc_eq_integral_Ioc]
   exact rectIntegral_eq_product_integral 1 1 F cF
 
-private theorem lpNorm_two_sq_eq {Z : Type*} [MeasurableSpace Z] {ν : Measure Z}
+theorem lpNorm_two_sq_eq {Z : Type*} [MeasurableSpace Z] {ν : Measure Z}
     (F : Z → ℝ) (hF : MemLp F 2 ν) : (lpNorm F 2 ν)^2 = ∫ z, (F z)^2 ∂ν := by
   rw [← toReal_eLpNorm, ← Lp.norm_toLp F hF]
   exact real_L2_norm_sq hF
@@ -132,24 +132,30 @@ private theorem lpNorm_two_le_mul_of_squares {Z : Type*} [MeasurableSpace Z] {ν
   rw [mul_pow, Real.sq_sqrt hC, lpNorm_two_sq_eq F hF, lpNorm_two_sq_eq u hu]
   exact h
 
-private theorem rectangle_continuous_memLp_two (Lx Ly : ℝ) (F : ℝ × ℝ → ℝ) (cF : Continuous F) :
+theorem rectangle_continuous_memLp_two (Lx Ly : ℝ) (F : ℝ × ℝ → ℝ) (cF : Continuous F) :
     MemLp F 2 (rectangleMeasure Lx Ly) :=
   (memLp_two_iff_integrable_sq cF.aestronglyMeasurable).2
     (continuous_rect_integrable Lx Ly (fun x y => (F (x,y))^2) (cF.pow 2))
 
-/-- The nonlocal horizontal remainder is a bounded linear estimate in the
-physical L² norm, with a bound independent of the perturbation. -/
-theorem tangent_horizontal_remainder_norm_torus (A B D k kx : ℝ × ℝ → ℝ)
+/-- The nonlocal horizontal remainder in the physical L² norm, with an
+explicit constant determined by any supplied coefficient bounds. -/
+theorem tangent_horizontal_remainder_norm_torus_of_bounds
+    (A B D k kx u : ℝ × ℝ → ℝ) (A₀ B₀ D₀ K₀ K₁ : ℝ)
     (cA : Continuous A) (cB : Continuous B) (cD : Continuous D)
-    (ck : Continuous k) (ckx : Continuous kx) :
-    ∃ K : ℝ, 0 ≤ K ∧ ∀ u : ℝ × ℝ → ℝ, Continuous u →
-      let ℓ := fun x => ∫ s in (0 : ℝ)..1, k (x,s) * u (x,s)
-      let ℓx := fun x => ∫ s in (0 : ℝ)..1, kx (x,s) * u (x,s)
-      let R := fun z : ℝ × ℝ => A z * u z - B z * ℓ z.1 - D z * ℓx z.1
-      lpNorm R 2 (rectangleMeasure 1 1) ≤ K * lpNorm u 2 (rectangleMeasure 1 1) := by
-  obtain ⟨C,hC,h⟩ := tangent_horizontal_remainder_sq_torus A B D k kx cA cB cD ck ckx
-  refine ⟨Real.sqrt C, Real.sqrt_nonneg _, ?_⟩
-  intro u cu ℓ ℓx R
+    (ck : Continuous k) (ckx : Continuous kx) (cu : Continuous u)
+    (hA : ∀ z ∈ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1, |A z| ≤ A₀)
+    (hB : ∀ z ∈ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1, |B z| ≤ B₀)
+    (hD : ∀ z ∈ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1, |D z| ≤ D₀)
+    (hk : ∀ z ∈ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1, |k z| ≤ K₀)
+    (hkx : ∀ z ∈ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1, |kx z| ≤ K₁) :
+    let ℓ := fun x => ∫ s in (0 : ℝ)..1, k (x,s) * u (x,s)
+    let ℓx := fun x => ∫ s in (0 : ℝ)..1, kx (x,s) * u (x,s)
+    let R := fun z : ℝ × ℝ => A z * u z - B z * ℓ z.1 - D z * ℓx z.1
+    lpNorm R 2 (rectangleMeasure 1 1) ≤
+      Real.sqrt (3 * (A₀^2 + B₀^2 * K₀^2 + D₀^2 * K₁^2)) * lpNorm u 2 (rectangleMeasure 1 1) := by
+  intro ℓ ℓx R
+  let C := 3 * (A₀^2 + B₀^2 * K₀^2 + D₀^2 * K₁^2)
+  have hC : 0 ≤ C := by dsimp [C]; positivity
   have intc (F : ℝ × ℝ → ℝ) (cF : Continuous F) :
       Continuous (fun x => ∫ y in (0 : ℝ)..1, F (x,y)) := by
     simp_rw [intervalIntegral.integral_of_le zero_le_one, ← integral_Icc_eq_integral_Ioc]
@@ -163,7 +169,34 @@ theorem tangent_horizontal_remainder_norm_torus (A B D k kx : ℝ × ℝ → ℝ
     (rectangle_continuous_memLp_two 1 1 u cu) C hC ?_
   rw [← tangent_unit_fibreIntegral_eq (fun z => (R z)^2) (cR.pow 2),
     ← tangent_unit_fibreIntegral_eq (fun z => (u z)^2) (cu.pow 2)]
-  exact h u cu
+  exact tangent_horizontal_remainder_sq_torus_of_bounds A B D k kx u A₀ B₀ D₀ K₀ K₁
+    cA cB cD ck ckx cu hA hB hD hk hkx
+
+/-- The nonlocal horizontal remainder is a bounded linear estimate in the
+physical L² norm, with a bound independent of the perturbation. -/
+theorem tangent_horizontal_remainder_norm_torus (A B D k kx : ℝ × ℝ → ℝ)
+    (cA : Continuous A) (cB : Continuous B) (cD : Continuous D)
+    (ck : Continuous k) (ckx : Continuous kx) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ u : ℝ × ℝ → ℝ, Continuous u →
+      let ℓ := fun x => ∫ s in (0 : ℝ)..1, k (x,s) * u (x,s)
+      let ℓx := fun x => ∫ s in (0 : ℝ)..1, kx (x,s) * u (x,s)
+      let R := fun z : ℝ × ℝ => A z * u z - B z * ℓ z.1 - D z * ℓx z.1
+      lpNorm R 2 (rectangleMeasure 1 1) ≤ K * lpNorm u 2 (rectangleMeasure 1 1) := by
+  let R := Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1
+  have hc : IsCompact R := isCompact_Icc.prod isCompact_Icc
+  obtain ⟨A₀,hA⟩ := hc.exists_bound_of_continuousOn cA.continuousOn
+  obtain ⟨B₀,hB⟩ := hc.exists_bound_of_continuousOn cB.continuousOn
+  obtain ⟨D₀,hD⟩ := hc.exists_bound_of_continuousOn cD.continuousOn
+  obtain ⟨K₀,hk⟩ := hc.exists_bound_of_continuousOn ck.continuousOn
+  obtain ⟨K₁,hkx⟩ := hc.exists_bound_of_continuousOn ckx.continuousOn
+  refine ⟨Real.sqrt (3 * (A₀^2 + B₀^2 * K₀^2 + D₀^2 * K₁^2)), Real.sqrt_nonneg _, fun u cu => ?_⟩
+  exact tangent_horizontal_remainder_norm_torus_of_bounds A B D k kx u A₀ B₀ D₀ K₀ K₁
+    cA cB cD ck ckx cu
+    (fun z hz => by simpa only [Real.norm_eq_abs] using hA z hz)
+    (fun z hz => by simpa only [Real.norm_eq_abs] using hB z hz)
+    (fun z hz => by simpa only [Real.norm_eq_abs] using hD z hz)
+    (fun z hz => by simpa only [Real.norm_eq_abs] using hk z hz)
+    (fun z hz => by simpa only [Real.norm_eq_abs] using hkx z hz)
 
 /-- The local lower-order factor current obeys the corresponding physical
 L² bound on every finite rectangle. -/
@@ -179,5 +212,69 @@ theorem tangent_vertical_remainder_norm_rectangle (Lx Ly : ℝ) (E b : ℝ × �
   have cR : Continuous R := (((smooth_partialY E hE).continuous.div_const 2).sub cb).mul cu
   exact lpNorm_two_le_mul_of_squares R u (rectangle_continuous_memLp_two Lx Ly R cR)
     (rectangle_continuous_memLp_two Lx Ly u cu) C hC (h u cu)
+
+/-- The uniform norm bound for multiplication by a coefficient bounded on
+the physical rectangle. -/
+theorem tangent_multiplier_norm_rectangle_le (Lx Ly : ℝ) (A u : ℝ × ℝ → ℝ) (B : ℝ)
+    (cA : Continuous A) (cu : Continuous u) (hB₀ : 0 ≤ B)
+    (hB : ∀ z ∈ Icc 0 Lx ×ˢ Icc 0 Ly, |A z| ≤ B) :
+    lpNorm (fun z => A z * u z) 2 (rectangleMeasure Lx Ly) ≤ B * lpNorm u 2 (rectangleMeasure Lx Ly) := by
+  let R := fun z => A z * u z
+  have cR : Continuous R := cA.mul cu
+  have h := lpNorm_two_le_mul_of_squares R u
+    (rectangle_continuous_memLp_two Lx Ly R cR) (rectangle_continuous_memLp_two Lx Ly u cu)
+    (B^2) (sq_nonneg _)
+  rw [Real.sqrt_sq hB₀] at h
+  apply h
+  have i₁ : Integrable (fun z => (R z)^2) (rectangleMeasure Lx Ly) :=
+    continuous_rect_integrable Lx Ly (fun x y => (R (x,y))^2) (cR.pow 2)
+  have i₂ : Integrable (fun z => (u z)^2) (rectangleMeasure Lx Ly) :=
+    continuous_rect_integrable Lx Ly (fun x y => (u (x,y))^2) (cu.pow 2)
+  rw [← integral_const_mul]
+  refine integral_mono_ae i₁ (i₂.const_mul (B^2)) ?_
+  filter_upwards [rectangleMeasure_ae_mem Lx Ly] with z hz
+  change (A z * u z)^2 ≤ B^2 * (u z)^2
+  rw [mul_pow, ← sq_abs (A z)]
+  exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (abs_nonneg _) (hB z hz) 2) (sq_nonneg _)
+
+/-- The horizontal principal current is controlled by the two derivative
+norms with constants uniform over bounded families of coefficients. -/
+theorem tangent_horizontal_principal_norm_torus_le (c C p k ux uy : ℝ × ℝ → ℝ)
+    (L M N K : ℝ)
+    (cc : Continuous c) (cC : Continuous C) (cp : Continuous p) (ck : Continuous k)
+    (cx : Continuous ux) (cy : Continuous uy) (hN₀ : 0 ≤ N)
+    (hL : ∀ z ∈ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1, |c z / 2| ≤ L)
+    (hM : ∀ z ∈ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1, |c z * p z / 2| ≤ M)
+    (hN : ∀ z ∈ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1, |C z| ≤ N)
+    (hK : ∀ z ∈ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1, |k z| ≤ K) :
+    let X := fun z : ℝ × ℝ =>
+      c z / 2 * (ux z - p z * marginal 1 (fun w => k w * ux w) z.1) + C z * uy z
+    lpNorm X 2 (rectangleMeasure 1 1) ≤
+      Real.sqrt (3 * (L^2 + M^2 * K^2)) * lpNorm ux 2 (rectangleMeasure 1 1) +
+        N * lpNorm uy 2 (rectangleMeasure 1 1) := by
+  intro X
+  let A := fun z : ℝ × ℝ =>
+    c z / 2 * ux z - c z * p z / 2 * marginal 1 (fun w => k w * ux w) z.1
+  let R := fun z : ℝ × ℝ => C z * uy z
+  have hA := tangent_horizontal_remainder_norm_torus_of_bounds
+    (fun z => c z / 2) (fun z => c z * p z / 2) (fun _ => 0) k (fun _ => 0) ux
+    L M 0 K 0 (cc.div_const 2) ((cc.mul cp).div_const 2) continuous_const ck continuous_const cx
+    hL hM (fun _ _ => by simp) hK (fun _ _ => by simp)
+  have hA' : lpNorm A 2 (rectangleMeasure 1 1) ≤
+      Real.sqrt (3 * (L^2 + M^2 * K^2)) * lpNorm ux 2 (rectangleMeasure 1 1) := by
+    simpa only [A, marginal, intervalIntegral.integral_of_le zero_le_one, integral_Icc_eq_integral_Ioc,
+      zero_pow (by decide : (2 : ℕ) ≠ 0), mul_zero, zero_mul, sub_zero, add_zero] using hA
+  have cA : Continuous A := ((cc.div_const 2).mul cx).sub
+    (((cc.mul cp).div_const 2).mul ((continuous_parametric_integral_of_continuous
+      (μ := volume) (f := fun x y => k (x,y) * ux (x,y)) (ck.mul cx) isCompact_Icc).comp continuous_fst))
+  have hXR : X = A + R := by
+    funext z
+    change c z / 2 * (ux z - p z * marginal 1 (fun w => k w * ux w) z.1) + C z * uy z =
+      A z + R z
+    dsimp only [A, R]
+    ring
+  rw [hXR]
+  exact (lpNorm_add_le (g := R) (rectangle_continuous_memLp_two 1 1 A cA) (by norm_num)).trans
+    (add_le_add hA' (tangent_multiplier_norm_rectangle_le 1 1 C uy N cC cy hN₀ hN))
 
 end DufetelleMath.MathematicalFinance

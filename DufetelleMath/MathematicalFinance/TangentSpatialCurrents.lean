@@ -240,6 +240,42 @@ private theorem continuous_unit_fibreIntegral (F : ℝ × ℝ → ℝ) (cF : Con
   simp_rw [intervalIntegral.integral_of_le zero_le_one, ← integral_Icc_eq_integral_Ioc]
   exact h
 
+/-- The horizontal remainder bound with prescribed coefficient bounds.
+Keeping the bounds explicit allows the same constant on every time slice. -/
+theorem tangent_horizontal_remainder_sq_torus_of_bounds
+    (A B D k kx u : ℝ × ℝ → ℝ) (A₀ B₀ D₀ K₀ K₁ : ℝ)
+    (cA : Continuous A) (cB : Continuous B) (cD : Continuous D)
+    (ck : Continuous k) (ckx : Continuous kx) (cu : Continuous u)
+    (hA : ∀ z ∈ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1, |A z| ≤ A₀)
+    (hB : ∀ z ∈ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1, |B z| ≤ B₀)
+    (hD : ∀ z ∈ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1, |D z| ≤ D₀)
+    (hk : ∀ z ∈ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1, |k z| ≤ K₀)
+    (hkx : ∀ z ∈ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1, |kx z| ≤ K₁) :
+    let ℓ := fun x => ∫ s in (0 : ℝ)..1, k (x,s) * u (x,s)
+    let ℓx := fun x => ∫ s in (0 : ℝ)..1, kx (x,s) * u (x,s)
+    (∫ x in (0 : ℝ)..1, ∫ y in (0 : ℝ)..1,
+      (A (x,y) * u (x,y) - B (x,y) * ℓ x - D (x,y) * ℓx x)^2) ≤
+      3 * (A₀^2 + B₀^2 * K₀^2 + D₀^2 * K₁^2) *
+        ∫ x in (0 : ℝ)..1, ∫ y in (0 : ℝ)..1, (u (x,y))^2 := by
+  intro ℓ ℓx
+  have cℓ : Continuous ℓ := continuous_unit_fibreIntegral (fun w => k w * u w) (ck.mul cu)
+  have cℓx : Continuous ℓx := continuous_unit_fibreIntegral (fun w => kx w * u w) (ckx.mul cu)
+  have cF : Continuous (fun w : ℝ × ℝ => (A w * u w - B w * ℓ w.1 - D w * ℓx w.1)^2) :=
+    (((cA.mul cu).sub (cB.mul (cℓ.comp continuous_fst))).sub (cD.mul (cℓx.comp continuous_fst))).pow 2
+  rw [← intervalIntegral.integral_const_mul]
+  refine intervalIntegral.integral_mono_on zero_le_one ((continuous_unit_fibreIntegral _ cF).intervalIntegrable _ _)
+    ((continuous_const.mul (continuous_unit_fibreIntegral _ (cu.pow 2))).intervalIntegrable _ _) ?_
+  intro x hx
+  have cp : Continuous (fun y : ℝ => (x,y)) := continuous_const.prodMk continuous_id
+  exact tangent_horizontal_remainder_sq_integral (fun y => A (x,y)) (fun y => B (x,y))
+    (fun y => D (x,y)) (fun y => k (x,y)) (fun y => kx (x,y)) (fun y => u (x,y)) A₀ B₀ D₀ K₀ K₁
+    (cA.comp cp) (cB.comp cp) (cD.comp cp) (ck.comp cp) (ckx.comp cp) (cu.comp cp)
+    (fun y hy => hA (x,y) ⟨hx,hy⟩)
+    (fun y hy => hB (x,y) ⟨hx,hy⟩)
+    (fun y hy => hD (x,y) ⟨hx,hy⟩)
+    (fun y hy => hk (x,y) ⟨hx,hy⟩)
+    (fun y hy => hkx (x,y) ⟨hx,hy⟩)
+
 /-- The lower-order horizontal current has a square-integral bound on the
 whole unit torus with a constant depending only on the coefficients. -/
 theorem tangent_horizontal_remainder_sq_torus
@@ -259,26 +295,15 @@ theorem tangent_horizontal_remainder_sq_torus
   obtain ⟨D₀,hD⟩ := hR.exists_bound_of_continuousOn cD.continuousOn
   obtain ⟨K₀,hk⟩ := hR.exists_bound_of_continuousOn ck.continuousOn
   obtain ⟨K₁,hkx⟩ := hR.exists_bound_of_continuousOn ckx.continuousOn
-  let C := 3 * (A₀^2 + B₀^2 * K₀^2 + D₀^2 * K₁^2)
-  refine ⟨C, by dsimp [C]; positivity, ?_⟩
-  intro u cu ℓ ℓx
-  have cℓ : Continuous ℓ := continuous_unit_fibreIntegral (fun w => k w * u w) (ck.mul cu)
-  have cℓx : Continuous ℓx := continuous_unit_fibreIntegral (fun w => kx w * u w) (ckx.mul cu)
-  have cF : Continuous (fun w : ℝ × ℝ => (A w * u w - B w * ℓ w.1 - D w * ℓx w.1)^2) :=
-    (((cA.mul cu).sub (cB.mul (cℓ.comp continuous_fst))).sub (cD.mul (cℓx.comp continuous_fst))).pow 2
-  rw [← intervalIntegral.integral_const_mul]
-  refine intervalIntegral.integral_mono_on zero_le_one ((continuous_unit_fibreIntegral _ cF).intervalIntegrable _ _)
-    ((continuous_const.mul (continuous_unit_fibreIntegral _ (cu.pow 2))).intervalIntegrable _ _) ?_
-  intro x hx
-  have cp : Continuous (fun y : ℝ => (x,y)) := continuous_const.prodMk continuous_id
-  exact tangent_horizontal_remainder_sq_integral (fun y => A (x,y)) (fun y => B (x,y))
-    (fun y => D (x,y)) (fun y => k (x,y)) (fun y => kx (x,y)) (fun y => u (x,y)) A₀ B₀ D₀ K₀ K₁
-    (cA.comp cp) (cB.comp cp) (cD.comp cp) (ck.comp cp) (ckx.comp cp) (cu.comp cp)
-    (fun y hy => by simpa only [Real.norm_eq_abs] using hA (x,y) ⟨hx,hy⟩)
-    (fun y hy => by simpa only [Real.norm_eq_abs] using hB (x,y) ⟨hx,hy⟩)
-    (fun y hy => by simpa only [Real.norm_eq_abs] using hD (x,y) ⟨hx,hy⟩)
-    (fun y hy => by simpa only [Real.norm_eq_abs] using hk (x,y) ⟨hx,hy⟩)
-    (fun y hy => by simpa only [Real.norm_eq_abs] using hkx (x,y) ⟨hx,hy⟩)
+  refine ⟨3 * (A₀^2 + B₀^2 * K₀^2 + D₀^2 * K₁^2), by positivity, ?_⟩
+  intro u cu
+  exact tangent_horizontal_remainder_sq_torus_of_bounds A B D k kx u A₀ B₀ D₀ K₀ K₁
+    cA cB cD ck ckx cu
+    (fun z hz => by simpa only [Real.norm_eq_abs] using hA z hz)
+    (fun z hz => by simpa only [Real.norm_eq_abs] using hB z hz)
+    (fun z hz => by simpa only [Real.norm_eq_abs] using hD z hz)
+    (fun z hz => by simpa only [Real.norm_eq_abs] using hk z hz)
+    (fun z hz => by simpa only [Real.norm_eq_abs] using hkx z hz)
 
 end DufetelleMath.MathematicalFinance
 
