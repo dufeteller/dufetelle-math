@@ -413,6 +413,24 @@ démontre que toute paire de modèles ayant les mêmes marginales
 donne le même prix et que le diamètre du contrôle vaut exactement
 zéro. L’audit de 341 déclarations retrouve les mêmes axiomes.
 
+## Demande d’un put intercalaire au §58
+
+Avant la réponse, le [programme de différence](../Examples/ArchivedSPXAcquisition/Common.lean)
+calcule le signal en unités de nominal avec le facteur `Dᵢ Fᵢ / 4400`
+pour un put sur le sous-jacent normalisé. Les deux lois ont chacune leur
+bloc marginal. Un certificat dual accepté borne tous les écarts entre
+lois compatibles avec la largeur promise. Un couple de martingales
+admissibles donne la borne intérieure. Des bornes sur tous les
+concurrents certifient le regret de la demande choisie.
+
+Après la réponse, le [programme augmenté](../Examples/ArchivedSPXAcquisition/Reply.lean)
+impose la bande brute observée, divisée par `Dᵢ Fᵢ`, à l’espérance sous
+la même loi de marché. Deux certificats signés et leurs témoins bornent
+le diamètre de l’ensemble des prix admissibles. Les 66 déclarations
+de ces deux modules compilent et leur audit retrouve uniquement
+`propext`, `Classical.choice` et `Quot.sound`. Le classement des six
+relevés et le rejeu de leurs réponses restent à certifier dans Lean.
+
 ## Vérification du contre-exemple du 25 août 2023
 
 Pour le relevé SPX du 25 août 2023 à 15 h 45, Lean accepte les huit

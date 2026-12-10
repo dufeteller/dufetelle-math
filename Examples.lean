@@ -96,6 +96,7 @@ import Examples.ArchivedSPXSignalDiameters.Control.February0939
 import Examples.ArchivedSPXSignalDiameters.Control.September1030
 import Examples.ArchivedSPXSignalDiameters.Control.September1330
 import Examples.ArchivedSPXSignalDiameters.Control.September1530
+import Examples.ArchivedSPXAcquisition.Reply
 import Examples.ArchivedSPXDual.February0939
 import Examples.ArchivedSPXDual.September1030
 import Examples.ArchivedSPXDual.September1330
