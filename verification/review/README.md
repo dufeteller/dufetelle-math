@@ -14,10 +14,10 @@ commands, generated lemmas, structure projections and local proof steps.
 Each row matches a written declaration to its compiled Lean name and owning
 module. Module hints and catalogue assignments are provisional.
 
-The current inventory contains 8,647 named propositions in 2,423 modules.
-Of the 8,614 reference propositions, 56 are reviewed, including 18 traced
-through private replacements. There are 89 reviewed rows in the current
-inventory and 28 historical public proofs now use canonical theorems.
+The current inventory contains 8,652 named propositions in 2,424 modules.
+Of the 8,614 reference propositions, 60 are reviewed, including 18 traced
+through private replacements. There are 98 reviewed rows in the current
+inventory and 32 historical public proofs now use canonical theorems.
 The review script checks that each baseline key remains present or has a
 recorded replacement in the ledger.
 
@@ -197,6 +197,38 @@ lake build +LSV.DriftCorrectedProductAlgebra +DufetelleMath.Analysis +DufetelleM
 python3 scripts/check_independent_client.py --proof verification/review/DriftProductClient.lean
 ```
 
-The next starting point is [progressive primitives and regular versions](../../LSV/LocalizedEnergyPrimitive.lean).
-Their time-integral properties and the construction of a regular version
-can be reviewed independently of the martingale stopping argument.
+## Regular versions and energy primitives
+
+The [energy primitive](../../LSV/LocalizedEnergyPrimitive.lean) is the time
+primitive of the squared process. Progressivity gives adaptation. Pathwise
+integrability of the square gives continuity and nonnegativity gives
+monotonicity. The generic monotonicity lemma works for a pathwise
+almost-everywhere nonnegative integrand.
+
+The [regular version of a signed time primitive](../../LSV/RegularProgressivePrimitive.lean)
+and the regular energy version both replace the exceptional paths. The
+canonical path repair theorem accepts an arbitrary path property and any
+deterministic fallback satisfying that property. Relative completion
+makes the common full-measure set measurable in each past sigma-algebra.
+The energy stopping argument uses the increasing case. The Heston
+Brownian reconstruction uses the continuous signed primitive.
+
+| Module | After drift compensation | After regular versions |
+| --- | ---: | ---: |
+| `LSV.LocalizedEnergyPrimitive` | 1 / 522 / 451 | 2 / 525 / 451 |
+| `LSV.RegularProgressivePrimitive` | 2 / 778 / 698 | 3 / 779 / 698 |
+| `DufetelleMath.Probability` | 8 / 41 / 0 | 9 / 42 / 0 |
+| `DufetelleMath.Probability.RegularProcessVersion` | — | 2 / 4 / 0 |
+
+The compiled graph accepted 4,891 internal edges. Six historical public
+declarations, including the generated primitive congruence lemma, retained
+their signatures and axioms. The independent client proves an everywhere
+lower bound using the constant-one fallback.
+
+```sh
+lake build +LSV.RegularProgressivePrimitive +LSV.LocalizedEnergyPrimitive +DufetelleMath.Probability
+python3 scripts/check_independent_client.py --proof verification/review/RegularVersionClient.lean
+```
+
+The next starting point is the pending order and norm results for
+[weighted convolution](../../LSV/ScalarMeasureMollification.lean).

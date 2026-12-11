@@ -6,5 +6,6 @@ import DufetelleMath.Probability.BrownianFiltrationCompletion
 import DufetelleMath.Probability.MartingalePastIncrement
 import DufetelleMath.Probability.ProgressiveTimeIntegral
 import DufetelleMath.Probability.ProgressivePrimitiveProduct
+import DufetelleMath.Probability.RegularProcessVersion
 
 /-! Probability laws, couplings, martingales and continuous paths. -/
