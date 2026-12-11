@@ -1,11 +1,11 @@
 import Foundations.Analysis.TimePrimitiveLp
 import Foundations.Analysis.LpOperatorFamily
 import Foundations.Analysis.LinearContinuation
-import Mathlib.Topology.ContinuousMap.Bounded.Normed
+import Mathlib.Topology.ContinuousMap.Compact
 
 /-! Time-dependent linear forms acting on a common zero-trace Bochner graph. -/
 
-open MeasureTheory
+open MeasureTheory Set
 open scoped NNReal
 
 namespace DufetelleMath.Analysis
@@ -73,6 +73,12 @@ theorem lipschitz_timeEnergyOperatorPath (J : H →L[ℝ] V) (a : ℝ) :
     rw [NNReal.coe_one, one_mul, dist_eq_norm (timeEnergyOperatorPath (μ := μ) J a A)]
     exact (norm_timeEnergyOperatorPath_sub_le (μ := μ) J a A B).trans bound)
 
+/-- The time-energy operator is continuous in the uniform norm of the
+spatial form path. -/
+theorem continuous_timeEnergyOperatorPath (J : H →L[ℝ] V) (a : ℝ) :
+    Continuous (timeEnergyOperatorPath (μ := μ) J a) :=
+  (lipschitz_timeEnergyOperatorPath (μ := μ) J a).continuous
+
 /-- The time-dependent construction specializes to the fixed-form operator
 for a constant spatial form. -/
 theorem timeEnergyOperatorPath_const (J : H →L[ℝ] V) (a : ℝ) (A : H →L[ℝ] V) :
@@ -88,6 +94,51 @@ theorem timeEnergyOperatorPath_const (J : H →L[ℝ] V) (a : ℝ) (A : H →L[�
       (ae_of_all _ fun _ => hB)).comp P + Q).comp I = ((A.compLpL 2 μ).comp P + Q).comp I
   rw [lpOperatorFamily_const A ‖B‖₊ hB]
 
+/-- The continuous retraction onto a nonempty closed time interval. -/
+def clampTimeInterval {T : ℝ} (hT : 0 ≤ T) : C(ℝ, ↥(Icc 0 T)) := by
+  let clamp (t : ℝ) := max 0 (min t T)
+  have continuousClamp : Continuous clamp := continuous_const.max (continuous_id.min continuous_const)
+  have inside (t : ℝ) : clamp t ∈ Icc 0 T := ⟨le_max_left _ _, max_le hT (min_le_right _ _)⟩
+  exact ⟨fun t => ⟨clamp t,inside t⟩, continuousClamp.subtype_mk _⟩
+
+@[simp]
+theorem clampTimeInterval_apply_of_mem {T t : ℝ} (hT : 0 ≤ T) (ht : t ∈ Icc 0 T) :
+    clampTimeInterval hT t = ⟨t, ht⟩ := by
+  apply Subtype.ext
+  change max 0 (min t T) = t
+  rw [min_eq_left ht.2, max_eq_right ht.1]
+
+/-- Clamping extends a jointly continuous family on a compact time interval
+to bounded continuous operator paths on the real line. -/
+noncomputable def compactTimeOperatorPath {P : Type*} [TopologicalSpace P] {T : ℝ}
+    (hT : 0 ≤ T) (A : C(P × ↥(Icc 0 T), H →L[ℝ] V)) (p : P) :
+    BoundedContinuousFunction ℝ (H →L[ℝ] V) :=
+  ((ContinuousMap.linearIsometryBoundedOfCompact (↥(Icc 0 T)) (H →L[ℝ] V) ℝ) (A.curry p)).compContinuous
+    (clampTimeInterval hT)
+
+/-- Joint continuity gives continuous dependence in the uniform norm of the
+extended time paths. -/
+theorem continuous_compactTimeOperatorPath {P : Type*} [TopologicalSpace P] {T : ℝ}
+    (hT : 0 ≤ T) (A : C(P × ↥(Icc 0 T), H →L[ℝ] V)) : Continuous (compactTimeOperatorPath hT A) :=
+  (BoundedContinuousFunction.compContinuousCLM (H →L[ℝ] V) ℝ (clampTimeInterval hT)).continuous.comp
+    ((ContinuousMap.linearIsometryBoundedOfCompact (↥(Icc 0 T)) (H →L[ℝ] V) ℝ).continuous.comp A.curry.continuous)
+
+@[simp]
+theorem compactTimeOperatorPath_apply {P : Type*} [TopologicalSpace P] {T : ℝ}
+    (hT : 0 ≤ T) (A : C(P × ↥(Icc 0 T), H →L[ℝ] V)) (p : P) (t : ℝ) :
+    compactTimeOperatorPath hT A p t = A (p, clampTimeInterval hT t) := rfl
+
+/-- The time-dependent energy operator is represented by applying the
+spatial form to the value coordinate and adding the derivative coordinate. -/
+theorem timeEnergyOperatorPath_coe (J : H →L[ℝ] V) (a : ℝ)
+    (A : BoundedContinuousFunction ℝ (H →L[ℝ] V)) (u : zeroTraceTimeGraph (μ := μ) J a) :
+    timeEnergyOperatorPath J a A u =ᵐ[μ] fun t => A t (u.val.1 t) + u.val.2 t := by
+  let M : Lp H 2 μ →L[ℝ] Lp V 2 μ := lpOperatorFamily A A.continuous.aestronglyMeasurable ‖A‖₊
+    (ae_of_all _ A.norm_coe_le_norm)
+  change ((M u.val.1 + u.val.2 : Lp V 2 μ) : ℝ → V) =ᵐ[μ] _
+  have e : M u.val.1 =ᵐ[μ] fun t => A t (u.val.1 t) := lpOperatorFamily_coe _ _ _ _ _
+  exact (Lp.coeFn_add _ _).trans (e.add (Filter.EventuallyEq.rfl))
+
 /-- The method of continuity on a preconnected parameter space, with the
 constant form as the initial point of the path. -/
 theorem timeEnergyOperatorPath_isInvertible_of_uniform_bound {P : Type*}
@@ -100,7 +151,7 @@ theorem timeEnergyOperatorPath_isInvertible_of_uniform_bound {P : Type*}
     (timeEnergyOperatorPath (μ := μ) J a (A p)).IsInvertible := by
   let _ : CompleteSpace (zeroTraceTimeGraph (μ := μ) J a) := completeSpace_zeroTraceTimeGraph J a
   let B := timeEnergyOperatorPath (μ := μ) J a ∘ A
-  have cB : Continuous B := (lipschitz_timeEnergyOperatorPath (μ := μ) J a).continuous.comp hA
+  have cB : Continuous B := (continuous_timeEnergyOperatorPath (μ := μ) J a).comp hA
   have hB : (B p₀).IsInvertible := by
     change (timeEnergyOperatorPath (μ := μ) J a (A p₀)).IsInvertible
     rw [hstart, timeEnergyOperatorPath_const]

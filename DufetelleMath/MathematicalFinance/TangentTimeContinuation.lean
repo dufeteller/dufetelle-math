@@ -1,0 +1,245 @@
+import DufetelleMath.MathematicalFinance.TangentCoefficientOperators
+import DufetelleMath.MathematicalFinance.TangentCoefficientContinuity
+import Foundations.Analysis.TimeEnergyOperator
+
+/-! The physical tangent forms on the common zero-trace time-energy graph. -/
+
+open LSV MeasureTheory Set
+open scoped NNReal ContDiff
+
+namespace DufetelleMath.MathematicalFinance
+
+noncomputable section
+
+set_option maxHeartbeats 350000
+
+private abbrev Sobolev := periodicSobolevH1 1 1
+private abbrev Dual := Sobolev →L[ℝ] ℝ
+private abbrev SpatialForm := Sobolev →L[ℝ] Dual
+private abbrev UnitTimeMeasure (T : ℝ) := volume.restrict (Ioc 0 T)
+private abbrev UnitMass : SpatialForm := periodicSobolevMass 1 1
+private abbrev UnitEnergyGraph (T : ℝ) :=
+  Analysis.zeroTraceTimeGraph (μ := UnitTimeMeasure T) (H := Sobolev) (E := Dual) UnitMass 0
+private abbrev UnitRectangle := Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1
+
+local instance timeSpatialFormNorm : NormedAddCommGroup SpatialForm :=
+  @ContinuousLinearMap.toNormedAddCommGroup ℝ ℝ Sobolev (Sobolev →L[ℝ] ℝ)
+    inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance (RingHom.id ℝ) inferInstance
+
+section Parameterized
+
+variable {P : Type*} [TopologicalSpace P] {T : ℝ}
+    (d : P × ↥(Icc 0 T) → TorusLSVData)
+    (hc : Continuous (fun w : (P × ↥(Icc 0 T)) × ↥UnitRectangle =>
+      tangentCurrentCoefficientVector (d w.1) w.2.val))
+
+private def cylinderSpatialForm : C(P × ↥(Icc 0 T), SpatialForm) :=
+  ⟨fun p => tangentSpatialOperatorFromCoefficients (tangentCoefficientPath d hc p),
+    continuous_tangentSpatialOperatorPath d hc⟩
+
+/-- The spatial form along a parameterized time path. Outside the physical
+time interval, extend the endpoint forms constantly. -/
+def tangentSpatialTimePath (hT : 0 ≤ T) (p : P) : BoundedContinuousFunction ℝ SpatialForm :=
+  Analysis.compactTimeOperatorPath (H := Sobolev) (V := Dual) hT (cylinderSpatialForm d hc) p
+
+/-- The time paths vary continuously in the uniform operator norm. -/
+theorem continuous_tangentSpatialTimePath (hT : 0 ≤ T) : Continuous (tangentSpatialTimePath d hc hT) := by
+  have h := Analysis.continuous_compactTimeOperatorPath (H := Sobolev) (V := Dual) hT (cylinderSpatialForm d hc)
+  exact h
+
+/-- On the smooth core the extended form is the negative physical generator
+at the clamped time. This gives the original generator on the physical interval. -/
+theorem tangentSpatialTimePath_on_smooth_clamped (hT : 0 ≤ T)
+    (hx : ∀ a, (d a).Lx = 1) (hy : ∀ a, (d a).Ly = 1)
+    (p : P) (t : ℝ) (u v : ℝ × ℝ → ℝ) (su : ContDiff ℝ ∞ u) (sv : ContDiff ℝ ∞ v)
+    (pu : PeriodicXY u 1 1) (pv : PeriodicXY v 1 1) :
+    let ref := d (p, Analysis.clampTimeInterval hT t)
+    tangentSpatialTimePath d hc hT p t (smoothPeriodicSobolevTest u su pu) (smoothPeriodicSobolevTest v sv pv) =
+      -(∫ z, v z * (partialX (tangentPriceCurrent ref u) z + partialY (tangentFactorCurrent ref u) z)
+        ∂rectangleMeasure 1 1) := by
+  let a := (p, Analysis.clampTimeInterval hT t)
+  rw [tangentSpatialTimePath, Analysis.compactTimeOperatorPath_apply]
+  exact tangentSpatialOperatorFromCoefficients_on_smooth _ (d a) (hx a) (hy a)
+    (tangentCoefficientPath_eq_on_rectangle d hc a) u v su sv pu pv
+
+/-- On the closed cylinder the time path realizes the generator of the
+original reference data, including at the two endpoint times. -/
+theorem tangentSpatialTimePath_on_smooth (hT : 0 ≤ T)
+    (hx : ∀ a, (d a).Lx = 1) (hy : ∀ a, (d a).Ly = 1)
+    (p : P) (t : ℝ) (ht : t ∈ Icc 0 T) (u v : ℝ × ℝ → ℝ) (su : ContDiff ℝ ∞ u) (sv : ContDiff ℝ ∞ v)
+    (pu : PeriodicXY u 1 1) (pv : PeriodicXY v 1 1) :
+    let ref := d (p, ⟨t, ht⟩)
+    tangentSpatialTimePath d hc hT p t (smoothPeriodicSobolevTest u su pu) (smoothPeriodicSobolevTest v sv pv) =
+      -(∫ z, v z * (partialX (tangentPriceCurrent ref u) z + partialY (tangentFactorCurrent ref u) z)
+        ∂rectangleMeasure 1 1) := by
+  simpa only [Analysis.clampTimeInterval_apply_of_mem hT ht] using
+    tangentSpatialTimePath_on_smooth_clamped d hc hT hx hy p t u v su sv pu pv
+
+private theorem spatialForm_eq_of_eq_smooth (A B : SpatialForm)
+    (h : ∀ u v su sv pu pv,
+      A (smoothPeriodicSobolevTest u su pu) (smoothPeriodicSobolevTest v sv pv) =
+      B (smoothPeriodicSobolevTest u su pu) (smoothPeriodicSobolevTest v sv pv)) : A = B := by
+  let j := smoothPeriodicSobolevLinearJet 1 1
+  have dense : DenseRange j := denseRange_smoothPeriodicSobolevLinearJet 1 1
+  apply ContinuousLinearMap.ext
+  have eq : (fun u : Sobolev => A u) = fun u => B u := by
+    apply dense.equalizer A.continuous B.continuous
+    funext u
+    change A (j u) = B (j u)
+    apply ContinuousLinearMap.ext
+    have testEq : (fun v : Sobolev => A (j u) v) = fun v => B (j u) v := by
+      apply dense.equalizer (A (j u)).continuous (B (j u)).continuous
+      funext v
+      exact h u.val v.val u.prop.1 v.prop.1 u.prop.2 v.prop.2
+    exact congrFun testEq
+  exact congrFun eq
+
+/-- If the data are the continuation reference at every time, the bounded
+path equals the constant anchor form on the whole Sobolev space. -/
+theorem tangentSpatialTimePath_eq_anchor (hT : 0 ≤ T)
+    (hx : ∀ a, (d a).Lx = 1) (hy : ∀ a, (d a).Ly = 1)
+    {p₀ : P} (hstart : ∀ t, d (p₀, t) = tangentContinuationAnchorData) :
+    tangentSpatialTimePath d hc hT p₀ = BoundedContinuousFunction.const ℝ tangentContinuationAnchorForm := by
+  apply BoundedContinuousFunction.ext
+  intro t
+  apply spatialForm_eq_of_eq_smooth
+  intro u v su sv pu pv
+  rw [BoundedContinuousFunction.const_apply, tangentContinuationAnchorForm_on_smooth]
+  simpa only [hstart] using tangentSpatialTimePath_on_smooth_clamped d hc hT hx hy p₀ t u v su sv pu pv
+
+private def unitTimeEnergyOperator {T : ℝ} (A : BoundedContinuousFunction ℝ SpatialForm) :=
+  Analysis.timeEnergyOperatorPath (H := Sobolev) (V := Dual) (μ := UnitTimeMeasure T) UnitMass 0 A
+
+/-- The physical forms act on the same zero-trace graph for every parameter. -/
+def tangentParabolicFamily (hT : 0 ≤ T) (p : P) :
+    UnitEnergyGraph T →L[ℝ] Lp Dual 2 (UnitTimeMeasure T) :=
+  unitTimeEnergyOperator (T := T) (tangentSpatialTimePath d hc hT p)
+
+/-- The parabolic operators vary continuously in operator norm. -/
+theorem continuous_tangentParabolicFamily (hT : 0 ≤ T) : Continuous (tangentParabolicFamily d hc hT) := by
+  have h := Analysis.continuous_timeEnergyOperatorPath (H := Sobolev) (V := Dual) (μ := UnitTimeMeasure T) UnitMass 0
+  have hu : Continuous (unitTimeEnergyOperator (T := T)) := h
+  exact hu.comp (continuous_tangentSpatialTimePath d hc hT)
+
+/-- Almost everywhere in time, the parabolic operator is the time derivative
+plus the spatial form evaluated at the current value coordinate. -/
+theorem tangentParabolicFamily_coe (hT : 0 ≤ T) (p : P) (u : UnitEnergyGraph T) :
+    tangentParabolicFamily d hc hT p u =ᵐ[volume.restrict (Ioc 0 T)]
+      fun t => tangentSpatialTimePath d hc hT p t (u.val.1 t) + u.val.2 t := by
+  let A : BoundedContinuousFunction ℝ SpatialForm := tangentSpatialTimePath d hc hT p
+  change unitTimeEnergyOperator (T := T) A u =ᵐ[UnitTimeMeasure T] fun t => A t (u.val.1 t) + u.val.2 t
+  have aux := @Analysis.timeEnergyOperatorPath_coe Sobolev Dual
+    (inferInstanceAs (NormedAddCommGroup Sobolev)) (inferInstanceAs (NormedSpace ℝ Sobolev))
+    (inferInstanceAs (NormedAddCommGroup Dual)) (inferInstanceAs (NormedSpace ℝ Dual))
+    (UnitTimeMeasure T) inferInstance inferInstance UnitMass 0 A
+  exact aux u
+
+/-- The reference point is the previously certified constant diffusion with
+drift, as an equality on the full time-energy graph. -/
+theorem tangentParabolicFamily_anchor (hT : 0 ≤ T)
+    (hx : ∀ a, (d a).Lx = 1) (hy : ∀ a, (d a).Ly = 1)
+    {p₀ : P} (hstart : ∀ t, d (p₀, t) = tangentContinuationAnchorData) :
+    tangentParabolicFamily d hc hT p₀ = periodicEnergyOperator tangentContinuationAnchorForm := by
+  have hpath := tangentSpatialTimePath_eq_anchor d hc hT hx hy hstart
+  have hconst := Analysis.timeEnergyOperatorPath_const (H := Sobolev) (V := Dual) (μ := UnitTimeMeasure T)
+    UnitMass 0 tangentContinuationAnchorForm
+  calc
+    _ = unitTimeEnergyOperator (T := T) (BoundedContinuousFunction.const ℝ tangentContinuationAnchorForm) :=
+      congrArg (unitTimeEnergyOperator (T := T)) hpath
+    _ = _ := hconst
+
+set_option maxHeartbeats 2000000 in
+/-- A uniform energy lower bound along a preconnected physical path suffices
+to invert every member of that path. The reference inverse is constructed
+by the periodic constant-coefficient problem. -/
+theorem tangentParabolicFamily_isInvertible_of_uniform_bound [PreconnectedSpace P] (hT : 0 ≤ T)
+    (hx : ∀ a, (d a).Lx = 1) (hy : ∀ a, (d a).Ly = 1)
+    {p₀ : P} (hstart : ∀ t, d (p₀, t) = tangentContinuationAnchorData) (C : ℝ≥0)
+    (hbound : ∀ p (u : UnitEnergyGraph T), ‖u‖ ≤ (C : ℝ) * ‖tangentParabolicFamily d hc hT p u‖) (p : P) :
+    (tangentParabolicFamily d hc hT p).IsInvertible := by
+  let X := UnitEnergyGraph T
+  let Y := Lp Dual 2 (UnitTimeMeasure T)
+  let B : P → X →L[ℝ] Y := tangentParabolicFamily d hc hT
+  have cX : CompleteSpace X := completeSpace_periodicEnergyGraph 1 1 T
+  have cY : CompleteSpace Y := inferInstanceAs (CompleteSpace (Lp (Sobolev →L[ℝ] ℝ) 2 (UnitTimeMeasure T)))
+  have hB : Continuous B := continuous_tangentParabolicFamily d hc hT
+  have he : B p₀ = periodicEnergyOperator (T := T) tangentContinuationAnchorForm :=
+    tangentParabolicFamily_anchor d hc hT hx hy hstart
+  have hAnchor := tangentContinuationAnchorOperator_isInvertible (T := T) hT
+  have h₀ : (B p₀).IsInvertible :=
+    (congrArg (fun A : X →L[ℝ] Y => A.IsInvertible) he).mpr hAnchor
+  have inv := @Analysis.isInvertible_of_uniform_bound ℝ X Y P inferInstance
+    (inferInstanceAs (NormedAddCommGroup X)) (inferInstanceAs (NormedSpace ℝ X)) cX
+    (inferInstanceAs (NormedAddCommGroup Y)) (inferInstanceAs (NormedSpace ℝ Y)) cY
+    inferInstance inferInstance B hB C hbound p₀ h₀ p
+  exact inv
+
+end Parameterized
+
+private abbrev InterpolationParameter := ↥(Icc (0 : ℝ) 1)
+
+private def interpolatedCylinder {T : ℝ} (d : ↥(Icc 0 T) → TorusLSVData)
+    (w : InterpolationParameter × ↥(Icc 0 T)) : TorusLSVData :=
+  interpolateTangentReference w.1 (d w.2)
+
+private theorem continuous_interpolatedCylinderCoefficients {T : ℝ}
+    (d : ↥(Icc 0 T) → TorusLSVData) (hy : ∀ t, (d t).Ly = 1) (hd : TangentPrimitiveContinuity d) :
+    Continuous (fun w : (InterpolationParameter × ↥(Icc 0 T)) × ↥UnitRectangle =>
+      tangentCurrentCoefficientVector (interpolatedCylinder d w.1) w.2.val) :=
+  (continuous_tangentCurrentCoefficientVector (interpolatedCylinder d) 1 (fun w => hy w.2)
+    hd.interpolate).comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+
+/-- The parabolic operators along the primitive interpolation of the V13
+reference on the unit torus. The coefficient integrals are recomputed
+after interpolation, before the operators are assembled. -/
+def interpolatedTangentParabolicFamily {T : ℝ} (hT : 0 ≤ T) (d : ↥(Icc 0 T) → TorusLSVData)
+    (hy : ∀ t, (d t).Ly = 1) (hd : TangentPrimitiveContinuity d) (θ : InterpolationParameter) :
+    UnitEnergyGraph T →L[ℝ] Lp Dual 2 (UnitTimeMeasure T) :=
+  tangentParabolicFamily (interpolatedCylinder d) (continuous_interpolatedCylinderCoefficients d hy hd) hT θ
+
+/-- The primitive interpolation gives an operator-norm continuous path on
+the entire zero-trace time-energy graph. -/
+theorem continuous_interpolatedTangentParabolicFamily {T : ℝ} (hT : 0 ≤ T) (d : ↥(Icc 0 T) → TorusLSVData)
+    (hy : ∀ t, (d t).Ly = 1) (hd : TangentPrimitiveContinuity d) :
+    Continuous (interpolatedTangentParabolicFamily hT d hy hd) :=
+  continuous_tangentParabolicFamily (interpolatedCylinder d) (continuous_interpolatedCylinderCoefficients d hy hd) hT
+
+/-- The initial endpoint of the interpolation is the exact invertible
+constant-coefficient anchor. -/
+theorem interpolatedTangentParabolicFamily_zero {T : ℝ} (hT : 0 ≤ T) (d : ↥(Icc 0 T) → TorusLSVData)
+    (hx : ∀ t, (d t).Lx = 1) (hy : ∀ t, (d t).Ly = 1) (hd : TangentPrimitiveContinuity d) :
+    interpolatedTangentParabolicFamily hT d hy hd ⟨0, left_mem_Icc.mpr zero_le_one⟩ =
+      periodicEnergyOperator tangentContinuationAnchorForm :=
+  tangentParabolicFamily_anchor (interpolatedCylinder d) (continuous_interpolatedCylinderCoefficients d hy hd) hT
+    (fun w => hx w.2) (fun w => hy w.2) (fun t => interpolateTangentReference_zero (d t) (hx t) (hy t))
+
+/-- The terminal spatial form realizes the unmodified reference on the
+smooth core at every time on the closed interval. -/
+theorem interpolatedTangentSpatialTimePath_one_on_smooth {T : ℝ} (hT : 0 ≤ T)
+    (d : ↥(Icc 0 T) → TorusLSVData) (hx : ∀ t, (d t).Lx = 1) (hy : ∀ t, (d t).Ly = 1)
+    (hd : TangentPrimitiveContinuity d) (t : ↥(Icc 0 T))
+    (u v : ℝ × ℝ → ℝ) (su : ContDiff ℝ ∞ u) (sv : ContDiff ℝ ∞ v)
+    (pu : PeriodicXY u 1 1) (pv : PeriodicXY v 1 1) :
+    tangentSpatialTimePath (interpolatedCylinder d) (continuous_interpolatedCylinderCoefficients d hy hd)
+      hT ⟨1, right_mem_Icc.mpr zero_le_one⟩ t (smoothPeriodicSobolevTest u su pu) (smoothPeriodicSobolevTest v sv pv) =
+      -(∫ z, v z * (partialX (tangentPriceCurrent (d t) u) z + partialY (tangentFactorCurrent (d t) u) z)
+        ∂rectangleMeasure 1 1) := by
+  simpa only [interpolatedCylinder, interpolateTangentReference_one] using
+    tangentSpatialTimePath_on_smooth (interpolatedCylinder d) (continuous_interpolatedCylinderCoefficients d hy hd) hT
+      (fun w => hx w.2) (fun w => hy w.2) ⟨1, right_mem_Icc.mpr zero_le_one⟩ t t.prop u v su sv pu pv
+
+/-- Energy-order continuation for the interpolated reference. The remaining
+estimate is one uniform lower bound on the same zero-trace graph. -/
+theorem interpolatedTangentParabolicFamily_isInvertible_of_uniform_bound {T : ℝ}
+    (hT : 0 ≤ T) (d : ↥(Icc 0 T) → TorusLSVData) (hx : ∀ t, (d t).Lx = 1) (hy : ∀ t, (d t).Ly = 1)
+    (hd : TangentPrimitiveContinuity d) (C : ℝ≥0)
+    (hbound : ∀ θ (u : UnitEnergyGraph T), ‖u‖ ≤ (C : ℝ) * ‖interpolatedTangentParabolicFamily hT d hy hd θ u‖)
+    (θ : InterpolationParameter) : (interpolatedTangentParabolicFamily hT d hy hd θ).IsInvertible := by
+  let _ : PreconnectedSpace InterpolationParameter := isPreconnected_iff_preconnectedSpace.mp isPreconnected_Icc
+  have hstart (t : ↥(Icc 0 T)) : interpolatedCylinder d (⟨0, left_mem_Icc.mpr zero_le_one⟩, t) =
+      tangentContinuationAnchorData := interpolateTangentReference_zero (d t) (hx t) (hy t)
+  exact tangentParabolicFamily_isInvertible_of_uniform_bound (interpolatedCylinder d)
+    (continuous_interpolatedCylinderCoefficients d hy hd) hT (fun w => hx w.2) (fun w => hy w.2) hstart C hbound θ
+
+end
+end DufetelleMath.MathematicalFinance
