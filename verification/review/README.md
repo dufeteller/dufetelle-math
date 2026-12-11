@@ -14,10 +14,10 @@ commands, generated lemmas, structure projections and local proof steps.
 Each row matches a written declaration to its compiled Lean name and owning
 module. Module hints and catalogue assignments are provisional.
 
-The current inventory contains 8,657 named propositions in 2,424 modules.
-Of the 8,614 reference propositions, 60 are reviewed, including 18 traced
-through private replacements. There are 103 reviewed rows in the current
-inventory and 35 historical public proofs now use canonical theorems.
+The current inventory contains 8,665 named propositions in 2,425 modules.
+Of the 8,614 reference propositions, 68 are reviewed, including 18 traced
+through private replacements. There are 119 reviewed rows in the current
+inventory and 43 historical public proofs now use canonical theorems.
 The review script checks that each baseline key remains present or has a
 recorded replacement in the ledger.
 
@@ -247,7 +247,37 @@ lake build +LSV.ScalarMeasureMollification +DufetelleMath.MeasureTheory
 python3 scripts/check_independent_client.py --proof verification/review/WeightedConvolutionClient.lean
 ```
 
-The next starting point is [spatial weighted convolution](../../LSV/SpatialWeightedConvolutionL1.lean)
-and its [differentiation lemma](../../LSV/SpatialWeightedConvolutionC1.lean).
-Their proofs use translation invariance of the output measure, first
-derivatives of the kernel and measurability of the occupation kernel.
+## Spatial convolution and measure kernels
+
+The former [planar derivative](../../LSV/SpatialWeightedConvolutionC1.lean)
+and [L¹ and occupation bounds](../../LSV/SpatialWeightedConvolutionL1.lean)
+specialize the general weighted convolution on a second-countable normed
+additive group. The L¹ estimate uses translation invariance of the output
+measure. The Fréchet derivative is obtained by dominated convergence on a
+real normed space, using the kernel and derivative bounds and integrability
+of the weight. The kernel parametric results take a measurable s-finite
+kernel directly. The historical probability curve supplies this kernel by
+narrow continuity.
+
+| Module | After scalar order bounds | After spatial convolution |
+| --- | ---: | ---: |
+| `LSV.SpatialWeightedConvolutionC1` | 1 / 277 / 238 | 2 / 278 / 238 |
+| `LSV.SpatialWeightedConvolutionL1` | 2 / 282 / 243 | 2 / 283 / 243 |
+| `DufetelleMath.MeasureTheory` | 3 / 47 / 0 | 4 / 48 / 0 |
+| `DufetelleMath.MeasureTheory.WeightedKernelConvolution` | — | 0 / 0 / 0 |
+
+The compiled graph accepted 4,893 internal edges, and ten historical
+public constants kept their interfaces and axiom sets. The independent
+client exercises a three-dimensional output space and a measurable kernel
+whose parameter is discrete.
+
+```sh
+lake build +LSV.SpatialWeightedConvolutionL1 +DufetelleMath.MeasureTheory
+python3 scripts/check_independent_client.py --proof verification/review/SpatialKernelClient.lean
+```
+
+The next starting points are [measure kernels from narrowly continuous laws](../../LSV/NarrowContinuousKernel.lean)
+and the [Gaussian C² consequences](../../LSV/SpatialGaussianLawC2.lean).
+The former supplies a kernel used by the occupation estimates, and the
+latter uses differentiability of the kernel jets and positivity of the
+smoothed law.
