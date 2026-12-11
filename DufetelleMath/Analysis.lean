@@ -6,6 +6,7 @@ import Foundations.Analysis.ForcedFourierMode
 import Foundations.Analysis.ForcedFourierSuperposition
 import Foundations.Analysis.DampedFourierDiffusion
 import Foundations.Analysis.IntegratedDissipativeEnergy
+import Foundations.Analysis.TimePrimitiveLp
 import Foundations.Analysis.PeriodicFibreKernel
 import Foundations.Analysis.UniformIntervalSubdivision
 
