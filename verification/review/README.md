@@ -16,9 +16,10 @@ and local proof steps. Each row matches a written declaration to its
 compiled Lean name and owning module. Module hints and catalogue
 assignments are provisional.
 
-Of the 8,659 reference propositions, 71 are reviewed, including 18 traced
-through private replacements. There are 8,713 propositions and 125
-reviewed rows in the current inventory, and 46 historical proofs use
+Of the 8,659 reference propositions, 84 are reviewed and 8,575 are
+pending. The reviewed count includes 18 traced through private
+replacements. There are 8,717 propositions and 142 reviewed rows in the
+current inventory, and 51 historical proofs use
 canonical theorems. The review script checks that each baseline key
 remains present or has a recorded replacement in the ledger.
 
@@ -307,6 +308,46 @@ The full `scripts/verify.sh` run succeeded on the Sobolev checkpoint
 modules. The subsequent batches have targeted builds, independent clients
 and compiled graph and interface audits.
 
-The next starting point is the [Gaussian C² consequences](../../LSV/SpatialGaussianLawC2.lean),
-using differentiability and boundedness of the kernel jets and positivity
-of the smoothed law.
+## Gaussian regularity and derivatives along a finite basis
+
+The C¹–C³ spatial regularity files for the Gaussian weighted law, its
+density and their quotient were reviewed. For C², the historical proof
+uses the general weighted convolution theorem with the two coordinate
+derivatives of the Gaussian kernel. The signed weight is integrable under
+the source measure. The Gaussian kernel and its derivatives supply the
+uniform bounds. A single bound on the kernel controls the convolution
+pointwise by the L¹ norm of the weight, including for the six Gaussian jets.
+
+The finite-basis criterion reconstructs arbitrary directional derivatives
+as finite linear combinations of basis derivatives. The planar C³ proof
+also uses this criterion after identifying the mixed derivatives by
+symmetry. The original quotient proofs use the strict positivity of the
+Gaussian density to apply Mathlib's quotient rule.
+
+| Module | After narrowly continuous kernels | After Gaussian regularity |
+| --- | ---: | ---: |
+| `LSV.SpatialGaussianLawC1` | 3 / 283 / 242 | 4 / 285 / 242 |
+| `LSV.SpatialGaussianLawC2` | 1 / 295 / 254 | 2 / 297 / 254 |
+| `LSV.SpatialGaussianLawC3` | 1 / 296 / 255 | 1 / 298 / 255 |
+| `DufetelleMath.Analysis` | 5 / 64 / 0 | 6 / 65 / 0 |
+| `DufetelleMath.MeasureTheory` | 4 / 48 / 0 | 5 / 50 / 0 |
+| `DufetelleMath.Analysis.FiniteBasisDerivatives` | — | 0 / 0 / 0 |
+| `DufetelleMath.MeasureTheory.WeightedKernelConvolutionRegularity` | — | 2 / 2 / 0 |
+
+All 13 historical public declarations in the changed files preserve
+their interfaces and kernel axiom sets. The architecture check passed
+for 4,901 internal edges. The independent client applies both generic
+regularity results in dimension three, checks the norm bound for a
+signed kernel, and checks that both disciplinary imports load zero
+`LSV` modules.
+
+```sh
+lake build +LSV.SpatialGaussianQuotientC3Bounds +DufetelleMath.Analysis +DufetelleMath.MeasureTheory
+python3 scripts/check_independent_client.py --proof verification/review/FiniteBasisConvolutionClient.lean
+```
+
+Continue with [integration by parts for spatial
+jets](../../LSV/SpatialGaussianJetPairing.lean). Compact support of the
+test and its derivatives may suffice to establish integrability of the
+products against a locally finite translation-invariant measure using
+only the local regularity of the field.

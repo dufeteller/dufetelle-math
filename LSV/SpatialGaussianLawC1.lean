@@ -1,6 +1,7 @@
 import LSV.SpatialGaussianFrechetBounds
 import LSV.SpatialWeightedConvolutionC1
 import LSV.SpatialGaussianCovarianceSmoothing
+import DufetelleMath.MeasureTheory.WeightedKernelConvolutionRegularity
 
 open MeasureTheory Set Filter
 open scoped Topology ContDiff
@@ -48,12 +49,8 @@ theorem spatialGaussianLawWeight_uniform_C1_bound (lo hi : ℝ) (hlo : 0<lo) :
   refine ⟨B,hB,?_⟩
   intro μ A hA f hfm hfi z
   constructor
-  · have hh:=norm_integral_le_of_norm_le
-      (f:=fun y=>spatialGaussianKernel A (z-y)*f y) (hfi.norm.const_mul B)
-      (ae_of_all (μ : Measure (ℝ×ℝ)) (fun y=>by
-        rw [norm_mul]
-        exact mul_le_mul_of_nonneg_right (hb A hA (z-y)).1 (norm_nonneg (f y))))
-    simpa only [spatialGaussianLawWeight,integral_const_mul] using hh
+  · exact DufetelleMath.MeasureTheory.norm_weightedKernelConvolution_le hfi
+      (fun y => (hb A hA y).1) z
   · exact spatialWeightedConvolution_fderiv_bound (μ : Measure (ℝ×ℝ))
       (spatialGaussianKernel A) f ((spatialGaussianKernel_contDiff A).of_le (by simp))
       hfm hfi B B (fun z=>(hb A hA z).1) (fun z=>(hb A hA z).2) z

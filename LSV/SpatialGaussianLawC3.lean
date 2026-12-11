@@ -30,18 +30,8 @@ theorem spatial_contDiff_three_of_jets (f : ℝ × ℝ → ℝ)
       rw [hm]
       exact hj 4
     · exact hj 5
-  apply (contDiff_succ_iff_fderiv_apply (n := (2 : ℕ∞ω))).mpr
-  refine ⟨h2.differentiable (by norm_num), by simp, ?_⟩
-  intro v
-  have he : (fun z => fderiv ℝ f z v) =
-      (fun z => v.1 * partialX f z + v.2 * partialY f z) := by
-    funext z
-    have hv : v = v.1 • (1,0) + v.2 • (0,1) := by ext <;> simp
-    conv_lhs => rw [hv]
-    rw [map_add, map_smul, map_smul]
-    rfl
-  rw [he]
-  exact (contDiff_const.mul hx).add (contDiff_const.mul hy)
+  exact DufetelleMath.Analysis.contDiff_succ_of_real_prod_fderiv (n := (2 : ℕ∞ω))
+    (by simp) (h2.differentiable (by norm_num)) hx hy
 
 theorem spatialGaussianLawWeight_contDiff_three (μ : ProbabilityMeasure (ℝ × ℝ))
     (A : ℝ) (hA : 0 < A) (f : ℝ × ℝ → ℝ) (hfm : Measurable f)

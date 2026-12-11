@@ -734,6 +734,50 @@
       "related": [
         "dfm.stochastic.brownian-restart"
       ]
+    },
+    {
+      "id": "dfm.analysis.finite-basis-derivatives",
+      "title": "Higher differentiability from finite-basis derivatives",
+      "domain": "analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.contDiff_succ_of_fderiv_basis",
+      "import_module": "DufetelleMath.Analysis.FiniteBasisDerivatives",
+      "keywords": [
+        "Fréchet derivative",
+        "finite basis",
+        "directional derivatives",
+        "higher differentiability"
+      ],
+      "status": "certified",
+      "hypotheses": "Take a differentiable map on a normed space with a finite basis over a complete, nontrivially normed field. Its Fréchet derivative evaluated in each basis direction is Cⁿ, where n differs from the analytic order ω.",
+      "conclusion": "The map is Cⁿ⁺¹.",
+      "proof": "Expand an arbitrary direction in the basis and apply the finite-dimensional criterion for higher differentiability to the resulting finite sum.",
+      "limits": "The criterion assumes differentiability of the original map.",
+      "related": [
+        "dfm.measure.weighted-kernel-convolution-c2"
+      ]
+    },
+    {
+      "id": "dfm.measure.weighted-kernel-convolution-c2",
+      "title": "Second-order regularity of weighted kernel convolution",
+      "domain": "measure-theory",
+      "tier": "B",
+      "name": "DufetelleMath.MeasureTheory.weightedKernelConvolution_contDiff_two",
+      "import_module": "DufetelleMath.MeasureTheory.WeightedKernelConvolutionRegularity",
+      "keywords": [
+        "convolution",
+        "signed weight",
+        "Fréchet derivative",
+        "twice continuously differentiable"
+      ],
+      "status": "certified",
+      "hypotheses": "Take an integrable real weight under a Borel measure on a second-countable real normed space with a finite basis. The C¹ kernel and its first derivative are bounded. Its derivatives along the basis are C¹ with bounded first derivatives.",
+      "conclusion": "The weighted convolution is C² on the full space.",
+      "proof": "Differentiate under the integral in each basis direction, apply the first-order convolution theorem to each directional kernel, and use the finite-basis criterion.",
+      "limits": "The kernel derivative bounds are uniform over the space.",
+      "related": [
+        "dfm.analysis.finite-basis-derivatives"
+      ]
     }
   ],
   "open_questions": [

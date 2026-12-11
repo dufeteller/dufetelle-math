@@ -41,6 +41,21 @@ This result was already indexed in release 1.0.0.
 
 [Compiled application](../Examples/DisciplinaryAnalysis.lean)
 
+### Higher differentiability from finite-basis derivatives
+
+`dfm.analysis.finite-basis-derivatives` · Level B · Certified
+
+**Hypotheses.** Take a differentiable map on a normed space with a finite basis over a complete, nontrivially normed field. Its Fréchet derivative evaluated in each basis direction is Cⁿ, where n differs from the analytic order ω.
+
+**Conclusion.** The map is Cⁿ⁺¹.
+
+**Formal proof.** Expand an arbitrary direction in the basis and apply the finite-dimensional criterion for higher differentiability to the resulting finite sum.
+
+**Scope.** The criterion assumes differentiability of the original map.
+
+Lean declaration `DufetelleMath.Analysis.contDiff_succ_of_fderiv_basis`
+after `import DufetelleMath.Analysis.FiniteBasisDerivatives`. [Lean source](../DufetelleMath/Analysis/FiniteBasisDerivatives.lean)
+
 ### Mixed Sobolev closure for interval sections
 
 `dfm.analysis.mixed-sobolev-closure` · Level B · Certified
@@ -73,6 +88,21 @@ after `import DufetelleMath.Analysis.ExponentialSobolevTransport`. [Lean source]
 
 
 ## Measure theory
+
+### Second-order regularity of weighted kernel convolution
+
+`dfm.measure.weighted-kernel-convolution-c2` · Level B · Certified
+
+**Hypotheses.** Take an integrable real weight under a Borel measure on a second-countable real normed space with a finite basis. The C¹ kernel and its first derivative are bounded. Its derivatives along the basis are C¹ with bounded first derivatives.
+
+**Conclusion.** The weighted convolution is C² on the full space.
+
+**Formal proof.** Differentiate under the integral in each basis direction, apply the first-order convolution theorem to each directional kernel, and use the finite-basis criterion.
+
+**Scope.** The kernel derivative bounds are uniform over the space.
+
+Lean declaration `DufetelleMath.MeasureTheory.weightedKernelConvolution_contDiff_two`
+after `import DufetelleMath.MeasureTheory.WeightedKernelConvolutionRegularity`. [Lean source](../DufetelleMath/MeasureTheory/WeightedKernelConvolutionRegularity.lean)
 
 ### Simultaneous strong convergence of density roots
 
