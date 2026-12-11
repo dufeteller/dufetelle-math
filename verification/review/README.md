@@ -14,13 +14,14 @@ commands, generated lemmas, structure projections and local proof steps.
 Each row matches a written declaration to its compiled Lean name and owning
 module. Module hints and catalogue assignments are provisional.
 
-The current inventory contains 8,639 named propositions in 2,420 modules.
-The 73 reviewed rows cover 48 reference declarations, including 18 traced through
-private replacements, and 25 additional results. Twenty historical public proofs use canonical theorems. The
-`previous` field traces the 18 private Sobolev lemmas moved or replaced in
-the canonical module. The migration count covers historical proofs retained
-at their public paths.
+The current inventory contains 8,647 named propositions in 2,423 modules.
+Of the 8,614 reference propositions, 56 are reviewed, including 18 traced
+through private replacements. There are 89 reviewed rows in the current
+inventory and 28 historical public proofs now use canonical theorems.
+The review script checks that each baseline key remains present or has a
+recorded replacement in the ledger.
 
+- [reference-2.0.tsv.gz](reference-2.0.tsv.gz) holds the compiled source census keys at the 2.0.0 reference.
 - [inventory.tsv](inventory.tsv) contains the generated inventory.
 - [decisions.jsonl](decisions.jsonl) records the manual review. Its key is the
   pair `(module, name)`. The six decisions are `already_general`,
@@ -162,7 +163,40 @@ lake build +LSV.Analysis.ExponentialSobolevTransport +DufetelleMath.Analysis
 python3 scripts/check_independent_client.py --proof verification/review/ExponentialSobolevClient.lean
 ```
 
-The next starting point is
-[drift-corrected product algebra](../../LSV/DriftCorrectedProductAlgebra.lean).
-The scalar primitive product rule and the continuity of the primitive can
-be studied separately from the raw product compensation.
+## Primitive products and drift compensation
+
+The three [integrated scalar identities](../../LSV/ScalarIntegralProductRule.lean)
+apply to arbitrary oriented intervals. The product identity uses Mathlib's
+product rule for absolutely continuous functions. The square identity uses
+equal factors, and the set-integral form covers nondecreasing endpoints.
+The [stochastic specializations](../../LSV/DriftCorrectedProductAlgebra.lean)
+reuse this rule for time primitives. The pathwise compensation identity
+takes integrability of the two cross products. A deterministic simultaneous
+bound on each strongly progressive martingale driver supplies this
+integrability almost surely by Fubini, including for discontinuous drivers.
+The planar covariance construction uses the continuous specialization.
+
+| Module | After Sobolev transport | After drift compensation |
+| --- | ---: | ---: |
+| `LSV.ScalarIntegralProductRule` | 0 / 0 / 0 | 1 / 1 / 0 |
+| `LSV.DriftCorrectedProductAlgebra` | 2 / 774 / 697 | 3 / 777 / 697 |
+| `DufetelleMath.Analysis` | 4 / 63 / 0 | 5 / 64 / 0 |
+| `DufetelleMath.Probability` | 7 / 39 / 0 | 8 / 41 / 0 |
+| `DufetelleMath.StochasticCalculus` | 5 / 20 / 0 | 6 / 23 / 0 |
+| `DufetelleMath.Analysis.IntervalPrimitiveProduct` | — | 0 / 0 / 0 |
+| `DufetelleMath.Probability.ProgressivePrimitiveProduct` | — | 2 / 2 / 0 |
+| `DufetelleMath.StochasticCalculus.DriftCorrectedProduct` | — | 2 / 5 / 0 |
+
+The compiled graph accepted 4,886 edges. The signature and axiom audit
+matched ten public declarations in the affected historical modules. The
+independent client proves a square identity on a reversed interval and uses
+the pathwise compensation under cross-term integrability.
+
+```sh
+lake build +LSV.DriftCorrectedProductAlgebra +DufetelleMath.Analysis +DufetelleMath.Probability +DufetelleMath.StochasticCalculus
+python3 scripts/check_independent_client.py --proof verification/review/DriftProductClient.lean
+```
+
+The next starting point is [progressive primitives and regular versions](../../LSV/LocalizedEnergyPrimitive.lean).
+Their time-integral properties and the construction of a regular version
+can be reviewed independently of the martingale stopping argument.

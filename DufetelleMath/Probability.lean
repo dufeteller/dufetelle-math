@@ -5,5 +5,6 @@ import DufetelleMath.Probability.FiniteHorizonBrownian
 import DufetelleMath.Probability.BrownianFiltrationCompletion
 import DufetelleMath.Probability.MartingalePastIncrement
 import DufetelleMath.Probability.ProgressiveTimeIntegral
+import DufetelleMath.Probability.ProgressivePrimitiveProduct
 
 /-! Probability laws, couplings, martingales and continuous paths. -/
