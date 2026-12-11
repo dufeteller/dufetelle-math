@@ -233,6 +233,47 @@ private theorem inner_eq_integral_of_ae {S : Type*} [MeasurableSpace S] {ν : Me
   change ⟪Z s,W s⟫_ℝ = _
   rw [hzs,hws,Real.inner_apply,mul_comm]
 
+/-- A bounded current agreeing with the physical currents on the smooth
+core gives the physical tangent generator after taking negative divergence. -/
+theorem tangent_spatial_operator_core (d : TorusLSVData) (hx : d.Lx = 1) (hy : d.Ly = 1)
+    (F : periodicSobolevH1 1 1 →L[ℝ] PeriodicRectangleL2 1 1 × PeriodicRectangleL2 1 1)
+    (he : ∀ (u : ℝ × ℝ → ℝ) (su : ContDiff ℝ ∞ u) (pu : PeriodicXY u 1 1),
+      ((F (smoothPeriodicSobolevTest u su pu)).1 : ℝ × ℝ → ℝ) =ᵐ[(cellMeasure 1).prod (cellMeasure 1)]
+        tangentPriceCurrent d u ∧
+      ((F (smoothPeriodicSobolevTest u su pu)).2 : ℝ × ℝ → ℝ) =ᵐ[(cellMeasure 1).prod (cellMeasure 1)]
+        tangentFactorCurrent d u)
+    (u v : ℝ × ℝ → ℝ) (su : ContDiff ℝ ∞ u) (sv : ContDiff ℝ ∞ v)
+    (pu : PeriodicXY u 1 1) (pv : PeriodicXY v 1 1) :
+    ((periodicCurrentsNegativeDivergence 1 1).comp F)
+      (smoothPeriodicSobolevTest u su pu) (smoothPeriodicSobolevTest v sv pv) =
+      -(∫ z, v z * (partialX (tangentPriceCurrent d u) z + partialY (tangentFactorCurrent d u) z)
+        ∂rectangleMeasure 1 1) := by
+  let ν := (cellMeasure 1).prod (cellMeasure 1)
+  have νeq : ν = rectangleMeasure 1 1 := by
+    change (cellMeasure 1).prod (cellMeasure 1) = rectangleMeasure 1 1
+    rw [normalized_rectangle_measure]
+    simp
+  let X := tangentPriceCurrent d u
+  let Y := tangentFactorCurrent d u
+  let uv := F (smoothPeriodicSobolevTest u su pu)
+  let ψ := smoothPeriodicSobolevTest v sv pv
+  have eqx : (ψ.val.2.1 : ℝ × ℝ → ℝ) =ᵐ[ν] partialX v :=
+    MemLp.coeFn_toLp (continuous_memLp_periodicRectangle 1 1 (smooth_partialX v sv).continuous)
+  have eqy : (ψ.val.2.2 : ℝ × ℝ → ℝ) =ᵐ[ν] partialY v :=
+    MemLp.coeFn_toLp (continuous_memLp_periodicRectangle 1 1 (smooth_partialY v sv).continuous)
+  have ex : ⟪uv.1,ψ.val.2.1⟫_ℝ = ∫ z, partialX v z * X z ∂ν :=
+    inner_eq_integral_of_ae (he u su pu).1 eqx
+  have ey : ⟪uv.2,ψ.val.2.2⟫_ℝ = ∫ z, partialY v z * Y z ∂ν :=
+    inner_eq_integral_of_ae (he u su pu).2 eqy
+  change periodicCurrentsNegativeDivergence 1 1 (uv.1,uv.2) ψ = _
+  rw [periodicCurrentsNegativeDivergence_apply,ex,ey,νeq]
+  obtain ⟨_,_,⟨sX,pX⟩,sY,pY⟩ := tangent_torus_current_regularity d u su (by rwa [hx,hy])
+  have px : PeriodicXY X 1 1 := (congrArg₂ (PeriodicXY X) hx hy).mp pX
+  have py : PeriodicXY Y 1 1 := (congrArg₂ (PeriodicXY Y) hx hy).mp pY
+  have ibp := tangent_divergence_pairing 1 1 zero_lt_one zero_lt_one v X Y sv sX sY pv px py
+  rw [ibp]
+  ring
+
 set_option maxHeartbeats 1500000 in
 /-- The negative calibrated tangent generator extends boundedly from the
 smooth unit-periodic perturbations to H¹ → H⁻¹. Its action on smooth
@@ -249,37 +290,11 @@ theorem exists_tangent_spatial_operator_H1 (d : TorusLSVData) (hx : d.Lx = 1) (h
           -(∫ z, v z * (partialX (tangentPriceCurrent d u) z + partialY (tangentFactorCurrent d u) z)
             ∂rectangleMeasure 1 1) := by
   intro K
-  let ν := (cellMeasure 1).prod (cellMeasure 1)
-  have νeq : ν = rectangleMeasure 1 1 := by
-    change (cellMeasure 1).prod (cellMeasure 1) = rectangleMeasure 1 1
-    rw [normalized_rectangle_measure]
-    simp
   obtain ⟨F,hF,he⟩ := exists_tangent_currents_H1 d hx hy B hB
   let D := periodicCurrentsNegativeDivergence 1 1
   let A := D.comp F
   have hA : ‖A‖ ≤ ‖D‖ * (3 * K) :=
     (ContinuousLinearMap.opNorm_comp_le D F).trans (mul_le_mul_of_nonneg_left hF (norm_nonneg _))
-  refine ⟨A,hA,?_⟩
-  intro u v su sv pu pv
-  let X := tangentPriceCurrent d u
-  let Y := tangentFactorCurrent d u
-  let uv := F (smoothPeriodicSobolevTest u su pu)
-  let ψ := smoothPeriodicSobolevTest v sv pv
-  have eqx : (ψ.val.2.1 : ℝ × ℝ → ℝ) =ᵐ[ν] partialX v :=
-    MemLp.coeFn_toLp (continuous_memLp_periodicRectangle 1 1 (smooth_partialX v sv).continuous)
-  have eqy : (ψ.val.2.2 : ℝ × ℝ → ℝ) =ᵐ[ν] partialY v :=
-    MemLp.coeFn_toLp (continuous_memLp_periodicRectangle 1 1 (smooth_partialY v sv).continuous)
-  have ex : ⟪uv.1,ψ.val.2.1⟫_ℝ = ∫ z, partialX v z * X z ∂ν :=
-    inner_eq_integral_of_ae (he u su pu).1 eqx
-  have ey : ⟪uv.2,ψ.val.2.2⟫_ℝ = ∫ z, partialY v z * Y z ∂ν :=
-    inner_eq_integral_of_ae (he u su pu).2 eqy
-  change D (uv.1,uv.2) ψ = _
-  rw [periodicCurrentsNegativeDivergence_apply,ex,ey,νeq]
-  obtain ⟨_,_,⟨sX,pX⟩,sY,pY⟩ := tangent_torus_current_regularity d u su (by rwa [hx,hy])
-  have px : PeriodicXY X 1 1 := (congrArg₂ (PeriodicXY X) hx hy).mp pX
-  have py : PeriodicXY Y 1 1 := (congrArg₂ (PeriodicXY Y) hx hy).mp pY
-  have ibp := tangent_divergence_pairing 1 1 zero_lt_one zero_lt_one v X Y sv sX sY pv px py
-  rw [ibp]
-  ring
+  exact ⟨A,hA,tangent_spatial_operator_core d hx hy F he⟩
 
 end DufetelleMath.MathematicalFinance
