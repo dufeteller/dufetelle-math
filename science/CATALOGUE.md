@@ -22,6 +22,21 @@ index also covers structural and technical declarations.
 
 ## Analysis
 
+### Directional integration by parts with a compact test
+
+`dfm.analysis.compact-directional-integration-by-parts` · Level B · Certified
+
+**Hypotheses.** Take an additive Haar measure on a finite-dimensional real normed space. The field and its first directional derivative are C¹. The test is C² with compact support.
+
+**Conclusion.** The integral of the test against the two successive derivatives of the field equals the integral against the two derivatives of the test in reverse order.
+
+**Formal proof.** Use compact support to integrate each continuous product, then transfer each derivative by the Fréchet integration-by-parts identity.
+
+**Scope.** The formula assumes the stated classical directional regularity of the field and the test.
+
+Lean declaration `DufetelleMath.Analysis.integral_mul_fderiv_fderiv_eq_of_compactSupport`
+after `import DufetelleMath.Analysis.DirectionalIntegrationByParts`. [Lean source](../DufetelleMath/Analysis/DirectionalIntegrationByParts.lean)
+
 ### Finite discrete Gronwall inequality
 
 `dfm.analysis.discrete-gronwall` · Level B · Certified

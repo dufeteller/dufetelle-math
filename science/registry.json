@@ -778,6 +778,28 @@
       "related": [
         "dfm.analysis.finite-basis-derivatives"
       ]
+    },
+    {
+      "id": "dfm.analysis.compact-directional-integration-by-parts",
+      "title": "Directional integration by parts with a compact test",
+      "domain": "analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.integral_mul_fderiv_fderiv_eq_of_compactSupport",
+      "import_module": "DufetelleMath.Analysis.DirectionalIntegrationByParts",
+      "keywords": [
+        "integration by parts",
+        "Haar measure",
+        "directional derivatives",
+        "compact support"
+      ],
+      "status": "certified",
+      "hypotheses": "Take an additive Haar measure on a finite-dimensional real normed space. The field and its first directional derivative are C¹. The test is C² with compact support.",
+      "conclusion": "The integral of the test against the two successive derivatives of the field equals the integral against the two derivatives of the test in reverse order.",
+      "proof": "Use compact support to integrate each continuous product, then transfer each derivative by the Fréchet integration-by-parts identity.",
+      "limits": "The formula assumes the stated classical directional regularity of the field and the test.",
+      "related": [
+        "dfm.analysis.finite-basis-derivatives"
+      ]
     }
   ],
   "open_questions": [

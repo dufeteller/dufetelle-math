@@ -16,10 +16,10 @@ and local proof steps. Each row matches a written declaration to its
 compiled Lean name and owning module. Module hints and catalogue
 assignments are provisional.
 
-Of the 8,659 reference propositions, 84 are reviewed and 8,575 are
+Of the 8,659 reference propositions, 88 are reviewed and 8,571 are
 pending. The reviewed count includes 18 traced through private
-replacements. There are 8,717 propositions and 142 reviewed rows in the
-current inventory, and 51 historical proofs use
+replacements. There are 8,719 propositions and 148 reviewed rows in the
+current inventory, and 53 historical proofs use
 canonical theorems. The review script checks that each baseline key
 remains present or has a recorded replacement in the ledger.
 
@@ -346,8 +346,36 @@ lake build +LSV.SpatialGaussianQuotientC3Bounds +DufetelleMath.Analysis +Dufetel
 python3 scripts/check_independent_client.py --proof verification/review/FiniteBasisConvolutionClient.lean
 ```
 
-Continue with [integration by parts for spatial
-jets](../../LSV/SpatialGaussianJetPairing.lean). Compact support of the
-test and its derivatives may suffice to establish integrability of the
-products against a locally finite translation-invariant measure using
-only the local regularity of the field.
+## Integration by parts for spatial jets
+
+The support of a compact C¹ test and its directional derivative makes
+each continuous product integrable under additive Haar measure. This
+gives integration by parts for C¹ fields, and applying it twice
+transfers the derivatives to the test in reverse order. The mixed jet
+in the historical planar proof uses symmetry of the smooth test's
+second derivatives to recover its chosen coordinate order.
+
+| Module | After Gaussian regularity | After directional pairing |
+| --- | ---: | ---: |
+| `LSV.SpatialGaussianJetPairing` | 2 / 294 / 253 | 3 / 295 / 253 |
+| `LSV.SpatialGaussianLawC3` | 1 / 298 / 255 | 1 / 299 / 255 |
+| `DufetelleMath.Analysis` | 6 / 65 / 0 | 7 / 66 / 0 |
+| `DufetelleMath.Analysis.DirectionalIntegrationByParts` | — | 0 / 0 / 0 |
+
+All four theorems in the historical module were reviewed. Five
+historical public declarations, including the adjoint sign definition,
+keep their interfaces and kernel axiom sets. The architecture check
+passed for 4,903 internal edges. The independent client tests a constant
+field and pairs two directions in dimension three.
+
+```sh
+lake build +LSV.SpatialGaussianQuotientC3Bounds +DufetelleMath.Analysis
+python3 scripts/check_independent_client.py --proof verification/review/DirectionalPairingClient.lean
+```
+
+Continue with the [second-order quotient bounds](../../LSV/SpatialGaussianQuotientC2Bounds.lean)
+and the [third-order bounds](../../LSV/SpatialGaussianQuotientC3Bounds.lean).
+The pointwise product and quotient estimates have arbitrary directions
+and scalar fields. Identify the norm estimates that extend to real
+normed spaces and track where the planar Gaussian proof supplies a
+uniform positive lower bound.

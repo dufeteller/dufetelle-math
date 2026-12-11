@@ -1,5 +1,6 @@
 import LSV.SpatialGaussianLawJets
 import LSV.ScalarScoreTimeDerivative
+import DufetelleMath.Analysis.DirectionalIntegrationByParts
 import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 
 open MeasureTheory Set Filter
@@ -9,21 +10,15 @@ set_option maxHeartbeats 1400000
 namespace LSV
 noncomputable section
 
+set_option linter.unusedVariables false in
 /-- Compact-test integration by parts for a genuine C1 and L1 field. -/
 theorem spatialC1_directional_pairing (p : ℝ×ℝ→ℝ) (hp : ContDiff ℝ 1 p)
     (hi : Integrable p volume) (v : ℝ×ℝ)
     (hdi : Integrable (fun z=>fderiv ℝ p z v) volume)
     (φ : ℝ×ℝ→ℝ) (hφ : ContDiff ℝ ∞ φ) (hc : HasCompactSupport φ) :
-    (∫z,φ z*fderiv ℝ p z v)= -(∫z,fderiv ℝ φ z v*p z) := by
-  obtain ⟨B,hB⟩:=hφ.continuous.bounded_above_of_compact_support hc
-  have hdφ : Continuous (fun z=>fderiv ℝ φ z v):=
-    (hφ.continuous_fderiv (by simp)).clm_apply continuous_const
-  obtain ⟨D,hD⟩:=hdφ.bounded_above_of_compact_support (hc.fderiv_apply ℝ v)
-  exact integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable
-    (hi.bdd_mul hdφ.aestronglyMeasurable (ae_of_all _ hD))
-    (hdi.bdd_mul hφ.continuous.aestronglyMeasurable (ae_of_all _ hB))
-    (hi.bdd_mul hφ.continuous.aestronglyMeasurable (ae_of_all _ hB))
-    (fun z _=>hφ.differentiable (by simp) z) (fun z _=>hp.differentiable (by norm_num) z)
+    (∫z,φ z*fderiv ℝ p z v)= -(∫z,fderiv ℝ φ z v*p z) :=
+  DufetelleMath.Analysis.integral_mul_fderiv_eq_neg_fderiv_mul_of_compactSupport
+    hp (hφ.of_le (by simp)) hc v
 
 def spatialJetAdjointSign : Fin 6→ℝ := ![1,-1,-1,1,1,1]
 
@@ -39,32 +34,23 @@ theorem spatialC1Jets_pairing (p : ℝ×ℝ→ℝ)
     spatialC1_directional_pairing p (hp 0) (hi 0) (1,0) (hi 1) φ hφ hc
   have hy : (∫z,φ z*partialY p z)= -(∫z,partialY φ z*p z):=
     spatialC1_directional_pairing p (hp 0) (hi 0) (0,1) (hi 2) φ hφ hc
+  have hφ₂ : ContDiff ℝ 2 φ := hφ.of_le (by simp)
+  have pair := DufetelleMath.Analysis.integral_mul_fderiv_fderiv_eq_of_compactSupport
+    (μ := (volume : Measure (ℝ × ℝ))) (p := p) (φ := φ)
   fin_cases i
   · simp [spatialTestJet,spatialJetAdjointSign]
   · simpa [spatialTestJet,spatialJetAdjointSign] using hx
   · simpa [spatialTestJet,spatialJetAdjointSign] using hy
   · change (∫z,φ z*partialX (partialX p) z)=1*(∫z,partialX (partialX φ) z*p z)
-    have h1:=spatialC1_directional_pairing (partialX p) (hp 1) (hi 1) (1,0) (hi 3) φ hφ hc
-    have h2:=spatialC1_directional_pairing p (hp 0) (hi 0) (1,0) (hi 1)
-      (partialX φ) (smooth_partialX _ hφ) (hc.fderiv_apply ℝ (1,0))
-    change (∫z,φ z*partialX (partialX p) z)= -(∫z,partialX φ z*partialX p z) at h1
-    change (∫z,partialX φ z*partialX p z)= -(∫z,partialX (partialX φ) z*p z) at h2
-    rw [h1,h2,neg_neg,one_mul]
+    rw [one_mul]
+    exact pair (1, 0) (1, 0) (hp 0) (hp 1) hφ₂ hc
   · change (∫z,φ z*partialY (partialX p) z)=1*(∫z,partialY (partialX φ) z*p z)
-    have h1:=spatialC1_directional_pairing (partialX p) (hp 1) (hi 1) (0,1) (hi 4) φ hφ hc
-    have h2:=spatialC1_directional_pairing p (hp 0) (hi 0) (1,0) (hi 1)
-      (partialY φ) (smooth_partialY _ hφ) (hc.fderiv_apply ℝ (0,1))
-    change (∫z,φ z*partialY (partialX p) z)= -(∫z,partialY φ z*partialX p z) at h1
-    change (∫z,partialY φ z*partialX p z)= -(∫z,partialX (partialY φ) z*p z) at h2
-    rw [h1,h2,neg_neg,one_mul]
-    simp_rw [smooth_mixed_partials_commute φ hφ]
+    have h := pair (1, 0) (0, 1) (hp 0) (hp 1) hφ₂ hc
+    change (∫z,φ z*partialY (partialX p) z) = (∫z,partialX (partialY φ) z*p z) at h
+    simpa only [one_mul, smooth_mixed_partials_commute φ hφ] using h
   · change (∫z,φ z*partialY (partialY p) z)=1*(∫z,partialY (partialY φ) z*p z)
-    have h1:=spatialC1_directional_pairing (partialY p) (hp 2) (hi 2) (0,1) (hi 5) φ hφ hc
-    have h2:=spatialC1_directional_pairing p (hp 0) (hi 0) (0,1) (hi 2)
-      (partialY φ) (smooth_partialY _ hφ) (hc.fderiv_apply ℝ (0,1))
-    change (∫z,φ z*partialY (partialY p) z)= -(∫z,partialY φ z*partialY p z) at h1
-    change (∫z,partialY φ z*partialY p z)= -(∫z,partialY (partialY φ) z*p z) at h2
-    rw [h1,h2,neg_neg,one_mul]
+    rw [one_mul]
+    exact pair (0, 1) (0, 1) (hp 0) (hp 2) hφ₂ hc
 
 /-- All the Gaussian flux jets used above are genuinely C1. -/
 theorem spatialGaussianLawWeight_jet_contDiff_one (μ : ProbabilityMeasure (ℝ×ℝ))
