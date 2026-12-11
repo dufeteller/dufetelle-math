@@ -23,3 +23,19 @@ example (μ : Measure ℝ) {K f : ℝ → ℝ} (hK : ContDiff ℝ ∞ K) (hKc : 
 #check @weightedConvolution_contDiff
 #check @weightedConvolution_integrable_mass
 #check @weightedConvolution_joint_measurable
+
+-- Order is preserved for a step kernel, even at its discontinuity.
+example {μ : Measure ℝ} {f g : ℝ → ℝ} (hf : Integrable f μ) (hg : Integrable g μ)
+    (hfg : f ≤ᵐ[μ] g) (x : ℝ) :
+    weightedConvolution μ ((Set.Ici (0 : ℝ)).indicator (fun _ => 1)) f x ≤
+      weightedConvolution μ ((Set.Ici (0 : ℝ)).indicator (fun _ => 1)) g x := by
+  apply weightedConvolution_mono_weight (C := 1) (measurable_const.indicator measurableSet_Ici)
+    ?_ ?_ hf hg hfg x
+  · intro y
+    by_cases hy : y ∈ Set.Ici (0 : ℝ) <;> simp [hy]
+  · intro y
+    exact Set.indicator_nonneg (fun _ _ => zero_le_one) y
+
+#check @weightedConvolution_nonneg
+#check @weightedConvolution_const_mul_weight
+#check @norm_weightedConvolution_le

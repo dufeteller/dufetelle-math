@@ -14,10 +14,10 @@ commands, generated lemmas, structure projections and local proof steps.
 Each row matches a written declaration to its compiled Lean name and owning
 module. Module hints and catalogue assignments are provisional.
 
-The current inventory contains 8,652 named propositions in 2,424 modules.
+The current inventory contains 8,657 named propositions in 2,424 modules.
 Of the 8,614 reference propositions, 60 are reviewed, including 18 traced
-through private replacements. There are 98 reviewed rows in the current
-inventory and 32 historical public proofs now use canonical theorems.
+through private replacements. There are 103 reviewed rows in the current
+inventory and 35 historical public proofs now use canonical theorems.
 The review script checks that each baseline key remains present or has a
 recorded replacement in the ledger.
 
@@ -103,8 +103,6 @@ identity accepts integrable kernels, using Mathlib's convolution and Fubini.
 Joint measurability takes a general s-finite kernel. Narrow continuity in
 the historical theorem supplies the measurable Markov kernel used there.
 The scalar evolution retains the weak equation for its specific generator.
-Monotonicity in the weight and uniform convolution bounds are recorded as
-open extraction candidates.
 
 | Module | After martingales | After convolution |
 | --- | ---: | ---: |
@@ -121,8 +119,8 @@ lake build +LSV.ScalarMeasureMollification +DufetelleMath.MeasureTheory
 python3 scripts/check_independent_client.py --proof verification/review/WeightedConvolutionClient.lean
 ```
 
-The three open candidates are recorded in the ledger. They concern positivity,
-monotonicity and the uniform bound on the convolution.
+The later [order and norm batch](#order-and-norm-of-weighted-convolution) treats the
+three candidates recorded here.
 
 ## Exponential Sobolev transport
 
@@ -230,5 +228,26 @@ lake build +LSV.RegularProgressivePrimitive +LSV.LocalizedEnergyPrimitive +Dufet
 python3 scripts/check_independent_client.py --proof verification/review/RegularVersionClient.lean
 ```
 
-The next starting point is the pending order and norm results for
-[weighted convolution](../../LSV/ScalarMeasureMollification.lean).
+## Order and norm of weighted convolution
+
+A bounded measurable kernel suffices for slice integrability against an L¹
+weight. For a nonnegative kernel, positivity and almost-everywhere order of
+the weights pass to the integral. The norm is controlled by a uniform bound
+on the kernel times the L¹ norm of the weight. The original flux sandwich
+uses the two constant weights from its ellipticity bounds and the scalar
+law uses the constant weight one.
+
+The compiled graph retains 4,891 internal edges. The signature and axiom
+audit matched 25 previously public constants in the historical and
+disciplinary modules. The independent measure theory client checks that a
+step kernel preserves the order of the weights.
+
+```sh
+lake build +LSV.ScalarMeasureMollification +DufetelleMath.MeasureTheory
+python3 scripts/check_independent_client.py --proof verification/review/WeightedConvolutionClient.lean
+```
+
+The next starting point is [spatial weighted convolution](../../LSV/SpatialWeightedConvolutionL1.lean)
+and its [differentiation lemma](../../LSV/SpatialWeightedConvolutionC1.lean).
+Their proofs use translation invariance of the output measure, first
+derivatives of the kernel and measurability of the occupation kernel.

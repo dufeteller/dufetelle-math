@@ -21,14 +21,54 @@ theorem weightedConvolution_apply (μ : Measure ℝ) (K f : ℝ → ℝ) (x : �
     weightedConvolution μ K f x = ∫ y, K (x - y) * f y ∂μ := by
   simp only [weightedConvolution, MeasureTheory.convolution_mul, mul_comm]
 
-/-- At each spatial point, a translated bounded kernel is integrable against an L¹ weight. -/
+/-- A bounded measurable kernel gives an integrable slice for every L¹ weight. -/
+theorem weightedConvolution_slice_integrable_of_bound
+    {μ : Measure ℝ} {K f : ℝ → ℝ} (hK : Measurable K)
+    {C : ℝ} (hC : ∀ x, ‖K x‖ ≤ C) (hf : Integrable f μ) (x : ℝ) :
+    Integrable (fun y => K (x - y) * f y) μ :=
+  hf.bdd_mul ((hK.comp (measurable_const.sub measurable_id)).aestronglyMeasurable)
+    (ae_of_all _ fun y => hC (x - y))
+
+/-- At each spatial point, a translated compactly supported continuous kernel
+is integrable against an L¹ weight. -/
 theorem weightedConvolution_slice_integrable
     {μ : Measure ℝ} {K f : ℝ → ℝ} (hK : Continuous K) (hKc : HasCompactSupport K)
     (hf : Integrable f μ) (x : ℝ) :
     Integrable (fun y => K (x - y) * f y) μ := by
   obtain ⟨C, hC⟩ := hK.bounded_above_of_compact_support hKc
-  exact hf.bdd_mul ((hK.comp (continuous_const.sub continuous_id)).measurable.aestronglyMeasurable)
-    (ae_of_all _ fun y => hC (x - y))
+  exact weightedConvolution_slice_integrable_of_bound hK.measurable hC hf x
+
+/-- A nonnegative kernel against a nonnegative weight gives a nonnegative convolution. -/
+theorem weightedConvolution_nonneg
+    {μ : Measure ℝ} {K f : ℝ → ℝ} (hK : ∀ x, 0 ≤ K x)
+    (hf : ∀ᵐ y ∂μ, 0 ≤ f y) (x : ℝ) : 0 ≤ weightedConvolution μ K f x := by
+  rw [weightedConvolution_apply]
+  exact integral_nonneg_of_ae (hf.mono fun y hy => mul_nonneg (hK (x - y)) hy)
+
+/-- Order of integrable weights is preserved by a nonnegative bounded kernel. -/
+theorem weightedConvolution_mono_weight
+    {μ : Measure ℝ} {K f g : ℝ → ℝ} (hK : Measurable K)
+    {C : ℝ} (hC : ∀ x, ‖K x‖ ≤ C) (hK0 : ∀ x, 0 ≤ K x)
+    (hf : Integrable f μ) (hg : Integrable g μ) (hfg : f ≤ᵐ[μ] g) (x : ℝ) :
+    weightedConvolution μ K f x ≤ weightedConvolution μ K g x := by
+  simp only [weightedConvolution_apply]
+  exact integral_mono_ae (weightedConvolution_slice_integrable_of_bound hK hC hf x)
+    (weightedConvolution_slice_integrable_of_bound hK hC hg x)
+    (hfg.mono fun y hy => mul_le_mul_of_nonneg_left hy (hK0 (x - y)))
+
+theorem weightedConvolution_const_mul_weight (μ : Measure ℝ) (K f : ℝ → ℝ) (c x : ℝ) :
+    weightedConvolution μ K (fun y => c * f y) x = c * weightedConvolution μ K f x := by
+  simp only [weightedConvolution_apply, ← integral_const_mul]
+  exact integral_congr_ae (ae_of_all _ fun _ => mul_left_comm _ _ _)
+
+/-- A bound for the kernel controls the convolution uniformly by the L¹ norm of the weight. -/
+theorem norm_weightedConvolution_le
+    {μ : Measure ℝ} {K f : ℝ → ℝ} {C : ℝ} (hC : ∀ x, ‖K x‖ ≤ C)
+    (hf : Integrable f μ) (x : ℝ) :
+    ‖weightedConvolution μ K f x‖ ≤ C * ∫ y, ‖f y‖ ∂μ := by
+  rw [weightedConvolution_apply, ← integral_const_mul]
+  apply norm_integral_le_of_norm_le (hf.norm.const_mul C)
+  exact ae_of_all _ fun y => (norm_mul _ _).trans_le (mul_le_mul_of_nonneg_right (hC (x - y)) (norm_nonneg _))
 
 /-- Differentiate the kernel under the measure integral. -/
 theorem weightedConvolution_hasDerivAt

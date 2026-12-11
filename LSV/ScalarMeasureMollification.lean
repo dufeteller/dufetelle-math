@@ -78,8 +78,10 @@ theorem scalarMollifiedLaw_smooth (n : ℕ) (μ : ProbabilityMeasure ℝ) :
     measurable_const 1 (fun _ => by norm_num)
 
 theorem scalarMollifiedLaw_nonnegative (n : ℕ) (μ : ProbabilityMeasure ℝ) (x : ℝ) :
-    0≤scalarMollifiedLaw n μ x := integral_nonneg (fun y => by
-  exact mul_nonneg (entropyScalarKernel_nonnegative n (x-y)) zero_le_one)
+    0≤scalarMollifiedLaw n μ x := by
+  rw [scalarMollifiedLaw, scalarMeasureConvolution_eq_weighted]
+  exact DufetelleMath.MeasureTheory.weightedConvolution_nonneg
+    (entropyScalarKernel_nonnegative n) (ae_of_all _ fun _ => zero_le_one) x
 
 theorem scalarMollifiedLaw_integrable_mass (n : ℕ) (μ : ProbabilityMeasure ℝ) :
     Integrable (scalarMollifiedLaw n μ) ∧ (∫ x,scalarMollifiedLaw n μ x)=1 := by
@@ -96,22 +98,23 @@ theorem scalarMollifiedLawFlux_sandwich
     (amin amax : ℝ) (hmin : 0≤amin) (hb : ∀ y,amin≤a y ∧ a y≤amax) (x : ℝ) :
     amin*scalarMollifiedLaw n μ x≤scalarMollifiedLawFlux n μ a x ∧
     scalarMollifiedLawFlux n μ a x≤amax*scalarMollifiedLaw n μ x := by
-  have hab (y : ℝ) : |a y|≤amax := by rw [abs_of_nonneg (hmin.trans (hb y).1)]; exact (hb y).2
-  have hi := scalarMeasureConvolution_slice_integrable μ _ a (entropyScalarKernel_smooth n).continuous
-    (entropyScalarKernel_compact n) ha amax hab x
-  have hik := scalarMeasureConvolution_slice_integrable μ _ (fun _ => 1)
-    (entropyScalarKernel_smooth n).continuous (entropyScalarKernel_compact n)
-    measurable_const 1 (fun _ => by norm_num) x
-  simp only [mul_one] at hik
-  change amin*(∫ y,entropyScalarKernel n (x-y)*1 ∂(μ : Measure ℝ))≤_ ∧
-    _≤amax*(∫ y,entropyScalarKernel n (x-y)*1 ∂(μ : Measure ℝ))
-  simp only [mul_one]
-  rw [← integral_const_mul,← integral_const_mul]
+  have hK := (entropyScalarKernel_smooth n).continuous
+  obtain ⟨C, hC⟩ := hK.bounded_above_of_compact_support (entropyScalarKernel_compact n)
+  have hK0 := entropyScalarKernel_nonnegative n
+  have hab (y : ℝ) : |a y| ≤ amax := by
+    rw [abs_of_nonneg (hmin.trans (hb y).1)]
+    exact (hb y).2
+  have hi := integrable_weight_of_bound μ a ha amax hab
+  simp only [scalarMollifiedLaw, scalarMollifiedLawFlux, scalarMeasureConvolution_eq_weighted]
   constructor
-  · exact integral_mono (hik.const_mul amin) hi (fun y => by
-      simpa only [mul_comm amin] using mul_le_mul_of_nonneg_left (hb y).1 (entropyScalarKernel_nonnegative n _))
-  · exact integral_mono hi (hik.const_mul amax) (fun y => by
-      simpa only [mul_comm amax] using mul_le_mul_of_nonneg_left (hb y).2 (entropyScalarKernel_nonnegative n _))
+  · rw [← DufetelleMath.MeasureTheory.weightedConvolution_const_mul_weight]
+    simp only [mul_one]
+    exact DufetelleMath.MeasureTheory.weightedConvolution_mono_weight hK.measurable hC hK0
+      (integrable_const amin) hi (ae_of_all _ fun y => (hb y).1) x
+  · rw [← DufetelleMath.MeasureTheory.weightedConvolution_const_mul_weight]
+    simp only [mul_one]
+    exact DufetelleMath.MeasureTheory.weightedConvolution_mono_weight hK.measurable hC hK0
+      hi (integrable_const amax) (ae_of_all _ fun y => (hb y).2) x
 
 theorem scalarMeasureConvolution_joint_measurable
     (q : ℝ → ProbabilityMeasure ℝ) (hq : Continuous q)
@@ -129,14 +132,15 @@ theorem scalarMollifiedLaw_joint_measurable
 
 theorem scalarMollifiedLaw_uniform_bound (n : ℕ) :
     ∃ C : ℝ,0≤C ∧ ∀ (μ : ProbabilityMeasure ℝ) (x : ℝ), scalarMollifiedLaw n μ x≤C := by
-  obtain ⟨C,hC⟩ := (entropyScalarKernel_smooth n).continuous.bounded_above_of_compact_support
+  obtain ⟨C, hC⟩ := (entropyScalarKernel_smooth n).continuous.bounded_above_of_compact_support
     (entropyScalarKernel_compact n)
-  refine ⟨C,(norm_nonneg _).trans (hC 0),?_⟩
+  refine ⟨C, (norm_nonneg _).trans (hC 0), ?_⟩
   intro μ x
-  have h := norm_integral_le_of_norm_le_const (μ := (μ : Measure ℝ))
-    (f := fun y => entropyScalarKernel n (x-y)*1) (ae_of_all _ (fun y => by
-      simpa only [mul_one] using hC (x-y)))
-  exact (le_abs_self _).trans (by simpa [scalarMollifiedLaw,scalarMeasureConvolution] using h)
+  have h := DufetelleMath.MeasureTheory.norm_weightedConvolution_le
+    (μ := (μ : Measure ℝ)) (f := fun _ => 1) hC (integrable_const 1) x
+  have hb : ‖scalarMollifiedLaw n μ x‖ ≤ C := by
+    simpa [scalarMollifiedLaw, scalarMeasureConvolution_eq_weighted] using h
+  exact (le_abs_self _).trans (by simpa only [Real.norm_eq_abs] using hb)
 
 theorem scalarMollifiedLawFlux_deriv
     (n : ℕ) (μ : ProbabilityMeasure ℝ) (a : ℝ → ℝ) (ha : Measurable a)
