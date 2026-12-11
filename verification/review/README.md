@@ -7,19 +7,20 @@ Mathlib `5ed2965256430c3649e86755f9576b54eca72435`.
 
 ## Inventory and decisions
 
-The reference contains 8,614 named `theorem` and `lemma` commands across
-2,415 Lake library modules, with 7,987 propositions under `LSV`. The count
-includes private auxiliaries. The inventory excludes anonymous `example`
-commands, generated lemmas, structure projections and local proof steps.
-Each row matches a written declaration to its compiled Lean name and owning
-module. Module hints and catalogue assignments are provisional.
+The reference contains 8,659 authored propositions in 2,415 Lake library
+modules, with 8,030 propositions under `LSV`. This comprises 8,614
+`theorem` and `lemma` commands and 45 instances compiled as kernel
+theorems. The count includes private auxiliaries. The inventory excludes
+anonymous `example` commands, generated lemmas, structure projections
+and local proof steps. Each row matches a written declaration to its
+compiled Lean name and owning module. Module hints and catalogue
+assignments are provisional.
 
-The current inventory contains 8,665 named propositions in 2,425 modules.
-Of the 8,614 reference propositions, 68 are reviewed, including 18 traced
-through private replacements. There are 119 reviewed rows in the current
-inventory and 43 historical public proofs now use canonical theorems.
-The review script checks that each baseline key remains present or has a
-recorded replacement in the ledger.
+Of the 8,659 reference propositions, 71 are reviewed, including 18 traced
+through private replacements. There are 8,713 propositions and 125
+reviewed rows in the current inventory, and 46 historical proofs use
+canonical theorems. The review script checks that each baseline key
+remains present or has a recorded replacement in the ledger.
 
 - [reference-2.0.tsv.gz](reference-2.0.tsv.gz) holds the compiled source census keys at the 2.0.0 reference.
 - [inventory.tsv](inventory.tsv) contains the generated inventory.
@@ -276,8 +277,36 @@ lake build +LSV.SpatialWeightedConvolutionL1 +DufetelleMath.MeasureTheory
 python3 scripts/check_independent_client.py --proof verification/review/SpatialKernelClient.lean
 ```
 
-The next starting points are [measure kernels from narrowly continuous laws](../../LSV/NarrowContinuousKernel.lean)
-and the [Gaussian C² consequences](../../LSV/SpatialGaussianLawC2.lean).
-The former supplies a kernel used by the occupation estimates, and the
-latter uses differentiability of the kernel jets and positivity of the
-smoothed law.
+## Measure kernels from narrowly continuous laws
+
+The [historical kernel](../../LSV/NarrowContinuousKernel.lean) is used for
+occupation measures, including the spatial convolution and CIR inverse
+moment estimates. The canonical construction uses Portmanteau on open
+sets, then Borel set induction. The resulting measurable evaluations
+supply a measurable map to measures and the probability masses give a
+Markov kernel.
+
+| Module | After spatial convolution | After narrowly continuous kernels |
+| --- | ---: | ---: |
+| `LSV.NarrowContinuousKernel` | 1 / 248 / 209 | 2 / 249 / 209 |
+| `DufetelleMath.Probability` | 9 / 42 / 0 | 10 / 43 / 0 |
+| `DufetelleMath.Probability.NarrowContinuousKernel` | — | 0 / 0 / 0 |
+
+The compiled graph accepted 4,895 internal edges. Four historical public
+constants kept their signatures and axiom sets, including the Markov
+instance. The independent client evaluates a narrowly continuous family
+on singletons and synthesizes its Markov instance.
+
+```sh
+lake build +LSV.NarrowContinuousKernel +DufetelleMath.Probability
+python3 scripts/check_independent_client.py --proof verification/review/NarrowKernelClient.lean
+```
+
+The full `scripts/verify.sh` run succeeded on the Sobolev checkpoint
+`9f8baeb`, matching 8,654 historical public declarations and 1,627 historical
+modules. The subsequent batches have targeted builds, independent clients
+and compiled graph and interface audits.
+
+The next starting point is the [Gaussian C² consequences](../../LSV/SpatialGaussianLawC2.lean),
+using differentiability and boundedness of the kernel jets and positivity
+of the smoothed law.

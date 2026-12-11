@@ -101,6 +101,9 @@ Isometry of the constructed Itô integral	LSV.integral_square_tendsto_of_L2	LSV.
 Isometry of the constructed Itô integral	LSV.bounded_time_law_energy_tendsto	LSV.UniformGridItoIsometry	22	public	Probability and stochastic calculus	catalogue	inventoried	—	—	—	—	—
 Isometry of the constructed Itô integral	LSV.OriginalLSVCoefficientValues.IsUniformGridItoIntegral.isometry	LSV.UniformGridItoIsometry	67	public	Probability and stochastic calculus	catalogue	inventoried	—	—	—	—	—
 Isometry of the constructed Itô integral	LSV.OriginalLSVCoefficientValues.IsUniformGridItoIntegral.isometry_of_unit_clock	LSV.UniformGridItoIsometry	93	public	Probability and stochastic calculus	catalogue	inventoried	—	—	—	—	—
+LSV.ActiveCylinderLimits	LSV.activeTimeMeasure_finite	LSV.ActiveCylinderLimits	16	public		unclassified	inventoried	—	—	—	—	—
+LSV.ActiveCylinderLimits	LSV.activePriceMeasure_finite	LSV.ActiveCylinderLimits	18	public		unclassified	inventoried	—	—	—	—	—
+LSV.ActiveCylinderLimits	LSV.activeJointMeasure_finite	LSV.ActiveCylinderLimits	20	public		unclassified	inventoried	—	—	—	—	—
 LSV.ActiveCylinderLimits	LSV.active_cylinder_integrable	LSV.ActiveCylinderLimits	25	public		unclassified	inventoried	—	—	—	—	—
 LSV.ActiveCylinderLimits	LSV.active_cylinder_L1_tendsto	LSV.ActiveCylinderLimits	34	public		unclassified	inventoried	—	—	—	—	—
 LSV.ActiveCylinderLimits	LSV.SelectedFiniteDensitySequence.active_prescribed_marginal	LSV.ActiveCylinderLimits	56	public		unclassified	inventoried	—	—	—	—	—
@@ -1447,6 +1450,7 @@ LSV.Classical	LSV.ClassicalSelectedFiniteDensitySequence.torusFactorLaw_continuo
 LSV.Classical	LSV.ClassicalSelectedFiniteDensitySequence.torusFactorLaw_integral	LSV.Classical.TorusFactorMarginal	20	public		unclassified	inventoried	—	—	—	—	—
 LSV.Classical	LSV.ClassicalSelectedFiniteDensitySequence.torusFactorLaw_initial	LSV.Classical.TorusFactorMarginal	28	public		unclassified	inventoried	—	—	—	—	—
 LSV.Classical	LSV.ClassicalSelectedFiniteDensitySequence.torusFactorLaw_lintegral	LSV.Classical.TorusFactorMarginal	35	public		unclassified	inventoried	—	—	—	—	—
+LSV.Classical	LSV.ClassicalPeriodicScalarCurve.initialRectangle_probability	LSV.Classical.TorusInitialLaw	18	public		unclassified	inventoried	—	—	—	—	—
 LSV.Classical	LSV.ClassicalPeriodicScalarCurve.initialTorusLaw_integral	LSV.Classical.TorusInitialLaw	30	public		unclassified	inventoried	—	—	—	—	—
 LSV.Classical	LSV.ClassicalSelectedFiniteDensitySequence.torusLawReal_initial_eq	LSV.Classical.TorusInitialLaw	48	public		unclassified	inventoried	—	—	—	—	—
 LSV.Classical	LSV.ClassicalSelectedFiniteDensitySequence.torus_law_temporal_test_integrable	LSV.Classical.TorusLawWeakEquation	15	public		unclassified	inventoried	—	—	—	—	—
@@ -1458,7 +1462,10 @@ LSV.Classical	LSV.ClassicalSelectedFiniteDensitySequence.lawOccupation_tensor_in
 LSV.Classical	LSV.ClassicalSelectedFiniteDensitySequence.densityTorusOccupation_tensor_integral	LSV.Classical.TorusOccupationIdentity	30	public		unclassified	inventoried	—	—	—	—	—
 LSV.Classical	LSV.ClassicalSelectedFiniteDensitySequence.torus_occupation_measure_eq	LSV.Classical.TorusOccupationIdentity	57	public		unclassified	inventoried	—	—	—	—	—
 LSV.Classical	LSV.ClassicalSelectedFiniteDensitySequence.occupationBase_le	LSV.Classical.TorusOccupationMeasures	18	public	Measure theory	module hint	inventoried	—	—	—	—	—
+LSV.Classical	LSV.ClassicalSelectedFiniteDensitySequence.densityOccupation_finite	LSV.Classical.TorusOccupationMeasures	25	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.Classical	LSV.ClassicalSelectedFiniteDensitySequence.jointTorusPoint_continuous	LSV.Classical.TorusOccupationMeasures	35	public	Measure theory	module hint	inventoried	—	—	—	—	—
+LSV.Classical	LSV.ClassicalSelectedFiniteDensitySequence.densityTorusOccupation_finite	LSV.Classical.TorusOccupationMeasures	41	public	Measure theory	module hint	inventoried	—	—	—	—	—
+LSV.Classical	LSV.ClassicalSelectedFiniteDensitySequence.lawOccupation_finite	LSV.Classical.TorusOccupationMeasures	49	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.Classical	LSV.ClassicalSelectedFiniteDensitySequence.lawOccupation_integral_transfer	LSV.Classical.TorusOccupationTransfer	17	public		unclassified	inventoried	—	—	—	—	—
 LSV.Classical	LSV.ClassicalSelectedFiniteDensitySequence.lawOccupation_integrable_iff	LSV.Classical.TorusOccupationTransfer	30	public		unclassified	inventoried	—	—	—	—	—
 LSV.Classical	LSV.ClassicalSelectedFiniteDensitySequence.timeLaw_integral_transfer	LSV.Classical.TorusOccupationTransfer	48	public		unclassified	inventoried	—	—	—	—	—
@@ -2127,6 +2134,7 @@ LSV.ExponentialTestApproximation	LSV.exponentialPartial_uniform_jets	LSV.Exponen
 LSV.ExponentialTestApproximation	LSV.exponentialPartial_composed_derivatives	LSV.ExponentialTestApproximation	117	public		unclassified	inventoried	—	—	—	—	—
 LSV.ExponentialTestApproximation	LSV.exponentialPartial_separable	LSV.ExponentialTestApproximation	132	public		unclassified	inventoried	—	—	—	—	—
 LSV.ExponentialTestApproximation	LSV.exponentialPartial_space_time_derivatives	LSV.ExponentialTestApproximation	144	public		unclassified	inventoried	—	—	—	—	—
+LSV.FactorDiffusionApproximation	LSV.instIsAddHaarMeasureProdRealVolume_lSV_3	LSV.FactorDiffusionApproximation	8	public		unclassified	inventoried	—	—	—	—	—
 LSV.FactorDiffusionApproximation	LSV.bounded_positive_factor_growth	LSV.FactorDiffusionApproximation	11	public		unclassified	inventoried	—	—	—	—	—
 LSV.FactorDiffusionApproximation	LSV.lsvMollify_eq_kernel_average	LSV.FactorDiffusionApproximation	20	public		unclassified	inventoried	—	—	—	—	—
 LSV.FactorDiffusionApproximation	LSV.positive_factor_average_integrable	LSV.FactorDiffusionApproximation	25	public		unclassified	inventoried	—	—	—	—	—
@@ -2240,6 +2248,7 @@ LSV.FiniteEntropyParametrization	LSV.finiteEntropyPotential_periodic	LSV.FiniteE
 LSV.FiniteEntropyParametrization	LSV.finiteEntropyPotential_continuous	LSV.FiniteEntropyParametrization	108	public	Analysis	module hint	inventoried	—	—	—	—	—
 LSV.FiniteEntropyParametrization	LSV.finiteEntropyPotential_mean_zero	LSV.FiniteEntropyParametrization	117	public	Analysis	module hint	inventoried	—	—	—	—	—
 LSV.FiniteEntropySpanBasis	LSV.periodic_eq_zero_of_rectangle	LSV.FiniteEntropySpanBasis	42	public	Analysis	module hint	inventoried	—	—	—	—	—
+LSV.FiniteEntropySpanBasis	LSV.finiteEntropySpan_finite	LSV.FiniteEntropySpanBasis	60	public	Analysis	module hint	inventoried	—	—	—	—	—
 LSV.FiniteEntropySpanBasis	LSV.finiteEntropySpan_le_profile	LSV.FiniteEntropySpanBasis	72	public	Analysis	module hint	inventoried	—	—	—	—	—
 LSV.FiniteEntropySpanBasis	LSV.finiteEntropySpanBasis_profile	LSV.FiniteEntropySpanBasis	79	public	Analysis	module hint	inventoried	—	—	—	—	—
 LSV.FiniteEntropySpanBasis	LSV.finiteEntropySpanBasis_independent	LSV.FiniteEntropySpanBasis	88	public	Analysis	module hint	inventoried	—	—	—	—	—
@@ -2287,6 +2296,7 @@ LSV.FiniteH4WeakEquation	LSV.h4Pairing_finiteEntropyPotentials	LSV.FiniteH4WeakE
 LSV.FiniteH4WeakEquation	LSV.PeriodicLSVCoefficients.finiteWeakResidual_test_combination	LSV.FiniteH4WeakEquation	52	public		unclassified	inventoried	—	—	—	—	—
 LSV.FiniteH4WeakEquation	LSV.PeriodicLSVCoefficients.finite_periodic_step_weak_equation	LSV.FiniteH4WeakEquation	79	public		unclassified	inventoried	—	—	—	—	—
 LSV.FiniteIncrementReconstruction	LSV.finiteIncrementsToValues_ae	LSV.FiniteIncrementReconstruction	18	public		unclassified	inventoried	—	—	—	—	—
+LSV.FiniteJumpL1Compactness	LSV.compactTimeMeasure_finite	LSV.FiniteJumpL1Compactness	11	public	Numerical analysis	module hint	inventoried	—	—	—	—	—
 LSV.FiniteJumpL1Compactness	LSV.rightHeaviside_interval_integrable	LSV.FiniteJumpL1Compactness	15	public	Numerical analysis	module hint	inventoried	—	—	—	—	—
 LSV.FiniteJumpL1Compactness	LSV.finiteJumpPath_interval_integrable	LSV.FiniteJumpL1Compactness	20	public	Numerical analysis	module hint	inventoried	—	—	—	—	—
 LSV.FiniteJumpL1Compactness	LSV.finite_L1_span_representative	LSV.FiniteJumpL1Compactness	27	public	Numerical analysis	module hint	inventoried	—	—	—	—	—
@@ -2571,6 +2581,7 @@ LSV.GridDensitySliceOperators	LSV.finiteCellStep_parameter_measurable	LSV.GridDe
 LSV.GridDensitySliceOperators	LSV.PeriodicScalarGrid.FiniteFourierTrajectory.gridDensity_sliceOperator_measurable	LSV.GridDensitySliceOperators	25	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.GridDensitySliceOperators	LSV.PeriodicScalarGrid.FiniteFourierTrajectory.gridDensity_sliceOperator_integrable	LSV.GridDensitySliceOperators	35	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.GridDensitySliceOperators	LSV.PeriodicScalarGrid.FiniteFourierTrajectory.gridDensity_sliceOperator_L1	LSV.GridDensitySliceOperators	56	public	Measure theory	module hint	inventoried	—	—	—	—	—
+LSV.GridDensitySpaceTime	LSV.rectangleMeasure_finite	LSV.GridDensitySpaceTime	12	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.GridDensitySpaceTime	LSV.PeriodicScalarGrid.FiniteFourierTrajectory.gridDensity_space_time_integrable	LSV.GridDensitySpaceTime	19	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.GridDensitySpaceTime	LSV.PeriodicScalarGrid.FiniteFourierTrajectory.gridDensity_space_time_integral	LSV.GridDensitySpaceTime	40	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.GridDensitySpaceTime	LSV.PeriodicScalarGrid.FiniteFourierTrajectory.gridDensity_space_time_L1	LSV.GridDensitySpaceTime	53	public	Measure theory	module hint	inventoried	—	—	—	—	—
@@ -2991,6 +3002,7 @@ LSV.Heston.Model	_private.LSV.Heston.Model.SobolevRegularity.0.LSV.Heston.weak_d
 LSV.Heston.Model	_private.LSV.Heston.Model.SobolevRegularity.0.LSV.Heston.physical_root_for_exponent	LSV.Heston.Model.SobolevRegularity	66	private	Analysis	module hint	inventoried	—	—	—	—	—
 LSV.Heston.Model	LSV.Heston.physical_root_regularity	LSV.Heston.Model.SobolevRegularity	166	public	Analysis	module hint	inventoried	—	—	—	—	—
 LSV.Heston.Model	LSV.HestonPreparation.assemble_core_from_analytic_certificate	LSV.Heston.Model.SolutionData	93	public	Mathematical finance	module hint	inventoried	—	—	—	—	—
+LSV.Heston.Model	LSV.Heston.hestonHorizonFact	LSV.Heston.Model.WeakSolution	14	public	Mathematical finance	module hint	inventoried	—	—	—	—	—
 LSV.Heston.Model	LSV.Heston.heston_core_witness	LSV.Heston.Model.WeakSolution	42	public	Mathematical finance	module hint	inventoried	—	—	—	—	—
 LSV.Heston.Model	LSV.Heston.heston_calibrated_weak_existence_core	LSV.Heston.Model.WeakSolution	107	public	Mathematical finance	module hint	inventoried	—	—	—	—	—
 LSV.Heston.Model	LSV.Heston.HestonWeakSolution.original_equations	LSV.Heston.Model.WeakSolution	121	public	Mathematical finance	module hint	inventoried	—	—	—	—	—
@@ -3011,6 +3023,7 @@ LSV.IntegratedSpatialCoefficientError	LSV.spatialCoefficientError_sq	LSV.Integra
 LSV.IntegratedSpatialCoefficientError	LSV.bounded_lipschitz_spatial_error	LSV.IntegratedSpatialCoefficientError	33	public		unclassified	inventoried	—	—	—	—	—
 LSV.IntervalUniformCauchy	LSV.exists_near_time_interval	LSV.IntervalUniformCauchy	12	public		unclassified	inventoried	—	—	—	—	—
 LSV.IntervalUniformCauchy	LSV.uniformCauchyOn_of_L1_cauchy_and_time_modulus	LSV.IntervalUniformCauchy	34	public		unclassified	inventoried	—	—	—	—	—
+LSV.JoinedCoefficientApproximation	LSV.instIsAddHaarMeasureProdRealVolume_lSV_6	LSV.JoinedCoefficientApproximation	8	public		unclassified	inventoried	—	—	—	—	—
 LSV.JoinedCoefficientApproximation	LSV.joinedCoefficientApproximation_smooth	LSV.JoinedCoefficientApproximation	16	public		unclassified	inventoried	—	—	—	—	—
 LSV.JoinedCoefficientApproximation	LSV.joinedCoefficientApproximation_periodic	LSV.JoinedCoefficientApproximation	25	public		unclassified	inventoried	—	—	—	—	—
 LSV.JoinedCoefficientApproximation	LSV.joinedCoefficientApproximation_eventuallyEq	LSV.JoinedCoefficientApproximation	29	public		unclassified	inventoried	—	—	—	—	—
@@ -3025,6 +3038,9 @@ LSV.KernelMixtureDensity	LSV.kernel_comp_eq_withDensity_mixture	LSV.KernelMixtur
 LSV.KernelMixtureDensity	LSV.kernel_real_density_product_integrable	LSV.KernelMixtureDensity	30	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.KernelMixtureDensity	LSV.kernel_comp_real_mixture_density	LSV.KernelMixtureDensity	50	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.KilledKernelDefectComparison	LSV.kernel_comp_mono_measure	LSV.KilledKernelDefectComparison	30	public		unclassified	inventoried	—	—	—	—	—
+LSV.KilledKernelDefectComparison	LSV.gridKilledLaw_finite	LSV.KilledKernelDefectComparison	37	public		unclassified	inventoried	—	—	—	—	—
+LSV.KilledKernelDefectComparison	LSV.kernelPositiveDefect_finite	LSV.KilledKernelDefectComparison	47	public		unclassified	inventoried	—	—	—	—	—
+LSV.KilledKernelDefectComparison	LSV.transportedKernelDefects_finite	LSV.KilledKernelDefectComparison	52	public		unclassified	inventoried	—	—	—	—	—
 LSV.KilledKernelDefectComparison	LSV.kernelPositiveDefect_domination	LSV.KilledKernelDefectComparison	61	public		unclassified	inventoried	—	—	—	—	—
 LSV.KilledKernelDefectComparison	LSV.gridKilledLaw_le_reference_add_defects	LSV.KilledKernelDefectComparison	71	public		unclassified	inventoried	—	—	—	—	—
 LSV.KilledKernelDefectComparison	LSV.transportedKernelDefects_mass	LSV.KilledKernelDefectComparison	92	public		unclassified	inventoried	—	—	—	—	—
@@ -3074,6 +3090,7 @@ LSV.LastCoordinateMarginal	LSV.lastCoordinateMarginal_nonnegative	LSV.LastCoordi
 LSV.LastCoordinateMarginal	LSV.lastCoordinateMarginal_integral	LSV.LastCoordinateMarginal	34	public		unclassified	inventoried	—	—	—	—	—
 LSV.LastCoordinateMarginal	LSV.lastCoordinateMarginal_L1_contraction	LSV.LastCoordinateMarginal	44	public		unclassified	inventoried	—	—	—	—	—
 LSV.LastCoordinateMarginal	LSV.lastCoordinateMarginal_test_integral	LSV.LastCoordinateMarginal	60	public		unclassified	inventoried	—	—	—	—	—
+LSV.LocalCoefficientMollification	LSV.instIsAddHaarMeasureProdRealVolume_lSV_4	LSV.LocalCoefficientMollification	10	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.LocalCoefficientMollification	LSV.lsvMollify_local_derivative_kernel	LSV.LocalCoefficientMollification	15	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.LocalCoefficientMollification	LSV.weak_derivative_local_mollify	LSV.LocalCoefficientMollification	28	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.LocalCoefficientMollification	LSV.lsvMollify_uniform_factor_growth	LSV.LocalCoefficientMollification	38	public	Measure theory	module hint	inventoried	—	—	—	—	—
@@ -3092,6 +3109,7 @@ LSV.LocalCoefficientStrongConvergence	LSV.joinedCoefficientApproximation_two_der
 LSV.LocalCoefficientStrongConvergence	LSV.originalLocalVarianceApproximation_local_L1	LSV.LocalCoefficientStrongConvergence	96	public		unclassified	inventoried	—	—	—	—	—
 LSV.LocalCompactLeibniz	LSV.hasDerivAt_integral_Icc_local	LSV.LocalCompactLeibniz	11	public		unclassified	inventoried	—	—	—	—	—
 LSV.LocalDistributionBVRepresentative	LSV.local_distribution_antitone_representative	LSV.LocalDistributionBVRepresentative	13	public		unclassified	inventoried	—	—	—	—	—
+LSV.LocalKilledKernelDefectComparison	LSV.gridSurvivalKernel_finite	LSV.LocalKilledKernelDefectComparison	17	public		unclassified	inventoried	—	—	—	—	—
 LSV.LocalKilledKernelDefectComparison	LSV.gridSurvivalKernel_subMarkov	LSV.LocalKilledKernelDefectComparison	24	public		unclassified	inventoried	—	—	—	—	—
 LSV.LocalKilledKernelDefectComparison	LSV.kernel_restrict_comp_measure	LSV.LocalKilledKernelDefectComparison	32	public		unclassified	inventoried	—	—	—	—	—
 LSV.LocalKilledKernelDefectComparison	LSV.gridKilledLaw_survivalKernel	LSV.LocalKilledKernelDefectComparison	42	public		unclassified	inventoried	—	—	—	—	—
@@ -3401,13 +3419,12 @@ LSV.MixedFlux	LSV.mixed_coefficient_derivative	LSV.MixedFlux	10	public		unclassi
 LSV.MixedFlux	LSV.mixed_entropy_flux	LSV.MixedFlux	37	public		unclassified	inventoried	—	—	—	—	—
 LSV.MixedFluxModelIdentity	LSV.SelectedFiniteDensitySequence.limit_conditional_moment_positive	LSV.MixedFluxModelIdentity	19	public		unclassified	inventoried	—	—	—	—	—
 LSV.MixedFluxModelIdentity	LSV.SelectedFiniteDensitySequence.limit_mixed_flux_model_identity	LSV.MixedFluxModelIdentity	37	public		unclassified	inventoried	—	—	—	—	—
+LSV.MollifierApproximation	LSV.instIsAddHaarMeasureProdRealVolume_lSV	LSV.MollifierApproximation	11	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.MomentTestLinearity	LSV.densityTestPairing_add	LSV.MomentTestLinearity	8	public		unclassified	inventoried	—	—	—	—	—
 LSV.MomentTestLinearity	LSV.densityTestPairing_const_mul	LSV.MomentTestLinearity	16	public		unclassified	inventoried	—	—	—	—	—
 LSV.MomentTestLinearity	LSV.PeriodicScalarGrid.FiniteFourierTrajectory.momentInterpolant_add	LSV.MomentTestLinearity	25	public		unclassified	inventoried	—	—	—	—	—
 LSV.MomentTestLinearity	LSV.PeriodicScalarGrid.FiniteFourierTrajectory.momentInterpolant_const_mul	LSV.MomentTestLinearity	46	public		unclassified	inventoried	—	—	—	—	—
 LSV.MomentTestLinearity	LSV.PeriodicScalarGrid.FiniteFourierTrajectory.momentInterpolant_finset_sum	LSV.MomentTestLinearity	57	public		unclassified	inventoried	—	—	—	—	—
-LSV.NarrowContinuousKernel	LSV.narrowContinuous_evaluation_measurable	LSV.NarrowContinuousKernel	14	public		unclassified	inventoried	—	—	—	—	—
-LSV.NarrowContinuousKernel	LSV.narrowContinuous_toMeasure_measurable	LSV.NarrowContinuousKernel	38	public		unclassified	inventoried	—	—	—	—	—
 LSV.NarrowCurveMeasurableDensity	LSV.narrowContinuousCurve_measurable_density	LSV.NarrowCurveMeasurableDensity	16	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.NarrowLimitDomination	LSV.probability_narrow_limit_le_measure	LSV.NarrowLimitDomination	12	public		unclassified	inventoried	—	—	—	—	—
 LSV.NarrowLimitDomination	LSV.probability_density_of_le_volume	LSV.NarrowLimitDomination	34	public		unclassified	inventoried	—	—	—	—	—
@@ -3738,6 +3755,7 @@ LSV.PeriodicSourceBounds	LSV.TorusLSVData.sourceJ_upper_on	LSV.PeriodicSourceBou
 LSV.PeriodicSourceBounds	LSV.TorusLSVData.sourceHx_upper_on	LSV.PeriodicSourceBounds	150	public		unclassified	inventoried	—	—	—	—	—
 LSV.PeriodicSpaceTimeTests	LSV.periodicTimeTest_smooth_slice	LSV.PeriodicSpaceTimeTests	44	public		unclassified	inventoried	—	—	—	—	—
 LSV.PeriodicSpaceTimeTests	LSV.periodicTimeTest_derivative_continuous	LSV.PeriodicSpaceTimeTests	47	public		unclassified	inventoried	—	—	—	—	—
+LSV.PeriodicSpaceTimeTests	LSV.instIsFiniteMeasureProdRealActiveRectMeasure	LSV.PeriodicSpaceTimeTests	55	public		unclassified	inventoried	—	—	—	—	—
 LSV.PeriodicSpaceTimeTests	LSV.active_rect_ae_cylinder	LSV.PeriodicSpaceTimeTests	58	public		unclassified	inventoried	—	—	—	—	—
 LSV.PeriodicSpaceTimeTests	LSV.continuous_active_rect_bound	LSV.PeriodicSpaceTimeTests	66	public		unclassified	inventoried	—	—	—	—	—
 LSV.PeriodicSpaceTimeTests	LSV.periodicTimeTest_product_integrable	LSV.PeriodicSpaceTimeTests	71	public		unclassified	inventoried	—	—	—	—	—
@@ -3938,6 +3956,7 @@ LSV.PlanarEulerNormalizedCoefficients	LSV.PlanarCoefficientField.eulerStep_adjoi
 LSV.PlanarEulerVariationBudget	LSV.finite_variation_fourth_bound	LSV.PlanarEulerVariationBudget	13	public	Numerical analysis	module hint	inventoried	—	—	—	—	—
 LSV.PlanarEulerVariationBudget	LSV.PlanarCoefficientField.euler_grid_projection_fourth	LSV.PlanarEulerVariationBudget	56	public	Numerical analysis	module hint	inventoried	—	—	—	—	—
 LSV.PlanarEulerVariationBudget	LSV.PlanarCoefficientField.euler_grid_variation_fourth	LSV.PlanarEulerVariationBudget	75	public	Numerical analysis	module hint	inventoried	—	—	—	—	—
+LSV.PlanarGaussianChain	LSV.planarGaussianHistoryKernel_markov	LSV.PlanarGaussianChain	14	public		unclassified	inventoried	—	—	—	—	—
 LSV.PlanarGaussianChain	LSV.planarGaussianMarginal_zero	LSV.PlanarGaussianChain	30	public		unclassified	inventoried	—	—	—	—	—
 LSV.PlanarGaussianChain	LSV.planarGaussianTrajectoryLaw_condDistrib	LSV.PlanarGaussianChain	54	public		unclassified	inventoried	—	—	—	—	—
 LSV.PlanarGaussianChain	LSV.planarGaussianMarginal_succ	LSV.PlanarGaussianChain	62	public		unclassified	inventoried	—	—	—	—	—
@@ -4093,8 +4112,10 @@ LSV.PlanarGaussianTestMartingale	LSV.planarGaussianTestCompensated_increment	LSV
 LSV.PlanarGaussianTestMartingale	LSV.planarGaussian_test_past_identity	LSV.PlanarGaussianTestMartingale	139	public	Probability	module hint	inventoried	—	—	—	—	—
 LSV.PlanarGaussianTestMartingale	LSV.PlanarCoefficientField.euler_generator_kernel_past_identity	LSV.PlanarGaussianTestMartingale	155	public	Probability	module hint	inventoried	—	—	—	—	—
 LSV.PlanarGaussianTower	LSV.planarGaussian_lintegral_next	LSV.PlanarGaussianTower	10	public		unclassified	inventoried	—	—	—	—	—
+LSV.PlanarGaussianTransition	LSV.planarStandardGaussian_probability	LSV.PlanarGaussianTransition	27	public		unclassified	inventoried	—	—	—	—	—
 LSV.PlanarGaussianTransition	LSV.PlanarGaussianStep.update_measurable	LSV.PlanarGaussianTransition	37	public		unclassified	inventoried	—	—	—	—	—
 LSV.PlanarGaussianTransition	LSV.PlanarGaussianStep.update_measurable_right	LSV.PlanarGaussianTransition	47	public		unclassified	inventoried	—	—	—	—	—
+LSV.PlanarGaussianTransition	LSV.PlanarGaussianStep.kernel_markov	LSV.PlanarGaussianTransition	59	public		unclassified	inventoried	—	—	—	—	—
 LSV.PlanarGaussianTransition	LSV.PlanarGaussianStep.kernel_apply	LSV.PlanarGaussianTransition	62	public		unclassified	inventoried	—	—	—	—	—
 LSV.PlanarGaussianTransition	LSV.PlanarGaussianStep.integral_kernel	LSV.PlanarGaussianTransition	71	public		unclassified	inventoried	—	—	—	—	—
 LSV.PlanarGaussianTransition	LSV.PlanarGaussianStep.integrable_kernel_iff	LSV.PlanarGaussianTransition	77	public		unclassified	inventoried	—	—	—	—	—
@@ -4121,6 +4142,7 @@ LSV.PlanarKilledObservationError	LSV.planarKilledPrimitive_L1_bound	LSV.PlanarKi
 LSV.PlanarKilledObservationError	LSV.planarKilledPrimitive_observation_error	LSV.PlanarKilledObservationError	50	public		unclassified	inventoried	—	—	—	—	—
 LSV.PlanarKilledOccupation	LSV.planarKilledLaw_integral	LSV.PlanarKilledOccupation	17	public		unclassified	inventoried	—	—	—	—	—
 LSV.PlanarKilledOccupation	LSV.planarKilledLaw_mass	LSV.PlanarKilledOccupation	26	public		unclassified	inventoried	—	—	—	—	—
+LSV.PlanarKilledOccupation	LSV.planarKilledOccupation_isFiniteMeasure	LSV.PlanarKilledOccupation	41	public		unclassified	inventoried	—	—	—	—	—
 LSV.PlanarKilledOccupation	LSV.planarKilledOccupation_time_mem	LSV.PlanarKilledOccupation	47	public		unclassified	inventoried	—	—	—	—	—
 LSV.PlanarKilledOccupation	LSV.planarKilledOccupation_path_pairing	LSV.PlanarKilledOccupation	59	public		unclassified	inventoried	—	—	—	—	—
 LSV.PlanarKilledOccupation	LSV.planarKilledOccupation_path_primitive	LSV.PlanarKilledOccupation	87	public		unclassified	inventoried	—	—	—	—	—
@@ -5026,8 +5048,10 @@ LSV.ScalarEulerBracketError	LSV.scalar_cell_integrals_sum	LSV.ScalarEulerBracket
 LSV.ScalarEulerBracketError	LSV.scalarPolygonal_bracket_error	LSV.ScalarEulerBracketError	31	public	Numerical analysis	module hint	inventoried	—	—	—	—	—
 LSV.ScalarEulerBracketError	LSV.OriginalLSVCoefficientValues.scalarEuler_grid_increment_fourth	LSV.ScalarEulerBracketError	54	public	Numerical analysis	module hint	inventoried	—	—	—	—	—
 LSV.ScalarEulerBracketError	LSV.OriginalLSVCoefficientValues.scalarEuler_bracket_error_budget	LSV.ScalarEulerBracketError	73	public	Numerical analysis	module hint	inventoried	—	—	—	—	—
+LSV.ScalarEulerChain	LSV.OriginalLSVCoefficientValues.scalarEulerKernel_markov	LSV.ScalarEulerChain	20	public	Numerical analysis	module hint	inventoried	—	—	—	—	—
 LSV.ScalarEulerChain	LSV.OriginalLSVCoefficientValues.scalarEulerKernel_apply	LSV.ScalarEulerChain	25	public	Numerical analysis	module hint	inventoried	—	—	—	—	—
 LSV.ScalarEulerChain	LSV.OriginalLSVCoefficientValues.scalarEulerKernel_variance_bounds	LSV.ScalarEulerChain	30	public	Numerical analysis	module hint	inventoried	—	—	—	—	—
+LSV.ScalarEulerChain	LSV.OriginalLSVCoefficientValues.scalarEulerHistoryKernel_markov	LSV.ScalarEulerChain	44	public	Numerical analysis	module hint	inventoried	—	—	—	—	—
 LSV.ScalarEulerChain	LSV.OriginalLSVCoefficientValues.scalarEulerLaw_zero	LSV.ScalarEulerChain	57	public	Numerical analysis	module hint	inventoried	—	—	—	—	—
 LSV.ScalarEulerChain	LSV.OriginalLSVCoefficientValues.scalarEulerTrajectoryLaw_condDistrib	LSV.ScalarEulerChain	79	public	Numerical analysis	module hint	inventoried	—	—	—	—	—
 LSV.ScalarEulerChain	LSV.OriginalLSVCoefficientValues.scalarEulerLaw_succ	LSV.ScalarEulerChain	87	public	Numerical analysis	module hint	inventoried	—	—	—	—	—
@@ -5271,6 +5295,7 @@ LSV.ScalarGaussianRecovery	LSV.ScalarPeriodicKernel.gaussian_average_test_tendst
 LSV.ScalarGaussianSquareBudget	LSV.periodicGaussian_reflected_mass	LSV.ScalarGaussianSquareBudget	12	public		unclassified	inventoried	—	—	—	—	—
 LSV.ScalarGaussianSquareBudget	LSV.periodicGaussian_convolution_square	LSV.ScalarGaussianSquareBudget	23	public		unclassified	inventoried	—	—	—	—	—
 LSV.ScalarGaussianSquareBudget	LSV.SmoothPeriodicScalarInput.gaussian_smoothed_initial_square	LSV.ScalarGaussianSquareBudget	48	public		unclassified	inventoried	—	—	—	—	—
+LSV.ScalarGaussianTransition	LSV.scalarGaussianKernel_markov	LSV.ScalarGaussianTransition	19	public		unclassified	inventoried	—	—	—	—	—
 LSV.ScalarGaussianTransition	LSV.gaussianPDFReal_uniform_bound	LSV.ScalarGaussianTransition	24	public		unclassified	inventoried	—	—	—	—	—
 LSV.ScalarGaussianTransition	LSV.scalarGaussianMixtureDensity_integrable_slice	LSV.ScalarGaussianTransition	42	public		unclassified	inventoried	—	—	—	—	—
 LSV.ScalarGaussianTransition	LSV.scalarGaussianMixtureDensity_pos	LSV.ScalarGaussianTransition	53	public		unclassified	inventoried	—	—	—	—	—
@@ -5488,7 +5513,10 @@ LSV.ScalarOccupationDensitySlices	LSV.scalarCurveOccupation_density_ae	LSV.Scala
 LSV.ScalarOccupationDensitySlices	LSV.scalarCurveOccupation_l2_density_slices	LSV.ScalarOccupationDensitySlices	66	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.ScalarOccupationMeasure	LSV.SmoothPeriodicScalarInput.weakDensity_compact_integrable	LSV.ScalarOccupationMeasure	13	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.ScalarOccupationMeasure	LSV.SmoothPeriodicScalarInput.weakDensity_compact_nonnegative	LSV.ScalarOccupationMeasure	17	public	Measure theory	module hint	inventoried	—	—	—	—	—
+LSV.ScalarOccupationMeasure	LSV.SmoothPeriodicScalarInput.scalarDensityOccupation_finite	LSV.ScalarOccupationMeasure	24	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.ScalarOccupationMeasure	LSV.SmoothPeriodicScalarInput.scalarCirclePoint_continuous	LSV.ScalarOccupationMeasure	33	public	Measure theory	module hint	inventoried	—	—	—	—	—
+LSV.ScalarOccupationMeasure	LSV.SmoothPeriodicScalarInput.scalarCircleOccupation_finite	LSV.ScalarOccupationMeasure	39	public	Measure theory	module hint	inventoried	—	—	—	—	—
+LSV.ScalarOccupationMeasure	LSV.SmoothPeriodicScalarInput.scalarLawOccupation_finite	LSV.ScalarOccupationMeasure	45	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.ScalarOccupationMeasure	LSV.SmoothPeriodicScalarInput.scalar_occupation_measure_eq	LSV.ScalarOccupationMeasure	50	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.ScalarOccupationMeasure	LSV.SmoothPeriodicScalarInput.scalar_occupation_integral_transfer	LSV.ScalarOccupationMeasure	88	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.ScalarOccupationMeasure	LSV.SmoothPeriodicScalarInput.scalar_occupation_integrable_iff	LSV.ScalarOccupationMeasure	98	public	Measure theory	module hint	inventoried	—	—	—	—	—
@@ -5557,6 +5585,8 @@ LSV.ScalarPathMartingaleObservationLimit	LSV.OriginalLSVCoefficientValues.scalar
 LSV.ScalarPathMartingaleObservationLimit	LSV.OriginalLSVCoefficientValues.scalarPathSquareCompensated_continuous	LSV.ScalarPathMartingaleObservationLimit	32	public	Probability	module hint	inventoried	—	—	—	—	—
 LSV.ScalarPathMartingaleObservationLimit	LSV.OriginalLSVCoefficientValues.scalarPath_martingale_observation_moments	LSV.ScalarPathMartingaleObservationLimit	42	public	Probability	module hint	inventoried	—	—	—	—	—
 LSV.ScalarPathMartingaleObservationLimit	LSV.OriginalLSVCoefficientValues.scalarEuler_martingale_observations_tendsto	LSV.ScalarPathMartingaleObservationLimit	94	public	Probability	module hint	inventoried	—	—	—	—	—
+LSV.ScalarPathOccupation	LSV.scalarPathOccupation_finite	LSV.ScalarPathOccupation	16	public		unclassified	inventoried	—	—	—	—	—
+LSV.ScalarPathOccupation	LSV.scalarCurveOccupation_finite	LSV.ScalarPathOccupation	26	public		unclassified	inventoried	—	—	—	—	—
 LSV.ScalarPathOccupation	LSV.scalarPathOccupation_integral_bounded	LSV.ScalarPathOccupation	31	public		unclassified	inventoried	—	—	—	—	—
 LSV.ScalarPathOccupation	LSV.scalarPathOccupation_eq_curve	LSV.ScalarPathOccupation	49	public		unclassified	inventoried	—	—	—	—	—
 LSV.ScalarPeriodicJetExtension	LSV.scalar_periodic_representative	LSV.ScalarPeriodicJetExtension	9	public		unclassified	inventoried	—	—	—	—	—
@@ -6150,11 +6180,14 @@ LSV.SpaceTimeCoefficientExtension	LSV.extendedSpaceTimeCoefficient_ae_growth	LSV
 LSV.SpaceTimeCoefficientExtension	LSV.coefficientSpatialTestSection_derivative	LSV.SpaceTimeCoefficientExtension	73	public		unclassified	inventoried	—	—	—	—	—
 LSV.SpaceTimeCoefficientExtension	LSV.sectionwise_coefficient_weak_derivative	LSV.SpaceTimeCoefficientExtension	82	public		unclassified	inventoried	—	—	—	—	—
 LSV.SpaceTimeCoefficientExtension	LSV.extendedSpaceTimeCoefficient_weak_derivative	LSV.SpaceTimeCoefficientExtension	104	public		unclassified	inventoried	—	—	—	—	—
+LSV.SpaceTimeCoefficientMollifier	LSV.instIsAddHaarMeasureProdRealVolume_lSV_5	LSV.SpaceTimeCoefficientMollifier	12	public	Measure theory	module hint	inventoried	—	—	—	—	—
+LSV.SpaceTimeCoefficientMollifier	LSV.instIsAddHaarMeasureCoefficientSpaceVolume	LSV.SpaceTimeCoefficientMollifier	14	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.SpaceTimeCoefficientMollifier	LSV.coefficientSpaceKernel_smooth	LSV.SpaceTimeCoefficientMollifier	31	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.SpaceTimeCoefficientMollifier	LSV.coefficientSpaceKernel_compact	LSV.SpaceTimeCoefficientMollifier	34	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.SpaceTimeCoefficientMollifier	LSV.coefficientSpaceKernel_integrable	LSV.SpaceTimeCoefficientMollifier	37	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.SpaceTimeCoefficientMollifier	LSV.coefficientSpaceKernel_nonneg	LSV.SpaceTimeCoefficientMollifier	40	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.SpaceTimeCoefficientMollifier	LSV.coefficientSpaceKernel_mass	LSV.SpaceTimeCoefficientMollifier	43	public	Measure theory	module hint	inventoried	—	—	—	—	—
+LSV.SpaceTimeCoefficientMollifier	LSV.coefficientSpaceKernelMeasure_probability	LSV.SpaceTimeCoefficientMollifier	49	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.SpaceTimeCoefficientMollifier	LSV.coefficientSpaceKernelMeasure_support	LSV.SpaceTimeCoefficientMollifier	57	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.SpaceTimeCoefficientMollifier	LSV.coefficientSpaceMollify_average	LSV.SpaceTimeCoefficientMollifier	73	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.SpaceTimeCoefficientMollifier	LSV.coefficientSpaceMollify_smooth	LSV.SpaceTimeCoefficientMollifier	80	public	Measure theory	module hint	inventoried	—	—	—	—	—
@@ -7662,6 +7695,7 @@ LSV.TorusFactorMarginal	LSV.SelectedFiniteDensitySequence.torusFactorLaw_initial
 LSV.TorusFactorMarginal	LSV.SelectedFiniteDensitySequence.torusFactorLaw_lintegral	LSV.TorusFactorMarginal	52	public		unclassified	inventoried	—	—	—	—	—
 LSV.TorusGaussianEntropyLower	LSV.TorusLSVData.entropy_reference_lower	LSV.TorusGaussianEntropyLower	13	public	Analysis	module hint	inventoried	—	—	—	—	—
 LSV.TorusGaussianEntropyLower	LSV.TorusLSVData.entropy_gaussian_lower	LSV.TorusGaussianEntropyLower	70	public	Analysis	module hint	inventoried	—	—	—	—	—
+LSV.TorusInitialLaw	LSV.SmoothPeriodicScalarCurve.initialRectangle_probability	LSV.TorusInitialLaw	15	public		unclassified	inventoried	—	—	—	—	—
 LSV.TorusInitialLaw	LSV.SmoothPeriodicScalarCurve.initialTorusLaw_integral	LSV.TorusInitialLaw	27	public		unclassified	inventoried	—	—	—	—	—
 LSV.TorusInitialLaw	LSV.SelectedFiniteDensitySequence.torusLawReal_initial_eq	LSV.TorusInitialLaw	45	public		unclassified	inventoried	—	—	—	—	—
 LSV.TorusLawWeakEquation	LSV.SelectedFiniteDensitySequence.torus_law_temporal_test_integrable	LSV.TorusLawWeakEquation	13	public		unclassified	inventoried	—	—	—	—	—
@@ -7674,7 +7708,10 @@ LSV.TorusOccupationIdentity	LSV.SelectedFiniteDensitySequence.lawOccupation_tens
 LSV.TorusOccupationIdentity	LSV.SelectedFiniteDensitySequence.densityTorusOccupation_tensor_integral	LSV.TorusOccupationIdentity	26	public		unclassified	inventoried	—	—	—	—	—
 LSV.TorusOccupationIdentity	LSV.SelectedFiniteDensitySequence.torus_occupation_measure_eq	LSV.TorusOccupationIdentity	53	public		unclassified	inventoried	—	—	—	—	—
 LSV.TorusOccupationMeasures	LSV.SelectedFiniteDensitySequence.occupationBase_le	LSV.TorusOccupationMeasures	19	public	Measure theory	module hint	inventoried	—	—	—	—	—
+LSV.TorusOccupationMeasures	LSV.SelectedFiniteDensitySequence.densityOccupation_finite	LSV.TorusOccupationMeasures	26	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.TorusOccupationMeasures	LSV.SelectedFiniteDensitySequence.jointTorusPoint_continuous	LSV.TorusOccupationMeasures	36	public	Measure theory	module hint	inventoried	—	—	—	—	—
+LSV.TorusOccupationMeasures	LSV.SelectedFiniteDensitySequence.densityTorusOccupation_finite	LSV.TorusOccupationMeasures	42	public	Measure theory	module hint	inventoried	—	—	—	—	—
+LSV.TorusOccupationMeasures	LSV.SelectedFiniteDensitySequence.lawOccupation_finite	LSV.TorusOccupationMeasures	50	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.TorusOccupationTransfer	LSV.SelectedFiniteDensitySequence.lawOccupation_integral_transfer	LSV.TorusOccupationTransfer	13	public		unclassified	inventoried	—	—	—	—	—
 LSV.TorusOccupationTransfer	LSV.SelectedFiniteDensitySequence.lawOccupation_integrable_iff	LSV.TorusOccupationTransfer	26	public		unclassified	inventoried	—	—	—	—	—
 LSV.TorusOccupationTransfer	LSV.SelectedFiniteDensitySequence.timeLaw_integral_transfer	LSV.TorusOccupationTransfer	44	public		unclassified	inventoried	—	—	—	—	—
@@ -7796,6 +7833,7 @@ LSV.WeakLocalization	LSV.weak_derivative_cutoff	LSV.WeakLocalization	36	public		
 LSV.WeakLocalization	LSV.exists_smooth_cutoff_for_compact	LSV.WeakLocalization	77	public		unclassified	inventoried	—	—	—	—	—
 LSV.WeakLocalization	LSV.cutoff_one_and_derivative_zero	LSV.WeakLocalization	91	public		unclassified	inventoried	—	—	—	—	—
 LSV.WeakLocalization	LSV.local_weak_product	LSV.WeakLocalization	105	public		unclassified	inventoried	—	—	—	—	—
+LSV.WeakMollification	LSV.instIsAddHaarMeasureProdRealVolume_lSV_1	LSV.WeakMollification	10	public	Measure theory	module hint	inventoried	—	—	—	—	—
 LSV.WeakRootWeightedProducts	LSV.density_weighted_product_holder	LSV.WeakRootWeightedProducts	9	public		unclassified	inventoried	—	—	—	—	—
 LSV.WeakRootWeightedProducts	LSV.weak_score_power_from_root	LSV.WeakRootWeightedProducts	29	public		unclassified	inventoried	—	—	—	—	—
 LSV.WeakRootWeightedProducts	LSV.weak_derivative_weighted_from_root	LSV.WeakRootWeightedProducts	47	public		unclassified	inventoried	—	—	—	—	—
@@ -7892,6 +7930,9 @@ Martingales et primitives progressives	LSV.OriginalLSVCoefficientValues.martinga
 Martingales et primitives progressives	LSV.OriginalLSVCoefficientValues.martingalePrimitiveProduct_martingale	LSV.MartingalePrimitiveProduct	149	public	Stochastic calculus	reviewed	migrated	generalize	La continuité fournit la progressivité forte et permet d'appliquer le résultat pour un conducteur progressif.	d.T	StronglyAdapted.isStronglyProgressive_of_continuous, martingalePrimitiveProduct_martingale_of_progressive	DufetelleMath.StochasticCalculus.martingalePrimitiveProduct_martingale
 Nonnegative local martingales with constant expectations	LSV.nonnegative_local_martingale_supermartingale	LSV.NonnegativeLocalSupermartingale	23	public	Probability and stochastic calculus	catalogue	inventoried	—	—	—	—	—
 Nonnegative local martingales with constant expectations	LSV.nonnegative_local_martingale_of_constant_expectation	LSV.NonnegativeLocalSupermartingale	36	public	Probability and stochastic calculus	catalogue	inventoried	—	—	—	—	—
+Noyaux des familles de lois étroitement continues	LSV.narrowContinuous_evaluation_measurable	LSV.NarrowContinuousKernel	15	public	Probability	reviewed	migrated	extract_imports	Pour les ouverts, la semi-continuité inférieure vient de Portmanteau. Les compléments et réunions disjointes étendent la mesurabilité à tous les boréliens.	—	ProbabilityMeasure.le_liminf_measure_open_of_tendsto, MeasurableSet.induction_on_open	DufetelleMath.Probability.narrowContinuous_evaluation_measurable
+Noyaux des familles de lois étroitement continues	LSV.narrowContinuous_toMeasure_measurable	LSV.NarrowContinuousKernel	22	public	Probability	reviewed	migrated	extract_imports	La tribu sur les mesures est engendrée par les évaluations boréliennes. La famille continue fournit chacune de ces évaluations mesurables.	—	narrowContinuous_evaluation_measurable, Measure.measurable_of_measurable_coe	DufetelleMath.Probability.narrowContinuous_toMeasure_measurable
+Noyaux des familles de lois étroitement continues	LSV.narrowContinuousKernel_markov	LSV.NarrowContinuousKernel	35	public	Probability	reviewed	migrated	extract_imports	Les valeurs du noyau sont des probabilités par la coercition de ProbabilityMeasure. La continuité étroite sert à la mesurabilité du noyau.	—	narrowContinuousKernel, IsProbabilityMeasure	DufetelleMath.Probability.narrowContinuousKernel_markov
 Pathwise uniqueness for the scalar diffusion	LSV.OriginalLSVCoefficientValues.scalarSDE_pathwise_unique_of_brownian	LSV.ScalarWeakExistenceUniqueness	15	public	Scalar diffusions and PDEs	catalogue	inventoried	—	—	—	—	—
 Pathwise uniqueness for the scalar diffusion	LSV.OriginalLSVCoefficientValues.scalarEuler_exists_pathwise_unique_solution	LSV.ScalarWeakExistenceUniqueness	37	public	Scalar diffusions and PDEs	catalogue	inventoried	—	—	—	—	—
 Periodic weak existence and a continuous law curve	LSV.SmoothPeriodicScalarCurve.exists_periodic_probability_curve	LSV.PeriodicProbabilityCurveExistence	15	public	LSV constructions and entropy	catalogue	inventoried	—	—	—	—	—
@@ -7903,9 +7944,11 @@ Produits de primitives et compensation après retrait du drift	LSV.OriginalLSVCo
 Produits de primitives et compensation après retrait du drift	LSV.scalar_integrated_equation_absolutelyContinuous	LSV.ScalarIntegralProductRule	11	public	Analysis	reviewed	migrated	generalize	Résulte de l’absolue continuité d’une primitive L¹ et d’une représentation sur l’intervalle entre les deux bornes.		IntervalIntegrable.absolutelyContinuousOnInterval_intervalIntegral, AbsolutelyContinuousOnInterval.congr	DufetelleMath.Analysis.integrated_equation_absolutelyContinuous
 Produits de primitives et compensation après retrait du drift	LSV.scalar_integrated_product_identity	LSV.ScalarIntegralProductRule	22	public	Analysis	reviewed	migrated	generalize	Les dérivées des primitives coïncident presque partout avec les seconds membres. La formule de produit s’applique aussi à l’intervalle parcouru en sens inverse.		AbsolutelyContinuousOnInterval.integral_deriv_mul_eq_sub, IntervalIntegrable.ae_hasDerivAt_integral	DufetelleMath.Analysis.integrated_product_identity
 Produits de primitives et compensation après retrait du drift	LSV.scalar_integrated_square_identity	LSV.ScalarIntegralProductRule	32	public	Analysis	reviewed	migrated	generalize	La règle du carré est le cas des deux primitives égales. La preuve se réduit à la commutativité du produit et à l’orientation de l’intégrale.		integrated_product_identity	DufetelleMath.Analysis.integrated_square_identity
+Smoothing a drift while preserving its one-sided bound	LSV.instIsAddHaarMeasureProdRealVolume_lSV_2	LSV.ConcreteDriftApproximation	9	public	LSV constructions and entropy	catalogue	inventoried	—	—	—	—	—
 Smoothing a drift while preserving its one-sided bound	LSV.extendedFactorDrift_measurable	LSV.ConcreteDriftApproximation	17	public	LSV constructions and entropy	catalogue	inventoried	—	—	—	—	—
 Smoothing a drift while preserving its one-sided bound	LSV.extendedFactorDrift_growth	LSV.ConcreteDriftApproximation	21	public	LSV constructions and entropy	catalogue	inventoried	—	—	—	—	—
 Smoothing a drift while preserving its one-sided bound	LSV.extendedFactorDrift_one_sided	LSV.ConcreteDriftApproximation	34	public	LSV constructions and entropy	catalogue	inventoried	—	—	—	—	—
+Smoothing a drift while preserving its one-sided bound	LSV.coefficientKernelMeasure_probability	LSV.ConcreteDriftApproximation	47	public	LSV constructions and entropy	catalogue	inventoried	—	—	—	—	—
 Smoothing a drift while preserving its one-sided bound	LSV.coefficientKernelMeasure_factor_support	LSV.ConcreteDriftApproximation	54	public	LSV constructions and entropy	catalogue	inventoried	—	—	—	—	—
 Smoothing a drift while preserving its one-sided bound	LSV.factorGrowth_locallyIntegrable	LSV.ConcreteDriftApproximation	80	public	LSV constructions and entropy	catalogue	inventoried	—	—	—	—	—
 Smoothing a drift while preserving its one-sided bound	LSV.cutOffFactorDrift_locallyIntegrable	LSV.ConcreteDriftApproximation	89	public	LSV constructions and entropy	catalogue	inventoried	—	—	—	—	—
@@ -8215,6 +8258,7 @@ Foundations.Analysis.MixedSobolevPrimitiveClosure	LSV.ae_spatial_energy_le_of_ae
 Foundations.Analysis.PartialDerivativeContinuity	LSV.contDiff_partial_iteratedFDeriv	Foundations.Analysis.PartialDerivativeContinuity	19	public	Analysis	module	inventoried	—	—	—	—	—
 Foundations.Analysis.PartialDerivativeContinuity	LSV.continuous_partial_iteratedFDeriv	Foundations.Analysis.PartialDerivativeContinuity	51	public	Analysis	module	inventoried	—	—	—	—	—
 Foundations.Analysis.PartialDerivativeContinuity	LSV.continuous_norm_partial_iteratedFDeriv	Foundations.Analysis.PartialDerivativeContinuity	59	public	Analysis	module	inventoried	—	—	—	—	—
+Foundations.Analysis.PlanarMollifier	LSV.instIsAddHaarMeasureProdRealVolume_foundations	Foundations.Analysis.PlanarMollifier	26	public	Analysis	module	inventoried	—	—	—	—	—
 Foundations.Analysis.PlanarMollifier	LSV.lsvKernel_smooth	Foundations.Analysis.PlanarMollifier	29	public	Analysis	module	inventoried	—	—	—	—	—
 Foundations.Analysis.PlanarMollifier	LSV.lsvKernel_compact	Foundations.Analysis.PlanarMollifier	32	public	Analysis	module	inventoried	—	—	—	—	—
 Foundations.Analysis.PlanarMollifier	LSV.lsvKernel_integrable	Foundations.Analysis.PlanarMollifier	35	public	Analysis	module	inventoried	—	—	—	—	—
@@ -8564,11 +8608,15 @@ Martingales et primitives progressives	DufetelleMath.StochasticCalculus.martinga
 Mixed-flux convergence with unbounded multipliers	LSV.weighted_sqrt_product_moment	Foundations.MeasureTheory.UnboundedMixedDensityConvergence	18	public	Conditioning and fluxes	catalogue	inventoried	—	—	—	—	—
 Mixed-flux convergence with unbounded multipliers	LSV.unbounded_mixed_flux_L1_tendsto	Foundations.MeasureTheory.UnboundedMixedDensityConvergence	69	public	Conditioning and fluxes	catalogue	inventoried	—	—	—	—	—
 Mixed-flux convergence with unbounded multipliers	LSV.unbounded_mixed_flux_L1_tendsto_of_strong_L1	Foundations.MeasureTheory.UnboundedMixedDensityConvergence	104	public	Conditioning and fluxes	catalogue	inventoried	—	—	—	—	—
+Mollification and weak differentiation	LSV.instIsAddHaarMeasureProdRealVolume_foundations_1	Foundations.Analysis.PlanarWeakMollification	10	public	Analysis and weak differentiation	catalogue	inventoried	—	—	—	—	—
 Mollification and weak differentiation	LSV.reflectedKernelTest_derivative	Foundations.Analysis.PlanarWeakMollification	26	public	Analysis and weak differentiation	catalogue	inventoried	—	—	—	—	—
 Mollification and weak differentiation	LSV.lsvMollify_eq_right	Foundations.Analysis.PlanarWeakMollification	36	public	Analysis and weak differentiation	catalogue	inventoried	—	—	—	—	—
 Mollification and weak differentiation	LSV.lsvMollify_derivative_kernel	Foundations.Analysis.PlanarWeakMollification	44	public	Analysis and weak differentiation	catalogue	inventoried	—	—	—	—	—
 Mollification and weak differentiation	LSV.weak_derivative_convolution_of_smooth_compact	Foundations.Analysis.PlanarWeakMollification	57	public	Analysis and weak differentiation	catalogue	inventoried	—	—	—	—	—
 Mollification and weak differentiation	LSV.weak_derivative_mollify	Foundations.Analysis.PlanarWeakMollification	96	public	Analysis and weak differentiation	catalogue	inventoried	—	—	—	—	—
+Noyaux des familles de lois étroitement continues	DufetelleMath.Probability.narrowContinuous_evaluation_measurable	DufetelleMath.Probability.NarrowContinuousKernel	15	public	Probability	reviewed	reviewed	already_general	Pour les ouverts, la semi-continuité inférieure vient de Portmanteau. Les compléments et réunions disjointes étendent la mesurabilité à tous les boréliens.	—	ProbabilityMeasure.le_liminf_measure_open_of_tendsto, MeasurableSet.induction_on_open	—
+Noyaux des familles de lois étroitement continues	DufetelleMath.Probability.narrowContinuous_toMeasure_measurable	DufetelleMath.Probability.NarrowContinuousKernel	39	public	Probability	reviewed	reviewed	already_general	La tribu sur les mesures est engendrée par les évaluations boréliennes. La famille continue fournit chacune de ces évaluations mesurables.	—	narrowContinuous_evaluation_measurable, Measure.measurable_of_measurable_coe	—
+Noyaux des familles de lois étroitement continues	DufetelleMath.Probability.narrowContinuousKernel_markov	DufetelleMath.Probability.NarrowContinuousKernel	52	public	Probability	reviewed	reviewed	already_general	Les valeurs du noyau sont des probabilités par la coercition de ProbabilityMeasure. La continuité étroite sert à la mesurabilité du noyau.	—	narrowContinuousKernel, IsProbabilityMeasure	—
 Path-space tightness from fourth moments	LSV.measure_abs_gt_of_fourth_bound	Foundations.Probability.ContinuousPathTightness	21	public	Probability and stochastic calculus	catalogue	inventoried	—	—	—	—	—
 Path-space tightness from fourth moments	LSV.scalarGridBadSet_bound	Foundations.Probability.ContinuousPathTightness	42	public	Probability and stochastic calculus	catalogue	inventoried	—	—	—	—	—
 Path-space tightness from fourth moments	LSV.scalarGridBadUnion_bound	Foundations.Probability.ContinuousPathTightness	79	public	Probability and stochastic calculus	catalogue	inventoried	—	—	—	—	—

@@ -17,6 +17,7 @@ The top-level `LSV` remains available for projects that use its broad interface.
 | Finite discrete Gronwall | `Foundations.Analysis.DiscreteGronwall` |
 | Weighted real convolution against a measure | `DufetelleMath.MeasureTheory` |
 | Products and squares of absolutely continuous primitives | `DufetelleMath.Analysis.IntervalPrimitiveProduct` |
+| Measurable Markov kernels from narrowly continuous laws | `DufetelleMath.Probability.NarrowContinuousKernel` |
 | Weighted martingale increments and adapted time primitives | `DufetelleMath.Probability` |
 | Drift-corrected martingale products | `DufetelleMath.StochasticCalculus.DriftCorrectedProduct` |
 | Martingale product with a Lebesgue time primitive | `DufetelleMath.StochasticCalculus` |

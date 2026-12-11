@@ -23,6 +23,10 @@ COMMAND = re.compile(
     r"(?m)^[^\S\n]*(?:(?:@\[[^\]\n]+\]|(?:private|protected|public|noncomputable|local|scoped))\s+)*"
     r"(?P<kind>theorem|lemma)\s+(?P<name>[^\s({\[:]+)"
 )
+INSTANCE_COMMAND = re.compile(
+    r"(?m)^[^\S\n]*(?:(?:@\[[^\]\n]+\]|(?:private|protected|public|noncomputable|local|scoped))\s+)*"
+    r"(?P<keyword>instance)\b"
+)
 IGNORED = re.compile(r'/-|--[^\n]*|"(?:(?:\\.)|[^"\\])*"')
 COMMENT = re.compile(r"/-|-/")
 
@@ -74,7 +78,15 @@ def family_and_discipline(module: str, catalogue: dict) -> tuple[str, str, str]:
     return family, "", "unclassified"
 
 
-def source_theorems(paths: dict[str, Path]):
+def proposition_instances(module: str, source: str, by_location: dict):
+    """Find authored instance commands elaborated as kernel theorems."""
+    for match in INSTANCE_COMMAND.finditer(source):
+        line = source.count("\n", 0, match.start("keyword")) + 1
+        for row in by_location.get((module, line), ()):
+            yield module, line, row["user_name"]
+
+
+def source_propositions(paths: dict[str, Path], by_location: dict):
     owned = set(paths.values())
     tracked = subprocess.check_output(["git", "ls-files", "-z", "--", "*.lean"], cwd=ROOT, text=True)
     for rel in filter(None, tracked.split("\0")):
@@ -85,6 +97,7 @@ def source_theorems(paths: dict[str, Path]):
         source = strip_comments_and_strings(path.read_text(encoding="utf-8"))
         for match in COMMAND.finditer(source):
             yield module, source.count("\n", 0, match.start("name")) + 1, match["name"].removeprefix("_root_.")
+        yield from proposition_instances(module, source, by_location)
 
 
 def check_reference(rows: list[dict], replacements: dict[str, tuple[str, str]], reference: Path) -> None:
@@ -164,7 +177,7 @@ def generate(inventory: Path, output: Path, ledger: Path, reference: Path) -> No
     rows = []
     errors = []
     seen = set()
-    for module, line, short_name in source_theorems(paths):
+    for module, line, short_name in source_propositions(paths, by_location):
         matches = [r for r in by_location[module, line]
                    if r["user_name"] == short_name or r["user_name"].endswith("." + short_name)]
         if not matches:
@@ -202,7 +215,7 @@ def generate(inventory: Path, output: Path, ledger: Path, reference: Path) -> No
         )))
     counts = Counter(row["status"] for row in rows)
     reviewed = len(rows) - counts["inventoried"]
-    print(f"{len(paths)} library modules, {len(rows)} named source theorems/lemmas, "
+    print(f"{len(paths)} library modules, {len(rows)} authored source propositions, "
           f"{sum(row['module'].startswith('LSV.') for row in rows)} in LSV, "
           f"{reviewed} reviewed, {counts['migrated']} historical theorems migrated.")
 

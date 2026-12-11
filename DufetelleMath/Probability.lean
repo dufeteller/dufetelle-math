@@ -7,5 +7,6 @@ import DufetelleMath.Probability.MartingalePastIncrement
 import DufetelleMath.Probability.ProgressiveTimeIntegral
 import DufetelleMath.Probability.ProgressivePrimitiveProduct
 import DufetelleMath.Probability.RegularProcessVersion
+import DufetelleMath.Probability.NarrowContinuousKernel
 
 /-! Probability laws, couplings, martingales and continuous paths. -/
