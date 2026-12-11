@@ -56,6 +56,21 @@ This result was already indexed in release 1.0.0.
 Lean declaration `DufetelleMath.Analysis.mixed_sobolev_primitive_closure`
 after `import Foundations.Analysis.MixedSobolevPrimitiveClosure`. [Lean source](../Foundations/Analysis/MixedSobolevPrimitiveClosure.lean)
 
+### Weak derivative transport by exponentiation
+
+`dfm.analysis.exponential-sobolev-transport` · Level B · Certified
+
+**Hypotheses.** The original planar field has both weak directional derivatives. The transported field, its candidate derivatives and the field divided by the positive normal coordinate are locally integrable in the physical coordinates.
+
+**Conclusion.** Exponentiating the second coordinate transports both weak derivatives, with the Jacobian correction in the normal direction, after zero extension to the full plane.
+
+**Formal proof.** Pull compact tests away from the boundary back through exponentiation, then use dominated convergence for the boundary cutoff and its derivative.
+
+**Scope.** The argument uses local integrability of the transported field divided by its normal coordinate to eliminate the boundary term.
+
+Lean declaration `DufetelleMath.Analysis.exp_root_weak_derivatives`
+after `import DufetelleMath.Analysis.ExponentialSobolevTransport`. [Lean source](../DufetelleMath/Analysis/ExponentialSobolevTransport.lean)
+
 
 ## Measure theory
 

@@ -149,7 +149,8 @@ def generate(inventory: Path, output: Path, ledger: Path) -> None:
                    visibility=declaration["visibility"], discipline=discipline,
                    classification=classification, status="inventoried")
         if review := reviews.pop(key, None):
-            row.update(review, classification="reviewed")
+            row.update({field: review[field] for field in fields if field in review},
+                       classification="reviewed")
         rows.append(row)
     if errors or reviews:
         raise ValueError(f"{len(errors)} source/Lean mismatches: {errors[:25]}; "

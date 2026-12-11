@@ -669,6 +669,28 @@
       "example": "Examples/DisciplinaryProbability.lean"
     },
     {
+      "id": "dfm.analysis.exponential-sobolev-transport",
+      "title": "Weak derivative transport by exponentiation",
+      "domain": "analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.exp_root_weak_derivatives",
+      "import_module": "DufetelleMath.Analysis.ExponentialSobolevTransport",
+      "keywords": [
+        "weak derivative",
+        "exponential change of coordinates",
+        "zero extension",
+        "boundary cutoff"
+      ],
+      "status": "certified",
+      "hypotheses": "The original planar field has both weak directional derivatives. The transported field, its candidate derivatives and the field divided by the positive normal coordinate are locally integrable in the physical coordinates.",
+      "conclusion": "Exponentiating the second coordinate transports both weak derivatives, with the Jacobian correction in the normal direction, after zero extension to the full plane.",
+      "proof": "Pull compact tests away from the boundary back through exponentiation, then use dominated convergence for the boundary cutoff and its derivative.",
+      "limits": "The argument uses local integrability of the transported field divided by its normal coordinate to eliminate the boundary term.",
+      "related": [
+        "dfm.analysis.mixed-sobolev-closure"
+      ]
+    },
+    {
       "id": "dfm.stochastic.martingale-primitive-product",
       "title": "Product correction for a bounded martingale and a time primitive",
       "domain": "stochastic-calculus",

@@ -14,9 +14,12 @@ commands, generated lemmas, structure projections and local proof steps.
 Each row matches a written declaration to its compiled Lean name and owning
 module. Module hints and catalogue assignments are provisional.
 
-The current inventory contains 8,632 named propositions in 2,419 modules.
-The 43 reviewed rows cover the martingale and weighted-convolution families.
-Fifteen historical proofs use their canonical theorems.
+The current inventory contains 8,639 named propositions in 2,420 modules.
+The 73 reviewed rows cover 48 reference declarations, including 18 traced through
+private replacements, and 25 additional results. Twenty historical public proofs use canonical theorems. The
+`previous` field traces the 18 private Sobolev lemmas moved or replaced in
+the canonical module. The migration count covers historical proofs retained
+at their public paths.
 
 - [inventory.tsv](inventory.tsv) contains the generated inventory.
 - [decisions.jsonl](decisions.jsonl) records the manual review. Its key is the
@@ -117,8 +120,49 @@ lake build +LSV.ScalarMeasureMollification +DufetelleMath.MeasureTheory
 python3 scripts/check_independent_client.py --proof verification/review/WeightedConvolutionClient.lean
 ```
 
-The next family is
-[exponential Sobolev transport](../../LSV/Analysis/ExponentialSobolevTransport.lean).
-The boundary cutoff uses local integrability of the transported root divided
-by the normal coordinate. This is the property to preserve in the general
-statement.
+The three open candidates are recorded in the ledger. They concern positivity,
+monotonicity and the uniform bound on the convolution.
+
+## Exponential Sobolev transport
+
+The [historical statements](../../LSV/Analysis/ExponentialSobolevTransport.lean)
+specialize the [canonical results](../../DufetelleMath/Analysis/ExponentialSobolevTransport.lean).
+The representative clients are
+[Heston Sobolev regularity](../../LSV/Heston/Model/SobolevRegularity.lean)
+and the [positive-factor Sobolev bridge](../../LSV/PositiveFactor/Scaffold/PhysicalSobolevBridge.lean).
+Their global Lᵖ hypotheses for (p>1) imply the local integrability needed
+by the new interface.
+
+On the positive half-plane the proof pulls compactly supported tests back
+through the exponential map. When extending by zero, local integrability of
+the transported field divided by the normal coordinate dominates the
+derivative of the cutoff on its transition strip. Thus the canonical
+boundary extension and weak derivative transport only require the local
+bounds used by those tests. The generic `expRoot_lp` keeps the positive
+exponent needed for the Lᵖ change of variables. The private cutoff and
+change-of-variable lemmas have individual decisions and a reference link
+in the ledger.
+
+| Module | After convolution | After Sobolev transport |
+| --- | ---: | ---: |
+| `LSV.Analysis.ExponentialSobolevTransport` | 3 / 74 / 47 | 4 / 75 / 47 |
+| `DufetelleMath.Analysis` | 3 / 62 / 0 | 4 / 63 / 0 |
+| `DufetelleMath.Analysis.ExponentialSobolevTransport` | — | 1 / 16 / 0 |
+
+The weak derivative types are defined in the foundations library. Their Lean
+names use the historical namespace while their defining modules are in the
+analysis discipline.
+
+The compiled graph accepted 4,877 internal imports. The audit matched seven
+historical public declarations and their axiom sets. The independent Lake
+client checked the local-integrability interface without an `LSV` import.
+
+```sh
+lake build +LSV.Analysis.ExponentialSobolevTransport +DufetelleMath.Analysis
+python3 scripts/check_independent_client.py --proof verification/review/ExponentialSobolevClient.lean
+```
+
+The next starting point is
+[drift-corrected product algebra](../../LSV/DriftCorrectedProductAlgebra.lean).
+The scalar primitive product rule and the continuity of the primitive can
+be studied separately from the raw product compensation.

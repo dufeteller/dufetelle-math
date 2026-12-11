@@ -30,7 +30,7 @@ The top-level `LSV` remains available for projects that use its broad interface.
 | Nonnegative local martingales | `Foundations.Probability.NonnegativeLocalMartingale` |
 | Weak differentiation on the plane | `Foundations.Analysis.PlanarWeakTests` or `Foundations.Analysis.WeakProductRule` |
 | Weighted weak derivatives under strong limits | `Foundations.Analysis.WeightedDerivativeStrongLimit` |
-| Sobolev transport under exponentiation and extension by zero | `LSV.Analysis.ExponentialSobolevTransport` |
+| Sobolev transport under exponentiation and extension by zero | `DufetelleMath.Analysis` |
 | Whole-space regularity of the constructed law | `LSV.Analysis.WholeSpaceRegularity` |
 | BV entropy and compactness | `LSV.Time.EntropyAndCompactness` |
 | Conditional expectation and calibrated flux for the model | `LSV.Calibration.ConditioningAndFlux` |
