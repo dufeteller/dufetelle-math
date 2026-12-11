@@ -1,0 +1,117 @@
+import LSV.StrongExistence.EnergyNegativeSobolev
+import LSV.StrongExistence.EnergyRectanglePolynomials
+
+/-! Fourier gradient identities identify the closed real Sobolev graph. -/
+
+open MeasureTheory Filter LSV LSV.CommonMarginal
+open scoped InnerProductSpace ContDiff Topology
+
+namespace DufetelleMath.MathematicalFinance
+
+/-- The diagonal Fourier identities for the two derivatives put the real
+parts of their L² representatives in the actual periodic Sobolev graph. -/
+theorem real_fourier_gradients_mem_periodicSobolevH1 {Lx Ly : ℝ} (hx : 0 < Lx) (hy : 0 < Ly)
+    (U X Y : RectangleState Lx Ly)
+    (hX : ∀ n : Fin 2 → ℤ, ⟪rectangleFourierBasis hx hy n,X⟫_ℂ =
+      (((2 * Real.pi) * (n 0 : ℝ) / Lx : ℝ) : ℂ) * Complex.I * ⟪rectangleFourierBasis hx hy n,U⟫_ℂ)
+    (hY : ∀ n : Fin 2 → ℤ, ⟪rectangleFourierBasis hx hy n,Y⟫_ℂ =
+      (((2 * Real.pi) * (n 1 : ℝ) / Ly : ℝ) : ℂ) * Complex.I * ⟪rectangleFourierBasis hx hy n,U⟫_ℂ) :
+    let R := Complex.reCLM.compLpL 2 ((cellMeasure Lx).prod (cellMeasure Ly))
+    (R U,R X,R Y) ∈ periodicSobolevH1 Lx Ly := by
+  intro R
+  let ν := (cellMeasure Lx).prod (cellMeasure Ly)
+  let b := rectangleFourierBasis hx hy
+  let c (n : Fin 2 → ℤ) := ⟪b n,U⟫_ℂ
+  let q (s : Finset (Fin 2 → ℤ)) (V : RectangleState Lx Ly) := R (hilbertPartialSum b s V)
+  let Q (s : Finset (Fin 2 → ℤ)) := (q s U, q s X, q s Y)
+  have conv (V : RectangleState Lx Ly) : Tendsto (fun s => q s V) atTop (𝓝 (R V)) := by
+    apply (R.continuous.tendsto V).comp
+    have hp : Tendsto (fun s : Finset (Fin 2 → ℤ) => ∑ i ∈ s, ⟪b i,V⟫_ℂ • b i) atTop (𝓝 V) :=
+      by simpa only [HasSum, SummationFilter.unconditional_filter, HilbertBasis.repr_apply_apply]
+        using b.hasSum_repr V
+    simpa only [hilbertPartialSum_apply] using hp
+  have convQ : Tendsto Q atTop (𝓝 (R U,R X,R Y)) :=
+    (conv U).prodMk_nhds ((conv X).prodMk_nhds (conv Y))
+  let E := PeriodicRectangleL2 Lx Ly
+  have hclosed : IsClosed (periodicSobolevH1 Lx Ly : Set (E × E × E)) :=
+    Submodule.isClosed_topologicalClosure _
+  apply hclosed.mem_of_tendsto convQ
+  refine Filter.Eventually.of_forall (fun s => ?_)
+  let P (z : ℝ × ℝ) := (rectanglePolynomial Lx Ly s c z).re
+  obtain ⟨sP,pP⟩ := rectanglePolynomial_real_smooth_periodic hx hy s c
+  let jet := smoothPeriodicSobolevTest P sP pP
+  have hP (z : ℝ × ℝ) := rectanglePolynomial_real_derivatives hx hy s c z
+  have eu : (q s U : ℝ × ℝ → ℝ) =ᵐ[ν] P :=
+    rectangle_real_projection_represents_polynomial hx hy s U
+  have ex : (q s X : ℝ × ℝ → ℝ) =ᵐ[ν] partialX P := by
+    refine (rectangle_real_projection_represents_polynomial hx hy s X).mono (fun z hz => ?_)
+    exact hz.trans ((congrArg (fun a => (rectanglePolynomial Lx Ly s a z).re) (funext hX)).trans (hP z).1.symm)
+  have ey : (q s Y : ℝ × ℝ → ℝ) =ᵐ[ν] partialY P := by
+    refine (rectangle_real_projection_represents_polynomial hx hy s Y).mono (fun z hz => ?_)
+    exact hz.trans ((congrArg (fun a => (rectanglePolynomial Lx Ly s a z).re) (funext hY)).trans (hP z).2.symm)
+  have ejet : Q s = jet.val := by
+    apply Prod.ext
+    · apply Lp.ext
+      refine eu.trans ?_
+      exact (MemLp.coeFn_toLp (MemLp.ae_eq eu (Lp.memLp (q s U)))).symm
+    · apply Prod.ext
+      · apply Lp.ext
+        refine ex.trans ?_
+        exact (MemLp.coeFn_toLp (MemLp.ae_eq ex (Lp.memLp (q s X)))).symm
+      · apply Lp.ext
+        refine ey.trans ?_
+        exact (MemLp.coeFn_toLp (MemLp.ae_eq ey (Lp.memLp (q s Y)))).symm
+  rw [ejet]
+  exact jet.property
+
+/-- Real Fourier gradient triples in Bochner L² lift to a single Bochner
+curve in the periodic H¹ submodule. The lift keeps all three coordinates
+on the common almost-everywhere set of the modal equations. -/
+theorem exists_memLp_periodicSobolevH1_of_fourier {S : Type*} [MeasurableSpace S]
+    (μ : Measure S) {Lx Ly : ℝ} (hx : 0 < Lx) (hy : 0 < Ly) (U X Y : S → RectangleState Lx Ly)
+    (iU : MemLp U 2 μ) (iX : MemLp X 2 μ) (iY : MemLp Y 2 μ)
+    (he : ∀ᵐ s ∂μ, ∀ n : Fin 2 → ℤ,
+      ⟪rectangleFourierBasis hx hy n,X s⟫_ℂ =
+        (((2 * Real.pi) * (n 0 : ℝ) / Lx : ℝ) : ℂ) * Complex.I * ⟪rectangleFourierBasis hx hy n,U s⟫_ℂ ∧
+      ⟪rectangleFourierBasis hx hy n,Y s⟫_ℂ =
+        (((2 * Real.pi) * (n 1 : ℝ) / Ly : ℝ) : ℂ) * Complex.I * ⟪rectangleFourierBasis hx hy n,U s⟫_ℂ) :
+    let R := Complex.reCLM.compLpL 2 ((cellMeasure Lx).prod (cellMeasure Ly))
+    ∃ G : S → periodicSobolevH1 Lx Ly, MemLp G 2 μ ∧ ∀ᵐ s ∂μ, (G s).val = (R (U s),R (X s),R (Y s)) := by
+  classical
+  intro R
+  let E := PeriodicRectangleL2 Lx Ly
+  let V := periodicSobolevH1 Lx Ly
+  let J (s : S) := (R (U s),R (X s),R (Y s))
+  have iJ : MemLp J 2 μ := by
+    have iu : MemLp (fun s => R (U s)) 2 μ := R.comp_memLp' iU
+    have ix : MemLp (fun s => R (X s)) 2 μ := R.comp_memLp' iX
+    have iy : MemLp (fun s => R (Y s)) 2 μ := R.comp_memLp' iY
+    refine ((iu.norm.add ix.norm).add iy.norm).mono'
+      (iu.aestronglyMeasurable.prodMk (ix.aestronglyMeasurable.prodMk iy.aestronglyMeasurable)) ?_
+    exact ae_of_all _ (fun s => by
+      change max ‖R (U s)‖ (max ‖R (X s)‖ ‖R (Y s)‖) ≤ ‖R (U s)‖ + ‖R (X s)‖ + ‖R (Y s)‖
+      rw [max_le_iff, max_le_iff]
+      refine ⟨?_, ?_, ?_⟩ <;>
+        linarith [norm_nonneg (R (U s)), norm_nonneg (R (X s)), norm_nonneg (R (Y s))])
+  let G (s : S) : V := if hs : J s ∈ V then ⟨J s,hs⟩ else 0
+  have eg : ∀ᵐ s ∂μ, (G s).val = J s := by
+    filter_upwards [he] with s hs
+    have hg : J s ∈ V := real_fourier_gradients_mem_periodicSobolevH1 hx hy (U s) (X s) (Y s)
+      (fun i => (hs i).1) (fun i => (hs i).2)
+    simp [G, hg]
+  have mG : AEStronglyMeasurable G μ := by
+    have emb : Topology.IsEmbedding (fun v : V => (v : E × E × E)) :=
+      Topology.IsEmbedding.subtypeVal
+    exact emb.aestronglyMeasurable_comp_iff.mp
+      (iJ.aestronglyMeasurable.congr (Filter.EventuallyEq.symm eg))
+  have en : (fun s => ‖G s‖ₑ) =ᵐ[μ] fun s => ‖J s‖ₑ := eg.mono (fun s hs => by
+    change ‖(G s).val‖ₑ = ‖J s‖ₑ
+    rw [hs])
+  have hnorm : eLpNorm G 2 μ = eLpNorm J 2 μ :=
+    eLpNorm_congr_enorm_ae mG iJ.aestronglyMeasurable en
+  have hfin : eLpNorm G 2 μ < ⊤ := by
+    rw [hnorm]
+    exact iJ.eLpNorm_lt_top
+  exact ⟨G, hfin, eg⟩
+
+end DufetelleMath.MathematicalFinance

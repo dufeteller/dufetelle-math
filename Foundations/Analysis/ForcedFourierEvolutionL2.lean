@@ -1,0 +1,66 @@
+import Foundations.Analysis.ForcedFourierSource
+import Foundations.Analysis.L2SpectralMultiplier
+
+/-! Damped diagonal evolution with a source in divergence form. -/
+
+open MeasureTheory Set intervalIntegral
+open scoped InnerProductSpace ENNReal
+
+namespace DufetelleMath.Analysis
+
+/-- An L² value field and two L² flux fields give a continuous solution of
+the damped modal equations. The two spectral derivatives are genuine
+Bochner L² fields having the corresponding coefficients simultaneously. -/
+theorem exists_damped_fourier_evolution_L2 {ι H : Type*} [Countable ι]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    (b : HilbertBasis ι ℂ H) {T : ℝ} (hT : 0 ≤ T)
+    (v₀ v₁ v₂ : ℝ → H) (rate : ι → ℂ) (c d : ι → ℂ)
+    (h₁ : ∀ i, 1 ≤ -(rate i).re) (hc : ∀ i, ‖c i‖ ^ 2 ≤ -(rate i).re)
+    (hd : ∀ i, ‖d i‖ ^ 2 ≤ -(rate i).re)
+    (hv₀ : MemLp v₀ 2 (volume.restrict (Ioc 0 T))) (hv₁ : MemLp v₁ 2 (volume.restrict (Ioc 0 T)))
+    (hv₂ : MemLp v₂ 2 (volume.restrict (Ioc 0 T))) :
+    let μ := volume.restrict (Ioc 0 T)
+    let F (i : ι) (s : ℝ) := ⟪b i,v₀ s⟫_ℂ + c i * ⟪b i,v₁ s⟫_ℂ + d i * ⟪b i,v₂ s⟫_ℂ
+    ∃ U X Y : ℝ → H, ContinuousOn U (Icc 0 T) ∧ U 0 = 0 ∧ MemLp X 2 μ ∧ MemLp Y 2 μ ∧
+      (∀ᵐ s ∂μ, ∀ i, ⟪b i,X s⟫_ℂ = c i * ⟪b i,U s⟫_ℂ ∧
+        ⟪b i,Y s⟫_ℂ = d i * ⟪b i,U s⟫_ℂ) ∧
+      (∀ᵐ s ∂μ, ∀ i, HasDerivAt (fun t => ⟪b i,U t⟫_ℂ) (rate i * ⟪b i,U s⟫_ℂ + F i s) s) ∧
+      (∀ t ∈ Icc 0 T, ∀ i, ⟪b i,U t⟫_ℂ = ∫ s in 0..t, rate i * ⟪b i,U s⟫_ℂ + F i s) ∧
+      ∀ t ∈ Icc 0 T, ‖U t‖ ^ 2 ≤ 3 * ∫ s in 0..T, ‖v₀ s‖ ^ 2 + ‖v₁ s‖ ^ 2 + ‖v₂ s‖ ^ 2 := by
+  intro μ F
+  let A (i : ι) := -(rate i).re
+  have hr (i : ι) : (rate i).re < 0 := neg_pos.mp (zero_lt_one.trans_le (h₁ i))
+  obtain ⟨hf,hsum,hbudget⟩ := modal_source_budget b hT v₀ v₁ v₂ A c d h₁ hc hd hv₀ hv₁ hv₂
+  obtain ⟨U,cU,hzero,hm,hw⟩ := exists_forcedFourier_reconstruction b rate F hT hr
+    (fun i => (hf i).1) (fun i => (hf i).2) hsum
+  have wm : AEStronglyMeasurable U μ :=
+    cU.aestronglyMeasurable_of_subset_isCompact isCompact_Icc measurableSet_Ioc Ioc_subset_Icc_self
+  have hfin : (∫⁻ s, ∑' i, ENNReal.ofReal (A i * ‖⟪b i,U s⟫_ℂ‖ ^ 2) ∂μ) < ∞ :=
+    hw.trans_lt ENNReal.ofReal_lt_top
+  obtain ⟨X,hX,eX,_⟩ := exists_memLp_spectralMultiplier μ b U c A hc wm hfin
+  obtain ⟨Y,hY,eY,_⟩ := exists_memLp_spectralMultiplier μ b U d A hd wm hfin
+  refine ⟨U,X,Y,cU,hzero,hX,hY,?_,?_,?_,fun t ht => (hm t ht).2.trans hbudget⟩
+  · filter_upwards [eX,eY] with s hx hy
+    exact fun i => ⟨hx i,hy i⟩
+  · have he (i : ι) := (forcedFourierMode_evolution (rate i) (F i) hT (hf i).1).2.2
+    have allModes := ae_all_iff.2 he
+    have hInterior : ∀ᵐ s ∂μ, s ∈ Ioo 0 T := by
+      change ∀ᵐ s ∂volume.restrict (Ioc (0 : ℝ) T), s ∈ Ioo 0 T
+      rw [← restrict_Ioo_eq_restrict_Ioc]
+      exact ae_restrict_mem measurableSet_Ioo
+    filter_upwards [allModes,hInterior] with s hs hi i
+    have hn : ∀ᶠ t in nhds s, ⟪b i,U t⟫_ℂ = forcedFourierMode (rate i) (F i) t := by
+      filter_upwards [mem_nhds_iff.mpr ⟨Ioo 0 T,Ioo_subset_Icc_self,isOpen_Ioo,hi⟩] with t ht
+      exact (hm t ht).1 i
+    rw [(hm s (Ioo_subset_Icc_self hi)).1 i]
+    exact (hs i).congr_of_eventuallyEq hn
+  · intro t ht i
+    rw [(hm t ht).1 i, forcedFourierMode_integral_evolution (rate i) (F i) hT (hf i).1 t ht]
+    apply intervalIntegral.integral_congr
+    intro s hs
+    have hsub : uIcc (0 : ℝ) t ⊆ Icc 0 T := by
+      rw [uIcc_of_le ht.1]
+      exact Icc_subset_Icc_right ht.2
+    exact congrArg (fun z => rate i * z + F i s) ((hm s (hsub hs)).1 i).symm
+
+end DufetelleMath.Analysis
