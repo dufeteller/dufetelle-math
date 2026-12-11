@@ -800,6 +800,28 @@
       "related": [
         "dfm.analysis.finite-basis-derivatives"
       ]
+    },
+    {
+      "id": "dfm.analysis.local-quotient-derivative-bound",
+      "title": "Local directional derivative bound for a quotient",
+      "domain": "analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.norm_fderiv_directional_div_le",
+      "import_module": "DufetelleMath.Analysis.QuotientDerivativeBounds",
+      "keywords": [
+        "quotient rule",
+        "Fréchet derivative",
+        "directional derivative",
+        "local estimates"
+      ],
+      "status": "certified",
+      "hypotheses": "Take two real-valued functions that are C² at a point in a real normed space. Bound their values, directional derivatives and the Fréchet derivatives of both, with numerator bounds scaled by M. Bound the magnitude of the denominator below by a positive constant at the point.",
+      "conclusion": "The operator norm of the derivative of the directional quotient derivative is bounded linearly in M.",
+      "proof": "Use the directional quotient rule in a neighborhood of the point. Bound the derivatives of the resulting numerator and squared denominator using the product estimate, then apply the first derivative bound for division.",
+      "limits": "The estimate concerns one direction and uses derivative bounds at the point of evaluation.",
+      "related": [
+        "dfm.analysis.finite-basis-derivatives"
+      ]
     }
   ],
   "open_questions": [

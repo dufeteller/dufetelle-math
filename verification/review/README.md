@@ -16,11 +16,10 @@ and local proof steps. Each row matches a written declaration to its
 compiled Lean name and owning module. Module hints and catalogue
 assignments are provisional.
 
-Of the 8,659 reference propositions, 88 are reviewed and 8,571 are
+Of the 8,659 reference propositions, 94 are reviewed and 8,565 are
 pending. The reviewed count includes 18 traced through private
-replacements. There are 8,719 propositions and 148 reviewed rows in the
-current inventory, and 53 historical proofs use
-canonical theorems. The review script checks that each baseline key
+replacements. There are 8,725 propositions and 160 reviewed rows in the
+current inventory, and 57 historical proofs use canonical theorems. The review script checks that each baseline key
 remains present or has a recorded replacement in the ledger.
 
 - [reference-2.0.tsv.gz](reference-2.0.tsv.gz) holds the compiled source census keys at the 2.0.0 reference.
@@ -373,9 +372,40 @@ lake build +LSV.SpatialGaussianQuotientC3Bounds +DufetelleMath.Analysis
 python3 scripts/check_independent_client.py --proof verification/review/DirectionalPairingClient.lean
 ```
 
-Continue with the [second-order quotient bounds](../../LSV/SpatialGaussianQuotientC2Bounds.lean)
+## Local derivative bounds for quotients
+
+The first-order estimate covers vector-valued numerators divided by a
+real function. Its lower bound is on the magnitude of the denominator
+at the evaluation point. For the second-order directional bound, local
+continuity supplies a neighborhood on which to apply the quotient rule.
+The historical C¹ and C² Gaussian estimates use their positive density
+bound and the bounds on the smoothed law and its jets.
+
+| Module | After directional pairing | After quotient estimates |
+| --- | ---: | ---: |
+| `LSV.SpatialGaussianQuotientBounds` | 2 / 287 / 244 | 3 / 288 / 244 |
+| `LSV.SpatialGaussianQuotientC2Bounds` | 2 / 302 / 258 | 3 / 303 / 258 |
+| `LSV.SpatialGaussianQuotientC3Bounds` | 2 / 306 / 262 | 2 / 307 / 262 |
+| `DufetelleMath.Analysis` | 7 / 66 / 0 | 8 / 67 / 0 |
+| `DufetelleMath.Analysis.QuotientDerivativeBounds` | — | 0 / 0 / 0 |
+
+All six historical theorems in the C¹ and C² quotient files were
+reviewed. Their public signatures and axiom sets match the preceding
+checkpoint. Four proofs use canonical theorems. The architecture check
+passed for 4,906 internal edges. The independent client checks a
+vector-valued numerator and the local bound for `1 / x` at `x = -1`.
+
+```sh
+lake build +LSV.SpatialGaussianQuotientC3Bounds +DufetelleMath.Analysis
+python3 scripts/check_independent_client.py --proof verification/review/QuotientDerivativeClient.lean
+```
+
+The full verification at `604144f` was interrupted during compilation.
+Run `scripts/verify.sh` on the current branch to verify the combined
+changes since the last completed global check.
+
+Continue with the [rational quotient jet formulas](../../LSV/SpatialQuotientJets.lean)
 and the [third-order bounds](../../LSV/SpatialGaussianQuotientC3Bounds.lean).
-The pointwise product and quotient estimates have arbitrary directions
-and scalar fields. Identify the norm estimates that extend to real
-normed spaces and track where the planar Gaussian proof supplies a
-uniform positive lower bound.
+The second directional quotient rule and pointwise bounds on rational
+expressions are candidates for extraction. The Gaussian application
+supplies bounds on the six jets and a positive lower bound on the density.

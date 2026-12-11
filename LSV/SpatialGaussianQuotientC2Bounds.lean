@@ -1,5 +1,6 @@
 import LSV.SpatialGaussianLawC2
 import LSV.SpatialGaussianQuotientBounds
+import DufetelleMath.Analysis.QuotientDerivativeBounds
 
 open MeasureTheory ProbabilityTheory Set Filter
 open scoped Topology ContDiff
@@ -11,10 +12,8 @@ noncomputable section
 theorem spatial_fderiv_mul_norm_le (f g : ℝ × ℝ → ℝ) (z : ℝ × ℝ)
     (hf : DifferentiableAt ℝ f z) (hg : DifferentiableAt ℝ g z) :
     ‖fderiv ℝ (fun x => f x * g x) z‖ ≤
-      ‖f z‖ * ‖fderiv ℝ g z‖ + ‖g z‖ * ‖fderiv ℝ f z‖ := by
-  change ‖fderiv ℝ (f*g) z‖ ≤ _
-  rw [fderiv_mul hf hg]
-  exact (norm_add_le _ _).trans_eq (by rw [norm_smul, norm_smul])
+      ‖f z‖ * ‖fderiv ℝ g z‖ + ‖g z‖ * ‖fderiv ℝ f z‖ :=
+  DufetelleMath.Analysis.norm_fderiv_mul_le hf hg
 
 /-- A first directional derivative of the quotient, as an equality of
 the actual derivative fields on the whole plane. -/
@@ -24,15 +23,9 @@ theorem spatial_directional_quotient_eq (f g : ℝ × ℝ → ℝ)
     (fun z => fderiv ℝ (fun x => f x / g x) z u) =
       (fun z => (fderiv ℝ f z u * g z - f z * fderiv ℝ g z u) / (g z * g z)) := by
   funext z
-  have hinv := (hasDerivAt_inv (hgn z)).comp_hasFDerivAt z (hg z).hasFDerivAt
-  have hh := (hf z).hasFDerivAt.mul hinv
-  change fderiv ℝ (f * ((fun y : ℝ => y⁻¹) ∘ g)) z u = _
-  rw [hh.fderiv]
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
-    smul_eq_mul, Function.comp_apply]
-  field_simp
-  <;> ring
+  exact DufetelleMath.Analysis.fderiv_div_apply_eq (hf z) (hg z) (hgn z) u
 
+set_option linter.unusedVariables false in
 /-- The derivative of a directional derivative of a quotient is bounded
 using only real derivatives of the numerator and denominator. The bound
 is linear in the numerator budget M, with no square of that budget. -/
@@ -47,49 +40,9 @@ theorem spatial_quotient_directional_fderiv_bound (f g : ℝ × ℝ → ℝ)
     (hgu1 : ‖fderiv ℝ (fun x => fderiv ℝ g x u) z‖ ≤ B) :
     ‖fderiv ℝ (fun x => fderiv ℝ (fun y => f y / g y) x u) z‖ ≤
       (4*B^4/c^4 + 4*B^2/c^2)*M := by
-  let fu := fun x => fderiv ℝ f x u
-  let gu := fun x => fderiv ℝ g x u
-  let N := fun x => fu x*g x - f x*gu x
-  let D := fun x => g x*g x
-  have hfd := hf.differentiable (by norm_num)
-  have hgd := hg.differentiable (by norm_num)
-  have hfud : Differentiable ℝ fu :=
-    ((hf.fderiv_right (m := (1 : ℕ∞ω)) (by norm_num)).clm_apply contDiff_const).differentiable
-      (by norm_num)
-  have hgud : Differentiable ℝ gu :=
-    ((hg.fderiv_right (m := (1 : ℕ∞ω)) (by norm_num)).clm_apply contDiff_const).differentiable
-      (by norm_num)
-  have hNd : DifferentiableAt ℝ N z :=
-    ((hfud z).mul (hgd z)).sub ((hfd z).mul (hgud z))
-  have hDd : DifferentiableAt ℝ D z := (hgd z).mul (hgd z)
-  have hN0 : ‖N z‖ ≤ 2*B^2*M := by
-    calc
-      _ ≤ ‖fu z*g z‖ + ‖f z*gu z‖ := norm_sub_le _ _
-      _ = ‖fu z‖*‖g z‖ + ‖f z‖*‖gu z‖ := by rw [norm_mul, norm_mul]
-      _ ≤ (B*M)*B + (B*M)*B := by gcongr
-      _ = _ := by ring
-  have hN1 : ‖fderiv ℝ N z‖ ≤ 4*B^2*M := by
-    change ‖fderiv ℝ (fu*g-f*gu) z‖ ≤ _
-    rw [fderiv_sub ((hfud z).mul (hgd z)) ((hfd z).mul (hgud z))]
-    calc
-      _ ≤ ‖fderiv ℝ (fun x => fu x*g x) z‖ + ‖fderiv ℝ (fun x => f x*gu x) z‖ := norm_sub_le _ _
-      _ ≤ (‖fu z‖*‖fderiv ℝ g z‖ + ‖g z‖*‖fderiv ℝ fu z‖) +
-          (‖f z‖*‖fderiv ℝ gu z‖ + ‖gu z‖*‖fderiv ℝ f z‖) :=
-        add_le_add (spatial_fderiv_mul_norm_le fu g z (hfud z) (hgd z))
-          (spatial_fderiv_mul_norm_le f gu z (hfd z) (hgud z))
-      _ ≤ ((B*M)*B + B*(B*M)) + ((B*M)*B + B*(B*M)) := by gcongr
-      _ = _ := by ring
-  have hD1 : ‖fderiv ℝ D z‖ ≤ 2*B^2 := by
-    calc
-      _ ≤ ‖g z‖*‖fderiv ℝ g z‖ + ‖g z‖*‖fderiv ℝ g z‖ :=
-        spatial_fderiv_mul_norm_le g g z (hgd z) (hgd z)
-      _ ≤ B*B + B*B := by gcongr
-      _ = _ := by ring
-  rw [spatial_directional_quotient_eq f g hfd hgd hgn u]
-  have hD0 : c^2 ≤ D z := by dsimp [D]; nlinarith
-  have hh := spatial_quotient_fderiv_bound N D z hNd hDd (c^2)
-    (2*B^2*M) (4*B^2*M) (2*B^2) (sq_pos_of_pos hc) hD0 hN0 hN1 hD1
-  exact hh.trans_eq (by simp only [div_eq_mul_inv, inv_pow]; ring)
+  exact DufetelleMath.Analysis.norm_fderiv_directional_div_le
+    hf.contDiffAt hg.contDiffAt u c B M hc hB hM (hgc.trans (Real.le_norm_self _))
+    hf0 hg0 hf1 hg1 hfu0 hgu0 hfu1 hgu1
 
 /-- Uniform local C2 budgets for the actual Gaussian conditional average.
 Both Hessian rows are controlled, and the original weight appears only

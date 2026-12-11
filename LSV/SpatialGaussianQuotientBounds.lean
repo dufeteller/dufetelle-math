@@ -1,5 +1,6 @@
 import LSV.SpatialGaussianLawC1
 import LSV.SpatialGaussianCompactLower
+import DufetelleMath.Analysis.QuotientDerivativeBounds
 
 open MeasureTheory Set Filter
 open scoped Topology ContDiff
@@ -13,27 +14,8 @@ theorem spatial_quotient_fderiv_bound (f g : ℝ×ℝ→ℝ) (z : ℝ×ℝ)
     (c U V W : ℝ) (hc : 0<c) (hgc : c≤g z)
     (hU : ‖f z‖≤U) (hV : ‖fderiv ℝ f z‖≤V) (hW : ‖fderiv ℝ g z‖≤W) :
     ‖fderiv ℝ (fun x=>f x/g x) z‖≤U/c^2*W+V/c := by
-  have hgp : 0<g z:=hc.trans_le hgc
-  have hi:=((hasDerivAt_inv hgp.ne').comp_hasFDerivAt z hg.hasFDerivAt)
-  have hh:=hf.hasFDerivAt.mul hi
-  simp only [Function.comp_def] at hh
-  have he : (fun x=>f x/g x)=f*(fun x=>(g x)⁻¹):=by funext x; exact div_eq_mul_inv _ _
-  rw [he,hh.fderiv]
-  have hinv : (g z)⁻¹≤c⁻¹:=by simpa only [one_div] using one_div_le_one_div_of_le hc hgc
-  have hsq : c^2≤(g z)^2:=by nlinarith
-  have hinv2 : ((g z)^2)⁻¹≤(c^2)⁻¹:=by
-    simpa only [one_div] using one_div_le_one_div_of_le (sq_pos_of_pos hc) hsq
-  have hU0 : 0≤U:=(norm_nonneg _).trans hU
-  have hV0 : 0≤V:=(norm_nonneg _).trans hV
-  have hW0 : 0≤W:=(norm_nonneg _).trans hW
-  calc
-    _≤‖f z • (-(g z^2)⁻¹ • fderiv ℝ g z)‖+
-        ‖(g z)⁻¹ • fderiv ℝ f z‖:=norm_add_le _ _
-    _=‖f z‖*(((g z)^2)⁻¹*‖fderiv ℝ g z‖)+(g z)⁻¹*‖fderiv ℝ f z‖:=by
-      rw [norm_smul,norm_smul,norm_smul]
-      simp only [Real.norm_eq_abs,abs_neg,abs_inv,abs_pow,abs_of_pos hgp]
-    _≤U*((c^2)⁻¹*W)+c⁻¹*V:=by gcongr
-    _=U/c^2*W+V/c:=by ring
+  exact DufetelleMath.Analysis.norm_fderiv_div_le hf hg hc
+    (hgc.trans (Real.le_norm_self _)) hU hV hW
 
 /-- Values and true derivatives of the averaged coefficient are bounded
 locally by its original L¹ norm. The lower density bound is an explicit

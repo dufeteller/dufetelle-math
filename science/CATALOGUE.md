@@ -71,6 +71,21 @@ This result was already indexed in release 1.0.0.
 Lean declaration `DufetelleMath.Analysis.contDiff_succ_of_fderiv_basis`
 after `import DufetelleMath.Analysis.FiniteBasisDerivatives`. [Lean source](../DufetelleMath/Analysis/FiniteBasisDerivatives.lean)
 
+### Local directional derivative bound for a quotient
+
+`dfm.analysis.local-quotient-derivative-bound` · Level B · Certified
+
+**Hypotheses.** Take two real-valued functions that are C² at a point in a real normed space. Bound their values, directional derivatives and the Fréchet derivatives of both, with numerator bounds scaled by M. Bound the magnitude of the denominator below by a positive constant at the point.
+
+**Conclusion.** The operator norm of the derivative of the directional quotient derivative is bounded linearly in M.
+
+**Formal proof.** Use the directional quotient rule in a neighborhood of the point. Bound the derivatives of the resulting numerator and squared denominator using the product estimate, then apply the first derivative bound for division.
+
+**Scope.** The estimate concerns one direction and uses derivative bounds at the point of evaluation.
+
+Lean declaration `DufetelleMath.Analysis.norm_fderiv_directional_div_le`
+after `import DufetelleMath.Analysis.QuotientDerivativeBounds`. [Lean source](../DufetelleMath/Analysis/QuotientDerivativeBounds.lean)
+
 ### Mixed Sobolev closure for interval sections
 
 `dfm.analysis.mixed-sobolev-closure` · Level B · Certified
