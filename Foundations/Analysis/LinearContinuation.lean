@@ -9,6 +9,14 @@ open scoped NNReal
 
 namespace DufetelleMath.Analysis
 
+/-- A bijective bounded linear map between Banach spaces has a bounded inverse. -/
+theorem isInvertible_of_bijective {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace E] [CompleteSpace F]
+    (B : E →L[ℝ] F) (hb : Function.Bijective B) : B.IsInvertible := by
+  have hker : B.ker = ⊥ := LinearMap.ker_eq_bot.mpr hb.1
+  have hrange : B.range = ⊤ := LinearMap.range_eq_top.mpr hb.2
+  exact ⟨ContinuousLinearEquiv.ofBijective B hker hrange, ContinuousLinearEquiv.coe_ofBijective B hker hrange⟩
+
 /-- Along a continuous family on a preconnected parameter space, a uniform lower
 bound and one invertible operator imply invertibility at every parameter. -/
 theorem isInvertible_of_uniform_bound {𝕜 E F P : Type*} [NontriviallyNormedField 𝕜]
