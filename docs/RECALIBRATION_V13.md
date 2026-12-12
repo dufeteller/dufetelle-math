@@ -806,11 +806,13 @@ l’ordre suivant](../Foundations/Analysis/TimeEnergyRegularity.lean)
 donne une borne explicite pour tout le graphe à partir de l’estimation
 inférieure, des normes des applications sur les sources et des
 constantes des commutateurs spatiaux. À l’ordre zéro du graphe fort,
-Lean déduit déjà la borne du champ et de sa dérivée temporelle sous
+Lean déduit la borne du champ et de sa dérivée temporelle sous
 les deux bornes de commutateur de `H¹` vers `H⁻¹`, établies pour
-l’opérateur physique complet. Le raccord des estimations uniformes
-et la surjectivité aux ordres supérieurs restent à établir le long du
-chemin.
+l’opérateur physique complet. Les [estimations uniformes par ordre](../DufetelleMath/MathematicalFinance/PeriodicHigherEnergyUniformEstimate.lean)
+sont aussi formalisées pour le passage depuis le graphe d’énergie et pour
+chaque passage entre deux ordres forts consécutifs. Le raccord à la famille
+parabolique physique et la surjectivité supérieure restent à établir le
+long du chemin.
 
 ### Dépendance des constantes de continuation
 
