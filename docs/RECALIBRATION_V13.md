@@ -916,17 +916,21 @@ Le [graphe de l’intersection périodique en temps](../DufetelleMath/Mathematic
 est complet. Ses deux coordonnées représentent un même champ après
 restriction spatiale. Le produit est déterminé par ses valeurs pour
 chacune des deux coordonnées. Pour `s ≥ 4`, la norme somme du produit
-est au plus `4 · 2^(s+2)` fois le produit des normes sommes. Cette
-majoration donne le facteur de renormalisation de la norme de produit.
-La construction de la carte LSV analytique et les bornes de ses dérivées
-restent à raccorder.
+est au plus `4 · 2^(s+2)` fois le produit des normes sommes. Le même
+facteur donne la [norme sous-multiplicative de l’algèbre réelle](../DufetelleMath/MathematicalFinance/PeriodicSobolevTimeAlgebra.lean).
+L’algèbre est unitaire et complète. Pour `‖x‖ < 1`, la série géométrique
+alternée représente l’inverse de `1 + x`. Pour `‖x‖ ≤ 1/2`, cet inverse
+a une norme au plus `‖1‖ + 2`. La construction complexe, les puissances
+fractionnaires et les bornes des dérivées de la carte LSV restent à établir.
 
 ## Transposition du payoff terminal au §6
 
 La [transposition de la trace terminale](../Foundations/Analysis/TerminalTraceTransposition.lean)
 associe au payoff `Φ` l’adjoint `Φ ∘ tr ∘ L⁻¹`. Cet adjoint est unique
 sur l’espace des sources, dépend linéairement de `Φ` et sa norme est
-majorée par `‖Φ‖ ‖tr‖ ‖L⁻¹‖`. Quand le générateur passe de `L` à `K`
+majorée par `‖Φ‖ ‖tr‖ ‖L⁻¹‖`. La [trace périodique d’ordre supérieur](../DufetelleMath/MathematicalFinance/TangentHigherTerminalAdjoint.lean)
+instancie cette construction de `X_s^0` vers `H^(s+1)` au temps terminal.
+Quand le générateur passe de `L` à `K`
 et le payoff de `Φ` à `Ψ`, la variation appliquée à `Lz` vaut
 `(Ψ − Φ)(tr z) − λ_K((K − L)z)`. Le signe suit de `Lz = Kz − (K − L)z`
 et correspond à l’identité affichée dans le manuscrit. La régularité de

@@ -1141,6 +1141,29 @@
       "limits": "The numerical constant is stated in the maximum norm of the derivative tuple.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.periodic-sobolev-neumann-inverse",
+      "title": "Neumann inversion in the periodic Sobolev time algebra",
+      "domain": "analysis",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.PeriodicSobolevTimeAlgebra.isUnit_one_add_and_norm_inverse_le",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicSobolevTimeAlgebra",
+      "keywords": [
+        "Sobolev algebra",
+        "periodic",
+        "Neumann series",
+        "invertibility"
+      ],
+      "status": "certified",
+      "hypotheses": "Use the renormalized real time graph on the unit torus at order s at least four. The perturbation norm is at most one half.",
+      "conclusion": "One plus the perturbation is a unit. Its inverse has norm at most the norm of the unit plus two.",
+      "proof": "Use the compatible pointwise product and rescale the sum norm by the tame multiplication constant. Completeness lets the geometric series converge. Bound its positive-degree tail by a scalar geometric series.",
+      "limits": "The result uses real fields and the norms of the periodic derivative graphs.",
+      "related": [
+        "dfm.analysis.periodic-sobolev-tame-product"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

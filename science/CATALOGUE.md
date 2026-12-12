@@ -56,6 +56,23 @@ This result was already indexed in release 1.0.0.
 Lean declaration `DufetelleMath.Analysis.mixed_sobolev_primitive_closure`
 after `import Foundations.Analysis.MixedSobolevPrimitiveClosure`. [Lean source](../Foundations/Analysis/MixedSobolevPrimitiveClosure.lean)
 
+### Neumann inversion in the periodic Sobolev time algebra
+
+`dfm.analysis.periodic-sobolev-neumann-inverse` · Level B · Certified
+
+**Hypotheses.** Use the renormalized real time graph on the unit torus at order s at least four. The perturbation norm is at most one half.
+
+**Conclusion.** One plus the perturbation is a unit. Its inverse has norm at most the norm of the unit plus two.
+
+**Formal proof.** Use the compatible pointwise product and rescale the sum norm by the tame multiplication constant. Completeness lets the geometric series converge. Bound its positive-degree tail by a scalar geometric series.
+
+**Scope.** The result uses real fields and the norms of the periodic derivative graphs.
+
+Lean declaration `DufetelleMath.MathematicalFinance.PeriodicSobolevTimeAlgebra.isUnit_one_add_and_norm_inverse_le`
+after `import DufetelleMath.MathematicalFinance.PeriodicSobolevTimeAlgebra`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicSobolevTimeAlgebra.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Tame multiplication in the periodic Sobolev graph
 
 `dfm.analysis.periodic-sobolev-tame-product` · Level B · Certified
