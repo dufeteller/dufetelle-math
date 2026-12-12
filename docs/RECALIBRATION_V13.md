@@ -608,16 +608,19 @@ L’[opérateur de multiplication par le poids](../DufetelleMath/MathematicalFin
 prolonge le produit et ses deux règles de Leibniz au graphe spatial.
 Son action est continue en norme d’opérateur pour la convergence
 uniforme du poids et de ses deux dérivées spatiales. La formule de
-dualité dans `L²` reste valable sur `H¹`. Les deux modules compilés
-sous Linux passent l’audit des axiomes.
+dualité dans `L²` reste valable sur `H¹`. La
+[coercivité spatiale de la forme physique pondérée](../DufetelleMath/MathematicalFinance/TangentWeightedWeakForm.lean)
+s’étend ainsi à tout `H¹` à marginale nulle, à coefficients fixés.
+Ces modules compilent sous Linux et passent l’audit des axiomes.
 
 L’[estimation scalaire](../DufetelleMath/MathematicalFinance/PeriodicScalarPriceEnergy.lean)
 borne le champ marginal en `L²(H¹)` à partir de son équation faible et
 de sa trace initiale nulle. Pour `a/2 ≥ m > 0` et
 `|(aₓ + a)/2| ≤ K`, la constante est
-`exp((m + K²/m)T)/(m/2)`. Les signes du courant et de la divergence
-sont ceux de la forme faible. Le raccord de cette estimation avec la
-projection du chemin physique reste à compiler.
+`exp((m + K²/m)T)/(m/2)`. La
+[forme faible projetée](../DufetelleMath/MathematicalFinance/TangentMarginalWeakForm.lean)
+est identifiée sur tout `H¹` par le courant `((aℓ)ₓ + aℓ)/2`.
+Le raccord temporel reste en cours.
 
 Le problème qui reste à l’ordre énergie est de trouver un même `C` tel que
 `‖u‖ ≤ C ‖Aθ u‖` pour tout `θ ∈ [0,1]` et tout `u` du graphe à trace nulle,
@@ -631,8 +634,9 @@ composante marginale et le passage du bilan pondéré au graphe à marginale nul
 ### Dépendance des constantes de continuation
 
 Sur le chemin physique, posons
-`qθ = (1 − θ) + θq` et `πθ = ((1 − θ) + θqπ) / qθ`. La règle du quotient
-donne
+`qθ = (1 − θ) + θq` et `πθ = ((1 − θ) + θqπ) / qθ`.
+Le lemme [`hasDerivAt_interpolatedConditionalDensity`](../DufetelleMath/MathematicalFinance/TangentReferenceInterpolation.lean)
+établit la formule
 
     ∂t πθ = (θq / qθ) ∂t π + [θ(1 − θ)(π − 1) / qθ²] ∂t q.
 

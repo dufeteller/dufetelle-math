@@ -81,4 +81,21 @@ theorem interpolateTangentReference_rho_le (θ : ↥(Icc (0 : ℝ) 1)) (d : Toru
   rw [abs_mul, abs_of_nonneg θ.prop.1]
   exact (mul_le_of_le_one_left (abs_nonneg _) θ.prop.2).trans hρ
 
+/-- Differentiating the normalized density along the primitive interpolation
+introduces a marginal time derivative at interior parameters. -/
+theorem hasDerivAt_interpolatedConditionalDensity {q π : ℝ → ℝ} {t dq dπ θ : ℝ}
+    (hq : HasDerivAt q dq t) (hπ : HasDerivAt π dπ t)
+    (hden : (1 - θ) + θ * q t ≠ 0) :
+    HasDerivAt (fun s => ((1 - θ) + θ * (q s * π s)) / ((1 - θ) + θ * q s))
+      ((θ * q t / ((1 - θ) + θ * q t)) * dπ +
+        (θ * (1 - θ) * (π t - 1) / ((1 - θ) + θ * q t)^2) * dq) t := by
+  have num : HasDerivAt (fun s => (1 - θ) + θ * (q s * π s))
+      (θ * (dq * π t + q t * dπ)) t :=
+    ((hq.mul hπ).const_mul θ).const_add (1 - θ)
+  have den : HasDerivAt (fun s => (1 - θ) + θ * q s) (θ * dq) t :=
+    (hq.const_mul θ).const_add (1 - θ)
+  convert (num.div den hden) using 1
+  field_simp [hden]
+  ring
+
 end DufetelleMath.MathematicalFinance
