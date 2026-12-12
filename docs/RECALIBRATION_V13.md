@@ -740,8 +740,17 @@ courants physiques de `H^(s+2)` vers `H^s`. Son action sur un champ lisse
 restitue tout le jet d’ordre `s` de la divergence. Lorsque les jets
 spatiaux jusqu’à l’ordre `s+2` des six champs de coefficient sont
 conjointement continus sur le cylindre, les opérateurs paraboliques sur
-le graphe supérieur varient continûment en norme. L’estimation a priori
-et l’inversibilité par continuation restent à établir aux ordres supérieurs.
+le graphe supérieur varient continûment en norme. Le [passage au graphe
+d’énergie](../DufetelleMath/MathematicalFinance/PeriodicHigherEnergyEmbedding.lean)
+conserve la trace nulle et injecte le graphe supérieur dans le graphe faible.
+Il envoie la source supérieure dans le dual d’énergie par le produit scalaire
+`L²` de la coordonnée de valeur. La [compatibilité des formes
+spatiales](../DufetelleMath/MathematicalFinance/TangentHigherEnergyCompatibility.lean)
+identifie les deux opérateurs sur les graphes de Bochner. Lean en déduit
+l’injectivité de la famille supérieure sur tout le chemin physique lorsque
+les jets des coefficients sont conjointement continus et que la famille
+d’énergie est inversible. L’estimation a priori uniforme et la surjectivité
+aux ordres supérieurs restent à établir le long du chemin.
 
 ### Dépendance des constantes de continuation
 

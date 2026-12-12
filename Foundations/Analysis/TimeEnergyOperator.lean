@@ -215,4 +215,35 @@ theorem timeEnergyOperatorPath_comp_graphProjection [CompleteSpace V]
   change (Q.compLpL 2 μ (B u)) t = (Q.compLpL 2 μ (B (R u))) t
   rw [hl, hr, hbl, hbr, hp, hq, map_add, map_add, hA, hQ]
 
+section GraphMap
+
+variable {K F : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace V] [CompleteSpace F]
+
+/-- A map of zero-trace graphs intertwines the parabolic operators whenever
+the spatial forms intertwine almost everywhere in time. -/
+theorem timeEnergyOperatorPath_comp_graphMap
+    (J : H →L[ℝ] V) (J' : K →L[ℝ] F) (a : ℝ)
+    (A : BoundedContinuousFunction ℝ (H →L[ℝ] V))
+    (B : BoundedContinuousFunction ℝ (K →L[ℝ] F))
+    (P : H →L[ℝ] K) (Q : V →L[ℝ] F) (hJ : J'.comp P = Q.comp J)
+    (hA : ∀ᵐ t ∂μ, ∀ u, Q (A t u) = B t (P u)) :
+    (Q.compLpL 2 μ).comp (timeEnergyOperatorPath (μ := μ) J a A) =
+      (timeEnergyOperatorPath (μ := μ) J' a B).comp (zeroTraceTimeGraphMap J J' a P Q hJ) := by
+  apply ContinuousLinearMap.ext
+  intro u
+  let R := zeroTraceTimeGraphMap (μ := μ) J J' a P Q hJ u
+  let Au := timeEnergyOperatorPath J a A u
+  let BR := timeEnergyOperatorPath J' a B R
+  change Q.compLpL 2 μ Au = BR
+  apply Lp.ext
+  have hp : R.val.1 =ᵐ[μ] fun t => P (u.val.1 t) := P.coeFn_compLpL _
+  have hq : R.val.2 =ᵐ[μ] fun t => Q (u.val.2 t) := Q.coeFn_compLpL _
+  filter_upwards [Q.coeFn_compLpL Au, timeEnergyOperatorPath_coe J a A u,
+    timeEnergyOperatorPath_coe J' a B R, hp, hq, hA] with t hl hAu hBR hP hQ h
+  change (Q.compLpL 2 μ Au) t = BR t
+  rw [hl, hAu, hBR, hP, hQ, map_add, h]
+
+end GraphMap
+
 end DufetelleMath.Analysis
