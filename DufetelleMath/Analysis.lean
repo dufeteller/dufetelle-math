@@ -17,6 +17,7 @@ import Foundations.Analysis.BoundedZeroTrace
 import Foundations.Analysis.TimeEnergyShift
 import Foundations.Analysis.TimeEnergyAveraging
 import Foundations.Analysis.PreconditionedResidual
+import Foundations.Analysis.PreconditionedResidualRadii
 import Foundations.Analysis.BochnerPrimitive
 import Foundations.Analysis.PeriodicFibreKernel
 import Foundations.Analysis.UniformIntervalSubdivision
