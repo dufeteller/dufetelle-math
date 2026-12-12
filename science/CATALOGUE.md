@@ -339,6 +339,23 @@ after `import DufetelleMath.MathematicalFinance.TangentPhysicalFluxRemainders`. 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Explicit conversion of the Appendix A energy bounds into Sobolev graph bounds
+
+`dfm.pde.periodic-lsv-appendix-graph-bounds` · Level A · Certified
+
+**Hypotheses.** Use a smooth periodic path with the supplied state and integrated gradient budgets and continuity of the indicated norms on the time interval.
+
+**Conclusion.** The squared graph trace bound has coefficient P times S. The integrated strong value bound has coefficient T times P times S plus L times one plus T times P times S divided by g0.
+
+**Formal proof.** Each jet coordinate is bounded by the quadratic state or gradient norm. The next Sobolev order is the maximum of the lower order and the two derivative norms. Integrate its square and apply the two energy budgets.
+
+**Scope.** The conversion is on the smooth path. A separate conditional graph theorem combines the value and trace budgets with the physical time derivative coefficient.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tangentAppendix_graph_bounds_of_energy`
+after `import DufetelleMath.MathematicalFinance.TangentAppendixGraphComparison`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixGraphComparison.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Explicit mixed commutator bound for separated periodic fibre kernels
 
 `dfm.pde.periodic-lsv-mixed-fibre-commutator-bound` · Level A · Certified

@@ -1392,6 +1392,29 @@
           "dfm.pde.periodic-lsv-appendix-weighted-flux-test-error"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-appendix-graph-bounds",
+        "title": "Explicit conversion of the Appendix A energy bounds into Sobolev graph bounds",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.tangentAppendix_graph_bounds_of_energy",
+        "import_module": "DufetelleMath.MathematicalFinance.TangentAppendixGraphComparison",
+        "keywords": [
+          "Sobolev graph",
+          "trace estimate",
+          "periodic energy"
+        ],
+        "status": "certified",
+        "hypotheses": "Use a smooth periodic path with the supplied state and integrated gradient budgets and continuity of the indicated norms on the time interval.",
+        "conclusion": "The squared graph trace bound has coefficient P times S. The integrated strong value bound has coefficient T times P times S plus L times one plus T times P times S divided by g0.",
+        "proof": "Each jet coordinate is bounded by the quadratic state or gradient norm. The next Sobolev order is the maximum of the lower order and the two derivative norms. Integrate its square and apply the two energy budgets.",
+        "limits": "The conversion is on the smooth path. A separate conditional graph theorem combines the value and trace budgets with the physical time derivative coefficient.",
+        "related": [
+          "dfm.pde.periodic-lsv-appendix-weighted-energy-budget",
+          "dfm.pde.periodic-lsv-time-derivative-bound"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [

@@ -947,8 +947,13 @@ ce qui ne demande que sa norme `Hˢ`. La somme des tests introduit
 temporelle. L’identité de la dérivée d’énergie de l’équation physique
 et les bornes spatiales donnent `E′/2 + g₀ D² ≤ K[A² + AD + (A+D)F]`.
 La comparaison `A² ≤ P E` permet d’appliquer `L` et `S` aux trajectoires
-lisses à trace nulle sous un bilan uniforme en temps. Le prolongement
-quantitatif de ce bilan au graphe et l’assemblage avec la partie
+lisses à trace nulle sous un bilan uniforme en temps. La [conversion dans les normes maximales](../DufetelleMath/MathematicalFinance/TangentAppendixGraphComparison.lean)
+donne les coefficients carrés `Cₜ = P S` pour la trace et
+`Cᵤ = T P S + L(1+T P S)/g₀` pour la valeur spatiale intégrée.
+Sur le graphe fort, sous les deux majorations correspondantes,
+`K_L` donne la constante `1 + (1+K_L) √Cᵤ + √Cₜ` pour la somme
+de la valeur, de la trace et de la dérivée temporelle. Le prolongement
+des majorations quantitatives au graphe et l’assemblage avec la partie
 marginale restent à formaliser.
 
 Pour la référence homogène, l’[identité d’énergie par mode](../Foundations/Analysis/ForcedFourierModalEstimates.lean)
