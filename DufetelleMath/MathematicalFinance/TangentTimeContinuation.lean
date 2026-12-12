@@ -318,13 +318,9 @@ theorem norm_tangentParabolicFamily_marginal_le (hT : 0 ≤ T)
     exact LinearMap.mkContinuous_norm_le _ (norm_nonneg A) _
   have hu : ‖U.val.1‖ ≤ C * ‖F‖ :=
     norm_tangentParabolicFamily_marginal_value_le d hc hT hx hy p hm ha hb u
-  have hM : ‖Q₂ (M U.val.1)‖ ≤ ‖A‖ * ‖U.val.1‖ := by
-    have contraction : ‖Q₂ (M U.val.1)‖ ≤ ‖M U.val.1‖ := by
-      apply Lp.norm_le_norm_of_ae_le
-      filter_upwards [periodicLpFibreDualProjection_coe T (M U.val.1)] with t ht
-      exact (congrArg (fun f : Dual => ‖f‖) ht).le.trans
-        (norm_periodicSobolevFibreDualProjection_apply_le (M U.val.1 t))
-    exact contraction.trans ((M.le_opNorm _).trans (mul_le_mul_of_nonneg_right nM (norm_nonneg _)))
+  have hM : ‖Q₂ (M U.val.1)‖ ≤ ‖A‖ * ‖U.val.1‖ :=
+    (norm_periodicLpFibreDualProjection_apply_le T (M U.val.1)).trans
+      ((M.le_opNorm _).trans (mul_le_mul_of_nonneg_right nM (norm_nonneg _)))
   have hn : ‖U.val.2‖ ≤ (1 + ‖A‖ * C) * ‖F‖ := by
     calc
       ‖U.val.2‖ = ‖F - Q₂ (M U.val.1)‖ := congrArg (fun v : Lp Dual 2 μ => ‖v‖) hw
@@ -338,6 +334,38 @@ theorem norm_tangentParabolicFamily_marginal_le (hT : 0 ≤ T)
     (hn.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (norm_nonneg _)))
 
 end Parameterized
+
+set_option maxHeartbeats 280000 in
+set_option backward.isDefEq.respectTransparency false in
+/-- The marginal energy estimate is uniform over a compact parameter space
+when the two scalar coefficient bounds are uniform. -/
+theorem exists_uniform_tangentParabolicFamily_marginal_bound {P : Type*} [TopologicalSpace P] [CompactSpace P]
+    {T : ℝ} (hT : 0 ≤ T) (d : P × ↥(Icc 0 T) → TorusLSVData)
+    (hc : Continuous (fun w : (P × ↥(Icc 0 T)) × ↥UnitRectangle =>
+      tangentCurrentCoefficientVector (d w.1) w.2.val))
+    (hx : ∀ a, (d a).Lx = 1) (hy : ∀ a, (d a).Ly = 1) {m K : ℝ} (hm : 0 < m)
+    (ha : ∀ p t x, x ∈ Icc (0 : ℝ) 1 → m ≤ (d (p, t)).a x / 2)
+    (hb : ∀ p t x, x ∈ Icc (0 : ℝ) 1 → |(deriv (d (p, t)).a x + (d (p, t)).a x) / 2| ≤ K) :
+    ∃ B : ℝ≥0, ∀ p (u : periodicEnergyGraph 1 1 T),
+      ‖periodicEnergyFibreProjection T u‖ ≤ (B : ℝ) *
+        ‖periodicLpFibreDualProjection T (tangentParabolicFamily d hc hT p u)‖ := by
+  let A : P → BoundedContinuousFunction ℝ SpatialForm := tangentSpatialTimePath d hc hT
+  let C := Real.exp ((m + K ^ 2 / m) * T) / (m / 2)
+  have hC : 0 ≤ C := div_nonneg (Real.exp_nonneg _) (half_pos hm).le
+  have cA : Continuous A := continuous_tangentSpatialTimePath d hc hT
+  let n (p : P) : ℝ := ‖A p‖
+  have cn : Continuous n := cA.norm
+  have scomp : IsCompact (range n) := isCompact_range (f := n) cn
+  have bounded : BddAbove (range n) := IsCompact.bddAbove (α := ℝ) scomp
+  obtain ⟨N, hN⟩ := bounded
+  refine ⟨⟨max C (1 + N * C), hC.trans (le_max_left _ _)⟩, fun p u => ?_⟩
+  let F := periodicLpFibreDualProjection T (tangentParabolicFamily d hc hT p u)
+  change ‖periodicEnergyFibreProjection T u‖ ≤ max C (1 + N * C) * ‖F‖
+  have estimate : ‖periodicEnergyFibreProjection T u‖ ≤ max C (1 + ‖A p‖ * C) * ‖F‖ :=
+    norm_tangentParabolicFamily_marginal_le d hc hT hx hy p hm (ha p) (hb p) u
+  have size : 1 + ‖A p‖ * C ≤ 1 + N * C :=
+    add_le_add_right (mul_le_mul_of_nonneg_right (show n p ≤ N from hN ⟨p, rfl⟩) hC) 1
+  exact estimate.trans (mul_le_mul_of_nonneg_right (max_le_max le_rfl size) (norm_nonneg F))
 
 private abbrev InterpolationParameter := ↥(Icc (0 : ℝ) 1)
 
@@ -366,6 +394,51 @@ theorem continuous_interpolatedTangentParabolicFamily {T : ℝ} (hT : 0 ≤ T) (
     (hy : ∀ t, (d t).Ly = 1) (hd : TangentPrimitiveContinuity d) :
     Continuous (interpolatedTangentParabolicFamily hT d hy hd) :=
   continuous_tangentParabolicFamily (interpolatedCylinder d) (continuous_interpolatedCylinderCoefficients d hy hd) hT
+
+set_option maxHeartbeats 450000 in
+set_option backward.isDefEq.respectTransparency false in
+/-- The estimate for the marginal is uniform along the physical
+interpolation. The scalar constants use the reference bounds and those
+of the constant-coefficient endpoint. -/
+theorem exists_uniform_interpolatedTangent_marginal_bound {T : ℝ} (hT : 0 ≤ T)
+    (d : ↥(Icc 0 T) → TorusLSVData) (hx : ∀ t, (d t).Lx = 1) (hy : ∀ t, (d t).Ly = 1)
+    (hd : TangentPrimitiveContinuity d) {m K : ℝ} (hm : 0 < m)
+    (ha : ∀ t, ∀ x ∈ Icc (0 : ℝ) 1, m ≤ (d t).a x / 2)
+    (hb : ∀ t, ∀ x ∈ Icc (0 : ℝ) 1, |(deriv (d t).a x + (d t).a x) / 2| ≤ K) :
+    ∃ B : ℝ≥0, ∀ θ (u : UnitEnergyGraph T),
+      ‖periodicEnergyFibreProjection T u‖ ≤ (B : ℝ) *
+        ‖periodicLpFibreDualProjection T (interpolatedTangentParabolicFamily hT d hy hd θ u)‖ := by
+  let m₁ := min (1 / 2 : ℝ) m
+  let K₁ := max (1 / 2 : ℝ) K
+  let c := continuous_interpolatedCylinderCoefficients d hy hd
+  have hm₁ : 0 < m₁ := lt_min (by norm_num) hm
+  let _ : CompactSpace InterpolationParameter := isCompact_iff_compactSpace.mp isCompact_Icc
+  have hma (θ : InterpolationParameter) (t : ↥(Icc 0 T)) (x : ℝ) (hx₁ : x ∈ Icc (0 : ℝ) 1) :
+      m₁ ≤ (interpolatedCylinder d (θ, t)).a x / 2 := by
+    have h₀ := mul_le_mul_of_nonneg_left (min_le_left (1 / 2 : ℝ) m)
+      (sub_nonneg.mpr θ.prop.2)
+    have h₁ := mul_le_mul_of_nonneg_left ((min_le_right (1 / 2 : ℝ) m).trans (ha t x hx₁)) θ.prop.1
+    change m₁ ≤ ((1 - (θ : ℝ)) + (θ : ℝ) * (d t).a x) / 2
+    linarith only [h₀, h₁]
+  have hmb (θ : InterpolationParameter) (t : ↥(Icc 0 T)) (x : ℝ) (hx₁ : x ∈ Icc (0 : ℝ) 1) :
+      |(deriv (interpolatedCylinder d (θ, t)).a x + (interpolatedCylinder d (θ, t)).a x) / 2| ≤ K₁ := by
+    have ed : deriv (interpolatedCylinder d (θ,t)).a x = (θ : ℝ) * deriv (d t).a x :=
+      ((((d t).sa.differentiable (by simp) x).hasDerivAt.const_mul (θ : ℝ)).const_add (1 - (θ : ℝ))).deriv
+    rw [ed]
+    change |((θ : ℝ) * deriv (d t).a x + ((1 - (θ : ℝ)) + (θ : ℝ) * (d t).a x)) / 2| ≤ K₁
+    rw [show ((θ : ℝ) * deriv (d t).a x + ((1 - (θ : ℝ)) + (θ : ℝ) * (d t).a x)) / 2 =
+      (1 - (θ : ℝ)) * (1 / 2) + (θ : ℝ) * ((deriv (d t).a x + (d t).a x) / 2) by ring]
+    calc
+      _ ≤ |(1 - (θ : ℝ)) * (1 / 2)| + |(θ : ℝ) * ((deriv (d t).a x + (d t).a x) / 2)| :=
+        abs_add_le _ _
+      _ ≤ (1 - (θ : ℝ)) * K₁ + (θ : ℝ) * K₁ := by
+        rw [abs_mul, abs_mul, abs_of_nonneg (sub_nonneg.mpr θ.prop.2), abs_of_nonneg θ.prop.1,
+          abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2)]
+        exact add_le_add (mul_le_mul_of_nonneg_left (le_max_left _ _) (sub_nonneg.mpr θ.prop.2))
+          (mul_le_mul_of_nonneg_left ((hb t x hx₁).trans (le_max_right _ _)) θ.prop.1)
+      _ = K₁ := by ring
+  exact exists_uniform_tangentParabolicFamily_marginal_bound hT (interpolatedCylinder d) c
+    (fun p => hx p.2) (fun p => hy p.2) hm₁ (fun θ t x h => hma θ t x h) (fun θ t x h => hmb θ t x h)
 
 /-- The initial endpoint of the interpolation is the exact invertible
 constant-coefficient anchor. -/

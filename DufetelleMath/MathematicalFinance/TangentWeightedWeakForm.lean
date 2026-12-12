@@ -9,13 +9,14 @@ import Foundations.Analysis.TimeEnergyOperator
 /-! The spatial weighted coercivity inequality on the periodic Sobolev graph. -/
 
 open MeasureTheory Set LSV LSV.CommonMarginal
-open scoped ContDiff InnerProductSpace
+open scoped ContDiff InnerProductSpace NNReal
 
 namespace DufetelleMath.MathematicalFinance
 
 noncomputable section
 
 private abbrev H := periodicSobolevH1 1 1
+private abbrev Dual := H →L[ℝ] ℝ
 private abbrev C := Fin 9 → BoundedContinuousFunction (ℝ × ℝ) ℝ
 private abbrev ν := (cellMeasure 1).prod (cellMeasure 1)
 private abbrev R := Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1
@@ -318,6 +319,95 @@ theorem tangent_clamped_weighted_mass {T : ℝ} (hT : 0 ≤ T) (d : ↥(Icc 0 T)
         Integrable (fun z => u.val.1 z * u.val.1 z) ν).const_mul _) (integrable t u u) ?_
     filter_upwards [hlower (c t)] with z hz
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hz (Real.exp_nonneg _)) (mul_self_nonneg _)
+
+local instance weightedGraphNorm : NormedAddCommGroup (H →L[ℝ] H) :=
+  @ContinuousLinearMap.toNormedAddCommGroup ℝ ℝ H H
+    inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance (RingHom.id ℝ) inferInstance
+
+set_option maxHeartbeats 1200000 in
+set_option backward.isDefEq.respectTransparency false in
+/-- The spatial inequality for the physical weighted test gives a value
+estimate on the zero-trace graph. The decay of the time test absorbs the
+lower-order term in the spatial inequality. -/
+theorem norm_tangent_zero_fibre_value_le_of_spatial {T : ℝ} (hT : 0 ≤ T)
+    (d : ↥(Icc 0 T) → TorusLSVData) (A : ℝ → H →L[ℝ] Dual)
+    (S₀ : ↥(Icc 0 T) → H →L[ℝ] H) (cS₀ : Continuous S₀) (M₀ : ℝ≥0)
+    (hM : ∀ s, ‖S₀ s‖ ≤ (M₀ : ℝ))
+    (hmass : ∀ s u v, let f := fun z => tangentInverseFibreDensity (d s) z * (u.val.1 z * v.val.1 z)
+      Integrable f ν ∧ periodicSobolevMass 1 1 u (S₀ s v) = ∫ z, f z ∂ν)
+    (g dg : ℝ → ℝ × ℝ → ℝ)
+    (hg : ∀ s : ↥(Icc 0 T), ∀ z, g s.val z = tangentInverseFibreDensity (d s) z)
+    {b k g₀ γ D : ℝ} (hb : 0 ≤ b) (hk : 0 ≤ k) (hγ : 0 < γ) (hrate : D + γ ≤ k * g₀)
+    (hdg : ∀ s ∈ Icc 0 T, ∀ z, HasDerivAt (fun r => g r z) (dg s z) s)
+    (hrel : ∀ s ∈ Icc 0 T, ∀ z, dg s z ≤ b * g s z)
+    (hlower : ∀ s : ↥(Icc 0 T), ∀ᵐ z ∂ν, g₀ ≤ tangentInverseFibreDensity (d s) z)
+    (hspatial : ∀ (t : ℝ) (x : H), periodicSobolevFibreProjection x = 0 →
+      γ * (‖x.val.2.1‖^2 + ‖x.val.2.2‖^2) ≤
+        2 * A t x (S₀ (Analysis.clampTimeInterval hT t) x) + D * ‖x.val.1‖^2)
+    (u : periodicEnergyGraph 1 1 T) (F : Lp Dual 2 (volume.restrict (Ioc 0 T)))
+    (hu : ∀ᵐ t ∂volume.restrict (Ioc 0 T), periodicSobolevFibreProjection (u.val.1 t) = 0)
+    (weak : F =ᵐ[volume.restrict (Ioc 0 T)] fun t => A t (u.val.1 t) + u.val.2 t) :
+    ‖u.val.1‖ ≤ ((M₀ : ℝ) / (Real.exp (-(k + b) * T) * (γ / 2))) * ‖F‖ := by
+  let e (t : ℝ) := Real.exp (-(k + b) * t)
+  let S (t : ℝ) : H →L[ℝ] H := e t • S₀ (Analysis.clampTimeInterval hT t)
+  let c := e T * (γ / 2)
+  have he : Continuous e := Real.continuous_exp.comp (continuous_const.mul continuous_id)
+  have cS : Continuous S := he.smul (cS₀.comp (Analysis.clampTimeInterval hT).continuous)
+  have cpos : 0 < c := mul_pos (Real.exp_pos _) (by positivity)
+  have bound : ∀ t ∈ Icc 0 T, ‖S t‖ ≤ (M₀ : ℝ) := by
+    intro t ht
+    have eone : e t ≤ 1 := Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg
+      (by linarith only [hk, hb]) ht.1)
+    have et : 0 ≤ e t := Real.exp_nonneg _
+    calc
+      ‖S t‖ ≤ e t * ‖S₀ (Analysis.clampTimeInterval hT t)‖ := by
+        have hs := ContinuousLinearMap.opNorm_smul_le (e t) (S₀ (Analysis.clampTimeInterval hT t))
+        simpa only [Real.norm_eq_abs, abs_of_nonneg et] using hs
+      _ ≤ 1 * (M₀ : ℝ) := mul_le_mul eone (hM _) (norm_nonneg _) zero_le_one
+      _ = _ := one_mul _
+  have properties := tangent_clamped_weighted_mass (T := T) hT d S₀ hmass g dg hg
+    (b := b) (k := k) (g₀ := g₀) hb hdg hrel hlower
+  obtain ⟨symm, pos, decay, low⟩ := properties
+  refine Analysis.norm_zeroTraceTimeGraph_value_le_of_weighted_pairing
+    (periodicSobolevMass 1 1) S cS k M₀ bound symm pos decay u F cpos ?_
+  filter_upwards [hu, weak, ae_restrict_mem (μ := volume) measurableSet_Ioc] with t hz ht htI
+  let x := u.val.1 t
+  let y := S₀ (Analysis.clampTimeInterval hT t) x
+  let J := periodicSobolevMass 1 1
+  have normSq : ‖x‖^2 ≤ ‖x.val.1‖^2 + (‖x.val.2.1‖^2 + ‖x.val.2.2‖^2) := by
+    change (max ‖x.val.1‖ (max ‖x.val.2.1‖ ‖x.val.2.2‖))^2 ≤ _
+    rcases max_cases ‖x.val.1‖ (max ‖x.val.2.1‖ ‖x.val.2.2‖) with h | h
+    · rw [h.1]
+      nlinarith only [sq_nonneg ‖x.val.2.1‖, sq_nonneg ‖x.val.2.2‖]
+    · rw [h.1]
+      rcases max_cases ‖x.val.2.1‖ ‖x.val.2.2‖ with h' | h'
+      · rw [h'.1]; nlinarith only [sq_nonneg ‖x.val.1‖, sq_nonneg ‖x.val.2.2‖]
+      · rw [h'.1]; nlinarith only [sq_nonneg ‖x.val.1‖, sq_nonneg ‖x.val.2.1‖]
+  have hsp := hspatial t x hz
+  have hsp' : γ / 2 * ‖x‖^2 ≤ A t x y + (k / 2) * (g₀ * ‖x.val.1‖^2) := by
+    nlinarith only [hsp, mul_le_mul_of_nonneg_left normSq hγ.le,
+      mul_le_mul_of_nonneg_right hrate (sq_nonneg ‖x.val.1‖)]
+  have hEt : e T ≤ e t := Real.exp_le_exp.mpr
+    (mul_le_mul_of_nonpos_left htI.2 (by linarith only [hk, hb]))
+  have hpair : A t x (S t x) = e t * A t x y := by
+    change A t x (e t • y) = _
+    rw [map_smul, smul_eq_mul]
+  have hEq : F t (S t x) = A t x (S t x) + u.val.2 t (S t x) := congrArg (fun f : Dual => f (S t x)) ht
+  change c * ‖x‖^2 ≤ F t (S t x) - u.val.2 t (S t x) + k / 2 * J x (S t x)
+  calc
+    _ = e T * (γ / 2 * ‖x‖^2) := mul_assoc _ _ _
+    _ ≤ e t * (γ / 2 * ‖x‖^2) := mul_le_mul_of_nonneg_right hEt (by positivity)
+    _ ≤ e t * (A t x y + (k / 2) * (g₀ * ‖x.val.1‖^2)) :=
+      mul_le_mul_of_nonneg_left hsp' (Real.exp_nonneg _)
+    _ = A t x (S t x) + k / 2 * ((e t * g₀) * ‖x.val.1‖^2) := by rw [hpair]; ring
+    _ ≤ A t x (S t x) + k / 2 * J x (S t x) :=
+      add_le_add_right (mul_le_mul_of_nonneg_left (low t x) (by positivity)) _
+    _ = _ := by
+      let a := A t x (S t x)
+      let w := u.val.2 t (S t x)
+      let m := k / 2 * J x (S t x)
+      exact (congrArg (fun f : ℝ => f - w + m) hEq |>.trans
+        (congrArg (fun q : ℝ => q + m) (add_sub_cancel_right a w))).symm
 
 end
 end DufetelleMath.MathematicalFinance

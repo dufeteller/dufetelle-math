@@ -310,5 +310,51 @@ theorem periodicEnergyFibreProjection_eq_zero_iff_value {T : ℝ} (hT : 0 ≤ T)
       inferInstance T hT J v h
     exact e
 
+set_option backward.isDefEq.respectTransparency false in
+/-- The dual projection of a time-dependent source is contractive. -/
+theorem norm_periodicLpFibreDualProjection_apply_le (T : ℝ) (F : Lp Dual 2 (volume.restrict (Ioc 0 T))) :
+    ‖periodicLpFibreDualProjection T F‖ ≤ ‖F‖ := by
+  apply Lp.norm_le_norm_of_ae_le
+  filter_upwards [periodicLpFibreDualProjection_coe T F] with t ht
+  exact (congrArg (fun f : Dual => ‖f‖) ht).le.trans (norm_periodicSobolevFibreDualProjection_apply_le (F t))
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The kernel of the energy projection is the space of fields whose
+factor marginal vanishes at almost every time. -/
+theorem periodicEnergyFibreProjection_eq_zero_iff_ae {T : ℝ} (hT : 0 ≤ T)
+    (u : periodicEnergyGraph 1 1 T) :
+    periodicEnergyFibreProjection T u = 0 ↔
+      ∀ᵐ t ∂volume.restrict (Ioc 0 T), periodicSobolevFibreProjection (u.val.1 t) = 0 := by
+  let U := periodicEnergyFibreProjection T u
+  have aeP := periodicEnergyFibreProjection_value_coe T u
+  have aeZ : (0 : Lp H 2 (volume.restrict (Ioc 0 T))) =ᵐ[volume.restrict (Ioc 0 T)] (0 : ℝ → H) := Lp.coeFn_zero H 2 (volume.restrict (Ioc 0 T))
+  constructor
+  · intro h
+    have e : U.val.1 = 0 := congrArg (fun v : periodicEnergyGraph 1 1 T => v.val.1) h
+    have vz : U.val.1 =ᵐ[volume.restrict (Ioc 0 T)] (0 : ℝ → H) := by simpa only [e] using aeZ
+    exact aeP.symm.trans vz
+  · intro h
+    have h' : (fun t => periodicSobolevFibreProjection (u.val.1 t)) =ᵐ[volume.restrict (Ioc 0 T)] (0 : ℝ → H) := h
+    have eq : U.val.1 = 0 := Lp.ext (aeP.trans (h'.trans aeZ.symm))
+    exact (periodicEnergyFibreProjection_eq_zero_iff_value hT u).mpr eq
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The lifted marginal projection is idempotent on the energy graph. -/
+theorem periodicEnergyFibreProjection_idempotent (T : ℝ) (u : periodicEnergyGraph 1 1 T) :
+    periodicEnergyFibreProjection T (periodicEnergyFibreProjection T u) = periodicEnergyFibreProjection T u := by
+  let v := periodicEnergyFibreProjection T u
+  apply Subtype.ext
+  apply Prod.ext
+  · apply Lp.ext
+    filter_upwards [periodicEnergyFibreProjection_value_coe T v, periodicEnergyFibreProjection_value_coe T u]
+      with t h₁ h₂
+    exact h₁.trans ((congrArg (fun x : H => periodicSobolevFibreProjection x) h₂).trans
+      ((periodicSobolevFibreProjection_idempotent (u.val.1 t)).trans h₂.symm))
+  · apply Lp.ext
+    filter_upwards [periodicEnergyFibreProjection_derivative_coe T v,
+      periodicEnergyFibreProjection_derivative_coe T u] with t h₁ h₂
+    exact h₁.trans ((congrArg (fun f : Dual => periodicSobolevFibreDualProjection f) h₂).trans
+      ((periodicSobolevFibreDualProjection_idempotent (u.val.2 t)).trans h₂.symm))
+
 end
 end DufetelleMath.MathematicalFinance
