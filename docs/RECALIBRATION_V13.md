@@ -466,6 +466,11 @@ zéro. L’audit de 341 déclarations retrouve les mêmes axiomes.
 Le rejeu Linux du contrôle séparable du 2 février 2022 à 09 h 39 a
 validé les témoins, leur égalité de marginales et le diamètre nul.
 [Contrôle séparable](../Examples/ArchivedSPXSignalDiameters/Control/February0939.lean).
+Pour le 21 septembre 2023 à 10 h 30, le rejeu Linux sur les données
+versionnées a validé le certificat dual, l’égalité des marginales des
+témoins et le diamètre nul. Les trois déclarations utilisent les
+axiomes standards.
+[Contrôle du 21 septembre](../Examples/ArchivedSPXSignalDiameters/Control/September1030.lean).
 
 ## Demande d’un put intercalaire au §58
 
