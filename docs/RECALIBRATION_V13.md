@@ -912,8 +912,12 @@ intégrations par parties périodiques transfèrent les dérivées en facteur
 sur les coefficients et le développement en prix élimine le terme de
 plus haut ordre. Dans les deux cas, les normes de la perturbation
 portent sur des dérivées d’ordre total strictement inférieur à celui
-du commutateur. Il reste à sommer les termes des deux courants physiques
-pour former `R_k` et à assembler le coefficient `K` du bilan.
+du commutateur. Le [reste du courant en facteur](../DufetelleMath/MathematicalFinance/TangentPhysicalFluxRemainders.lean)
+combine le commutateur de `η²/2` sur `∂ᵧu` et la dérivée mixte du
+terme de dérive `((η²)ᵧ/2 − b) u`. Lean vérifie la décomposition exacte
+et la borne de `L²` par les jets des deux multiplicateurs. Il reste à
+borner le courant en prix pour former `R_k` et à assembler le
+coefficient `K` du bilan.
 
 Pour la référence homogène, l’[identité d’énergie par mode](../Foundations/Analysis/ForcedFourierModalEstimates.lean)
 est valable pour les sources de carré intégrable. La partie imaginaire
