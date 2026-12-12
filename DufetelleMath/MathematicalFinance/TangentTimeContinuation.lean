@@ -6,7 +6,7 @@ import Foundations.Analysis.TimeEnergyOperator
 /-! The physical tangent forms on the common zero-trace time-energy graph. -/
 
 open LSV MeasureTheory Set
-open scoped NNReal ContDiff
+open scoped NNReal ContDiff InnerProductSpace
 
 namespace DufetelleMath.MathematicalFinance
 
@@ -210,6 +210,71 @@ theorem tangentParabolicFamily_comp_fibreProjection (hT : 0 ≤ T)
     (UnitTimeMeasure T) inferInstance inferInstance inferInstance UnitMass 0 A P₀ Q
     periodicSobolevMass_comp_periodicSobolevFibreProjection periodicSobolevFibreDualProjection_idempotent hA
   exact h
+
+set_option maxHeartbeats 2000000 in
+set_option backward.isDefEq.respectTransparency false in
+/-- The lifted price marginal of an arbitrary zero-trace perturbation
+satisfies a Bochner H¹ estimate with the projected source. The constants
+use the ellipticity of `a/2` and the bound of `(aₓ + a)/2`. -/
+theorem norm_tangentParabolicFamily_marginal_value_le (hT : 0 ≤ T)
+    (hx : ∀ a, (d a).Lx = 1) (hy : ∀ a, (d a).Ly = 1) (p : P)
+    {m K : ℝ} (hm : 0 < m)
+    (ha : ∀ t : ↥(Icc 0 T), ∀ x ∈ Icc (0 : ℝ) 1, m ≤ (d (p, t)).a x / 2)
+    (hb : ∀ t : ↥(Icc 0 T), ∀ x ∈ Icc (0 : ℝ) 1, |(deriv (d (p, t)).a x + (d (p, t)).a x) / 2| ≤ K)
+    (u : UnitEnergyGraph T) :
+    ‖(periodicEnergyFibreProjection T u).val.1‖ ≤
+      (Real.exp ((m + K ^ 2 / m) * T) / (m / 2)) *
+        ‖periodicLpFibreDualProjection T (tangentParabolicFamily d hc hT p u)‖ := by
+  let μ : Measure ℝ := UnitTimeMeasure T
+  let U := periodicEnergyFibreProjection T u
+  let F := periodicLpFibreDualProjection T (tangentParabolicFamily d hc hT p u)
+  let A := tangentSpatialTimePath d hc hT p
+  let Q : Dual →L[ℝ] Dual := periodicSobolevFibreDualProjection
+  let data (t : ℝ) := d (p, Analysis.clampTimeInterval hT t)
+  let principal (t : ℝ) := (tangentScalarPriceCoefficients (data t)).1
+  let drift (t : ℝ) := (tangentScalarPriceCoefficients (data t)).2
+  have eqF : F =ᵐ[μ] fun t => Q (A t (u.val.1 t) + u.val.2 t) :=
+    (periodicLpFibreDualProjection_coe T _).trans ((tangentParabolicFamily_coe d hc hT p u).fun_comp Q)
+  have eqU := periodicEnergyFibreProjection_value_coe T u
+  have eqW := periodicEnergyFibreProjection_derivative_coe T u
+  have fixed : ∀ᵐ t ∂μ, periodicSobolevFibreProjection (U.val.1 t) = U.val.1 t := by
+    filter_upwards [eqU] with t ht
+    exact (congrArg (fun w : Sobolev => periodicSobolevFibreProjection w) ht).trans
+      ((periodicSobolevFibreProjection_idempotent (u.val.1 t)).trans ht.symm)
+  have weak : ∀ᵐ t ∂μ,
+      F t (U.val.1 t) = ⟪periodicScalarPriceCurrent (principal t) (drift t) (U.val.1 t),
+        (U.val.1 t).val.2.1⟫_ℝ + U.val.2 t (U.val.1 t) := by
+    filter_upwards [eqF, eqU, eqW] with t hF hU hW
+    let a := (p, Analysis.clampTimeInterval hT t)
+    let x := U.val.1 t
+    let y := u.val.1 t
+    have spatial : A t = tangentSpatialOperatorFromCoefficients (tangentCoefficientPath d hc a) := by
+      change tangentSpatialTimePath d hc hT p t = _
+      rw [tangentSpatialTimePath, Analysis.compactTimeOperatorPath_apply]
+      rfl
+    have form : Q (A t y) x = ⟪periodicScalarPriceCurrent (principal t) (drift t)
+        (periodicSobolevFibreProjection y), x.val.2.1⟫_ℝ := by
+      rw [spatial]
+      exact tangentProjectedForm_eq_scalar (tangentCoefficientPath d hc a) (d a) (hx a) (hy a)
+        (tangentCoefficientPath_eq_on_rectangle d hc a) (principal t) (drift t)
+        (fun z hz => (tangentScalarPriceCoefficients_apply (d a) z hz.1).1)
+        (fun z hz => (tangentScalarPriceCoefficients_apply (d a) z hz.1).2) y x
+    have e : F t x = Q (A t y) x + Q (u.val.2 t) x := by
+      change F t x = Q (A t (u.val.1 t)) x + Q (u.val.2 t) x
+      calc
+        _ = Q (A t y + u.val.2 t) x := congrArg (fun f : Dual => f x) hF
+        _ = _ := congrArg (fun f : Dual => f x) (Q.map_add (A t y) (u.val.2 t))
+    change F t x = ⟪periodicScalarPriceCurrent (principal t) (drift t) x, x.val.2.1⟫_ℝ + U.val.2 t x
+    calc
+      _ = Q (A t y) x + Q (u.val.2 t) x := e
+      _ = _ := congrArg₂ (· + ·) (form.trans (congrArg (fun w : Sobolev =>
+        ⟪periodicScalarPriceCurrent (principal t) (drift t) w, x.val.2.1⟫_ℝ) hU.symm))
+        (congrArg (fun f : Dual => f x) hW.symm)
+  have bounds (t : ℝ) :=
+    tangentScalarPriceCoefficients_bounds (data t) (ha (Analysis.clampTimeInterval hT t))
+      (hb (Analysis.clampTimeInterval hT t))
+  exact norm_periodicScalarPriceMarginal_value_le hm principal drift
+    (fun t _ => (bounds t).1) (fun t _ => (bounds t).2) U F fixed weak
 
 end Parameterized
 

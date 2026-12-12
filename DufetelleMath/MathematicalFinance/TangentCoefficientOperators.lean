@@ -215,6 +215,23 @@ private def extendCoefficient : C(↥unitRectangle, ℝ) →L[ℝ] BoundedContin
   (BoundedContinuousFunction.compContinuousCLM ℝ ℝ rectangleClamp).comp
     (ContinuousMap.linearIsometryBoundedOfCompact (↥unitRectangle) ℝ ℝ).toContinuousLinearEquiv.toContinuousLinearMap
 
+private theorem rectangleClamp_val (z : ℝ × ℝ) (hz : z ∈ unitRectangle) :
+    (rectangleClamp z).val = z := by
+  change (max 0 (min z.1 1), max 0 (min z.2 1)) = z
+  rw [min_eq_left hz.1.2, min_eq_left hz.2.2, max_eq_right hz.1.1, max_eq_right hz.2.1]
+
+/-- Jointly continuous real fields on the unit rectangle extend by
+clamping to a family of bounded continuous coefficients. The family is
+continuous in the supremum norm. -/
+theorem exists_continuous_unitRectangleExtension {P : Type*} [TopologicalSpace P]
+    (f : C(P × ↥(Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1), ℝ)) :
+    ∃ a : P → BoundedContinuousFunction (ℝ × ℝ) ℝ, Continuous a ∧
+      ∀ p z (hz : z ∈ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1), a p z = f (p, ⟨z, hz⟩) := by
+  refine ⟨fun p => extendCoefficient (f.curry p), extendCoefficient.continuous.comp f.curry.continuous, ?_⟩
+  intro p z hz
+  change f (p, rectangleClamp z) = f (p, ⟨z, hz⟩)
+  rw [show rectangleClamp z = ⟨z, hz⟩ from Subtype.ext (rectangleClamp_val z hz)]
+
 private def coefficientOnUnitRectangle {P : Type*} [TopologicalSpace P] (d : P → TorusLSVData)
     (hc : Continuous (fun w : P × ↥unitRectangle => tangentCurrentCoefficientVector (d w.1) w.2.val)) (i : Fin 9) :
     C(P × ↥unitRectangle, ℝ) :=
@@ -241,11 +258,8 @@ theorem tangentCoefficientPath_eq_on_rectangle {P : Type*} [TopologicalSpace P] 
       tangentCurrentCoefficientVector (d w.1) w.2.val))
     (p : P) (i : Fin 9) (z : ℝ × ℝ) (hz : z ∈ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) :
     tangentCoefficientPath d hc p i z = tangentCurrentCoefficientVector (d p) z i := by
-  have hz' : (rectangleClamp z).val = z := by
-    change (max 0 (min z.1 1), max 0 (min z.2 1)) = z
-    rw [min_eq_left hz.1.2, min_eq_left hz.2.2, max_eq_right hz.1.1, max_eq_right hz.2.1]
   change tangentCurrentCoefficientVector (d p) (rectangleClamp z).val i = _
-  rw [hz']
+  rw [rectangleClamp_val z hz]
 
 /-- The bounded spatial generators vary continuously in operator norm for
 jointly continuous families of the nine physical coefficient fields. -/

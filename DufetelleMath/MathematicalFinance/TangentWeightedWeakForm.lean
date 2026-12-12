@@ -1,5 +1,6 @@
 import DufetelleMath.MathematicalFinance.TangentEnergyEstimate
 import DufetelleMath.MathematicalFinance.TangentCoefficientOperators
+import DufetelleMath.MathematicalFinance.TangentCoefficientContinuity
 import DufetelleMath.MathematicalFinance.PeriodicSobolevWeight
 import DufetelleMath.MathematicalFinance.PeriodicFibreProjection
 
@@ -188,6 +189,32 @@ theorem tangent_weighted_spatial_energy (d : TorusLSVData) (hx : d.Lx = 1) (hy :
       (2 * C₀ + 2 * C₁ + 2 * C₁^2 / γ + C₂)
       (fun v hv => by simpa only [smul_apply, smul_eq_mul] using core v hv) u hu
 
+/-- Realize the inverse fibre density and its two gradients by bounded
+continuous coefficients without changing their values on the unit cell.
+The three coefficients vary continuously in the supremum norm. -/
+theorem exists_continuous_tangentInverseFibreWeightCoefficients {P : Type*} [TopologicalSpace P]
+    [FirstCountableTopology P] [LocallyCompactSpace P] (d : P → TorusLSVData)
+    (hy : ∀ p, (d p).Ly = 1) (hd : TangentPrimitiveContinuity d) :
+    ∃ (w wx wy : P → BoundedContinuousFunction (ℝ × ℝ) ℝ),
+      Continuous w ∧ Continuous wx ∧ Continuous wy ∧
+      ∀ p, ((w p : ℝ × ℝ → ℝ) =ᵐ[ν] tangentInverseFibreDensity (d p)) ∧
+        ((wx p : ℝ × ℝ → ℝ) =ᵐ[ν] partialX (tangentInverseFibreDensity (d p))) ∧
+        ((wy p : ℝ × ℝ → ℝ) =ᵐ[ν] partialY (tangentInverseFibreDensity (d p))) := by
+  let embed : P × ↥R → P × (ℝ × ℝ) := fun v => (v.1, v.2.val)
+  have cEmbed : Continuous embed := continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
+  have jet := tangentInverseFibreDensity_jet_continuity d 1 hy hd
+  let f : C(P × ↥R, ℝ) := ⟨_, jet.value.comp cEmbed⟩
+  let fx : C(P × ↥R, ℝ) := ⟨_, jet.dx.comp cEmbed⟩
+  let fy : C(P × ↥R, ℝ) := ⟨_, jet.dy.comp cEmbed⟩
+  obtain ⟨w, cw, ew⟩ := exists_continuous_unitRectangleExtension f
+  obtain ⟨wx, cx, ex⟩ := exists_continuous_unitRectangleExtension fx
+  obtain ⟨wy, cy, ey⟩ := exists_continuous_unitRectangleExtension fy
+  have aeR : ∀ᵐ z ∂ν, z ∈ R := by
+    have e : ν = rectangleMeasure 1 1 := by simp [ν, normalized_rectangle_measure]
+    rw [e]
+    exact rectangleMeasure_ae_mem 1 1
+  exact ⟨w, wx, wy, cw, cx, cy, fun p =>
+    ⟨aeR.mono (ew p), aeR.mono (ex p), aeR.mono (ey p)⟩⟩
 
 end
 end DufetelleMath.MathematicalFinance

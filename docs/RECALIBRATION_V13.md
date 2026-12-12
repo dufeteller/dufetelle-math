@@ -471,7 +471,9 @@ empreintes des deux entrées `marches_v13.json` et `acquisition_v13.json`
 de `Sources_et_calculs_V13.zip`. Les fichiers Lean générés pour le
 relevé de février sont présents. Les deux entrées sont requises pour
 comparer ces fichiers aux données originales et générer les fichiers
-des cinq autres relevés.
+des cinq autres relevés. Sous Linux, les témoins primaux, la géométrie
+et le module des diamètres de février ont compilé. La vérification des
+groupes de demandes et de la réponse observée reste ouverte.
 
 ## Vérification du contre-exemple du 25 août 2023
 
@@ -589,6 +591,10 @@ compilent via `DufetelleMath`. Un client Lean vérifie l’invariance depuis
 l’import public de finance. Les 258 déclarations des sept modules audités
 dépendent seulement de `propext`, `Classical.choice` et `Quot.sound`.
 
+La compilation de `DufetelleMath` a abouti sous Linux avec Lean 4.34.0
+et la révision Mathlib épinglée. Les contrôles ciblés se poursuivent
+pour les ajouts au graphe d’énergie.
+
 Sur Linux, le [test temporel pondéré](../Foundations/Analysis/TimeEnergyAveraging.lean)
 est établi sur le graphe de Bochner à trace nulle. L’argument prolonge
 les champs par zéro, polarise l’énergie entre deux instants et passe à
@@ -615,6 +621,9 @@ dualité dans `L²` reste valable sur `H¹`. La
 s’étend ainsi à tout `H¹` à marginale nulle, à coefficients fixés.
 Le lemme `tangentInverseFibreDensity_jet_continuity` établit la
 continuité jointe des trois coefficients du poids physique.
+`exists_continuous_tangentInverseFibreWeightCoefficients` prolonge ces
+coefficients par clampage, en norme uniforme, avec égalité presque
+partout pour la mesure de la cellule.
 Ces modules compilent sous Linux et passent l’audit des axiomes.
 
 L’[estimation scalaire](../DufetelleMath/MathematicalFinance/PeriodicScalarPriceEnergy.lean)
@@ -624,7 +633,8 @@ de sa trace initiale nulle. Pour `a/2 ≥ m > 0` et
 `exp((m + K²/m)T)/(m/2)`. La
 [forme faible projetée](../DufetelleMath/MathematicalFinance/TangentMarginalWeakForm.lean)
 est identifiée sur tout `H¹` par le courant `((aℓ)ₓ + aℓ)/2`.
-Le raccord temporel reste en cours.
+`norm_tangentParabolicFamily_marginal_value_le` raccorde cette borne à
+l’opérateur tangent dépendant du temps et à la projection de sa source.
 
 Le problème qui reste à l’ordre énergie est de trouver un même `C` tel que
 `‖u‖ ≤ C ‖Aθ u‖` pour tout `θ ∈ [0,1]` et tout `u` du graphe à trace nulle,
@@ -632,8 +642,8 @@ où `Aθ` est `interpolatedTangentParabolicFamily`. Pour le démontrer,
 il suffit de borner la composante `L²(H¹)` par la source. L’équation donne
 la borne sur la dérivée temporelle avec la constante explicite de
 `norm_timeEnergyGraph_le_of_value_bound`. La projection au graphe et
-l’invariance de son noyau sont établies. Restent l’estimation de la
-composante marginale et le passage du bilan pondéré au graphe à marginale nulle.
+l’invariance de son noyau sont établies. Restent le contrôle de la
+dérivée du champ marginal et le passage du bilan pondéré au graphe à marginale nulle.
 
 ### Dépendance des constantes de continuation
 
