@@ -22,6 +22,23 @@ index also covers structural and technical declarations.
 
 ## Analysis
 
+### Cauchy operator bounds for iterated Fréchet derivatives on a half-ball
+
+`dfm.analysis.complex-ball-cauchy-operator-bounds` · Level A · Certified
+
+**Hypotheses.** A map between complex normed spaces is analytic and bounded by M on an open ball of radius R > 0.
+
+**Conclusion.** For every positive order j, the operator norm of the j-th Fréchet derivative is at most (2j/R)^j M throughout the closed half-ball.
+
+**Formal proof.** Apply the first derivative estimate on affine complex lines to each successive Fréchet derivative. Divide the available radius equally among the derivatives and take the limit of smaller radii.
+
+**Scope.** The operator norm uses the given norms of the complex spaces.
+
+Lean declaration `DufetelleMath.Analysis.norm_iteratedFDeriv_le_of_complexBall`
+after `import Foundations.Analysis.ComplexCauchyBounds`. [Lean source](../Foundations/Analysis/ComplexCauchyBounds.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic binomial series in real or complex Banach algebras
 
 `dfm.analysis.banach-binomial-analytic-unit-ball` · Level B · Certified

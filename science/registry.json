@@ -1956,6 +1956,29 @@
           "dfm.pde.periodic-lsv-time-algebra-source-operators"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.analysis.complex-ball-cauchy-operator-bounds",
+        "title": "Cauchy operator bounds for iterated Fréchet derivatives on a half-ball",
+        "domain": "analysis",
+        "tier": "A",
+        "name": "DufetelleMath.Analysis.norm_iteratedFDeriv_le_of_complexBall",
+        "import_module": "Foundations.Analysis.ComplexCauchyBounds",
+        "keywords": [
+          "complex analyticity",
+          "Cauchy estimate",
+          "Fréchet derivative"
+        ],
+        "status": "certified",
+        "hypotheses": "A map between complex normed spaces is analytic and bounded by M on an open ball of radius R > 0.",
+        "conclusion": "For every positive order j, the operator norm of the j-th Fréchet derivative is at most (2j/R)^j M throughout the closed half-ball.",
+        "proof": "Apply the first derivative estimate on affine complex lines to each successive Fréchet derivative. Divide the available radius equally among the derivatives and take the limit of smaller radii.",
+        "limits": "The operator norm uses the given norms of the complex spaces.",
+        "related": [
+          "dfm.analysis.banach-binomial-analytic-unit-ball",
+          "dfm.pde.periodic-lsv-real-source-analyticity"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [

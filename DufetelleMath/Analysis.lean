@@ -15,6 +15,7 @@ import Foundations.Analysis.DampedFourierDiffusion
 import Foundations.Analysis.IntegratedDissipativeEnergy
 import Foundations.Analysis.DissipativeEnergyBudget
 import Foundations.Analysis.BanachBinomial
+import Foundations.Analysis.ComplexCauchyBounds
 import Foundations.Analysis.BochnerTameProduct
 import Foundations.Analysis.TimeContinuousImageGraph
 import Foundations.Analysis.TimePrimitiveLp

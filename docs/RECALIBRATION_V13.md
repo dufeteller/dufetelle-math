@@ -1142,9 +1142,14 @@ physique `a'v'q'/A'` et sa racine carrée positive. La majoration
 est analytique réelle sur la boule ouverte de rayon `R`. Les quatre
 variations relatives sont analytiques par continuité linéaire de la
 projection et continuité bilinéaire du produit. Leurs normes sont au
-plus `1/2`, dans le domaine des séries des facteurs de prix. Le graphe
-temporel complexe et les bornes des dérivées de la carte LSV restent à
-établir.
+plus `1/2`, dans le domaine des séries des facteurs de prix.
+La [borne de Cauchy en norme d’opérateur](../Foundations/Analysis/ComplexCauchyBounds.lean)
+donne `‖Dʲf‖ ≤ (2j/R)^j M` sur la demi-boule fermée pour toute carte
+complexe analytique majorée par `M` sur la boule ouverte de rayon `R`.
+On applique l’estimation de Cauchy d’ordre un le long de droites
+complexes à chaque dérivée successive, puis on passe à la limite au
+rayon `R/(2j)`. Le graphe temporel complexe et le raccord de cette
+estimation à la source périodique restent à établir.
 
 ## Transposition du payoff terminal au §6
 
