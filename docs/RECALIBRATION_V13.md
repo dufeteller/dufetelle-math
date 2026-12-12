@@ -709,8 +709,11 @@ de Bochner à trace nulle. La [diffusion avec dérive constante](../Foundations/
 vérifie cette domination et fournit la dérivée temporelle dans `L²`.
 Les relations entre champs modaux donnent aussi un unique champ de
 Bochner dans le graphe réel `H^s`, en prenant la partie réelle de
-chaque coordonnée. Il reste à identifier l’inverse sur le graphe du
-générateur non amorti du manuscrit.
+chaque coordonnée. Lean établit la [surjectivité sur le graphe supérieur](../DufetelleMath/MathematicalFinance/PeriodicHigherConstantDiffusion.lean)
+pour `∂t − κΔ − β∂ₓ + 1`, avec `κ > 0`, sur un rectangle périodique.
+La reconstruction traite toutes les sources `L²(H^s)` et produit la
+relation de primitive de Bochner dans `H^s`. Le raccord au générateur
+non amorti du manuscrit et la continuation supérieure restent à établir.
 
 ### Dépendance des constantes de continuation
 
