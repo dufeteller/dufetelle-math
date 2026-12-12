@@ -60,7 +60,7 @@ seront vérifiés séparément de la logique du solveur.
 | Théorème 4.2, commutateurs spatiaux | [`tangent_mixedPartial_zero_marginal`, `tangent_fibre_commutator_x` et `tangent_fibre_commutator_y`](../DufetelleMath/MathematicalFinance/TangentSpatialCommutators.lean) | Toutes les dérivées mixtes préservent la marginale nulle. Dans les deux commutateurs de premier ordre, le noyau en forme marginale réelle porte une dérivée sur l’un des coefficients et garde son entrée indemne de dérivation. |
 | Théorème 4.2, source dans le dual | [`exists_periodicSobolevHminusOne_representation`](../DufetelleMath/MathematicalFinance/PeriodicDualRepresentation.lean) | Un seul opérateur linéaire continu relève le dual périodique en trois champs réels (L²), qui agissent sur la valeur et les deux gradients dans le produit scalaire du graphe Sobolev. Le relèvement s’applique à une source de Bochner sur tout l’intervalle. |
 | Théorème 4.2, séparation de la marginale | [`bijective_of_marginal_and_kernel` et `norm_le_of_marginal_and_kernel`](../Foundations/Analysis/LinearContinuation.lean) | Un opérateur qui commute avec la projection se résout en combinant l’équation marginale et l’équation à marginale nulle. Lorsque le relèvement et la projection de la source sont contractifs, la borne d’inversion est `C + D(1 + ‖A‖C)`, comme dans l’annexe. |
-| Théorème 4.2, continuation | [`isInvertible_of_uniform_bound`](../Foundations/Analysis/LinearContinuation.lean) et `norm_inverse_le_of_uniform_bound` | Pour une famille continue en norme d’opérateur entre Banach, une estimation a priori uniforme et l’inversibilité en un point donnent l’inversibilité sur tout l’espace de paramètres préconnexe, avec la même borne pour l’inverse. L’application au chemin physique est détaillée ci-dessous. La régularité Sobolev supérieure reste à établir. |
+| Théorème 4.2, continuation | [`isInvertible_of_uniform_bound`](../Foundations/Analysis/LinearContinuation.lean) et `norm_inverse_le_of_uniform_bound` | Pour une famille continue en norme d’opérateur entre Banach, une estimation a priori uniforme et l’inversibilité en un point donnent l’inversibilité sur tout l’espace de paramètres préconnexe, avec la même borne pour l’inverse. L’application au chemin physique et aux ordres Sobolev supérieurs est détaillée ci-dessous. |
 | Théorème 4.2, formes dépendant du temps | [`timeEnergyOperatorPath` et `timeEnergyOperatorPath_isInvertible_of_uniform_bound`](../Foundations/Analysis/TimeEnergyOperator.lean) | Une forme spatiale continue et bornée en temps relève par multiplication ponctuelle au même graphe de Bochner à trace nulle. L’application du chemin de formes vers l’opérateur parabolique est non expansive pour les normes uniformes. Le chemin constant redonne l’opérateur fixe et la continuation s’applique sous l’estimation inférieure uniforme. |
 | Théorème 4.2, projection au niveau énergie | [`periodicSobolevFibreProjection`](../DufetelleMath/MathematicalFinance/PeriodicFibreProjection.lean), `periodicEnergyFibreProjection` et `periodicEnergyFibreProjection_eq_zero_iff_value` | La moyenne de fibre est contractive sur `H¹`, commute avec la dérivée de prix et annule la dérivée du facteur. L’identité `J P = P* J` préserve la relation de trace initiale. La nullité de la valeur projetée entraîne celle de la dérivée projetée. |
 | Théorème 4.2, fermeture de l’équation marginale | [`tangentPriceCurrent_marginal`](../DufetelleMath/MathematicalFinance/TangentTorusCurrents.lean), [`tangentSpatialOperator_comp_fibreProjection`](../DufetelleMath/MathematicalFinance/TangentMarginalWeakForm.lean) et [`interpolatedTangentParabolicFamily_preserves_zero_fibre`](../DufetelleMath/MathematicalFinance/TangentTimeContinuation.lean) | Sur les perturbations lisses, le courant marginal vaut `((aℓ)ₓ + aℓ)/2`, où `ℓ` est la marginale de la perturbation. Sur `H¹` et le graphe en temps, l’opérateur projeté dépend seulement de l’entrée projetée. Les opérateurs du chemin physique envoient les perturbations de marginale nulle sur des sources dont la projection est nulle. |
@@ -817,7 +817,16 @@ chaque passage entre deux ordres forts consécutifs. Elles donnent
 l’[estimation uniforme pour le chemin physique](../DufetelleMath/MathematicalFinance/TangentHigherPhysicalRegularity.lean)
 à partir d’une estimation uniforme au niveau énergie. La récurrence
 utilise les bornes des commutateurs et le graphe fermé à chaque ordre.
-La surjectivité supérieure par continuation reste à établir.
+La [continuation supérieure](../DufetelleMath/MathematicalFinance/TangentHigherPhysicalContinuation.lean)
+donne l’isomorphisme borné sur le chemin physique pour toute source dans
+`L²(H^s)`. L’ancre est la diffusion périodique avec dérive, y compris le
+mode zéro. Une seule constante borne la norme de l’inverse sur
+`[0,1]`. Le résultat utilise la continuité jointe des jets spatiaux
+primitifs jusqu’à l’ordre `s+2` et les hypothèses du chemin d’énergie sur
+la corrélation et les dérivées temporelles de `p` et `q`.
+L’[identité entre les deux graphes](../DufetelleMath/MathematicalFinance/TangentHigherPhysicalInterpolation.lean)
+montre que l’inverse fort, plongé dans le graphe d’énergie, donne
+l’inverse faible pour la source plongée dans `L²(H⁻¹)`.
 
 ### Dépendance des constantes de continuation
 
