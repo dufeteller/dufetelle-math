@@ -2228,6 +2228,29 @@
           "dfm.analysis.preconditioned-analytic-branch-second-bound"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-physical-reference-time-algebra",
+        "title": "Physical periodic reference in the Sobolev time algebra",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.exists_periodicParabolicResidual_state_eq_physical",
+        "import_module": "DufetelleMath.MathematicalFinance.PeriodicPhysicalReference",
+        "keywords": [
+          "physical reference",
+          "periodic Sobolev algebra",
+          "parabolic tangent"
+        ],
+        "status": "certified",
+        "hypotheses": "Take a unit-periodic physical reference with jointly continuous primitive jets through order s+2, with s at least four.",
+        "conclusion": "The primitive fields have their physical evaluations in the time algebra, the four reference divisors are units, and the positive root and state residual derivative realize the physical coefficients and parabolic tangent.",
+        "proof": "Embed the continuous paths of smooth jets and their reciprocal jets. Use fibre integration to identify the recalculated moments and coefficient fields. Apply the correspondence between scalar evaluation and the strong Bochner representative.",
+        "limits": "The residual identity concerns the state derivative at the reference.",
+        "related": [
+          "dfm.pde.periodic-lsv-parabolic-residual-state-derivative",
+          "dfm.pde.periodic-lsv-renormalized-inverse-bound"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [

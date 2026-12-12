@@ -13,7 +13,9 @@ variable {T : ℝ} {hT : 0 ≤ T} {s : ℕ} [Fact (4 ≤ s)]
 private abbrev Z := PeriodicSobolevTimeAlgebra hT s
 private abbrev FibrePoint (T : ℝ) := ↥(Icc 0 T) × PeriodicUnitCell
 
-private theorem eval_inverse (tx : FibrePoint T) (g : Z (hT := hT) (s := s)) (hg : IsUnit g) :
+/-- At each evaluation point, the inverse of an algebra unit is
+the inverse of its scalar value. -/
+theorem PeriodicSobolevTimeAlgebra.eval_inverse_of_isUnit (tx : FibrePoint T) (g : Z (hT := hT) (s := s)) (hg : IsUnit g) :
     PeriodicSobolevTimeAlgebra.evalAlgHom tx g⁻¹ʳ =
       (PeriodicSobolevTimeAlgebra.evalAlgHom tx g)⁻¹ := by
   let ev := PeriodicSobolevTimeAlgebra.evalAlgHom (hT := hT) (s := s) tx
@@ -51,7 +53,8 @@ private theorem periodicPriceFibreAverage_inv_average_mul (g u : Z (hT := hT) (s
       (periodicPriceFibreAverage g)⁻¹ʳ * periodicPriceFibreAverage u := by
   apply periodicPriceFibreAverage_mul_of_constant_on_fibres
   intro tx y
-  rw [eval_inverse _ _ hg, eval_inverse _ _ hg, eval_periodicPriceFibreAverage_slice]
+  rw [PeriodicSobolevTimeAlgebra.eval_inverse_of_isUnit _ _ hg,
+    PeriodicSobolevTimeAlgebra.eval_inverse_of_isUnit _ _ hg, eval_periodicPriceFibreAverage_slice]
 
 set_option maxHeartbeats 1900000 in
 /-- The factor variation is the projection of multiplication by

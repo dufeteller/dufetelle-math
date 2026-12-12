@@ -917,6 +917,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicPhysicalNonlinearSource`
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Physical periodic reference in the Sobolev time algebra
+
+`dfm.pde.periodic-lsv-physical-reference-time-algebra` · Level A · Certified
+
+**Hypotheses.** Take a unit-periodic physical reference with jointly continuous primitive jets through order s+2, with s at least four.
+
+**Conclusion.** The primitive fields have their physical evaluations in the time algebra, the four reference divisors are units, and the positive root and state residual derivative realize the physical coefficients and parabolic tangent.
+
+**Formal proof.** Embed the continuous paths of smooth jets and their reciprocal jets. Use fibre integration to identify the recalculated moments and coefficient fields. Apply the correspondence between scalar evaluation and the strong Bochner representative.
+
+**Scope.** The residual identity concerns the state derivative at the reference.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_periodicParabolicResidual_state_eq_physical`
+after `import DufetelleMath.MathematicalFinance.PeriodicPhysicalReference`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicPhysicalReference.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Physical principal coercivity with the explicit Appendix A coefficient
 
 `dfm.pde.periodic-lsv-appendix-principal-coercivity` · Level A · Certified

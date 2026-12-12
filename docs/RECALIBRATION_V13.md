@@ -1190,8 +1190,15 @@ que les coefficients tangents. L’égalité ponctuelle suffit à vérifier
 cette compatibilité pour les familles de jets continus. Sur le graphe
 renormalisé à trace nulle, la dérivée de Fréchet du résidu d’état
 `u ↦ uₜ − N(p+u)` à la référence coïncide alors avec l’opérateur
-parabolique physique. Le passage au théorème de contraction requiert
-encore les bornes en norme somme de l’état et des données.
+parabolique physique. Pour une [référence physique aux jets joints continus](../DufetelleMath/MathematicalFinance/PeriodicPhysicalReference.lean),
+les chemins de Sobolev construisent les six champs primitifs et la
+racine positive du coefficient diagonal. Les quatre diviseurs de
+référence `a`, `v`, `q` et `A` sont inversibles dans l’algèbre. Les
+valeurs des six coefficients recalculés donnent les représentants
+physiques requis, et le majorant d’inverse de l’annexe A se transporte
+à la dérivée d’état dans la norme de la section 5. Le passage au
+théorème de contraction requiert encore les bornes de la source en
+norme somme de l’état et des données.
 
 Pour une branche de zéros d’un résidu analytique, le [majorant par résidu et le théorème implicite](../Foundations/Analysis/PreconditionedResidualRadii.lean)
 donnent la continuité puis l’analyticité locale. Quand la dérivée d’état
