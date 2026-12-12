@@ -1013,9 +1013,16 @@ est intégrable et l’identité d’énergie vaut jusqu’aux deux
 extrémités, avec énergie initiale nulle. Les
 [bornes intégrées](../Foundations/Analysis/DissipativeEnergyBudget.lean)
 donnent `L` et `S` lorsque ce taux satisfait presque partout le
-bilan de l’annexe A et que l’état est comparé à son énergie. Leur
-application à l’opérateur physique fermé et l’assemblage marginal
-restent à formaliser.
+bilan de l’annexe A et que l’état est comparé à son énergie. Le
+[graphe fort à marginale nulle](../DufetelleMath/MathematicalFinance/TangentAppendixClosedGraphBound.lean)
+satisfait ce bilan avec la source égale à l’opérateur parabolique
+physique appliqué à l’état. Des majorants uniformes sur l’intervalle
+donnent `Cₜ = P S` pour la trace et `Cᵤ = T P S + L(1+T P S)/g₀`
+pour la valeur, au carré. La norme somme de la valeur, de la trace et
+de la dérivée temporelle est majorée par la norme de la source
+multipliée par `1 + (1+K_L) √Cᵤ + √Cₜ`. L’estimation scalaire
+d’ordre supérieur et l’assemblage de la borne inverse pour une source
+de marginale quelconque restent ouverts.
 
 Pour la référence homogène, l’[identité d’énergie par mode](../Foundations/Analysis/ForcedFourierModalEstimates.lean)
 est valable pour les sources de carré intégrable. La partie imaginaire

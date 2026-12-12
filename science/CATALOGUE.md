@@ -390,6 +390,23 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixGraphComparison`.
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Explicit higher parabolic bound on the physical zero-marginal graph
+
+`dfm.pde.periodic-lsv-appendix-closed-zero-marginal-bound` · Level A · Certified
+
+**Hypotheses.** Use the physical closed higher time graph on the unit torus with zero marginal and zero initial trace. Supply uniform physical coefficient and jet bounds, strict correlation and ellipticity bounds, and a bounded continuous derivative of the inverse-density weight on the time interior.
+
+**Conclusion.** The squared trace and value obey the explicit Appendix A constants C_t and C_u times the squared norm of the physical source. The sum of the three graph norms is bounded by the source norm times 1 + (1+K_L) sqrt(C_u) + sqrt(C_t).
+
+**Formal proof.** Identify the physical source with the spatial form plus the weak time derivative almost everywhere, apply the closed weighted rate inequality with uniform coefficients, and integrate the exact closed energy primitive. Use the spatial generator bound for the time derivative.
+
+**Scope.** The bound concerns the zero-marginal component. The quantitative estimate for arbitrary marginals also uses the lifted scalar price equation.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tangentAppendixClosedGraph_physical_strong_bound`
+after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedGraphBound`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixClosedGraphBound.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Explicit mixed commutator bound for separated periodic fibre kernels
 
 `dfm.pde.periodic-lsv-mixed-fibre-commutator-bound` · Level A · Certified

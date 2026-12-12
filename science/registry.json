@@ -1641,6 +1641,30 @@
           "dfm.analysis.dissipative-energy-integral-budget"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-appendix-closed-zero-marginal-bound",
+        "title": "Explicit higher parabolic bound on the physical zero-marginal graph",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.tangentAppendixClosedGraph_physical_strong_bound",
+        "import_module": "DufetelleMath.MathematicalFinance.TangentAppendixClosedGraphBound",
+        "keywords": [
+          "zero marginal",
+          "higher parabolic graph",
+          "explicit operator bound"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the physical closed higher time graph on the unit torus with zero marginal and zero initial trace. Supply uniform physical coefficient and jet bounds, strict correlation and ellipticity bounds, and a bounded continuous derivative of the inverse-density weight on the time interior.",
+        "conclusion": "The squared trace and value obey the explicit Appendix A constants C_t and C_u times the squared norm of the physical source. The sum of the three graph norms is bounded by the source norm times 1 + (1+K_L) sqrt(C_u) + sqrt(C_t).",
+        "proof": "Identify the physical source with the spatial form plus the weak time derivative almost everywhere, apply the closed weighted rate inequality with uniform coefficients, and integrate the exact closed energy primitive. Use the spatial generator bound for the time derivative.",
+        "limits": "The bound concerns the zero-marginal component. The quantitative estimate for arbitrary marginals also uses the lifted scalar price equation.",
+        "related": [
+          "dfm.pde.periodic-lsv-appendix-closed-graph-energy-primitive",
+          "dfm.pde.periodic-lsv-appendix-closed-energy-rate",
+          "dfm.analysis.dissipative-energy-integral-budget"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [
