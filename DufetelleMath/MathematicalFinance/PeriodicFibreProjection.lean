@@ -110,6 +110,33 @@ theorem periodicSobolevFibreProjection_idempotent (u : H) :
   exact Prod.ext (Analysis.l2FibreProjection_idempotent u.val.1)
     (Prod.ext (Analysis.l2FibreProjection_idempotent u.val.2.1) rfl)
 
+/-- Smooth periodic perturbations with identically zero marginal approximate
+every element of the kernel of the Sobolev fibre projection in H¹. -/
+theorem mem_closure_smoothPeriodicSobolev_zero_fibre (u : H)
+    (hu : periodicSobolevFibreProjection u = 0) :
+    u ∈ closure (smoothPeriodicSobolevLinearJet 1 1 ''
+      {w : smoothPeriodicFunctions 1 1 | marginal 1 w.val = 0}) := by
+  let j := smoothPeriodicSobolevLinearJet 1 1
+  let Q : H →L[ℝ] H := ContinuousLinearMap.id ℝ H - periodicSobolevFibreProjection
+  have hQ : Q u = u := by change u - periodicSobolevFibreProjection u = u; rw [hu, sub_zero]
+  have hd := Q.continuous.range_subset_closure_image_dense
+    (denseRange_smoothPeriodicSobolevLinearJet 1 1)
+  have hImage : Q '' range j ⊆ j '' {w : smoothPeriodicFunctions 1 1 | marginal 1 w.val = 0} := by
+    rintro _ ⟨_, ⟨w, rfl⟩, rfl⟩
+    let avg := periodicSmoothFibreAverage w
+    refine ⟨w - avg, ?_, ?_⟩
+    · funext x
+      change (∫ y in Icc (0 : ℝ) 1, w.val (x,y) - avg.val (x,y)) = 0
+      rw [integral_sub]
+      · change marginal 1 w.val x - marginal 1 avg.val x = 0
+        rw [periodicSmoothFibreAverage_marginal, sub_self]
+      · exact (w.prop.1.continuous.comp (continuous_const.prodMk continuous_id)).integrableOn_Icc
+      · exact (avg.prop.1.continuous.comp (continuous_const.prodMk continuous_id)).integrableOn_Icc
+    · rw [map_sub]
+      change j w - j avg = j w - periodicSobolevFibreProjection (j w)
+      rw [periodicSobolevFibreProjection_on_smooth]
+  exact closure_mono hImage (hd ⟨u, hQ⟩)
+
 /-- The periodic H¹ projection is contractive in the Sobolev graph norm. -/
 theorem norm_periodicSobolevFibreProjection_le_one : ‖periodicSobolevFibreProjection‖ ≤ 1 := by
   refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun u => ?_

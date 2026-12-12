@@ -600,6 +600,15 @@ norme du second membre. Ces lemmes sont indépendants des coefficients
 de la tangente. L’audit Linux de leurs neuf déclarations retrouve
 uniquement `propext`, `Classical.choice` et `Quot.sound`.
 
+Dans `H¹`, la [densité des tests lisses à marginale nulle](../DufetelleMath/MathematicalFinance/PeriodicFibreProjection.lean)
+s’obtient en retranchant la moyenne de fibre au test approximant.
+L’[opérateur de multiplication par le poids](../DufetelleMath/MathematicalFinance/PeriodicSobolevWeight.lean)
+prolonge le produit et ses deux règles de Leibniz au graphe spatial.
+Son action est continue en norme d’opérateur pour la convergence
+uniforme du poids et de ses deux dérivées spatiales. La formule de
+dualité dans `L²` reste valable sur `H¹`. Les deux modules compilés
+sous Linux passent l’audit des axiomes.
+
 Le problème qui reste à l’ordre énergie est de trouver un même `C` tel que
 `‖u‖ ≤ C ‖Aθ u‖` pour tout `θ ∈ [0,1]` et tout `u` du graphe à trace nulle,
 où `Aθ` est `interpolatedTangentParabolicFamily`. Pour le démontrer,
