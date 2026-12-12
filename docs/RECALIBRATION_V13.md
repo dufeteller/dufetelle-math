@@ -724,8 +724,14 @@ La [projection de fibre sur `H^s`](../DufetelleMath/MathematicalFinance/Periodic
 est contractive. Elle commute avec la restriction et la dérivée de prix,
 et son image a une dérivée de facteur nulle. Elle préserve le graphe
 parabolique à trace nulle. Les perturbations lisses de marginale nulle
-sont denses dans son noyau spatial. L’estimation et la continuation aux
-ordres supérieurs pour les coefficients physiques variables restent à établir.
+sont denses dans son noyau spatial. L’[opérateur tangent fort](../DufetelleMath/MathematicalFinance/TangentHigherSobolevCurrents.lean)
+combine ces deux constructions pour réaliser la divergence négative des
+courants physiques de `H^(s+2)` vers `H^s`. Son action sur un champ lisse
+restitue tout le jet d’ordre `s` de la divergence. Lorsque les jets
+spatiaux jusqu’à l’ordre `s+2` des six champs de coefficient sont
+conjointement continus sur le cylindre, les opérateurs paraboliques sur
+le graphe supérieur varient continûment en norme. L’estimation a priori
+et l’inversibilité par continuation restent à établir aux ordres supérieurs.
 
 ### Dépendance des constantes de continuation
 
