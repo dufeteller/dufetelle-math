@@ -73,6 +73,23 @@ after `import Foundations.Analysis.ProjectiveComplexification`. [Lean source](..
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Second derivative bound for a preconditioned analytic residual branch
+
+`dfm.analysis.preconditioned-analytic-branch-second-bound` · Level A · Certified
+
+**Hypotheses.** Take a local analytic zero branch, a preconditioned state derivative within one half of the identity, a bound U1 on the first derivative, and a Hessian bound H2 on pairs of directions equipped with the sum norm.
+
+**Conclusion.** The second Fréchet derivative has operator norm at most 2BH2(1+U1)^2.
+
+**Formal proof.** Differentiate the residual equation twice to express the state Hessian through the inverse state derivative and the residual Hessian on the first-order directions. Combine the inverse and directional norm bounds.
+
+**Scope.** The Hessian bound is an abstract hypothesis on the residual.
+
+Lean declaration `DufetelleMath.Analysis.norm_iteratedFDeriv_two_preconditioned_branch_le`
+after `import Foundations.Analysis.PreconditionedResidualRadii`. [Lean source](../Foundations/Analysis/PreconditionedResidualRadii.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic binomial series in real or complex Banach algebras
 
 `dfm.analysis.banach-binomial-analytic-unit-ball` · Level B · Certified

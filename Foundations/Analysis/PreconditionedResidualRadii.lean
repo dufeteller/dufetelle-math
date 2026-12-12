@@ -1,5 +1,6 @@
 import Foundations.Analysis.PreconditionedResidual
 import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.Analysis.Normed.Ring.Units
 
 /-! Explicit radii and local analytic branches for a preconditioned equation with perturbed data. -/
@@ -217,6 +218,104 @@ theorem analyticAt_and_norm_fderiv_preconditioned_branch
     (fderiv ℝ F (e, u e) ∘L ContinuousLinearMap.inr ℝ E X) L hB hstate
   exact ⟨(analyticAt_branch_of_eventually_residual_eq hc hF he hi).1,
     norm_fderiv_branch_le hc hF he hi hb h₁⟩
+
+omit [CompleteSpace E] in
+/-- The state contribution to the second derivative of a zero residual is the
+negative of the second residual derivative in the first-order directions. -/
+theorem branch_second_derivative_equation
+    {F : E × X → Y} {u : E → X} {e : E}
+    (hu : AnalyticAt ℝ u e) (hF : AnalyticAt ℝ F (e, u e))
+    (hsol : ∀ᶠ z in 𝓝 e, F (z, u z) = F (e, u e)) (v w : E) :
+    let A := fderiv ℝ F (e, u e) ∘L ContinuousLinearMap.inr ℝ E X
+    A (fderiv ℝ (fderiv ℝ u) e v w) =
+      -fderiv ℝ (fderiv ℝ F) (e, u e)
+        (v, fderiv ℝ u e v) (w, fderiv ℝ u e w) := by
+  intro A
+  let ψ (z : E) : E × X := (z, u z)
+  let J (z : E) : E →L[ℝ] E × X := (ContinuousLinearMap.id ℝ E).prod (fderiv ℝ u z)
+  let dF := fderiv ℝ F
+  let du := fderiv ℝ u
+  have hdF : ∀ᶠ z in 𝓝 e, AnalyticAt ℝ F (ψ z) :=
+    ((continuousAt_id.prodMk hu.continuousAt).tendsto).eventually hF.eventually_analyticAt
+  have hψ (z : E) (hz : AnalyticAt ℝ u z) : HasFDerivAt ψ (J z) z :=
+    (hasFDerivAt_id z).prodMk hz.differentiableAt.hasFDerivAt
+  have he : ∀ᶠ z in 𝓝 e, dF (ψ z) (J z w) = (0 : Y) := by
+    have hc : (F ∘ ψ) =ᶠ[𝓝 e] (fun _ => F (e, u e)) := hsol
+    have heq : ∀ᶠ z in 𝓝 e, (F ∘ ψ) =ᶠ[𝓝 z] (fun _ => F (e, u e)) :=
+      hc.eventuallyEq_nhds
+    filter_upwards [heq, hu.eventually_analyticAt, hdF] with z hz hzU hzF
+    have hd := (hzF.differentiableAt.hasFDerivAt.comp z (hψ z hzU)).fderiv
+    have hc' : fderiv ℝ (F ∘ ψ) z = 0 := hz.fderiv_eq.trans (by simp)
+    exact congrArg (fun L : E →L[ℝ] Y => L w) (hd.symm.trans hc')
+  have hF2 : ContDiffAt ℝ 2 F (ψ e) := hF.contDiffAt
+  have hu2 : ContDiffAt ℝ 2 u e := hu.contDiffAt
+  have hDF : DifferentiableAt ℝ dF (ψ e) :=
+    (hF2.fderiv_right (m := 1) (by norm_num)).differentiableAt_one
+  have hDU : DifferentiableAt ℝ du e :=
+    (hu2.fderiv_right (m := 1) (by norm_num)).differentiableAt_one
+  let z₀ : E →L[ℝ] E := 0
+  let L : E →L[ℝ] X := (fderiv ℝ du e).flip w
+  have hJw : HasFDerivAt (fun z => J z w) (z₀.prod L) e := by
+    have hw : HasFDerivAt (fun z => du z w) L e := by
+      simpa only [ContinuousLinearMap.comp_zero, zero_add] using
+        hDU.hasFDerivAt.clm_apply (hasFDerivAt_const w e)
+    exact (hasFDerivAt_const w e).prodMk hw
+  have hDer := ((hDF.hasFDerivAt.comp e (hψ e hu)).clm_apply hJw).fderiv
+  have heq : (fun z => dF (ψ z) (J z w)) =ᶠ[𝓝 e] (fun _ => (0 : Y)) := he
+  have hzero : fderiv ℝ (fun z => dF (ψ z) (J z w)) e = 0 := heq.fderiv_eq.trans (by simp)
+  have hk := congrArg (fun L : E →L[ℝ] Y => L v) (hDer.symm.trans hzero)
+  change A (fderiv ℝ du e v w) +
+    fderiv ℝ dF (e, u e) (v, du e v) (w, du e w) = 0 at hk
+  exact eq_neg_iff_add_eq_zero.mpr hk
+
+omit [CompleteSpace E] in
+/-- The second branch derivative has bound `2 B H₂ (1 + U₁)^2` when the residual
+Hessian is bounded on pairs of directions in the sum norm. -/
+theorem norm_iteratedFDeriv_two_preconditioned_branch_le
+    {F : E × X → Y} {u : E → X} {e : E}
+    (hu : AnalyticAt ℝ u e) (hF : AnalyticAt ℝ F (e, u e))
+    (hsol : ∀ᶠ z in 𝓝 e, F (z, u z) = F (e, u e))
+    (L : Y ≃L[ℝ] X) {B H₂ U₁ : ℝ} (hB : ‖L.toContinuousLinearMap‖ ≤ B)
+    (hstate : ‖ContinuousLinearMap.id ℝ X -
+      L.toContinuousLinearMap.comp (fderiv ℝ F (e, u e) ∘L ContinuousLinearMap.inr ℝ E X)‖ ≤ 1/2)
+    (hU₁ : ‖fderiv ℝ u e‖ ≤ U₁) (hH₂ : 0 ≤ H₂)
+    (h₂ : ∀ z w : E × X,
+      ‖fderiv ℝ (fderiv ℝ F) (e, u e) z w‖ ≤ H₂ * (‖z.1‖ + ‖z.2‖) * (‖w.1‖ + ‖w.2‖)) :
+    ‖iteratedFDeriv ℝ 2 u e‖ ≤ 2*B*H₂*(1+U₁)^2 := by
+  let A := fderiv ℝ F (e, u e) ∘L ContinuousLinearMap.inr ℝ E X
+  obtain ⟨hi, hI⟩ := isInvertible_and_norm_inverse_le_of_preconditioned_half A L hB hstate
+  have B0 : 0 ≤ B := (norm_nonneg L.toContinuousLinearMap).trans hB
+  have U0 : 0 ≤ U₁ := (norm_nonneg (fderiv ℝ u e)).trans hU₁
+  let W (v : E) : E × X := (v, fderiv ℝ u e v)
+  have hw (v : E) : ‖(W v).1‖ + ‖(W v).2‖ ≤ (1+U₁)*‖v‖ := by
+    change ‖v‖ + ‖fderiv ℝ u e v‖ ≤ _
+    have hv := ((fderiv ℝ u e).le_opNorm v).trans (mul_le_mul_of_nonneg_right hU₁ (norm_nonneg v))
+    rw [add_mul, one_mul]
+    exact add_le_add_right hv _
+  let M := fderiv ℝ (fderiv ℝ u) e
+  have hM : ‖M‖ ≤ 2*B*H₂*(1+U₁)^2 := by
+    apply M.opNorm_le_bound (by positivity)
+    intro v
+    apply (M v).opNorm_le_bound (by positivity)
+    intro w
+    let r := fderiv ℝ (fderiv ℝ F) (e, u e) (W v) (W w)
+    have hEq : A (M v w) = -r := branch_second_derivative_equation hu hF hsol v w
+    have huEq : A.inverse (-r) = M v w :=
+      (congrArg (fun y : Y => A.inverse y) hEq).symm.trans (hi.inverse_apply_self (M v w))
+    have hr : ‖r‖ ≤ H₂ * ((1+U₁)*‖v‖) * ((1+U₁)*‖w‖) :=
+      (h₂ (W v) (W w)).trans
+        (mul_le_mul (mul_le_mul_of_nonneg_left (hw v) hH₂) (hw w)
+          (by positivity) (by positivity))
+    calc
+      ‖M v w‖ = ‖A.inverse (-r)‖ := congrArg (fun x : X => ‖x‖) huEq.symm
+      _ ≤ ‖A.inverse‖ * ‖-r‖ := A.inverse.le_opNorm (-r)
+      _ = ‖A.inverse‖ * ‖r‖ := by rw [norm_neg]
+      _ ≤ (2*B) * (H₂ * ((1+U₁)*‖v‖) * ((1+U₁)*‖w‖)) :=
+        mul_le_mul hI hr (norm_nonneg _) (by positivity)
+      _ = 2*B*H₂*(1+U₁)^2*‖v‖*‖w‖ := by ring
+  have he := norm_iteratedFDeriv_fderiv (𝕜 := ℝ) (f := u) (x := e) (n := 1)
+  rw [norm_iteratedFDeriv_one] at he
+  exact he.symm.trans_le hM
 
 end AnalyticBranch
 

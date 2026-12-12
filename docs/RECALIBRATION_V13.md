@@ -1198,8 +1198,11 @@ donnent la continuité puis l’analyticité locale. Quand la dérivée d’éta
 préconditionnée est à distance au plus `1/2` de l’identité, l’inverse de
 la dérivée d’état du résidu est borné par `2B`. La formule du différentiel
 de la branche donne alors `U₁ = 2BH₁` sous la borne sur la dérivée en
-données. Le raccord de ces hypothèses à la source périodique et les
-majorants `U₂` et `U₃` restent à établir.
+données. La seconde différentiation de l’équation donne
+`J D²u[v,w] = −D²F[(v,Du v),(w,Du w)]`. Avec la borne `H₂` du
+hessien dans la norme somme sur les directions, on obtient
+`U₂ = 2BH₂(1+U₁)²`. Le raccord de ces hypothèses à la source périodique
+et le majorant `U₃` restent à établir.
 
 ## Transposition du payoff terminal au §6
 

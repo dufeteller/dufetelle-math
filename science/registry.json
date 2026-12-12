@@ -2182,6 +2182,29 @@
           "dfm.pde.periodic-lsv-renormalized-inverse-bound"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.analysis.preconditioned-analytic-branch-second-bound",
+        "title": "Second derivative bound for a preconditioned analytic residual branch",
+        "domain": "analysis",
+        "tier": "A",
+        "name": "DufetelleMath.Analysis.norm_iteratedFDeriv_two_preconditioned_branch_le",
+        "import_module": "Foundations.Analysis.PreconditionedResidualRadii",
+        "keywords": [
+          "implicit function",
+          "preconditioned residual",
+          "Hessian"
+        ],
+        "status": "certified",
+        "hypotheses": "Take a local analytic zero branch, a preconditioned state derivative within one half of the identity, a bound U1 on the first derivative, and a Hessian bound H2 on pairs of directions equipped with the sum norm.",
+        "conclusion": "The second Fréchet derivative has operator norm at most 2BH2(1+U1)^2.",
+        "proof": "Differentiate the residual equation twice to express the state Hessian through the inverse state derivative and the residual Hessian on the first-order directions. Combine the inverse and directional norm bounds.",
+        "limits": "The Hessian bound is an abstract hypothesis on the residual.",
+        "related": [
+          "dfm.analysis.preconditioned-analytic-branch-first-bound",
+          "dfm.pde.periodic-lsv-parabolic-residual-state-derivative"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [
