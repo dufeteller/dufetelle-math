@@ -668,8 +668,11 @@ ordre. Dans la coordonnée prix, la formule de Leibniz agit sur le
 coefficient extérieur et la marginale du produit intérieur. Dans la
 coordonnée facteur, la dérivation de la sortie agit uniquement sur le
 coefficient extérieur et l’intégration périodique transfère les
-dérivées de l’entrée au coefficient intérieur. Ces identités sont
-prouvées sur les champs lisses.
+dérivées de l’entrée au coefficient intérieur. Sur les champs lisses,
+le commutateur en prix a une borne `L²` qui fait intervenir seulement
+les dérivées de l’entrée d’ordre inférieur à celui du commutateur.
+Le commutateur en facteur est borné en `L²` par la seule norme `L²`
+de l’entrée.
 
 ### Dépendance des constantes de continuation
 
