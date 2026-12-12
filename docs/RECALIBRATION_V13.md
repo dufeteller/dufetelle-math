@@ -472,9 +472,11 @@ de `Sources_et_calculs_V13.zip`. Les fichiers Lean générés pour le
 relevé de février sont présents. Les deux entrées sont requises pour
 comparer ces fichiers aux données originales et générer les fichiers
 des cinq autres relevés. Sous Linux, les témoins primaux, la géométrie
-le module des diamètres de février et les quatre premiers groupes de
-demandes ont compilé. La vérification du dernier groupe et de la réponse
-observée reste ouverte.
+le module des diamètres de février et chacun des cinq groupes de
+demandes ont compilé séparément. La réponse observée compile après
+le raccord entre la loi canonique et le modèle d’origine. Les imports
+des cinq en-têtes générés sont compatibles après renommage des
+instances locales. Le nouveau rejeu du module d’assemblage est en cours.
 
 ## Vérification du contre-exemple du 25 août 2023
 

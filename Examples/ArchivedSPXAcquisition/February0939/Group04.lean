@@ -6,8 +6,8 @@ namespace DufetelleMath.Examples.ArchivedSPXPrimal.Information.Acquisition.Febru
 
 open MathematicalFinance Optimization DufetelleMath.MeasureTheory _root_.MeasureTheory
 
-local instance (n : ℕ) : MeasurableSpace (Fin n) := ⊤
-local instance (n : ℕ) : MeasurableSingletonClass (Fin n) := ⟨fun _ => trivial⟩
+local instance group04MeasurableSpaceFin (n : ℕ) : MeasurableSpace (Fin n) := ⊤
+local instance group04MeasurableSingletonClassFin (n : ℕ) : MeasurableSingletonClass (Fin n) := ⟨fun _ => trivial⟩
 
 namespace Put16
 

@@ -174,7 +174,6 @@ theorem witness_receives_quote :
   change (request.replyBand first last bid ask).toReal.Contains
     ((modelOfTree witnessTree witness_accepted).normalizedRequestPrice request)
   rw [modelOfTree_normalizedRequestPrice _ _ _ weight_ne_zero]
-  change (request.replyBand first last bid ask).toReal.Contains _
   exact (by
     constructor <;> apply Rat.cast_le.mpr <;> decide +kernel)
 
@@ -198,7 +197,7 @@ theorem price_bound (p : Model first last)
     request_pieces.1 request_pieces.2 upper_accepted p hquote
   change p.canonical.price ((thresholdContract .autocall first last).scale (-1)) ≤ _ at h
   rw [FixingLaw.price_scale, Rat.cast_neg, Rat.cast_one, neg_one_mul] at h
-  exact h
+  simpa only [Model.canonical, FixingLaw.canonical_price, Model.price] using h
 
 end Low
 
@@ -368,7 +367,6 @@ theorem witness_receives_quote :
   change (request.replyBand first last bid ask).toReal.Contains
     ((modelOfTree witnessTree witness_accepted).normalizedRequestPrice request)
   rw [modelOfTree_normalizedRequestPrice _ _ _ weight_ne_zero]
-  change (request.replyBand first last bid ask).toReal.Contains _
   exact (by
     constructor <;> apply Rat.cast_le.mpr <;> decide +kernel)
 
@@ -390,7 +388,7 @@ theorem price_bound (p : Model first last)
     first_put_pieces last_put_pieces (payout_pieces false)
     request_pieces.1 request_pieces.2 upper_accepted p hquote
   change p.canonical.price (thresholdContract .autocall first last) ≤ _ at h
-  exact h
+  simpa only [Model.canonical, FixingLaw.canonical_price, Model.price] using h
 
 end High
 

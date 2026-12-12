@@ -153,7 +153,10 @@ theorem bracket : requestDiameter first last request width ∈ Set.Icc (lower : 
 end Put{index:02}'''])
 
 
-def leaf(shard, members):
+def leaf(shard, group, members):
+    # Keep the first group’s existing names and name later instances by group.
+    space = f' group{group:02}MeasurableSpaceFin' if group else ''
+    singleton = f' group{group:02}MeasurableSingletonClassFin' if group else ''
     namespace = f'{BASE}.Acquisition.{shard}'
     return '\n\n'.join([f'''import Examples.ArchivedSPXAcquisition.{shard}.Geometry
 
@@ -163,8 +166,8 @@ namespace {namespace}
 
 open MathematicalFinance Optimization DufetelleMath.MeasureTheory _root_.MeasureTheory
 
-local instance (n : ℕ) : MeasurableSpace (Fin n) := ⊤
-local instance (n : ℕ) : MeasurableSingletonClass (Fin n) := ⟨fun _ => trivial⟩''', *members,
+local instance{space} (n : ℕ) : MeasurableSpace (Fin n) := ⊤
+local instance{singleton} (n : ℕ) : MeasurableSingletonClass (Fin n) := ⟨fun _ => trivial⟩''', *members,
         f'end {namespace}']) + '\n'
 
 
@@ -192,8 +195,10 @@ def observed_sign(record, labels, nx, ny, *, upper):
     signed_price = 'p.price' if upper else '-p.price'
     cast_sign = '' if upper else '  rw [← Rat.cast_neg]\n'
     signed_path = '' if upper else '-'
-    bound_body = 'exact h' if upper else '''rw [FixingLaw.price_scale, Rat.cast_neg, Rat.cast_one, neg_one_mul] at h
-  exact h'''
+    bound_body = 'simpa only [Model.canonical, FixingLaw.canonical_price, Model.price] using h'
+    if not upper:
+        bound_body = ('rw [FixingLaw.price_scale, Rat.cast_neg, Rat.cast_one, neg_one_mul] at h\n  '
+                      + bound_body)
     witness_price = 'witness.price' if upper else '-witness.price'
     change_price = '(modelOfTree witnessTree witness_accepted).price'
     if not upper:
@@ -222,7 +227,6 @@ def certificate : UpperCertificate Row ℚ where
   change (request.replyBand first last bid ask).toReal.Contains
     ((modelOfTree witnessTree witness_accepted).normalizedRequestPrice request)
   rw [modelOfTree_normalizedRequestPrice _ _ _ weight_ne_zero]
-  change (request.replyBand first last bid ask).toReal.Contains _
   exact (by
     constructor <;> apply Rat.cast_le.mpr <;> decide +kernel)
 
@@ -402,8 +406,8 @@ def main():
         (target / 'Geometry.lean').write_text(geometry(shard, j - i, xs, ys))
         members = [candidate(k, record, date, strike, rows[(i, j)[date-1]], xs, ys)
                    for k, ((date, strike), record) in enumerate(zip(MENU, entry['ranking'], strict=True))]
-        for start in range(0, len(MENU), GROUP_SIZE):
-            (target / f'Group{start // GROUP_SIZE:02}.lean').write_text(leaf(shard, members[start:start + GROUP_SIZE]))
+        for group, start in enumerate(range(0, len(MENU), GROUP_SIZE)):
+            (target / f'Group{group:02}.lean').write_text(leaf(shard, group, members[start:start + GROUP_SIZE]))
         (target / 'Observed.lean').write_text(observed(shard, entry, rows, xs, ys))
         (args.output / f'{shard}.lean').write_text(ranking(shard, entry))
 
