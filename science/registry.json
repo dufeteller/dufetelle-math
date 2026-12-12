@@ -1346,6 +1346,29 @@
           "dfm.pde.periodic-lsv-principal-flux-bound"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-appendix-weighted-flux-test-error",
+        "title": "Explicit weighted flux test error for the higher periodic LSV tangent",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.abs_tangentAppendixTestFluxErrorSum_le",
+        "import_module": "DufetelleMath.MathematicalFinance.TangentAppendixCurrentBudget",
+        "keywords": [
+          "weighted energy",
+          "flux commutator",
+          "Sobolev estimate"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the physical tangent on the unit torus with a smooth periodic zero-marginal state, bounded weight and gradient, and the prescribed coefficient jet bounds.",
+        "conclusion": "The absolute sum of the weighted flux test errors is at most W A (2 P0 D + Rk A) + W Rk A D, using the quadratic state and gradient norms from Appendix A.",
+        "proof": "Test both product-rule terms by Cauchy-Schwarz, control principal currents with P0, and compare the Sobolev graph norm in the commutator estimate with the quadratic state norm before summing.",
+        "limits": "The bound concerns spatial tests on the smooth core.",
+        "related": [
+          "dfm.pde.periodic-lsv-appendix-principal-coercivity",
+          "dfm.pde.periodic-lsv-summed-flux-remainder-bound"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [

@@ -317,7 +317,8 @@ noncomputable def tangentAppendixGradientNorm (k : ℕ) (u : ℝ × ℝ → ℝ)
     ((lpNorm (partialX (differentiate a u)) 2 unitMeasure)^2 +
       (lpNorm (partialY (differentiate a u)) 2 unitMeasure)^2))
 
-private theorem mixedPartial_periodicXY {Lx Ly : ℝ} (u : ℝ × ℝ → ℝ)
+/-- A mixed derivative of a smooth periodic field retains the two periods. -/
+theorem mixedPartial_periodicXY {Lx Ly : ℝ} (u : ℝ × ℝ → ℝ)
     (su : ContDiff ℝ ∞ u) (pu : PeriodicXY u Lx Ly) (m n : ℕ) :
     PeriodicXY (mixedPartial (m,n) u) Lx Ly := by
   have py : PeriodicXY (repeatedPartialY n u) Lx Ly := by

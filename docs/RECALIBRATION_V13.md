@@ -932,8 +932,12 @@ normes quadratiques du champ et de son gradient, sommées sur les
 multi-indices. La borne s’applique aux deux courants physiques. Le
 regroupement scalaire des termes donne la formule `K` du manuscrit,
 avec les facteurs deux qui couvrent les deux courants et la source.
-Le raccord des erreurs de test et de la source au bilan physique
-complet reste à formaliser.
+La [borne des erreurs de test](../DufetelleMath/MathematicalFinance/TangentAppendixCurrentBudget.lean)
+utilise le produit de la norme du gradient du poids et du flux total,
+puis le produit du poids et des restes de flux. Après sommation, la
+borne est `W A (2 P₀ D + R_k A) + W R_k A D` dans les normes
+quadratiques de l’annexe. Le terme de source et le bilan temporel
+complet restent à raccorder.
 
 Pour la référence homogène, l’[identité d’énergie par mode](../Foundations/Analysis/ForcedFourierModalEstimates.lean)
 est valable pour les sources de carré intégrable. La partie imaginaire

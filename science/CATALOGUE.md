@@ -407,6 +407,23 @@ after `import DufetelleMath.MathematicalFinance.TangentHigherPhysicalBudgets`. [
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Explicit weighted flux test error for the higher periodic LSV tangent
+
+`dfm.pde.periodic-lsv-appendix-weighted-flux-test-error` · Level A · Certified
+
+**Hypotheses.** Use the physical tangent on the unit torus with a smooth periodic zero-marginal state, bounded weight and gradient, and the prescribed coefficient jet bounds.
+
+**Conclusion.** The absolute sum of the weighted flux test errors is at most W A (2 P0 D + Rk A) + W Rk A D, using the quadratic state and gradient norms from Appendix A.
+
+**Formal proof.** Test both product-rule terms by Cauchy-Schwarz, control principal currents with P0, and compare the Sobolev graph norm in the commutator estimate with the quadratic state norm before summing.
+
+**Scope.** The bound concerns spatial tests on the smooth core.
+
+Lean declaration `DufetelleMath.MathematicalFinance.abs_tangentAppendixTestFluxErrorSum_le`
+after `import DufetelleMath.MathematicalFinance.TangentAppendixCurrentBudget`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixCurrentBudget.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Nonlinear uniqueness for regular periodic calibrated densities
 
 `dfm.pde.regular-common-marginal-uniqueness` · Level A · Certified
