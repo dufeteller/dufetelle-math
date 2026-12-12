@@ -381,7 +381,10 @@ theorem worst_reduction_lt_millionth_basis_point (i : Fin 20) :
   have hgap : ∀ j : Fin 20, {baseline}.upper - lowerBounds j < 1 / 10^10 := by
     decide +kernel
   have hgapReal : ({baseline}.upper : ℝ) - (lowerBounds i : ℝ) < 1 / 10^10 := by
-    exact_mod_cast hgap i
+    have hcast : (({baseline}.upper - lowerBounds i : ℚ) : ℝ) < ((1 / 10^10 : ℚ) : ℝ) :=
+      Rat.cast_lt.mpr (hgap i)
+    push_cast at hcast
+    exact hcast
   linarith only [hbase, hlow, hgapReal]
 
 end {namespace}

@@ -163,7 +163,10 @@ theorem worst_reduction_lt_millionth_basis_point (i : Fin 20) :
   have hgap : ∀ j : Fin 20, DufetelleMath.Examples.ArchivedSPXPrimal.Information.February0939.LegsNone.upper - lowerBounds j < 1 / 10^10 := by
     decide +kernel
   have hgapReal : (DufetelleMath.Examples.ArchivedSPXPrimal.Information.February0939.LegsNone.upper : ℝ) - (lowerBounds i : ℝ) < 1 / 10^10 := by
-    exact_mod_cast hgap i
+    have hcast : ((DufetelleMath.Examples.ArchivedSPXPrimal.Information.February0939.LegsNone.upper - lowerBounds i : ℚ) : ℝ) < ((1 / 10^10 : ℚ) : ℝ) :=
+      Rat.cast_lt.mpr (hgap i)
+    push_cast at hcast
+    exact hcast
   linarith only [hbase, hlow, hgapReal]
 
 end DufetelleMath.Examples.ArchivedSPXPrimal.Information.Acquisition.February0939
