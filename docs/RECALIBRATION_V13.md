@@ -873,9 +873,23 @@ l’[absorption et l’intégration](../Foundations/Analysis/DissipativeEnergyBu
 donnent les constantes du manuscrit `L = 4(K + K²/g₀ + 1)` et
 `S = L exp(L P₊ T)`. Sous `A² ≤ P₊ E` et à trace nulle, elles donnent
 `A(t)² ≤ P₊ S ∫ F²` à tout instant et
-`∫ D² ≤ L(1 + T P₊ S) ∫ F² / g₀`. La comparaison avec les coefficients
-physiques et la constante numérique de la référence homogène restent
-à formaliser.
+`∫ D² ≤ L(1 + T P₊ S) ∫ F² / g₀`. La comparaison avec les coefficients physiques reste à formaliser.
+Pour la référence homogène, l’[identité d’énergie par mode](../Foundations/Analysis/ForcedFourierModalEstimates.lean)
+est valable pour les sources de carré intégrable. La partie imaginaire
+du taux disparaît du bilan de l’amplitude. Les trois normes d’un mode
+amorti sont contrôlées par son taux réel, le rapport entre les deux
+parties du taux et le poids spatial fourni. Le mode zéro a les bornes
+`T` en norme de Bochner et `√T` en norme uniforme. La sommation dans
+les normes de Fourier avec la constante numérique du manuscrit reste ouverte.
+
+### Représentant continu et produit spatial du §5
+
+Le [représentant continu sur la cellule unité](../DufetelleMath/MathematicalFinance/PeriodicUnitSobolevContinuous.lean)
+est un opérateur linéaire borné de `H²` vers `C⁰` de norme au plus
+quatre pour le graphe à norme maximale. Sur les champs lisses,
+l’estimation vient de quatre intégrales, portant sur la valeur, les
+deux dérivées premières et la dérivée mixte. L’extension concorde
+presque partout avec la coordonnée de valeur du graphe Sobolev.
 
 ## Chemin des sections 53 à 58
 

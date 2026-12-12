@@ -5,6 +5,7 @@ import Foundations.Analysis.LinearContinuation
 import Foundations.Analysis.LpOperatorFamily
 import Foundations.Analysis.LpBoundedMultiplier
 import Foundations.Analysis.ForcedFourierMode
+import Foundations.Analysis.ForcedFourierModalEstimates
 import Foundations.Analysis.ForcedFourierSuperposition
 import Foundations.Analysis.ForcedFourierSource
 import Foundations.Analysis.ForcedFourierEvolutionL2
