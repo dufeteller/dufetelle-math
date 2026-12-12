@@ -1,9 +1,10 @@
+import DufetelleMath.MathematicalFinance.PeriodicHigherSobolev
 import DufetelleMath.MathematicalFinance.TangentMixedFluxCommutators
 import DufetelleMath.MathematicalFinance.TangentTorusCurrents
 
 /-! Explicit bounds for the mixed derivative remainders of the two physical currents. -/
 
-open MeasureTheory Set LSV
+open MeasureTheory Set LSV LSV.CommonMarginal
 open scoped ContDiff ENNReal
 
 namespace DufetelleMath.MathematicalFinance
@@ -394,5 +395,221 @@ theorem lpNorm_tangentPriceCurrent_remainder_le (d : TorusLSVData) (hx : d.Lx = 
   rw [e]
   exact (lpNorm_priceTerms_le A C P F Q R (mp A sA) (mp C sC) (mp P sP) (mp F sF) (mp Q sQ)).trans
     (add_le_add (add_le_add (add_le_add (add_le_add (add_le_add hA hC) hP) hF) hQ) hR)
+
+/-- The order bound on a classical mixed derivative gives its coordinate
+bound in the corresponding periodic Sobolev graph norm. -/
+theorem lpNorm_mixedPartial_le_smoothPeriodicHigherSobolev_norm (s : ℕ)
+    (u : smoothPeriodicFunctions 1 1) (i j : ℕ) (h : i + j ≤ s) :
+    lpNorm (mixedPartial (i,j) u.val) 2 μ ≤ ‖smoothPeriodicHigherSobolevLinearMap 1 1 s u‖ := by
+  let α : PeriodicDerivativeIndex s :=
+    ⟨(⟨i, by omega⟩,⟨j, by omega⟩), h⟩
+  let U := smoothPeriodicHigherSobolevLinearMap 1 1 s u
+  have eqμ : μ = (cellMeasure 1).prod (cellMeasure 1) := by simp [μ, rectangleMeasure, cellMeasure]
+  have he : U.val α =ᵐ[(cellMeasure 1).prod (cellMeasure 1)] mixedPartial (i,j) u.val :=
+    smoothPeriodicHigherSobolevJet_coe 1 1 s u α
+  have normeq : ‖U.val α‖ = lpNorm (mixedPartial (i,j) u.val) 2 μ := by
+    rw [eqμ, Lp.norm_def, lpNorm, eLpNorm_congr_ae he]
+  rw [← normeq]
+  exact norm_le_pi_norm U.val α
+
+/-- The non-leading Leibniz terms only use input derivatives below the
+commutator order. A common bound for these derivatives factors out. -/
+theorem mixedFluxLeibnizRemainder_le_mul (m n : ℕ) (A U : ℕ → ℕ → ℝ) (N : ℝ)
+    (ha : ∀ i ≤ m, ∀ j ≤ n, 0 ≤ A i j)
+    (hu : ∀ i ≤ m, ∀ j ≤ n, i + j < m + n → U i j ≤ N) :
+    mixedFluxLeibnizRemainder m n A U ≤ mixedFluxLeibnizRemainder m n A (fun _ _ => 1) * N := by
+  let w (j i : ℕ) := (m.choose i : ℝ) * (n.choose j : ℝ)
+  have w0 (j i : ℕ) : 0 ≤ w j i := by dsimp only [w]; positivity
+  have term (j i : ℕ) (hi : i ≤ m) (hj : j ≤ n) (hp : 0 < i + j) :
+      w j i * (A i j * U (m - i) (n - j)) ≤ w j i * (A i j * 1) * N := by
+    rw [mul_one, mul_assoc (w j i) (A i j) N]
+    exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
+      (hu (m - i) (Nat.sub_le _ _) (n - j) (Nat.sub_le _ _) (by omega)) (ha i hi j hj)) (w0 j i)
+  dsimp only [mixedFluxLeibnizRemainder]
+  rw [add_mul, Finset.sum_mul, Finset.sum_mul]
+  simp_rw [Finset.sum_mul]
+  refine add_le_add (Finset.sum_le_sum fun i hi => ?_) (Finset.sum_le_sum fun j hj => ?_)
+  · exact term 0 (i + 1) (Finset.mem_range.mp hi) (Nat.zero_le n) (by omega)
+  · refine Finset.sum_le_sum fun i hi => ?_
+    exact term (j + 1) i (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)) (Finset.mem_range.mp hj) (by omega)
+
+private theorem fibrePriceLeibnizRemainder_le_mul (m : ℕ) (A B U : ℕ → ℝ) (N : ℝ)
+    (ha : ∀ i ≤ m, 0 ≤ A i) (hb : ∀ j ≤ m, 0 ≤ B j)
+    (hu : ∀ i < m, U i ≤ N) :
+    fibrePriceLeibnizRemainder m A B U ≤ fibrePriceLeibnizRemainder m A B (fun _ => 1) * N := by
+  let w (j k : ℕ) := (m.choose j : ℝ) * ((m-j).choose k : ℝ)
+  have w0 (j k : ℕ) : 0 ≤ w j k := by dsimp only [w]; positivity
+  have term (j k : ℕ) (hj : j ≤ m) (hk : k ≤ m-j) (hjk : 0 < j+k) :
+      w j k * (A j * B k * U (m-j-k)) ≤ w j k * (A j * B k * 1) * N := by
+    rw [mul_one, mul_assoc (w j k) (A j * B k) N]
+    exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (hu (m-j-k) (by omega))
+      (mul_nonneg (ha j hj) (hb k (hk.trans (Nat.sub_le _ _))))) (w0 j k)
+  dsimp only [fibrePriceLeibnizRemainder]
+  rw [add_mul, Finset.sum_mul, Finset.sum_mul]
+  simp_rw [Finset.sum_mul]
+  refine add_le_add (Finset.sum_le_sum fun k hk => ?_) (Finset.sum_le_sum fun j hj => ?_)
+  · exact term 0 (k+1) (Nat.zero_le m) (by simpa using Finset.mem_range.mp hk) (by omega)
+  · have hj' := Finset.mem_range.mp hj
+    exact Finset.sum_le_sum fun k hk => term (j+1) k hj' (Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)) (by omega)
+
+private theorem fibreFluxCommutatorBound_le_mul (m n : ℕ) (A B : ℕ → ℕ → ℝ) (U : ℕ → ℝ) (N : ℝ)
+    (ha : ∀ i ≤ m, ∀ j ≤ n, 0 ≤ A i j) (hb : ∀ i ≤ m, ∀ j ≤ n, 0 ≤ B i j)
+    (hu : ∀ i < m+n, U i ≤ N) :
+    fibreFluxCommutatorBound m n A B U ≤ fibreFluxCommutatorBound m n A B (fun _ => 1) * N := by
+  unfold fibreFluxCommutatorBound
+  rw [add_mul (fibrePriceLeibnizRemainder m (fun i => A i n) (fun i => B i 0) (fun _ => 1))]
+  refine add_le_add (fibrePriceLeibnizRemainder_le_mul m _ _ _ _
+    (fun i hi => ha i hi n le_rfl) (fun i hi => hb i hi 0 (Nat.zero_le _)) (fun i hi => hu i (by omega))) ?_
+  by_cases hn : n = 0
+  · simp [hn]
+  · simp only [ite_eq_right hn, mul_one]
+    exact mul_le_mul_of_nonneg_left (hu m (by omega))
+      (add_nonneg (mul_nonneg (ha 0 (Nat.zero_le _) n le_rfl) (hb 0 (Nat.zero_le _) 0 (Nat.zero_le _)))
+        (mul_nonneg (ha 0 (Nat.zero_le _) 0 (Nat.zero_le _)) (hb 0 (Nat.zero_le _) n le_rfl)))
+
+private theorem fibreFluxDerivativeBound_le_mul (m n : ℕ) (A B : ℕ → ℕ → ℝ) (U : ℕ → ℝ) (N : ℝ)
+    (ha : ∀ i ≤ m, ∀ j ≤ n, 0 ≤ A i j) (hb : ∀ i ≤ m, ∀ j ≤ n, 0 ≤ B i j)
+    (hu : ∀ i ≤ m, U i ≤ N) :
+    fibreFluxDerivativeBound m n A B U ≤ fibreFluxDerivativeBound m n A B (fun _ => 1) * N := by
+  unfold fibreFluxDerivativeBound
+  rw [add_mul, mul_one]
+  exact add_le_add (fibrePriceLeibnizRemainder_le_mul m _ _ _ _
+    (fun i hi => ha i hi n le_rfl) (fun i hi => hb i hi 0 (Nat.zero_le _)) (fun i hi => hu i hi.le))
+      (mul_le_mul_of_nonneg_left (hu m le_rfl)
+        (mul_nonneg (ha 0 (Nat.zero_le _) n le_rfl) (hb 0 (Nat.zero_le _) 0 (Nat.zero_le _))))
+
+private theorem mixedPartial_priceShift (u : ℝ × ℝ → ℝ) (su : ContDiff ℝ ∞ u) (i j : ℕ) :
+    mixedPartial (i,j) (partialX u) = mixedPartial (i+1,j) u :=
+  mixedPartial_partialX u su i j
+
+private theorem mixedPartial_factorShift (u : ℝ × ℝ → ℝ) (i j : ℕ) :
+    mixedPartial (i,j) (partialY u) = mixedPartial (i,j+1) u := by
+  have move (j : ℕ) : repeatedPartialY j (partialY u) = repeatedPartialY (j+1) u := by
+    induction j with
+    | zero => rfl
+    | succ j ih => exact congrArg partialY ih
+  exact congrArg (repeatedPartialX i) (move j)
+
+/-- The factor remainder constant for a single multiindex. Derivative
+norms are represented by one, so only coefficient jet bounds enter. -/
+def tangentPhysicalFactorCoefficientBudget (m n : ℕ) (B : Fin 9 → ℕ → ℕ → ℝ) : ℝ :=
+  mixedFluxLeibnizRemainder m n (B 7) (fun _ _ => 1) +
+    (mixedFluxLeibnizRemainder m n (B 8) (fun _ _ => 1) + B 8 0 0)
+
+/-- The price remainder constant for a single multiindex. Local and
+fibre coefficient budgets follow `tangentCurrentCoefficientVector`. -/
+def tangentPhysicalPriceCoefficientBudget (m n : ℕ) (B : Fin 9 → ℕ → ℕ → ℝ) : ℝ :=
+  mixedFluxLeibnizRemainder m n (B 0) (fun _ _ => 1) +
+    mixedFluxLeibnizRemainder m n (B 1) (fun _ _ => 1) +
+    fibreFluxCommutatorBound m n (B 2) (B 3) (fun _ => 1) +
+    (mixedFluxLeibnizRemainder m n (B 5) (fun _ _ => 1) + B 5 0 0) +
+    fibreFluxDerivativeBound m n (B 6) (B 3) (fun _ => 1) +
+    fibreFluxDerivativeBound m n (B 2) (B 4) (fun _ => 1)
+
+private theorem nonneg_coefficientJetBound (d : TorusLSVData) (m n : ℕ) (B : Fin 9 → ℕ → ℕ → ℝ)
+    (hB : ∀ k i, i ≤ m → ∀ j, j ≤ n → ∀ z ∈ unitRectangle,
+      |mixedPartial (i,j) (fun w => tangentCurrentCoefficientVector d w k) z| ≤ B k i j) :
+    ∀ k i, i ≤ m → ∀ j, j ≤ n → 0 ≤ B k i j :=
+  fun k i hi j hj => (abs_nonneg _).trans (hB k i hi j hj (0,0)
+    ⟨left_mem_Icc.mpr zero_le_one, left_mem_Icc.mpr zero_le_one⟩)
+
+/-- The factor remainder for a multiindex is bounded by the coefficient
+budget times the order-`s` Sobolev norm, once the multiindex has order at
+most `s`. -/
+theorem lpNorm_tangentFactorCurrent_remainder_le_sobolev (d : TorusLSVData) (s m n : ℕ)
+    (h : m+n ≤ s) (u : smoothPeriodicFunctions 1 1) (B : Fin 9 → ℕ → ℕ → ℝ)
+    (hB : ∀ k i, i ≤ m → ∀ j, j ≤ n → ∀ z ∈ unitRectangle,
+      |mixedPartial (i,j) (fun w => tangentCurrentCoefficientVector d w k) z| ≤ B k i j) :
+    lpNorm (mixedPartial (m,n) (tangentFactorCurrent d u.val) -
+      tangentPrincipalFactorCurrent d (mixedPartial (m,n) u.val)) 2 μ ≤
+      tangentPhysicalFactorCoefficientBudget m n B * ‖smoothPeriodicHigherSobolevLinearMap 1 1 s u‖ := by
+  let N := ‖smoothPeriodicHigherSobolevLinearMap 1 1 s u‖
+  let U (i j : ℕ) := lpNorm (mixedPartial (i,j) u.val) 2 μ
+  let Uy (i j : ℕ) := lpNorm (mixedPartial (i,j) (partialY u.val)) 2 μ
+  have uBound (i j : ℕ) (hi : i+j ≤ s) : U i j ≤ N := lpNorm_mixedPartial_le_smoothPeriodicHigherSobolev_norm s u i j hi
+  have hy i j (hc : i+j < m+n) : Uy i j ≤ N := by
+    dsimp only [Uy]
+    rw [mixedPartial_factorShift]
+    exact uBound i (j+1) (by omega)
+  have h0 := nonneg_coefficientJetBound d m n B hB
+  have bound := lpNorm_tangentFactorCurrent_remainder_le d u.val u.prop.1 m n (B 7) (B 8) (hB 7) (hB 8)
+  refine bound.trans ?_
+  change _ ≤ tangentPhysicalFactorCoefficientBudget m n B * N
+  unfold tangentPhysicalFactorCoefficientBudget
+  simp only [add_mul]
+  exact add_le_add (mixedFluxLeibnizRemainder_le_mul m n _ Uy N (h0 7) (fun i _ j _ => hy i j))
+    (add_le_add (mixedFluxLeibnizRemainder_le_mul m n _ U N (h0 8) (fun i _ j _ hij => uBound i j (by omega)))
+      (mul_le_mul_of_nonneg_left (uBound m n h) (h0 8 0 (Nat.zero_le _) 0 (Nat.zero_le _))))
+
+set_option maxHeartbeats 1300000 in
+/-- The price remainder for a multiindex is bounded by the coefficient
+budget times the order-`s` Sobolev norm, once the multiindex has order at
+most `s`. -/
+theorem lpNorm_tangentPriceCurrent_remainder_le_sobolev (d : TorusLSVData) (hx : d.Lx = 1) (hy : d.Ly = 1)
+    (s m n : ℕ) (h : m+n ≤ s) (u : smoothPeriodicFunctions 1 1) (B : Fin 9 → ℕ → ℕ → ℝ)
+    (hB : ∀ k i, i ≤ m → ∀ j, j ≤ n → ∀ z ∈ unitRectangle,
+      |mixedPartial (i,j) (fun w => tangentCurrentCoefficientVector d w k) z| ≤ B k i j) :
+    lpNorm (mixedPartial (m,n) (tangentPriceCurrent d u.val) -
+      tangentPrincipalPriceCurrent d (mixedPartial (m,n) u.val)) 2 μ ≤
+      tangentPhysicalPriceCoefficientBudget m n B * ‖smoothPeriodicHigherSobolevLinearMap 1 1 s u‖ := by
+  let N := ‖smoothPeriodicHigherSobolevLinearMap 1 1 s u‖
+  let U (v : ℝ × ℝ → ℝ) (i j : ℕ) := lpNorm (mixedPartial (i,j) v) 2 μ
+  let V (v : ℝ × ℝ → ℝ) (i : ℕ) := lpNorm (repeatedPartialX i v) 2 μ
+  have uBound (i j : ℕ) (hi : i+j ≤ s) : U u.val i j ≤ N := lpNorm_mixedPartial_le_smoothPeriodicHigherSobolev_norm s u i j hi
+  have hx' i j (hc : i+j < m+n) : U (partialX u.val) i j ≤ N := by
+    dsimp only [U]
+    rw [mixedPartial_priceShift u.val u.prop.1]
+    exact uBound (i+1) j (by omega)
+  have hy' i j (hc : i+j < m+n) : U (partialY u.val) i j ≤ N := by
+    dsimp only [U]
+    rw [mixedPartial_factorShift]
+    exact uBound i (j+1) (by omega)
+  have hix i (hi : i < m+n) : V (partialX u.val) i ≤ N := hx' i 0 (by omega)
+  have hu i (hi : i ≤ m) : V u.val i ≤ N := uBound i 0 (by omega)
+  have h0 := nonneg_coefficientJetBound d m n B hB
+  refine (lpNorm_tangentPriceCurrent_remainder_le d hx hy u.val u.prop.1 u.prop.2 m n B hB).trans ?_
+  change tangentPhysicalPriceRemainderBound m n B u.val ≤ tangentPhysicalPriceCoefficientBudget m n B * N
+  unfold tangentPhysicalPriceRemainderBound tangentPhysicalPriceCoefficientBudget
+  simp only [add_mul]
+  have hA := mixedFluxLeibnizRemainder_le_mul m n _ (U (partialX u.val)) N (h0 0) (fun i _ j _ => hx' i j)
+  have hC := mixedFluxLeibnizRemainder_le_mul m n _ (U (partialY u.val)) N (h0 1) (fun i _ j _ => hy' i j)
+  have hP := fibreFluxCommutatorBound_le_mul m n _ _ _ N (h0 2) (h0 3) hix
+  have hF := add_le_add (mixedFluxLeibnizRemainder_le_mul m n _ (U u.val) N (h0 5)
+      (fun i _ j _ hij => uBound i j (by omega)))
+    (mul_le_mul_of_nonneg_left (uBound m n h) (h0 5 0 (Nat.zero_le _) 0 (Nat.zero_le _)))
+  have hQ := fibreFluxDerivativeBound_le_mul m n _ _ _ N (h0 6) (h0 3) hu
+  have hR := fibreFluxDerivativeBound_le_mul m n _ _ _ N (h0 2) (h0 4) hu
+  exact add_le_add (add_le_add (add_le_add (add_le_add (add_le_add hA hC) hP) hF) hQ) hR
+
+/-- The order-`s` remainder constant `R_s` in Appendix A. The sum
+includes the two current remainders for every mixed spatial derivative. -/
+def tangentPhysicalFluxRemainderBudget (s : ℕ) (B : Fin 9 → ℕ → ℕ → ℝ) : ℝ :=
+  ∑ α : PeriodicDerivativeIndex s,
+    (tangentPhysicalPriceCoefficientBudget α.val.1.val α.val.2.val B +
+      tangentPhysicalFactorCoefficientBudget α.val.1.val α.val.2.val B)
+
+set_option maxHeartbeats 1300000 in
+/-- The sum of the actual mixed current remainders is controlled by one
+explicit coefficient constant times the order-`s` periodic Sobolev norm. -/
+theorem lpNorm_tangentPhysicalFlux_remainders_sum_le (d : TorusLSVData) (hx : d.Lx = 1) (hy : d.Ly = 1)
+    (s : ℕ) (u : smoothPeriodicFunctions 1 1) (B : Fin 9 → ℕ → ℕ → ℝ)
+    (hB : ∀ k i j, i+j ≤ s → ∀ z ∈ unitRectangle,
+      |mixedPartial (i,j) (fun w => tangentCurrentCoefficientVector d w k) z| ≤ B k i j) :
+    let M (α : PeriodicDerivativeIndex s) := mixedPartial (α.val.1.val,α.val.2.val)
+    (∑ α : PeriodicDerivativeIndex s,
+      (lpNorm (M α (tangentPriceCurrent d u.val) - tangentPrincipalPriceCurrent d (M α u.val)) 2 μ +
+        lpNorm (M α (tangentFactorCurrent d u.val) - tangentPrincipalFactorCurrent d (M α u.val)) 2 μ)) ≤
+      tangentPhysicalFluxRemainderBudget s B * ‖smoothPeriodicHigherSobolevLinearMap 1 1 s u‖ := by
+  intro M
+  unfold tangentPhysicalFluxRemainderBudget
+  rw [Finset.sum_mul]
+  refine Finset.sum_le_sum fun α _ => ?_
+  let i := α.val.1.val
+  let j := α.val.2.val
+  have hij : i+j ≤ s := α.prop
+  have hα k r (hr : r ≤ i) t (ht : t ≤ j) := hB k r t ((Nat.add_le_add hr ht).trans hij)
+  rw [add_mul]
+  exact add_le_add (lpNorm_tangentPriceCurrent_remainder_le_sobolev d hx hy s i j hij u B hα)
+    (lpNorm_tangentFactorCurrent_remainder_le_sobolev d s i j hij u B hα)
 
 end DufetelleMath.MathematicalFinance

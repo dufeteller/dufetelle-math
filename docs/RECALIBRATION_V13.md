@@ -919,9 +919,12 @@ et la borne de `L²` par les jets des deux multiplicateurs. Le reste du
 courant en prix comprend trois commutateurs sur les dérivées premières
 et trois termes d’ordre inférieur agissant sur le champ. Lean borne la
 somme des six termes par les jets des coefficients locaux et des noyaux
-de fibre. Il reste à convertir les deux bornes dans la norme de Sobolev,
-à sommer tous les multi-indices pour former `R_k` et à assembler le
-coefficient `K` du bilan.
+de fibre. Pour chaque multi-indice d’ordre au plus `k`, tous les
+termes restants portent sur des dérivées d’ordre au plus `k` du champ.
+La norme maximale du graphe Sobolev les majore. La somme des budgets
+sur les deux courants et sur tous les multi-indices donne `R_k`, qui
+ne dépend que des jets des coefficients. Il reste à assembler le
+coefficient `K` du bilan pondéré.
 
 Pour la référence homogène, l’[identité d’énergie par mode](../Foundations/Analysis/ForcedFourierModalEstimates.lean)
 est valable pour les sources de carré intégrable. La partie imaginaire

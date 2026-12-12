@@ -1300,7 +1300,30 @@
         "dfm.pde.periodic-lsv-principal-flux-bound"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
-    }
+    },
+      {
+        "id": "dfm.pde.periodic-lsv-summed-flux-remainder-bound",
+        "title": "Explicit Sobolev budget for the summed periodic LSV flux remainders",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.lpNorm_tangentPhysicalFlux_remainders_sum_le",
+        "import_module": "DufetelleMath.MathematicalFinance.TangentPhysicalFluxRemainders",
+        "keywords": [
+          "Sobolev graph",
+          "flux remainder",
+          "coefficient jets"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the physical currents on the unit torus and a smooth periodic input. Supply nonnegative uniform bounds on the mixed coefficient jets through total order s.",
+        "conclusion": "The sum of the L2 norms of the two current remainders over every multiindex through s is bounded by the coefficient-only finite sum R_s times the order-s Sobolev graph norm.",
+        "proof": "The leading derivatives cancel in the local and fibre commutators. The remaining input derivatives have total order at most s, so their norms are bounded by the Sobolev graph norm. The resulting coefficient-only bounds add over both currents and all multiindices.",
+        "limits": "The flux remainder bound is stated on the smooth periodic core in the maximum derivative graph norm.",
+        "related": [
+          "dfm.pde.periodic-lsv-price-current-remainder-bound",
+          "dfm.pde.periodic-lsv-principal-flux-bound"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
+      }
   ],
   "open_questions": [
     {

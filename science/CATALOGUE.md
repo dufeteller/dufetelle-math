@@ -305,6 +305,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicHomogeneousInverseBound`
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Explicit Sobolev budget for the summed periodic LSV flux remainders
+
+`dfm.pde.periodic-lsv-summed-flux-remainder-bound` · Level A · Certified
+
+**Hypotheses.** Use the physical currents on the unit torus and a smooth periodic input. Supply nonnegative uniform bounds on the mixed coefficient jets through total order s.
+
+**Conclusion.** The sum of the L2 norms of the two current remainders over every multiindex through s is bounded by the coefficient-only finite sum R_s times the order-s Sobolev graph norm.
+
+**Formal proof.** The leading derivatives cancel in the local and fibre commutators. The remaining input derivatives have total order at most s, so their norms are bounded by the Sobolev graph norm. The resulting coefficient-only bounds add over both currents and all multiindices.
+
+**Scope.** The flux remainder bound is stated on the smooth periodic core in the maximum derivative graph norm.
+
+Lean declaration `DufetelleMath.MathematicalFinance.lpNorm_tangentPhysicalFlux_remainders_sum_le`
+after `import DufetelleMath.MathematicalFinance.TangentPhysicalFluxRemainders`. [Lean source](../DufetelleMath/MathematicalFinance/TangentPhysicalFluxRemainders.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Explicit mixed commutator bound for separated periodic fibre kernels
 
 `dfm.pde.periodic-lsv-mixed-fibre-commutator-bound` · Level A · Certified
