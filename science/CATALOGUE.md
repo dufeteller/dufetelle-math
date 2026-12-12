@@ -713,6 +713,23 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixPrincipal`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Pointwise positive fractional powers in the periodic time algebra
+
+`dfm.pde.periodic-lsv-time-algebra-pointwise-fractional-powers` · Level A · Certified
+
+**Hypotheses.** Use the renormalized real time algebra, a point of the time and spatial cell, and a perturbation strictly inside the unit ball.
+
+**Conclusion.** Pointwise evaluation of the two algebra elements gives the positive real square root of one plus the perturbation and its reciprocal.
+
+**Formal proof.** Each scalar evaluation is an algebra homomorphism. The Neumann criterion makes it contractive, including with a renormalized unit. Evaluation commutes with the convergent binomial series and the scalar series is the real power.
+
+**Scope.** The result concerns the real periodic representative of a perturbation of the unit.
+
+Lean declaration `DufetelleMath.MathematicalFinance.PeriodicSobolevTimeAlgebra.eval_fractionalPowers`
+after `import DufetelleMath.MathematicalFinance.PeriodicSobolevTimeFractionalPowers`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicSobolevTimeFractionalPowers.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Polarized weighted energy increments of closed periodic Sobolev jets
 
 `dfm.pde.periodic-lsv-appendix-closed-energy-increment` · Level A · Certified

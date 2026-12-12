@@ -37,4 +37,19 @@ theorem fractionalPowers_norm_le (x : PeriodicSobolevTimeAlgebra hT s) (hx : ‖
   ⟨Analysis.norm_binomialSeries_sum_le_of_norm_le_half ℝ _ _ (by norm_num) x hx,
     Analysis.norm_binomialSeries_sum_le_of_norm_le_half ℝ _ _ (by norm_num) x hx⟩
 
+/-- The two fractional factors agree pointwise with the positive real
+square root and its reciprocal. -/
+theorem eval_fractionalPowers (tx : ↥(Set.Icc 0 T) × PeriodicUnitCell)
+    (x : PeriodicSobolevTimeAlgebra hT s) (hx : ‖x‖ < 1) :
+    let ev := evalAlgHom (hT := hT) (s := s) tx
+    ev (sqrtOneAdd x) = Real.sqrt (1 + ev x) ∧
+      ev (invSqrtOneAdd x) = (Real.sqrt (1 + ev x))⁻¹ := by
+  intro ev
+  have he : |ev x| < 1 := (Analysis.norm_algHom_apply_le ev x).trans_lt hx
+  have hp : 0 ≤ 1 + ev x := by linarith only [(abs_lt.mp he).1]
+  have hroot := Analysis.realAlgHom_banachBinomialSeries_sum ev ((1 : ℝ) / 2) (by norm_num) x hx
+  have hinv := Analysis.realAlgHom_banachBinomialSeries_sum ev (-(1 : ℝ) / 2) (by norm_num) x hx
+  refine ⟨hroot.trans (Real.sqrt_eq_rpow _).symm, hinv.trans ?_⟩
+  rw [show -(1 : ℝ) / 2 = -((1 : ℝ) / 2) by ring, Real.rpow_neg hp, ← Real.sqrt_eq_rpow]
+
 end DufetelleMath.MathematicalFinance.PeriodicSobolevTimeAlgebra

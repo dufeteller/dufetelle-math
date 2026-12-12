@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Analytic.Binomial
 import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.Analysis.Normed.Algebra.Spectrum
 
 /-! Analytic fractional powers based at the unit of a Banach algebra. -/
 
@@ -29,6 +30,8 @@ theorem abs_ring_choose_le_one_of_abs_le_one (a : ℝ) (ha : |a| ≤ 1) (n : ℕ
     apply le_of_mul_le_mul_left ?_ (show 0 < (n : ℝ)+1 by positivity)
     rw [e, mul_one]
     exact (mul_le_mul_of_nonneg_right ih (abs_nonneg _)).trans (by simpa using hdiff)
+
+section Series
 
 variable (𝕂 : Type*) [RCLike 𝕂] (E : Type*) [NormedRing E] [NormedAlgebra 𝕂 E] [CompleteSpace E]
 
@@ -155,5 +158,65 @@ theorem binomialSeries_neg_half_mul_half (x : E) (hx : ‖x‖ < 1) :
   rw [tsum_eq_sum z, Finset.sum_range_succ, Finset.sum_range_zero]
   simp [binomialCoeff]
 
+
+end Series
+
+section ScalarEvaluation
+
+open Filter
+
+variable {𝕂 E : Type*} [RCLike 𝕂] [NormedRing E] [NormedAlgebra 𝕂 E] [CompleteSpace E]
+
+/-- Scalar evaluation at a character is contractive even when the
+renormalized norm of the unit is larger than one. -/
+theorem norm_algHom_apply_le (φ : E →ₐ[𝕂] 𝕂) (x : E) : ‖φ x‖ ≤ ‖x‖ := by
+  by_contra! h
+  have hn : φ x ≠ 0 := norm_pos_iff.mp ((norm_nonneg x).trans_lt h)
+  let c := (φ x)⁻¹
+  have hc : ‖c • x‖ < 1 := by
+    rw [norm_smul, show ‖c‖ = ‖φ x‖⁻¹ from norm_inv _, ← div_eq_inv_mul,
+      div_lt_one (norm_pos_iff.mpr hn)]
+    exact h
+  have hu : IsUnit (1 - c • x) := (Units.oneSub (c • x) hc).isUnit
+  have hφ : φ (1 - c • x) = 0 := by
+    rw [map_sub, map_one, map_smul, smul_eq_mul]
+    change 1 - (φ x)⁻¹ * φ x = 0
+    rw [inv_mul_cancel₀ hn, sub_self]
+  exact not_isUnit_zero (hφ ▸ hu.map φ)
+
+/-- A scalar character commutes with the convergent binomial sum. -/
+theorem algHom_banachBinomialSeries_sum (φ : E →ₐ[𝕂] 𝕂) (a : ℝ) (ha : |a| ≤ 1) (x : E)
+    (hx : ‖x‖ < 1) :
+    φ ((banachBinomialSeries 𝕂 E a).sum x) = (banachBinomialSeries 𝕂 𝕂 a).sum (φ x) := by
+  let c (n : ℕ) := algebraMap ℝ 𝕂 (Ring.choose a n)
+  let p := banachBinomialSeries 𝕂 E a
+  let q := banachBinomialSeries 𝕂 𝕂 a
+  have ex : x ∈ Metric.eball (0 : E) 1 := by
+    rw [← ENNReal.ofReal_one, Metric.eball_ofReal]
+    exact mem_ball_zero_iff.mpr hx
+  have eh := (binomialSeries_hasFPowerSeriesOnBall_of_abs_le_one 𝕂 E a ha).hasSum ex
+  have eh' : HasSum (fun n => c n • x^n) (p.sum x) := by
+    have ep (n : ℕ) : p n (fun _ => x) = c n • x^n := by
+      unfold p banachBinomialSeries
+      exact FormalMultilinearSeries.ofScalars_apply_eq _ x n
+    change HasSum (fun n => p n (fun _ => x)) (0 + x |> p.sum) at eh
+    simpa only [zero_add, ep] using eh
+  have em := eh'.map φ.toContinuousLinearMap φ.toContinuousLinearMap.continuous
+  have cm : HasSum (fun n => c n • (φ x)^n) (φ (p.sum x)) := by
+    simpa only [AlgHom.coe_toContinuousLinearMap, Function.comp_def, map_smul, map_pow] using em
+  exact cm.tsum_eq.symm.trans (FormalMultilinearSeries.ofScalars_sum_eq c (φ x)).symm
+
+/-- On real evaluation, the algebraic branch is the scalar real power. -/
+theorem realAlgHom_banachBinomialSeries_sum [NormedAlgebra ℝ E] (φ : E →ₐ[ℝ] ℝ)
+    (a : ℝ) (ha : |a| ≤ 1) (x : E) (hx : ‖x‖ < 1) :
+    φ ((banachBinomialSeries ℝ E a).sum x) = (1 + φ x : ℝ)^a := by
+  rw [algHom_banachBinomialSeries_sum φ a ha x hx, banachBinomialSeries_eq_binomialSeries,
+    Algebra.algebraMap_self_apply]
+  have ey : φ x ∈ Metric.eball (0 : ℝ) 1 := by
+    rw [← ENNReal.ofReal_one, Metric.eball_ofReal]
+    exact mem_ball_zero_iff.mpr ((norm_algHom_apply_le φ x).trans_lt hx)
+  simpa only [zero_add] using (Real.one_add_rpow_hasFPowerSeriesOnBall_zero (a := a)).sum ey |>.symm
+
+end ScalarEvaluation
 
 end DufetelleMath.Analysis

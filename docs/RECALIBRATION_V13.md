@@ -1115,8 +1115,11 @@ absolue au plus un, sur les corps réel et complexe. L’identité de
 Vandermonde donne le produit des séries. Pour les exposants `1/2`
 et `−1/2`, elle identifie une racine dont le carré vaut `1+x` et
 son inverse. Les [deux facteurs dans l’algèbre temporelle réelle](../DufetelleMath/MathematicalFinance/PeriodicSobolevTimeFractionalPowers.lean)
-ont chacun une norme au plus `‖1‖ + 2` pour `‖x‖ ≤ 1/2`. La
-construction du graphe temporel complexe, la carte LSV complète et
+ont chacun une norme au plus `‖1‖ + 2` pour `‖x‖ ≤ 1/2`. Sur
+la boule ouverte, l’évaluation en temps et en espace est contractante
+et commute avec les séries. Les deux facteurs représentent donc la
+racine carrée réelle positive de `1+x` et son inverse en chaque point.
+La construction du graphe temporel complexe, la carte LSV complète et
 les bornes de ses dérivées restent à établir.
 
 ## Transposition du payoff terminal au §6

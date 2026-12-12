@@ -309,5 +309,18 @@ theorem PeriodicSobolevTimeAlgebra.isUnit_one_add_and_norm_inverse_le
   have ee := (summable_geometric_of_norm_lt_one h).sum_add_tsum_nat_add 1
   rw [← ee, Finset.sum_range_one, pow_zero]
   exact (norm_add_le _ _).trans (add_le_add_right hb _)
+/-- Evaluation of the pointwise periodic representative at one time and
+one point of the spatial cell. -/
+def PeriodicSobolevTimeAlgebra.evalAlgHom (tx : ↥(Icc 0 T) × PeriodicUnitCell) :
+    PeriodicSobolevTimeAlgebra hT s →ₐ[ℝ] ℝ where
+  toFun := fun w => evaluate (Fact.out : 4 ≤ s) w tx
+  map_zero' := congrFun evaluate_zero tx
+  map_one' := congrFun evaluate_one tx
+  map_add' u v := congrFun (evaluate_add u v) tx
+  map_mul' u v := congrFun (evaluate_mul u v) tx
+  commutes' c := by
+    rw [Algebra.algebraMap_eq_smul_one, evaluate_smul, evaluate_one]
+    exact mul_one c
+
 end
 end DufetelleMath.MathematicalFinance
