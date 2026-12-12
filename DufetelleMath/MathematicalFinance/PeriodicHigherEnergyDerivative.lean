@@ -298,5 +298,69 @@ theorem exists_periodicHigherEnergyGraph_zero_bound {T : ℝ}
     (completeSpace_periodicSobolevHn 1 1 0) (inferInstanceAs (CompleteSpace (E →L[ℝ] ℝ)))
     μ inferInstance inferInstance (Fin 3) inferInstance 0 J J' 0 A B P Q hJ h₀ D hD h K₀ hK₀ hlower u (hvalue u)
 
+set_option synthInstance.maxHeartbeats 150000 in
+set_option maxHeartbeats 2200000 in
+/-- Differentiating a full order-one jet and pairing its value agrees with
+the weak derivative of the restricted order-zero jet. -/
+theorem periodicSobolevH0WeakDerivative_restrict (i : Fin 2) (u : H 1) :
+    periodicSobolevH0WeakDerivative i (periodicSobolevHnRestrict 1 1 (Nat.zero_le 1) u) =
+      periodicSobolevHnToHminusOne 1 1 0
+        ((if i = 0 then periodicSobolevHnDx 1 1 0 else periodicSobolevHnDy 1 1 0) u) := by
+  let R := periodicSobolevHnRestrict 1 1 (Nat.zero_le 1)
+  let Q := periodicSobolevH0WeakDerivative i
+  let Z := periodicSobolevHnToHminusOne 1 1 0
+  let D := if i = 0 then periodicSobolevHnDx 1 1 0 else periodicSobolevHnDy 1 1 0
+  let j := smoothPeriodicHigherSobolevLinearMap 1 1 1
+  let j₂ := smoothPeriodicHigherSobolevLinearMap 1 1 2
+  change (Q.comp R) u = (Z.comp D) u
+  refine (denseRange_smoothPeriodicHigherSobolevLinearMap 1 1 1).induction_on u
+    (isClosed_eq (Q.comp R).continuous (Z.comp D).continuous) fun f => ?_
+  have em : periodicSobolevMass 1 1 (periodicSobolevH2EnergyDerivative i (j₂ f)) =
+      Q (periodicSobolevHnRestrict 1 1 (Nat.zero_le 2) (j₂ f)) :=
+    DFunLike.congr_fun (periodicSobolevH2EnergyDerivative_mass i) (j₂ f)
+  change Q (R (j f)) = Z (D (j f))
+  have er : R (j f) = periodicSobolevHnRestrict 1 1 (Nat.zero_le 2) (j₂ f) := by
+    change periodicSobolevHnRestrict 1 1 (Nat.zero_le 1) (j f) = _
+    simp only [j, j₂, periodicSobolevHnRestrict_on_smooth]
+  rw [er, ← em]
+  apply ContinuousLinearMap.ext
+  intro v
+  fin_cases i <;> rfl
+
+set_option synthInstance.maxHeartbeats 150000 in
+set_option maxHeartbeats 2000000 in
+/-- The two mixed derivatives commute as maps from the order-one
+spatial graph to the energy dual. -/
+theorem periodicSobolevH0WeakDerivative_dx_comp_dy (u : H 1) :
+    periodicSobolevH0WeakDerivative 0 (periodicSobolevHnDy 1 1 0 u) =
+      periodicSobolevH0WeakDerivative 1 (periodicSobolevHnDx 1 1 0 u) := by
+  let Qx := periodicSobolevH0WeakDerivative 0
+  let Qy := periodicSobolevH0WeakDerivative 1
+  let Z := periodicSobolevHnToHminusOne 1 1 0
+  let X := periodicSobolevHnDx 1 1 0
+  let Y := periodicSobolevHnDy 1 1 0
+  let R := periodicSobolevHnRestrict 1 1 (Nat.zero_le 1)
+  let j := smoothPeriodicHigherSobolevLinearMap 1 1 1
+  let j₀ := smoothPeriodicHigherSobolevLinearMap 1 1 0
+  change (Qx.comp Y) u = (Qy.comp X) u
+  refine (denseRange_smoothPeriodicHigherSobolevLinearMap 1 1 1).induction_on u
+    (isClosed_eq (Qx.comp Y).continuous (Qy.comp X).continuous) fun f => ?_
+  let fx : Smooth := ⟨partialX f.val, smooth_partialX _ f.prop.1, periodicXY_partialX _ 1 1 f.prop.1 f.prop.2⟩
+  let fy : Smooth := ⟨partialY f.val, smooth_partialY _ f.prop.1, periodicXY_partialY _ 1 1 f.prop.1 f.prop.2⟩
+  have ex : X (j f) = R (j fx) := by
+    simp only [X, R, j, fx, periodicSobolevHnDx_on_smooth, periodicSobolevHnRestrict_on_smooth]
+  have ey : Y (j f) = R (j fy) := by
+    simp only [Y, R, j, fy, periodicSobolevHnDy_on_smooth, periodicSobolevHnRestrict_on_smooth]
+  have hx : Qx (R (j fy)) = Z (X (j fy)) := periodicSobolevH0WeakDerivative_restrict 0 (j fy)
+  have hy : Qy (R (j fx)) = Z (Y (j fx)) := periodicSobolevH0WeakDerivative_restrict 1 (j fx)
+  change Qx (Y (j f)) = Qy (X (j f))
+  rw [ex,ey,hx,hy]
+  have eq : X (j fy) = Y (j fx) := by
+    dsimp only [X, Y, j]
+    rw [periodicSobolevHnDx_on_smooth, periodicSobolevHnDy_on_smooth]
+    congr 1
+    exact Subtype.ext (smooth_partialX_partialY_commute _ f.prop.1)
+  exact congrArg (fun w : H 0 => Z w) eq
+
 end
 end DufetelleMath.MathematicalFinance

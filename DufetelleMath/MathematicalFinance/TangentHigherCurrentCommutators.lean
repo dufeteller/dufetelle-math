@@ -357,5 +357,68 @@ theorem periodicTangentCurrentsFromMultipliers_restrict (n : ℕ)
       (1 / 2 : ℝ) • Y n (N 4 (R u)) - r (N 5 (R u))
     simp only [map_sub, map_smul, ey, er]
 
+section ContinuousFamilies
+
+local instance higherOperatorNorm (n m : ℕ) : NormedAddCommGroup (H n →L[ℝ] H m) :=
+  @ContinuousLinearMap.toNormedAddCommGroup ℝ ℝ (H n) (H m)
+    inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance
+    (RingHom.id ℝ) inferInstance
+
+private theorem continuous_assembleCurrents {P : Type*} [TopologicalSpace P] (n : ℕ)
+    (T S E B : P → H (n + 1) →L[ℝ] H (n + 1))
+    (hT : Continuous T) (hS : Continuous S) (hE : Continuous E) (hB : Continuous B) :
+    Continuous (fun p => assembleCurrents n (T p) (S p) (E p) (B p)) := by
+  let X := periodicSobolevHnDx 1 1 n
+  let Y := periodicSobolevHnDy 1 1 n
+  let R := periodicSobolevHnRestrict 1 1 (Nat.le_succ n)
+  have hcX : Continuous (fun p => X.comp (T p)) := continuous_const.clm_comp hT
+  have hcR : Continuous (fun p => R.comp (T p)) := continuous_const.clm_comp hT
+  have hcY : Continuous (fun p => Y.comp (S p)) := continuous_const.clm_comp hS
+  have hp := ((hcX.add hcR).const_smul (1 / 2 : ℝ)).add hcY
+  have he : Continuous (fun p => Y.comp (E p)) := continuous_const.clm_comp hE
+  have hb : Continuous (fun p => R.comp (B p)) := continuous_const.clm_comp hB
+  have hf := (he.const_smul (1 / 2 : ℝ)).sub hb
+  let prod := ContinuousLinearMap.prodL (𝕜 := ℝ) (E := H (n + 1)) (F := H n) (G := H n) ℝ
+  exact prod.continuous.comp (hp.prodMk hf)
+
+set_option synthInstance.maxHeartbeats 150000 in
+set_option maxHeartbeats 2400000 in
+/-- Operator-norm continuity of the multipliers transfers to the current
+commutators in the operator norm. -/
+theorem continuous_periodicTangentCurrentCommutatorFromMultipliers {P : Type*} [TopologicalSpace P]
+    (n : ℕ) (M G : P → Fin 6 → H (n + 1) →L[ℝ] H (n + 1))
+    (hM : Continuous M) (hG : Continuous G) :
+    Continuous (fun p => periodicTangentCurrentCommutatorFromMultipliers n (M p) (G p)) := by
+  let I := ContinuousLinearMap.id ℝ (H (n + 1))
+  let p := periodicHigherFibreProjection (n + 1)
+  let K x := momentFromMultipliers (n + 1) (M x)
+  let J x := momentCommutator (n + 1) (M x) (G x)
+  have hm (i : Fin 6) : Continuous (fun x => M x i) := (continuous_apply i).comp hM
+  have hg (i : Fin 6) : Continuous (fun x => G x i) := (continuous_apply i).comp hG
+  have hm₂ : Continuous (fun x => p.comp (M x 2)) := continuous_const.clm_comp (hm 2)
+  have hg₂ : Continuous (fun x => p.comp (G x 2)) := continuous_const.clm_comp (hg 2)
+  have hK : Continuous K := (hm 1).clm_comp hm₂
+  have hJ : Continuous J := ((hg 1).clm_comp hm₂).add ((hm 1).clm_comp hg₂)
+  let T x := (G x 0).comp (I - K x) - (M x 0).comp (J x)
+  let S x := (G x 3).comp (I - (1 / 2 : ℝ) • K x) - (1 / 2 : ℝ) • (M x 3).comp (J x)
+  have hT : Continuous T :=
+    ((hg 0).clm_comp (continuous_const.sub hK)).sub ((hm 0).clm_comp hJ)
+  have hS : Continuous S :=
+    ((hg 3).clm_comp (continuous_const.sub (hK.const_smul (1 / 2 : ℝ)))).sub
+      (((hm 3).clm_comp hJ).const_smul (1 / 2 : ℝ))
+  exact continuous_assembleCurrents n T S (fun x => G x 4) (fun x => G x 5) hT hS (hg 4) (hg 5)
+
+set_option synthInstance.maxHeartbeats 150000 in
+set_option maxHeartbeats 2000000 in
+/-- The order-two remainder in the strong generator commutator varies
+continuously with the multipliers and their differentiated multipliers. -/
+theorem continuous_periodicTangentSpatialCommutatorFromMultipliers {P : Type*} [TopologicalSpace P]
+    (s : ℕ) (M G : P → Fin 6 → H (s + 2) →L[ℝ] H (s + 2))
+    (hM : Continuous M) (hG : Continuous G) :
+    Continuous (fun p => periodicTangentSpatialCommutatorFromMultipliers s (M p) (G p)) :=
+  continuous_const.clm_comp (continuous_periodicTangentCurrentCommutatorFromMultipliers (s + 1) M G hM hG)
+
+end ContinuousFamilies
+
 end
 end DufetelleMath.MathematicalFinance

@@ -758,6 +758,13 @@ des six coefficients et le commutateur du noyau en fibre. Leur divergence
 donne le commutateur du générateur fort, qui se factorise par `H^(s+2)`
 après restriction de l’entrée de `H^(s+3)`. La formule s’étend aux
 courants `L²` d’un champ `H¹`, utilisés à l’ordre énergie.
+Le [commutateur faible](../DufetelleMath/MathematicalFinance/TangentWeakCurrentCommutator.lean)
+s’obtient en passant la divergence au dual d’énergie. Les dérivées
+mixtes faibles commutent sur le graphe spatial d’ordre un. La différence
+entre l’opérateur faible appliqué après dérivation et la dérivée faible
+de l’opérateur fort se factorise ainsi par la restriction à `H¹`, avec
+le signe opposé à celui du commutateur fort. Ces restes varient
+continûment avec les multiplicateurs et leurs dérivées.
 L’[opérateur tangent fort](../DufetelleMath/MathematicalFinance/TangentHigherSobolevCurrents.lean)
 combine ces deux constructions pour réaliser la divergence négative des
 courants physiques de `H^(s+2)` vers `H^s`. Son action sur un champ lisse
