@@ -157,12 +157,13 @@ theorem tangentInverseFibreDensity_jet_continuity {P : Type*} [TopologicalSpace 
     TangentSpatialJetContinuity (fun p z => tangentInverseFibreDensity (d p) z) :=
   (tangentPriceMarginalJet d L hL hd).div hd.density (fun p z => ((d p).pp z).ne')
 
-/-- The coefficient continuity needed for the physical operator follows
-from continuity of the primitive values and their spatial derivatives. -/
-theorem continuous_tangentCurrentCoefficientVector {P : Type*} [TopologicalSpace P]
+/-- The variance ratio and mixed coefficient have jointly continuous spatial
+jets along the primitive path. -/
+theorem tangentVarianceRatio_and_mixedMultiplier_jet_continuity {P : Type*} [TopologicalSpace P]
     [FirstCountableTopology P] [LocallyCompactSpace P] (d : P → TorusLSVData) (L : ℝ)
     (hL : ∀ p, (d p).Ly = L) (hd : TangentPrimitiveContinuity d) :
-    Continuous (fun w : P × Plane => tangentCurrentCoefficientVector (d w.1) w.2) := by
+    TangentSpatialJetContinuity (fun p z => (d p).w z) ∧
+      TangentSpatialJetContinuity (fun p z => tangentMixedMultiplier (d p) z) := by
   have hq := tangentPriceMarginalJet d L hL hd
   have hr : TangentSpatialJetContinuity (fun p z => (d p).r z.1) := by
     have e : (fun p (z : Plane) => (d p).r z.1) = fun p z => LSV.marginal L (fun w => (d p).V w * (d p).p w) z.1 := by
@@ -173,9 +174,20 @@ theorem continuous_tangentCurrentCoefficientVector {P : Type*} [TopologicalSpace
   have hm : TangentSpatialJetContinuity (fun p z => (d p).M z.1) := hr.div hq (fun p z => ((d p).q_pos z.1).ne')
   have hw : TangentSpatialJetContinuity (fun p z => (d p).w z) := hd.variance.div hm (fun p z => ((d p).M_pos z.1).ne')
   have ha : TangentSpatialJetContinuity (fun p z => (d p).aw z) := hd.localVariance.mul hw
-  have hP : TangentSpatialJetContinuity (fun p z => (d p).P z) := ha.mul hd.density
   have hsqrt : TangentSpatialJetContinuity (fun p z => Real.sqrt ((d p).aw z)) := ha.sqrt (fun p z => (d p).aw_pos z)
   have hC : TangentSpatialJetContinuity (fun p z => tangentMixedMultiplier (d p) z) := (hd.correlation.mul hsqrt).mul hd.volatility
+  exact ⟨hw, hC⟩
+
+/-- The coefficient continuity needed for the physical operator follows
+from continuity of the primitive values and their spatial derivatives. -/
+theorem continuous_tangentCurrentCoefficientVector {P : Type*} [TopologicalSpace P]
+    [FirstCountableTopology P] [LocallyCompactSpace P] (d : P → TorusLSVData) (L : ℝ)
+    (hL : ∀ p, (d p).Ly = L) (hd : TangentPrimitiveContinuity d) :
+    Continuous (fun w : P × Plane => tangentCurrentCoefficientVector (d w.1) w.2) := by
+  have hq := tangentPriceMarginalJet d L hL hd
+  obtain ⟨hw, hC⟩ := tangentVarianceRatio_and_mixedMultiplier_jet_continuity d L hL hd
+  have ha : TangentSpatialJetContinuity (fun p z => (d p).aw z) := hd.localVariance.mul hw
+  have hP : TangentSpatialJetContinuity (fun p z => (d p).P z) := ha.mul hd.density
   have hCP := hC.mul hd.density
   have hη := hd.volatility.mul hd.volatility
   have hη₂ : TangentSpatialJetContinuity (fun p z => (d p).eta z.2 ^ 2) := by simpa only [pow_two] using hη

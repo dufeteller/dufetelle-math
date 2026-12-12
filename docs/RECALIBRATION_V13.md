@@ -472,8 +472,8 @@ de `Sources_et_calculs_V13.zip`. Les fichiers Lean générés pour le
 relevé de février sont présents. Les deux entrées sont requises pour
 comparer ces fichiers aux données originales et générer les fichiers
 des cinq autres relevés. Sous Linux, les témoins primaux, la géométrie
-le module des diamètres de février et les deux premiers groupes de
-demandes ont compilé. La vérification des autres groupes et de la réponse
+le module des diamètres de février et les quatre premiers groupes de
+demandes ont compilé. La vérification du dernier groupe et de la réponse
 observée reste ouverte.
 
 ## Vérification du contre-exemple du 25 août 2023
@@ -650,14 +650,17 @@ temporel considéré. `exists_uniform_interpolatedTangent_marginal_bound`
 minimum des minorants elliptiques et le maximum des bornes de dérive
 aux deux extrémités.
 
-Le problème qui reste à l’ordre énergie est de trouver un même `C` tel que
-`‖u‖ ≤ C ‖Aθ u‖` pour tout `θ ∈ [0,1]` et tout `u` du graphe à trace nulle,
-où `Aθ` est `interpolatedTangentParabolicFamily`. Pour le démontrer,
-il suffit de borner la composante `L²(H¹)` par la source. L’équation donne
-la borne sur la dérivée temporelle avec la constante explicite de
-`norm_timeEnergyGraph_le_of_value_bound`. La projection au graphe et
-l’invariance de son noyau sont établies. Le dernier raccord à l’ordre énergie consiste à appliquer la borne
-pondérée au chemin physique et à la combiner avec celle de la marginale.
+Le [raccord sur le chemin physique](../DufetelleMath/MathematicalFinance/TangentEnergyContinuation.lean)
+applique la coercivité spatiale et le test temporel au même poids
+`1/π` et à la même famille tangentielle. Sous les bornes spatiales et
+temporelles uniformes explicites, la borne de la composante valeur est
+uniforme dans le paramètre. La décomposition par la projection de fibre
+la combine avec la borne marginale. L’équation contrôle alors la
+dérivée faible en temps et donne un même `C` tel que `‖u‖ ≤ C ‖Aθ u‖`.
+La continuation depuis le point initial certifié donne l’inverse sur
+le graphe d’énergie dès que ces bornes sont fournies. Le raccord des
+hypothèses de régularité du manuscrit à toutes ces bornes et la
+régularité Sobolev supérieure restent à établir.
 
 ### Dépendance des constantes de continuation
 
@@ -673,7 +676,10 @@ Par exemple, fixons `q(t,x) = 1 + sin(nt) cos(2πx)/2` et
 `1/4`, ses dérivées spatiales sont uniformément bornées à chaque ordre
 fixé et `∂t π = 0`. Pour `θ = 1/2` en `(t,x,y) = (0,0,0)`,
 `∂t πθ = n/16`. La borne uniforme du poids temporel le long de ce chemin
-requiert donc un contrôle supplémentaire de `∂t q`. Une fois la
+requiert donc un contrôle supplémentaire de `∂t q`. Lean établit la
+formule de dérivation de `1/πθ` et majore sa croissance relative à
+partir des dérivées temporelles de `p` et `q` et de leurs minorants.
+Une fois la
 surjectivité obtenue par continuation, on peut déduire la norme de
 l’inverse final de l’estimation au seul point `θ = 1`, où ce terme
 disparaît. Cela conserve la dépendance temporelle annoncée par le

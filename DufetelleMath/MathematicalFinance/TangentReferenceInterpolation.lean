@@ -2,7 +2,7 @@ import DufetelleMath.MathematicalFinance.TangentContinuationAnchor
 
 /-! Interpolation of the primitive reference fields for V13, Theorem 4.2. -/
 
-open LSV Set
+open LSV MeasureTheory Set
 open scoped ContDiff
 
 namespace DufetelleMath.MathematicalFinance
@@ -97,5 +97,63 @@ theorem hasDerivAt_interpolatedConditionalDensity {q π : ℝ → ℝ} {t dq dπ
   convert (num.div den hden) using 1
   field_simp [hden]
   ring
+
+/-- The derivative of the inverse conditional density on the primitive
+path is the density weight times the difference of two relative derivatives. -/
+theorem hasDerivAt_interpolatedInverseFibreDensity {q p : ℝ → ℝ} {t dq dp θ : ℝ}
+    (hq : HasDerivAt q dq t) (hp : HasDerivAt p dp t)
+    (hqθ : (1 - θ) + θ * q t ≠ 0) (hpθ : (1 - θ) + θ * p t ≠ 0) :
+    let L (w : ℝ → ℝ) (s : ℝ) := (1 - θ) + θ * w s
+    HasDerivAt (fun s => L q s / L p s)
+      ((L q t / L p t) * (θ * dq / L q t - θ * dp / L p t)) t := by
+  intro L
+  have num : HasDerivAt (L q) (θ * dq) t := (hq.const_mul θ).const_add (1 - θ)
+  have den : HasDerivAt (L p) (θ * dp) t := (hp.const_mul θ).const_add (1 - θ)
+  have nq : L q t ≠ 0 := hqθ
+  have np : L p t ≠ 0 := hpθ
+  convert (num.div den np) using 1
+  field_simp [nq, np]
+
+/-- Integrating the interpolated unit-torus density blends the two price marginals. -/
+theorem interpolateTangentReference_q (θ : ↥(Icc (0 : ℝ) 1)) (d : TorusLSVData)
+    (hy : d.Ly = 1) (x : ℝ) :
+    (interpolateTangentReference θ d).q x = (1 - (θ : ℝ)) + (θ : ℝ) * d.q x := by
+  change (∫ y in Icc 0 d.Ly, (1 - (θ : ℝ)) + (θ : ℝ) * d.p (x,y)) =
+    (1 - (θ : ℝ)) + (θ : ℝ) * ∫ y in Icc 0 d.Ly, d.p (x,y)
+  have ip : IntegrableOn (fun y : ℝ => d.p (x,y)) (Icc 0 d.Ly) :=
+    (d.sp.continuous.comp (continuous_const.prodMk continuous_id)).integrableOn_Icc
+  have ic : IntegrableOn (fun _ : ℝ => 1 - (θ : ℝ)) (Icc 0 d.Ly) :=
+    continuous_const.integrableOn_Icc
+  rw [integral_add ic (ip.const_mul _), integral_const_mul, hy]
+  simp
+
+/-- Bounds for the primitive time derivatives control the relative growth of
+all inverse conditional densities on the interpolation. -/
+theorem interpolatedInverseFibreDensity_relative_le (θ : ↥(Icc (0 : ℝ) 1))
+    {q p dq dp q₀ p₀ Q P : ℝ} (hq₀ : 0 < q₀) (hp₀ : 0 < p₀) (hq : q₀ ≤ q) (hp : p₀ ≤ p)
+    (hQ : |dq| ≤ Q) (hP : |dp| ≤ P) :
+    let qθ := (1 - (θ : ℝ)) + (θ : ℝ) * q
+    let pθ := (1 - (θ : ℝ)) + (θ : ℝ) * p
+    (qθ / pθ) * ((θ : ℝ) * dq / qθ - (θ : ℝ) * dp / pθ) ≤
+      (Q / min 1 q₀ + P / min 1 p₀) * (qθ / pθ) := by
+  intro qθ pθ
+  have qmin : 0 < min 1 q₀ := lt_min zero_lt_one hq₀
+  have pmin : 0 < min 1 p₀ := lt_min zero_lt_one hp₀
+  have qlow : min 1 q₀ ≤ qθ := blend_one_lower θ.prop.1 θ.prop.2 hq
+  have plow : min 1 p₀ ≤ pθ := blend_one_lower θ.prop.1 θ.prop.2 hp
+  have thetaBound {x M : ℝ} (hx : x ≤ |x|) (hM : |x| ≤ M) : (θ : ℝ) * x ≤ M :=
+    (mul_le_mul_of_nonneg_left hx θ.prop.1).trans
+      ((mul_le_of_le_one_left (abs_nonneg x) θ.prop.2).trans hM)
+  have qTerm : (θ : ℝ) * dq / qθ ≤ Q / min 1 q₀ :=
+    (div_le_div_of_nonneg_right (thetaBound (le_abs_self dq) hQ) (qmin.trans_le qlow).le).trans
+      (div_le_div_of_nonneg_left ((abs_nonneg dq).trans hQ) qmin qlow)
+  have pTerm : -((θ : ℝ) * dp) / pθ ≤ P / min 1 p₀ := by
+    rw [← mul_neg]
+    have h : |-dp| ≤ P := by simpa only [abs_neg] using hP
+    exact (div_le_div_of_nonneg_right (thetaBound (le_abs_self (-dp)) h) (pmin.trans_le plow).le).trans
+      (div_le_div_of_nonneg_left ((abs_nonneg dp).trans hP) pmin plow)
+  rw [sub_eq_add_neg, ← neg_div, mul_comm (Q / min 1 q₀ + P / min 1 p₀)]
+  exact mul_le_mul_of_nonneg_left (add_le_add qTerm pTerm)
+    (div_nonneg (qmin.trans_le qlow).le (pmin.trans_le plow).le)
 
 end DufetelleMath.MathematicalFinance

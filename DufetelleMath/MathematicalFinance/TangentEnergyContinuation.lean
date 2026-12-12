@@ -1,0 +1,229 @@
+import DufetelleMath.MathematicalFinance.TangentTimeContinuation
+import DufetelleMath.MathematicalFinance.TangentWeightedWeakForm
+
+/-! Uniform periodic energy estimates and continuation for the physical tangent. -/
+
+open LSV MeasureTheory Set LSV.CommonMarginal
+open scoped NNReal ContDiff
+
+namespace DufetelleMath.MathematicalFinance
+
+noncomputable section
+
+private abbrev H := periodicSobolevH1 1 1
+private abbrev Cell := Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1
+private abbrev ν := (cellMeasure 1).prod (cellMeasure 1)
+
+private abbrev Dual := H →L[ℝ] ℝ
+private abbrev Form := H →L[ℝ] Dual
+
+local instance uniformEnergyFormNorm : NormedAddCommGroup Form :=
+  @ContinuousLinearMap.toNormedAddCommGroup ℝ ℝ H (H →L[ℝ] ℝ)
+    inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance (RingHom.id ℝ) inferInstance
+
+local instance physicalWeightNorm : NormedAddCommGroup (H →L[ℝ] H) :=
+  @ContinuousLinearMap.toNormedAddCommGroup ℝ ℝ H H
+    inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance (RingHom.id ℝ) inferInstance
+
+set_option maxHeartbeats 1400000 in
+set_option backward.isDefEq.respectTransparency false in
+/-- The physical weighted inequality gives a uniform value bound on the
+zero-marginal energy graph along a compact path of reference data. -/
+theorem exists_uniform_tangentParabolicFamily_zero_fibre_value_bound {P : Type*}
+    [TopologicalSpace P] [CompactSpace P] [FirstCountableTopology P] [LocallyCompactSpace P]
+    {T : ℝ} (hT : 0 ≤ T) (d : P × ↥(Icc 0 T) → TorusLSVData)
+    (hc : Continuous (fun w : (P × ↥(Icc 0 T)) × ↥Cell =>
+      tangentCurrentCoefficientVector (d w.1) w.2.val))
+    (hx : ∀ a, (d a).Lx = 1) (hy : ∀ a, (d a).Ly = 1) (hd : TangentPrimitiveContinuity d)
+    (g dg : P → ℝ → ℝ × ℝ → ℝ)
+    (hg : ∀ p (t : ↥(Icc 0 T)) z, g p t.val z = tangentInverseFibreDensity (d (p, t)) z)
+    {b ρmax a₀ m₀ η₀ Pmax M B W : ℝ} (hb : 0 ≤ b) (hρmax : ρmax < 1)
+    (hρ : ∀ a z, |(d a).rho z| ≤ ρmax) (ha₀ : 0 < a₀) (hm₀ : 0 < m₀)
+    (hη₀ : 0 < η₀) (hPmax : 0 < Pmax) (hW₀ : 0 ≤ W)
+    (ha : ∀ a x, x ∈ Icc (0 : ℝ) 1 → a₀ ≤ (d a).a x)
+    (hη : ∀ a y, y ∈ Icc (0 : ℝ) 1 → η₀ ≤ (d a).eta y)
+    (hm : ∀ a z, z ∈ Cell → m₀ ≤ (d a).w z)
+    (hπ : ∀ a z, z ∈ Cell → (d a).p z / (d a).q z.1 ≤ Pmax)
+    (hM : ∀ a z, z ∈ Cell → |partialY (tangentMixedMultiplier (d a)) z| ≤ M)
+    (hcoeff : ∀ a, TangentCurrentCoefficientBound (d a) B)
+    (hW : ∀ a, ∀ᵐ z ∂rectangleMeasure 1 1, |tangentInverseFibreDensity (d a) z| ≤ W)
+    (hWx : ∀ a, ∀ᵐ z ∂rectangleMeasure 1 1, |partialX (tangentInverseFibreDensity (d a)) z| ≤ W)
+    (hWy : ∀ a, ∀ᵐ z ∂rectangleMeasure 1 1, |partialY (tangentInverseFibreDensity (d a)) z| ≤ W)
+    (hdg : ∀ p s, s ∈ Icc 0 T → ∀ z, HasDerivAt (fun r => g p r z) (dg p s z) s)
+    (hrel : ∀ p s, s ∈ Icc 0 T → ∀ z, dg p s z ≤ b * g p s z) :
+    ∃ C : ℝ≥0, ∀ p (u : periodicEnergyGraph 1 1 T), periodicEnergyFibreProjection T u = 0 →
+      ‖u.val.1‖ ≤ (C : ℝ) * ‖tangentParabolicFamily d hc hT p u‖ := by
+  let _ : CompactSpace ↥(Icc 0 T) := isCompact_iff_compactSpace.mp isCompact_Icc
+  let _ : LocallyCompactSpace ↥(Icc 0 T) := (isClosed_Icc : IsClosed (Icc 0 T)).locallyCompactSpace
+  have weights := @exists_continuous_tangentSobolevWeight (P × ↥(Icc 0 T))
+    inferInstance inferInstance inferInstance d hx hy hd
+  obtain ⟨S, cS, hmass, rep⟩ := weights
+  let n (a : P × ↥(Icc 0 T)) := ‖S a‖
+  have cn : Continuous n := (continuous_norm (E := H →L[ℝ] H)).comp cS
+  have rangeCompact : IsCompact (range n) := isCompact_range (f := n) cn
+  have rangeBounded : BddAbove (range n) := IsCompact.bddAbove (α := ℝ) rangeCompact
+  obtain ⟨L, hL⟩ := rangeBounded
+  let L₀ : ℝ≥0 := ⟨max L 0, le_max_right _ _⟩
+  have hL₀ (a : P × ↥(Icc 0 T)) : ‖S a‖ ≤ (L₀ : ℝ) :=
+    (show n a ≤ L from hL ⟨a, rfl⟩).trans (le_max_left _ _)
+  let α := 1 - ρmax
+  let γ := min (α * a₀ / 4 * (m₀ / (Pmax * m₀⁻¹))) (α / 2 * (η₀^2 / Pmax))
+  let C₀ := m₀⁻¹ * M^2 / (α * a₀)
+  let K := Real.sqrt (3 * (B^2 + B^2 * B^2 + B^2 * B^2)) +
+    Real.sqrt (3 * (B^2 + B^2 * B^2)) + B
+  let C₁ := 4 * W * K
+  let C₂ := 2 * W
+  let D := 2 * C₀ + 2 * C₁ + 2 * C₁^2 / γ + C₂
+  let g₀ := 1 / Pmax
+  let k := max 0 ((D + γ) / g₀)
+  have hα : 0 < α := sub_pos.mpr hρmax
+  have hγ : 0 < γ := by dsimp only [γ]; positivity
+  have hg₀ : 0 < g₀ := one_div_pos.mpr hPmax
+  have hk : 0 ≤ k := le_max_left _ _
+  have rate : D + γ ≤ k * g₀ := (div_le_iff₀ hg₀).mp (le_max_right _ _)
+  have lower (a : P × ↥(Icc 0 T)) : ∀ᵐ z ∂ν, g₀ ≤ tangentInverseFibreDensity (d a) z := by
+    have e : ν = rectangleMeasure 1 1 := by simp [ν, normalized_rectangle_measure]
+    rw [e]
+    filter_upwards [rectangleMeasure_ae_mem 1 1] with z hz
+    have pos := div_pos ((d a).pp z) ((d a).q_pos z.1)
+    have bound := one_div_le_one_div_of_le pos (hπ a z hz)
+    simpa only [g₀, one_div, inv_div, tangentInverseFibreDensity] using bound
+  let c := Real.exp (-(k + b) * T) * (γ / 2)
+  have cpos : 0 < c := mul_pos (Real.exp_pos _) (half_pos hγ)
+  refine ⟨⟨(L₀ : ℝ) / c, div_nonneg L₀.coe_nonneg cpos.le⟩, fun p u hu => ?_⟩
+  let S₀ (t : ↥(Icc 0 T)) := S (p, t)
+  have cS₀ : Continuous S₀ := cS.comp (continuous_const.prodMk continuous_id)
+  let A := tangentSpatialTimePath d hc hT p
+  let F := tangentParabolicFamily d hc hT p u
+  have spatial (t : ℝ) (x : H) (hz : periodicSobolevFibreProjection x = 0) :
+      γ * (‖x.val.2.1‖^2 + ‖x.val.2.2‖^2) ≤
+        2 * A t x (S₀ (Analysis.clampTimeInterval hT t) x) + D * ‖x.val.1‖^2 := by
+    let a := (p, Analysis.clampTimeInterval hT t)
+    obtain ⟨w, wx, wy, weight, ew, ex, ey, eweight, eS⟩ := rep a
+    have eqTest : S₀ (Analysis.clampTimeInterval hT t) x = periodicSobolevWeight w wx wy weight ew ex ey x :=
+      congrArg (fun L : H →L[ℝ] H => L x) eS
+    have eqA : A t = tangentSpatialOperatorFromCoefficients (tangentCoefficientPath d hc a) := by
+      change tangentSpatialTimePath d hc hT p t = _
+      rw [tangentSpatialTimePath, Analysis.compactTimeOperatorPath_apply]
+      rfl
+    have est := tangent_weighted_spatial_energy (d a) (hx a) (hy a)
+      (tangentCoefficientPath d hc a) (tangentCoefficientPath_eq_on_rectangle d hc a) x hz
+      weight eweight w wx wy ew ex ey ρmax a₀ m₀ η₀ Pmax M B W hρmax (hρ a) ha₀ hm₀ hη₀ hPmax hW₀
+      (ha a) (hη a) (hm a) (hπ a) (hM a) (hcoeff a) (hW a) (hWx a) (hWy a)
+    have eqTested : A t x (S₀ (Analysis.clampTimeInterval hT t) x) =
+        tangentSpatialOperatorFromCoefficients (tangentCoefficientPath d hc a) x
+          (periodicSobolevWeight w wx wy weight ew ex ey x) :=
+      (congrArg (fun a : H →L[ℝ] (H →L[ℝ] ℝ) => a x (S₀ (Analysis.clampTimeInterval hT t) x)) eqA).trans
+        (congrArg (fun v : H => tangentSpatialOperatorFromCoefficients (tangentCoefficientPath d hc a) x v) eqTest)
+    exact est.trans_eq (congrArg (fun q : ℝ => 2 * q + D * ‖x.val.1‖^2) eqTested.symm)
+  exact norm_tangent_zero_fibre_value_le_of_spatial hT (fun t => d (p,t)) A S₀ cS₀ L₀
+    (fun s => hL₀ (p,s)) (fun s => hmass (p,s)) (g p) (dg p) (hg p) hb hk hγ rate (hdg p) (hrel p)
+    (fun s => lower (p,s)) spatial u F ((periodicEnergyFibreProjection_eq_zero_iff_ae hT u).mp hu)
+    (tangentParabolicFamily_coe d hc hT p u)
+
+set_option maxHeartbeats 900000 in
+set_option backward.isDefEq.respectTransparency false in
+/-- Uniform marginal and zero-marginal estimates combine into a bound for
+all fields on the common time-energy graph. -/
+theorem exists_uniform_tangentParabolicFamily_bound {P : Type*} [TopologicalSpace P] [CompactSpace P]
+    {T : ℝ} (hT : 0 ≤ T) (d : P × ↥(Icc 0 T) → TorusLSVData)
+    (hc : Continuous (fun w : (P × ↥(Icc 0 T)) × ↥Cell =>
+      tangentCurrentCoefficientVector (d w.1) w.2.val))
+    (Cₘ C₀ : ℝ≥0)
+    (hMarginal : ∀ p (u : periodicEnergyGraph 1 1 T), ‖periodicEnergyFibreProjection T u‖ ≤ (Cₘ : ℝ) *
+      ‖periodicLpFibreDualProjection T (tangentParabolicFamily d hc hT p u)‖)
+    (hZero : ∀ p (u : periodicEnergyGraph 1 1 T), periodicEnergyFibreProjection T u = 0 →
+      ‖u.val.1‖ ≤ (C₀ : ℝ) * ‖tangentParabolicFamily d hc hT p u‖) :
+    ∃ C : ℝ≥0, ∀ p (u : periodicEnergyGraph 1 1 T), ‖u‖ ≤ (C : ℝ) * ‖tangentParabolicFamily d hc hT p u‖ := by
+  let X := periodicEnergyGraph 1 1 T
+  let Y := Lp Dual 2 (volume.restrict (Ioc 0 T))
+  let _ : NormedAddCommGroup (X →L[ℝ] Y) :=
+    @ContinuousLinearMap.toNormedAddCommGroup ℝ ℝ X Y
+      inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance (RingHom.id ℝ) inferInstance
+  let A : P → BoundedContinuousFunction ℝ Form := tangentSpatialTimePath d hc hT
+  let B : P → X →L[ℝ] Y := tangentParabolicFamily d hc hT
+  let n (p : P) : ℝ := ‖A p‖ + ‖B p‖
+  have cA : Continuous A := continuous_tangentSpatialTimePath d hc hT
+  have cB : Continuous B := continuous_tangentParabolicFamily d hc hT
+  have cn : Continuous n := cA.norm.add cB.norm
+  have rangeCompact : IsCompact (range n) := isCompact_range (f := n) cn
+  have rangeBounded : BddAbove (range n) := IsCompact.bddAbove (α := ℝ) rangeCompact
+  obtain ⟨N, hN⟩ := rangeBounded
+  let D := max N 0
+  have hD : 0 ≤ D := le_max_right _ _
+  have size (p : P) : ‖A p‖ + ‖B p‖ ≤ D := (show n p ≤ N from hN ⟨p, rfl⟩).trans (le_max_left _ _)
+  have sA (p : P) : ‖A p‖ ≤ D := (le_add_of_nonneg_right (norm_nonneg (B p))).trans (size p)
+  have sB (p : P) : ‖B p‖ ≤ D := (le_add_of_nonneg_left (norm_nonneg (A p))).trans (size p)
+  let C₁ := max (C₀ : ℝ) (1 + D * C₀)
+  have hC₁ : 0 ≤ C₁ := C₀.coe_nonneg.trans (le_max_left _ _)
+  let C := (Cₘ : ℝ) + C₁ * (1 + D * Cₘ)
+  have hC : 0 ≤ C := by dsimp only [C]; positivity
+  refine ⟨⟨C, hC⟩, fun p u => ?_⟩
+  let Q : X →L[ℝ] X := periodicEnergyFibreProjection T
+  let v := Q u
+  let w := u - v
+  let F := B p u
+  have hv : ‖v‖ ≤ (Cₘ : ℝ) * ‖F‖ := (hMarginal p u).trans
+    (mul_le_mul_of_nonneg_left (norm_periodicLpFibreDualProjection_apply_le T F) Cₘ.coe_nonneg)
+  have zero : Q w = 0 := (Q.map_sub u v).trans
+    ((congrArg (v - ·) (periodicEnergyFibreProjection_idempotent T u)).trans (sub_self v))
+  have hw : ‖w‖ ≤ C₁ * ‖B p w‖ := by
+    have bound := @Analysis.norm_timeEnergyGraph_le_of_value_bound H Dual
+      (inferInstanceAs (NormedAddCommGroup H)) (inferInstanceAs (NormedSpace ℝ H))
+      (inferInstanceAs (NormedAddCommGroup Dual)) (inferInstanceAs (NormedSpace ℝ Dual))
+      (volume.restrict (Ioc 0 T)) inferInstance inferInstance (periodicSobolevMass 1 1) 0 (A p) w
+      (C := (C₀ : ℝ)) (hZero p w zero)
+    have order : max (C₀ : ℝ) (1 + ‖A p‖ * C₀) ≤ C₁ :=
+      max_le_max le_rfl (add_le_add_right (mul_le_mul_of_nonneg_right (sA p) C₀.coe_nonneg) 1)
+    exact bound.trans (mul_le_mul_of_nonneg_right order (norm_nonneg (B p w)))
+  have opv := @ContinuousLinearMap.le_opNorm ℝ ℝ X Y
+    (inferInstanceAs (SeminormedAddCommGroup X)) (inferInstanceAs (SeminormedAddCommGroup Y))
+    inferInstance inferInstance (inferInstanceAs (NormedSpace ℝ X))
+    (inferInstanceAs (NormedSpace ℝ Y)) (RingHom.id ℝ) inferInstance (B p) v
+  have source : ‖B p w‖ ≤ (1 + D * Cₘ) * ‖F‖ := by
+    calc
+      _ = ‖F - B p v‖ := congrArg (fun f : Y => ‖f‖) ((B p).map_sub u v)
+      _ ≤ ‖F‖ + ‖B p v‖ := norm_sub_le _ _
+      _ ≤ ‖F‖ + ‖B p‖ * ‖v‖ := add_le_add_right opv ‖F‖
+      _ ≤ ‖F‖ + D * ((Cₘ : ℝ) * ‖F‖) := add_le_add_right
+        (mul_le_mul (sB p) hv (norm_nonneg v) hD) _
+      _ = _ := (by rw [add_mul, one_mul, mul_assoc])
+  change ‖u‖ ≤ C * ‖F‖
+  calc
+    ‖u‖ = ‖v + w‖ := congrArg (fun x : X => ‖x‖) (by change u = v + (u - v); abel)
+    _ ≤ ‖v‖ + ‖w‖ := norm_add_le _ _
+    _ ≤ (Cₘ : ℝ) * ‖F‖ + C₁ * ((1 + D * Cₘ) * ‖F‖) :=
+      add_le_add hv (hw.trans (mul_le_mul_of_nonneg_left source hC₁))
+    _ = _ := ((add_mul (Cₘ : ℝ) (C₁ * (1 + D * Cₘ)) ‖F‖).trans
+      (congrArg ((Cₘ : ℝ) * ‖F‖ + ·) (mul_assoc C₁ (1 + D * Cₘ) ‖F‖))).symm
+
+set_option maxHeartbeats 1200000 in
+set_option backward.isDefEq.respectTransparency false in
+/-- The uniform estimate on fields with zero marginal suffices for
+continuation on the original interpolation. The scalar estimate supplies
+uniform control of the complementary component. -/
+theorem interpolatedTangentParabolicFamily_isInvertible_of_zero_fibre_value_bound {T : ℝ} (hT : 0 ≤ T)
+    (d : ↥(Icc 0 T) → TorusLSVData) (hx : ∀ t, (d t).Lx = 1) (hy : ∀ t, (d t).Ly = 1)
+    (hd : TangentPrimitiveContinuity d) {m K : ℝ} (hm : 0 < m)
+    (ha : ∀ t, ∀ x ∈ Icc (0 : ℝ) 1, m ≤ (d t).a x / 2)
+    (hb : ∀ t, ∀ x ∈ Icc (0 : ℝ) 1, |(deriv (d t).a x + (d t).a x) / 2| ≤ K)
+    (C₀ : ℝ≥0)
+    (hZero : ∀ θ (u : periodicEnergyGraph 1 1 T), periodicEnergyFibreProjection T u = 0 →
+      ‖u.val.1‖ ≤ (C₀ : ℝ) * ‖interpolatedTangentParabolicFamily hT d hy hd θ u‖)
+    (θ : ↥(Icc (0 : ℝ) 1)) : (interpolatedTangentParabolicFamily hT d hy hd θ).IsInvertible := by
+  let P := ↥(Icc (0 : ℝ) 1)
+  let _ : CompactSpace P := isCompact_iff_compactSpace.mp isCompact_Icc
+  let dθ (a : P × ↥(Icc 0 T)) := interpolateTangentReference a.1 (d a.2)
+  have cθ : Continuous (fun w : (P × ↥(Icc 0 T)) × ↥Cell =>
+      tangentCurrentCoefficientVector (dθ w.1) w.2.val) :=
+    (continuous_tangentCurrentCoefficientVector dθ 1 (fun w => hy w.2)
+      hd.interpolate).comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+  have marginal := @exists_uniform_interpolatedTangent_marginal_bound T hT d hx hy hd m K hm ha hb
+  obtain ⟨Cm, hMarginal⟩ := marginal
+  have energy := @exists_uniform_tangentParabolicFamily_bound P inferInstance inferInstance T hT dθ cθ
+    Cm C₀ hMarginal hZero
+  obtain ⟨C, hbound⟩ := energy
+  exact interpolatedTangentParabolicFamily_isInvertible_of_uniform_bound hT d hx hy hd C hbound θ
+
+end
+end DufetelleMath.MathematicalFinance
