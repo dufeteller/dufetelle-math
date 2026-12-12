@@ -1323,6 +1323,29 @@
           "dfm.pde.periodic-lsv-principal-flux-bound"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-appendix-principal-coercivity",
+        "title": "Physical principal coercivity with the explicit Appendix A coefficient",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.tangent_appendix_principal_torus_sum",
+        "import_module": "DufetelleMath.MathematicalFinance.TangentAppendixPrincipal",
+        "keywords": [
+          "principal current",
+          "Sobolev energy",
+          "fibre average"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the unit-periodic physical LSV currents, a smooth periodic zero-marginal field, and upper and lower bounds on the indicated reference coefficients and inverse weight means.",
+        "conclusion": "The squared quadratic gradient norm times the explicit Appendix A coefficient g0 is bounded by the summed principal pairings plus the product of the mixed-derivative and normalized-factor bounds times the state and gradient norms.",
+        "proof": "Keep the signed correction in the centred principal fibre estimate. Integrate the factor derivative by parts and apply the separated fibre bound in L2. Sum the physical estimates with the Cauchy-Schwarz inequality over the mixed derivative indices.",
+        "limits": "The bound concerns the principal spatial pairings on the smooth zero-marginal core.",
+        "related": [
+          "dfm.pde.periodic-lsv-summed-flux-remainder-bound",
+          "dfm.pde.periodic-lsv-principal-flux-bound"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [

@@ -923,8 +923,17 @@ de fibre. Pour chaque multi-indice d’ordre au plus `k`, tous les
 termes restants portent sur des dérivées d’ordre au plus `k` du champ.
 La norme maximale du graphe Sobolev les majore. La somme des budgets
 sur les deux courants et sur tous les multi-indices donne `R_k`, qui
-ne dépend que des jets des coefficients. Il reste à assembler le
-coefficient `K` du bilan pondéré.
+ne dépend que des jets des coefficients. La [coercivité principale de l’annexe A](../DufetelleMath/MathematicalFinance/TangentAppendixPrincipal.lean)
+utilise le coefficient `g₀ = (1 − ρmax)/(2P) · min(a₀ m₀/J₀, η₀²)`,
+où `J₀` majore la moyenne pondérée de `1/m` sur les fibres. L’intégration
+par parties en facteur donne le terme signé de la moyenne mixte. Sa
+valeur absolue est majorée par `‖m‖∞ ‖Cᵧ‖∞ A D`, où `A` et `D` sont les
+normes quadratiques du champ et de son gradient, sommées sur les
+multi-indices. La borne s’applique aux deux courants physiques. Le
+regroupement scalaire des termes donne la formule `K` du manuscrit,
+avec les facteurs deux qui couvrent les deux courants et la source.
+Le raccord des erreurs de test et de la source au bilan physique
+complet reste à formaliser.
 
 Pour la référence homogène, l’[identité d’énergie par mode](../Foundations/Analysis/ForcedFourierModalEstimates.lean)
 est valable pour les sources de carré intégrable. La partie imaginaire

@@ -441,6 +441,23 @@ after `import LSV.Periodic.Entropy.WeakStrongUniqueness`. [Lean source](../LSV/P
 
 [Related Lean applications](../AI/Domains/PDE.md)
 
+### Physical principal coercivity with the explicit Appendix A coefficient
+
+`dfm.pde.periodic-lsv-appendix-principal-coercivity` · Level A · Certified
+
+**Hypotheses.** Use the unit-periodic physical LSV currents, a smooth periodic zero-marginal field, and upper and lower bounds on the indicated reference coefficients and inverse weight means.
+
+**Conclusion.** The squared quadratic gradient norm times the explicit Appendix A coefficient g0 is bounded by the summed principal pairings plus the product of the mixed-derivative and normalized-factor bounds times the state and gradient norms.
+
+**Formal proof.** Keep the signed correction in the centred principal fibre estimate. Integrate the factor derivative by parts and apply the separated fibre bound in L2. Sum the physical estimates with the Cauchy-Schwarz inequality over the mixed derivative indices.
+
+**Scope.** The bound concerns the principal spatial pairings on the smooth zero-marginal core.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tangent_appendix_principal_torus_sum`
+after `import DufetelleMath.MathematicalFinance.TangentAppendixPrincipal`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixPrincipal.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Relative entropy uniqueness for positive classical periodic solutions
 
 `dfm.pde.periodic-classical-entropy-uniqueness` · Level A · Certified
