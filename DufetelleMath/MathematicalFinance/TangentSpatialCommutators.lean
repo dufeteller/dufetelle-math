@@ -1,4 +1,4 @@
-import LSV.FiniteH4Penalty
+import LSV.PeriodicMixedLeibniz
 import LSV.SpatialSmoothCutoffApproximation
 import DufetelleMath.MathematicalFinance.TangentSpatialCurrents
 import DufetelleMath.MathematicalFinance.TangentSpatialNorms
@@ -151,16 +151,6 @@ theorem tangentFibreOperator_repeatedPartialY (Lx Ly : ℝ) (hLy : 0 ≤ Ly) (a 
     simp only [repeatedPartialY, Pi.neg_apply, Pi.smul_apply, smul_eq_mul, pow_succ]
     ring
 
-private theorem repeatedPartialX_eq_iteratedDeriv_slice (n : ℕ) (u : ℝ × ℝ → ℝ)
-    (su : ContDiff ℝ ∞ u) (x y : ℝ) :
-    repeatedPartialX n u (x,y) = iteratedDeriv n (fun x => u (x,y)) x := by
-  induction n generalizing x with
-  | zero => simp [repeatedPartialX]
-  | succ n ih =>
-    have e : (fun x => repeatedPartialX n u (x,y)) = iteratedDeriv n (fun x => u (x,y)) := funext ih
-    rw [iteratedDeriv_succ, ← e]
-    exact (smooth_slice_derivative_x _ (repeatedPartialX_smooth n u su) x y).deriv.symm
-
 private theorem iteratedDeriv_marginal_eq (n : ℕ) (L : ℝ) (u : ℝ × ℝ → ℝ)
     (su : ContDiff ℝ ∞ u) : iteratedDeriv n (marginal L u) = marginal L (repeatedPartialX n u) := by
   induction n with
@@ -269,19 +259,6 @@ theorem lpNorm_tangentFibreOperator_factorCommutator_le (a b u : ℝ × ℝ → 
       rw [normSign, one_mul]
     _ ≤ An * B * lpNorm u 2 ν + A * Bn * lpNorm u 2 ν := add_le_add normF normG
     _ = _ := (add_mul _ _ _).symm
-
-private theorem repeatedPartialX_product_pointwise (n : ℕ) (b u : ℝ × ℝ → ℝ)
-    (sb : ContDiff ℝ ∞ b) (su : ContDiff ℝ ∞ u) (x y : ℝ) :
-    repeatedPartialX n (fun z => b z * u z) (x,y) =
-      ∑ k ∈ Finset.range (n + 1), (n.choose k : ℝ) * repeatedPartialX k b (x,y) *
-        repeatedPartialX (n - k) u (x,y) := by
-  have cy : ContDiff ℝ ∞ (fun x : ℝ => (x,y)) := contDiff_id.prodMk contDiff_const
-  have hb : ContDiffAt ℝ n (fun x => b (x,y)) x := ((sb.comp cy).of_le (by simp)).contDiffAt
-  have hu : ContDiffAt ℝ n (fun x => u (x,y)) x := ((su.comp cy).of_le (by simp)).contDiffAt
-  rw [repeatedPartialX_eq_iteratedDeriv_slice n _ (sb.mul su) x y]
-  change iteratedDeriv n ((fun x => b (x,y)) * fun x => u (x,y)) x = _
-  rw [iteratedDeriv_mul hb hu]
-  simp_rw [repeatedPartialX_eq_iteratedDeriv_slice _ b sb, repeatedPartialX_eq_iteratedDeriv_slice _ u su]
 
 /-- The full price-direction Leibniz expansion consists of separated
 kernels. The input derivative has order `n-j-k` in each summand. -/

@@ -239,21 +239,62 @@ private def periodicHigherDerivativeFromIndices (Lx Ly : ℝ) (s : ℕ)
     exact subset_closure (LinearMap.mem_range_self _ (D f))
   exact closure_minimal sub closed u.prop
 
+private theorem periodicTestDerivative_shiftX (Lx Ly : ℝ) {s : ℕ} (α : PeriodicDerivativeIndex s) :
+    periodicTestDerivative (Lx := Lx) (Ly := Ly) α * periodicTestDx Lx Ly =
+      periodicTestDerivative (α.shiftX) := by
+  change (periodicTestDx Lx Ly ^ α.val.1.val * periodicTestDy Lx Ly ^ α.val.2.val) * periodicTestDx Lx Ly =
+    periodicTestDx Lx Ly ^ (α.val.1.val + 1) * periodicTestDy Lx Ly ^ α.val.2.val
+  rw [mul_assoc, ((periodicTestDx_commute_Dy Lx Ly).symm.pow_left _).eq, ← mul_assoc, ← pow_succ]
+
+private theorem periodicTestDerivative_shiftY (Lx Ly : ℝ) {s : ℕ} (α : PeriodicDerivativeIndex s) :
+    periodicTestDerivative (Lx := Lx) (Ly := Ly) α * periodicTestDy Lx Ly =
+      periodicTestDerivative (α.shiftY) := by
+  change (periodicTestDx Lx Ly ^ α.val.1.val * periodicTestDy Lx Ly ^ α.val.2.val) * periodicTestDy Lx Ly =
+    periodicTestDx Lx Ly ^ α.val.1.val * periodicTestDy Lx Ly ^ (α.val.2.val + 1)
+  rw [mul_assoc, ← pow_succ]
+
 /-- The price derivative acts continuously from order `s+1` into order `s`. -/
 def periodicSobolevHnDx (Lx Ly : ℝ) (s : ℕ) :
     periodicSobolevHn Lx Ly (s + 1) →L[ℝ] periodicSobolevHn Lx Ly s :=
-  periodicHigherDerivativeFromIndices Lx Ly s (periodicTestDx Lx Ly) PeriodicDerivativeIndex.shiftX fun α => by
-    change (periodicTestDx Lx Ly ^ α.val.1.val * periodicTestDy Lx Ly ^ α.val.2.val) * periodicTestDx Lx Ly =
-      periodicTestDx Lx Ly ^ (α.val.1.val + 1) * periodicTestDy Lx Ly ^ α.val.2.val
-    rw [mul_assoc, ((periodicTestDx_commute_Dy Lx Ly).symm.pow_left _).eq, ← mul_assoc, ← pow_succ]
+  periodicHigherDerivativeFromIndices Lx Ly s (periodicTestDx Lx Ly) PeriodicDerivativeIndex.shiftX
+    (periodicTestDerivative_shiftX Lx Ly)
 
 /-- The factor derivative acts continuously from order `s+1` into order `s`. -/
 def periodicSobolevHnDy (Lx Ly : ℝ) (s : ℕ) :
     periodicSobolevHn Lx Ly (s + 1) →L[ℝ] periodicSobolevHn Lx Ly s :=
-  periodicHigherDerivativeFromIndices Lx Ly s (periodicTestDy Lx Ly) PeriodicDerivativeIndex.shiftY fun α => by
-    change (periodicTestDx Lx Ly ^ α.val.1.val * periodicTestDy Lx Ly ^ α.val.2.val) * periodicTestDy Lx Ly =
-      periodicTestDx Lx Ly ^ α.val.1.val * periodicTestDy Lx Ly ^ (α.val.2.val + 1)
-    rw [mul_assoc, ← pow_succ]
+  periodicHigherDerivativeFromIndices Lx Ly s (periodicTestDy Lx Ly) PeriodicDerivativeIndex.shiftY
+    (periodicTestDerivative_shiftY Lx Ly)
+
+/-- Restricting the jet of a smooth field keeps its derivatives through the
+lower order. -/
+theorem periodicSobolevHnRestrict_on_smooth (Lx Ly : ℝ) {r s : ℕ} (h : r ≤ s)
+    (u : smoothPeriodicFunctions Lx Ly) :
+    periodicSobolevHnRestrict Lx Ly h (smoothPeriodicHigherSobolevLinearMap Lx Ly s u) =
+      smoothPeriodicHigherSobolevLinearMap Lx Ly r u := rfl
+
+/-- The bounded price derivative is the classical derivative on smooth
+periodic fields. -/
+theorem periodicSobolevHnDx_on_smooth (Lx Ly : ℝ) (s : ℕ) (u : smoothPeriodicFunctions Lx Ly) :
+    periodicSobolevHnDx Lx Ly s (smoothPeriodicHigherSobolevLinearMap Lx Ly (s + 1) u) =
+      smoothPeriodicHigherSobolevLinearMap Lx Ly s
+        ⟨partialX u.val, smooth_partialX _ u.prop.1, periodicXY_partialX _ Lx Ly u.prop.1 u.prop.2⟩ := by
+  apply Subtype.ext
+  funext α
+  change periodicTestValue Lx Ly (periodicTestDerivative α.shiftX u) =
+    periodicTestValue Lx Ly (periodicTestDerivative α (periodicTestDx Lx Ly u))
+  rw [← Module.End.mul_apply, periodicTestDerivative_shiftX]
+
+/-- The bounded factor derivative is the classical derivative on smooth
+periodic fields. -/
+theorem periodicSobolevHnDy_on_smooth (Lx Ly : ℝ) (s : ℕ) (u : smoothPeriodicFunctions Lx Ly) :
+    periodicSobolevHnDy Lx Ly s (smoothPeriodicHigherSobolevLinearMap Lx Ly (s + 1) u) =
+      smoothPeriodicHigherSobolevLinearMap Lx Ly s
+        ⟨partialY u.val, smooth_partialY _ u.prop.1, periodicXY_partialY _ Lx Ly u.prop.1 u.prop.2⟩ := by
+  apply Subtype.ext
+  funext α
+  change periodicTestValue Lx Ly (periodicTestDerivative α.shiftY u) =
+    periodicTestValue Lx Ly (periodicTestDerivative α (periodicTestDy Lx Ly u))
+  rw [← Module.End.mul_apply, periodicTestDerivative_shiftY]
 
 @[simp]
 theorem periodicSobolevHnDx_val (Lx Ly : ℝ) (s : ℕ)

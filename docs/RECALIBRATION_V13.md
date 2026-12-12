@@ -716,8 +716,16 @@ relation de primitive de Bochner dans `H^s`. La [repondération exponentielle](.
 préserve la trace nulle et retire l’amortissement, y compris au mode zéro.
 Avec `κ = β = 1/2` sur le tore unitaire, l’opérateur constant du
 point initial du manuscrit est donc surjectif à tout ordre entier.
-L’estimation et la continuation aux ordres supérieurs pour les
-coefficients physiques variables restent à établir.
+La [multiplication sur `H^s`](../DufetelleMath/MathematicalFinance/PeriodicHigherSobolevWeight.lean)
+est construite par la formule de Leibniz mixte. La différence de deux
+multiplicateurs est bornée en norme d’opérateur par `2^s` fois la norme
+uniforme maximale des différences de leurs dérivées jusqu’à l’ordre `s`.
+La [projection de fibre sur `H^s`](../DufetelleMath/MathematicalFinance/PeriodicHigherFibreProjection.lean)
+est contractive. Elle commute avec la restriction et la dérivée de prix,
+et son image a une dérivée de facteur nulle. Elle préserve le graphe
+parabolique à trace nulle. Les perturbations lisses de marginale nulle
+sont denses dans son noyau spatial. L’estimation et la continuation aux
+ordres supérieurs pour les coefficients physiques variables restent à établir.
 
 ### Dépendance des constantes de continuation
 

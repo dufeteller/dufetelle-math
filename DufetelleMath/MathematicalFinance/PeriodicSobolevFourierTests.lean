@@ -235,4 +235,31 @@ theorem periodicSobolevHn_fourier_tests {Lx Ly : ℝ} (hx : 0 < Lx) (hy : 0 < Ly
     exact congrArg (a^(α.val.1 : ℕ) * ·) (dy (α.val.2 : ℕ) f.val f.prop.1 f.prop.2)
   exact congrFun eq u
 
+/-- The order-zero value coordinate determines the entire Sobolev jet. -/
+theorem periodicSobolevHn_value_injective {Lx Ly : ℝ} (hx : 0 < Lx) (hy : 0 < Ly) (s : ℕ) :
+    let α₀ : PeriodicDerivativeIndex s := ⟨(0, 0), by simp⟩
+    Function.Injective (fun u : periodicSobolevHn Lx Ly s => u.val α₀) := by
+  intro α₀ u v h
+  let ν := (cellMeasure Lx).prod (cellMeasure Ly)
+  let C := Complex.ofRealCLM.compLpL 2 ν
+  let R := Complex.reCLM.compLpL 2 ν
+  let b := rectangleFourierBasis hx hy
+  have rc (z : PeriodicRectangleL2 Lx Ly) : R (C z) = z := by
+    apply Lp.ext
+    filter_upwards [Complex.ofRealCLM.coeFn_compLpL z, Complex.reCLM.coeFn_compLpL (C z)] with t hC hR
+    rw [hR, hC]
+    rfl
+  apply Subtype.ext
+  funext α
+  have e : C (u.val α) = C (v.val α) := by
+    apply b.repr.injective
+    apply lp.ext
+    funext i
+    rw [b.repr_apply_apply, b.repr_apply_apply]
+    rw [periodicSobolevHn_fourier_tests hx hy s u α i, periodicSobolevHn_fourier_tests hx hy s v α i]
+    exact congrArg (fun z => rectangleDerivativeMultiplier Lx (i 0) ^ α.val.1.val *
+      (rectangleDerivativeMultiplier Ly (i 1) ^ α.val.2.val * ⟪b i, C z⟫_ℂ)) h
+  rw [← rc (u.val α), ← rc (v.val α), e]
+
+
 end DufetelleMath.MathematicalFinance
