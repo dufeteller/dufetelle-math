@@ -99,4 +99,112 @@ theorem dissipative_energy_bounds_of_budget {T K g P : ℝ} (hT : 0 ≤ T) (hK :
         _ = L * (1 + T * P * (L * Real.exp (L * P * T))) := by dsimp only [a]; ring
     exact (le_div_iff₀ hg).mpr (low.trans (mul_le_mul_of_nonneg_right hLS nN))
 
+/-- The Appendix A energy estimates for an integrable rate, with only
+square integrability of the gradient and source fields. -/
+theorem dissipative_energy_bounds_of_integral_budget {T K g P : ℝ} (hT : 0 ≤ T) (hK : 0 ≤ K)
+    (hg : 0 < g) (hP : 0 < P) (E A D F e : ℝ → ℝ)
+    (cE : ContinuousOn E (Icc 0 T)) (iD : IntervalIntegrable (fun t => D t ^ 2) volume 0 T)
+    (iF : IntervalIntegrable (fun t => F t ^ 2) volume 0 T) (ie : IntervalIntegrable e volume 0 T)
+    (hE : ∀ t ∈ Icc 0 T, A t ^ 2 ≤ P * E t)
+    (hprim : ∀ t ∈ Icc 0 T, E t = ∫ s in 0..t, e s)
+    (hbal : ∀ᵐ t ∂volume.restrict (Ioc 0 T),
+      e t / 2 + g * D t ^ 2 ≤ K * (A t ^ 2 + A t * D t + (A t + D t) * F t)) :
+    let L := 4 * (K + K ^ 2 / g + 1)
+    let S := L * Real.exp (L * P * T)
+    (∀ t ∈ Icc 0 T, A t ^ 2 ≤ P * S * (∫ t in (0 : ℝ)..T, F t ^ 2)) ∧
+    (∫ t in (0 : ℝ)..T, D t ^ 2) ≤ L * (1 + T * P * S) *
+      (∫ t in (0 : ℝ)..T, F t ^ 2) / g := by
+  intro L S
+  let a := L * P
+  let N := ∫ t in (0 : ℝ)..T, F t ^ 2
+  have hL : 0 ≤ L := by dsimp only [L]; positivity
+  have ha : 0 ≤ a := mul_nonneg hL hP.le
+  have hN : 0 ≤ N := integral_nonneg hT fun _ _ => sq_nonneg _
+  have ir (v : ℝ → ℝ) (iv : IntervalIntegrable v volume 0 T) (t : ℝ) (ht : t ∈ Icc 0 T) :
+      IntervalIntegrable v volume 0 t :=
+    iv.mono_set (by simpa only [uIcc_of_le ht.1, uIcc_of_le hT] using Icc_subset_Icc_right ht.2)
+  have iE : IntervalIntegrable E volume 0 T := cE.intervalIntegrable_of_Icc hT
+  have hI (t : ℝ) (ht : t ∈ Icc 0 T) :
+      E t + g * (∫ s in (0 : ℝ)..t, D s ^ 2) ≤
+        a * (∫ s in (0 : ℝ)..t, E s) + L * N := by
+    have mid : ∀ᵐ s ∂volume.restrict (Ioc 0 t),
+        e s + g * D s ^ 2 ≤ a * E s + L * F s ^ 2 := by
+      have sub : Ioc 0 t ⊆ Ioc 0 T := Ioc_subset_Ioc_right ht.2
+      filter_upwards [ae_mono (Measure.restrict_mono_set _ sub) hbal,
+        ae_restrict_mem (μ := volume) measurableSet_Ioc] with s hs hst
+      calc
+        _ ≤ L * (A s ^ 2 + F s ^ 2) := dissipative_energy_absorb_budget hK hg hs
+        _ ≤ a * E s + L * F s ^ 2 := by
+          rw [mul_add, show a * E s = L * (P * E s) from mul_assoc _ _ _]
+          exact add_le_add (mul_le_mul_of_nonneg_left (hE s (Ioc_subset_Icc_self (sub hst))) hL) le_rfl
+    have de := ir e ie t ht
+    have dd := ir _ iD t ht
+    have df := ir _ iF t ht
+    have ee := ir E iE t ht
+    have H := integral_mono_ae_restrict ht.1 (de.add (dd.const_mul g))
+      ((ee.const_mul a).add (df.const_mul L)) (by rwa [← restrict_Ioc_eq_restrict_Icc])
+    rw [intervalIntegral.integral_add de (dd.const_mul g),
+      intervalIntegral.integral_add (ee.const_mul a) (df.const_mul L)] at H
+    simp_rw [intervalIntegral.integral_const_mul] at H
+    have H' : E t + g * (∫ s in (0 : ℝ)..t, D s ^ 2) ≤
+        a * (∫ s in (0 : ℝ)..t, E s) + L * (∫ s in (0 : ℝ)..t, F s ^ 2) := by
+      rwa [hprim t ht]
+    exact H'.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left
+      (integral_mono_interval le_rfl ht.1 ht.2 (ae_of_all _ fun _ => sq_nonneg _) iF) hL))
+  let clamp (t : ℝ) := max 0 (min t T)
+  have cc : Continuous clamp := continuous_const.max (continuous_id.min continuous_const)
+  have hm (t : ℝ) : clamp t ∈ Icc 0 T := ⟨le_max_left _ _, max_le hT (min_le_right _ _)⟩
+  have eClamp (t : ℝ) (ht : t ∈ Icc 0 T) : clamp t = t := by
+    simp [clamp, min_eq_left ht.2, max_eq_right ht.1]
+  let V := E ∘ clamp
+  have cV : Continuous V := cE.comp_continuous cc hm
+  let Q (t : ℝ) := L * N + a * ∫ s in (0 : ℝ)..t, V s
+  have cQ : Continuous Q := continuous_const.add (continuous_const.mul
+    ((intervalIntegral.differentiable_integral_of_continuous cV).continuous))
+  have hQ (t : ℝ) (ht : t ∈ Icc 0 T) : E t ≤ Q t := by
+    have H := hI t ht
+    have hn : 0 ≤ g * ∫ s in (0 : ℝ)..t, D s ^ 2 :=
+      mul_nonneg hg.le (integral_nonneg ht.1 fun _ _ => sq_nonneg _)
+    have eq : (∫ s in (0 : ℝ)..t, V s) = ∫ s in (0 : ℝ)..t, E s := by
+      apply intervalIntegral.integral_congr
+      intro s hs
+      rw [uIcc_of_le ht.1] at hs
+      change E (clamp s) = E s
+      rw [eClamp s ⟨hs.1, hs.2.trans ht.2⟩]
+    dsimp only [Q]
+    rw [eq]
+    linarith only [H, hn]
+  have estimate := dissipative_energy_le hT Q (fun _ => 0) (fun _ => 0) ha le_rfl le_rfl
+    cQ.continuousOn continuousOn_const continuousOn_const (fun _ _ => le_rfl) (fun _ _ => le_rfl)
+    (fun t ht => by
+      have d := intervalIntegral.integral_hasDerivAt_right (cV.intervalIntegrable 0 t)
+        cV.aestronglyMeasurable.stronglyMeasurableAtFilter cV.continuousAt
+      have der : HasDerivAt Q (a * V t) t := (d.const_mul a).const_add (L*N)
+      refine ⟨a * V t, der, ?_⟩
+      simp only [mul_zero, add_zero]
+      have h := Ioo_subset_Icc_self ht
+      exact mul_le_mul_of_nonneg_left (by simpa only [V, Function.comp_apply, eClamp t h] using hQ t h) ha)
+  have hSup (t : ℝ) (ht : t ∈ Icc 0 T) : E t ≤ S * N := by
+    have H : Q t ≤ Real.exp (a*t) * (L*N) := by simpa [Q] using estimate t ht
+    calc
+      _ ≤ Q t := hQ t ht
+      _ ≤ Real.exp (a*t) * (L*N) := H
+      _ ≤ Real.exp (a*T) * (L*N) := mul_le_mul_of_nonneg_right
+        (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left ht.2 ha)) (mul_nonneg hL hN)
+      _ = S*N := by dsimp only [S,a]; ring
+  refine ⟨fun t ht => (hE t ht).trans ?_, ?_⟩
+  · rw [mul_assoc]
+    exact mul_le_mul_of_nonneg_left (hSup t ht) hP.le
+  · have H := hI T (right_mem_Icc.mpr hT)
+    have hET : 0 ≤ E T := nonneg_of_mul_nonneg_right
+      ((sq_nonneg _).trans (hE T (right_mem_Icc.mpr hT))) hP
+    have hbound : (∫ t in (0 : ℝ)..T, E t) ≤ T * (S*N) := by
+      have h := integral_mono_on hT iE (continuous_const.intervalIntegrable _ _) hSup
+      simpa only [intervalIntegral.integral_const, sub_zero, smul_eq_mul] using h
+    have bound := mul_le_mul_of_nonneg_left hbound ha
+    apply (le_div_iff₀ hg).mpr
+    have eq : a * (T * (S*N)) + L*N = L * (1 + T*P*S) * N := by dsimp only [a]; ring
+    rw [← eq]
+    linarith only [H, hET, bound]
+
 end DufetelleMath.Analysis

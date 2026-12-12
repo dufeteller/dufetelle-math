@@ -999,9 +999,23 @@ fois le test de la dérivée faible. Lorsque le poids a une dérivée
 temporelle bornée en norme uniforme, la contribution du poids converge
 par domination. Ces deux limites donnent l’identité intégrée exacte sur
 les sous-intervalles intérieurs du graphe, avec la trace continue et la
-dérivée faible en temps. Le raccord de cette hypothèse au poids physique
-du manuscrit, le passage aux extrémités, puis l’application de `L` et
-`S` et l’assemblage marginal restent à formaliser.
+dérivée faible en temps. Sur le tore unité, la [dérivée du poids physique](../DufetelleMath/MathematicalFinance/TangentAppendixClosedWeightTime.lean)
+se déduit de la dérivée ponctuelle de `π` lorsqu’elle est continue
+conjointement en temps et en espace. Si `π ≥ π₀ > 0` et
+`|∂ₜπ| ≤ Dπ`, le poids prolongé a une dérivée en norme uniforme
+bornée par `Dπ/π₀²`. Aucune dérivée spatiale de `∂ₜπ` n’intervient.
+Le [raccord abstrait aux extrémités](../Foundations/Analysis/TimeEnergyDifferenceQuotients.lean)
+utilise la continuité de la trace d’énergie et l’intégrabilité du
+taux. Sur le [graphe parabolique fermé](../DufetelleMath/MathematicalFinance/TangentAppendixClosedGraphPath.lean),
+le prolongement à la droite entière conserve la trace intermédiaire
+et la relation de primitive sur l’intervalle physique. Le taux testé
+est intégrable et l’identité d’énergie vaut jusqu’aux deux
+extrémités, avec énergie initiale nulle. Les
+[bornes intégrées](../Foundations/Analysis/DissipativeEnergyBudget.lean)
+donnent `L` et `S` lorsque ce taux satisfait presque partout le
+bilan de l’annexe A et que l’état est comparé à son énergie. Leur
+application à l’opérateur physique fermé et l’assemblage marginal
+restent à formaliser.
 
 Pour la référence homogène, l’[identité d’énergie par mode](../Foundations/Analysis/ForcedFourierModalEstimates.lean)
 est valable pour les sources de carré intégrable. La partie imaginaire

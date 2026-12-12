@@ -22,6 +22,23 @@ index also covers structural and technical declarations.
 
 ## Analysis
 
+### Explicit dissipative bounds for an energy given by a time primitive
+
+`dfm.analysis.dissipative-energy-integral-budget` · Level B · Certified
+
+**Hypotheses.** The energy is a continuous zero-trace primitive of an integrable rate, with square-integrable gradient and source terms. Supply the almost-everywhere energy budget and a comparison of the squared state with the weighted energy.
+
+**Conclusion.** The Appendix A constants L and S bound the squared state uniformly and the squared gradient integral over the full interval.
+
+**Formal proof.** Absorb the mixed terms pointwise and integrate. Apply the dissipative estimate to an absolutely continuous majorant built from the continuous energy and the total squared source.
+
+**Scope.** In a parabolic application the primitive and the almost-everywhere rate inequality are obtained from the operator and its time graph.
+
+Lean declaration `DufetelleMath.Analysis.dissipative_energy_bounds_of_integral_budget`
+after `import Foundations.Analysis.DissipativeEnergyBudget`. [Lean source](../Foundations/Analysis/DissipativeEnergyBudget.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Finite discrete Gronwall inequality
 
 `dfm.analysis.discrete-gronwall` · Level B · Certified
@@ -644,6 +661,40 @@ Lean declaration `DufetelleMath.MathematicalFinance.classical_relative_entropy_u
 after `import LSV.Periodic.Entropy.ClassicalUniqueness`. [Lean source](../LSV/Periodic/Entropy/ClassicalUniqueness.lean)
 
 [Related Lean applications](../AI/Domains/PDE.md)
+
+### Supremum-norm time derivative of the physical inverse-density weight
+
+`dfm.pde.periodic-lsv-appendix-inverse-weight-time-derivative` · Level A · Certified
+
+**Hypotheses.** Use a continuous physical primitive path on the unit torus with conditional density bounded below by the positive constant pi0. Supply the jointly continuous pointwise time derivative on the spatial cell and a uniform bound D on it.
+
+**Conclusion.** The clamped inverse-density weight has a continuous supremum-norm time derivative on the interior with norm at most D divided by pi0 squared.
+
+**Formal proof.** Differentiate the reciprocal pointwise and use the Bochner primitive on the compact cell to identify the derivative in the supremum norm. Clamping preserves the norm of the resulting multiplier.
+
+**Scope.** The result provides the weight derivative used in the time energy identity. It assumes continuity of the pointwise time derivative on the cell.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_tangentAppendixClosedWeight_timeDerivative_of_conditionalDensity`
+after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedWeightTime`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixClosedWeightTime.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Weighted energy primitive on the full closed higher parabolic graph interval
+
+`dfm.pde.periodic-lsv-appendix-closed-graph-energy-primitive` · Level A · Certified
+
+**Hypotheses.** Use a trajectory in the zero-trace higher periodic parabolic graph, a continuous physical primitive path, and a continuous bounded supremum-norm time derivative of the inverse-density weight on the interior.
+
+**Conclusion.** The energy of the continuous intermediate Sobolev trace is zero initially and equals the primitive of the integrable tested rate at every time of the closed physical interval.
+
+**Formal proof.** Use whole-line Bochner representatives preserving the primitive and trace. The tested weak derivative is integrable by the bounded source form and Hölder. The interior identity extends to the endpoints by continuity.
+
+**Scope.** The identity precedes the comparison of the tested rate with the differential budget for the physical parabolic source and the reconstruction of the scalar marginal.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tangentAppendixClosedEnergy_eq_integral_on_graph`
+after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedGraphPath`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixClosedGraphPath.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
 
 ### Coercivity of calibrated flux on marginal-preserving directions
 

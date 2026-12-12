@@ -288,4 +288,41 @@ theorem timePrimitive_backward_sub_ae [CompleteSpace F] (J : E →L[ℝ] F)
 
 end Pairing
 
+/-- An interior integral identity for a continuous energy extends to the
+entire interval when its rate is integrable. -/
+theorem eq_integral_of_eq_increment_interior {T : ℝ} (hT : 0 ≤ T)
+    (E r : ℝ → ℝ) (cE : ContinuousOn E (Icc 0 T)) (ir : IntervalIntegrable r volume 0 T)
+    (he : ∀ a b, 0 < a → a ≤ b → b < T → E b - E a = ∫ t in a..b, r t)
+    (t : ℝ) (ht : t ∈ Icc 0 T) : E t - E 0 = ∫ x in 0..t, r x := by
+  obtain rfl | hTpos := hT.eq_or_lt
+  · have h : t = 0 := le_antisymm ht.2 ht.1
+    simp [h]
+  let P (x : ℝ) := ∫ t in 0..x, r t
+  let G (x : ℝ) := E x - P x
+  have cP : ContinuousOn P (Icc 0 T) := by
+    simpa only [uIcc_of_le hT] using continuousOn_primitive_interval' ir left_mem_uIcc
+  have cG : ContinuousOn G (Icc 0 T) := cE.sub cP
+  have iR (x : ℝ) (hx : x ∈ Icc 0 T) : IntervalIntegrable r volume 0 x :=
+    ir.mono_set (by simpa only [uIcc_of_le hx.1, uIcc_of_le hT] using Icc_subset_Icc_right hx.2)
+  have hc : T / 2 ∈ Ioo (0 : ℝ) T := ⟨by linarith, by linarith⟩
+  have eqInt (a b : ℝ) (ha : a ∈ Icc 0 T) (hb : b ∈ Icc 0 T) :
+      P b - P a = ∫ x in a..b, r x := integral_interval_sub_left (iR b hb) (iR a ha)
+  have hG : EqOn G (fun _ => G (T/2)) (Ioo 0 T) := by
+    intro x hx
+    by_cases h : x ≤ T/2
+    · have h₁ := he x (T/2) hx.1 h hc.2
+      have h₂ := eqInt x (T/2) (Ioo_subset_Icc_self hx) (Ioo_subset_Icc_self hc)
+      change E x - P x = E (T/2) - P (T/2)
+      linarith only [h₁, h₂]
+    · have h₁ := he (T/2) x hc.1 (le_of_not_ge h) hx.2
+      have h₂ := eqInt (T/2) x (Ioo_subset_Icc_self hc) (Ioo_subset_Icc_self hx)
+      change E x - P x = E (T/2) - P (T/2)
+      linarith only [h₁, h₂]
+  have hAll := hG.of_subset_closure cG continuousOn_const Ioo_subset_Icc_self
+    (by rw [closure_Ioo hTpos.ne])
+  have eq := (hAll ht).trans (hAll (left_mem_Icc.mpr hT)).symm
+  change E t - P t = E 0 - P 0 at eq
+  have h0 : P 0 = 0 := intervalIntegral.integral_same
+  linarith only [eq,h0]
+
 end DufetelleMath.Analysis

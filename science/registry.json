@@ -1573,6 +1573,74 @@
           "dfm.pde.periodic-lsv-appendix-closed-energy-rate"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-appendix-inverse-weight-time-derivative",
+        "title": "Supremum-norm time derivative of the physical inverse-density weight",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.exists_tangentAppendixClosedWeight_timeDerivative_of_conditionalDensity",
+        "import_module": "DufetelleMath.MathematicalFinance.TangentAppendixClosedWeightTime",
+        "keywords": [
+          "inverse conditional density",
+          "supremum norm",
+          "time derivative"
+        ],
+        "status": "certified",
+        "hypotheses": "Use a continuous physical primitive path on the unit torus with conditional density bounded below by the positive constant pi0. Supply the jointly continuous pointwise time derivative on the spatial cell and a uniform bound D on it.",
+        "conclusion": "The clamped inverse-density weight has a continuous supremum-norm time derivative on the interior with norm at most D divided by pi0 squared.",
+        "proof": "Differentiate the reciprocal pointwise and use the Bochner primitive on the compact cell to identify the derivative in the supremum norm. Clamping preserves the norm of the resulting multiplier.",
+        "limits": "The result provides the weight derivative used in the time energy identity. It assumes continuity of the pointwise time derivative on the cell.",
+        "related": [
+          "dfm.pde.periodic-lsv-appendix-closed-interior-energy-identity"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.analysis.dissipative-energy-integral-budget",
+        "title": "Explicit dissipative bounds for an energy given by a time primitive",
+        "domain": "analysis",
+        "tier": "B",
+        "name": "DufetelleMath.Analysis.dissipative_energy_bounds_of_integral_budget",
+        "import_module": "Foundations.Analysis.DissipativeEnergyBudget",
+        "keywords": [
+          "almost everywhere energy inequality",
+          "dissipation",
+          "zero trace"
+        ],
+        "status": "certified",
+        "hypotheses": "The energy is a continuous zero-trace primitive of an integrable rate, with square-integrable gradient and source terms. Supply the almost-everywhere energy budget and a comparison of the squared state with the weighted energy.",
+        "conclusion": "The Appendix A constants L and S bound the squared state uniformly and the squared gradient integral over the full interval.",
+        "proof": "Absorb the mixed terms pointwise and integrate. Apply the dissipative estimate to an absolutely continuous majorant built from the continuous energy and the total squared source.",
+        "limits": "In a parabolic application the primitive and the almost-everywhere rate inequality are obtained from the operator and its time graph.",
+        "related": [
+          "dfm.pde.periodic-lsv-appendix-closed-energy-rate"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-appendix-closed-graph-energy-primitive",
+        "title": "Weighted energy primitive on the full closed higher parabolic graph interval",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.tangentAppendixClosedEnergy_eq_integral_on_graph",
+        "import_module": "DufetelleMath.MathematicalFinance.TangentAppendixClosedGraphPath",
+        "keywords": [
+          "weak time derivative",
+          "zero initial trace",
+          "weighted Sobolev energy"
+        ],
+        "status": "certified",
+        "hypotheses": "Use a trajectory in the zero-trace higher periodic parabolic graph, a continuous physical primitive path, and a continuous bounded supremum-norm time derivative of the inverse-density weight on the interior.",
+        "conclusion": "The energy of the continuous intermediate Sobolev trace is zero initially and equals the primitive of the integrable tested rate at every time of the closed physical interval.",
+        "proof": "Use whole-line Bochner representatives preserving the primitive and trace. The tested weak derivative is integrable by the bounded source form and Hölder. The interior identity extends to the endpoints by continuity.",
+        "limits": "The identity precedes the comparison of the tested rate with the differential budget for the physical parabolic source and the reconstruction of the scalar marginal.",
+        "related": [
+          "dfm.pde.periodic-lsv-appendix-closed-interior-energy-identity",
+          "dfm.pde.periodic-lsv-appendix-inverse-weight-time-derivative",
+          "dfm.analysis.dissipative-energy-integral-budget"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [
