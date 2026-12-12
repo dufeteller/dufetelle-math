@@ -915,8 +915,12 @@ portent sur des dérivées d’ordre total strictement inférieur à celui
 du commutateur. Le [reste du courant en facteur](../DufetelleMath/MathematicalFinance/TangentPhysicalFluxRemainders.lean)
 combine le commutateur de `η²/2` sur `∂ᵧu` et la dérivée mixte du
 terme de dérive `((η²)ᵧ/2 − b) u`. Lean vérifie la décomposition exacte
-et la borne de `L²` par les jets des deux multiplicateurs. Il reste à
-borner le courant en prix pour former `R_k` et à assembler le
+et la borne de `L²` par les jets des deux multiplicateurs. Le reste du
+courant en prix comprend trois commutateurs sur les dérivées premières
+et trois termes d’ordre inférieur agissant sur le champ. Lean borne la
+somme des six termes par les jets des coefficients locaux et des noyaux
+de fibre. Il reste à convertir les deux bornes dans la norme de Sobolev,
+à sommer tous les multi-indices pour former `R_k` et à assembler le
 coefficient `K` du bilan.
 
 Pour la référence homogène, l’[identité d’énergie par mode](../Foundations/Analysis/ForcedFourierModalEstimates.lean)

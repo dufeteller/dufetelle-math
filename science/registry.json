@@ -1277,6 +1277,29 @@
         "dfm.pde.periodic-lsv-principal-flux-bound"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.pde.periodic-lsv-price-current-remainder-bound",
+      "title": "Explicit mixed remainder bound for the periodic LSV price current",
+      "domain": "partial-differential-equations",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.lpNorm_tangentPriceCurrent_remainder_le",
+      "import_module": "DufetelleMath.MathematicalFinance.TangentPhysicalFluxRemainders",
+      "keywords": [
+        "price current",
+        "mixed derivatives",
+        "coefficient jets"
+      ],
+      "status": "certified",
+      "hypotheses": "Use the physical price current on the unit torus and a smooth periodic input. Supply uniform bounds on the mixed derivatives of its coefficient fields through the prescribed orders.",
+      "conclusion": "The L2 norm of the differentiated price current minus the principal current applied to the differentiated input is bounded by the sum of six explicit local and separated-kernel budgets.",
+      "proof": "Expand the physical current into three leading terms and three lower-order terms. Apply the local and fibre mixed commutator bounds to the leading terms and the differentiated multiplier and fibre bounds to the remaining terms.",
+      "limits": "The bound concerns a single multiindex. It uses L2 norms of the indicated input derivatives.",
+      "related": [
+        "dfm.pde.periodic-lsv-mixed-fibre-commutator-bound",
+        "dfm.pde.periodic-lsv-principal-flux-bound"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

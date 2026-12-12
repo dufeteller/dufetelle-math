@@ -322,6 +322,23 @@ after `import DufetelleMath.MathematicalFinance.TangentMixedFluxCommutators`. [L
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Explicit mixed remainder bound for the periodic LSV price current
+
+`dfm.pde.periodic-lsv-price-current-remainder-bound` · Level A · Certified
+
+**Hypotheses.** Use the physical price current on the unit torus and a smooth periodic input. Supply uniform bounds on the mixed derivatives of its coefficient fields through the prescribed orders.
+
+**Conclusion.** The L2 norm of the differentiated price current minus the principal current applied to the differentiated input is bounded by the sum of six explicit local and separated-kernel budgets.
+
+**Formal proof.** Expand the physical current into three leading terms and three lower-order terms. Apply the local and fibre mixed commutator bounds to the leading terms and the differentiated multiplier and fibre bounds to the remaining terms.
+
+**Scope.** The bound concerns a single multiindex. It uses L2 norms of the indicated input derivatives.
+
+Lean declaration `DufetelleMath.MathematicalFinance.lpNorm_tangentPriceCurrent_remainder_le`
+after `import DufetelleMath.MathematicalFinance.TangentPhysicalFluxRemainders`. [Lean source](../DufetelleMath/MathematicalFinance/TangentPhysicalFluxRemainders.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Explicit operator-norm bound for the homogeneous periodic graph inverse
 
 `dfm.pde.periodic-homogeneous-inverse-graph-bound` · Level A · Certified
