@@ -1687,6 +1687,74 @@
           "dfm.pde.periodic-lsv-appendix-closed-zero-marginal-bound"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-appendix-scalar-closed-flux-remainder",
+        "title": "Closed scalar price flux remainder at higher Sobolev order",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.abs_tangentAppendixClosedScalarFluxTest_sub_principal_le",
+        "import_module": "DufetelleMath.MathematicalFinance.TangentAppendixScalarFlux",
+        "keywords": [
+          "scalar price current",
+          "Leibniz formula",
+          "closed Sobolev graph"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the unit periodic higher Sobolev graph and uniform jet bounds on half the local variance and on half the sum of that variance and its price derivative.",
+        "conclusion": "The difference between the full scalar flux test and the principal test is bounded by the coefficient-only Leibniz budget times the quadratic state and gradient norms.",
+        "proof": "Expand each derivative of the scalar current. Only the leading derivative of the state contributes to the principal test. Bound the other terms in L2, sum the gradient pairings and use continuity and density on the closed graph.",
+        "limits": "The bound supplies the flux error term in the scalar energy inequality. The principal coercivity uses the condition that the state is a lifted price marginal.",
+        "related": [
+          "dfm.pde.periodic-lsv-appendix-closed-zero-marginal-bound"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-appendix-scalar-marginal-bound",
+        "title": "Explicit higher parabolic bound for the lifted scalar price component",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.tangentAppendixClosedScalarGraph_strong_bound",
+        "import_module": "DufetelleMath.MathematicalFinance.TangentAppendixScalarBound",
+        "keywords": [
+          "lifted price marginal",
+          "scalar energy budget",
+          "strong graph norm"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the lifted scalar equation on the zero-trace time graph with uniform positive local variance and uniform spatial jet bounds for the scalar current and generator.",
+        "conclusion": "The sum of the three higher graph norms is bounded by the scalar source norm times the explicit Appendix A constant obtained from the unweighted rate budget.",
+        "proof": "Combine the principal horizontal coercivity, the scalar Leibniz remainder and the weak source estimate. Integrate the exact unweighted energy primitive and use the explicit variance multiplier bound for the weak time derivative.",
+        "limits": "The full two-component estimate combines this scalar bound with the weighted estimate on the zero-marginal component.",
+        "related": [
+          "dfm.pde.periodic-lsv-appendix-scalar-closed-flux-remainder",
+          "dfm.pde.periodic-lsv-appendix-inverse-marginal-reconstruction"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-appendix-inverse-renormalized-bound",
+        "title": "Reconstructed inverse bound in the Section 5 renormalized norm",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.tangentAppendixClosedGraph_inverse_renormalized_bound_of_marginal",
+        "import_module": "DufetelleMath.MathematicalFinance.TangentAppendixScalarBound",
+        "keywords": [
+          "renormalized Sobolev norm",
+          "inverse estimate",
+          "marginal reconstruction"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the invertible higher operator on the unit torus with operator norm bounded by K, a scalar estimate with constant B_a and a zero-marginal estimate with constant B_u.",
+        "conclusion": "The Section 5 norm of the inverse applied to a source is bounded by the source norm times 4 times 2 to the power s+2, multiplied by B_a + B_u (1 + K B_a).",
+        "proof": "The higher trajectory and its continuous trace define an element of the Section 5 time algebra. Its scaling factor is at least one, so scaling the whole graph sum also bounds the separately added time derivative.",
+        "limits": "The result uses the common scaling factor of the unit-periodic Sobolev time algebra in DufetelleMath.",
+        "related": [
+          "dfm.pde.periodic-lsv-appendix-scalar-marginal-bound",
+          "dfm.pde.periodic-lsv-appendix-inverse-marginal-reconstruction"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [

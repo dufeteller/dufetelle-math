@@ -1029,7 +1029,22 @@ appartient au graphe à marginale nulle. Sous les deux estimations de
 constantes `Bₐ` et `Bᵤ`, la reconstruction de l’inverse donne la
 borne `Bₐ + Bᵤ(1+‖L‖ Bₐ)` dans la norme somme. Les mêmes jets
 donnent [le majorant `1+K_L` pour la norme du générateur parabolique](../DufetelleMath/MathematicalFinance/TangentHigherPhysicalBudgets.lean).
-Le calcul de `Bₐ` à tout ordre reste ouvert.
+Dans l’[équation scalaire](../DufetelleMath/MathematicalFinance/TangentAppendixScalarEnergy.lean),
+le poids vaut un et la dérivée de facteur du marginal relevé est
+nulle. La [coercivité du courant principal et son reste de Leibniz](../DufetelleMath/MathematicalFinance/TangentAppendixScalarFlux.lean)
+donnent `g₀ = a₀/2` et `K = Rₖ + 2 cₖ` pour `a ≥ a₀ > 0`.
+L’identité d’énergie primitive permet d’intégrer ce bilan jusqu’aux
+extrémités. La [constante scalaire explicite](../DufetelleMath/MathematicalFinance/TangentAppendixScalarBound.lean)
+utilise `L = 4(K+K²/g₀+1)`, `S = L exp(L T)`,
+`Cᵤ = TS + L(1+TS)/g₀` et `Kₗ = 2^(s+2) Bᵥ`, où `Bᵥ`
+borne les jets de la variance locale. On obtient
+`Bₐ = 1 + (1+Kₗ) √Cᵤ + √S` dans la norme somme. Cette borne
+s’applique à la marginale du chemin physique et à sa source projetée.
+Pour le passage à la norme de la section 5, Lean construit l’élément
+de `Zˢ` à partir de la valeur forte et de sa trace. Le facteur
+`4 · 2^(s+2)` multiplie la norme somme de ces deux composantes.
+Il majore aussi, lorsqu’on l’applique à toute la norme somme, la norme
+renormalisée complétée par la dérivée temporelle.
 
 Pour la référence homogène, l’[identité d’énergie par mode](../Foundations/Analysis/ForcedFourierModalEstimates.lean)
 est valable pour les sources de carré intégrable. La partie imaginaire

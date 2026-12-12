@@ -271,6 +271,23 @@ after `import DufetelleMath.MathematicalFinance.TangentHigherConditionalEndpoint
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Closed scalar price flux remainder at higher Sobolev order
+
+`dfm.pde.periodic-lsv-appendix-scalar-closed-flux-remainder` · Level A · Certified
+
+**Hypotheses.** Use the unit periodic higher Sobolev graph and uniform jet bounds on half the local variance and on half the sum of that variance and its price derivative.
+
+**Conclusion.** The difference between the full scalar flux test and the principal test is bounded by the coefficient-only Leibniz budget times the quadratic state and gradient norms.
+
+**Formal proof.** Expand each derivative of the scalar current. Only the leading derivative of the state contributes to the principal test. Bound the other terms in L2, sum the gradient pairings and use continuity and density on the closed graph.
+
+**Scope.** The bound supplies the flux error term in the scalar energy inequality. The principal coercivity uses the condition that the state is a lifted price marginal.
+
+Lean declaration `DufetelleMath.MathematicalFinance.abs_tangentAppendixClosedScalarFluxTest_sub_principal_le`
+after `import DufetelleMath.MathematicalFinance.TangentAppendixScalarFlux`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixScalarFlux.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Energy-class criteria for periodic calibrated entropy admissibility
 
 `dfm.pde.energy-class-entropy` · Level A · Certified
@@ -387,6 +404,23 @@ after `import DufetelleMath.MathematicalFinance.TangentPhysicalFluxRemainders`. 
 
 Lean declaration `DufetelleMath.MathematicalFinance.tangentAppendix_graph_bounds_of_energy`
 after `import DufetelleMath.MathematicalFinance.TangentAppendixGraphComparison`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixGraphComparison.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Explicit higher parabolic bound for the lifted scalar price component
+
+`dfm.pde.periodic-lsv-appendix-scalar-marginal-bound` · Level A · Certified
+
+**Hypotheses.** Use the lifted scalar equation on the zero-trace time graph with uniform positive local variance and uniform spatial jet bounds for the scalar current and generator.
+
+**Conclusion.** The sum of the three higher graph norms is bounded by the scalar source norm times the explicit Appendix A constant obtained from the unweighted rate budget.
+
+**Formal proof.** Combine the principal horizontal coercivity, the scalar Leibniz remainder and the weak source estimate. Integrate the exact unweighted energy primitive and use the explicit variance multiplier bound for the weak time derivative.
+
+**Scope.** The full two-component estimate combines this scalar bound with the weighted estimate on the zero-marginal component.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tangentAppendixClosedScalarGraph_strong_bound`
+after `import DufetelleMath.MathematicalFinance.TangentAppendixScalarBound`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixScalarBound.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
@@ -659,6 +693,23 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixPrincipal`. [Lean
 
 Lean declaration `DufetelleMath.MathematicalFinance.tangentAppendixClosedEnergy_sub_eq_increment`
 after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedIncrements`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixClosedIncrements.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Reconstructed inverse bound in the Section 5 renormalized norm
+
+`dfm.pde.periodic-lsv-appendix-inverse-renormalized-bound` · Level A · Certified
+
+**Hypotheses.** Use the invertible higher operator on the unit torus with operator norm bounded by K, a scalar estimate with constant B_a and a zero-marginal estimate with constant B_u.
+
+**Conclusion.** The Section 5 norm of the inverse applied to a source is bounded by the source norm times 4 times 2 to the power s+2, multiplied by B_a + B_u (1 + K B_a).
+
+**Formal proof.** The higher trajectory and its continuous trace define an element of the Section 5 time algebra. Its scaling factor is at least one, so scaling the whole graph sum also bounds the separately added time derivative.
+
+**Scope.** The result uses the common scaling factor of the unit-periodic Sobolev time algebra in DufetelleMath.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tangentAppendixClosedGraph_inverse_renormalized_bound_of_marginal`
+after `import DufetelleMath.MathematicalFinance.TangentAppendixScalarBound`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixScalarBound.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

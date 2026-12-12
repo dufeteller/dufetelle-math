@@ -83,7 +83,9 @@ def mixedFluxLeibnizRemainder (m n : ℕ) (A U : ℕ → ℕ → ℝ) : ℝ :=
   (∑ i ∈ Finset.range m, term 0 (i + 1)) +
     ∑ j ∈ Finset.range n, ∑ i ∈ Finset.range (m + 1), term (j + 1) i
 
-private theorem lpNorm_mixedPartial_mul_le (a u : ℝ × ℝ → ℝ)
+/-- The order-`(m,n)` product estimate adds the leading term to the
+nonzero coefficient indices of the mixed Leibniz rule. -/
+theorem lpNorm_mixedPartial_mul_le (a u : ℝ × ℝ → ℝ)
     (sa : ContDiff ℝ ∞ a) (su : ContDiff ℝ ∞ u) (m n : ℕ) (A : ℕ → ℕ → ℝ)
     (ha : ∀ i ≤ m, ∀ j ≤ n, ∀ z ∈ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1,
       |mixedPartial (i,j) a z| ≤ A i j) :
