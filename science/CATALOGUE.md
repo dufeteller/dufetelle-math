@@ -56,6 +56,23 @@ This result was already indexed in release 1.0.0.
 Lean declaration `DufetelleMath.Analysis.mixed_sobolev_primitive_closure`
 after `import Foundations.Analysis.MixedSobolevPrimitiveClosure`. [Lean source](../Foundations/Analysis/MixedSobolevPrimitiveClosure.lean)
 
+### Tame multiplication in the periodic Sobolev graph
+
+`dfm.analysis.periodic-sobolev-tame-product` · Level B · Certified
+
+**Hypotheses.** Both factors belong to the unit-periodic Sobolev graph of order r+1 with r at least four. Lower norms use spatial restriction to order r.
+
+**Conclusion.** The product belongs to the same graph. Its norm is bounded by 4 times 2 to the power r+1 times the sum of the two products of a lower norm and a higher norm.
+
+**Formal proof.** Bound the smaller derivative in each Leibniz term by the continuous order-two embedding. Sum the binomial coefficients and extend the multiplication from the dense smooth core.
+
+**Scope.** The numerical constant is stated in the maximum norm of the derivative tuple.
+
+Lean declaration `DufetelleMath.MathematicalFinance.norm_periodicUnitSobolevProduct_le`
+after `import DufetelleMath.MathematicalFinance.PeriodicUnitSobolevProduct`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicUnitSobolevProduct.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 
 ## Measure theory
 
@@ -202,6 +219,23 @@ after `import LSV.StrongExistence.CIRFactorIto`. [Lean source](../LSV/StrongExis
 
 
 ## Partial differential equations
+
+### Bounded periodic LSV tangent inverse at the physical reference
+
+`dfm.pde.periodic-lsv-tangent-inverse` · Level A · Certified
+
+**Hypotheses.** The positive unit-periodic reference has jointly continuous primitive spatial jets through order s+2, strictly interior correlation bounded uniformly, and a conditional density bounded below with bounded time derivative.
+
+**Conclusion.** The physical zero-trace tangent operator is a bounded isomorphism from the higher parabolic graph to Bochner L² in spatial order s.
+
+**Formal proof.** Normalize each reference fibre by its price marginal. This preserves the tangent currents and gives a path with a constant reference marginal. Uniform energy and commutator bounds extend the constant diffusion inverse by continuation.
+
+**Scope.** The endpoint estimate concerns the linearized periodic equation. Explicit numerical bounds in the norms of Appendix A require additional coefficient estimates.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_interpolatedTangentHigherPhysicalOperator_endpoint_inverse_bound`
+after `import DufetelleMath.MathematicalFinance.TangentHigherConditionalEndpoint`. [Lean source](../DufetelleMath/MathematicalFinance/TangentHigherConditionalEndpoint.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
 
 ### Energy-class criteria for periodic calibrated entropy admissibility
 

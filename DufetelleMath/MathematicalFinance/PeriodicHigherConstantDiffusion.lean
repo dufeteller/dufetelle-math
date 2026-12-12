@@ -1,6 +1,7 @@
 import DufetelleMath.MathematicalFinance.TangentFourierSobolev
 import DufetelleMath.MathematicalFinance.PeriodicSobolevFourierTests
 import Foundations.Analysis.DampedFourierDiffusion
+import Foundations.Analysis.ForcedFourierModalEstimates
 import Foundations.Analysis.TimeEnergyShift
 
 /-! Higher-order constant periodic diffusion with drift. -/
@@ -244,6 +245,89 @@ theorem exists_periodicHigherDiffusionOperator_preimage {Lx Ly T : ℝ}
     rw [shift]
     exact exists_periodicHigherDampedDiffusionOperator_preimage hx hy hT s κ β hκ
   exact Analysis.timeEnergyOperator_surjective_of_shifted (T := T) J (-(D + J)) shifted F
+
+private theorem norm_unit_frequency (n : ℤ) (hn : n ≠ 0) : 1 ≤ |(n : ℝ)| := by
+  rcases lt_or_gt_of_ne hn with hn' | hn'
+  · have hb : (n : ℝ) ≤ -1 := by exact_mod_cast (show n ≤ -1 by omega)
+    rw [abs_of_nonpos (hb.trans (by norm_num))]
+    linarith
+  · have hb : 1 ≤ (n : ℝ) := by exact_mod_cast (show 1 ≤ n by omega)
+    simpa only [abs_of_nonneg (zero_le_one.trans hb)] using hb
+
+/-- At each nonzero Fourier frequency of the unit homogeneous reference,
+the differentiated mode, the spatial graph coordinate, and the final
+trace have bounds uniform in that frequency. -/
+theorem homogeneousTangentMode_weighted_estimates (i : Fin 2 → ℤ) (hi : i ≠ 0)
+    (f : ℝ → ℂ) {T : ℝ} (hT : 0 ≤ T) (hf : IntervalIntegrable f volume 0 T)
+    (hf₂ : IntervalIntegrable (fun s => ‖f s‖ ^ 2) volume 0 T) :
+    let c := rectangleDerivativeMultiplier 1 (i 0)
+    let d := rectangleDerivativeMultiplier 1 (i 1)
+    let rate := (1 / 2 : ℂ) * (c ^ 2 + d ^ 2) + (1 / 2 : ℂ) * c
+    let u := Analysis.forcedFourierMode rate f
+    let w := 1 + ‖c‖ ^ 2 + ‖d‖ ^ 2
+    let ω₀ := 2 * Real.pi
+    let B := 2 + 2 / ω₀ ^ 2
+    let F := ∫ s in 0..T, ‖f s‖ ^ 2
+    w ^ 2 * (∫ s in 0..T, ‖u s‖ ^ 2) ≤ B ^ 2 * F ∧
+      w * ‖u T‖ ^ 2 ≤ B * F ∧
+      (∫ s in 0..T, ‖rate * u s + f s‖ ^ 2) ≤ (1 + ω₀⁻¹ ^ 2) * F := by
+  intro c d rate u w ω₀ B F
+  let x := ω₀ * (i 0 : ℝ)
+  let y := ω₀ * (i 1 : ℝ)
+  let Q := x ^ 2 + y ^ 2
+  have hω₀ : 0 < ω₀ := by dsimp only [ω₀]; positivity
+  have hω₀Q : ω₀ ^ 2 ≤ Q := by
+    have hz : i 0 ≠ 0 ∨ i 1 ≠ 0 := by
+      by_contra! h
+      apply hi
+      funext k
+      fin_cases k
+      · exact h.1
+      · exact h.2
+    have hsingle (n : ℤ) (hn : n ≠ 0) : ω₀ ^ 2 ≤ (ω₀ * (n : ℝ)) ^ 2 := by
+      have h := pow_le_pow_left₀ (by norm_num) (norm_unit_frequency n hn) 2
+      rw [one_pow, sq_abs] at h
+      rw [mul_pow ω₀]
+      exact le_mul_of_one_le_right (sq_nonneg ω₀) h
+    rcases hz with h | h
+    · exact (hsingle (i 0) h).trans (le_add_of_nonneg_right (sq_nonneg y))
+    · exact (hsingle (i 1) h).trans (le_add_of_nonneg_left (sq_nonneg x))
+  have hQ : 0 < Q := (pow_pos hω₀ 2).trans_le hω₀Q
+  have ec : c = (x : ℂ) * Complex.I := by simp only [c, x, ω₀, rectangleDerivativeMultiplier, div_one]
+  have ed : d = (y : ℂ) * Complex.I := by simp only [d, y, ω₀, rectangleDerivativeMultiplier, div_one]
+  have hrate : rate = (-(Q / 2) : ℝ) + ((x / 2 : ℝ) : ℂ) * Complex.I := by
+    dsimp only [rate,Q]
+    rw [ec,ed, mul_pow, mul_pow, Complex.I_sq]
+    push_cast
+    ring
+  have hre : -rate.re = Q / 2 := by rw [hrate]; simp [Complex.mul_re]
+  have him : rate.im = x / 2 := by rw [hrate]; simp [Complex.mul_im]
+  have hw : w = 1 + Q := by
+    dsimp only [w,Q]
+    rw [ec,ed,norm_mul,norm_mul,Complex.norm_I,mul_one,mul_one,Complex.norm_real,Complex.norm_real,
+      Real.norm_eq_abs, Real.norm_eq_abs, sq_abs,sq_abs]
+    ring
+  have hw0 : 0 ≤ w := by rw [hw]; positivity
+  have ha : rate.re < 0 := neg_pos.mp (by rw [hre]; exact half_pos hQ)
+  have hskew : |rate.im| ≤ ω₀⁻¹ * (-rate.re) := by
+    rw [him, hre, abs_div, show |(2 : ℝ)| = 2 by norm_num]
+    have eq : ω₀⁻¹ * (Q / 2) = Q / (2 * ω₀) := by field_simp [hω₀.ne']
+    rw [eq]
+    have hxy : ω₀ * |x| ≤ Q := by nlinarith only [sq_nonneg (ω₀ - |x|), sq_abs x, hω₀Q, sq_nonneg y]
+    apply (le_div_iff₀ (mul_pos (by norm_num : (0 : ℝ) < 2) hω₀)).mpr
+    nlinarith only [hxy]
+  have hB : w / (-rate.re) ≤ B := by
+    rw [hw,hre]
+    have eq : (1 + Q) / (Q / 2) = 2 + 2 / Q := by field_simp; ring
+    rw [eq]
+    change 2 + 2 / Q ≤ 2 + 2 / ω₀ ^ 2
+    exact add_le_add_right (div_le_div_of_nonneg_left (show (0 : ℝ) ≤ 2 by norm_num)
+      (pow_pos hω₀ 2) hω₀Q) 2
+  have f0 : 0 ≤ F := intervalIntegral.integral_nonneg hT fun _ _ => sq_nonneg _
+  obtain ⟨hg,ht,hd⟩ := Analysis.forcedFourierMode_weighted_estimates rate f hT ha hw0 hskew hf hf₂
+  exact ⟨hg.trans (mul_le_mul_of_nonneg_right
+    (pow_le_pow_left₀ (div_nonneg hw0 (neg_nonneg.mpr ha.le)) hB 2) f0),
+    ht.trans (mul_le_mul_of_nonneg_right hB f0), hd⟩
 
 
 end

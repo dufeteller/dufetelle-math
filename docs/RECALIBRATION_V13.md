@@ -463,6 +463,10 @@ démontre que toute paire de modèles ayant les mêmes marginales
 donne le même prix et que le diamètre du contrôle vaut exactement
 zéro. L’audit de 341 déclarations retrouve les mêmes axiomes.
 
+Le rejeu Linux du contrôle séparable du 2 février 2022 à 09 h 39 a
+validé les témoins, leur égalité de marginales et le diamètre nul.
+[Contrôle séparable](../Examples/ArchivedSPXSignalDiameters/Control/February0939.lean).
+
 ## Demande d’un put intercalaire au §58
 
 Avant la réponse, le [programme de différence](../Examples/ArchivedSPXAcquisition/Common.lean)
@@ -879,8 +883,12 @@ est valable pour les sources de carré intégrable. La partie imaginaire
 du taux disparaît du bilan de l’amplitude. Les trois normes d’un mode
 amorti sont contrôlées par son taux réel, le rapport entre les deux
 parties du taux et le poids spatial fourni. Le mode zéro a les bornes
-`T` en norme de Bochner et `√T` en norme uniforme. La sommation dans
-les normes de Fourier avec la constante numérique du manuscrit reste ouverte.
+`T` en norme de Bochner et `√T` en norme uniforme. Pour chaque mode
+non nul du tore unité, les [bornes physiques](../DufetelleMath/MathematicalFinance/PeriodicHigherConstantDiffusion.lean)
+emploient le poids spectral `1 + |ζ|²`. Avec `ω₀ = 2π`, le facteur
+`2 + 2/ω₀²` borne le rapport poids-dissipation et `1/ω₀` borne le
+rapport dérive-dissipation. La sommation dans les normes de Fourier
+du manuscrit reste ouverte.
 
 ### Représentant continu et produit spatial du §5
 
@@ -890,6 +898,17 @@ quatre pour le graphe à norme maximale. Sur les champs lisses,
 l’estimation vient de quatre intégrales, portant sur la valeur, les
 deux dérivées premières et la dérivée mixte. L’extension concorde
 presque partout avec la coordonnée de valeur du graphe Sobolev.
+
+La [multiplication Sobolev bornée](../DufetelleMath/MathematicalFinance/PeriodicUnitSobolevProduct.lean)
+prolonge le produit ponctuel à partir des champs lisses. À l’ordre
+`r+1`, avec `r ≥ 4`, le membre droit de l’estimation du §5 a pour
+constante `4 · 2^(r+1)` dans les normes maximales des graphes.
+La formule de Leibniz sépare les facteurs par ordre. Dans chaque
+terme, l’un des deux facteurs possède les deux dérivées supplémentaires
+nécessaires à la borne uniforme à l’ordre inférieur. Le produit
+commute avec la restriction des graphes et donne la même estimation
+pour les champs de Bochner de carré intégrable lorsque leurs
+restrictions sont bornées en temps.
 
 ## Chemin des sections 53 à 58
 
