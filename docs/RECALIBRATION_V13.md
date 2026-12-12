@@ -958,9 +958,13 @@ les normes quadratiques sont continues et coïncident avec les normes
 lisses. L’énergie multiplie chaque coordonnée de dérivée par le poids
 physique, ce qui prolonge exactement l’énergie lisse et la comparaison
 `A² ≤ P E`. L’approximation par les jets lisses de marginale nulle
-passe par la projection complémentaire à tout ordre. Le prolongement
-du bilan différentiel quantitatif au graphe parabolique et l’assemblage
-avec la partie marginale restent à formaliser.
+passe par la projection complémentaire à tout ordre. La
+[coercivité principale fermée](../DufetelleMath/MathematicalFinance/TangentAppendixClosedPrincipal.lean)
+utilise le courant borné sur les paires de dérivées de chaque
+coordonnée. Elle prolonge exactement la coercivité lisse avec le même
+`g₀` sur le noyau de la projection. Le prolongement du bilan
+parabolique quantitatif complet et l’assemblage avec la partie
+marginale restent à formaliser.
 
 Pour la référence homogène, l’[identité d’énergie par mode](../Foundations/Analysis/ForcedFourierModalEstimates.lean)
 est valable pour les sources de carré intégrable. La partie imaginaire

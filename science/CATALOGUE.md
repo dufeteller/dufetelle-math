@@ -407,6 +407,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicHomogeneousGraphBound`. 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Explicit principal coercivity on the closed zero-marginal Sobolev graph
+
+`dfm.pde.periodic-lsv-appendix-closed-principal-coercivity` · Level A · Certified
+
+**Hypotheses.** Use the unit-periodic higher Sobolev graph, a zero-marginal state and the physical fibre coefficient bounds of Appendix A.
+
+**Conclusion.** The same explicit coefficient g0 controls the closed quadratic gradient norm by the closed weighted principal pairing and the lower-order mixed term.
+
+**Formal proof.** The bounded principal flux acts on each pair of L2 derivative coordinates and agrees with the physical smooth flux. Both sides are continuous. Subtract the fibre average from smooth approximants and use the smooth coercivity on the resulting dense zero-marginal core.
+
+**Scope.** The result is a spatial coercivity estimate. The full parabolic balance also contains the differentiated current remainders and source tests.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tangent_appendix_closed_principal_coercivity`
+after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedPrincipal`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixClosedPrincipal.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Explicit principal flux norm for periodic LSV
 
 `dfm.pde.periodic-lsv-principal-flux-bound` · Level A · Certified

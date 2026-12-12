@@ -1438,6 +1438,29 @@
           "dfm.pde.periodic-lsv-appendix-weighted-energy-budget"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-appendix-closed-principal-coercivity",
+        "title": "Explicit principal coercivity on the closed zero-marginal Sobolev graph",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.tangent_appendix_closed_principal_coercivity",
+        "import_module": "DufetelleMath.MathematicalFinance.TangentAppendixClosedPrincipal",
+        "keywords": [
+          "principal current",
+          "closed Sobolev graph",
+          "zero marginal"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the unit-periodic higher Sobolev graph, a zero-marginal state and the physical fibre coefficient bounds of Appendix A.",
+        "conclusion": "The same explicit coefficient g0 controls the closed quadratic gradient norm by the closed weighted principal pairing and the lower-order mixed term.",
+        "proof": "The bounded principal flux acts on each pair of L2 derivative coordinates and agrees with the physical smooth flux. Both sides are continuous. Subtract the fibre average from smooth approximants and use the smooth coercivity on the resulting dense zero-marginal core.",
+        "limits": "The result is a spatial coercivity estimate. The full parabolic balance also contains the differentiated current remainders and source tests.",
+        "related": [
+          "dfm.pde.periodic-lsv-appendix-principal-coercivity",
+          "dfm.pde.periodic-lsv-appendix-closed-physical-energy"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [
