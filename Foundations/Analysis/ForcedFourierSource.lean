@@ -1,4 +1,5 @@
 import Foundations.Analysis.ForcedFourierSuperposition
+import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 
 /-! Weighted modal bounds for square-integrable fields and continuity of
 modal primitives under a summable time-integrated bound. -/
@@ -195,5 +196,23 @@ theorem exists_continuous_modal_primitive {ι H : Type*} [Countable ι]
   rw [b.repr_apply_apply, b.repr_apply_apply, inner_zero_right, eU 0 ⟨le_rfl, hT⟩ i]
   exact intervalIntegral.integral_same
 
+/-- Parseval in squared Bochner norm, as a nonnegative spectral sum. -/
+theorem tsum_ofReal_integral_modal_norm_sq {ι E : Type*} [Countable ι]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] (b : HilbertBasis ι ℂ E)
+    {μ : Measure ℝ} (f : ℝ → E) (hf : MemLp f 2 μ) :
+    ∑' i, ENNReal.ofReal (∫ t, ‖⟪b i,f t⟫_ℂ‖ ^ 2 ∂μ) = ENNReal.ofReal (∫ t, ‖f t‖ ^ 2 ∂μ) := by
+  have h := hasSum_integral_modal_norm_sq b f hf
+  have hn (i : ι) : 0 ≤ ∫ t, ‖⟪b i,f t⟫_ℂ‖ ^ 2 ∂μ := MeasureTheory.integral_nonneg (fun _ => sq_nonneg _)
+  rw [← ENNReal.ofReal_tsum_of_nonneg hn h.summable, h.tsum_eq]
+
+/-- The order-two Bochner norm squared is the integral of the squared norm. -/
+theorem integral_sq_norm_lp {A E : Type*} [MeasurableSpace A] [NormedAddCommGroup E]
+    {μ : Measure A} (f : Lp E 2 μ) : (∫ t, ‖f t‖ ^ 2 ∂μ) = ‖f‖ ^ 2 := by
+  rw [Lp.norm_def]
+  change (∫ t, ‖f t‖ ^ 2 ∂μ) = (lpNorm f 2 μ) ^ 2
+  rw [lpNorm_eq_integral_norm_rpow_toReal (by norm_num) (by norm_num) (Lp.aestronglyMeasurable f)]
+  simp only [ENNReal.toReal_ofNat, Real.rpow_two]
+  rw [← one_div (2 : ℝ), ← Real.sqrt_eq_rpow]
+  exact (Real.sq_sqrt (MeasureTheory.integral_nonneg (μ := μ) (fun t => sq_nonneg ‖f t‖))).symm
 
 end DufetelleMath.Analysis

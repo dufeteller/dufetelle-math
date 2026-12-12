@@ -288,6 +288,23 @@ after `import LSV.Periodic.Entropy.FourierAdmissibility`. [Lean source](../LSV/P
 
 [Related Lean applications](../AI/Domains/PDE.md)
 
+### Explicit Fourier Sobolev bound for the homogeneous periodic tangent inverse
+
+`dfm.pde.periodic-homogeneous-inverse-spectral-bound` · Level A · Certified
+
+**Hypotheses.** Use the unit-periodic homogeneous LSV reference on a nonnegative time interval and a higher periodic parabolic graph trajectory with zero initial trace. The norm rescaling factor KZ is nonnegative.
+
+**Conclusion.** The spatial Bochner norm, uniform intermediate trace norm and time-derivative norm are bounded in their Fourier Sobolev sum by the source norm times KZ times (C plus square root of C) plus square root of (1 plus the inverse square of 2 pi), where C is the maximum of the time horizon and 2 plus 2 divided by (2 pi) squared.
+
+**Formal proof.** Test both graph coordinates against Fourier characters. Volterra uniqueness identifies the coefficients with the forced modal equations. Sum the exact modal energy budgets with Sobolev weights, including the zero mode. A Parseval comparison proves the source spectral sum is finite.
+
+**Scope.** The constant is stated in Fourier Sobolev norms for the homogeneous unit torus.
+
+Lean declaration `DufetelleMath.MathematicalFinance.periodicHigherHomogeneousDiffusion_spectral_sum_norm_bound`
+after `import DufetelleMath.MathematicalFinance.PeriodicHomogeneousInverseBound`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicHomogeneousInverseBound.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Nonlinear uniqueness for regular periodic calibrated densities
 
 `dfm.pde.regular-common-marginal-uniqueness` · Level A · Certified

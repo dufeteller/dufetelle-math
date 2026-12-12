@@ -894,9 +894,16 @@ propres. L’[identification de Duhamel sur le graphe fort](../DufetelleMath/Mat
 vaut pour toute trajectoire de diffusion périodique à coefficients
 constants. La valeur de Bochner et sa dérivée temporelle coïncident
 presque partout avec les coefficients modaux. Sur le tore unité, la trace
-continue coïncide à chaque instant, y compris aux extrémités. Le passage
-des budgets spectraux à une borne explicite de la norme de l’inverse reste
-à établir.
+continue coïncide à chaque instant, y compris aux extrémités.
+La [borne pour l’inverse homogène](../DufetelleMath/MathematicalFinance/PeriodicHomogeneousInverseBound.lean)
+utilise les normes de Fourier de poids `(1 + |ζ|²)^s`. Le carré de la
+norme de la source est fini par Parseval et il est majoré par
+`3^(s+1)` fois le carré de sa norme de Bochner dans le graphe à norme
+maximale. Après extraction des racines et prise du supremum de la trace,
+la constante de la norme somme vaut
+`KZ · (C + √C) + √(1 + ω₀⁻²)` avec `C = max(T, 2 + 2/ω₀²)`.
+La conversion de cette borne vers la norme maximale utilisée par les
+interfaces de l’inverse demeure ouverte.
 
 ### Représentant continu et produit spatial du §5
 
