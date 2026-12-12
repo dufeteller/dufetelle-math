@@ -7,6 +7,7 @@ import Foundations.Analysis.LpBoundedMultiplier
 import Foundations.Analysis.ForcedFourierMode
 import Foundations.Analysis.ForcedFourierModalEstimates
 import Foundations.Analysis.ForcedFourierSpectralEstimates
+import Foundations.Analysis.ForcedFourierUniqueness
 import Foundations.Analysis.ForcedFourierSuperposition
 import Foundations.Analysis.ForcedFourierSource
 import Foundations.Analysis.ForcedFourierEvolutionL2

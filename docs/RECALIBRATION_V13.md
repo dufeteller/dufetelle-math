@@ -890,8 +890,13 @@ emploient le poids spectral `1 + |ζ|²`. Avec `ω₀ = 2π`, le facteur
 rapport dérive-dissipation. La [sommation des budgets spectraux](../Foundations/Analysis/ForcedFourierSpectralEstimates.lean)
 contrôle les trois sommes pondérées pour les solutions modales. Elle
 couvre la trace à tout instant et traite le mode zéro avec ses constantes
-propres. L’identification de ces sommes avec la norme de l’inverse sur
-le graphe physique reste à établir.
+propres. L’[identification de Duhamel sur le graphe fort](../DufetelleMath/MathematicalFinance/PeriodicHigherFourierModes.lean)
+vaut pour toute trajectoire de diffusion périodique à coefficients
+constants. La valeur de Bochner et sa dérivée temporelle coïncident
+presque partout avec les coefficients modaux. Sur le tore unité, la trace
+continue coïncide à chaque instant, y compris aux extrémités. Le passage
+des budgets spectraux à une borne explicite de la norme de l’inverse reste
+à établir.
 
 ### Représentant continu et produit spatial du §5
 
