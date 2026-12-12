@@ -244,5 +244,92 @@ theorem continuous_periodicHigherSobolevWeight {P : Type*} [TopologicalSpace P]
       K * ‖a q - a p‖ < K * (ε / K) := mul_lt_mul_of_pos_left hq hK
       _ = ε := by rw [mul_div_cancel₀ _ hK.ne'])
 
+local notation "Smooth" => smoothPeriodicFunctions Lx Ly
+
+private def prodSmooth (g u : Smooth) : Smooth :=
+  ⟨fun z => g.val z * u.val z, g.prop.1.mul u.prop.1, g.prop.2.mul u.prop.2⟩
+
+private def dxSmooth (g : Smooth) : Smooth :=
+  ⟨partialX g.val, smooth_partialX _ g.prop.1, periodicXY_partialX _ _ _ g.prop.1 g.prop.2⟩
+
+private def dySmooth (g : Smooth) : Smooth :=
+  ⟨partialY g.val, smooth_partialY _ g.prop.1, periodicXY_partialY _ _ _ g.prop.1 g.prop.2⟩
+
+set_option maxHeartbeats 1300000 in
+private theorem weight_derivative_commutator
+    (D : periodicSobolevHn Lx Ly (s + 1) →L[ℝ] periodicSobolevHn Lx Ly s) (d : Smooth → Smooth)
+    (hd : ∀ u, D (smoothPeriodicHigherSobolevLinearMap Lx Ly (s + 1) u) =
+      smoothPeriodicHigherSobolevLinearMap Lx Ly s (d u))
+    (prod_rule : ∀ g u, d (prodSmooth g u) = prodSmooth g (d u) + prodSmooth (d g) u)
+    (a : PeriodicDerivativeIndex (s + 1) → Weight) (a₀ a₁ : PeriodicDerivativeIndex s → Weight)
+    (g : Smooth)
+    (ha : ∀ α, (a α : ℝ × ℝ → ℝ) =ᵐ[ν] mixedPartial (α.val.1.val,α.val.2.val) g.val)
+    (h₀ : ∀ α, (a₀ α : ℝ × ℝ → ℝ) =ᵐ[ν] mixedPartial (α.val.1.val,α.val.2.val) g.val)
+    (h₁ : ∀ α, (a₁ α : ℝ × ℝ → ℝ) =ᵐ[ν] mixedPartial (α.val.1.val,α.val.2.val) (d g).val) :
+    D.comp (periodicHigherSobolevWeight a g ha) =
+      (periodicHigherSobolevWeight a₀ g h₀).comp D +
+        (periodicHigherSobolevWeight a₁ (d g) h₁).comp (periodicSobolevHnRestrict Lx Ly (Nat.le_succ s)) := by
+  let M := periodicHigherSobolevWeight a g ha
+  let M₀ := periodicHigherSobolevWeight a₀ g h₀
+  let M₁ := periodicHigherSobolevWeight a₁ (d g) h₁
+  let R := periodicSobolevHnRestrict Lx Ly (Nat.le_succ s)
+  let A := D.comp M
+  let B := M₀.comp D + M₁.comp R
+  apply ContinuousLinearMap.ext
+  intro v
+  change A v = B v
+  refine (denseRange_smoothPeriodicHigherSobolevLinearMap Lx Ly (s + 1)).induction_on v
+    (isClosed_eq A.continuous B.continuous) fun u => ?_
+  let j := smoothPeriodicHigherSobolevLinearMap Lx Ly (s + 1)
+  let k := smoothPeriodicHigherSobolevLinearMap Lx Ly s
+  change D (M (j u)) = M₀ (D (j u)) + M₁ (R (j u))
+  rw [show M (j u) = j (prodSmooth g u) from periodicHigherSobolevWeight_on_smooth a g u ha,
+    hd, hd, periodicSobolevHnRestrict_on_smooth, prod_rule, map_add]
+  rw [show M₀ (k (d u)) = k (prodSmooth g (d u)) from periodicHigherSobolevWeight_on_smooth a₀ g (d u) h₀,
+    show M₁ (k u) = k (prodSmooth (d g) u) from periodicHigherSobolevWeight_on_smooth a₁ (d g) u h₁]
+
+/-- The price commutator of a smooth coefficient multiplier is multiplication
+by the price derivative of the coefficient at the lower order. -/
+theorem periodicHigherSobolevWeight_dx_commutator
+    (a : PeriodicDerivativeIndex (s + 1) → Weight) (a₀ a₁ : PeriodicDerivativeIndex s → Weight)
+    (g : Smooth)
+    (ha : ∀ α, (a α : ℝ × ℝ → ℝ) =ᵐ[ν] mixedPartial (α.val.1.val,α.val.2.val) g.val)
+    (h₀ : ∀ α, (a₀ α : ℝ × ℝ → ℝ) =ᵐ[ν] mixedPartial (α.val.1.val,α.val.2.val) g.val)
+    (h₁ : ∀ α, (a₁ α : ℝ × ℝ → ℝ) =ᵐ[ν] mixedPartial (α.val.1.val,α.val.2.val) (partialX g.val)) :
+    let gx : Smooth := ⟨partialX g.val, smooth_partialX _ g.prop.1,
+      periodicXY_partialX _ Lx Ly g.prop.1 g.prop.2⟩
+    (periodicSobolevHnDx Lx Ly s).comp (periodicHigherSobolevWeight a g ha) =
+      (periodicHigherSobolevWeight a₀ g h₀).comp (periodicSobolevHnDx Lx Ly s) +
+        (periodicHigherSobolevWeight a₁ gx h₁).comp (periodicSobolevHnRestrict Lx Ly (Nat.le_succ s)) := by
+  apply weight_derivative_commutator (periodicSobolevHnDx Lx Ly s) dxSmooth (periodicSobolevHnDx_on_smooth Lx Ly s)
+  intro f u
+  apply Subtype.ext
+  funext z
+  have h := (smooth_slice_derivative_x f.val f.prop.1 z.1 z.2).mul
+    (smooth_slice_derivative_x u.val u.prop.1 z.1 z.2)
+  exact (smooth_slice_derivative_x _ (f.prop.1.mul u.prop.1) z.1 z.2).unique h |>.trans (add_comm _ _)
+
+/-- The factor commutator of a smooth coefficient multiplier is multiplication
+by the factor derivative of the coefficient at the lower order. -/
+theorem periodicHigherSobolevWeight_dy_commutator
+    (a : PeriodicDerivativeIndex (s + 1) → Weight) (a₀ a₁ : PeriodicDerivativeIndex s → Weight)
+    (g : Smooth)
+    (ha : ∀ α, (a α : ℝ × ℝ → ℝ) =ᵐ[ν] mixedPartial (α.val.1.val,α.val.2.val) g.val)
+    (h₀ : ∀ α, (a₀ α : ℝ × ℝ → ℝ) =ᵐ[ν] mixedPartial (α.val.1.val,α.val.2.val) g.val)
+    (h₁ : ∀ α, (a₁ α : ℝ × ℝ → ℝ) =ᵐ[ν] mixedPartial (α.val.1.val,α.val.2.val) (partialY g.val)) :
+    let gy : Smooth := ⟨partialY g.val, smooth_partialY _ g.prop.1,
+      periodicXY_partialY _ Lx Ly g.prop.1 g.prop.2⟩
+    (periodicSobolevHnDy Lx Ly s).comp (periodicHigherSobolevWeight a g ha) =
+      (periodicHigherSobolevWeight a₀ g h₀).comp (periodicSobolevHnDy Lx Ly s) +
+        (periodicHigherSobolevWeight a₁ gy h₁).comp (periodicSobolevHnRestrict Lx Ly (Nat.le_succ s)) := by
+  apply weight_derivative_commutator (periodicSobolevHnDy Lx Ly s) dySmooth (periodicSobolevHnDy_on_smooth Lx Ly s)
+  intro f u
+  apply Subtype.ext
+  funext z
+  have h := (smooth_slice_derivative_y f.val f.prop.1 z.1 z.2).mul
+    (smooth_slice_derivative_y u.val u.prop.1 z.1 z.2)
+  exact (smooth_slice_derivative_y _ (f.prop.1.mul u.prop.1) z.1 z.2).unique h |>.trans (add_comm _ _)
+
+
 end
 end DufetelleMath.MathematicalFinance

@@ -720,9 +720,13 @@ La [multiplication sur `H^s`](../DufetelleMath/MathematicalFinance/PeriodicHighe
 est construite par la formule de Leibniz mixte. La différence de deux
 multiplicateurs est bornée en norme d’opérateur par `2^s` fois la norme
 uniforme maximale des différences de leurs dérivées jusqu’à l’ordre `s`.
+Pour chacune des deux directions, le commutateur sur le graphe fermé
+est exactement la multiplication par la dérivée du coefficient,
+appliquée à la restriction de l’entrée à l’ordre inférieur.
 La [projection de fibre sur `H^s`](../DufetelleMath/MathematicalFinance/PeriodicHigherFibreProjection.lean)
 est contractive. Elle commute avec la restriction et la dérivée de prix,
-et son image a une dérivée de facteur nulle. Elle préserve le graphe
+et son image a une dérivée de facteur nulle. La moyenne de la dérivée
+de facteur est aussi nulle. La projection préserve le graphe
 parabolique à trace nulle. Les perturbations lisses de marginale nulle
 sont denses dans son noyau spatial. L’[opérateur tangent fort](../DufetelleMath/MathematicalFinance/TangentHigherSobolevCurrents.lean)
 combine ces deux constructions pour réaliser la divergence négative des

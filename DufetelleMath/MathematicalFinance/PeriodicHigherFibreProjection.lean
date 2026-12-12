@@ -177,6 +177,33 @@ theorem periodicHigherFibreProjection_dy_eq_zero (s : ℕ) :
   change α.val.2.val + 1 ≠ 0
   exact Nat.succ_ne_zero _
 
+/-- The factor derivative has zero fibre average on the full higher graph,
+by periodic integration on the smooth core and closure. -/
+theorem periodicHigherFibreProjection_comp_dy_eq_zero (s : ℕ) :
+    (periodicHigherFibreProjection s).comp (periodicSobolevHnDy 1 1 s) = 0 := by
+  let P := periodicHigherFibreProjection s
+  let D := periodicSobolevHnDy 1 1 s
+  let F := P.comp D
+  apply ContinuousLinearMap.ext
+  intro u
+  change F u = 0
+  refine (denseRange_smoothPeriodicHigherSobolevLinearMap 1 1 (s + 1)).induction_on u
+    (isClosed_eq F.continuous continuous_const) fun v => ?_
+  let w : smoothPeriodicFunctions 1 1 :=
+    ⟨partialY v.val, smooth_partialY _ v.prop.1, periodicXY_partialY _ _ _ v.prop.1 v.prop.2⟩
+  have hz : periodicSmoothFibreAverage w = 0 := by
+    apply Subtype.ext
+    funext z
+    change marginal 1 (partialY v.val) z.1 = 0
+    exact congrFun (marginal_partialY_zero 1 zero_le_one v.val (v.prop.1.of_le (by simp)) v.prop.2.2) z.1
+  change P (D (smoothPeriodicHigherSobolevLinearMap 1 1 (s + 1) v)) = 0
+  rw [show D (smoothPeriodicHigherSobolevLinearMap 1 1 (s + 1) v) =
+    smoothPeriodicHigherSobolevLinearMap 1 1 s w from periodicSobolevHnDy_on_smooth 1 1 s v]
+  rw [show P (smoothPeriodicHigherSobolevLinearMap 1 1 s w) =
+    smoothPeriodicHigherSobolevLinearMap 1 1 s (periodicSmoothFibreAverage w) from
+    periodicHigherFibreProjection_on_smooth s w, hz, map_zero]
+
+
 /-- Every element of the higher Sobolev kernel can be approximated in its
 full graph norm by smooth perturbations of identically zero marginal. -/
 theorem mem_closure_smoothPeriodicHigherSobolev_zero_fibre (s : ℕ)
