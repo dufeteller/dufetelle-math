@@ -97,6 +97,64 @@ theorem tangent_torus_current_regularity (d : TorusLSVData) (u : ℝ × ℝ → 
   · exact ((periodicXY_partialY A _ _ sA pA).map (· / 2)).map₂
       ((periodic_liftY _ _ _ d.per_b).mul pu) (· - ·)
 
+/-- The factor average of the price current closes on the scalar marginal.
+The mixed flux drops out by periodicity in the factor coordinate. -/
+theorem tangentPriceCurrent_marginal (d : TorusLSVData) (u : ℝ × ℝ → ℝ)
+    (su : ContDiff ℝ ∞ u) (pu : PeriodicXY u d.Lx d.Ly) :
+    let W := fun x => d.a x * marginal d.Ly u x
+    marginal d.Ly (tangentPriceCurrent d u) = fun x => (deriv W x + W x) / 2 := by
+  intro W
+  let k := tangentMomentKernel d.Ly d.p d.V
+  let C := tangentMixedMultiplier d
+  let T := tangentDiagonalProfile d.Ly d.aw d.p k u
+  let S := tangentCrossedProfile d.Ly C d.p k u
+  have hk : ContDiff ℝ ∞ k := (tangent_torus_current_regularity d u su pu).1.1
+  have pk : PeriodicXY k d.Lx d.Ly := (tangent_torus_current_regularity d u su pu).1.2
+  have cC : ContDiff ℝ ∞ C :=
+    (d.srho.mul (d.smooth_aw.sqrt fun z => (d.aw_pos z).ne')).mul (d.seta.comp contDiff_snd)
+  have pC : PeriodicXY C d.Lx d.Ly :=
+    (d.per_rho.mul (d.per_aw.map Real.sqrt)).mul (periodic_liftY _ _ _ d.per_eta)
+  have cℓ := smooth_marginal d.Ly _ (hk.mul su)
+  have pℓ : PeriodicXY (liftX (tangentMomentDirection d.Ly k u)) d.Lx d.Ly :=
+    periodic_liftX _ _ _ (periodic_marginal _ _ _ (pk.mul pu).1)
+  have cT : ContDiff ℝ ∞ T :=
+    (d.smooth_aw.mul su).sub ((d.smooth_aw.mul d.sp).mul (cℓ.comp contDiff_fst))
+  have cS : ContDiff ℝ ∞ S :=
+    (cC.mul su).sub (((cC.mul d.sp).div_const 2).mul (cℓ.comp contDiff_fst))
+  have pS : PeriodicXY S d.Lx d.Ly :=
+    (pC.mul pu).map₂ (((pC.mul d.per_p).map (· / 2)).mul pℓ) (· - ·)
+  have ce (x : ℝ) : Continuous (fun y : ℝ => (x,y)) := continuous_const.prodMk continuous_id
+  have pf (x : ℝ) : IntegrableOn (fun y => d.V (x,y) * d.p (x,y)) (Icc 0 d.Ly) :=
+    ((d.sV.mul d.sp).continuous.comp (ce x)).integrableOn_Icc
+  have uf (x : ℝ) : IntegrableOn (fun y => d.V (x,y) * u (x,y)) (Icc 0 d.Ly) :=
+    ((d.sV.mul su).continuous.comp (ce x)).integrableOn_Icc
+  have ui (x : ℝ) : IntegrableOn (fun y => u (x,y)) (Icc 0 d.Ly) :=
+    (su.continuous.comp (ce x)).integrableOn_Icc
+  have he : T = tangentPriceFlux d.Ly d.p d.V u d.a := by
+    funext z
+    rw [tangentPriceFlux_eq_momentDirection _ _ _ _ _ _ _ (ui _) (uf _) (d.q_pos _).ne' (d.r_pos _).ne']
+    change d.aw z * u z - d.aw z * d.p z * tangentMomentDirection d.Ly k u z.1 =
+      d.aw z * (u z - d.p z * tangentMomentDirection d.Ly k u z.1)
+    ring
+  have hT : marginal d.Ly T = W := by
+    rw [he]
+    exact tangentPriceFlux_marginal _ _ _ _ _ pf uf (fun x => (d.q_pos x).ne') (fun x => (d.r_pos x).ne')
+  have hd (x : ℝ) : marginal d.Ly (partialX T) x = deriv W x := by
+    rw [← hT]
+    exact (marginal_derivative _ _ cT x).deriv.symm
+  have hS := marginal_partialY_zero d.Ly d.hLy.le S (cS.of_le (by simp)) pS.2
+  funext x
+  have iT : IntegrableOn (fun y => T (x,y)) (Icc 0 d.Ly) := (cT.continuous.comp (ce x)).integrableOn_Icc
+  have iTx : IntegrableOn (fun y => partialX T (x,y)) (Icc 0 d.Ly) :=
+    ((smooth_partialX _ cT).continuous.comp (ce x)).integrableOn_Icc
+  have iSy : IntegrableOn (fun y => partialY S (x,y)) (Icc 0 d.Ly) :=
+    ((smooth_partialY _ cS).continuous.comp (ce x)).integrableOn_Icc
+  change (∫ y in Icc 0 d.Ly, (partialX T (x,y) + T (x,y)) / 2 + partialY S (x,y)) = _
+  rw [integral_add ((iTx.fun_add iT).div_const 2) iSy, integral_div, integral_add iTx iT]
+  change (marginal d.Ly (partialX T) x + marginal d.Ly T x) / 2 + marginal d.Ly (partialY S) x = _
+  rw [hd, hT, hS]
+  exact add_zero _
+
 /-- A common bound for the coefficients of both currents. The inequalities
 are spatial on this slice and may be supplied uniformly along a time family. -/
 structure TangentCurrentCoefficientBound (d : TorusLSVData) (B : ℝ) : Prop where

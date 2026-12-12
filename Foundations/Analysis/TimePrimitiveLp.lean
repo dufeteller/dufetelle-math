@@ -1,11 +1,13 @@
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
+import Mathlib.MeasureTheory.Measure.OpenPos
 
 /-! Zero-trace indefinite integration of Bochner L² fields. -/
 
 open MeasureTheory Set intervalIntegral
-open scoped ENNReal
+open scoped ENNReal Topology
 
 namespace DufetelleMath.Analysis
 
@@ -94,6 +96,40 @@ theorem norm_timePrimitiveLp_le (a : ℝ) : ‖(timePrimitiveLp a : Lp E 2 μ �
   refine ContinuousLinearMap.opNorm_le_bound _ ENNReal.toReal_nonneg fun f => ?_
   exact norm_toLp_timePrimitive_le f a
 
+/-- The absolutely continuous primitive determines its derivative on a
+finite time interval. -/
+theorem timePrimitiveLp_eq_zero_imp_eq_zero [CompleteSpace E] {T : ℝ} (hT : 0 ≤ T) (w : Lp E 2 (volume.restrict (Ioc 0 T)))
+    (hzero : timePrimitiveLp 0 w = 0) : w = 0 := by
+  let μ := volume.restrict (Ioc 0 T)
+  let G (t : ℝ) : E := ∫ s in 0..t, w s
+  have iW : IntervalIntegrable (fun s => w s) volume 0 T :=
+    (intervalIntegrable_iff_integrableOn_Ioc_of_le hT).mpr ((Lp.memLp w).integrable (by norm_num))
+  have ez := timePrimitiveLp_coe 0 w
+  rw [hzero] at ez
+  have hG : G =ᵐ[μ] fun _ => 0 := by
+    filter_upwards [ez, Lp.coeFn_zero E 2 μ,
+      ae_restrict_mem (μ := volume) (s := Ioc (0 : ℝ) T) measurableSet_Ioc] with t ht h₀ htI
+    change (∫ s in 0..t, w s) = 0
+    rw [intervalIntegral.integral_of_le htI.1.le, ← Measure.restrict_restrict_of_subset (Ioc_subset_Ioc_right htI.2),
+      ← intervalIntegral.integral_of_le htI.1.le, ← ht, h₀]
+    rfl
+  have cG : ContinuousOn G (Icc 0 T) := by
+    rw [← uIcc_of_le hT]
+    exact intervalIntegral.continuousOn_primitive_interval ((intervalIntegrable_iff' (by finiteness)).mp iW)
+  have hG' : G =ᵐ[volume.restrict (Ioo 0 T)] fun _ => 0 := by rwa [restrict_Ioo_eq_restrict_Ioc]
+  have eG : EqOn G (fun _ => 0) (Ioo 0 T) :=
+    Measure.eqOn_Ioo_of_ae_eq volume hG' (cG.mono Ioo_subset_Icc_self) continuousOn_const
+  have hw : (fun t => w t) =ᵐ[volume.restrict (Ioo 0 T)] fun _ => 0 := by
+    filter_upwards [ae_restrict_mem (μ := volume) (s := Ioo (0 : ℝ) T) measurableSet_Ioo,
+      ae_restrict_of_ae (s := Ioo (0 : ℝ) T) iW.ae_hasDerivAt_integral] with t ht hd
+    have hNear : G =ᶠ[𝓝 t] fun _ => 0 := by
+      filter_upwards [isOpen_Ioo.mem_nhds ht] with s hs
+      exact eG hs
+    have hd' : HasDerivAt G (w t) t := hd (by rw [uIcc_of_le hT]; exact Ioo_subset_Icc_self ht) 0 left_mem_uIcc
+    exact hd'.unique ((hasDerivAt_const t (0 : E)).congr_of_eventuallyEq hNear)
+  have hw' : (fun t => w t) =ᵐ[μ] fun _ => 0 := by simpa only [restrict_Ioo_eq_restrict_Ioc] using hw
+  exact Lp.ext (hw'.trans (Lp.coeFn_zero E 2 μ).symm)
+
 /-- On the product of a Bochner L² value field and a Bochner L² derivative
 field, this kernel imposes the zero-trace primitive relation in the target
 space of the continuous inclusion. -/
@@ -124,5 +160,42 @@ theorem completeSpace_zeroTraceTimeGraph {H : Type*} [NormedAddCommGroup H] [Nor
     [CompleteSpace H] [CompleteSpace E] (J : H →L[ℝ] E) (a : ℝ) :
     CompleteSpace (zeroTraceTimeGraph (μ := μ) J a) :=
   (isClosed_zeroTraceTimeGraph J a).completeSpace_coe
+
+section GraphMap
+
+variable {H K F : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup K] [NormedSpace ℝ K]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+/-- Commuting maps on the value and derivative coordinates preserve the
+zero initial trace. -/
+noncomputable def zeroTraceTimeGraphMap [CompleteSpace E] [CompleteSpace F]
+    (J : H →L[ℝ] E) (J' : K →L[ℝ] F) (a : ℝ)
+    (P : H →L[ℝ] K) (Q : E →L[ℝ] F) (h : J'.comp P = Q.comp J) :
+    zeroTraceTimeGraph (μ := μ) J a →L[ℝ] zeroTraceTimeGraph (μ := μ) J' a := by
+  let R := ((P.compLpL 2 μ).comp (ContinuousLinearMap.fst ℝ (Lp H 2 μ) (Lp E 2 μ))).prod
+    ((Q.compLpL 2 μ).comp (ContinuousLinearMap.snd ℝ (Lp H 2 μ) (Lp E 2 μ)))
+  refine (R.comp (zeroTraceTimeGraph (μ := μ) J a).subtypeL).codRestrict _ (fun g => ?_)
+  change (P.compLpL 2 μ g.val.1, Q.compLpL 2 μ g.val.2) ∈ zeroTraceTimeGraph J' a
+  apply (mem_zeroTraceTimeGraph J' a _ _).mpr
+  have hg := (mem_zeroTraceTimeGraph J a g.val.1 g.val.2).mp g.prop
+  have hQ := Q.coeFn_compLpL g.val.2
+  filter_upwards [hg, P.coeFn_compLpL g.val.1] with t ht htP
+  rw [htP]
+  calc
+    J' (P (g.val.1 t)) = Q (J (g.val.1 t)) := DFunLike.congr_fun h _
+    _ = Q (∫ s in a..t, g.val.2 s ∂μ) := congrArg Q ht
+    _ = ∫ s in a..t, Q (g.val.2 s) ∂μ :=
+      (Q.intervalIntegral_comp_comm ((Lp.memLp g.val.2).integrable (by norm_num)).intervalIntegrable).symm
+    _ = ∫ s in a..t, (Q.compLpL 2 μ g.val.2 : Lp F 2 μ) s ∂μ :=
+      integral_congr_ae_restrict (ae_restrict_of_ae hQ.symm)
+
+/-- The map of zero-trace graphs acts on the two Bochner coordinates separately. -/
+theorem zeroTraceTimeGraphMap_coe [CompleteSpace E] [CompleteSpace F]
+    (J : H →L[ℝ] E) (J' : K →L[ℝ] F) (a : ℝ)
+    (P : H →L[ℝ] K) (Q : E →L[ℝ] F) (h : J'.comp P = Q.comp J)
+    (g : zeroTraceTimeGraph (μ := μ) J a) :
+    (zeroTraceTimeGraphMap J J' a P Q h g).val = (P.compLpL 2 μ g.val.1, Q.compLpL 2 μ g.val.2) := rfl
+
+end GraphMap
 
 end DufetelleMath.Analysis

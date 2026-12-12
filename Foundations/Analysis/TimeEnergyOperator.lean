@@ -139,6 +139,36 @@ theorem timeEnergyOperatorPath_coe (J : H →L[ℝ] V) (a : ℝ)
   have e : M u.val.1 =ᵐ[μ] fun t => A t (u.val.1 t) := lpOperatorFamily_coe _ _ _ _ _
   exact (Lp.coeFn_add _ _).trans (e.add (Filter.EventuallyEq.rfl))
 
+set_option maxHeartbeats 900000 in
+/-- An energy estimate for the spatial value field alone gives a lower
+bound on the full graph, since the equation gives its time derivative. -/
+theorem norm_timeEnergyGraph_le_of_value_bound (J : H →L[ℝ] V) (a : ℝ)
+    (A : BoundedContinuousFunction ℝ (H →L[ℝ] V)) (u : zeroTraceTimeGraph (μ := μ) J a) {C : ℝ}
+    (hu : ‖u.val.1‖ ≤ C * ‖timeEnergyOperatorPath J a A u‖) :
+    ‖u‖ ≤ max C (1 + ‖A‖ * C) * ‖timeEnergyOperatorPath J a A u‖ := by
+  let M : Lp H 2 μ →L[ℝ] Lp V 2 μ := lpOperatorFamily A A.continuous.aestronglyMeasurable ‖A‖₊
+    (ae_of_all _ A.norm_coe_le_norm)
+  let F := timeEnergyOperatorPath J a A u
+  have hM : ‖M‖ ≤ ‖A‖ := by
+    dsimp only [M, lpOperatorFamily]
+    exact LinearMap.mkContinuous_norm_le _ (norm_nonneg A) _
+  have hMu : ‖M u.val.1‖ ≤ ‖A‖ * ‖u.val.1‖ :=
+    (M.le_opNorm _).trans (mul_le_mul_of_nonneg_right hM (norm_nonneg _))
+  have hderivative : u.val.2 = F - M u.val.1 := by
+    change u.val.2 = M u.val.1 + u.val.2 - M u.val.1
+    abel
+  have hout : ‖u.val.2‖ ≤ (1 + ‖A‖ * C) * ‖F‖ := by
+    rw [hderivative]
+    calc
+      _ ≤ ‖F‖ + ‖M u.val.1‖ := norm_sub_le _ _
+      _ ≤ ‖F‖ + ‖A‖ * ‖u.val.1‖ := add_le_add_right hMu _
+      _ ≤ ‖F‖ + ‖A‖ * (C * ‖F‖) := add_le_add_right (mul_le_mul_of_nonneg_left hu (norm_nonneg A)) _
+      _ = _ := by rw [add_mul, one_mul, mul_assoc]
+  change max ‖u.val.1‖ ‖u.val.2‖ ≤ max C (1 + ‖A‖ * C) * ‖F‖
+  exact max_le
+    (hu.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _)))
+    (hout.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (norm_nonneg _)))
+
 /-- The method of continuity on a preconnected parameter space, with the
 constant form as the initial point of the path. -/
 theorem timeEnergyOperatorPath_isInvertible_of_uniform_bound {P : Type*}
@@ -157,5 +187,32 @@ theorem timeEnergyOperatorPath_isInvertible_of_uniform_bound {P : Type*}
     rw [hstart, timeEnergyOperatorPath_const]
     exact h₀
   exact isInvertible_of_uniform_bound B cB C hbound hB p
+
+/-- A projected parabolic operator uses only the projected input whenever
+the spatial forms and the time-derivative coordinate have that property. -/
+theorem timeEnergyOperatorPath_comp_graphProjection [CompleteSpace V]
+    (J : H →L[ℝ] V) (a : ℝ) (A : BoundedContinuousFunction ℝ (H →L[ℝ] V))
+    (P : H →L[ℝ] H) (Q : V →L[ℝ] V) (hJ : J.comp P = Q.comp J)
+    (hQ : ∀ w, Q (Q w) = Q w) (hA : ∀ t u, Q (A t (P u)) = Q (A t u)) :
+    (Q.compLpL 2 μ).comp (timeEnergyOperatorPath J a A) =
+      ((Q.compLpL 2 μ).comp (timeEnergyOperatorPath J a A)).comp
+        (zeroTraceTimeGraphMap J J a P Q hJ) := by
+  apply ContinuousLinearMap.ext
+  intro u
+  let R := zeroTraceTimeGraphMap (μ := μ) J J a P Q hJ
+  let B := timeEnergyOperatorPath (μ := μ) J a A
+  let q := Q.compLpL 2 μ
+  change q (B u) = q (B (R u))
+  apply Lp.ext
+  have pAE : (R u).val.1 =ᵐ[μ] fun t => P (u.val.1 t) := by
+    change P.compLpL 2 μ u.val.1 =ᵐ[μ] _
+    exact P.coeFn_compLpL _
+  have qAE : (R u).val.2 =ᵐ[μ] fun t => Q (u.val.2 t) := by
+    change Q.compLpL 2 μ u.val.2 =ᵐ[μ] _
+    exact Q.coeFn_compLpL _
+  filter_upwards [Q.coeFn_compLpL (B u), Q.coeFn_compLpL (B (R u)),
+    timeEnergyOperatorPath_coe J a A u, timeEnergyOperatorPath_coe J a A (R u), pAE, qAE] with t hl hr hbl hbr hp hq
+  change (Q.compLpL 2 μ (B u)) t = (Q.compLpL 2 μ (B (R u))) t
+  rw [hl, hr, hbl, hbr, hp, hq, map_add, map_add, hA, hQ]
 
 end DufetelleMath.Analysis

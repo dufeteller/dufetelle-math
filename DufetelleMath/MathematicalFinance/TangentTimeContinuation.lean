@@ -1,5 +1,6 @@
 import DufetelleMath.MathematicalFinance.TangentCoefficientOperators
 import DufetelleMath.MathematicalFinance.TangentCoefficientContinuity
+import DufetelleMath.MathematicalFinance.TangentMarginalWeakForm
 import Foundations.Analysis.TimeEnergyOperator
 
 /-! The physical tangent forms on the common zero-trace time-energy graph. -/
@@ -174,6 +175,42 @@ theorem tangentParabolicFamily_isInvertible_of_uniform_bound [PreconnectedSpace 
     inferInstance inferInstance B hB C hbound p₀ h₀ p
   exact inv
 
+/-- The factor-marginal weak equation of each form along a time path only
+uses the projected value. Clamping retains this property at the endpoints. -/
+theorem tangentSpatialTimePath_comp_fibreProjection (hT : 0 ≤ T)
+    (hx : ∀ a, (d a).Lx = 1) (hy : ∀ a, (d a).Ly = 1) (p : P) (t : ℝ) :
+    periodicSobolevFibreDualProjection.comp (tangentSpatialTimePath d hc hT p t) =
+      (periodicSobolevFibreDualProjection.comp (tangentSpatialTimePath d hc hT p t)).comp
+        periodicSobolevFibreProjection := by
+  let a := (p, Analysis.clampTimeInterval hT t)
+  let c := tangentCoefficientPath d hc a
+  change periodicSobolevFibreDualProjection.comp (tangentSpatialOperatorFromCoefficients c) =
+    (periodicSobolevFibreDualProjection.comp (tangentSpatialOperatorFromCoefficients c)).comp
+      periodicSobolevFibreProjection
+  exact tangentSpatialOperator_comp_fibreProjection c (d a) (hx a) (hy a)
+    (tangentCoefficientPath_eq_on_rectangle d hc a)
+
+set_option maxHeartbeats 1200000 in
+/-- The projected parabolic operator on the zero-trace graph uses only the
+projected value and derivative coordinates. -/
+theorem tangentParabolicFamily_comp_fibreProjection (hT : 0 ≤ T)
+    (hx : ∀ a, (d a).Lx = 1) (hy : ∀ a, (d a).Ly = 1) (p : P) :
+    (periodicLpFibreDualProjection T).comp (tangentParabolicFamily d hc hT p) =
+      ((periodicLpFibreDualProjection T).comp (tangentParabolicFamily d hc hT p)).comp
+        (periodicEnergyFibreProjection T) := by
+  let _ : CompleteSpace Dual := inferInstanceAs (CompleteSpace (Sobolev →L[ℝ] ℝ))
+  let A := tangentSpatialTimePath d hc hT p
+  let P₀ := periodicSobolevFibreProjection
+  let Q : Dual →L[ℝ] Dual := periodicSobolevFibreDualProjection
+  have hA (t : ℝ) (u : Sobolev) : Q (A t (P₀ u)) = Q (A t u) :=
+    (DFunLike.congr_fun (tangentSpatialTimePath_comp_fibreProjection d hc hT hx hy p t) u).symm
+  have h := @Analysis.timeEnergyOperatorPath_comp_graphProjection Sobolev Dual
+    (inferInstanceAs (NormedAddCommGroup Sobolev)) (inferInstanceAs (NormedSpace ℝ Sobolev))
+    (inferInstanceAs (NormedAddCommGroup Dual)) (inferInstanceAs (NormedSpace ℝ Dual))
+    (UnitTimeMeasure T) inferInstance inferInstance inferInstance UnitMass 0 A P₀ Q
+    periodicSobolevMass_comp_periodicSobolevFibreProjection periodicSobolevFibreDualProjection_idempotent hA
+  exact h
+
 end Parameterized
 
 private abbrev InterpolationParameter := ↥(Icc (0 : ℝ) 1)
@@ -240,6 +277,23 @@ theorem interpolatedTangentParabolicFamily_isInvertible_of_uniform_bound {T : �
       tangentContinuationAnchorData := interpolateTangentReference_zero (d t) (hx t) (hy t)
   exact tangentParabolicFamily_isInvertible_of_uniform_bound (interpolatedCylinder d)
     (continuous_interpolatedCylinderCoefficients d hy hd) hT (fun w => hx w.2) (fun w => hy w.2) hstart C hbound θ
+
+set_option maxHeartbeats 1500000 in
+/-- The physical primitive interpolation preserves the zero-marginal
+subspace at every parameter on the full time-energy graph. -/
+theorem interpolatedTangentParabolicFamily_preserves_zero_fibre {T : ℝ}
+    (hT : 0 ≤ T) (d : ↥(Icc 0 T) → TorusLSVData) (hx : ∀ t, (d t).Lx = 1) (hy : ∀ t, (d t).Ly = 1)
+    (hd : TangentPrimitiveContinuity d) (θ : InterpolationParameter) (u : UnitEnergyGraph T)
+    (hu : periodicSobolevFibreProjection.compLpL 2 (UnitTimeMeasure T) u.val.1 = 0) :
+    periodicLpFibreDualProjection T (interpolatedTangentParabolicFamily hT d hy hd θ u) = 0 := by
+  have h := tangentParabolicFamily_comp_fibreProjection (interpolatedCylinder d)
+    (continuous_interpolatedCylinderCoefficients d hy hd) hT (fun w => hx w.2) (fun w => hy w.2) θ
+  let B := interpolatedTangentParabolicFamily hT d hy hd θ
+  let Q := periodicLpFibreDualProjection T
+  have he : Q (B u) = Q (B (periodicEnergyFibreProjection T u)) := DFunLike.congr_fun h u
+  have hz : periodicEnergyFibreProjection T u = 0 := (periodicEnergyFibreProjection_eq_zero_iff_value hT u).mpr hu
+  have hb : B (periodicEnergyFibreProjection T u) = 0 := (congrArg (fun w : UnitEnergyGraph T => B w) hz).trans B.map_zero
+  exact he.trans ((congrArg (fun f : Lp Dual 2 (UnitTimeMeasure T) => Q f) hb).trans Q.map_zero)
 
 end
 end DufetelleMath.MathematicalFinance

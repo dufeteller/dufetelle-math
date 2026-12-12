@@ -60,6 +60,8 @@ seront vérifiés séparément de la logique du solveur.
 | Théorème 4.2, séparation de la marginale | [`bijective_of_marginal_and_kernel` et `norm_le_of_marginal_and_kernel`](../Foundations/Analysis/LinearContinuation.lean) | Un opérateur qui commute avec la projection se résout en combinant l’équation marginale et l’équation à marginale nulle. Lorsque le relèvement et la projection de la source sont contractifs, la borne d’inversion est `C + D(1 + ‖A‖C)`, comme dans l’annexe. |
 | Théorème 4.2, continuation | [`isInvertible_of_uniform_bound`](../Foundations/Analysis/LinearContinuation.lean) et `norm_inverse_le_of_uniform_bound` | Pour une famille continue en norme d’opérateur entre Banach, une estimation a priori uniforme et l’inversibilité en un point donnent l’inversibilité sur tout l’espace de paramètres préconnexe, avec la même borne pour l’inverse. Restent l’estimation inférieure uniforme sur le graphe pour l’interpolation physique et la régularité Sobolev supérieure. |
 | Théorème 4.2, formes dépendant du temps | [`timeEnergyOperatorPath` et `timeEnergyOperatorPath_isInvertible_of_uniform_bound`](../Foundations/Analysis/TimeEnergyOperator.lean) | Une forme spatiale continue et bornée en temps relève par multiplication ponctuelle au même graphe de Bochner à trace nulle. L’application du chemin de formes vers l’opérateur parabolique est non expansive pour les normes uniformes. Le chemin constant redonne l’opérateur fixe et la continuation s’applique sous l’estimation inférieure uniforme. |
+| Théorème 4.2, projection au niveau énergie | [`periodicSobolevFibreProjection`](../DufetelleMath/MathematicalFinance/PeriodicFibreProjection.lean), `periodicEnergyFibreProjection` et `periodicEnergyFibreProjection_eq_zero_iff_value` | La moyenne de fibre est contractive sur `H¹`, commute avec la dérivée de prix et annule la dérivée du facteur. L’identité `J P = P* J` préserve la relation de trace initiale. La nullité de la valeur projetée entraîne celle de la dérivée projetée. |
+| Théorème 4.2, fermeture de l’équation marginale | [`tangentPriceCurrent_marginal`](../DufetelleMath/MathematicalFinance/TangentTorusCurrents.lean), [`tangentSpatialOperator_comp_fibreProjection`](../DufetelleMath/MathematicalFinance/TangentMarginalWeakForm.lean) et [`interpolatedTangentParabolicFamily_preserves_zero_fibre`](../DufetelleMath/MathematicalFinance/TangentTimeContinuation.lean) | Sur les perturbations lisses, le courant marginal vaut `((aℓ)ₓ + aℓ)/2`, où `ℓ` est la marginale de la perturbation. Sur `H¹` et le graphe en temps, l’opérateur projeté dépend seulement de l’entrée projetée. Les opérateurs du chemin physique envoient les perturbations de marginale nulle sur des sources dont la projection est nulle. |
 | Théorème 4.2, interpolation des champs de référence | [`interpolateTangentReference`](../DufetelleMath/MathematicalFinance/TangentReferenceInterpolation.lean) et [`continuous_tangentCurrentCoefficientVector`](../DufetelleMath/MathematicalFinance/TangentCoefficientContinuity.lean) | La densité, la variance du facteur, la variance locale et la volatilité du facteur sont interpolées depuis un, la corrélation et la dérive depuis zéro. Les quantités conditionnelles sont recalculées. Un minorant `m > 0` reste minoré par `min 1 m` et la borne de corrélation est conservée. La continuité jointe des champs et de leurs jets spatiaux donne celle des neuf coefficients après recomposition et intégration sur les fibres. Sur un chemin compact, une seule borne s’applique aux neuf coefficients. |
 | Théorème 4.2, homotopie physique sur le graphe d’énergie | [`continuous_interpolatedTangentParabolicFamily`](../DufetelleMath/MathematicalFinance/TangentTimeContinuation.lean), `interpolatedTangentParabolicFamily_zero` et `interpolatedTangentSpatialTimePath_one_on_smooth` | Le chemin est continu en norme d’opérateur sur le même graphe de Bochner à trace nulle. Il retrouve exactement l’isomorphisme de référence en zéro et le générateur du manuscrit sur les tests lisses en un. La continuation est démontrée sous une estimation inférieure uniforme sur ce graphe, qui reste à établir. |
 | Théorème 4.2, modes de Fourier forcés | [`forcedFourierMode_evolution`, `forcedFourierMode_integral_evolution` et `damped_forcedFourierMode_energy`](../Foundations/Analysis/ForcedFourierMode.lean), [`exists_forcedFourier_reconstruction`](../Foundations/Analysis/ForcedFourierSuperposition.lean) | La convolution de Duhamel résout chaque mode pour une source intégrable, avec une identité intégrale à tous les instants. Aux taux strictement amortis, elle satisfait une estimation d’énergie pour une source de carré intégrable. Un budget pondéré sommable reconstruit une courbe hilbertienne continue de trace nulle et contrôle l’énergie spectrale intégrée. |
@@ -457,8 +459,13 @@ impose la bande brute observée, divisée par `Dᵢ Fᵢ`, à l’espérance sou
 la même loi de marché. Deux certificats signés et leurs témoins bornent
 le diamètre de l’ensemble des prix admissibles. Les 66 déclarations
 de ces deux modules compilent et leur audit retrouve uniquement
-`propext`, `Classical.choice` et `Quot.sound`. Le classement des six
-relevés et le rejeu de leurs réponses restent à certifier dans Lean.
+`propext`, `Classical.choice` et `Quot.sound`.
+
+L’[instance du 2 février 2022 à 09 h 39](../Examples/ArchivedSPXAcquisition/February0939.lean)
+regroupe vingt demandes de cotation et la réponse observée pour le put choisi.
+Le [script de rejeu](../scripts/import_v13_spx_acquisition.py) contrôle les
+empreintes des données sources. Le rejeu complet de cette instance et la
+certification des cinq autres relevés restent à vérifier.
 
 ## Vérification du contre-exemple du 25 août 2023
 
@@ -571,11 +578,19 @@ continuation avec `periodicEnergyGraph` comme domaine public. L’audit de
 La comparaison avec le commit précédent confirme les six signatures
 existantes du module d’énergie en temps et le corps de ses deux définitions.
 
+La projection de fibre et l’invariance du sous-espace à marginale nulle
+compilent via `DufetelleMath`. Un client Lean vérifie l’invariance depuis
+l’import public de finance. Les 258 déclarations des sept modules audités
+dépendent seulement de `propext`, `Classical.choice` et `Quot.sound`.
+
 Le problème qui reste à l’ordre énergie est de trouver un même `C` tel que
 `‖u‖ ≤ C ‖Aθ u‖` pour tout `θ ∈ [0,1]` et tout `u` du graphe à trace nulle,
 où `Aθ` est `interpolatedTangentParabolicFamily`. Pour le démontrer,
-il faut raccorder la projection scalaire au graphe et transmettre le bilan
-pondéré des perturbations lisses au sous-espace à marginale nulle.
+il suffit de borner la composante `L²(H¹)` par la source. L’équation donne
+la borne sur la dérivée temporelle avec la constante explicite de
+`norm_timeEnergyGraph_le_of_value_bound`. La projection au graphe et
+l’invariance de son noyau sont établies. Restent l’estimation de la
+composante marginale et le passage du bilan pondéré au graphe à marginale nulle.
 
 ## Chemin des sections 53 à 58
 

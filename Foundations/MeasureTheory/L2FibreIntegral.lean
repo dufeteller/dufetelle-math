@@ -94,4 +94,56 @@ theorem l2FibreProjection_coe (u : Lp ℝ 2 (μ.prod ν)) :
   change Lp.compMeasurePreserving Prod.fst h (l2FibreIntegral u) =ᵐ[μ.prod ν] _
   exact (Lp.coeFn_compMeasurePreserving (l2FibreIntegral u) h).trans (h.quasiMeasurePreserving.ae_eq_comp (l2FibreIntegral_coe u))
 
+/-- The lifted averaging operator is an L² contraction. -/
+theorem norm_l2FibreProjection_le_one : ‖(l2FibreProjection : Lp ℝ 2 (μ.prod ν) →L[ℝ] Lp ℝ 2 (μ.prod ν))‖ ≤ 1 := by
+  unfold l2FibreProjection
+  apply (ContinuousLinearMap.opNorm_comp_le _ _).trans
+  refine (mul_le_mul (LinearIsometry.norm_toContinuousLinearMap_le _) norm_l2FibreIntegral_le_one
+    (norm_nonneg _) zero_le_one).trans ?_
+  rw [one_mul]
+
+/-- Pairing a lifted fibre average against a function equals pairing the
+averages of both functions on the retained coordinate. -/
+theorem inner_l2FibreProjection_left (u v : Lp ℝ 2 (μ.prod ν)) :
+    ⟪l2FibreProjection u, v⟫_ℝ = ⟪l2FibreIntegral u, l2FibreIntegral v⟫_ℝ := by
+  have i : Integrable (fun z : X × Y => l2FibreProjection u z * v z) (μ.prod ν) := by
+    apply (L2.integrable_inner (l2FibreProjection u) v).congr
+    exact ae_of_all _ fun z => Real.inner_apply _ _
+  have h : (fun z : X × Y => l2FibreProjection u z * v z) =ᵐ[μ.prod ν]
+      fun z => (∫ y, u (z.1, y) ∂ν) * v z := by
+    filter_upwards [l2FibreProjection_coe u] with z hz
+    rw [hz]
+  simp only [L2.inner_def, Real.inner_apply]
+  calc
+    (∫ z, l2FibreProjection u z * v z ∂μ.prod ν) =
+        ∫ z : X × Y, (∫ y, u (z.1, y) ∂ν) * v z ∂μ.prod ν :=
+      integral_congr_ae h
+    _ = ∫ x, ∫ y, (∫ s, u (x, s) ∂ν) * v (x, y) ∂ν ∂μ :=
+      integral_prod _ (i.congr h)
+    _ = ∫ x, l2FibreIntegral u x * l2FibreIntegral v x ∂μ := by
+      apply integral_congr_ae
+      filter_upwards [l2FibreIntegral_coe u, l2FibreIntegral_coe v] with x hu hv
+      rw [hu, hv, integral_const_mul]
+
+/-- The lifted fibre average is symmetric for the real L² pairing. -/
+theorem inner_l2FibreProjection_eq_inner (u v : Lp ℝ 2 (μ.prod ν)) :
+    ⟪l2FibreProjection u, v⟫_ℝ = ⟪u, l2FibreProjection v⟫_ℝ := by
+  calc
+    _ = ⟪l2FibreIntegral u, l2FibreIntegral v⟫_ℝ := inner_l2FibreProjection_left u v
+    _ = ⟪l2FibreIntegral v, l2FibreIntegral u⟫_ℝ := real_inner_comm _ _
+    _ = ⟪l2FibreProjection v, u⟫_ℝ := (inner_l2FibreProjection_left v u).symm
+    _ = _ := real_inner_comm _ _
+
+/-- Averaging again keeps a lifted fibre average unchanged. -/
+theorem l2FibreProjection_idempotent (u : Lp ℝ 2 (μ.prod ν)) :
+    l2FibreProjection (l2FibreProjection u) = l2FibreProjection u := by
+  have h : ∀ᵐ x ∂μ, (∫ y, l2FibreProjection u (x,y) ∂ν) = ∫ y, u (x,y) ∂ν := by
+    filter_upwards [Measure.ae_ae_of_ae_prod (l2FibreProjection_coe u)] with x hx
+    calc
+      _ = ∫ _y, (∫ y, u (x,y) ∂ν) ∂ν := integral_congr_ae hx
+      _ = _ := by simp
+  have h' := (measurePreserving_fst (μ := μ) (ν := ν)).quasiMeasurePreserving.ae_eq_comp h
+  apply Lp.ext
+  exact (l2FibreProjection_coe (l2FibreProjection u)).trans (h'.trans (l2FibreProjection_coe u).symm)
+
 end DufetelleMath.Analysis
