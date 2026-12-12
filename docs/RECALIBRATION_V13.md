@@ -443,6 +443,14 @@ diamètre du 21 septembre 2023 à 13 h 30 est compris entre 59,4063
 et 59,4064 points de base. Les témoins et duaux d’origine sont
 rejoués dans les 24 cas. L’audit de 889 déclarations utilise les
 trois axiomes standards.
+Le rejeu ciblé sous Linux confirme les quatre encadrements du
+21 septembre 2023 à 13 h 30 et leur conversion exacte en points de
+base. Dans le quatrième cas, la différence de prix des deux lois
+réalise la borne inférieure rationnelle, et le dual accepté donne la
+borne supérieure. Les quatre encadrements et ces deux justificatifs
+utilisent les trois axiomes standards. La régénération des dossiers
+requiert `spreads_v13.json` et les données de marché de
+`Sources_et_calculs_V13.zip`.
 
 ## Vérification des diamètres à courbes communes
 
