@@ -139,18 +139,31 @@ theorem TangentPrimitiveContinuity.interpolate {P : Type*} [TopologicalSpace P]
     w'.add (w.mul (hd.volatility.pullback Prod.snd continuous_snd)),
     (cw.comp continuous_fst).mul (hd.drift.comp (continuous_fst.snd.prodMk continuous_snd))⟩
 
+private theorem tangentPriceMarginalJet {P : Type*} [TopologicalSpace P]
+    [FirstCountableTopology P] [LocallyCompactSpace P] (d : P → TorusLSVData) (L : ℝ)
+    (hL : ∀ p, (d p).Ly = L) (hd : TangentPrimitiveContinuity d) :
+    TangentSpatialJetContinuity (fun p z => (d p).q z.1) := by
+  have e : (fun p (z : Plane) => (d p).q z.1) = fun p z => LSV.marginal L (d p).p z.1 := by
+    funext p z
+    rw [TorusLSVData.q, hL p]
+  rw [e]
+  exact hd.density.marginal L
+
+/-- The inverse reference conditional density and its two first spatial
+derivatives are jointly continuous along the primitive path. -/
+theorem tangentInverseFibreDensity_jet_continuity {P : Type*} [TopologicalSpace P]
+    [FirstCountableTopology P] [LocallyCompactSpace P] (d : P → TorusLSVData) (L : ℝ)
+    (hL : ∀ p, (d p).Ly = L) (hd : TangentPrimitiveContinuity d) :
+    TangentSpatialJetContinuity (fun p z => tangentInverseFibreDensity (d p) z) :=
+  (tangentPriceMarginalJet d L hL hd).div hd.density (fun p z => ((d p).pp z).ne')
+
 /-- The coefficient continuity needed for the physical operator follows
 from continuity of the primitive values and their spatial derivatives. -/
 theorem continuous_tangentCurrentCoefficientVector {P : Type*} [TopologicalSpace P]
     [FirstCountableTopology P] [LocallyCompactSpace P] (d : P → TorusLSVData) (L : ℝ)
     (hL : ∀ p, (d p).Ly = L) (hd : TangentPrimitiveContinuity d) :
     Continuous (fun w : P × Plane => tangentCurrentCoefficientVector (d w.1) w.2) := by
-  have hq : TangentSpatialJetContinuity (fun p z => (d p).q z.1) := by
-    have e : (fun p (z : Plane) => (d p).q z.1) = fun p z => LSV.marginal L (d p).p z.1 := by
-      funext p z
-      rw [TorusLSVData.q, hL p]
-    rw [e]
-    exact hd.density.marginal L
+  have hq := tangentPriceMarginalJet d L hL hd
   have hr : TangentSpatialJetContinuity (fun p z => (d p).r z.1) := by
     have e : (fun p (z : Plane) => (d p).r z.1) = fun p z => LSV.marginal L (fun w => (d p).V w * (d p).p w) z.1 := by
       funext p z

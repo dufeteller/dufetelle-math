@@ -594,10 +594,12 @@ est établi sur le graphe de Bochner à trace nulle. L’argument prolonge
 les champs par zéro, polarise l’énergie entre deux instants et passe à
 la limite dans le produit de dualité via la continuité forte des
 translations dans les deux espaces L². Une décroissance exponentielle
-du poids contrôle la contribution du terme temporel. Un test coercif de
-la forme faible donne alors une borne de la composante valeur par la
+du poids contrôle la contribution du terme temporel. Le lemme
+`exp_clamped_weight_le` déduit cette décroissance d’une borne relative
+sur la dérivée et traite le prolongement constant aux deux extrémités.
+Un test coercif de la forme faible donne alors une borne de la composante valeur par la
 norme du second membre. Ces lemmes sont indépendants des coefficients
-de la tangente. L’audit Linux de leurs neuf déclarations retrouve
+de la tangente. L’audit Linux retrouve
 uniquement `propext`, `Classical.choice` et `Quot.sound`.
 
 Dans `H¹`, la [densité des tests lisses à marginale nulle](../DufetelleMath/MathematicalFinance/PeriodicFibreProjection.lean)
@@ -611,6 +613,8 @@ uniforme du poids et de ses deux dérivées spatiales. La formule de
 dualité dans `L²` reste valable sur `H¹`. La
 [coercivité spatiale de la forme physique pondérée](../DufetelleMath/MathematicalFinance/TangentWeightedWeakForm.lean)
 s’étend ainsi à tout `H¹` à marginale nulle, à coefficients fixés.
+Le lemme `tangentInverseFibreDensity_jet_continuity` établit la
+continuité jointe des trois coefficients du poids physique.
 Ces modules compilent sous Linux et passent l’audit des axiomes.
 
 L’[estimation scalaire](../DufetelleMath/MathematicalFinance/PeriodicScalarPriceEnergy.lean)

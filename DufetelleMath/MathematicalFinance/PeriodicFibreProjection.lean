@@ -237,12 +237,48 @@ def periodicLpFibreDualProjection (T : ℝ) :
   let Q : Dual →L[ℝ] Dual := periodicSobolevFibreDualProjection
   exact Q.compLpL 2 (volume.restrict (Ioc 0 T))
 
+set_option backward.isDefEq.respectTransparency false in
+/-- The projected Bochner source is the pointwise dual projection almost
+everywhere. -/
+theorem periodicLpFibreDualProjection_coe (T : ℝ)
+    (f : Lp Dual 2 (volume.restrict (Ioc 0 T))) :
+    periodicLpFibreDualProjection T f =ᵐ[volume.restrict (Ioc 0 T)]
+      fun t => periodicSobolevFibreDualProjection (f t) := by
+  let μ : Measure ℝ := volume.restrict (Ioc 0 T)
+  let Q : Dual →L[ℝ] Dual := periodicSobolevFibreDualProjection
+  have aeQ := @ContinuousLinearMap.coeFn_compLpL ℝ Dual Dual _ 2 μ
+    (inferInstanceAs (NormedAddCommGroup Dual)) (inferInstanceAs (NormedAddCommGroup Dual))
+    ℝ ℝ _ _ (inferInstanceAs (NormedSpace ℝ Dual)) (inferInstanceAs (NormedSpace ℝ Dual))
+    (RingHom.id ℝ) inferInstance inferInstance Q f
+  exact aeQ
+
 /-- The time-dependent value and derivative fields are projected separately. -/
 theorem periodicEnergyFibreProjection_val (T : ℝ) (u : periodicEnergyGraph 1 1 T) :
     let μ := volume.restrict (Ioc 0 T)
     (periodicEnergyFibreProjection T u).val =
       (periodicSobolevFibreProjection.compLpL 2 μ u.val.1,
         periodicLpFibreDualProjection T u.val.2) := rfl
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The value coordinate of a projected energy field is the pointwise
+Sobolev marginal almost everywhere. -/
+theorem periodicEnergyFibreProjection_value_coe (T : ℝ) (u : periodicEnergyGraph 1 1 T) :
+    (periodicEnergyFibreProjection T u).val.1 =ᵐ[volume.restrict (Ioc 0 T)]
+      fun t => periodicSobolevFibreProjection (u.val.1 t) := by
+  let μ : Measure ℝ := volume.restrict (Ioc 0 T)
+  have aeP := @ContinuousLinearMap.coeFn_compLpL ℝ H H _ 2 μ
+    (inferInstanceAs (NormedAddCommGroup H)) (inferInstanceAs (NormedAddCommGroup H))
+    ℝ ℝ _ _ (inferInstanceAs (NormedSpace ℝ H)) (inferInstanceAs (NormedSpace ℝ H))
+    (RingHom.id ℝ) inferInstance inferInstance periodicSobolevFibreProjection u.val.1
+  exact aeP
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The derivative coordinate of a projected energy field is the pointwise
+dual projection almost everywhere. -/
+theorem periodicEnergyFibreProjection_derivative_coe (T : ℝ) (u : periodicEnergyGraph 1 1 T) :
+    (periodicEnergyFibreProjection T u).val.2 =ᵐ[volume.restrict (Ioc 0 T)]
+      fun t => periodicSobolevFibreDualProjection (u.val.2 t) :=
+  periodicLpFibreDualProjection_coe T u.val.2
 
 private theorem energyGraph_eq_zero_of_value_eq_zero {G F : Type*}
     [NormedAddCommGroup G] [NormedSpace ℝ G] [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]

@@ -5,6 +5,7 @@ import Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Analysis.Calculus.Deriv.Slope
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-! Backward time averages in pairings of square-integrable Bochner fields. -/
@@ -15,6 +16,70 @@ open scoped Topology NNReal InnerProductSpace
 namespace DufetelleMath.Analysis
 
 noncomputable section
+
+/-- A pointwise upper bound on the derivative relative to the weight bounds
+its growth between any two times in the physical interval. -/
+theorem weight_le_exp_mul_of_hasDerivAt_le {a b k : ℝ} {w dw : ℝ → ℝ}
+    (hd : ∀ t ∈ Icc a b, HasDerivAt w (dw t) t)
+    (hbound : ∀ t ∈ Icc a b, dw t ≤ k * w t)
+    {s t : ℝ} (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) (hst : s ≤ t) :
+    w t ≤ Real.exp (k * (t - s)) * w s := by
+  let W (x : ℝ) := Real.exp (-k * x) * w x
+  have der (x : ℝ) (hx : x ∈ Icc a b) :
+      HasDerivAt W (Real.exp (-k * x) * (dw x - k * w x)) x := by
+    have lin : HasDerivAt (fun y : ℝ => -k * y) (-k) x := by
+      simpa only [id_eq, mul_one] using (hasDerivAt_id x).const_mul (-k)
+    have dex : HasDerivAt (fun y : ℝ => Real.exp (-k * y)) (Real.exp (-k * x) * -k) x :=
+      (Real.hasDerivAt_exp (-k * x)).comp x lin
+    convert dex.mul (hd x hx) using 1
+    ring
+  have cont : ContinuousOn W (Icc a b) := fun x hx => (der x hx).continuousAt.continuousWithinAt
+  have anti : AntitoneOn W (Icc a b) :=
+    antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc _ _) cont
+      (fun x hx => (der x (interior_subset hx)).hasDerivWithinAt)
+      (fun x hx => mul_nonpos_of_nonneg_of_nonpos (Real.exp_nonneg _)
+        (sub_nonpos.mpr (hbound x (interior_subset hx))))
+  have scaled := mul_le_mul_of_nonneg_left (anti hs ht hst) (Real.exp_nonneg (k * t))
+  change Real.exp (k * t) * (Real.exp (-k * t) * w t) ≤
+    Real.exp (k * t) * (Real.exp (-k * s) * w s) at scaled
+  rw [← mul_assoc, ← mul_assoc, ← Real.exp_add, ← Real.exp_add,
+    show k * t + -k * t = 0 by ring, show k * t + -k * s = k * (t - s) by ring,
+    Real.exp_zero, one_mul] at scaled
+  exact scaled
+
+/-- Constant extension of the physical weight beyond the two time endpoints
+preserves the growth bound. An additional exponential discount therefore
+gives the decay required in the zero-trace weighted energy estimate. -/
+theorem exp_clamped_weight_le {T k b₀ : ℝ} (hT : 0 ≤ T) (hb₀ : 0 ≤ b₀) {w dw : ℝ → ℝ}
+    (hd : ∀ s ∈ Icc 0 T, HasDerivAt w (dw s) s)
+    (hbound : ∀ s ∈ Icc 0 T, dw s ≤ b₀ * w s)
+    (hpos : ∀ s ∈ Icc 0 T, 0 ≤ w s) (t h : ℝ) (hh : 0 ≤ h) :
+    let clip (s : ℝ) := max 0 (min s T)
+    Real.exp (-(k + b₀) * t) * w (clip t) ≤
+      Real.exp (-k * h) * (Real.exp (-(k + b₀) * (t - h)) * w (clip (t - h))) := by
+  intro clip
+  have inside (s : ℝ) : clip s ∈ Icc 0 T :=
+    ⟨le_max_left _ _, max_le hT (min_le_right _ _)⟩
+  have mon : clip (t - h) ≤ clip t :=
+    max_le_max le_rfl (min_le_min (sub_le_self t hh) le_rfl)
+  have lips : LipschitzWith 1 clip := (LipschitzWith.id.min_const T).const_max 0
+  have elapsed : clip t - clip (t - h) ≤ h := by
+    have d := lips.dist_le_mul t (t - h)
+    rw [Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr mon), Real.dist_eq, show t - (t - h) = h by ring,
+      abs_of_nonneg hh, NNReal.coe_one, one_mul] at d
+    exact d
+  have growth := weight_le_exp_mul_of_hasDerivAt_le hd hbound (inside _) (inside _) mon
+  have time : w (clip t) ≤ Real.exp (b₀ * h) * w (clip (t - h)) :=
+    growth.trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left elapsed hb₀))
+      (hpos _ (inside _)))
+  calc
+    _ ≤ Real.exp (-(k + b₀) * t) * (Real.exp (b₀ * h) * w (clip (t - h))) :=
+      mul_le_mul_of_nonneg_left time (Real.exp_nonneg _)
+    _ = _ := by
+      rw [← mul_assoc, ← mul_assoc, ← Real.exp_add, ← Real.exp_add]
+      congr 2
+      ring
+
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
