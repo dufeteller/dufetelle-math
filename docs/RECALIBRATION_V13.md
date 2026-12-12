@@ -1020,9 +1020,16 @@ physique appliqué à l’état. Des majorants uniformes sur l’intervalle
 donnent `Cₜ = P S` pour la trace et `Cᵤ = T P S + L(1+T P S)/g₀`
 pour la valeur, au carré. La norme somme de la valeur, de la trace et
 de la dérivée temporelle est majorée par la norme de la source
-multipliée par `1 + (1+K_L) √Cᵤ + √Cₜ`. L’estimation scalaire
-d’ordre supérieur et l’assemblage de la borne inverse pour une source
-de marginale quelconque restent ouverts.
+multipliée par `1 + (1+K_L) √Cᵤ + √Cₜ`. Le
+[graphe fermé de l’équation marginale](../DufetelleMath/MathematicalFinance/TangentAppendixHigherMarginal.lean)
+projette le courant physique sur `((aℓ)ₓ + aℓ)/2` et la source sur
+sa moyenne de fibre, de norme de Bochner au plus égale à celle de la
+source initiale. La différence entre l’état et sa marginale relevée
+appartient au graphe à marginale nulle. Sous les deux estimations de
+constantes `Bₐ` et `Bᵤ`, la reconstruction de l’inverse donne la
+borne `Bₐ + Bᵤ(1+‖L‖ Bₐ)` dans la norme somme. Les mêmes jets
+donnent [le majorant `1+K_L` pour la norme du générateur parabolique](../DufetelleMath/MathematicalFinance/TangentHigherPhysicalBudgets.lean).
+Le calcul de `Bₐ` à tout ordre reste ouvert.
 
 Pour la référence homogène, l’[identité d’énergie par mode](../Foundations/Analysis/ForcedFourierModalEstimates.lean)
 est valable pour les sources de carré intégrable. La partie imaginaire

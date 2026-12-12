@@ -204,6 +204,30 @@ theorem norm_tangentHigherPhysicalTimePath_le_of_jet_bounds {P : Type*}
       (hjets (Analysis.clampTimeInterval hT atTime))
   exact (BoundedContinuousFunction.norm_le ((norm_nonneg (A 0)).trans (h 0))).mpr h
 
+set_option maxHeartbeats 2400000 in
+set_option backward.isDefEq.respectTransparency false in
+/-- Uniform jets give the operator norm bound `1 + K_L` on the full
+physical strong parabolic graph, including the time derivative. -/
+theorem norm_tangentHigherPhysicalParabolicOperator_le_of_jet_bounds {P : Type*}
+    [TopologicalSpace P] [FirstCountableTopology P] [LocallyCompactSpace P]
+    {T : ℝ} (hT : 0 ≤ T) (s : ℕ) (d : P × ↥(Icc 0 T) → TorusLSVData)
+    (hx : ∀ p, (d p).Lx = 1) (hy : ∀ p, (d p).Ly = 1)
+    (hd : TangentHigherPrimitiveContinuity (s + 2) d) (p : P)
+    (B : Fin 6 → ℝ) (hB : ∀ i, 0 ≤ B i)
+    (hjets : ∀ t (i : Fin 6) (α : PeriodicDerivativeIndex (s + 2)) (z : Cell),
+      ‖mixedPartial (α.val.1.val,α.val.2.val)
+        (tangentHigherSmoothCoefficients (d (p,t)) (hx (p,t)) (hy (p,t)) i).val z.val‖ ≤ B i) :
+    ‖tangentHigherPhysicalParabolicOperator hT s d hx hy hd p‖ ≤
+      1 + tangentHigherSpatialCoefficientBound (fun i => (2 : ℝ) ^ (s + 2) * B i) := by
+  let μ : Measure ℝ := volume.restrict (Ioc 0 T)
+  let A := tangentHigherPhysicalTimePath hT s d hx hy hd p
+  let J : H (s + 2) →L[ℝ] H s := periodicSobolevHnRestrict 1 1 (Nat.le_add_right s 2)
+  have h := @Analysis.norm_timeEnergyOperatorPath_le (H (s + 2)) (H s)
+    (inferInstanceAs (NormedAddCommGroup (H (s + 2)))) (inferInstanceAs (NormedSpace ℝ (H (s + 2))))
+    (inferInstanceAs (NormedAddCommGroup (H s))) (inferInstanceAs (NormedSpace ℝ (H s)))
+    μ inferInstance inferInstance J 0 A
+  exact h.trans (add_le_add le_rfl (norm_tangentHigherPhysicalTimePath_le_of_jet_bounds hT s d hx hy hd p B hB hjets))
+
 private theorem bound_timeDerivative {U V : Type*}
     [NormedAddCommGroup U] [NormedSpace ℝ U] [NormedAddCommGroup V] [NormedSpace ℝ V]
     {μ : Measure ℝ} [IsFiniteMeasure μ] [NullSingletonClass μ]

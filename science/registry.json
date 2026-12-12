@@ -1665,6 +1665,28 @@
           "dfm.analysis.dissipative-energy-integral-budget"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-appendix-inverse-marginal-reconstruction",
+        "title": "Reconstruction of the higher inverse bound from the scalar marginal",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.tangentAppendixClosedGraph_inverse_sum_bound_of_marginal",
+        "import_module": "DufetelleMath.MathematicalFinance.TangentAppendixHigherMarginal",
+        "keywords": [
+          "scalar price marginal",
+          "zero marginal",
+          "inverse bound"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the invertible higher operator on the unit torus with operator norm bounded by K. Supply the scalar bound B_a with the projected source and the complementary bound B_u on the kernel of the fibre projection.",
+        "conclusion": "The sum of the value, trace and derivative norms of the inverse applied to a source is bounded by the source norm times B_a + B_u (1 + K B_a).",
+        "proof": "Project the value graph onto the lifted price marginal. The source projection is contractive and the graph remainder has zero marginal. Bound its source by the original source norm plus the operator norm times the marginal graph norm.",
+        "limits": "Computing B_a for the physical higher scalar price equation requires its own energy estimate.",
+        "related": [
+          "dfm.pde.periodic-lsv-appendix-closed-zero-marginal-bound"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [

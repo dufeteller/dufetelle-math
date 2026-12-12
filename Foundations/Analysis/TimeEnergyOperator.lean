@@ -30,6 +30,26 @@ noncomputable def timeEnergyOperatorPath (J : H →L[ℝ] V) (a : ℝ)
   (M.comp (ContinuousLinearMap.fst ℝ _ _) + ContinuousLinearMap.snd ℝ _ _).comp
     (zeroTraceTimeGraph (μ := μ) J a).subtypeL
 
+/-- The derivative coordinate has norm at most one on the zero-trace
+graph. The spatial form contributes at most its uniform operator norm. -/
+theorem norm_timeEnergyOperatorPath_le (J : H →L[ℝ] V) (a : ℝ)
+    (A : BoundedContinuousFunction ℝ (H →L[ℝ] V)) :
+    ‖timeEnergyOperatorPath (μ := μ) J a A‖ ≤ 1 + ‖A‖ := by
+  let M : Lp H 2 μ →L[ℝ] Lp V 2 μ := lpOperatorFamily A A.continuous.aestronglyMeasurable ‖A‖₊
+    (ae_of_all _ A.norm_coe_le_norm)
+  have hM : ‖M‖ ≤ ‖A‖ := by
+    dsimp only [M, lpOperatorFamily]
+    exact LinearMap.mkContinuous_norm_le _ (norm_nonneg A) _
+  refine (timeEnergyOperatorPath J a A).opNorm_le_bound (by positivity) fun u => ?_
+  have h₁ : ‖u.val.1‖ ≤ ‖u‖ := le_max_left ‖u.val.1‖ ‖u.val.2‖
+  have h₂ : ‖u.val.2‖ ≤ ‖u‖ := le_max_right ‖u.val.1‖ ‖u.val.2‖
+  change ‖M u.val.1 + u.val.2‖ ≤ (1 + ‖A‖) * ‖u‖
+  calc
+    _ ≤ ‖M u.val.1‖ + ‖u.val.2‖ := norm_add_le _ _
+    _ ≤ ‖M‖ * ‖u.val.1‖ + ‖u‖ := add_le_add (M.le_opNorm _) h₂
+    _ ≤ ‖A‖ * ‖u‖ + ‖u‖ := add_le_add (mul_le_mul hM h₁ (norm_nonneg _) (norm_nonneg A)) le_rfl
+    _ = _ := by ring
+
 /-- The uniform norm of a difference of spatial form paths bounds the
 operator norm difference of the corresponding time-energy operators. -/
 theorem norm_timeEnergyOperatorPath_sub_le (J : H →L[ℝ] V) (a : ℝ)

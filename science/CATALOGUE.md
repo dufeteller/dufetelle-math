@@ -662,6 +662,23 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedIncrements`
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Reconstruction of the higher inverse bound from the scalar marginal
+
+`dfm.pde.periodic-lsv-appendix-inverse-marginal-reconstruction` · Level A · Certified
+
+**Hypotheses.** Use the invertible higher operator on the unit torus with operator norm bounded by K. Supply the scalar bound B_a with the projected source and the complementary bound B_u on the kernel of the fibre projection.
+
+**Conclusion.** The sum of the value, trace and derivative norms of the inverse applied to a source is bounded by the source norm times B_a + B_u (1 + K B_a).
+
+**Formal proof.** Project the value graph onto the lifted price marginal. The source projection is contractive and the graph remainder has zero marginal. Bound its source by the original source norm plus the operator norm times the marginal graph norm.
+
+**Scope.** Computing B_a for the physical higher scalar price equation requires its own energy estimate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tangentAppendixClosedGraph_inverse_sum_bound_of_marginal`
+after `import DufetelleMath.MathematicalFinance.TangentAppendixHigherMarginal`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixHigherMarginal.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Relative entropy uniqueness for positive classical periodic solutions
 
 `dfm.pde.periodic-classical-entropy-uniqueness` · Level A · Certified
