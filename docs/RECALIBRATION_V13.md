@@ -494,6 +494,13 @@ avec les largeurs des demandes. Le gain du coupon seul est strictement
 compris entre 67,0908 et 67,0909 points de base. Après le rappel, il est
 strictement compris entre 169,0554 et 169,0555 points de base. Les
 314 déclarations auditées dépendent seulement des trois axiomes standards.
+Le rejeu ciblé des certificats versionnés a réussi sous Linux. Sur ce
+build, Lake rapporte 111 s pour les témoins primaux, 320 s pour les
+encadrements et 3,6 s pour le contre-exemple. L’audit des deux
+intervalles et du théorème de non-sous-modularité retrouve les trois
+axiomes standards. La comparaison aux données originales requiert
+`marches_v13.json` et le dossier `information` du relevé dans
+`experiences_v13.json` de `Sources_et_calculs_V13.zip`.
 [Contre-exemple](../Examples/ArchivedSPXSignalDiameters/DiminishingReturns.lean) ·
 [script de rejeu](../scripts/import_v13_spx_signal_diameters.py).
 
