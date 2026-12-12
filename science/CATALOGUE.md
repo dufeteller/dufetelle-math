@@ -305,6 +305,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicHomogeneousInverseBound`
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Explicit mixed commutator bound for separated periodic fibre kernels
+
+`dfm.pde.periodic-lsv-mixed-fibre-commutator-bound` · Level A · Certified
+
+**Hypotheses.** Use smooth fields on the unit cell with periodic inner coefficient and input. Supply uniform bounds for the coefficient jets through the prescribed mixed derivative order.
+
+**Conclusion.** The L2 norm of the mixed derivative commutator is at most an explicit sum of products of coefficient bounds and L2 norms of strictly lower order price derivatives of the input.
+
+**Formal proof.** The factor derivative on the integrated input transfers to the inner coefficient by periodic integration by parts. The outer factor derivatives differentiate the outer coefficient. Price differentiation uses the binomial expansion with its leading term removed, followed by contractivity of the normalized fibre integral.
+
+**Scope.** The bound concerns a single separated kernel. It applies before summing the physical currents.
+
+Lean declaration `DufetelleMath.MathematicalFinance.lpNorm_tangentFibreOperator_mixedCommutator_le`
+after `import DufetelleMath.MathematicalFinance.TangentMixedFluxCommutators`. [Lean source](../DufetelleMath/MathematicalFinance/TangentMixedFluxCommutators.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Explicit operator-norm bound for the homogeneous periodic graph inverse
 
 `dfm.pde.periodic-homogeneous-inverse-graph-bound` · Level A · Certified

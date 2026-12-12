@@ -903,8 +903,17 @@ Si `Bᵢ` borne les dérivées spatiales jusqu’à l’ordre `s+2` du coefficie
 donne `K_L = b₀ (1 + b₁ b₂) + b₃ (1 + b₁ b₂/2) + b₄/2 + b₅`.
 Pour des bornes uniformes en temps, elle donne
 `‖uₜ‖_{L²(Hˢ)} ≤ ‖Lu‖_{L²(Hˢ)} + K_L ‖u‖_{L²(Hˢ⁺²)}` sur le
-graphe parabolique. La somme `R_k` des flux commutés et l’assemblage du
-coefficient physique `K` dans le bilan restent à formaliser.
+graphe parabolique.
+Les [commutateurs mixtes des termes de courant](../DufetelleMath/MathematicalFinance/TangentMixedFluxCommutators.lean)
+donnent des bornes de `L²` par des sommes finies sur les indices de
+Leibniz. Pour un produit local, la soustraction du terme principal
+élimine l’indice nul du coefficient. Pour un noyau de fibre, les
+intégrations par parties périodiques transfèrent les dérivées en facteur
+sur les coefficients et le développement en prix élimine le terme de
+plus haut ordre. Dans les deux cas, les normes de la perturbation
+portent sur des dérivées d’ordre total strictement inférieur à celui
+du commutateur. Il reste à sommer les termes des deux courants physiques
+pour former `R_k` et à assembler le coefficient `K` du bilan.
 
 Pour la référence homogène, l’[identité d’énergie par mode](../Foundations/Analysis/ForcedFourierModalEstimates.lean)
 est valable pour les sources de carré intégrable. La partie imaginaire
