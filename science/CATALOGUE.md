@@ -1542,6 +1542,23 @@ after `import DufetelleMath.MathematicalFinance.ButterflyColumns`. [Lean source]
 
 [Compiled application](../Examples/ButterflyCertificates.lean)
 
+### Quantitative analytic branch of the centered periodic LSV residual
+
+`dfm.pde.periodic-lsv-quantitative-recalibration-branch` · Level A · Certified
+
+**Hypotheses.** Use the half-ball conditions for the four reference reciprocals and a positive bound B for the inverse of the periodic state residual derivative at zero.
+
+**Conclusion.** The centered periodic residual has a unique perturbation in the closed state ball for each datum in the closed data ball. The branch is real analytic in the interior, satisfies the three derivative bounds and carries a residual error estimate.
+
+**Formal proof.** Identify the reference state derivative of the centered residual with the parabolic state residual derivative, then apply the analytic branch theorem using the Cauchy bounds in the combined state and data norm.
+
+**Scope.** The zero-rate correction assumes the source value at the reference. Positivity, mass and marginal calibration on the branch are separate obligations.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_analytic_periodicRecalibrationBranch`
+after `import DufetelleMath.MathematicalFinance.PeriodicRecalibrationBranch`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicRecalibrationBranch.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Rational dual bounds for physical two-fixing martingales
 
 `dfm.finance.continuous-transport-upper-bound` · Level A · Certified

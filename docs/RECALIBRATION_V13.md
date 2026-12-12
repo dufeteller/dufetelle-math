@@ -1224,6 +1224,18 @@ chaque donnée de rayon `Rd`. Elle est analytique sur l’intérieur de
 la boule des données, y satisfait (5), et conserve le majorant
 a posteriori par le résidu sur la boule fermée.
 
+La [branche périodique](../DufetelleMath/MathematicalFinance/PeriodicRecalibrationBranch.lean)
+instancie cette construction avec la source recalculée et les cinq
+chemins continus en norme somme. La dérivée du résidu centré à la
+référence est la dérivée d’état du résidu parabolique. Les constantes
+`H_j = (2j/R)^j M_N` donnent les rayons `Rp`, `Rd` et les trois bornes
+`U_j` du manuscrit dès que la dérivée d’état à la référence est inversible
+et que son inverse est borné par `B`. La branche existe pour le résidu
+centré `u_t + N(0) − N(u,e)`, qui correspond à l’équation non forcée
+lorsque la densité de référence satisfait (1). La préservation de la
+positivité, de la masse et de la calibration du théorème 3.1 reste à
+raccorder à cette branche.
+
 ## Transposition du payoff terminal au §6
 
 La [transposition de la trace terminale](../Foundations/Analysis/TerminalTraceTransposition.lean)

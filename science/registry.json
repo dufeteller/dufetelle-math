@@ -2297,6 +2297,30 @@
           "dfm.pde.periodic-lsv-source-state-data-sum-bounds"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-quantitative-recalibration-branch",
+        "title": "Quantitative analytic branch of the centered periodic LSV residual",
+        "domain": "mathematical-finance",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.exists_analytic_periodicRecalibrationBranch",
+        "import_module": "DufetelleMath.MathematicalFinance.PeriodicRecalibrationBranch",
+        "keywords": [
+          "periodic LSV",
+          "analytic branch",
+          "inverse bound",
+          "continuous data"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the half-ball conditions for the four reference reciprocals and a positive bound B for the inverse of the periodic state residual derivative at zero.",
+        "conclusion": "The centered periodic residual has a unique perturbation in the closed state ball for each datum in the closed data ball. The branch is real analytic in the interior, satisfies the three derivative bounds and carries a residual error estimate.",
+        "proof": "Identify the reference state derivative of the centered residual with the parabolic state residual derivative, then apply the analytic branch theorem using the Cauchy bounds in the combined state and data norm.",
+        "limits": "The zero-rate correction assumes the source value at the reference. Positivity, mass and marginal calibration on the branch are separate obligations.",
+        "related": [
+          "dfm.analysis.analytic-source-branch-sum-norm-radii",
+          "dfm.pde.periodic-lsv-source-state-data-sum-bounds"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [
