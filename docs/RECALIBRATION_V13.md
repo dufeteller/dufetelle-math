@@ -698,6 +698,20 @@ sommable des modes à partir des champs dans `L²(H^(s+2))` et
 s’annule à l’instant initial. L’inversibilité aux ordres supérieurs
 reste à établir.
 
+Pour préparer l’inverse à l’ordre supérieur au point initial,
+[le problème diagonal amorti](../Foundations/Analysis/ForcedFourierEvolutionL2.lean)
+avec source dans `L²` contrôle désormais le carré du poids dissipatif
+dans l’intégrale d’énergie modale. Tout multiplicateur dominé par ce
+poids définit alors un véritable champ de Bochner dans `L²`, avec une
+borne explicite. Lorsque le générateur diagonal satisfait cette
+domination, sa somme avec la source est la dérivée d’une primitive
+de Bochner à trace nulle. La [diffusion avec dérive constante](../Foundations/Analysis/DampedFourierDiffusion.lean)
+vérifie cette domination et fournit la dérivée temporelle dans `L²`.
+Les relations entre champs modaux donnent aussi un unique champ de
+Bochner dans le graphe réel `H^s`, en prenant la partie réelle de
+chaque coordonnée. Il reste à identifier l’inverse sur le graphe du
+générateur non amorti du manuscrit.
+
 ### Dépendance des constantes de continuation
 
 Sur le chemin physique, posons

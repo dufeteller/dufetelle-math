@@ -1,4 +1,5 @@
 import LSV.StrongExistence.EnergyNegativeSobolev
+import Mathlib.MeasureTheory.SpecificCodomains.Pi
 import LSV.StrongExistence.EnergyRectanglePolynomials
 import DufetelleMath.MathematicalFinance.PeriodicHigherSobolev
 
@@ -180,5 +181,43 @@ theorem real_fourier_derivatives_mem_periodicSobolevHn {Lx Ly : ℝ} (hx : 0 < L
     exact Lp.ext ((e α).trans (smoothPeriodicHigherSobolevJet_coe Lx Ly s u α).symm)
   rw [eqJet]
   exact subset_closure (LinearMap.mem_range_self _ u)
+
+/-- The Fourier derivative identities lift finite derivative tuples of L²
+coefficient fields to a single Bochner L² field in the real Sobolev graph.
+Each coordinate agrees almost everywhere with the real projection of the
+supplied spectral derivative. -/
+theorem exists_memLp_periodicSobolevHn_of_fourier {S : Type*} [MeasurableSpace S]
+    (μ : Measure S) {Lx Ly : ℝ} (hx : 0 < Lx) (hy : 0 < Ly) (s : ℕ)
+    (U : S → RectangleState Lx Ly) (D : PeriodicDerivativeIndex s → S → RectangleState Lx Ly)
+    (iD : ∀ α, MemLp (D α) 2 μ)
+    (he : ∀ᵐ t ∂μ, ∀ (α : PeriodicDerivativeIndex s) (n : Fin 2 → ℤ),
+      ⟪rectangleFourierBasis hx hy n, D α t⟫_ℂ = rectangleDerivativeMultiplier Lx (n 0) ^ α.val.1.val *
+        (rectangleDerivativeMultiplier Ly (n 1) ^ α.val.2.val * ⟪rectangleFourierBasis hx hy n, U t⟫_ℂ)) :
+    let R := Complex.reCLM.compLpL 2 ((cellMeasure Lx).prod (cellMeasure Ly))
+    ∃ G : S → periodicSobolevHn Lx Ly s, MemLp G 2 μ ∧ ∀ᵐ t ∂μ, ∀ α, (G t).val α = R (D α t) := by
+  classical
+  intro R
+  let E := PeriodicDerivativeIndex s → PeriodicRectangleL2 Lx Ly
+  let V := periodicSobolevHn Lx Ly s
+  let J (t : S) (α : PeriodicDerivativeIndex s) := R (D α t)
+  have iJ : MemLp J 2 μ := MemLp.of_eval (fun α => R.comp_memLp' (iD α))
+  let G (t : S) : V := if ht : J t ∈ V then ⟨J t, ht⟩ else 0
+  have eg : ∀ᵐ t ∂μ, (G t).val = J t := by
+    filter_upwards [he] with t ht
+    have hg : J t ∈ V := real_fourier_derivatives_mem_periodicSobolevHn hx hy s (U t) (fun α => D α t) ht
+    dsimp only [G]
+    rw [dite_eq_left hg]
+  have emb : Topology.IsEmbedding (fun v : V => (v : E)) := Topology.IsEmbedding.subtypeVal
+  have mG : AEStronglyMeasurable G μ := emb.aestronglyMeasurable_comp_iff.mp
+    (iJ.aestronglyMeasurable.congr (Filter.EventuallyEq.symm eg))
+  have eN : (fun t => ‖G t‖ₑ) =ᵐ[μ] fun t => ‖J t‖ₑ := eg.mono (fun t ht => by
+    change ‖(G t).val‖ₑ = ‖J t‖ₑ
+    rw [ht])
+  have nG : eLpNorm G 2 μ = eLpNorm J 2 μ := eLpNorm_congr_enorm_ae mG iJ.aestronglyMeasurable eN
+  have hfin : eLpNorm G 2 μ < ⊤ := by
+    rw [nG]
+    exact iJ.eLpNorm_lt_top
+  exact ⟨G, hfin, eg.mono (fun _ ht α => congrFun ht α)⟩
+
 
 end DufetelleMath.MathematicalFinance

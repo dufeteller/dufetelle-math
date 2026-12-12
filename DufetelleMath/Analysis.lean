@@ -7,6 +7,7 @@ import Foundations.Analysis.LpBoundedMultiplier
 import Foundations.Analysis.ForcedFourierMode
 import Foundations.Analysis.ForcedFourierSuperposition
 import Foundations.Analysis.ForcedFourierSource
+import Foundations.Analysis.ForcedFourierEvolutionL2
 import Foundations.Analysis.DampedFourierDiffusion
 import Foundations.Analysis.IntegratedDissipativeEnergy
 import Foundations.Analysis.TimePrimitiveLp
