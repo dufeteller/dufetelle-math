@@ -71,6 +71,7 @@ seront vérifiés séparément de la logique du solveur.
 | Théorème 4.2, diffusion périodique à l’ordre énergie | [`exists_periodic_diffusion_energy` et `periodic_diffusion_energy_unique`](../DufetelleMath/MathematicalFinance/PeriodicHeatEnergy.lean) | Pour tout coefficient diffusif constant `κ > 0`, toute dérive horizontale constante `β` et toute source Bochner (L²(H⁻¹)), l’équation `uₜ − κ Δu − β ∂ₓu = f` possède une unique solution d’énergie à trace nulle. L’équation est testée contre tout le graphe réel (H¹) et la dérivée temporelle est dans (L²(H⁻¹)). Par périodicité, la dérive ne contribue pas au test d’énergie. |
 | Théorème 4.2, référence de la continuation | [`tangentContinuationAnchorForm_on_smooth` et `tangentContinuationAnchorOperator_isInvertible`](../DufetelleMath/MathematicalFinance/TangentContinuationAnchor.lean) | Pour `(p,a,η,v,ρ,b) = (1,1,1,1,0,0)`, le générateur du manuscrit est `(Δ + ∂ₓ)/2`. Sur les tests lisses, sa divergence physique coïncide exactement, au signe de la forme faible près, avec l’instance `κ = β = 1/2`. Le point initial est un isomorphisme borné sur tout le graphe d’énergie à trace nulle. |
 | Théorème 4.2, espace de Bochner à trace nulle | [`timePrimitiveLp` et `completeSpace_zeroTraceTimeGraph`](../Foundations/Analysis/TimePrimitiveLp.lean), [`periodicEnergyOperator`](../DufetelleMath/MathematicalFinance/PeriodicEnergyOperator.lean) | La primitive est bornée en `L²` par la masse totale de la mesure de temps. La relation primitive entre la valeur dans `H¹` et sa dérivée dans `H⁻¹` définit un graphe fermé et complet. Toute solution faible intégrée fournit une préimage par l’opérateur parabolique borné sur ce graphe. Une identité d’énergie pour les primitives de Bochner donne l’injectivité à forme constante sans imposer de représentant continu dans `L²` au préalable. La diffusion avec dérive constante est [bijective sur le graphe entier](../DufetelleMath/MathematicalFinance/PeriodicDiffusionEnergyGraph.lean). |
+| §5, étape de contraction | [`exists_zero_of_preconditioned_residual`](../Foundations/Analysis/PreconditionedResidual.lean) | Dans un espace de Banach réel, une borne `q < 1` sur la dérivée de l’itération et un résidu préconditionné au centre d’au plus `(1 − q)r` donnent un unique zéro dans la boule fermée de rayon `r`. La distance à ce zéro est majorée par le résidu préconditionné divisé par `1 − q` en tout point de la boule. Le lemme compile sous Linux depuis `DufetelleMath.Analysis`. |
 | Théorème 53.1 et §57 | [`MarketInformation.worstDiameter_eq_supremum_boxes`](../DufetelleMath/MathematicalFinance/MarketInformation.lean) et `midpoint_minimax` | Le supremum des diamètres après réponse est le supremum sur les couples de modèles compatibles. Le milieu conditionnel atteint l'erreur uniforme minimale, égale à la moitié du pire diamètre. La monotonie et le critère non adaptatif de séparation sont formalisés. |
 | §53, lois à un fixing | [`OneFixingMarket.martingale`](../DufetelleMath/MathematicalFinance/OneFixingMarket.lean) et `convex_profiles` | L'univers contient les mesures de probabilité de support non négatif, de moyenne et de prix de puts prescrits. Chacune donne la martingale à un pas du manuscrit. Les mélanges admissibles réalisent les combinaisons convexes de tous les prix. |
 | Lemme 53.2, fermeture réelle | [`OneFixingClosedProgram.exists_closed_max_isLUB_physical`](../DufetelleMath/MathematicalFinance/OneFixingClosedExtrema.lean) | La compression conserve les valeurs ponctuelles, les paiements affines et le moment de queue. Pour une ancre stricte et des largeurs positives, le maximum du programme fini est le supremum physique. Des couples de lois approchent la valeur maximale tout en conservant exactement le forward et en respectant toutes les bandes et largeurs. |
@@ -607,6 +608,25 @@ la borne sur la dérivée temporelle avec la constante explicite de
 `norm_timeEnergyGraph_le_of_value_bound`. La projection au graphe et
 l’invariance de son noyau sont établies. Restent l’estimation de la
 composante marginale et le passage du bilan pondéré au graphe à marginale nulle.
+
+### Dépendance des constantes de continuation
+
+Sur le chemin physique, posons
+`qθ = (1 − θ) + θq` et `πθ = ((1 − θ) + θqπ) / qθ`. La règle du quotient
+donne
+
+    ∂t πθ = (θq / qθ) ∂t π + [θ(1 − θ)(π − 1) / qθ²] ∂t q.
+
+Par exemple, fixons `q(t,x) = 1 + sin(nt) cos(2πx)/2` et
+`π(y) = 1 + cos(2πy)/2`. La densité `p = qπ` reste minorée par
+`1/4`, ses dérivées spatiales sont uniformément bornées à chaque ordre
+fixé et `∂t π = 0`. Pour `θ = 1/2` en `(t,x,y) = (0,0,0)`,
+`∂t πθ = n/16`. La borne uniforme du poids temporel le long de ce chemin
+requiert donc un contrôle supplémentaire de `∂t q`. Une fois la
+surjectivité obtenue par continuation, on peut déduire la norme de
+l’inverse final de l’estimation au seul point `θ = 1`, où ce terme
+disparaît. Cela conserve la dépendance temporelle annoncée par le
+théorème 4.2 pour l’inverse à la référence.
 
 ## Chemin des sections 53 à 58
 
