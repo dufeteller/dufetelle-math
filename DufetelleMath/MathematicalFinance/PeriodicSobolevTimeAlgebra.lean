@@ -1,5 +1,6 @@
 import DufetelleMath.MathematicalFinance.PeriodicSobolevTimeProduct
 import DufetelleMath.MathematicalFinance.PeriodicSobolevFourierTests
+import Foundations.Analysis.BanachBinomial
 import Mathlib.Algebra.Module.TransferInstance
 import Mathlib.Analysis.Analytic.Constructions
 
@@ -288,27 +289,9 @@ theorem PeriodicSobolevTimeAlgebra.hasFPowerSeriesOnBall_inverse_one_add :
 /-- The inverse perturbation satisfies the V13 bound `‖1‖ + 2` on the half-ball. -/
 theorem PeriodicSobolevTimeAlgebra.isUnit_one_add_and_norm_inverse_le
     (x : PeriodicSobolevTimeAlgebra hT s) (hx : ‖x‖ ≤ 1 / 2) :
-    IsUnit (1 + x) ∧ ‖(1 + x)⁻¹ʳ‖ ≤ ‖(1 : PeriodicSobolevTimeAlgebra hT s)‖ + 2 := by
-  have h : ‖-x‖ < 1 := by rw [norm_neg]; linarith
-  have hgeo : Summable (fun n : ℕ => (1 / 2 : ℝ) ^ n) :=
-    summable_geometric_of_lt_one (by norm_num) (by norm_num)
-  have hle (n : ℕ) : ‖(-x) ^ (n + 1)‖ ≤ (1 / 2 : ℝ) ^ n :=
-    (norm_pow_le' _ (Nat.succ_pos n)).trans <|
-      (pow_le_pow_left₀ (norm_nonneg (-x)) (show ‖-x‖ ≤ (1 / 2 : ℝ) by simpa only [norm_neg] using hx) (n + 1)).trans <| by
-        rw [pow_succ]
-        exact mul_le_of_le_one_right (show 0 ≤ (1 / 2 : ℝ) ^ n by positivity) (by norm_num)
-  have heg : Summable (fun n : ℕ => ‖(-x) ^ (n + 1)‖) :=
-    Summable.of_nonneg_of_le (fun _ => norm_nonneg _) hle hgeo
-  have hb : ‖∑' n : ℕ, (-x) ^ (n + 1)‖ ≤ 2 := by
-    refine (norm_tsum_le_tsum_norm heg).trans ((heg.tsum_le_tsum hle hgeo).trans_eq ?_)
-    rw [tsum_geometric_of_lt_one (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)]
-    norm_num
-  rw [← sub_neg_eq_add, NormedRing.inverse_one_sub _ h]
-  refine ⟨(Units.oneSub (-x) h).isUnit, ?_⟩
-  change ‖∑' n : ℕ, (-x) ^ n‖ ≤ _
-  have ee := (summable_geometric_of_norm_lt_one h).sum_add_tsum_nat_add 1
-  rw [← ee, Finset.sum_range_one, pow_zero]
-  exact (norm_add_le _ _).trans (add_le_add_right hb _)
+    IsUnit (1 + x) ∧ ‖(1 + x)⁻¹ʳ‖ ≤ ‖(1 : PeriodicSobolevTimeAlgebra hT s)‖ + 2 :=
+  Analysis.isUnit_one_add_and_norm_inverse_le_of_half x hx
+
 /-- Evaluation of the pointwise periodic representative at one time and
 one point of the spatial cell. -/
 def PeriodicSobolevTimeAlgebra.evalAlgHom (tx : ↥(Icc 0 T) × PeriodicUnitCell) :

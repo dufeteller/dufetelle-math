@@ -322,6 +322,23 @@ after `import DufetelleMath.MathematicalFinance.TangentHigherConditionalEndpoint
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Cauchy bounds for the real periodic source derivatives
+
+`dfm.pde.periodic-lsv-real-source-cauchy-bounds` · Level A · Certified
+
+**Hypotheses.** Use the finite-radius bounds of Section 5 and a positive derivative order on the closed half-ball.
+
+**Conclusion.** The real operator norm in each positive order j is at most (2j/R)^j M_N.
+
+**Formal proof.** Apply the complex Cauchy estimate to the bounded periodic extension. Show agreement with the real source by functoriality of the binomial sums and ring inverse along the real embedding. Transport the bound by restriction of scalars and the isometric embeddings.
+
+**Scope.** The estimate is on six field increments. A separate result must connect it to the state and data spaces of the fixed-point equation.
+
+Lean declaration `DufetelleMath.MathematicalFinance.norm_iteratedFDeriv_periodicPhysicalNonlinearSourceOnIncrements_le`
+after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearSourceComplex`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicNonlinearSourceComplex.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Closed scalar price flux remainder at higher Sobolev order
 
 `dfm.pde.periodic-lsv-appendix-scalar-closed-flux-remainder` · Level A · Certified
@@ -676,6 +693,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicSobolevTimeOperators`. [
 
 Lean declaration `DufetelleMath.MathematicalFinance.PeriodicSobolevTimeAlgebra.fractionalPowers_hasFPowerSeriesOnBall`
 after `import DufetelleMath.MathematicalFinance.PeriodicSobolevTimeFractionalPowers`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicSobolevTimeFractionalPowers.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Holomorphic periodic source with its real reference bound
+
+`dfm.pde.periodic-lsv-holomorphic-source-radius` · Level A · Certified
+
+**Hypotheses.** Take the renormalized periodic time algebra and the four finite-radius bounds of Section 5, with real reference fields.
+
+**Conclusion.** The projectively complexified source is analytic on the open ball of the six complex increments and is uniformly bounded there by the real reference expression M_N.
+
+**Formal proof.** Extend the five contractive real maps without changing their norms. The four coefficient variations obey the same half-ball bounds. Combine their convergent power series with the polynomial operations and bounded Bochner maps.
+
+**Scope.** The increment norm is the maximum of the six field norms.
+
+Lean declaration `DufetelleMath.MathematicalFinance.analyticOnNhd_and_norm_periodicComplexNonlinearSourceOnIncrements`
+after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearSourceComplex`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicNonlinearSourceComplex.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

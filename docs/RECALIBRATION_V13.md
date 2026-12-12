@@ -1153,8 +1153,17 @@ d’un espace de Banach réel est complète. L’inclusion réelle est
 isométrique et le prolongement complexe d’un opérateur linéaire borné
 conserve sa norme. La norme projective est sous-multiplicative pour une
 algèbre commutative et l’inclusion préserve alors le produit et l’unité.
-Le prolongement analytique de la source LSV et l’application de la
-borne de Cauchy à ce prolongement restent à établir.
+Le [prolongement holomorphe de la source périodique](../DufetelleMath/MathematicalFinance/PeriodicNonlinearSourceComplex.lean)
+utilise les prolongements de la projection de fibre et des quatre
+opérateurs de Bochner. Il satisfait la même majoration `M_N` sur la
+boule complexe ouverte. Les séries binomiales convergentes et les
+inverses d’éléments inversibles commutent avec l’inclusion réelle.
+La restriction redonne donc la source réelle et la borne de Cauchy
+`Hⱼ = (2j/R)^j M_N` s’applique aux dérivées réelles et complexes sur
+la demi-boule fermée pour la norme maximale des six incréments.
+Le passage aux espaces d’état et de données de l’équation (4) requiert
+leur raccord à ces incréments et l’identification de la dérivée d’état
+avec la tangente de l’équation linéarisée.
 
 ## Transposition du payoff terminal au §6
 

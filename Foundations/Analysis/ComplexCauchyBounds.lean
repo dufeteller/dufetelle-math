@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
+import Mathlib.Analysis.Calculus.ContDiff.RestrictScalars
 
 /-! Cauchy estimates for successive Fréchet derivatives on balls in complex normed spaces. -/
 
@@ -88,5 +89,42 @@ theorem norm_iteratedFDeriv_le_of_complexBall {f : E → F} {R M : ℝ}
     exact norm_iteratedFDeriv_le_of_complexBall_slack hf hM hM₀ n ht.1
       (by linarith [mul_lt_mul_of_pos_left ht.2 hn'])
   exact hb.trans_eq (by dsimp [r]; rw [div_eq_mul_inv, ← inv_pow, inv_div, mul_comm])
+
+section RealRestriction
+
+variable {X Y E' F' : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+  [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+  [NormedAddCommGroup E'] [NormedSpace ℂ E'] [NormedSpace ℝ E'] [IsScalarTower ℝ ℂ E']
+  [NormedAddCommGroup F'] [NormedSpace ℂ F'] [NormedSpace ℝ F'] [IsScalarTower ℝ ℂ F']
+  [CompleteSpace F']
+
+/-- On an isometrically embedded real slice, an analytic extension bounds the real operator
+norm of every iterated derivative. -/
+theorem norm_iteratedFDeriv_le_of_complex_extension
+    {f : X → Y} {g : E' → F'} (i : X →ₗᵢ[ℝ] E') (k : Y →ₗᵢ[ℝ] F')
+    {u : Set E'} (hu : IsOpen u) (hg : AnalyticOnNhd ℂ g u)
+    (he : EqOn (g ∘ i) (k ∘ f) (i ⁻¹' u)) {x : X} (hx : i x ∈ u)
+    (n : ℕ) (hf : ContDiffAt ℝ n f x) :
+    ‖iteratedFDeriv ℝ n f x‖ ≤ ‖iteratedFDeriv ℂ n g (i x)‖ := by
+  have hopen : IsOpen (i ⁻¹' u) := i.continuous.isOpen_preimage _ hu
+  have hgC (y : E') (hy : y ∈ u) : ContDiffAt ℂ n g y := (hg y hy).contDiffAt
+  have hgR : ContDiffOn ℝ n g u := fun y hy => ((hg y hy).restrictScalars (𝕜 := ℝ)).contDiffAt.contDiffWithinAt
+  have hh := i.toContinuousLinearMap.iteratedFDerivWithin_comp_right hgR hu.uniqueDiffOn
+    hopen.uniqueDiffOn (x := x) hx le_rfl
+  have heq := iteratedFDerivWithin_congr (𝕜 := ℝ) he hx n
+  rw [iteratedFDerivWithin_of_isOpen n hopen hx, iteratedFDerivWithin_of_isOpen n hopen hx] at heq
+  change iteratedFDerivWithin ℝ n (g ∘ i) (i ⁻¹' u) x =
+    (iteratedFDerivWithin ℝ n g u (i x)).compContinuousLinearMap (fun _ => i.toContinuousLinearMap) at hh
+  rw [iteratedFDerivWithin_of_isOpen n hopen hx, iteratedFDerivWithin_of_isOpen n hu hx] at hh
+  have hc := (hgC (i x) hx).restrictScalars_iteratedFDeriv (𝕜 := ℝ)
+  change (iteratedFDeriv ℂ n g (i x)).restrictScalars ℝ = iteratedFDeriv ℝ n g (i x) at hc
+  rw [← hc] at hh
+  rw [← k.norm_iteratedFDeriv_comp_left hf le_rfl, ← heq, hh]
+  refine (ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _).trans ?_
+  rw [ContinuousMultilinearMap.norm_restrictScalars]
+  apply mul_le_of_le_one_right (norm_nonneg _)
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun _ _ => i.norm_toContinuousLinearMap_le)
+
+end RealRestriction
 
 end DufetelleMath.Analysis

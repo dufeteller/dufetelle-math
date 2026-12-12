@@ -2001,6 +2001,52 @@
           "dfm.analysis.complex-ball-cauchy-operator-bounds"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-holomorphic-source-radius",
+        "title": "Holomorphic periodic source with its real reference bound",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.analyticOnNhd_and_norm_periodicComplexNonlinearSourceOnIncrements",
+        "import_module": "DufetelleMath.MathematicalFinance.PeriodicNonlinearSourceComplex",
+        "keywords": [
+          "holomorphic extension",
+          "physical perturbation radius",
+          "Bochner source"
+        ],
+        "status": "certified",
+        "hypotheses": "Take the renormalized periodic time algebra and the four finite-radius bounds of Section 5, with real reference fields.",
+        "conclusion": "The projectively complexified source is analytic on the open ball of the six complex increments and is uniformly bounded there by the real reference expression M_N.",
+        "proof": "Extend the five contractive real maps without changing their norms. The four coefficient variations obey the same half-ball bounds. Combine their convergent power series with the polynomial operations and bounded Bochner maps.",
+        "limits": "The increment norm is the maximum of the six field norms.",
+        "related": [
+          "dfm.analysis.projective-complexification-operator-norm",
+          "dfm.pde.periodic-lsv-real-source-analyticity"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-real-source-cauchy-bounds",
+        "title": "Cauchy bounds for the real periodic source derivatives",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.norm_iteratedFDeriv_periodicPhysicalNonlinearSourceOnIncrements_le",
+        "import_module": "DufetelleMath.MathematicalFinance.PeriodicNonlinearSourceComplex",
+        "keywords": [
+          "Cauchy estimate",
+          "Fréchet derivative",
+          "real restriction"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the finite-radius bounds of Section 5 and a positive derivative order on the closed half-ball.",
+        "conclusion": "The real operator norm in each positive order j is at most (2j/R)^j M_N.",
+        "proof": "Apply the complex Cauchy estimate to the bounded periodic extension. Show agreement with the real source by functoriality of the binomial sums and ring inverse along the real embedding. Transport the bound by restriction of scalars and the isometric embeddings.",
+        "limits": "The estimate is on six field increments. A separate result must connect it to the state and data spaces of the fixed-point equation.",
+        "related": [
+          "dfm.analysis.complex-ball-cauchy-operator-bounds",
+          "dfm.pde.periodic-lsv-holomorphic-source-radius"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [

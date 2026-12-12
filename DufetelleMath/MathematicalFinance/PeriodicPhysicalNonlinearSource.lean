@@ -14,7 +14,7 @@ private abbrev Z := PeriodicSobolevTimeAlgebra hT s
 /-- The factor average followed by the price-coordinate lift in the
 renormalized real time algebra. -/
 noncomputable def periodicPriceFibreAverage (w : Z (hT := hT) (s := s)) : Z (hT := hT) (s := s) :=
-  ⟨periodicSobolevTimeZFibreProjection hT s w.toGraph⟩
+  (periodicTimeAlgebraFibreProjection (hT := hT) (s := s)) w
 
 omit [Fact (4 ≤ s)] in
 theorem norm_periodicPriceFibreAverage_le (w : Z (hT := hT) (s := s)) :
@@ -40,8 +40,7 @@ The inverse fields are from the unperturbed reference. -/
 noncomputable def periodicRelativePriceIncrements
     (p v inva invv invq invA dp da dv : Z (hT := hT) (s := s)) :
     Fin 4 → Z (hT := hT) (s := s) :=
-  ![da * inva, dv * invv, periodicPriceFibreAverage dp * invq,
-    (periodicPriceFibreAverage ((v+dv)*(p+dp)) - periodicPriceFibreAverage (v*p)) * invA]
+  BanachLSV.relativePriceIncrements (periodicTimeAlgebraFibreProjection (hT := hT) (s := s)) p v inva invv invq invA dp da dv
 
 set_option maxHeartbeats 2300000 in
 /-- The finite-radius conditions of Section 5 put the four relative
@@ -52,27 +51,10 @@ theorem norm_periodicRelativePriceIncrements_le_half
     (hra : R * ‖inva‖ ≤ 1/2) (hrv : R * ‖invv‖ ≤ 1/2) (hrq : R * ‖invq‖ ≤ 1/2)
     (hrA : R * (‖v‖ + ‖p‖ + 1) * ‖invA‖ ≤ 1/2)
     (i : Fin 4) :
-    ‖periodicRelativePriceIncrements p v inva invv invq invA dp da dv i‖ ≤ 1/2 := by
-  have mul_bound (u w : Z (hT := hT) (s := s)) (hu : ‖u‖ ≤ R) (hw : R*‖w‖ ≤ 1/2) :
-      ‖u*w‖ ≤ 1/2 :=
-    (norm_mul_le _ _).trans ((mul_le_mul_of_nonneg_right hu (norm_nonneg _)).trans hw)
-  fin_cases i
-  · exact mul_bound da inva ha hra
-  · exact mul_bound dv invv hv hrv
-  · exact mul_bound _ invq ((norm_periodicPriceFibreAverage_le dp).trans hp) hrq
-  · change ‖(periodicPriceFibreAverage ((v+dv)*(p+dp)) - periodicPriceFibreAverage (v*p)) * invA‖ ≤ _
-    rw [← periodicPriceFibreAverage_sub]
-    have hdecomp : (v+dv)*(p+dp) - v*p = v*dp + dv*p + dv*dp := by ring
-    have H₁ : ‖v*dp‖ ≤ R * ‖v‖ := (norm_mul_le _ _).trans
-      ((mul_le_mul_of_nonneg_left hp (norm_nonneg v)).trans_eq (mul_comm _ _))
-    have H₂ : ‖dv*p‖ ≤ R * ‖p‖ := (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_right hv (norm_nonneg _))
-    have H₃ : ‖dv*dp‖ ≤ R * 1 := (norm_mul_le _ _).trans
-      (mul_le_mul hv (hp.trans hR) (norm_nonneg dp) ((norm_nonneg dv).trans hv))
-    have hbound : ‖(v+dv)*(p+dp) - v*p‖ ≤ R*(‖v‖+‖p‖+1) := by
-      rw [hdecomp]
-      exact ((norm_add_le _ _).trans (add_le_add ((norm_add_le _ _).trans (add_le_add H₁ H₂)) H₃)).trans_eq (by ring)
-    exact (norm_mul_le _ _).trans ((mul_le_mul_of_nonneg_right
-      ((norm_periodicPriceFibreAverage_le _).trans hbound) (norm_nonneg _)).trans hrA)
+    ‖periodicRelativePriceIncrements p v inva invv invq invA dp da dv i‖ ≤ 1/2 :=
+  BanachLSV.norm_relativePriceIncrements_le_half (periodicTimeAlgebraFibreProjection (hT := hT) (s := s))
+    (norm_periodicTimeAlgebraFibreProjection_le (hT := hT) (s := s)) p v inva invv invq invA dp da dv hR hp ha hv
+    hra hrv hrq hrA i
 
 /-- The conservative source bound holds on the data radius when
 using the four relative increments of the normalized coefficients. -/
@@ -84,14 +66,11 @@ theorem norm_periodicNormalizedNonlinearSource_le_data_radius
     (hrA : R * (‖v‖ + ‖p‖ + 1) * ‖invA‖ ≤ 1/2) :
     ‖periodicNormalizedNonlinearSource (p+dp) (ρ+dρ) (η+dη) (b+db) c sqrtc
       (periodicRelativePriceIncrements p v inva invv invq invA dp da dv)‖ ≤
-      periodicNonlinearSourceReferenceBound p ρ η b c sqrtc := by
-  refine norm_periodicNormalizedNonlinearSource_le_reference p ρ η b c sqrtc _ _ _ _ _
-    (norm_periodicRelativePriceIncrements_le_half p v inva invv invq invA dp da dv hR hp ha hv hra hrv hrq hrA)
-    ?_ ?_ ?_ ?_
-  · simpa only [add_sub_cancel_left] using hp.trans hR
-  · simpa only [add_sub_cancel_left] using hρ.trans hR
-  · simpa only [add_sub_cancel_left] using hη.trans hR
-  · simpa only [add_sub_cancel_left] using hb.trans hR
+      periodicNonlinearSourceReferenceBound p ρ η b c sqrtc :=
+  BanachLSV.norm_normalizedNonlinearSource_le_data_radius (periodicTimeAlgebraFibreProjection (hT := hT) (s := s))
+    (norm_periodicTimeAlgebraFibreProjection_le (hT := hT) (s := s)) (periodicTimeAlgebraSourceOperator (hT := hT) (s := s))
+    (norm_periodicTimeAlgebraSourceOperator_le (hT := hT) (s := s)) p v ρ η b c sqrtc inva invv invq invA dp da dv dρ dη db
+    hR hp ha hv hρ hη hb hra hrv hrq hrA
 
 /-- The diagonal physical coefficient of equation (1), with the
 lifted marginal and factor moment computed from the state. -/
@@ -168,7 +147,10 @@ theorem periodicNormalizedPriceCoefficients_snd_sq
     rw [Ring.mul_inverse_cancel _ hU, ← (hf 3).1]
     change r^2*v^2 = 1
     rw [← mul_pow, mul_comm r v, show v*r = 1 from (hf 3).2, one_pow]
-  unfold periodicNormalizedPriceCoefficients
+  change (sqrtc * (PeriodicSobolevTimeAlgebra.sqrtOneAdd (x 0) *
+    PeriodicSobolevTimeAlgebra.sqrtOneAdd (x 1) * PeriodicSobolevTimeAlgebra.sqrtOneAdd (x 2) *
+    PeriodicSobolevTimeAlgebra.invSqrtOneAdd (x 3)))^2 =
+      c * ((1 + x 0) * (1 + x 1) * (1 + x 2) * (1 + x 3)⁻¹ʳ)
   simp only [mul_pow, hc, (hf 0).1, (hf 1).1, (hf 2).1, show
     PeriodicSobolevTimeAlgebra.invSqrtOneAdd (x 3)^2 = (1+x 3)⁻¹ʳ from he]
 
@@ -195,7 +177,7 @@ theorem eval_periodicNormalizedPriceCoefficients_snd_eq_sqrt
     rw [e]
     exact inv_nonneg.mpr (Real.sqrt_nonneg _)
   have hz : 0 ≤ ev (periodicNormalizedPriceCoefficients c sqrtc x).2 := by
-    unfold periodicNormalizedPriceCoefficients
+    unfold periodicNormalizedPriceCoefficients BanachLSV.normalizedPriceCoefficients
     simp only [map_mul]
     exact mul_nonneg hpos (mul_nonneg (mul_nonneg (mul_nonneg (hs 0) (hs 1)) (hs 2)) hi)
   have he := congrArg ev (periodicNormalizedPriceCoefficients_snd_sq c sqrtc x hc hx)

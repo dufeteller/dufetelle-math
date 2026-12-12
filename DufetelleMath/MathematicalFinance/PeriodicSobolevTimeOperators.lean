@@ -154,4 +154,44 @@ theorem norm_periodicSobolevTimeSourceOperator_apply_le {T : ℝ} (hT : 0 ≤ T)
       (one_mul _).symm.le.trans (mul_le_mul_of_nonneg_right hc hZ)
     _ = ‖w‖ := (PeriodicSobolevTimeAlgebra.norm_eq w).symm
 
+variable {T : ℝ} {hT : 0 ≤ T} {s : ℕ}
+
+private abbrev W (hT : 0 ≤ T) (s : ℕ) := PeriodicSobolevTimeAlgebra hT s
+
+set_option maxHeartbeats 1300000 in
+set_option synthInstance.maxHeartbeats 100000 in
+/-- The lifted fibre average as a continuous linear map on the renormalized algebra. -/
+noncomputable def periodicTimeAlgebraFibreProjection : W hT s →L[ℝ] W hT s := by
+  let P := periodicSobolevTimeZFibreProjection hT s
+  let F : W hT s →ₗ[ℝ] W hT s :=
+    { toFun := fun w => ⟨P w.toGraph⟩
+      map_add' := fun u v => congrArg (fun w : periodicSobolevTimeZ hT s => (⟨w⟩ : W hT s))
+        (map_add P u.toGraph v.toGraph)
+      map_smul' := fun c u => congrArg (fun w : periodicSobolevTimeZ hT s => (⟨w⟩ : W hT s))
+        (map_smul P c u.toGraph) }
+  exact F.mkContinuous 1 fun x => (PeriodicSobolevTimeAlgebra.norm_fibreProjection_le hT s x).trans_eq (one_mul _).symm
+
+set_option maxHeartbeats 1100000 in
+set_option synthInstance.maxHeartbeats 100000 in
+/-- The four Bochner source maps on the renormalized algebra. -/
+noncomputable def periodicTimeAlgebraSourceOperator (i : Fin 4) :
+    W hT s →L[ℝ] Lp (H s) 2 (μ T) := by
+  let D := periodicSobolevTimeZSpatialMap hT s (periodicSobolevTimeSourceOperators s i)
+  let F : W hT s →ₗ[ℝ] Lp (H s) 2 (μ T) :=
+    { toFun := fun q => D q.toGraph
+      map_add' := fun u v => map_add D u.toGraph v.toGraph
+      map_smul' := fun c u => map_smul D c u.toGraph }
+  exact F.mkContinuous 1 fun w =>
+    (norm_periodicSobolevTimeSourceOperator_apply_le hT s i w).trans_eq (one_mul _).symm
+
+theorem norm_periodicTimeAlgebraFibreProjection_le :
+    ‖(periodicTimeAlgebraFibreProjection : W hT s →L[ℝ] W hT s)‖ ≤ 1 :=
+  ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun w =>
+    (PeriodicSobolevTimeAlgebra.norm_fibreProjection_le hT s w).trans_eq (one_mul _).symm
+
+theorem norm_periodicTimeAlgebraSourceOperator_le (i : Fin 4) :
+    ‖periodicTimeAlgebraSourceOperator (hT := hT) (s := s) i‖ ≤ 1 :=
+  ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun w =>
+    (norm_periodicSobolevTimeSourceOperator_apply_le hT s i w).trans_eq (one_mul _).symm
+
 end DufetelleMath.MathematicalFinance
