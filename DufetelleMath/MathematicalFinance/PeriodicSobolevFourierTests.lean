@@ -162,4 +162,77 @@ theorem periodicSobolevH1_fourier_tests {Lx Ly : ℝ} (hx : 0 < Lx) (hy : 0 < Ly
     exact (eK _).mpr (smooth_real_fourier_coefficients hx hy P sP pP i)
   exact (eK _).mp (leK v.property)
 
+/-- The derivative coordinates of any periodic integer-order Sobolev
+field have the expected Fourier multipliers. -/
+theorem periodicSobolevHn_fourier_tests {Lx Ly : ℝ} (hx : 0 < Lx) (hy : 0 < Ly) (s : ℕ)
+    (u : periodicSobolevHn Lx Ly s) (α : PeriodicDerivativeIndex s) (i : Fin 2 → ℤ) :
+    let ν := (cellMeasure Lx).prod (cellMeasure Ly)
+    let b := rectangleFourierBasis hx hy
+    let C := Complex.ofRealCLM.compLpL 2 ν
+    let α₀ : PeriodicDerivativeIndex s := ⟨(0,0), by simp⟩
+    let a := rectangleDerivativeMultiplier Lx (i 0)
+    let d := rectangleDerivativeMultiplier Ly (i 1)
+    ⟪b i, C (u.val α)⟫_ℂ = a^(α.val.1 : ℕ) * (d^(α.val.2 : ℕ) * ⟪b i, C (u.val α₀)⟫_ℂ) := by
+  intro ν b C α₀ a d
+  let E := PeriodicRectangleL2 Lx Ly
+  let V := periodicSobolevHn Lx Ly s
+  let j := smoothPeriodicHigherSobolevLinearMap Lx Ly s
+  let M : E →L[ℝ] ℂ := ((innerSL ℂ (b i)).restrictScalars ℝ).comp C
+  let J (f : ℝ × ℝ → ℝ) (hf : ContDiff ℝ ∞ f) :=
+    (continuous_memLp_periodicRectangle Lx Ly hf.continuous).toLp f
+  have stepX (f : ℝ × ℝ → ℝ) (sf : ContDiff ℝ ∞ f) (pf : PeriodicXY f Lx Ly) :
+      M (J (partialX f) (smooth_partialX f sf)) = a * M (J f sf) :=
+    (smooth_real_fourier_coefficients hx hy f sf pf i).1
+  have stepY (f : ℝ × ℝ → ℝ) (sf : ContDiff ℝ ∞ f) (pf : PeriodicXY f Lx Ly) :
+      M (J (partialY f) (smooth_partialY f sf)) = d * M (J f sf) :=
+    (smooth_real_fourier_coefficients hx hy f sf pf i).2
+  have px (n : ℕ) (f : ℝ × ℝ → ℝ) (sf : ContDiff ℝ ∞ f) (pf : PeriodicXY f Lx Ly) :
+      PeriodicXY (repeatedPartialX n f) Lx Ly := by
+    induction n with
+    | zero => exact pf
+    | succ n ih => exact periodicXY_partialX _ _ _ (repeatedPartialX_smooth n f sf) ih
+  have py (n : ℕ) (f : ℝ × ℝ → ℝ) (sf : ContDiff ℝ ∞ f) (pf : PeriodicXY f Lx Ly) :
+      PeriodicXY (repeatedPartialY n f) Lx Ly := by
+    induction n with
+    | zero => exact pf
+    | succ n ih => exact periodicXY_partialY _ _ _ (repeatedPartialY_smooth n f sf) ih
+  have dx (n : ℕ) (f : ℝ × ℝ → ℝ) (sf : ContDiff ℝ ∞ f) (pf : PeriodicXY f Lx Ly) :
+      M (J (repeatedPartialX n f) (repeatedPartialX_smooth n f sf)) = a^n * M (J f sf) := by
+    induction n with
+    | zero => simp [repeatedPartialX]
+    | succ n ih =>
+      simpa only [repeatedPartialX, ih, pow_succ', mul_assoc] using
+        stepX (repeatedPartialX n f) (repeatedPartialX_smooth n f sf) (px n f sf pf)
+  have dy (n : ℕ) (f : ℝ × ℝ → ℝ) (sf : ContDiff ℝ ∞ f) (pf : PeriodicXY f Lx Ly) :
+      M (J (repeatedPartialY n f) (repeatedPartialY_smooth n f sf)) = d^n * M (J f sf) := by
+    induction n with
+    | zero => simp [repeatedPartialY]
+    | succ n ih =>
+      simpa only [repeatedPartialY, ih, pow_succ', mul_assoc] using
+        stepY (repeatedPartialY n f) (repeatedPartialY_smooth n f sf) (py n f sf pf)
+  let lhs (v : V) := M (v.val α)
+  let rhs (v : V) := a^(α.val.1 : ℕ) * (d^(α.val.2 : ℕ) * M (v.val α₀))
+  have cl : Continuous lhs := M.continuous.comp ((continuous_apply α).comp continuous_subtype_val)
+  have cr : Continuous rhs := continuous_const.mul (continuous_const.mul
+    (M.continuous.comp ((continuous_apply α₀).comp continuous_subtype_val)))
+  have eq : lhs = rhs := by
+    apply (denseRange_smoothPeriodicHigherSobolevLinearMap Lx Ly s).equalizer cl cr
+    funext f
+    let Fy := repeatedPartialY (α.val.2 : ℕ) f.val
+    let Fx := repeatedPartialX (α.val.1 : ℕ) Fy
+    have sfy := repeatedPartialY_smooth (α.val.2 : ℕ) f.val f.prop.1
+    have sfx := repeatedPartialX_smooth (α.val.1 : ℕ) Fy sfy
+    have qα : (j f).val α = J Fx sfx := by
+      apply Lp.ext
+      exact (smoothPeriodicHigherSobolevJet_coe Lx Ly s f α).trans
+        ((continuous_memLp_periodicRectangle Lx Ly sfx.continuous).coeFn_toLp).symm
+    have q₀ : (j f).val α₀ = J f.val f.prop.1 := by
+      apply Lp.ext
+      exact (smoothPeriodicHigherSobolevJet_coe Lx Ly s f α₀).trans
+        ((continuous_memLp_periodicRectangle Lx Ly f.prop.1.continuous).coeFn_toLp).symm
+    change M ((j f).val α) = a^(α.val.1 : ℕ) * (d^(α.val.2 : ℕ) * M ((j f).val α₀))
+    rw [qα, q₀, dx (α.val.1 : ℕ) Fy sfy (py (α.val.2 : ℕ) f.val f.prop.1 f.prop.2)]
+    exact congrArg (a^(α.val.1 : ℕ) * ·) (dy (α.val.2 : ℕ) f.val f.prop.1 f.prop.2)
+  exact congrFun eq u
+
 end DufetelleMath.MathematicalFinance

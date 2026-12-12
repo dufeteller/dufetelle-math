@@ -1,5 +1,6 @@
 import LSV.StrongExistence.EnergyNegativeSobolev
 import LSV.StrongExistence.EnergyRectanglePolynomials
+import DufetelleMath.MathematicalFinance.PeriodicHigherSobolev
 
 /-! Fourier gradient identities identify the closed real Sobolev graph. -/
 
@@ -113,5 +114,71 @@ theorem exists_memLp_periodicSobolevH1_of_fourier {S : Type*} [MeasurableSpace S
     rw [hnorm]
     exact iJ.eLpNorm_lt_top
   exact ⟨G, hfin, eg⟩
+
+/-- Fourier multiplier for a derivative of a one-dimensional mode. -/
+noncomputable def rectangleDerivativeMultiplier (L : ℝ) (i : ℤ) : ℂ :=
+  (((2 * Real.pi) * (i : ℝ) / L : ℝ) : ℂ) * Complex.I
+
+/-- The derivative of any order of a real periodic Fourier polynomial
+is the polynomial whose coefficients carry the corresponding frequency powers. -/
+theorem rectanglePolynomial_real_mixedPartial {Lx Ly : ℝ} (hx : 0 < Lx) (hy : 0 < Ly)
+    (S : Finset (Fin 2 → ℤ)) (c : (Fin 2 → ℤ) → ℂ) (α : ℕ × ℕ) :
+    mixedPartial α (fun z => (rectanglePolynomial Lx Ly S c z).re) =
+      fun z => (rectanglePolynomial Lx Ly S (fun n =>
+        rectangleDerivativeMultiplier Lx (n 0)^α.1 * (rectangleDerivativeMultiplier Ly (n 1)^α.2 * c n)) z).re := by
+  let P (c : (Fin 2 → ℤ) → ℂ) (z : ℝ × ℝ) := (rectanglePolynomial Lx Ly S c z).re
+  let f (n : Fin 2 → ℤ) := rectangleDerivativeMultiplier Lx (n 0)
+  let g (n : Fin 2 → ℤ) := rectangleDerivativeMultiplier Ly (n 1)
+  have Dx (c : (Fin 2 → ℤ) → ℂ) : partialX (P c) = P (fun n => f n * c n) :=
+    funext fun z => (rectanglePolynomial_real_derivatives hx hy S c z).1
+  have Dy (c : (Fin 2 → ℤ) → ℂ) : partialY (P c) = P (fun n => g n * c n) :=
+    funext fun z => (rectanglePolynomial_real_derivatives hx hy S c z).2
+  have dx (j : ℕ) (c : (Fin 2 → ℤ) → ℂ) : repeatedPartialX j (P c) = P (fun n => f n ^ j * c n) := by
+    induction j with
+    | zero => simp [repeatedPartialX]
+    | succ j ih => rw [repeatedPartialX, ih, Dx]; simp only [pow_succ', mul_assoc]
+  have dy (j : ℕ) (c : (Fin 2 → ℤ) → ℂ) : repeatedPartialY j (P c) = P (fun n => g n ^ j * c n) := by
+    induction j with
+    | zero => simp [repeatedPartialY]
+    | succ j ih => rw [repeatedPartialY, ih, Dy]; simp only [pow_succ', mul_assoc]
+  change repeatedPartialX α.1 (repeatedPartialY α.2 (P c)) = P _
+  rw [dy, dx]
+
+/-- Modal derivative identities at any integer order realize the actual
+periodic Sobolev graph by Fourier truncation of the original field. -/
+theorem real_fourier_derivatives_mem_periodicSobolevHn {Lx Ly : ℝ} (hx : 0 < Lx) (hy : 0 < Ly)
+    (s : ℕ) (U : RectangleState Lx Ly) (D : PeriodicDerivativeIndex s → RectangleState Lx Ly)
+    (hD : ∀ (α : PeriodicDerivativeIndex s) (n : Fin 2 → ℤ), ⟪rectangleFourierBasis hx hy n, D α⟫_ℂ =
+      rectangleDerivativeMultiplier Lx (n 0)^(α.val.1 : ℕ) *
+        (rectangleDerivativeMultiplier Ly (n 1)^(α.val.2 : ℕ) * ⟪rectangleFourierBasis hx hy n, U⟫_ℂ)) :
+    let R := Complex.reCLM.compLpL 2 ((cellMeasure Lx).prod (cellMeasure Ly))
+    (fun α => R (D α)) ∈ periodicSobolevHn Lx Ly s := by
+  intro R
+  let ν := (cellMeasure Lx).prod (cellMeasure Ly)
+  let b := rectangleFourierBasis hx hy
+  let c (n : Fin 2 → ℤ) := ⟪b n,U⟫_ℂ
+  let F (S : Finset (Fin 2 → ℤ)) (α : PeriodicDerivativeIndex s) := R (hilbertPartialSum b S (D α))
+  have conv : Tendsto F atTop (𝓝 (fun α => R (D α))) := by
+    apply tendsto_pi_nhds.mpr
+    intro α
+    apply (R.continuous.tendsto (D α)).comp
+    have hp : Tendsto (fun S : Finset (Fin 2 → ℤ) => ∑ n ∈ S, ⟪b n,D α⟫_ℂ • b n) atTop (𝓝 (D α)) :=
+      by simpa only [HasSum, SummationFilter.unconditional_filter, HilbertBasis.repr_apply_apply]
+        using b.hasSum_repr (D α)
+    simpa only [hilbertPartialSum_apply] using hp
+  apply (Submodule.isClosed_topologicalClosure _).mem_of_tendsto conv
+  refine Filter.Eventually.of_forall (fun S => ?_)
+  let P (z : ℝ × ℝ) := (rectanglePolynomial Lx Ly S c z).re
+  let u : smoothPeriodicFunctions Lx Ly := ⟨P, rectanglePolynomial_real_smooth_periodic hx hy S c⟩
+  have e (α : PeriodicDerivativeIndex s) : (F S α : ℝ × ℝ → ℝ) =ᵐ[ν]
+      mixedPartial ((α.val.1 : ℕ),(α.val.2 : ℕ)) P := by
+    refine (rectangle_real_projection_represents_polynomial hx hy S (D α)).mono fun z hz => ?_
+    exact hz.trans ((congrArg (fun c' => (rectanglePolynomial Lx Ly S c' z).re) (funext (hD α))).trans
+      (congrFun (rectanglePolynomial_real_mixedPartial hx hy S c ((α.val.1 : ℕ),(α.val.2 : ℕ))) z).symm)
+  have eqJet : F S = smoothPeriodicHigherSobolevJet Lx Ly s u := by
+    funext α
+    exact Lp.ext ((e α).trans (smoothPeriodicHigherSobolevJet_coe Lx Ly s u α).symm)
+  rw [eqJet]
+  exact subset_closure (LinearMap.mem_range_self _ u)
 
 end DufetelleMath.MathematicalFinance

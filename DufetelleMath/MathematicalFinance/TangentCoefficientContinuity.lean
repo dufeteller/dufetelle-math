@@ -121,6 +121,15 @@ structure TangentPrimitiveContinuity {P : Type*} [TopologicalSpace P] (d : P →
   volatility : TangentSpatialJetContinuity (fun p z => (d p).eta z.2)
   drift : Continuous (fun w : P × Plane => (d w.1).b w.2.2)
 
+/-- Continuous reparametrization preserves joint continuity of the
+primitive spatial jets. -/
+theorem TangentPrimitiveContinuity.pullback {P Q : Type*} [TopologicalSpace P] [TopologicalSpace Q]
+    {d : P → TorusLSVData} (hd : TangentPrimitiveContinuity d) (f : Q → P) (hf : Continuous f) :
+    TangentPrimitiveContinuity (fun q => d (f q)) :=
+  ⟨hd.density.pullback f hf, hd.variance.pullback f hf, hd.correlation.pullback f hf,
+    hd.localVariance.pullback f hf, hd.volatility.pullback f hf,
+    hd.drift.comp ((hf.comp continuous_fst).prodMk continuous_snd)⟩
+
 /-- The linear interpolation of all six primitive fields preserves joint
 continuity of their spatial jets. -/
 theorem TangentPrimitiveContinuity.interpolate {P : Type*} [TopologicalSpace P]

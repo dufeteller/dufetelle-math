@@ -462,5 +462,92 @@ theorem interpolatedTangentParabolicFamily_isInvertible_of_primitive_derivatives
   exact interpolatedTangentParabolicFamily_isInvertible_of_relative_weight hT d hx hy hd
     hρmax hρ bpos g dg exactWeight gDeriv gBound θ
 
+/-- A positive conditional density bounded away from zero gives a
+relative growth bound for its reciprocal from its own time derivative. -/
+theorem hasDerivAt_inverseDensity_relative_le {π : ℝ → ℝ} {t dπ π₀ B : ℝ}
+    (hπ : HasDerivAt π dπ t) (h₀ : 0 < π₀) (hlow : π₀ ≤ π t) (habs : |dπ| ≤ B) :
+    HasDerivAt (fun s => (π s)⁻¹) (-dπ / (π t)^2) t ∧
+      -dπ / (π t)^2 ≤ (B / π₀) * (π t)⁻¹ := by
+  have ppos : 0 < π t := h₀.trans_le hlow
+  refine ⟨hπ.inv ppos.ne', ?_⟩
+  calc
+    -dπ / (π t)^2 ≤ B / (π t)^2 :=
+      div_le_div_of_nonneg_right ((neg_le_abs _).trans habs) (sq_nonneg _)
+    _ = (B / π t) * (π t)⁻¹ := by rw [pow_two, div_mul_eq_div_div, div_eq_mul_inv (B / π t)]
+    _ ≤ (B / π₀) * (π t)⁻¹ :=
+      mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_left ((abs_nonneg _).trans habs) h₀ hlow)
+        (inv_nonneg.mpr ppos.le)
+
+set_option maxHeartbeats 1600000 in
+set_option backward.isDefEq.respectTransparency false in
+/-- The energy lower bound at the final physical reference uses only the
+reference conditional density and its time derivative for the time weight.
+The resulting bound on the inverse is independent of the bounds used at
+intermediate parameters for continuation. -/
+theorem exists_interpolatedTangentParabolicFamily_endpoint_inverse_bound {T : ℝ} (hT : 0 ≤ T)
+    (d : ↥(Icc 0 T) → TorusLSVData) (hx : ∀ t, (d t).Lx = 1) (hy : ∀ t, (d t).Ly = 1)
+    (hd : TangentPrimitiveContinuity d) {ρmax π₀ B : ℝ}
+    (hρmax : ρmax < 1) (hρ : ∀ t z, |(d t).rho z| ≤ ρmax)
+    (π πdot : ℝ → ℝ × ℝ → ℝ)
+    (hπ : ∀ (t : ↥(Icc 0 T)) z, π t.val z = (d t).p z / (d t).q z.1)
+    (h₀ : 0 < π₀) (hlow : ∀ t ∈ Icc 0 T, ∀ z, π₀ ≤ π t z)
+    (hπt : ∀ t ∈ Icc 0 T, ∀ z, HasDerivAt (fun s => π s z) (πdot t z) t ∧ |πdot t z| ≤ B)
+    {m K : ℝ} (hm : 0 < m)
+    (ha : ∀ t, ∀ x ∈ Icc (0 : ℝ) 1, m ≤ (d t).a x / 2)
+    (hb : ∀ t, ∀ x ∈ Icc (0 : ℝ) 1, |(deriv (d t).a x + (d t).a x) / 2| ≤ K) :
+    let A := interpolatedTangentParabolicFamily hT d hy hd ⟨1, right_mem_Icc.mpr zero_le_one⟩
+    ∃ C : ℝ≥0, (∀ (u : periodicEnergyGraph 1 1 T), ‖u‖ ≤ (C : ℝ) * ‖A u‖) ∧
+      (A.IsInvertible → ∀ y : Lp Dual 2 (volume.restrict (Ioc 0 T)), ‖A.inverse y‖ ≤ (C : ℝ) * ‖y‖) := by
+  intro A
+  let I := ↥(Icc 0 T)
+  let _ : LocallyCompactSpace I := (isClosed_Icc : IsClosed (Icc 0 T)).locallyCompactSpace
+  let d₁ (a : Unit × I) := d a.2
+  have hd₁ : TangentPrimitiveContinuity d₁ := hd.pullback Prod.snd continuous_snd
+  have hx₁ (a : Unit × I) : (d₁ a).Lx = 1 := hx a.2
+  have hy₁ (a : Unit × I) : (d₁ a).Ly = 1 := hy a.2
+  have c₁ : Continuous (fun w : (Unit × I) × ↥Cell =>
+      tangentCurrentCoefficientVector (d₁ w.1) w.2.val) :=
+    (@continuous_tangentCurrentCoefficientVector (Unit × I) inferInstance inferInstance inferInstance d₁ 1 hy₁ hd₁).comp
+      (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+  let P := Parameter
+  let _ : LocallyCompactSpace P := (isClosed_Icc : IsClosed (Icc (0 : ℝ) 1)).locallyCompactSpace
+  let dθ (a : P × I) := interpolateTangentReference a.1 (d a.2)
+  have hxθ (a : P × I) : (dθ a).Lx = 1 := hx a.2
+  have hyθ (a : P × I) : (dθ a).Ly = 1 := hy a.2
+  have cθ : Continuous (fun w : (P × I) × ↥Cell =>
+      tangentCurrentCoefficientVector (dθ w.1) w.2.val) :=
+    (@continuous_tangentCurrentCoefficientVector (P × I) inferInstance inferInstance inferInstance dθ 1 hyθ hd.interpolate).comp
+      (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+  let θ₁ : P := ⟨1, right_mem_Icc.mpr zero_le_one⟩
+  have same : A = tangentParabolicFamily d₁ c₁ hT () :=
+    @tangentParabolicFamily_eq_of_slice P Unit inferInstance inferInstance T hT dθ d₁ cθ c₁
+      hxθ hyθ hx₁ hy₁ θ₁ () (fun s => interpolateTangentReference_one (d s))
+  let g (_ : Unit) (t : ℝ) (z : ℝ × ℝ) := (π t z)⁻¹
+  let dg (_ : Unit) (t : ℝ) (z : ℝ × ℝ) := -πdot t z / (π t z)^2
+  have exactG (p : Unit) (t : I) (z : ℝ × ℝ) : g p t.val z = tangentInverseFibreDensity (d₁ (p,t)) z := by
+    change (π t.val z)⁻¹ = (d t).q z.1 / (d t).p z
+    rw [hπ t z, inv_div]
+  have growth (p : Unit) (t : ℝ) (ht : t ∈ Icc 0 T) (z : ℝ × ℝ) :
+      HasDerivAt (fun s => g p s z) (dg p t z) t ∧ dg p t z ≤ (B / π₀) * g p t z :=
+    hasDerivAt_inverseDensity_relative_le (hπt t ht z).1 h₀ (hlow t ht z) (hπt t ht z).2
+  have hB : 0 ≤ B := (abs_nonneg _).trans (hπt 0 (left_mem_Icc.mpr hT) (0,0)).2
+  have kernel := @exists_uniform_tangentParabolicFamily_zero_fibre_value_bound_of_relative_weight Unit
+    inferInstance inferInstance inferInstance inferInstance T hT d₁ c₁ hx₁ hy₁ hd₁
+    g dg exactG (B / π₀) ρmax (div_nonneg hB h₀.le) hρmax (fun a z => hρ a.2 z)
+    (fun p t ht z => (growth p t ht z).1) (fun p t ht z => (growth p t ht z).2)
+  obtain ⟨C₀, hZero⟩ := kernel
+  have marginal := @exists_uniform_tangentParabolicFamily_marginal_bound Unit inferInstance inferInstance
+    T hT d₁ c₁ hx₁ hy₁ m K hm (fun _ => ha) (fun _ => hb)
+  obtain ⟨Cm, hMarginal⟩ := marginal
+  have bound := @exists_uniform_tangentParabolicFamily_bound Unit inferInstance inferInstance
+    T hT d₁ c₁ Cm C₀ hMarginal hZero
+  obtain ⟨C, hbound⟩ := bound
+  have hA (u : periodicEnergyGraph 1 1 T) : ‖u‖ ≤ (C : ℝ) * ‖A u‖ := by
+    have e := congrArg (fun L : periodicEnergyGraph 1 1 T →L[ℝ] Lp Dual 2 (volume.restrict (Ioc 0 T)) =>
+      (C : ℝ) * ‖L u‖) same
+    exact (hbound () u).trans_eq e.symm
+  refine ⟨C, hA, fun hi y => ?_⟩
+  simpa only [hi.self_apply_inverse] using hA (A.inverse y)
+
 end
 end DufetelleMath.MathematicalFinance

@@ -367,6 +367,30 @@ theorem exists_uniform_tangentParabolicFamily_marginal_bound {P : Type*} [Topolo
     add_le_add_right (mul_le_mul_of_nonneg_right (show n p ≤ N from hN ⟨p, rfl⟩) hC) 1
   exact estimate.trans (mul_le_mul_of_nonneg_right (max_le_max le_rfl size) (norm_nonneg F))
 
+/-- Time paths taking the same reference values give the same physical
+parabolic operator, even if they belong to different families. -/
+theorem tangentParabolicFamily_eq_of_slice {P Q : Type*} [TopologicalSpace P] [TopologicalSpace Q]
+    {T : ℝ} (hT : 0 ≤ T) (d : P × ↥(Icc 0 T) → TorusLSVData) (d' : Q × ↥(Icc 0 T) → TorusLSVData)
+    (hc : Continuous (fun w : (P × ↥(Icc 0 T)) × ↥UnitRectangle =>
+      tangentCurrentCoefficientVector (d w.1) w.2.val))
+    (hc' : Continuous (fun w : (Q × ↥(Icc 0 T)) × ↥UnitRectangle =>
+      tangentCurrentCoefficientVector (d' w.1) w.2.val))
+    (hx : ∀ a, (d a).Lx = 1) (hy : ∀ a, (d a).Ly = 1)
+    (hx' : ∀ a, (d' a).Lx = 1) (hy' : ∀ a, (d' a).Ly = 1)
+    (p : P) (q : Q) (h : ∀ s, d (p,s) = d' (q,s)) :
+    tangentParabolicFamily d hc hT p = tangentParabolicFamily d' hc' hT q := by
+  have forms : tangentSpatialTimePath d hc hT p = tangentSpatialTimePath d' hc' hT q := by
+    apply BoundedContinuousFunction.ext
+    intro t
+    apply spatialForm_eq_of_eq_smooth
+    intro u v su sv pu pv
+    have e := tangentSpatialTimePath_on_smooth_clamped d hc hT hx hy p t u v su sv pu pv
+    have e' := tangentSpatialTimePath_on_smooth_clamped d' hc' hT hx' hy' q t u v su sv pu pv
+    dsimp only at e e'
+    rw [h (Analysis.clampTimeInterval hT t)] at e
+    exact e.trans e'.symm
+  exact congrArg (unitTimeEnergyOperator (T := T)) forms
+
 private abbrev InterpolationParameter := ↥(Icc (0 : ℝ) 1)
 
 private def interpolatedCylinder {T : ℝ} (d : ↥(Icc 0 T) → TorusLSVData)
