@@ -1820,6 +1820,50 @@
           "dfm.analysis.banach-binomial-analytic-unit-ball"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-time-algebra-fibre-projection",
+        "title": "Contractive fibre projection in the periodic Sobolev time algebra",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.PeriodicSobolevTimeAlgebra.norm_fibreProjection_le",
+        "import_module": "DufetelleMath.MathematicalFinance.PeriodicSobolevTimeOperators",
+        "keywords": [
+          "fibre average",
+          "Bochner state",
+          "Sobolev trace"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the unit-periodic Sobolev time graph, with the value and continuous trace identified by spatial restriction.",
+        "conclusion": "Lifted fibre averaging acts on the time graph and has norm at most one in the renormalized norm.",
+        "proof": "The spatial projections commute with restriction. They define substitutions on both graph coordinates. Their operator norm bounds give contractions of the supremum and Bochner norms.",
+        "limits": "The result concerns the lifted marginal on the unit torus.",
+        "related": [
+          "dfm.pde.periodic-lsv-time-algebra-fractional-powers"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-time-algebra-source-operators",
+        "title": "Four bounded spatial operators for the periodic nonlinear source",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.norm_periodicSobolevTimeSourceOperator_apply_le",
+        "import_module": "DufetelleMath.MathematicalFinance.PeriodicSobolevTimeOperators",
+        "keywords": [
+          "nonlinear source",
+          "periodic Sobolev algebra",
+          "operator norm"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the renormalized real time graph on the unit torus and one of the four spatial operators in Section 5.",
+        "conclusion": "The operator applied to the strong value has Bochner source norm at most the renormalized time graph norm.",
+        "proof": "Differentiation and restriction lower the order of the stored jet and have norm at most one. Lift each bound to Bochner L2 and use the explicit norm scaling.",
+        "limits": "The bounds concern the spatial operators preceding the nonlinear coefficient estimates.",
+        "related": [
+          "dfm.pde.periodic-lsv-time-algebra-fibre-projection"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [

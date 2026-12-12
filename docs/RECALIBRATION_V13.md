@@ -1103,7 +1103,12 @@ restrictions sont bornées en temps.
 Le [graphe de l’intersection périodique en temps](../DufetelleMath/MathematicalFinance/PeriodicSobolevTimeProduct.lean)
 est complet. Ses deux coordonnées représentent un même champ après
 restriction spatiale. Le produit est déterminé par ses valeurs pour
-chacune des deux coordonnées. Pour `s ≥ 4`, la norme somme du produit
+chacune des deux coordonnées. La
+[projection sur la marginale relevée](../DufetelleMath/MathematicalFinance/PeriodicSobolevTimeOperators.lean)
+agit sur ces deux coordonnées, préserve leur relation et a norme au
+plus un. Les quatre opérateurs de la source `B*`, `∂xy`, `∂yy/2`
+et `∂y` ont également une norme au plus un de l’algèbre réelle
+renormalisée vers `Yˢ`. Pour `s ≥ 4`, la norme somme du produit
 est au plus `4 · 2^(s+2)` fois le produit des normes sommes. Le même
 facteur donne la [norme sous-multiplicative de l’algèbre réelle](../DufetelleMath/MathematicalFinance/PeriodicSobolevTimeAlgebra.lean).
 L’algèbre est unitaire et complète. Pour `‖x‖ < 1`, la série géométrique

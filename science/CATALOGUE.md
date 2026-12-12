@@ -305,6 +305,23 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixScalarFlux`. [Lea
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Contractive fibre projection in the periodic Sobolev time algebra
+
+`dfm.pde.periodic-lsv-time-algebra-fibre-projection` · Level A · Certified
+
+**Hypotheses.** Use the unit-periodic Sobolev time graph, with the value and continuous trace identified by spatial restriction.
+
+**Conclusion.** Lifted fibre averaging acts on the time graph and has norm at most one in the renormalized norm.
+
+**Formal proof.** The spatial projections commute with restriction. They define substitutions on both graph coordinates. Their operator norm bounds give contractions of the supremum and Bochner norms.
+
+**Scope.** The result concerns the lifted marginal on the unit torus.
+
+Lean declaration `DufetelleMath.MathematicalFinance.PeriodicSobolevTimeAlgebra.norm_fibreProjection_le`
+after `import DufetelleMath.MathematicalFinance.PeriodicSobolevTimeOperators`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicSobolevTimeOperators.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Energy-class criteria for periodic calibrated entropy admissibility
 
 `dfm.pde.energy-class-entropy` · Level A · Certified
@@ -591,6 +608,23 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedFluxTest`. 
 
 Lean declaration `DufetelleMath.MathematicalFinance.abs_tangentAppendixTestFluxErrorSum_le`
 after `import DufetelleMath.MathematicalFinance.TangentAppendixCurrentBudget`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixCurrentBudget.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Four bounded spatial operators for the periodic nonlinear source
+
+`dfm.pde.periodic-lsv-time-algebra-source-operators` · Level A · Certified
+
+**Hypotheses.** Use the renormalized real time graph on the unit torus and one of the four spatial operators in Section 5.
+
+**Conclusion.** The operator applied to the strong value has Bochner source norm at most the renormalized time graph norm.
+
+**Formal proof.** Differentiation and restriction lower the order of the stored jet and have norm at most one. Lift each bound to Bochner L2 and use the explicit norm scaling.
+
+**Scope.** The bounds concern the spatial operators preceding the nonlinear coefficient estimates.
+
+Lean declaration `DufetelleMath.MathematicalFinance.norm_periodicSobolevTimeSourceOperator_apply_le`
+after `import DufetelleMath.MathematicalFinance.PeriodicSobolevTimeOperators`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicSobolevTimeOperators.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
