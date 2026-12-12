@@ -1933,6 +1933,29 @@
           "dfm.pde.periodic-lsv-physical-price-coefficients"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-real-source-analyticity",
+        "title": "Real analyticity of the periodic source on the physical-data radius",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.analyticOnNhd_periodicPhysicalNonlinearSourceOnIncrements",
+        "import_module": "DufetelleMath.MathematicalFinance.PeriodicNonlinearSourceAnalytic",
+        "keywords": [
+          "real analyticity",
+          "periodic Sobolev time algebra",
+          "physical perturbations"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the renormalized real time algebra and the four finite-radius conditions of Section 5.",
+        "conclusion": "The four-term source is real analytic in the six simultaneous increments on their open ball.",
+        "proof": "The relative increments are analytic products and fibre projections. Their half-ball bounds allow composition with the inverse and fractional-power series. The four bounded spatial maps send the resulting analytic coefficient products to the Bochner source.",
+        "limits": "The theorem gives real analyticity on the ball for the maximum of the six increment norms.",
+        "related": [
+          "dfm.pde.periodic-lsv-physical-data-radius-source-bound",
+          "dfm.pde.periodic-lsv-time-algebra-source-operators"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [

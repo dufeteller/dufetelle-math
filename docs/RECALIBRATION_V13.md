@@ -1138,8 +1138,13 @@ continu en facteur à chaque temps. Si les quatre champs de référence
 sont inversibles et que la racine de référence représente la branche
 positive, les deux coefficients normalisés retrouvent le quotient
 physique `a'v'q'/A'` et sa racine carrée positive. La majoration
-`M_N` s’applique ainsi aux données du rayon réel. Le graphe temporel
-complexe et les bornes des dérivées de la carte LSV restent à établir.
+`M_N` s’applique ainsi aux données du rayon réel. La [carte des six incréments](../DufetelleMath/MathematicalFinance/PeriodicNonlinearSourceAnalytic.lean)
+est analytique réelle sur la boule ouverte de rayon `R`. Les quatre
+variations relatives sont analytiques par continuité linéaire de la
+projection et continuité bilinéaire du produit. Leurs normes sont au
+plus `1/2`, dans le domaine des séries des facteurs de prix. Le graphe
+temporel complexe et les bornes des dérivées de la carte LSV restent à
+établir.
 
 ## Transposition du payoff terminal au §6
 

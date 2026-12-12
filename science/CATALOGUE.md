@@ -798,6 +798,23 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedIncrements`
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Real analyticity of the periodic source on the physical-data radius
+
+`dfm.pde.periodic-lsv-real-source-analyticity` · Level A · Certified
+
+**Hypotheses.** Use the renormalized real time algebra and the four finite-radius conditions of Section 5.
+
+**Conclusion.** The four-term source is real analytic in the six simultaneous increments on their open ball.
+
+**Formal proof.** The relative increments are analytic products and fibre projections. Their half-ball bounds allow composition with the inverse and fractional-power series. The four bounded spatial maps send the resulting analytic coefficient products to the Bochner source.
+
+**Scope.** The theorem gives real analyticity on the ball for the maximum of the six increment norms.
+
+Lean declaration `DufetelleMath.MathematicalFinance.analyticOnNhd_periodicPhysicalNonlinearSourceOnIncrements`
+after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearSourceAnalytic`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicNonlinearSourceAnalytic.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Reconstructed inverse bound in the Section 5 renormalized norm
 
 `dfm.pde.periodic-lsv-appendix-inverse-renormalized-bound` · Level A · Certified
