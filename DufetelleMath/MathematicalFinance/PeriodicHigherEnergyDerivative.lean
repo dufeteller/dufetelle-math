@@ -1,5 +1,7 @@
 import DufetelleMath.MathematicalFinance.PeriodicHigherEnergyEmbedding
 import DufetelleMath.MathematicalFinance.TangentWeightedBalance
+import Foundations.Analysis.TimeEnergyRegularity
+import Mathlib.Data.Fin.VecNotation
 
 /-! First spatial derivatives from the order-zero strong graph to the energy graph. -/
 
@@ -210,6 +212,91 @@ theorem norm_periodicHigherEnergyGraph_zero_value_le (T : ℝ)
     (he (Dy.compLpL 2 μ v)).trans (congrArg n ey.symm)
   have hn := congrArg₂ (fun x y : ℝ => x + y) (congrArg₂ (fun x y : ℝ => x + y) hnR hnX) hnY
   exact (norm_periodicSobolevHn_succ_lp_le 1 1 1 v).trans_eq hn
+
+local instance highSourceFormNorm : NormedAddCommGroup (H 2 →L[ℝ] H 0) :=
+  @ContinuousLinearMap.toNormedAddCommGroup ℝ ℝ (H 2) (H 0) inferInstance inferInstance
+    inferInstance inferInstance inferInstance inferInstance (RingHom.id ℝ) inferInstance
+
+local instance energySourceFormNorm : NormedAddCommGroup (E →L[ℝ] F) :=
+  @ContinuousLinearMap.toNormedAddCommGroup ℝ ℝ E F inferInstance inferInstance
+    inferInstance inferInstance inferInstance inferInstance (RingHom.id ℝ) inferInstance
+
+set_option maxHeartbeats 4000000 in
+set_option synthInstance.maxHeartbeats 160000 in
+/-- The order-zero strong graph has an a priori estimate as soon as the
+energy graph does and the two spatial commutators are bounded by the
+energy Sobolev norm. The bound includes the strong time derivative. -/
+theorem exists_periodicHigherEnergyGraph_zero_bound {T : ℝ}
+    (A : BoundedContinuousFunction ℝ (H 2 →L[ℝ] H 0))
+    (B : BoundedContinuousFunction ℝ (E →L[ℝ] F))
+    (h₀ : ∀ᵐ t ∂volume.restrict (Ioc 0 T), ∀ v : H 2,
+      periodicSobolevHnToHminusOne 1 1 0 (A t v) =
+        B t (periodicSobolevHnToH1 1 1 (show 1 ≤ 2 by decide) v))
+    (C : Fin 2 → ℝ) (hC : ∀ i, 0 ≤ C i)
+    (hcomm : ∀ i, ∀ᵐ t ∂volume.restrict (Ioc 0 T), ∀ v : H 2,
+      ‖B t (periodicSobolevH2EnergyDerivative i v) - periodicSobolevH0WeakDerivative i (A t v)‖ ≤
+        C i * ‖periodicSobolevHnToH1 1 1 (show 1 ≤ 2 by decide) v‖)
+    {K₀ : ℝ} (hK₀ : 0 ≤ K₀)
+    (hlower : ∀ u : periodicEnergyGraph 1 1 T, ‖u‖ ≤ K₀ * ‖periodicWeakTimeOperatorPath 1 1 T B u‖) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ u : periodicHigherEnergyGraph 1 1 T 0,
+      ‖u‖ ≤ K * ‖periodicHigherTimeOperatorPath 1 1 T 0 A u‖ := by
+  let μ : Measure ℝ := volume.restrict (Ioc 0 T)
+  let J := periodicSobolevHnRestrict 1 1 (Nat.zero_le 2)
+  let J' := periodicSobolevMass 1 1
+  let P : Fin 3 → H 2 →L[ℝ] E :=
+    ![periodicSobolevHnToH1 1 1 (show 1 ≤ 2 by decide),
+      periodicSobolevH2EnergyDerivative 0, periodicSobolevH2EnergyDerivative 1]
+  let Q : Fin 3 → H 0 →L[ℝ] F :=
+    ![periodicSobolevHnToHminusOne 1 1 0, periodicSobolevH0WeakDerivative 0, periodicSobolevH0WeakDerivative 1]
+  let D : Fin 3 → ℝ := ![0,C 0,C 1]
+  have hD (i : Fin 3) : 0 ≤ D i := by
+    fin_cases i
+    · exact le_rfl
+    · exact hC 0
+    · exact hC 1
+  have hJ (i : Fin 3) : J'.comp (P i) = (Q i).comp J := by
+    fin_cases i
+    · apply ContinuousLinearMap.ext
+      intro u
+      apply ContinuousLinearMap.ext
+      intro v
+      rfl
+    · exact periodicSobolevH2EnergyDerivative_mass 0
+    · exact periodicSobolevH2EnergyDerivative_mass 1
+  have h (i : Fin 3) : ∀ᵐ t ∂μ, ∀ v : H 2,
+      ‖B t (P i v) - Q i (A t v)‖ ≤ D i * ‖P 0 v‖ := by
+    fin_cases i
+    · filter_upwards [h₀] with t ht v
+      change ‖B t (P 0 v) - Q 0 (A t v)‖ ≤ 0 * ‖P 0 v‖
+      have e : Q 0 (A t v) = B t (P 0 v) := ht v
+      have ez : B t (P 0 v) - B t (P 0 v) = 0 := sub_self (B t (P 0 v))
+      have en : ‖(0 : F)‖ = 0 := ContinuousLinearMap.opNorm_zero
+      rw [e, ez, en, zero_mul]
+    · exact hcomm 0
+    · exact hcomm 1
+  have hvalue (u : periodicHigherEnergyGraph 1 1 T 0) :
+      ‖u.val.1‖ ≤ ∑ i, ‖(P i).compLpL 2 μ u.val.1‖ := by
+    rw [Fin.sum_univ_succ]
+    have e : (∑ i : Fin 2, ‖(P i.succ).compLpL 2 μ u.val.1‖) =
+        ‖(P 1).compLpL 2 μ u.val.1‖ + ‖(P 2).compLpL 2 μ u.val.1‖ := Fin.sum_univ_two _
+    rw [e, ← add_assoc]
+    exact norm_periodicHigherEnergyGraph_zero_value_le T u
+  let q (i : Fin 3) : Lp (H 0) 2 μ →L[ℝ] Lp F 2 μ :=
+    @ContinuousLinearMap.compLpL ℝ (H 0) F _ 2 μ
+      (inferInstanceAs (NormedAddCommGroup (H 0))) (inferInstanceAs (NormedAddCommGroup F))
+      ℝ ℝ inferInstance inferInstance (inferInstanceAs (NormedSpace ℝ (H 0)))
+      (inferInstanceAs (NormedSpace ℝ F)) (RingHom.id ℝ) inferInstance inferInstance (Q i)
+  let K₁ := ∑ i : Fin 3, K₀ * (‖q i‖ + D i * (K₀ * ‖q 0‖))
+  have hK₁ : 0 ≤ K₁ := Finset.sum_nonneg fun i _ =>
+    mul_nonneg hK₀ (add_nonneg (q i).opNorm_nonneg (mul_nonneg (hD i) (mul_nonneg hK₀ (q 0).opNorm_nonneg)))
+  refine ⟨max K₁ (1 + ‖A‖ * K₁), hK₁.trans (le_max_left _ _), fun u => ?_⟩
+  exact @Analysis.norm_timeEnergyGraph_le_of_lower_graph_estimate (H 2) (H 0) E F
+    (inferInstanceAs (NormedAddCommGroup (H 2))) (inferInstanceAs (NormedSpace ℝ (H 2)))
+    (inferInstanceAs (NormedAddCommGroup (H 0))) (inferInstanceAs (NormedSpace ℝ (H 0)))
+    (inferInstanceAs (NormedAddCommGroup E)) (inferInstanceAs (NormedSpace ℝ E))
+    (inferInstanceAs (NormedAddCommGroup F)) (inferInstanceAs (NormedSpace ℝ F))
+    (completeSpace_periodicSobolevHn 1 1 0) (inferInstanceAs (CompleteSpace (E →L[ℝ] ℝ)))
+    μ inferInstance inferInstance (Fin 3) inferInstance 0 J J' 0 A B P Q hJ h₀ D hD h K₀ hK₀ hlower u (hvalue u)
 
 end
 end DufetelleMath.MathematicalFinance

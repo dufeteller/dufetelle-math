@@ -786,8 +786,10 @@ de dérivée temporelle s’annulent. Le [passage de l’estimation à
 l’ordre suivant](../Foundations/Analysis/TimeEnergyRegularity.lean)
 donne une borne explicite pour tout le graphe à partir de l’estimation
 inférieure, des normes des applications sur les sources et des
-constantes des commutateurs spatiaux. L’application de cette borne à
-l’opérateur physique complet, l’estimation uniforme et la surjectivité
+constantes des commutateurs spatiaux. À l’ordre zéro du graphe fort,
+Lean déduit déjà la borne du champ et de sa dérivée temporelle sous
+les deux bornes de commutateur de `H¹` vers `H⁻¹`. La vérification
+de ces bornes pour l’opérateur physique complet, l’estimation uniforme et la surjectivité
 aux ordres supérieurs restent à établir le long du chemin.
 
 ### Dépendance des constantes de continuation
