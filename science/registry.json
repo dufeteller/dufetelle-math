@@ -2321,6 +2321,28 @@
           "dfm.pde.periodic-lsv-source-state-data-sum-bounds"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.analysis.analytic-branch-taylor-segment-remainders",
+        "title": "Exact factorial Taylor bounds on a Banach-space segment",
+        "domain": "analysis",
+        "tier": "A",
+        "name": "DufetelleMath.Analysis.analyticOnNhd_taylor_segment_remainders",
+        "import_module": "Foundations.Analysis.TaylorSegmentRemainder",
+        "keywords": [
+          "Taylor remainder",
+          "analytic branch",
+          "Fréchet derivative"
+        ],
+        "status": "certified",
+        "hypotheses": "Let the segment lie in an open analytic domain and bound the second and third Fréchet derivatives by U₂ and U₃.",
+        "conclusion": "The first Taylor remainder has norm at most U₂ times the squared increment norm divided by 2. The second has norm at most U₃ times the cubed increment norm divided by 6.",
+        "proof": "Compose along the affine segment and apply the one-dimensional integral remainder. Bound the evaluated multilinear derivative by its operator norm and integrate the nonnegative Taylor weight.",
+        "limits": "The segment and both endpoints must lie in the open domain where the derivative bounds hold.",
+        "related": [
+          "dfm.pde.periodic-lsv-quantitative-recalibration-branch"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [

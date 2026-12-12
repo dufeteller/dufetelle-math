@@ -73,6 +73,23 @@ after `import Foundations.Analysis.ComplexCauchyBounds`. [Lean source](../Founda
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Exact factorial Taylor bounds on a Banach-space segment
+
+`dfm.analysis.analytic-branch-taylor-segment-remainders` · Level A · Certified
+
+**Hypotheses.** Let the segment lie in an open analytic domain and bound the second and third Fréchet derivatives by U₂ and U₃.
+
+**Conclusion.** The first Taylor remainder has norm at most U₂ times the squared increment norm divided by 2. The second has norm at most U₃ times the cubed increment norm divided by 6.
+
+**Formal proof.** Compose along the affine segment and apply the one-dimensional integral remainder. Bound the evaluated multilinear derivative by its operator norm and integrate the nonnegative Taylor weight.
+
+**Scope.** The segment and both endpoints must lie in the open domain where the derivative bounds hold.
+
+Lean declaration `DufetelleMath.Analysis.analyticOnNhd_taylor_segment_remainders`
+after `import Foundations.Analysis.TaylorSegmentRemainder`. [Lean source](../Foundations/Analysis/TaylorSegmentRemainder.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Projective complexification preserves the norm of bounded linear maps
 
 `dfm.analysis.projective-complexification-operator-norm` · Level A · Certified

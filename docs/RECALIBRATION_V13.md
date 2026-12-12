@@ -1236,6 +1236,14 @@ lorsque la densité de référence satisfait (1). La préservation de la
 positivité, de la masse et de la calibration du théorème 3.1 reste à
 raccorder à cette branche.
 
+Les [restes intégraux le long d’un segment](../Foundations/Analysis/TaylorSegmentRemainder.lean)
+donnent les facteurs `1/2` au premier ordre et `1/6` au second ordre.
+On applique le théorème de Taylor à `t ↦ u(e + tv)` sur `[0,1]`, puis
+on intègre le poids `(1−t)^n/n!`. Pour la branche analytique, les bornes
+`U₂` et `U₃` donnent respectivement `U₂ ‖v‖²/2` et `U₃ ‖v‖³/6` pour
+tout segment dans la boule ouverte des données. La translation par la
+densité de référence s’annule dans les deux restes.
+
 ## Transposition du payoff terminal au §6
 
 La [transposition de la trace terminale](../Foundations/Analysis/TerminalTraceTransposition.lean)
