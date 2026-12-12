@@ -1215,8 +1215,14 @@ hessien dans la norme somme sur les directions, on obtient
 `U₂ = 2BH₂(1+U₁)²`. La troisième différentiation donne un terme avec
 la dérivée troisième du résidu et trois termes qui font intervenir
 son hessien et la dérivée seconde de la branche. Les bornes en norme
-somme donnent `U₃ = 2B[H₃(1+U₁)³ + 3H₂(1+U₁)U₂]`. Le raccord des
-bornes du résidu à la source périodique reste à établir.
+somme donnent `U₃ = 2B[H₃(1+U₁)³ + 3H₂(1+U₁)U₂]`. Pour une
+[source analytique sur le produit en norme somme](../Foundations/Analysis/PreconditionedSourceBranch.lean),
+les estimations de la source donnent la variation du résidu et de sa
+dérivée d’état dans (4). Sous la borne d’inverse `B` à la référence,
+la branche obtenue est unique dans la boule fermée des états pour
+chaque donnée de rayon `Rd`. Elle est analytique sur l’intérieur de
+la boule des données, y satisfait (5), et conserve le majorant
+a posteriori par le résidu sur la boule fermée.
 
 ## Transposition du payoff terminal au §6
 

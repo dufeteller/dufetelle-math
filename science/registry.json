@@ -2274,6 +2274,29 @@
           "dfm.pde.periodic-lsv-renormalized-inverse-bound"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.analysis.analytic-source-branch-sum-norm-radii",
+        "title": "Analytic branch for a source on the sum-norm product",
+        "domain": "analysis",
+        "tier": "A",
+        "name": "DufetelleMath.Analysis.exists_analytic_centeredSourceResidual_branch",
+        "import_module": "Foundations.Analysis.PreconditionedSourceBranch",
+        "keywords": [
+          "residual radius",
+          "analytic implicit branch",
+          "sum norm"
+        ],
+        "status": "certified",
+        "hypotheses": "Take an analytic source on a ball in the sum norm on state and data, with three derivative bounds on the half-ball and an inverse bound for the reference state derivative.",
+        "conclusion": "The centered residual has a unique zero in the specified state ball for each datum in the closed data ball. The branch is analytic on the interior, obeys the three derivative bounds of equation (5), and carries a residual error certificate.",
+        "proof": "Apply the mean value inequality to the source and its first derivative to obtain the residual contraction. Use the implicit function theorem at branch points and differentiate in the sum-norm directions.",
+        "limits": "The source and the reference inverse bounds are abstract hypotheses.",
+        "related": [
+          "dfm.analysis.preconditioned-analytic-branch-third-bound",
+          "dfm.pde.periodic-lsv-source-state-data-sum-bounds"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [

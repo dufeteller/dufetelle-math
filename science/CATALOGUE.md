@@ -22,6 +22,23 @@ index also covers structural and technical declarations.
 
 ## Analysis
 
+### Analytic branch for a source on the sum-norm product
+
+`dfm.analysis.analytic-source-branch-sum-norm-radii` · Level A · Certified
+
+**Hypotheses.** Take an analytic source on a ball in the sum norm on state and data, with three derivative bounds on the half-ball and an inverse bound for the reference state derivative.
+
+**Conclusion.** The centered residual has a unique zero in the specified state ball for each datum in the closed data ball. The branch is analytic on the interior, obeys the three derivative bounds of equation (5), and carries a residual error certificate.
+
+**Formal proof.** Apply the mean value inequality to the source and its first derivative to obtain the residual contraction. Use the implicit function theorem at branch points and differentiate in the sum-norm directions.
+
+**Scope.** The source and the reference inverse bounds are abstract hypotheses.
+
+Lean declaration `DufetelleMath.Analysis.exists_analytic_centeredSourceResidual_branch`
+after `import Foundations.Analysis.PreconditionedSourceBranch`. [Lean source](../Foundations/Analysis/PreconditionedSourceBranch.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic residual branch with its first derivative bound
 
 `dfm.analysis.preconditioned-analytic-branch-first-bound` · Level A · Certified
