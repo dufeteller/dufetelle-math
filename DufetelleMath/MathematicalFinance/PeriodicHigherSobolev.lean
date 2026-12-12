@@ -383,6 +383,38 @@ theorem norm_periodicSobolevHn_succ_lp_le {μ : Measure ℝ} (Lx Ly : ℝ) (s : 
     _ ≤ ‖scalar r‖ + ‖scalar x‖ + ‖scalar y‖ := add_le_add (norm_add_le _ _) le_rfl
     _ = ‖r‖ + ‖x‖ + ‖y‖ := by rw [scalarNorm, scalarNorm, scalarNorm]
 
+/-- Restricting the derivative jet before or after price differentiation
+selects the same coordinates. -/
+theorem periodicSobolevHnDx_comp_restrict (Lx Ly : ℝ) {r s : ℕ} (h : r ≤ s) :
+    (periodicSobolevHnDx Lx Ly r).comp (periodicSobolevHnRestrict Lx Ly (Nat.succ_le_succ h)) =
+      (periodicSobolevHnRestrict Lx Ly h).comp (periodicSobolevHnDx Lx Ly s) := by
+  apply ContinuousLinearMap.ext
+  intro u
+  apply Subtype.ext
+  funext α
+  rfl
+
+/-- Restricting the derivative jet before or after factor differentiation
+selects the same coordinates. -/
+theorem periodicSobolevHnDy_comp_restrict (Lx Ly : ℝ) {r s : ℕ} (h : r ≤ s) :
+    (periodicSobolevHnDy Lx Ly r).comp (periodicSobolevHnRestrict Lx Ly (Nat.succ_le_succ h)) =
+      (periodicSobolevHnRestrict Lx Ly h).comp (periodicSobolevHnDy Lx Ly s) := by
+  apply ContinuousLinearMap.ext
+  intro u
+  apply Subtype.ext
+  funext α
+  rfl
+
+/-- Price and factor differentiation commute on the closed higher graphs. -/
+theorem periodicSobolevHnDx_comp_dy (Lx Ly : ℝ) (s : ℕ) :
+    (periodicSobolevHnDx Lx Ly s).comp (periodicSobolevHnDy Lx Ly (s + 1)) =
+      (periodicSobolevHnDy Lx Ly s).comp (periodicSobolevHnDx Lx Ly (s + 1)) := by
+  apply ContinuousLinearMap.ext
+  intro u
+  apply Subtype.ext
+  funext α
+  rfl
+
 section HigherEnergy
 
 set_option synthInstance.maxHeartbeats 120000

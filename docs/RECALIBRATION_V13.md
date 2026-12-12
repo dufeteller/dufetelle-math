@@ -751,7 +751,13 @@ sont denses dans son noyau spatial. Pour un opérateur de fibre composé
 d’une moyenne entre deux multiplicateurs, chaque commutateur est la somme
 des deux termes où la dérivée touche l’un des coefficients. Sa norme est
 bornée par la norme de l’entrée à l’ordre inférieur multipliée par la somme
-des produits des normes des multiplicateurs correspondants.
+des produits des normes des multiplicateurs correspondants. Les
+[commutateurs des courants assemblés](../DufetelleMath/MathematicalFinance/TangentHigherCurrentCommutators.lean)
+sont exacts sur les graphes fermés. Ils utilisent la dérivée de chacun
+des six coefficients et le commutateur du noyau en fibre. Leur divergence
+donne le commutateur du générateur fort, qui se factorise par `H^(s+2)`
+après restriction de l’entrée de `H^(s+3)`. La formule s’étend aux
+courants `L²` d’un champ `H¹`, utilisés à l’ordre énergie.
 L’[opérateur tangent fort](../DufetelleMath/MathematicalFinance/TangentHigherSobolevCurrents.lean)
 combine ces deux constructions pour réaliser la divergence négative des
 courants physiques de `H^(s+2)` vers `H^s`. Son action sur un champ lisse
