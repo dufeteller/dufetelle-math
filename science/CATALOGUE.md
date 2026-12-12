@@ -373,6 +373,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicSobolevTimeOperators`. [
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Density differential of the four-term periodic source
+
+`dfm.pde.periodic-lsv-state-source-differential` · Level A · Certified
+
+**Hypotheses.** Use the periodic real time algebra and vary only the density at the reference.
+
+**Conclusion.** The density derivative has the diagonal correction u minus p times the relative moment variation and the mixed correction with half that factor.
+
+**Formal proof.** Extract the first coefficient of the binomial and alternating geometric series, then differentiate the four products and apply the spatial source maps.
+
+**Scope.** The operator is expressed in the time algebra before identification with the closed physical tangent of Appendix A.
+
+Lean declaration `DufetelleMath.MathematicalFinance.fderiv_periodicPhysicalNonlinearSource_state_apply`
+after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearSourceDerivative`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicNonlinearSourceDerivative.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Energy-class criteria for periodic calibrated entropy admissibility
 
 `dfm.pde.energy-class-entropy` · Level A · Certified
@@ -982,6 +999,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicPhysicalNonlinearSource`
 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_tangentAppendixClosedWeight_timeDerivative_of_conditionalDensity`
 after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedWeightTime`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixClosedWeightTime.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Transport of the periodic parabolic inverse bound to the Section 5 norm
+
+`dfm.pde.periodic-lsv-renormalized-inverse-bound` · Level A · Certified
+
+**Hypotheses.** Give an invertible operator on the higher periodic graph and an inverse estimate in the renormalized Appendix A norm.
+
+**Conclusion.** The operator on the complete renormalized graph is invertible with the given inverse bound in operator norm.
+
+**Formal proof.** Represent the state and time derivative as a closed subspace of the sum-norm product. Identify its trajectories with the original graph and use uniqueness of the zero-trace continuous representative at every horizon.
+
+**Scope.** The estimate is on the unit torus.
+
+Lean declaration `DufetelleMath.MathematicalFinance.periodicRenormalizedInverse_bound`
+after `import DufetelleMath.MathematicalFinance.PeriodicRenormalizedHigherEnergyGraph`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicRenormalizedHigherEnergyGraph.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

@@ -48,6 +48,15 @@ private theorem eq_of_traceToLp_eq_of_zero {T : ℝ} (hT : 0 ≤ T)
     have e : U t.val = W t.val := cl t.prop
     simpa only [U, W, clampTimeInterval_apply_of_mem hT t.prop, Subtype.coe_eta] using e
 
+omit [CompleteSpace V] in
+/-- A continuous time representative is determined by its Bochner values and initial trace. -/
+theorem eq_of_ae_eq_clamped_of_eq_initial {T : ℝ} (hT : 0 ≤ T) (f g : C(Time T, V))
+    (hz : f ⟨0,left_mem_Icc.mpr hT⟩ = g ⟨0,left_mem_Icc.mpr hT⟩)
+    (h : (fun t => f (clampTimeInterval hT t)) =ᵐ[timeMeasure T]
+      fun t => g (clampTimeInterval hT t)) : f = g :=
+  eq_of_traceToLp_eq_of_zero hT f g hz
+    (Lp.ext ((traceToLp_ae hT f).trans (h.trans (traceToLp_ae hT g).symm)))
+
 /-- If every image under a Bochner map has a continuous zero-trace
 representative, taking that representative is bounded and linear. -/
 theorem exists_bounded_zeroTrace_of_continuous_representatives {T : ℝ} (hT : 0 ≤ T)

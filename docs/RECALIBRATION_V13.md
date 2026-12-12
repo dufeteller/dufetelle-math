@@ -1161,9 +1161,23 @@ inverses d’éléments inversibles commutent avec l’inclusion réelle.
 La restriction redonne donc la source réelle et la borne de Cauchy
 `Hⱼ = (2j/R)^j M_N` s’applique aux dérivées réelles et complexes sur
 la demi-boule fermée pour la norme maximale des six incréments.
-Le passage aux espaces d’état et de données de l’équation (4) requiert
-leur raccord à ces incréments et l’identification de la dérivée d’état
-avec la tangente de l’équation linéarisée.
+
+Le [graphe renormalisé à trace nulle](../DufetelleMath/MathematicalFinance/PeriodicRenormalizedHigherEnergyGraph.lean)
+est complet pour `‖u‖_Z + ‖uₜ‖_Y` et linéairement équivalent au graphe
+parabolique de l’annexe A. Toute borne d’inverse exprimée dans cette
+norme devient une borne d’opérateur sur le graphe renormalisé.
+Sur le tore unité, l’[inclusion des données continues](../DufetelleMath/MathematicalFinance/PeriodicContinuousDataEmbedding.lean)
+est bornée par `4 · 2^(s+2) (1 + √T)`. Le terme `1` vient de la
+restriction spatiale de la trace et `√T` de la norme de Bochner du
+chemin de données. Le raccord des six incréments à la norme somme sur
+l’état et les chemins de coefficients reste à établir.
+
+La [dérivée d’état de la source](../DufetelleMath/MathematicalFinance/PeriodicNonlinearSourceDerivative.lean)
+fait apparaître `u − pℓ(u)` dans le flux diagonal et `u − pℓ(u)/2`
+dans le flux mixte, avec `ℓ(u) = P(vu)/A − P(u)/q`. L’évaluation de
+`ℓ(u)` donne les deux rapports des intégrales de fibre. Le raccord entre
+cette formule dans l’algèbre temporelle et l’opérateur parabolique
+physique de l’annexe A reste à établir.
 
 ## Transposition du payoff terminal au §6
 

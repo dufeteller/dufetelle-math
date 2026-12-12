@@ -2047,6 +2047,51 @@
           "dfm.pde.periodic-lsv-holomorphic-source-radius"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-renormalized-inverse-bound",
+        "title": "Transport of the periodic parabolic inverse bound to the Section 5 norm",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.periodicRenormalizedInverse_bound",
+        "import_module": "DufetelleMath.MathematicalFinance.PeriodicRenormalizedHigherEnergyGraph",
+        "keywords": [
+          "zero initial trace",
+          "parabolic inverse",
+          "operator norm"
+        ],
+        "status": "certified",
+        "hypotheses": "Give an invertible operator on the higher periodic graph and an inverse estimate in the renormalized Appendix A norm.",
+        "conclusion": "The operator on the complete renormalized graph is invertible with the given inverse bound in operator norm.",
+        "proof": "Represent the state and time derivative as a closed subspace of the sum-norm product. Identify its trajectories with the original graph and use uniqueness of the zero-trace continuous representative at every horizon.",
+        "limits": "The estimate is on the unit torus.",
+        "related": [
+          "dfm.pde.periodic-lsv-real-source-cauchy-bounds"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-state-source-differential",
+        "title": "Density differential of the four-term periodic source",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.fderiv_periodicPhysicalNonlinearSource_state_apply",
+        "import_module": "DufetelleMath.MathematicalFinance.PeriodicNonlinearSourceDerivative",
+        "keywords": [
+          "state derivative",
+          "fibre correction",
+          "conditional moment"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the periodic real time algebra and vary only the density at the reference.",
+        "conclusion": "The density derivative has the diagonal correction u minus p times the relative moment variation and the mixed correction with half that factor.",
+        "proof": "Extract the first coefficient of the binomial and alternating geometric series, then differentiate the four products and apply the spatial source maps.",
+        "limits": "The operator is expressed in the time algebra before identification with the closed physical tangent of Appendix A.",
+        "related": [
+          "dfm.pde.periodic-lsv-holomorphic-source-radius",
+          "dfm.pde.periodic-lsv-real-source-analyticity"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [

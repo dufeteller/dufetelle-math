@@ -4,6 +4,7 @@ import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
 /-! Complete Bochner graphs with a continuous lower-order representative. -/
 
 open MeasureTheory Set
+open scoped ENNReal
 
 namespace DufetelleMath.Analysis
 
@@ -15,19 +16,46 @@ private abbrev timeMeasure (T : ℝ) : Measure ℝ := volume.restrict (Ioc 0 T)
 variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-private def continuousImageGraph_toLp {T : ℝ} (hT : 0 ≤ T) :
+/-- Embed a continuous time path in Bochner L² using the clamped representative. -/
+def clampedContinuousTimeToLp {T : ℝ} (hT : 0 ≤ T) :
     C(Time T, V) →L[ℝ] Lp V 2 (timeMeasure T) :=
   (BoundedContinuousFunction.toLp 2 (timeMeasure T) ℝ).comp
     ((BoundedContinuousFunction.compContinuousCLM V ℝ (clampTimeInterval hT)).comp
       (ContinuousMap.linearIsometryBoundedOfCompact (Time T) V ℝ).toContinuousLinearEquiv.toContinuousLinearMap)
 
-private theorem continuousImageGraph_toLp_ae {T : ℝ} (hT : 0 ≤ T) (g : C(Time T,V)) :
-    continuousImageGraph_toLp hT g =ᵐ[timeMeasure T] fun t => g (clampTimeInterval hT t) :=
+/-- The clamped path represents its Bochner image almost everywhere. -/
+theorem clampedContinuousTimeToLp_ae {T : ℝ} (hT : 0 ≤ T) (g : C(Time T,V)) :
+    clampedContinuousTimeToLp hT g =ᵐ[timeMeasure T] fun t => g (clampTimeInterval hT t) :=
   BoundedContinuousFunction.coeFn_toLp 2 (timeMeasure T) ℝ _
+
+/-- The clamped path has Bochner norm at most `√T` times its uniform norm. -/
+theorem norm_clampedContinuousTimeToLp_le {T : ℝ} (hT : 0 ≤ T) (g : C(Time T, V)) :
+    ‖clampedContinuousTimeToLp hT g‖ ≤ Real.sqrt T * ‖g‖ := by
+  let f := (BoundedContinuousFunction.compContinuousCLM V ℝ (clampTimeInterval hT))
+    ((ContinuousMap.linearIsometryBoundedOfCompact (Time T) V ℝ) g)
+  have he : ‖f‖ ≤ ‖g‖ := by
+    change ‖(BoundedContinuousFunction.compContinuousCLM V ℝ (clampTimeInterval hT))
+      ((ContinuousMap.linearIsometryBoundedOfCompact (Time T) V ℝ) g)‖ ≤ ‖g‖
+    refine (ContinuousLinearMap.le_opNorm _ _).trans ?_
+    rw [LinearIsometryEquiv.norm_map]
+    exact mul_le_of_le_one_left (norm_nonneg _) (BoundedContinuousFunction.norm_compContinuousCLM_le_one _)
+  have hm : (measureUnivNNReal (timeMeasure T) : ℝ) = T := by
+    change (timeMeasure T univ).toReal = T
+    rw [show timeMeasure T univ = ENNReal.ofReal T by simp [timeMeasure, Real.volume_Ioc], ENNReal.toReal_ofReal hT]
+  have hC : ((measureUnivNNReal (timeMeasure T)) ^ ((2 : ℝ≥0∞).toReal⁻¹) : ℝ) = Real.sqrt T := by
+    rw [hm, Real.sqrt_eq_rpow]
+    norm_num
+  change ‖(BoundedContinuousFunction.toLp 2 (timeMeasure T) ℝ) f‖ ≤ _
+  refine (ContinuousLinearMap.le_opNorm _ _).trans ?_
+  have hb : ‖(BoundedContinuousFunction.toLp 2 (timeMeasure T) ℝ : (BoundedContinuousFunction ℝ V) →L[ℝ] Lp V 2 (timeMeasure T))‖ ≤ Real.sqrt T := by
+    rw [← hC]
+    exact BoundedContinuousFunction.toLp_norm_le (timeMeasure T) (E := V) (p := 2) (𝕜 := ℝ)
+  exact mul_le_mul hb he (norm_nonneg _) (Real.sqrt_nonneg _)
+
 
 private def continuousImageGraph_difference {T : ℝ} (hT : 0 ≤ T) (R : E →L[ℝ] V) :
     (C(Time T,V) × Lp E 2 (timeMeasure T)) →L[ℝ] Lp V 2 (timeMeasure T) :=
-  (continuousImageGraph_toLp hT).comp (ContinuousLinearMap.fst ℝ _ _) -
+  (clampedContinuousTimeToLp hT).comp (ContinuousLinearMap.fst ℝ _ _) -
     (R.compLpL 2 (timeMeasure T)).comp (ContinuousLinearMap.snd ℝ _ _)
 
 /-- The graph of a Bochner field with a continuous representative of its
@@ -42,11 +70,11 @@ theorem mem_timeContinuousImageGraph_iff {T : ℝ} (hT : 0 ≤ T) (R : E →L[�
     (u : C(Time T,V)) (v : Lp E 2 (timeMeasure T)) :
     (u,v) ∈ timeContinuousImageGraph hT R ↔
       (fun t => u (clampTimeInterval hT t)) =ᵐ[timeMeasure T] fun t => R (v t) := by
-  change continuousImageGraph_toLp hT u - R.compLpL 2 (timeMeasure T) v = 0 ↔ _
+  change clampedContinuousTimeToLp hT u - R.compLpL 2 (timeMeasure T) v = 0 ↔ _
   rw [sub_eq_zero]
-  let a := continuousImageGraph_toLp hT u
+  let a := clampedContinuousTimeToLp hT u
   let b := R.compLpL 2 (timeMeasure T) v
-  have ea : a =ᵐ[timeMeasure T] fun t => u (clampTimeInterval hT t) := continuousImageGraph_toLp_ae hT u
+  have ea : a =ᵐ[timeMeasure T] fun t => u (clampTimeInterval hT t) := clampedContinuousTimeToLp_ae hT u
   have eb : b =ᵐ[timeMeasure T] fun t => R (v t) := R.coeFn_compLpL v
   refine ⟨fun h => ea.symm.trans ?_, fun h => Lp.ext (ea.trans (h.trans eb.symm))⟩
   rw [show a = b from h]
