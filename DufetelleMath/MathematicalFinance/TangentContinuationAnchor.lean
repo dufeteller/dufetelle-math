@@ -73,6 +73,18 @@ private theorem anchor_factor_current (u : ℝ × ℝ → ℝ) :
   funext z
   simp [tangentFactorCurrent, tangentContinuationAnchorData]
 
+/-- The physical reference price current is the heat current plus the
+constant price drift. -/
+theorem tangentPriceCurrent_continuationAnchor (u : ℝ × ℝ → ℝ) :
+    tangentPriceCurrent tangentContinuationAnchorData u =
+      fun z => (partialX u z + u z) / 2 :=
+  anchor_price_current u
+
+/-- The physical reference factor current is the heat current. -/
+theorem tangentFactorCurrent_continuationAnchor (u : ℝ × ℝ → ℝ) :
+    tangentFactorCurrent tangentContinuationAnchorData u = fun z => partialY u z / 2 :=
+  anchor_factor_current u
+
 /-- The bounded negative spatial generator at the continuation reference. -/
 noncomputable def tangentContinuationAnchorForm : periodicSobolevH1 1 1 →L[ℝ] periodicSobolevHminusOne 1 1 :=
   periodicConstantDiffusionForm 1 1 (1 / 2) (1 / 2) 0

@@ -723,6 +723,10 @@ relation de primitive de Bochner dans `H^s`. La [repondération exponentielle](.
 préserve la trace nulle et retire l’amortissement, y compris au mode zéro.
 Avec `κ = β = 1/2` sur le tore unitaire, l’opérateur constant du
 point initial du manuscrit est donc surjectif à tout ordre entier.
+L’[identification de l’ancre physique](../DufetelleMath/MathematicalFinance/TangentHigherContinuationAnchor.lean)
+établit que cette diffusion avec dérive coïncide avec l’opérateur tangent
+supérieur au paramètre zéro sur tout le graphe. Combinée à l’injectivité
+issue de l’ordre énergie, elle donne l’inverse borné au point de départ.
 La [multiplication sur `H^s`](../DufetelleMath/MathematicalFinance/PeriodicHigherSobolevWeight.lean)
 est construite par la formule de Leibniz mixte. La différence de deux
 multiplicateurs est bornée en norme d’opérateur par `2^s` fois la norme
