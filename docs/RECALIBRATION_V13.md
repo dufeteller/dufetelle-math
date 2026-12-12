@@ -774,8 +774,13 @@ l’injectivité de la famille supérieure sur tout le chemin physique lorsque
 les jets des coefficients sont conjointement continus et que la famille
 d’énergie est inversible. La [norme du graphe à l’ordre suivant](../DufetelleMath/MathematicalFinance/PeriodicHigherSobolev.lean)
 est majorée par la somme des normes des trois graphes d’ordre inférieur
-obtenus par restriction et par les deux dérivées spatiales. Un
-[commutateur parabolique](../Foundations/Analysis/TimeEnergyOperator.lean)
+obtenus par restriction et par les deux dérivées spatiales. Au premier
+passage vers le graphe fort, les [dérivées spatiales à valeurs dans
+le graphe d’énergie](../DufetelleMath/MathematicalFinance/PeriodicHigherEnergyDerivative.lean)
+préservent la trace nulle par intégration périodique par parties.
+La norme `L²(H²)` du champ est majorée par les trois normes
+`L²(H¹)` de sa valeur et de ses deux dérivées dans le graphe d’énergie.
+Un [commutateur parabolique](../Foundations/Analysis/TimeEnergyOperator.lean)
 hérite de la borne spatiale presque partout en temps, car les termes
 de dérivée temporelle s’annulent. L’application de cette borne à
 l’opérateur physique complet, l’estimation uniforme et la surjectivité

@@ -1,0 +1,215 @@
+import DufetelleMath.MathematicalFinance.PeriodicHigherEnergyEmbedding
+import DufetelleMath.MathematicalFinance.TangentWeightedBalance
+
+/-! First spatial derivatives from the order-zero strong graph to the energy graph. -/
+
+open MeasureTheory Set LSV LSV.CommonMarginal
+open scoped InnerProductSpace ContDiff
+
+namespace DufetelleMath.MathematicalFinance
+
+noncomputable section
+
+private abbrev H (s : ℕ) := periodicSobolevHn 1 1 s
+private abbrev E := periodicSobolevH1 1 1
+private abbrev F := periodicSobolevHminusOne 1 1
+private abbrev X := PeriodicRectangleL2 1 1
+private abbrev Smooth := smoothPeriodicFunctions 1 1
+
+/-- Pair the value of the source against minus the corresponding derivative
+of the energy test. The two indices denote price and factor, respectively. -/
+def periodicSobolevH0WeakDerivative (i : Fin 2) : H 0 →L[ℝ] F :=
+  let α : PeriodicDerivativeIndex 0 := ⟨(0,0), by simp⟩
+  let value := (ContinuousLinearMap.proj α).comp (H 0).subtypeL
+  let extract : (X × X) →L[ℝ] X :=
+    if i = 0 then ContinuousLinearMap.fst ℝ X X else ContinuousLinearMap.snd ℝ X X
+  let gradient := extract.comp ((ContinuousLinearMap.snd ℝ X (X × X)).comp E.subtypeL)
+  ((ContinuousLinearMap.compL ℝ E X ℝ).flip gradient).comp
+    ((innerSL ℝ).comp ((-ContinuousLinearMap.id ℝ X).comp value))
+
+/-- The order-two value field can be differentiated into the original
+periodic energy Sobolev space. -/
+def periodicSobolevH2EnergyDerivative (i : Fin 2) : H 2 →L[ℝ] E :=
+  let D : H 2 →L[ℝ] H 1 := if i = 0 then periodicSobolevHnDx 1 1 1 else periodicSobolevHnDy 1 1 1
+  (periodicSobolevHnToH1 1 1 le_rfl).comp D
+
+private theorem unit_inner_smooth {f g : ℝ × ℝ → ℝ} (hf : Continuous f) (hg : Continuous g) :
+    ⟪(continuous_memLp_periodicRectangle 1 1 hf).toLp f,
+       (continuous_memLp_periodicRectangle 1 1 hg).toLp g⟫_ℝ =
+      ∫ z, g z * f z ∂rectangleMeasure 1 1 := by
+  let μ := (cellMeasure 1).prod (cellMeasure 1)
+  have eμ : μ = rectangleMeasure 1 1 := by
+    change (cellMeasure 1).prod (cellMeasure 1) = rectangleMeasure 1 1
+    rw [normalized_rectangle_measure]
+    simp
+  rw [L2.inner_def, ← eμ]
+  apply integral_congr_ae
+  filter_upwards [(continuous_memLp_periodicRectangle 1 1 hf).coeFn_toLp,
+    (continuous_memLp_periodicRectangle 1 1 hg).coeFn_toLp] with z h₁ h₂
+  rw [h₁,h₂,Real.inner_apply]
+  exact mul_comm _ _
+
+set_option synthInstance.maxHeartbeats 150000 in
+set_option maxHeartbeats 3500000 in
+/-- The order-zero value injection and spatial weak derivative commute
+with the mass map by periodic integration by parts. -/
+theorem periodicSobolevH2EnergyDerivative_mass (i : Fin 2) :
+    (periodicSobolevMass 1 1).comp (periodicSobolevH2EnergyDerivative i) =
+      (periodicSobolevH0WeakDerivative i).comp
+        (periodicSobolevHnRestrict 1 1 (Nat.zero_le 2)) := by
+  let D := periodicSobolevH2EnergyDerivative i
+  let Q := periodicSobolevH0WeakDerivative i
+  let R := periodicSobolevHnRestrict 1 1 (Nat.zero_le 2)
+  let A := (periodicSobolevMass 1 1).comp D
+  let B := Q.comp R
+  let j₂ := smoothPeriodicHigherSobolevLinearMap 1 1 2
+  let j := smoothPeriodicSobolevLinearJet 1 1
+  apply ContinuousLinearMap.ext
+  intro u
+  change A u = B u
+  refine (denseRange_smoothPeriodicHigherSobolevLinearMap 1 1 2).induction_on u
+    (isClosed_eq A.continuous B.continuous) fun f => ?_
+  apply ContinuousLinearMap.ext
+  intro v
+  change A (j₂ f) v = B (j₂ f) v
+  refine (denseRange_smoothPeriodicSobolevLinearJet 1 1).induction_on v
+    (isClosed_eq (A (j₂ f)).continuous (B (j₂ f)).continuous) fun g => ?_
+  have restr : R (j₂ f) = smoothPeriodicHigherSobolevLinearMap 1 1 0 f :=
+    periodicSobolevHnRestrict_on_smooth 1 1 (Nat.zero_le 2) f
+  change periodicSobolevMass 1 1 (D (j₂ f)) (j g) = Q (R (j₂ f)) (j g)
+  rw [restr, periodicSobolevMass_apply]
+  fin_cases i
+  · have eD : D (j₂ f) = j ⟨partialX f.val, smooth_partialX _ f.prop.1,
+        periodicXY_partialX _ 1 1 f.prop.1 f.prop.2⟩ := by
+      change periodicSobolevHnToH1 1 1 le_rfl (periodicSobolevHnDx 1 1 1 (j₂ f)) = _
+      rw [periodicSobolevHnDx_on_smooth]
+      rfl
+    rw [eD]
+    change ⟪(continuous_memLp_periodicRectangle 1 1 (smooth_partialX _ f.prop.1).continuous).toLp _,
+        (continuous_memLp_periodicRectangle 1 1 g.prop.1.continuous).toLp _⟫_ℝ =
+      ⟪ -((continuous_memLp_periodicRectangle 1 1 f.prop.1.continuous).toLp _),
+        (continuous_memLp_periodicRectangle 1 1 (smooth_partialX _ g.prop.1).continuous).toLp _⟫_ℝ
+    rw [inner_neg_left,
+      unit_inner_smooth (smooth_partialX _ f.prop.1).continuous g.prop.1.continuous,
+      unit_inner_smooth f.prop.1.continuous (smooth_partialX _ g.prop.1).continuous]
+    simpa [partialY] using tangent_divergence_pairing 1 1 zero_lt_one zero_lt_one g.val f.val 0
+      g.prop.1 f.prop.1 contDiff_const g.prop.2 f.prop.2
+      (show PeriodicXY (0 : ℝ × ℝ → ℝ) 1 1 from ⟨fun _ _ => rfl, fun _ _ => rfl⟩)
+  · have eD : D (j₂ f) = j ⟨partialY f.val, smooth_partialY _ f.prop.1,
+        periodicXY_partialY _ 1 1 f.prop.1 f.prop.2⟩ := by
+      change periodicSobolevHnToH1 1 1 le_rfl (periodicSobolevHnDy 1 1 1 (j₂ f)) = _
+      rw [periodicSobolevHnDy_on_smooth]
+      rfl
+    rw [eD]
+    change ⟪(continuous_memLp_periodicRectangle 1 1 (smooth_partialY _ f.prop.1).continuous).toLp _,
+        (continuous_memLp_periodicRectangle 1 1 g.prop.1.continuous).toLp _⟫_ℝ =
+      ⟪ -((continuous_memLp_periodicRectangle 1 1 f.prop.1.continuous).toLp _),
+        (continuous_memLp_periodicRectangle 1 1 (smooth_partialY _ g.prop.1).continuous).toLp _⟫_ℝ
+    rw [inner_neg_left,
+      unit_inner_smooth (smooth_partialY _ f.prop.1).continuous g.prop.1.continuous,
+      unit_inner_smooth f.prop.1.continuous (smooth_partialY _ g.prop.1).continuous]
+    simpa [partialX] using tangent_divergence_pairing 1 1 zero_lt_one zero_lt_one g.val 0 f.val
+      g.prop.1 contDiff_const f.prop.1 g.prop.2
+      (show PeriodicXY (0 : ℝ × ℝ → ℝ) 1 1 from ⟨fun _ _ => rfl, fun _ _ => rfl⟩) f.prop.2
+
+set_option synthInstance.maxHeartbeats 150000 in
+set_option maxHeartbeats 1900000 in
+/-- Weak spatial differentiation preserves the zero initial trace at the
+interface between the order-zero strong graph and the energy graph. -/
+def periodicHigherEnergyWeakDerivative (T : ℝ) (i : Fin 2) :
+    periodicHigherEnergyGraph 1 1 T 0 →L[ℝ] periodicEnergyGraph 1 1 T :=
+  let μ := volume.restrict (Ioc 0 T)
+  @Analysis.zeroTraceTimeGraphMap (H 0)
+    (inferInstanceAs (NormedAddCommGroup (H 0))) (inferInstanceAs (NormedSpace ℝ (H 0))) μ inferInstance inferInstance
+    (H 2) E F (inferInstanceAs (NormedAddCommGroup (H 2))) (inferInstanceAs (NormedSpace ℝ (H 2)))
+    (inferInstanceAs (NormedAddCommGroup E)) (inferInstanceAs (NormedSpace ℝ E))
+    (inferInstanceAs (NormedAddCommGroup F)) (inferInstanceAs (NormedSpace ℝ F))
+    (completeSpace_periodicSobolevHn 1 1 0) (inferInstanceAs (CompleteSpace (E →L[ℝ] ℝ)))
+    (periodicSobolevHnRestrict 1 1 (Nat.zero_le 2)) (periodicSobolevMass 1 1) 0
+    (periodicSobolevH2EnergyDerivative i) (periodicSobolevH0WeakDerivative i)
+    (periodicSobolevH2EnergyDerivative_mass i)
+
+/-- The order-one derivative tuple and the original energy Sobolev
+space have the same maximum coordinate norm. -/
+theorem norm_periodicSobolevHnToH1_one_eq (u : H 1) :
+    ‖periodicSobolevHnToH1 1 1 le_rfl u‖ = ‖u‖ := by
+  let v := periodicSobolevHnToH1 1 1 le_rfl u
+  refine le_antisymm (norm_periodicSobolevHnToH1_apply_le 1 1 le_rfl u) ?_
+  change ‖u.val‖ ≤ ‖v‖
+  refine (pi_norm_le_iff_of_nonneg (norm_nonneg v)).mpr ?_
+  intro α
+  rcases α with ⟨⟨⟨i,hi⟩,⟨j,hj⟩⟩,hij⟩
+  change i + j ≤ 1 at hij
+  have ei : i = 0 ∨ i = 1 := by omega
+  have ej : j = 0 ∨ j = 1 := by omega
+  rcases ei with rfl | rfl <;> rcases ej with rfl | rfl
+  · change ‖v.val.1‖ ≤ max ‖v.val.1‖ (max ‖v.val.2.1‖ ‖v.val.2.2‖)
+    exact le_max_left _ _
+  · change ‖v.val.2.2‖ ≤ max ‖v.val.1‖ (max ‖v.val.2.1‖ ‖v.val.2.2‖)
+    exact (le_max_right _ _).trans (le_max_right _ _)
+  · change ‖v.val.2.1‖ ≤ max ‖v.val.1‖ (max ‖v.val.2.1‖ ‖v.val.2.2‖)
+    exact (le_max_left _ _).trans (le_max_right _ _)
+  · omega
+
+set_option maxHeartbeats 2400000 in
+set_option synthInstance.maxHeartbeats 150000 in
+/-- The order-two spatial Bochner norm is controlled by the three value
+fields in the energy graph. This is the first step from weak to strong
+regularity. -/
+theorem norm_periodicHigherEnergyGraph_zero_value_le (T : ℝ)
+    (u : periodicHigherEnergyGraph 1 1 T 0) :
+    ‖u.val.1‖ ≤ ‖(periodicHigherEnergyToEnergyGraph 1 1 T 0 u).val.1‖ +
+      ‖(periodicHigherEnergyWeakDerivative T 0 u).val.1‖ +
+      ‖(periodicHigherEnergyWeakDerivative T 1 u).val.1‖ := by
+  let μ : Measure ℝ := volume.restrict (Ioc 0 T)
+  let A := periodicSobolevHnToH1 1 1 (show 1 ≤ 2 by decide)
+  let P := periodicSobolevHnToH1 1 1 (show 1 ≤ 1 by decide)
+  let R := periodicSobolevHnRestrict 1 1 (Nat.le_succ 1)
+  let Dx := periodicSobolevHnDx 1 1 1
+  let Dy := periodicSobolevHnDy 1 1 1
+  let v := u.val.1
+  have he (f : Lp (H 1) 2 μ) : ‖f‖ = ‖P.compLpL 2 μ f‖ := by
+    refine le_antisymm (Lp.norm_le_norm_of_ae_le ?_) (Lp.norm_le_norm_of_ae_le ?_)
+    all_goals
+      filter_upwards [P.coeFn_compLpL f] with t ht
+      rw [ht, norm_periodicSobolevHnToH1_one_eq]
+  have eR : A.compLpL 2 μ v = P.compLpL 2 μ (R.compLpL 2 μ v) := by
+    apply Lp.ext
+    filter_upwards [A.coeFn_compLpL v, R.coeFn_compLpL v,
+      P.coeFn_compLpL (R.compLpL 2 μ v)] with t hA hR hP
+    rw [hA, hP, hR]
+    rfl
+  have ex : (periodicHigherEnergyWeakDerivative T 0 u).val.1 =
+      P.compLpL 2 μ (Dx.compLpL 2 μ v) := by
+    change (periodicSobolevH2EnergyDerivative 0).compLpL 2 μ v =
+      P.compLpL 2 μ (Dx.compLpL 2 μ v)
+    apply Lp.ext
+    filter_upwards [(periodicSobolevH2EnergyDerivative 0).coeFn_compLpL v, Dx.coeFn_compLpL v,
+      P.coeFn_compLpL (Dx.compLpL 2 μ v)] with t hD hx hp
+    change ((periodicSobolevH2EnergyDerivative 0).compLpL 2 μ v) t =
+      (P.compLpL 2 μ (Dx.compLpL 2 μ v)) t
+    rw [hD, hp, hx]
+    rfl
+  have ey : (periodicHigherEnergyWeakDerivative T 1 u).val.1 =
+      P.compLpL 2 μ (Dy.compLpL 2 μ v) := by
+    change (periodicSobolevH2EnergyDerivative 1).compLpL 2 μ v =
+      P.compLpL 2 μ (Dy.compLpL 2 μ v)
+    apply Lp.ext
+    filter_upwards [(periodicSobolevH2EnergyDerivative 1).coeFn_compLpL v, Dy.coeFn_compLpL v,
+      P.coeFn_compLpL (Dy.compLpL 2 μ v)] with t hD hy hp
+    change ((periodicSobolevH2EnergyDerivative 1).compLpL 2 μ v) t =
+      (P.compLpL 2 μ (Dy.compLpL 2 μ v)) t
+    rw [hD, hp, hy]
+    rfl
+  let n : Lp E 2 μ → ℝ := norm
+  have hnR : ‖R.compLpL 2 μ v‖ = ‖(periodicHigherEnergyToEnergyGraph 1 1 T 0 u).val.1‖ :=
+    (he (R.compLpL 2 μ v)).trans (congrArg n eR.symm)
+  have hnX : ‖Dx.compLpL 2 μ v‖ = ‖(periodicHigherEnergyWeakDerivative T 0 u).val.1‖ :=
+    (he (Dx.compLpL 2 μ v)).trans (congrArg n ex.symm)
+  have hnY : ‖Dy.compLpL 2 μ v‖ = ‖(periodicHigherEnergyWeakDerivative T 1 u).val.1‖ :=
+    (he (Dy.compLpL 2 μ v)).trans (congrArg n ey.symm)
+  have hn := congrArg₂ (fun x y : ℝ => x + y) (congrArg₂ (fun x y : ℝ => x + y) hnR hnX) hnY
+  exact (norm_periodicSobolevHn_succ_lp_le 1 1 1 v).trans_eq hn
+
+end
+end DufetelleMath.MathematicalFinance
