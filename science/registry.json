@@ -1461,6 +1461,28 @@
           "dfm.pde.periodic-lsv-appendix-closed-physical-energy"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-appendix-closed-flux-error",
+        "title": "Explicit weighted flux error on the closed zero-marginal Sobolev graph",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.tangent_appendix_closed_flux_error_le",
+        "import_module": "DufetelleMath.MathematicalFinance.TangentAppendixClosedFluxTest",
+        "keywords": [
+          "physical currents",
+          "weighted Sobolev testing",
+          "zero marginal"
+        ],
+        "status": "certified",
+        "hypotheses": "Use a zero-marginal order-s+2 periodic Sobolev jet, coefficient jets through order s+1, and bounds on the physical weight and its two first spatial derivatives.",
+        "conclusion": "The absolute difference of the full and principal weighted current tests is at most W A (2 P0 D + Rk A) + W Rk A D with the same quadratic norms and coefficient budgets as on the smooth core.",
+        "proof": "Apply the product rule to each weighted coordinate and identify the bounded higher current pair on smooth jets. Pass the smooth coefficient bound to the closed zero-marginal graph by continuity and density.",
+        "limits": "The estimate contains the two spatial currents. The parabolic energy identity also needs the time-dependent weight and the weak source pairing.",
+        "related": [
+          "dfm.pde.periodic-lsv-appendix-closed-principal-coercivity"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [

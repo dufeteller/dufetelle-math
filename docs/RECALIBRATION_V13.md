@@ -962,9 +962,13 @@ passe par la projection complémentaire à tout ordre. La
 [coercivité principale fermée](../DufetelleMath/MathematicalFinance/TangentAppendixClosedPrincipal.lean)
 utilise le courant borné sur les paires de dérivées de chaque
 coordonnée. Elle prolonge exactement la coercivité lisse avec le même
-`g₀` sur le noyau de la projection. Le prolongement du bilan
-parabolique quantitatif complet et l’assemblage avec la partie
-marginale restent à formaliser.
+`g₀` sur le noyau de la projection. Le [test fermé des courants physiques](../DufetelleMath/MathematicalFinance/TangentAppendixClosedFluxTest.lean)
+apparie leurs jets aux gradients pondérés avant de prendre la
+divergence. Il coïncide avec le test lisse. Sur le graphe spatial de
+marginale nulle, la différence entre le test complet et le test
+principal garde la borne `W A (2 P₀ D + R_k A) + W R_k A D`. Le test
+fermé de la source, le bilan parabolique quantitatif complet et
+l’assemblage avec la partie marginale restent à formaliser.
 
 Pour la référence homogène, l’[identité d’énergie par mode](../Foundations/Analysis/ForcedFourierModalEstimates.lean)
 est valable pour les sources de carré intégrable. La partie imaginaire

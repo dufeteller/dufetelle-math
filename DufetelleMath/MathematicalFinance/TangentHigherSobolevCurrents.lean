@@ -315,5 +315,23 @@ theorem tangentHigherSpatialOperatorFromMultipliers_physical_on_smooth (s : ℕ)
     rfl
 
 
+
+/-- The higher current pair agrees componentwise with the physical currents
+on the smooth core. This exposes their jets before taking divergence. -/
+theorem tangentHigherCurrentsFromMultipliers_physical_on_smooth (s : ℕ)
+    (d : TorusLSVData) (hx : d.Lx = 1) (hy : d.Ly = 1)
+    (M : Fin 6 → H (s + 2) →L[ℝ] H (s + 2))
+    (hM : ∀ i u, M i (smoothPeriodicHigherSobolevLinearMap 1 1 (s + 2) u) =
+      let g := tangentHigherSmoothCoefficients d hx hy i
+      smoothPeriodicHigherSobolevLinearMap 1 1 (s + 2)
+        ⟨fun z => g.val z * u.val z, g.prop.1.mul u.prop.1, g.prop.2.mul u.prop.2⟩)
+    (u : Smooth) :
+    ∃ x y : Smooth, x.val = tangentPriceCurrent d u.val ∧ y.val = tangentFactorCurrent d u.val ∧
+      tangentHigherCurrentsFromMultipliers s M (smoothPeriodicHigherSobolevLinearMap 1 1 (s + 2) u) =
+        (smoothPeriodicHigherSobolevLinearMap 1 1 (s + 1) x, smoothPeriodicHigherSobolevLinearMap 1 1 (s + 1) y) := by
+  let c := tangentHigherSmoothCoefficients d hx hy
+  exact ⟨priceField c u, factorField c u, priceField_physical d hx hy u, factorField_physical d hx hy u,
+    tangentHigherCurrentsFromMultipliers_on_smooth s M c hM u⟩
+
 end
 end DufetelleMath.MathematicalFinance

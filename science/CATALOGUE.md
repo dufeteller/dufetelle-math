@@ -458,6 +458,23 @@ after `import DufetelleMath.MathematicalFinance.TangentHigherPhysicalBudgets`. [
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Explicit weighted flux error on the closed zero-marginal Sobolev graph
+
+`dfm.pde.periodic-lsv-appendix-closed-flux-error` · Level A · Certified
+
+**Hypotheses.** Use a zero-marginal order-s+2 periodic Sobolev jet, coefficient jets through order s+1, and bounds on the physical weight and its two first spatial derivatives.
+
+**Conclusion.** The absolute difference of the full and principal weighted current tests is at most W A (2 P0 D + Rk A) + W Rk A D with the same quadratic norms and coefficient budgets as on the smooth core.
+
+**Formal proof.** Apply the product rule to each weighted coordinate and identify the bounded higher current pair on smooth jets. Pass the smooth coefficient bound to the closed zero-marginal graph by continuity and density.
+
+**Scope.** The estimate contains the two spatial currents. The parabolic energy identity also needs the time-dependent weight and the weak source pairing.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tangent_appendix_closed_flux_error_le`
+after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedFluxTest`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixClosedFluxTest.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Explicit weighted flux test error for the higher periodic LSV tangent
 
 `dfm.pde.periodic-lsv-appendix-weighted-flux-test-error` · Level A · Certified
