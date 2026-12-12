@@ -887,8 +887,11 @@ parties du taux et le poids spatial fourni. Le mode zéro a les bornes
 non nul du tore unité, les [bornes physiques](../DufetelleMath/MathematicalFinance/PeriodicHigherConstantDiffusion.lean)
 emploient le poids spectral `1 + |ζ|²`. Avec `ω₀ = 2π`, le facteur
 `2 + 2/ω₀²` borne le rapport poids-dissipation et `1/ω₀` borne le
-rapport dérive-dissipation. La sommation dans les normes de Fourier
-du manuscrit reste ouverte.
+rapport dérive-dissipation. La [sommation des budgets spectraux](../Foundations/Analysis/ForcedFourierSpectralEstimates.lean)
+contrôle les trois sommes pondérées pour les solutions modales. Elle
+couvre la trace à tout instant et traite le mode zéro avec ses constantes
+propres. L’identification de ces sommes avec la norme de l’inverse sur
+le graphe physique reste à établir.
 
 ### Représentant continu et produit spatial du §5
 
@@ -909,6 +912,14 @@ nécessaires à la borne uniforme à l’ordre inférieur. Le produit
 commute avec la restriction des graphes et donne la même estimation
 pour les champs de Bochner de carré intégrable lorsque leurs
 restrictions sont bornées en temps.
+Le [graphe de l’intersection périodique en temps](../DufetelleMath/MathematicalFinance/PeriodicSobolevTimeProduct.lean)
+est complet. Ses deux coordonnées représentent un même champ après
+restriction spatiale. Le produit est déterminé par ses valeurs pour
+chacune des deux coordonnées. Pour `s ≥ 4`, la norme somme du produit
+est au plus `4 · 2^(s+2)` fois le produit des normes sommes. Cette
+majoration donne le facteur de renormalisation de la norme de produit.
+La construction de la carte LSV analytique et les bornes de ses dérivées
+restent à raccorder.
 
 ## Chemin des sections 53 à 58
 
