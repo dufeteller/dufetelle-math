@@ -782,7 +782,11 @@ La norme `L²(H²)` du champ est majorée par les trois normes
 `L²(H¹)` de sa valeur et de ses deux dérivées dans le graphe d’énergie.
 Un [commutateur parabolique](../Foundations/Analysis/TimeEnergyOperator.lean)
 hérite de la borne spatiale presque partout en temps, car les termes
-de dérivée temporelle s’annulent. L’application de cette borne à
+de dérivée temporelle s’annulent. Le [passage de l’estimation à
+l’ordre suivant](../Foundations/Analysis/TimeEnergyRegularity.lean)
+donne une borne explicite pour tout le graphe à partir de l’estimation
+inférieure, des normes des applications sur les sources et des
+constantes des commutateurs spatiaux. L’application de cette borne à
 l’opérateur physique complet, l’estimation uniforme et la surjectivité
 aux ordres supérieurs restent à établir le long du chemin.
 
