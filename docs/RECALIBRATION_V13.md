@@ -864,8 +864,18 @@ Le chemin auxiliaire interpole alors les champs normalisés. Le
 [théorème d’inversion au point final](../DufetelleMath/MathematicalFinance/TangentHigherConditionalEndpoint.lean)
 donne l’inverse fort sous le seul contrôle temporel de `∂t π`.
 La même réduction donne l’inverse à l’ordre énergie sous les hypothèses
-spatiales de cet ordre. Les constantes numériques
-explicites de l’annexe, dont celle de la référence homogène, restent à formaliser.
+spatiales de cet ordre.
+
+### Estimations de l’annexe A
+
+Pour un bilan pondéré de la forme `E′/2 + g₀ D² ≤ K[A² + AD + (A+D)F]`,
+l’[absorption et l’intégration](../Foundations/Analysis/DissipativeEnergyBudget.lean)
+donnent les constantes du manuscrit `L = 4(K + K²/g₀ + 1)` et
+`S = L exp(L P₊ T)`. Sous `A² ≤ P₊ E` et à trace nulle, elles donnent
+`A(t)² ≤ P₊ S ∫ F²` à tout instant et
+`∫ D² ≤ L(1 + T P₊ S) ∫ F² / g₀`. La comparaison avec les coefficients
+physiques et la constante numérique de la référence homogène restent
+à formaliser.
 
 ## Chemin des sections 53 à 58
 

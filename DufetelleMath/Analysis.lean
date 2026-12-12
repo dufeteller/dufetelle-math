@@ -10,6 +10,7 @@ import Foundations.Analysis.ForcedFourierSource
 import Foundations.Analysis.ForcedFourierEvolutionL2
 import Foundations.Analysis.DampedFourierDiffusion
 import Foundations.Analysis.IntegratedDissipativeEnergy
+import Foundations.Analysis.DissipativeEnergyBudget
 import Foundations.Analysis.TimePrimitiveLp
 import Foundations.Analysis.TimeEnergyOperator
 import Foundations.Analysis.TimeEnergyRegularity
