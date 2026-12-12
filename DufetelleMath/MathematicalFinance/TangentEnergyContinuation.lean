@@ -225,5 +225,47 @@ theorem interpolatedTangentParabolicFamily_isInvertible_of_zero_fibre_value_boun
   obtain ⟨C, hbound⟩ := energy
   exact interpolatedTangentParabolicFamily_isInvertible_of_uniform_bound hT d hx hy hd C hbound θ
 
+private abbrev Parameter := ↥(Icc (0 : ℝ) 1)
+
+/-- Time derivatives of the primitive density and price marginal give a
+common relative growth bound for the physical weights on the path. -/
+theorem exists_interpolatedTangent_time_weight_of_primitive_derivatives {T : ℝ}
+    (d : ↥(Icc 0 T) → TorusLSVData) (hy : ∀ t, (d t).Ly = 1)
+    (q qdot : ℝ → ℝ → ℝ) (p pdot : ℝ → ℝ × ℝ → ℝ)
+    (eq : ∀ t : ↥(Icc 0 T), ∀ x, q t.val x = (d t).q x)
+    (ep : ∀ t : ↥(Icc 0 T), ∀ z, p t.val z = (d t).p z)
+    {q₀ p₀ Bq Bp : ℝ} (hq₀ : 0 < q₀) (hp₀ : 0 < p₀)
+    (qlow : ∀ t ∈ Icc 0 T, ∀ x, q₀ ≤ q t x) (plow : ∀ t ∈ Icc 0 T, ∀ z, p₀ ≤ p t z)
+    (hq : ∀ t ∈ Icc 0 T, ∀ x, HasDerivAt (fun s => q s x) (qdot t x) t ∧ |qdot t x| ≤ Bq)
+    (hp : ∀ t ∈ Icc 0 T, ∀ z, HasDerivAt (fun s => p s z) (pdot t z) t ∧ |pdot t z| ≤ Bp) :
+    ∃ (g dg : Parameter → ℝ → ℝ × ℝ → ℝ),
+      (∀ θ (t : ↥(Icc 0 T)) z, g θ t.val z = tangentInverseFibreDensity (interpolateTangentReference θ (d t)) z) ∧
+      (∀ θ t, t ∈ Icc 0 T → ∀ z, HasDerivAt (fun s => g θ s z) (dg θ t z) t) ∧
+      ∀ θ t, t ∈ Icc 0 T → ∀ z, dg θ t z ≤ (Bq / min 1 q₀ + Bp / min 1 p₀) * g θ t z := by
+  let qθ (θ : Parameter) (t x : ℝ) := (1 - (θ : ℝ)) + (θ : ℝ) * q t x
+  let pθ (θ : Parameter) (t : ℝ) (z : ℝ × ℝ) := (1 - (θ : ℝ)) + (θ : ℝ) * p t z
+  let g (θ : Parameter) (t : ℝ) (z : ℝ × ℝ) := qθ θ t z.1 / pθ θ t z
+  let dg (θ : Parameter) (t : ℝ) (z : ℝ × ℝ) :=
+    g θ t z * ((θ : ℝ) * qdot t z.1 / qθ θ t z.1 - (θ : ℝ) * pdot t z / pθ θ t z)
+  have exactQ (θ : Parameter) (t : ↥(Icc 0 T)) (x : ℝ) :
+      qθ θ t.val x = (interpolateTangentReference θ (d t)).q x :=
+    (congrArg (fun u : ℝ => (1 - (θ : ℝ)) + (θ : ℝ) * u) (eq t x)).trans
+      (interpolateTangentReference_q θ (d t) (hy t) x).symm
+  have exactP (θ : Parameter) (t : ↥(Icc 0 T)) (z : ℝ × ℝ) :
+      pθ θ t.val z = (interpolateTangentReference θ (d t)).p z :=
+    congrArg (fun u : ℝ => (1 - (θ : ℝ)) + (θ : ℝ) * u) (ep t z)
+  refine ⟨g, dg, ?_, ?_, ?_⟩
+  · intro θ t z
+    exact congrArg₂ (· / ·) (exactQ θ t z.1) (exactP θ t z)
+  · intro θ t ht z
+    have nq : qθ θ t z.1 ≠ 0 := (exactQ θ ⟨t, ht⟩ z.1).trans_ne
+      (((interpolateTangentReference θ (d ⟨t, ht⟩)).q_pos z.1).ne')
+    have np : pθ θ t z ≠ 0 := (exactP θ ⟨t, ht⟩ z).trans_ne
+      (((interpolateTangentReference θ (d ⟨t, ht⟩)).pp z).ne')
+    exact hasDerivAt_interpolatedInverseFibreDensity (hq t ht z.1).1 (hp t ht z).1 nq np
+  · intro θ t ht z
+    exact interpolatedInverseFibreDensity_relative_le θ hq₀ hp₀ (qlow t ht z.1) (plow t ht z)
+      (hq t ht z.1).2 (hp t ht z).2
+
 end
 end DufetelleMath.MathematicalFinance

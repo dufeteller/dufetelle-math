@@ -1,0 +1,282 @@
+import DufetelleMath.MathematicalFinance.PeriodicSmoothSobolev
+import LSV.FiniteH4Penalty
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+
+/-! Periodic Sobolev graphs of arbitrary integer order, realized by the
+closures of tuples of square-integrable derivatives. -/
+
+open LSV LSV.CommonMarginal MeasureTheory Set
+open scoped ContDiff
+
+namespace DufetelleMath.MathematicalFinance
+
+noncomputable section
+
+/-- The spatial multiindices of total order at most `s`. -/
+abbrev PeriodicDerivativeIndex (s : ℕ) :=
+  {α : Fin (s + 1) × Fin (s + 1) // (α.1 : ℕ) + (α.2 : ℕ) ≤ s}
+
+private def periodicTestDx (Lx Ly : ℝ) : Module.End ℝ (smoothPeriodicFunctions Lx Ly) where
+  toFun u := ⟨partialX u.val, smooth_partialX _ u.prop.1,
+    periodicXY_partialX _ Lx Ly u.prop.1 u.prop.2⟩
+  map_add' u v := Subtype.ext (partialX_test_add _ _ u.prop.1 v.prop.1)
+  map_smul' _r u := Subtype.ext (partialX_test_const_mul _ _ u.prop.1)
+
+private def periodicTestDy (Lx Ly : ℝ) : Module.End ℝ (smoothPeriodicFunctions Lx Ly) where
+  toFun u := ⟨partialY u.val, smooth_partialY _ u.prop.1,
+    periodicXY_partialY _ Lx Ly u.prop.1 u.prop.2⟩
+  map_add' u v := Subtype.ext (partialY_test_add _ _ u.prop.1 v.prop.1)
+  map_smul' _r u := Subtype.ext (partialY_test_const_mul _ _ u.prop.1)
+
+private theorem periodicTestDx_pow_val {Lx Ly : ℝ} (n : ℕ) (u : smoothPeriodicFunctions Lx Ly) :
+    ((periodicTestDx Lx Ly ^ n) u).val = repeatedPartialX n u.val := by
+  induction n with
+  | zero => simp [repeatedPartialX]
+  | succ n ih =>
+    rw [pow_succ', Module.End.mul_apply]
+    exact congrArg partialX ih
+
+private theorem periodicTestDy_pow_val {Lx Ly : ℝ} (n : ℕ) (u : smoothPeriodicFunctions Lx Ly) :
+    ((periodicTestDy Lx Ly ^ n) u).val = repeatedPartialY n u.val := by
+  induction n with
+  | zero => simp [repeatedPartialY]
+  | succ n ih =>
+    rw [pow_succ', Module.End.mul_apply]
+    exact congrArg partialY ih
+
+private def periodicTestValue (Lx Ly : ℝ) : smoothPeriodicFunctions Lx Ly →ₗ[ℝ] PeriodicRectangleL2 Lx Ly where
+  toFun u := (continuous_memLp_periodicRectangle Lx Ly u.prop.1.continuous).toLp u.val
+  map_add' u v := MemLp.toLp_add (continuous_memLp_periodicRectangle Lx Ly u.prop.1.continuous)
+    (continuous_memLp_periodicRectangle Lx Ly v.prop.1.continuous)
+  map_smul' r u := MemLp.toLp_const_smul r (continuous_memLp_periodicRectangle Lx Ly u.prop.1.continuous)
+
+private def periodicTestDerivative {Lx Ly : ℝ} {s : ℕ} (α : PeriodicDerivativeIndex s) :
+    Module.End ℝ (smoothPeriodicFunctions Lx Ly) :=
+  (periodicTestDx Lx Ly ^ (α.val.1 : ℕ)) * (periodicTestDy Lx Ly ^ (α.val.2 : ℕ))
+
+/-- The finite tuple of derivative classes of a smooth periodic field. -/
+def smoothPeriodicHigherSobolevJet (Lx Ly : ℝ) (s : ℕ) :
+    smoothPeriodicFunctions Lx Ly →ₗ[ℝ] (PeriodicDerivativeIndex s → PeriodicRectangleL2 Lx Ly) :=
+  LinearMap.pi fun α => (periodicTestValue Lx Ly).comp (periodicTestDerivative α)
+
+/-- Each component of the smooth jet represents the classical mixed
+partial derivative on the physical periodic cell. -/
+theorem smoothPeriodicHigherSobolevJet_coe (Lx Ly : ℝ) (s : ℕ)
+    (u : smoothPeriodicFunctions Lx Ly) (α : PeriodicDerivativeIndex s) :
+    smoothPeriodicHigherSobolevJet Lx Ly s u α =ᵐ[(cellMeasure Lx).prod (cellMeasure Ly)]
+      mixedPartial ((α.val.1 : ℕ), (α.val.2 : ℕ)) u.val := by
+  let w := periodicTestDerivative α u
+  have hw : w.val = mixedPartial ((α.val.1 : ℕ), (α.val.2 : ℕ)) u.val := by
+    change ((periodicTestDx Lx Ly ^ (α.val.1 : ℕ) * periodicTestDy Lx Ly ^ (α.val.2 : ℕ)) u).val = _
+    rw [Module.End.mul_apply, periodicTestDx_pow_val, periodicTestDy_pow_val]
+    rfl
+  exact ((continuous_memLp_periodicRectangle Lx Ly w.prop.1.continuous).coeFn_toLp).trans
+    (Filter.EventuallyEq.of_eq hw)
+
+/-- The periodic integer-order Sobolev space as the closure of the
+smooth jets in the finite product of L² spaces. -/
+def periodicSobolevHn (Lx Ly : ℝ) (s : ℕ) :
+    Submodule ℝ (PeriodicDerivativeIndex s → PeriodicRectangleL2 Lx Ly) :=
+  (smoothPeriodicHigherSobolevJet Lx Ly s).range.topologicalClosure
+
+/-- The higher Sobolev graph is complete with its finite product norm. -/
+theorem completeSpace_periodicSobolevHn (Lx Ly : ℝ) (s : ℕ) :
+    CompleteSpace (periodicSobolevHn Lx Ly s) :=
+  (Submodule.isClosed_topologicalClosure (smoothPeriodicHigherSobolevJet Lx Ly s).range).completeSpace_coe
+
+/-- Smooth periodic fields, represented by all derivatives in the graph,
+are dense for its finite product norm. -/
+def smoothPeriodicHigherSobolevLinearMap (Lx Ly : ℝ) (s : ℕ) :
+    smoothPeriodicFunctions Lx Ly →ₗ[ℝ] periodicSobolevHn Lx Ly s :=
+  (smoothPeriodicHigherSobolevJet Lx Ly s).codRestrict (periodicSobolevHn Lx Ly s)
+    (fun u => subset_closure (LinearMap.mem_range_self _ u))
+
+theorem denseRange_smoothPeriodicHigherSobolevLinearMap (Lx Ly : ℝ) (s : ℕ) :
+    DenseRange (smoothPeriodicHigherSobolevLinearMap Lx Ly s) := by
+  let H := periodicSobolevHn Lx Ly s
+  let j := smoothPeriodicHigherSobolevLinearMap Lx Ly s
+  have image : Subtype.val '' range j = range (smoothPeriodicHigherSobolevJet Lx Ly s) := by
+    rw [← range_comp]
+    rfl
+  intro v
+  change v ∈ closure (range j)
+  rw [Topology.IsEmbedding.subtypeVal.closure_eq_preimage_closure_image, image]
+  exact v.prop
+
+private def PeriodicDerivativeIndex.lift {r s : ℕ} (h : r ≤ s)
+    (α : PeriodicDerivativeIndex r) : PeriodicDerivativeIndex s :=
+  ⟨(Fin.castLE (Nat.succ_le_succ h) α.val.1, Fin.castLE (Nat.succ_le_succ h) α.val.2), α.prop.trans h⟩
+
+private def periodicDerivativeRestriction (Lx Ly : ℝ) {r s : ℕ} (h : r ≤ s) :
+    (PeriodicDerivativeIndex s → PeriodicRectangleL2 Lx Ly) →L[ℝ]
+      (PeriodicDerivativeIndex r → PeriodicRectangleL2 Lx Ly) :=
+  ContinuousLinearMap.pi fun α => ContinuousLinearMap.proj (PeriodicDerivativeIndex.lift h α)
+
+/-- Dropping the higher-order coordinates maps the periodic Sobolev graph
+continuously to every lower integer order. -/
+def periodicSobolevHnRestrict (Lx Ly : ℝ) {r s : ℕ} (h : r ≤ s) :
+    periodicSobolevHn Lx Ly s →L[ℝ] periodicSobolevHn Lx Ly r := by
+  let P := periodicDerivativeRestriction Lx Ly h
+  let V := periodicSobolevHn Lx Ly r
+  let W := periodicSobolevHn Lx Ly s
+  refine (P.comp W.subtypeL).codRestrict V fun u => ?_
+  have closed : IsClosed (P ⁻¹' (V : Set (PeriodicDerivativeIndex r → PeriodicRectangleL2 Lx Ly))) :=
+    (Submodule.isClosed_topologicalClosure _).preimage P.continuous
+  have sub : range (smoothPeriodicHigherSobolevJet Lx Ly s) ⊆ P ⁻¹' (V : Set _) := by
+    rintro _ ⟨f, rfl⟩
+    change P (smoothPeriodicHigherSobolevJet Lx Ly s f) ∈ V
+    have eq : P (smoothPeriodicHigherSobolevJet Lx Ly s f) = smoothPeriodicHigherSobolevJet Lx Ly r f := rfl
+    rw [eq]
+    exact subset_closure (LinearMap.mem_range_self _ f)
+  exact closure_minimal sub closed u.prop
+
+/-- Restricting the derivative tuple does not increase its graph norm. -/
+theorem norm_periodicSobolevHnRestrict_apply_le (Lx Ly : ℝ) {r s : ℕ} (h : r ≤ s)
+    (u : periodicSobolevHn Lx Ly s) : ‖periodicSobolevHnRestrict Lx Ly h u‖ ≤ ‖u‖ := by
+  change ‖periodicDerivativeRestriction Lx Ly h u.val‖ ≤ ‖u.val‖
+  exact (pi_norm_le_iff_of_nonneg (norm_nonneg _)).mpr fun α => norm_le_pi_norm _ (PeriodicDerivativeIndex.lift h α)
+
+private def PeriodicDerivativeIndex.ofTotalLe {s : ℕ} (i j : ℕ) (h : i + j ≤ s) :
+    PeriodicDerivativeIndex s :=
+  ⟨(⟨i, Nat.lt_succ_of_le ((Nat.le_add_right i j).trans h)⟩,
+    ⟨j, Nat.lt_succ_of_le ((Nat.le_add_left j i).trans h)⟩), h⟩
+
+private def periodicFirstJet (Lx Ly : ℝ) {s : ℕ} (h : 1 ≤ s) :
+    (PeriodicDerivativeIndex s → PeriodicRectangleL2 Lx Ly) →L[ℝ]
+      PeriodicRectangleL2 Lx Ly × PeriodicRectangleL2 Lx Ly × PeriodicRectangleL2 Lx Ly :=
+  let value := ContinuousLinearMap.proj (PeriodicDerivativeIndex.ofTotalLe 0 0 (Nat.zero_le s))
+  let dx := ContinuousLinearMap.proj (PeriodicDerivativeIndex.ofTotalLe 1 0 (by simpa using h))
+  let dy := ContinuousLinearMap.proj (PeriodicDerivativeIndex.ofTotalLe 0 1 (by simpa using h))
+  value.prod (dx.prod dy)
+
+/-- The order-one coordinates of a higher Sobolev field lie in the
+original periodic energy Sobolev space. -/
+def periodicSobolevHnToH1 (Lx Ly : ℝ) {s : ℕ} (h : 1 ≤ s) :
+    periodicSobolevHn Lx Ly s →L[ℝ] periodicSobolevH1 Lx Ly := by
+  let P := periodicFirstJet Lx Ly h
+  let W := periodicSobolevHn Lx Ly s
+  let V := periodicSobolevH1 Lx Ly
+  refine (P.comp W.subtypeL).codRestrict V fun u => ?_
+  have closed : IsClosed (P ⁻¹' (V : Set (PeriodicRectangleL2 Lx Ly × PeriodicRectangleL2 Lx Ly ×
+      PeriodicRectangleL2 Lx Ly))) := (Submodule.isClosed_topologicalClosure _).preimage P.continuous
+  have sub : range (smoothPeriodicHigherSobolevJet Lx Ly s) ⊆ P ⁻¹' (V : Set _) := by
+    rintro _ ⟨f, rfl⟩
+    change P (smoothPeriodicHigherSobolevJet Lx Ly s f) ∈ V
+    have eq : P (smoothPeriodicHigherSobolevJet Lx Ly s f) = (smoothPeriodicSobolevLinearJet Lx Ly f).val := rfl
+    rw [eq]
+    exact (smoothPeriodicSobolevLinearJet Lx Ly f).prop
+  exact closure_minimal sub closed u.prop
+
+/-- The order-one coordinates have norm bounded by the higher graph norm. -/
+theorem norm_periodicSobolevHnToH1_apply_le (Lx Ly : ℝ) {s : ℕ} (h : 1 ≤ s)
+    (u : periodicSobolevHn Lx Ly s) : ‖periodicSobolevHnToH1 Lx Ly h u‖ ≤ ‖u‖ := by
+  change max ‖u.val (PeriodicDerivativeIndex.ofTotalLe 0 0 (Nat.zero_le s))‖
+    (max ‖u.val (PeriodicDerivativeIndex.ofTotalLe 1 0 (by simpa using h))‖
+      ‖u.val (PeriodicDerivativeIndex.ofTotalLe 0 1 (by simpa using h))‖) ≤ ‖u.val‖
+  exact max_le (norm_le_pi_norm _ _) (max_le (norm_le_pi_norm _ _) (norm_le_pi_norm _ _))
+
+private theorem smooth_partialX_partialY_commute (f : ℝ × ℝ → ℝ) (sf : ContDiff ℝ ∞ f) :
+    partialX (partialY f) = partialY (partialX f) := by
+  funext z
+  have cd : ContDiff ℝ ∞ (fderiv ℝ f) := sf.fderiv_right (by simp)
+  have differential (v : ℝ × ℝ) : fderiv ℝ (fun w => fderiv ℝ f w v) z =
+      (ContinuousLinearMap.apply ℝ ℝ v).comp (fderiv ℝ (fderiv ℝ f) z) :=
+    ((ContinuousLinearMap.apply ℝ ℝ v).hasFDerivAt.comp z ((cd.differentiable (by simp) z).hasFDerivAt)).fderiv
+  have symmetric : IsSymmSndFDerivAt ℝ f z := sf.contDiffAt.isSymmSndFDerivAt (by simp)
+  change fderiv ℝ (fun w => fderiv ℝ f w (0,1)) z (1,0) =
+    fderiv ℝ (fun w => fderiv ℝ f w (1,0)) z (0,1)
+  rw [differential, differential]
+  exact symmetric.eq (1,0) (0,1)
+
+private theorem periodicTestDx_commute_Dy (Lx Ly : ℝ) :
+    Commute (periodicTestDx Lx Ly) (periodicTestDy Lx Ly) := by
+  apply LinearMap.ext
+  intro u
+  exact Subtype.ext (smooth_partialX_partialY_commute u.val u.prop.1)
+
+/-- Increase the price derivative index by one. -/
+def PeriodicDerivativeIndex.shiftX {s : ℕ} (α : PeriodicDerivativeIndex s) :
+    PeriodicDerivativeIndex (s + 1) :=
+  ofTotalLe (α.val.1.val + 1) α.val.2.val
+    (by
+      have h := α.prop
+      omega)
+
+/-- Increase the factor derivative index by one. -/
+def PeriodicDerivativeIndex.shiftY {s : ℕ} (α : PeriodicDerivativeIndex s) :
+    PeriodicDerivativeIndex (s + 1) :=
+  ofTotalLe α.val.1.val (α.val.2.val + 1) (by
+    have h := α.prop
+    omega)
+
+private def periodicCoordinateSelection (Lx Ly : ℝ) {s : ℕ}
+    (idx : PeriodicDerivativeIndex s → PeriodicDerivativeIndex (s + 1)) :
+    (PeriodicDerivativeIndex (s + 1) → PeriodicRectangleL2 Lx Ly) →L[ℝ]
+      (PeriodicDerivativeIndex s → PeriodicRectangleL2 Lx Ly) :=
+  ContinuousLinearMap.pi fun α => ContinuousLinearMap.proj (idx α)
+
+private def periodicHigherDerivativeFromIndices (Lx Ly : ℝ) (s : ℕ)
+    (D : Module.End ℝ (smoothPeriodicFunctions Lx Ly))
+    (idx : PeriodicDerivativeIndex s → PeriodicDerivativeIndex (s + 1))
+    (hD : ∀ α, periodicTestDerivative (Lx := Lx) (Ly := Ly) α * D = periodicTestDerivative (idx α)) :
+    periodicSobolevHn Lx Ly (s + 1) →L[ℝ] periodicSobolevHn Lx Ly s := by
+  let P := periodicCoordinateSelection Lx Ly idx
+  let V := periodicSobolevHn Lx Ly s
+  let W := periodicSobolevHn Lx Ly (s + 1)
+  refine (P.comp W.subtypeL).codRestrict V fun u => ?_
+  have closed : IsClosed (P ⁻¹' (V : Set (PeriodicDerivativeIndex s → PeriodicRectangleL2 Lx Ly))) :=
+    (Submodule.isClosed_topologicalClosure _).preimage P.continuous
+  have sub : range (smoothPeriodicHigherSobolevJet Lx Ly (s + 1)) ⊆ P ⁻¹' (V : Set _) := by
+    rintro _ ⟨f, rfl⟩
+    change P (smoothPeriodicHigherSobolevJet Lx Ly (s + 1) f) ∈ V
+    have eq : P (smoothPeriodicHigherSobolevJet Lx Ly (s + 1) f) = smoothPeriodicHigherSobolevJet Lx Ly s (D f) := by
+      funext α
+      change periodicTestValue Lx Ly (periodicTestDerivative (idx α) f) =
+        periodicTestValue Lx Ly (periodicTestDerivative α (D f))
+      rw [← Module.End.mul_apply, hD]
+    rw [eq]
+    exact subset_closure (LinearMap.mem_range_self _ (D f))
+  exact closure_minimal sub closed u.prop
+
+/-- The price derivative acts continuously from order `s+1` into order `s`. -/
+def periodicSobolevHnDx (Lx Ly : ℝ) (s : ℕ) :
+    periodicSobolevHn Lx Ly (s + 1) →L[ℝ] periodicSobolevHn Lx Ly s :=
+  periodicHigherDerivativeFromIndices Lx Ly s (periodicTestDx Lx Ly) PeriodicDerivativeIndex.shiftX fun α => by
+    change (periodicTestDx Lx Ly ^ α.val.1.val * periodicTestDy Lx Ly ^ α.val.2.val) * periodicTestDx Lx Ly =
+      periodicTestDx Lx Ly ^ (α.val.1.val + 1) * periodicTestDy Lx Ly ^ α.val.2.val
+    rw [mul_assoc, ((periodicTestDx_commute_Dy Lx Ly).symm.pow_left _).eq, ← mul_assoc, ← pow_succ]
+
+/-- The factor derivative acts continuously from order `s+1` into order `s`. -/
+def periodicSobolevHnDy (Lx Ly : ℝ) (s : ℕ) :
+    periodicSobolevHn Lx Ly (s + 1) →L[ℝ] periodicSobolevHn Lx Ly s :=
+  periodicHigherDerivativeFromIndices Lx Ly s (periodicTestDy Lx Ly) PeriodicDerivativeIndex.shiftY fun α => by
+    change (periodicTestDx Lx Ly ^ α.val.1.val * periodicTestDy Lx Ly ^ α.val.2.val) * periodicTestDy Lx Ly =
+      periodicTestDx Lx Ly ^ α.val.1.val * periodicTestDy Lx Ly ^ (α.val.2.val + 1)
+    rw [mul_assoc, ← pow_succ]
+
+@[simp]
+theorem periodicSobolevHnDx_val (Lx Ly : ℝ) (s : ℕ)
+    (u : periodicSobolevHn Lx Ly (s + 1)) (α : PeriodicDerivativeIndex s) :
+    (periodicSobolevHnDx Lx Ly s u).val α = u.val α.shiftX := rfl
+
+@[simp]
+theorem periodicSobolevHnDy_val (Lx Ly : ℝ) (s : ℕ)
+    (u : periodicSobolevHn Lx Ly (s + 1)) (α : PeriodicDerivativeIndex s) :
+    (periodicSobolevHnDy Lx Ly s u).val α = u.val α.shiftY := rfl
+
+/-- The price derivative is contractive for the chosen graph norms. -/
+theorem norm_periodicSobolevHnDx_apply_le (Lx Ly : ℝ) (s : ℕ)
+    (u : periodicSobolevHn Lx Ly (s + 1)) : ‖periodicSobolevHnDx Lx Ly s u‖ ≤ ‖u‖ := by
+  change ‖periodicCoordinateSelection Lx Ly PeriodicDerivativeIndex.shiftX u.val‖ ≤ ‖u.val‖
+  exact (pi_norm_le_iff_of_nonneg (norm_nonneg _)).mpr fun α =>
+    norm_le_pi_norm _ (PeriodicDerivativeIndex.shiftX α)
+
+/-- The factor derivative is contractive for the chosen graph norms. -/
+theorem norm_periodicSobolevHnDy_apply_le (Lx Ly : ℝ) (s : ℕ)
+    (u : periodicSobolevHn Lx Ly (s + 1)) : ‖periodicSobolevHnDy Lx Ly s u‖ ≤ ‖u‖ := by
+  change ‖periodicCoordinateSelection Lx Ly PeriodicDerivativeIndex.shiftY u.val‖ ≤ ‖u.val‖
+  exact (pi_norm_le_iff_of_nonneg (norm_nonneg _)).mpr fun α =>
+    norm_le_pi_norm _ (PeriodicDerivativeIndex.shiftY α)
+
+end
+end DufetelleMath.MathematicalFinance

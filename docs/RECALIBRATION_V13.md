@@ -595,8 +595,12 @@ l’import public de finance. Les 258 déclarations des sept modules audités
 dépendent seulement de `propext`, `Classical.choice` et `Quot.sound`.
 
 La compilation de `DufetelleMath` a abouti sous Linux avec Lean 4.34.0
-et la révision Mathlib épinglée. Les contrôles ciblés se poursuivent
-pour les ajouts au graphe d’énergie.
+et la révision Mathlib épinglée. Le contrôle Linux des signatures
+historiques, lancé avec les imports de qualification hors exemples,
+retrouve 8 654 déclarations publiques et 1 627 modules historiques.
+Un projet Lake indépendant a vérifié les imports publics d’analyse et
+de finance ainsi que les énoncés de contraction, de marginale et du
+test pondéré faible.
 
 Sur Linux, le [test temporel pondéré](../Foundations/Analysis/TimeEnergyAveraging.lean)
 est établi sur le graphe de Bochner à trace nulle. L’argument prolonge
@@ -672,7 +676,10 @@ dérivées de l’entrée au coefficient intérieur. Sur les champs lisses,
 le commutateur en prix a une borne `L²` qui fait intervenir seulement
 les dérivées de l’entrée d’ordre inférieur à celui du commutateur.
 Le commutateur en facteur est borné en `L²` par la seule norme `L²`
-de l’entrée.
+de l’entrée. Les [espaces de Sobolev d’ordre entier](../DufetelleMath/MathematicalFinance/PeriodicHigherSobolev.lean)
+sont définis par fermeture des jets lisses. Lean établit leur
+complétude, le passage aux ordres inférieurs et à `H¹`, ainsi que les
+applications linéaires bornées de dérivation en prix et en facteur.
 
 ### Dépendance des constantes de continuation
 
@@ -690,7 +697,9 @@ fixé et `∂t π = 0`. Pour `θ = 1/2` en `(t,x,y) = (0,0,0)`,
 `∂t πθ = n/16`. La borne uniforme du poids temporel le long de ce chemin
 requiert donc un contrôle supplémentaire de `∂t q`. Lean établit la
 formule de dérivation de `1/πθ` et majore sa croissance relative à
-partir des dérivées temporelles de `p` et `q` et de leurs minorants.
+partir des dérivées temporelles de `p` et `q` et de leurs minorants. Le
+lemme `exists_interpolatedTangent_time_weight_of_primitive_derivatives`
+construit cette famille de poids et sa dérivée sur le chemin physique.
 Une fois la
 surjectivité obtenue par continuation, on peut déduire la norme de
 l’inverse final de l’estimation au seul point `θ = 1`, où ce terme
