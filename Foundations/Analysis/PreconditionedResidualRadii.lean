@@ -1,6 +1,8 @@
 import Foundations.Analysis.PreconditionedResidual
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Normed.Ring.Units
 
-/-! Explicit radii for a preconditioned equation with perturbed data. -/
+/-! Explicit radii and local analytic branches for a preconditioned equation with perturbed data. -/
 
 open Metric
 open scoped NNReal
@@ -89,5 +91,133 @@ theorem exists_zero_of_preconditioned_radii
     ring
   refine ⟨x,hx,hx0,fun y hy hzero => sub_eq_zero.mp (norm_eq_zero.mp ?_),error⟩
   exact le_antisymm (by simpa only [hzero, map_zero, norm_zero, mul_zero] using error y hy) (norm_nonneg _)
+
+open Filter
+open scoped ContDiff Topology
+
+section AnalyticBranch
+
+variable {E X Y : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+  [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
+  [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
+
+omit [NormedSpace ℝ E] [CompleteSpace E] [CompleteSpace X] [CompleteSpace Y] in
+/-- The preconditioned residual bound gives continuity of the zero branch at each
+datum where the residual is continuous in the data. -/
+theorem continuousAt_branch_of_residual_bound
+    {F : E × X → Y} {u : E → X} {e : E}
+    (L : Y →L[ℝ] X) (hF : ContinuousAt (fun d => F (d, u e)) e)
+    (hzero : F (e, u e) = 0)
+    (herr : ∀ᶠ d in 𝓝 e, ‖u e - u d‖ ≤ 2 * ‖L (F (d, u e))‖) : ContinuousAt u e := by
+  apply tendsto_iff_norm_sub_tendsto_zero.mpr
+  have hc : ContinuousAt (fun d => 2 * ‖L (F (d, u e))‖) e :=
+    continuousAt_const.mul (L.continuous.continuousAt.comp hF).norm
+  have hlim : Tendsto (fun d => 2 * ‖L (F (d, u e))‖) (𝓝 e) (𝓝 0) := by
+    simpa only [ContinuousAt, hzero, map_zero, norm_zero, mul_zero] using hc
+  refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ hlim
+  exact herr.mono fun d hd => (norm_sub_rev (u d) (u e)).trans_le hd
+
+/-- A continuous branch of solutions to an analytic residual is analytic at
+every point where the state derivative of that residual is invertible. -/
+theorem analyticAt_branch_of_eventually_residual_eq
+    {F : E × X → Y} {u : E → X} {e : E}
+    (hu : ContinuousAt u e)
+    (hF : AnalyticAt ℝ F (e, u e))
+    (hsol : ∀ᶠ d in 𝓝 e, F (d, u d) = F (e, u e))
+    (hinv : (fderiv ℝ F (e, u e) ∘L ContinuousLinearMap.inr ℝ E X).IsInvertible) :
+    AnalyticAt ℝ u e ∧
+      fderiv ℝ u e = -(fderiv ℝ F (e, u e) ∘L ContinuousLinearMap.inr ℝ E X).inverse ∘L
+        (fderiv ℝ F (e, u e) ∘L ContinuousLinearMap.inl ℝ E X) := by
+  have hc : ContDiffAt ℝ ω F (e, u e) := hF.contDiffAt
+  have hω : (ω : ℕ∞ω) ≠ 0 := by simp
+  let ψ := hc.implicitFunction hω hinv
+  have hs : AnalyticAt ℝ ψ e := (hc.contDiffAt_implicitFunction hω hinv).analyticAt
+  have hcont : Tendsto (fun d => (d, u d)) (𝓝 e) (𝓝 (e, u e)) :=
+    continuousAt_id.prodMk hu
+  have he := hcont.eventually (hc.eventually_apply_eq_iff_implicitFunction hω hinv)
+  have heq : ψ =ᶠ[𝓝 e] u := by filter_upwards [he, hsol] with d hd hd' using hd.mp hd'
+  exact ⟨hs.congr heq, heq.fderiv_eq.symm.trans (hc.hasStrictFDerivAt_implicitFunction hω hinv).hasFDerivAt.fderiv⟩
+
+omit [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [CompleteSpace Y] in
+/-- A preconditioned state derivative within one half of the identity is
+invertible, with inverse norm at most twice the preconditioner bound. -/
+theorem isInvertible_and_norm_inverse_le_of_preconditioned_half
+    (A : X →L[ℝ] Y) (L : Y ≃L[ℝ] X) {B : ℝ} (hB : ‖L.toContinuousLinearMap‖ ≤ B)
+    (hA : ‖ContinuousLinearMap.id ℝ X - L.toContinuousLinearMap.comp A‖ ≤ 1 / 2) :
+    A.IsInvertible ∧ ‖A.inverse‖ ≤ 2*B := by
+  let J := L.toContinuousLinearMap.comp A
+  let δ : X →L[ℝ] X := ContinuousLinearMap.id ℝ X - J
+  have hn : ‖δ‖ < 1 := hA.trans_lt (by norm_num)
+  have hunit : IsUnit J := by
+    have he : (1 : X →L[ℝ] X) - δ = J := sub_sub_cancel _ _
+    exact he ▸ (Units.oneSub δ hn).isUnit
+  have hJ : J.IsInvertible := by
+    have hj := ContinuousLinearMap.isUnit_iff_bijective.mp hunit
+    exact ⟨ContinuousLinearEquiv.ofBijective J
+      (LinearMap.ker_eq_bot.mpr hj.injective) (LinearMap.range_eq_top.mpr hj.surjective), rfl⟩
+  have he : L.symm.toContinuousLinearMap.comp J = A := by
+    ext1 x
+    exact L.symm_apply_apply (A x)
+  have hi : A.IsInvertible := he ▸ ContinuousLinearMap.isInvertible_equiv.comp hJ
+  refine ⟨hi, A.inverse.opNorm_le_bound (by linarith only [hB, norm_nonneg L.toContinuousLinearMap]) ?_⟩
+  intro y
+  let x := A.inverse y
+  have hy : A x = y := hi.self_apply_inverse y
+  have hd : ‖δ x‖ ≤ (1/2 : ℝ) * ‖x‖ :=
+    (δ.le_opNorm x).trans (mul_le_mul_of_nonneg_right hA (norm_nonneg x))
+  have hl : ‖L y‖ ≤ B * ‖y‖ :=
+    (L.toContinuousLinearMap.le_opNorm y).trans (mul_le_mul_of_nonneg_right hB (norm_nonneg y))
+  have hx : δ x + L y = x := by
+    change x - L (A x) + L y = x
+    rw [hy, sub_add_cancel]
+  have hb : ‖x‖ ≤ ‖δ x‖ + ‖L y‖ := (congrArg (fun z : X => ‖z‖) hx).symm.le.trans (norm_add_le (δ x) (L y))
+  linarith only [hd, hl, hb]
+
+/-- The first derivative estimate of Section 5 for a continuous analytic residual branch. -/
+theorem norm_fderiv_branch_le
+    {F : E × X → Y} {u : E → X} {e : E}
+    (hu : ContinuousAt u e)
+    (hF : AnalyticAt ℝ F (e, u e))
+    (hsol : ∀ᶠ d in 𝓝 e, F (d, u d) = F (e, u e))
+    (hinv : (fderiv ℝ F (e, u e) ∘L ContinuousLinearMap.inr ℝ E X).IsInvertible)
+    {B H₁ : ℝ} (hB : ‖(fderiv ℝ F (e, u e) ∘L ContinuousLinearMap.inr ℝ E X).inverse‖ ≤ 2*B)
+    (h₁ : ‖fderiv ℝ F (e, u e) ∘L ContinuousLinearMap.inl ℝ E X‖ ≤ H₁) :
+    ‖fderiv ℝ u e‖ ≤ 2*B*H₁ := by
+  let A : Y →L[ℝ] X := (fderiv ℝ F (e, u e) ∘L ContinuousLinearMap.inr ℝ E X).inverse
+  let L : E →L[ℝ] Y := fderiv ℝ F (e, u e) ∘L ContinuousLinearMap.inl ℝ E X
+  have he : fderiv ℝ u e = (-A).comp L :=
+    (analyticAt_branch_of_eventually_residual_eq hu hF hsol hinv).2
+  rw [he]
+  calc
+    ‖(-A).comp L‖ ≤ ‖-A‖ * ‖L‖ := ContinuousLinearMap.opNorm_comp_le (-A) L
+    _ = ‖A‖ * ‖L‖ := by rw [norm_neg]
+    _ ≤ 2*B*H₁ := mul_le_mul hB h₁ (norm_nonneg L) ((norm_nonneg A).trans hB)
+
+/-- A preconditioned zero branch with the residual bound of equation (4)
+is analytic locally and satisfies the first derivative bound of equation (5). -/
+theorem analyticAt_and_norm_fderiv_preconditioned_branch
+    {F : E × X → Y} {u : E → X} {e : E}
+    (L : Y ≃L[ℝ] X) (hF : AnalyticAt ℝ F (e, u e))
+    (hsol : ∀ᶠ d in 𝓝 e, F (d, u d) = 0)
+    (herr : ∀ᶠ d in 𝓝 e, ‖u e - u d‖ ≤ 2 * ‖L (F (d, u e))‖)
+    {B H₁ : ℝ} (hB : ‖L.toContinuousLinearMap‖ ≤ B)
+    (hstate : ‖ContinuousLinearMap.id ℝ X -
+      L.toContinuousLinearMap.comp (fderiv ℝ F (e, u e) ∘L ContinuousLinearMap.inr ℝ E X)‖ ≤ 1/2)
+    (h₁ : ‖fderiv ℝ F (e, u e) ∘L ContinuousLinearMap.inl ℝ E X‖ ≤ H₁) :
+    AnalyticAt ℝ u e ∧ ‖fderiv ℝ u e‖ ≤ 2*B*H₁ := by
+  have hzero : F (e, u e) = 0 := hsol.self_of_nhds
+  have hd : ContinuousAt (fun d => F (d, u e)) e :=
+    ContinuousAt.comp₂ (g := fun d : E => d) (h := fun _ : E => u e)
+      (x := e) hF.continuousAt continuousAt_id continuousAt_const
+  have hc := continuousAt_branch_of_residual_bound L.toContinuousLinearMap hd hzero herr
+  have he : ∀ᶠ d in 𝓝 e, F (d, u d) = F (e, u e) :=
+    hsol.mono fun _ hz => hz.trans hzero.symm
+  obtain ⟨hi, hb⟩ := isInvertible_and_norm_inverse_le_of_preconditioned_half
+    (fderiv ℝ F (e, u e) ∘L ContinuousLinearMap.inr ℝ E X) L hB hstate
+  exact ⟨(analyticAt_branch_of_eventually_residual_eq hc hF he hi).1,
+    norm_fderiv_branch_le hc hF he hi hb h₁⟩
+
+end AnalyticBranch
 
 end DufetelleMath.Analysis

@@ -22,6 +22,23 @@ index also covers structural and technical declarations.
 
 ## Analysis
 
+### Analytic residual branch with its first derivative bound
+
+`dfm.analysis.preconditioned-analytic-branch-first-bound` · Level A · Certified
+
+**Hypotheses.** Take a local zero branch of an analytic residual with the preconditioned residual bound of equation (4), a preconditioned state derivative within one half of the identity, and a bound H1 on the data derivative.
+
+**Conclusion.** The branch is analytic at the datum and its first derivative has norm at most 2BH1.
+
+**Formal proof.** The residual estimate gives continuity. A Neumann inverse and the half-identity bound control the state inverse. The analytic implicit function agrees locally with the continuous branch and gives its derivative.
+
+**Scope.** The result is stated for abstract Banach spaces with a local zero branch.
+
+Lean declaration `DufetelleMath.Analysis.analyticAt_and_norm_fderiv_preconditioned_branch`
+after `import Foundations.Analysis.PreconditionedResidualRadii`. [Lean source](../Foundations/Analysis/PreconditionedResidualRadii.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Cauchy operator bounds for iterated Fréchet derivatives on a half-ball
 
 `dfm.analysis.complex-ball-cauchy-operator-bounds` · Level A · Certified

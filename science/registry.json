@@ -2137,6 +2137,28 @@
           "dfm.pde.periodic-lsv-state-source-differential"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.analysis.preconditioned-analytic-branch-first-bound",
+        "title": "Analytic residual branch with its first derivative bound",
+        "domain": "analysis",
+        "tier": "A",
+        "name": "DufetelleMath.Analysis.analyticAt_and_norm_fderiv_preconditioned_branch",
+        "import_module": "Foundations.Analysis.PreconditionedResidualRadii",
+        "keywords": [
+          "implicit function",
+          "preconditioned residual",
+          "first derivative"
+        ],
+        "status": "certified",
+        "hypotheses": "Take a local zero branch of an analytic residual with the preconditioned residual bound of equation (4), a preconditioned state derivative within one half of the identity, and a bound H1 on the data derivative.",
+        "conclusion": "The branch is analytic at the datum and its first derivative has norm at most 2BH1.",
+        "proof": "The residual estimate gives continuity. A Neumann inverse and the half-identity bound control the state inverse. The analytic implicit function agrees locally with the continuous branch and gives its derivative.",
+        "limits": "The result is stated for abstract Banach spaces with a local zero branch.",
+        "related": [
+          "dfm.pde.periodic-lsv-renormalized-inverse-bound"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [

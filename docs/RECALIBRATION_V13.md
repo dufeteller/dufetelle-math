@@ -1186,6 +1186,14 @@ de chaque dérivée avec la restriction d’ordre. Sur ce graphe, le
 coïncide avec le multiplicateur borné. Le transfert de cette identité au
 graphe parabolique reste à établir.
 
+Pour une branche de zéros d’un résidu analytique, le [majorant par résidu et le théorème implicite](../Foundations/Analysis/PreconditionedResidualRadii.lean)
+donnent la continuité puis l’analyticité locale. Quand la dérivée d’état
+préconditionnée est à distance au plus `1/2` de l’identité, l’inverse de
+la dérivée d’état du résidu est borné par `2B`. La formule du différentiel
+de la branche donne alors `U₁ = 2BH₁` sous la borne sur la dérivée en
+données. Le raccord de ces hypothèses à la source périodique et les
+majorants `U₂` et `U₃` restent à établir.
+
 ## Transposition du payoff terminal au §6
 
 La [transposition de la trace terminale](../Foundations/Analysis/TerminalTraceTransposition.lean)
