@@ -1,6 +1,7 @@
 import Foundations.Analysis.PreconditionedResidual
 import Mathlib.Analysis.Calculus.ImplicitContDiff
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Normed.Ring.Units
 
 /-! Explicit radii and local analytic branches for a preconditioned equation with perturbed data. -/
@@ -316,6 +317,180 @@ theorem norm_iteratedFDeriv_two_preconditioned_branch_le
   have he := norm_iteratedFDeriv_fderiv (𝕜 := ℝ) (f := u) (x := e) (n := 1)
   rw [norm_iteratedFDeriv_one] at he
   exact he.symm.trans_le hM
+
+omit [CompleteSpace E] in
+private theorem hasFDerivAt_clm_apply_const
+    {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {g : E → W →L[ℝ] V} {g' : E →L[ℝ] W →L[ℝ] V} {e : E}
+    (h : HasFDerivAt g g' e) (w : W) :
+    HasFDerivAt (fun x => g x w) (g'.flip w) e := by
+  simpa only [ContinuousLinearMap.comp_zero, zero_add] using h.clm_apply (hasFDerivAt_const w e)
+
+omit [CompleteSpace E] in
+/-- The third derivative equation has one cubic residual term and three
+Hessian terms, one for each placement of the second branch derivative. -/
+theorem branch_third_derivative_equation
+    {F : E × X → Y} {u : E → X} {e : E}
+    (hu : AnalyticAt ℝ u e) (hF : AnalyticAt ℝ F (e, u e))
+    (hsol : ∀ᶠ z in 𝓝 e, F (z, u z) = F (e, u e)) (z v w : E) :
+    let A := fderiv ℝ F (e, u e) ∘L ContinuousLinearMap.inr ℝ E X
+    let W (x : E) := (x, fderiv ℝ u e x)
+    let V (x y : E) : E × X := (0, fderiv ℝ (fderiv ℝ u) e x y)
+    let D₂ := fderiv ℝ (fderiv ℝ F)
+    A (fderiv ℝ (fderiv ℝ (fderiv ℝ u)) e z v w) =
+      -(fderiv ℝ D₂ (e, u e) (W z) (W v) (W w) + D₂ (e, u e) (V z v) (W w) +
+        D₂ (e, u e) (W v) (V z w) + D₂ (e, u e) (W z) (V v w)) := by
+  intro A W₀ V₀ D₂
+  let ψ (x : E) : E × X := (x, u x)
+  let W (x : E) : E →L[ℝ] E × X := (ContinuousLinearMap.id ℝ E).prod (fderiv ℝ u x)
+  let V (x : E) (v w : E) : E × X := (0, fderiv ℝ (fderiv ℝ u) x v w)
+  let dF := fderiv ℝ F
+  let du := fderiv ℝ u
+  let d₂u := fderiv ℝ du
+  have hdF : ∀ᶠ x in 𝓝 e, AnalyticAt ℝ F (ψ x) :=
+    (continuousAt_id.prodMk hu.continuousAt).tendsto.eventually hF.eventually_analyticAt
+  have he : (fun x => dF (ψ x) (V x v w) + D₂ (ψ x) (W x v) (W x w)) =ᶠ[𝓝 e]
+      (fun _ => (0 : Y)) := by
+    have hc : (F ∘ ψ) =ᶠ[𝓝 e] (fun _ => F (e, u e)) := hsol
+    have heq : ∀ᶠ x in 𝓝 e, (F ∘ ψ) =ᶠ[𝓝 x] (fun _ => F (e, u e)) := hc.eventuallyEq_nhds
+    filter_upwards [heq, hu.eventually_analyticAt, hdF] with x hxe hxu hxF
+    have hsolx : ∀ᶠ y in 𝓝 x, F (y,u y) = F (x,u x) :=
+      hxe.mono fun y hy => hy.trans hxe.self_of_nhds.symm
+    have hx := branch_second_derivative_equation hxu hxF hsolx v w
+    change dF (ψ x) (V x v w) = -D₂ (ψ x) (W x v) (W x w) at hx
+    exact eq_neg_iff_add_eq_zero.mp hx
+  have hψ : HasFDerivAt ψ (W e) e :=
+    (hasFDerivAt_id e).prodMk hu.differentiableAt.hasFDerivAt
+  let Z₀ : E →L[ℝ] E := 0
+  have hW (y : E) : HasFDerivAt (fun x => W x y) (Z₀.prod ((d₂u e).flip y)) e :=
+    (hasFDerivAt_const y e).prodMk
+      (hasFDerivAt_clm_apply_const hu.fderiv.differentiableAt.hasFDerivAt y)
+  have hV : HasFDerivAt (fun x => V x v w)
+      (Z₀.prod (((fderiv ℝ d₂u e).flip v).flip w)) e :=
+    (hasFDerivAt_const (0 : E) e).prodMk
+      (hasFDerivAt_clm_apply_const
+        (hasFDerivAt_clm_apply_const hu.fderiv.fderiv.differentiableAt.hasFDerivAt v) w)
+  have hfirst := (hF.fderiv.differentiableAt.hasFDerivAt.comp e hψ).clm_apply hV
+  have hsecond := ((hF.fderiv.fderiv.differentiableAt.hasFDerivAt.comp e hψ).clm_apply (hW v)).clm_apply (hW w)
+  have hder := (hfirst.add hsecond).fderiv
+  have hzero : fderiv ℝ (fun x => dF (ψ x) (V x v w) + D₂ (ψ x) (W x v) (W x w)) e = 0 :=
+    he.fderiv_eq.trans (by simp)
+  have hk := congrArg (fun L : E →L[ℝ] Y => L z) (hder.symm.trans hzero)
+  change A (fderiv ℝ d₂u e z v w) + D₂ (ψ e) (W e z) (V e v w) +
+    (D₂ (ψ e) (W e v) (V e z w) +
+      (D₂ (ψ e) (V e z v) (W e w) + fderiv ℝ D₂ (ψ e) (W e z) (W e v) (W e w))) = 0 at hk
+  apply eq_neg_iff_add_eq_zero.mpr
+  change A (fderiv ℝ d₂u e z v w) +
+    (fderiv ℝ D₂ (ψ e) (W e z) (W e v) (W e w) + D₂ (ψ e) (V e z v) (W e w) +
+      D₂ (ψ e) (W e v) (V e z w) + D₂ (ψ e) (W e z) (V e v w)) = 0
+  simpa only [add_assoc, add_comm, add_left_comm] using hk
+
+omit [CompleteSpace E] in
+/-- The third derivative bound of the preconditioned analytic branch, with
+directional bounds on the second and third derivatives of the residual. -/
+theorem norm_iteratedFDeriv_three_preconditioned_branch_le
+    {F : E × X → Y} {u : E → X} {e : E}
+    (hu : AnalyticAt ℝ u e) (hF : AnalyticAt ℝ F (e, u e))
+    (hsol : ∀ᶠ z in 𝓝 e, F (z, u z) = F (e, u e))
+    (L : Y ≃L[ℝ] X) {B H₂ H₃ U₁ U₂ : ℝ} (hB : ‖L.toContinuousLinearMap‖ ≤ B)
+    (hstate : ‖ContinuousLinearMap.id ℝ X -
+      L.toContinuousLinearMap.comp (fderiv ℝ F (e, u e) ∘L ContinuousLinearMap.inr ℝ E X)‖ ≤ 1/2)
+    (hU₁ : ‖fderiv ℝ u e‖ ≤ U₁) (hU₂ : ‖iteratedFDeriv ℝ 2 u e‖ ≤ U₂)
+    (hH₂ : 0 ≤ H₂) (hH₃ : 0 ≤ H₃)
+    (h₂ : ∀ z w : E × X,
+      ‖fderiv ℝ (fderiv ℝ F) (e, u e) z w‖ ≤ H₂ * (‖z.1‖ + ‖z.2‖) * (‖w.1‖ + ‖w.2‖))
+    (h₃ : ∀ z v w : E × X,
+      ‖fderiv ℝ (fderiv ℝ (fderiv ℝ F)) (e, u e) z v w‖ ≤
+        H₃ * (‖z.1‖ + ‖z.2‖) * (‖v.1‖ + ‖v.2‖) * (‖w.1‖ + ‖w.2‖)) :
+    ‖iteratedFDeriv ℝ 3 u e‖ ≤ 2*B*(H₃*(1+U₁)^3 + 3*H₂*(1+U₁)*U₂) := by
+  let A := fderiv ℝ F (e, u e) ∘L ContinuousLinearMap.inr ℝ E X
+  obtain ⟨hi, hI⟩ := isInvertible_and_norm_inverse_le_of_preconditioned_half A L hB hstate
+  have B0 : 0 ≤ B := (norm_nonneg L.toContinuousLinearMap).trans hB
+  have U₁0 : 0 ≤ U₁ := (norm_nonneg (fderiv ℝ u e)).trans hU₁
+  have U₂0 : 0 ≤ U₂ := (norm_nonneg (iteratedFDeriv ℝ 2 u e)).trans hU₂
+  let R := 1+U₁
+  have R0 : 0 ≤ R := by dsimp only [R]; positivity
+  let du₁ := fderiv ℝ u e
+  let du₂ := fderiv ℝ (fderiv ℝ u) e
+  let du₃ := fderiv ℝ (fderiv ℝ (fderiv ℝ u)) e
+  let D₂ := fderiv ℝ (fderiv ℝ F) (e,u e)
+  let D₃ := fderiv ℝ (fderiv ℝ (fderiv ℝ F)) (e,u e)
+  let W (v : E) : E × X := (v, du₁ v)
+  let V (v w : E) : E × X := (0, du₂ v w)
+  let S (x : E × X) := ‖x.1‖ + ‖x.2‖
+  let C := H₃*R^3 + 3*H₂*R*U₂
+  have C0 : 0 ≤ C := by dsimp only [C]; positivity
+  have hW (v : E) : S (W v) ≤ R*‖v‖ := by
+    change ‖v‖ + ‖du₁ v‖ ≤ (1+U₁)*‖v‖
+    have hv := (du₁.le_opNorm v).trans (mul_le_mul_of_nonneg_right hU₁ (norm_nonneg v))
+    rw [add_mul, one_mul]
+    exact add_le_add_right hv _
+  have hn₂ : ‖du₂‖ = ‖iteratedFDeriv ℝ 2 u e‖ := by
+    simpa only [norm_iteratedFDeriv_one] using
+      norm_iteratedFDeriv_fderiv (𝕜 := ℝ) (f := u) (x := e) (n := 1)
+  have hV (v w : E) : S (V v w) ≤ U₂*‖v‖*‖w‖ := by
+    change ‖(0 : E)‖ + ‖du₂ v w‖ ≤ _
+    rw [norm_zero, zero_add]
+    refine ((du₂ v).le_opNorm w).trans ?_
+    have h := (du₂.le_opNorm v).trans (mul_le_mul_of_nonneg_right (hn₂.trans_le hU₂) (norm_nonneg v))
+    exact mul_le_mul_of_nonneg_right h (norm_nonneg w)
+  have hnonneg (x : E × X) : 0 ≤ S x := by dsimp only [S]; positivity
+  have bound₂ {x y : E × X} {b₁ b₂ : ℝ} (hx : S x ≤ b₁) (hy : S y ≤ b₂) :
+      ‖D₂ x y‖ ≤ H₂*b₁*b₂ :=
+    (h₂ x y).trans
+      (mul_le_mul (mul_le_mul_of_nonneg_left hx hH₂) hy (hnonneg y)
+        (mul_nonneg hH₂ ((hnonneg x).trans hx)))
+  have bound₃ (z v w : E) : ‖D₃ (W z) (W v) (W w)‖ ≤ H₃*R^3*‖z‖*‖v‖*‖w‖ := by
+    refine (h₃ (W z) (W v) (W w)).trans ?_
+    calc
+      H₃*S (W z)*S (W v)*S (W w) ≤ H₃*(R*‖z‖)*(R*‖v‖)*(R*‖w‖) :=
+        mul_le_mul
+          (mul_le_mul (mul_le_mul_of_nonneg_left (hW z) hH₃) (hW v) (hnonneg _) (by positivity))
+          (hW w) (hnonneg _) (by positivity)
+      _ = _ := by ring
+  let M := iteratedFDeriv ℝ 3 u e
+  apply M.opNorm_le_bound (by positivity)
+  intro m
+  let z := m 0
+  let v := m 1
+  let w := m 2
+  have he : M m = du₃ z v w := by
+    change iteratedFDeriv ℝ 3 u e m = _
+    rw [iteratedFDeriv_succ_apply_right, iteratedFDeriv_two_apply]
+    rfl
+  rw [he, Fin.prod_univ_three]
+  let d₃ := D₃ (W z) (W v) (W w)
+  let d₁ := D₂ (V z v) (W w)
+  let d₂ := D₂ (W v) (V z w)
+  let d₀ := D₂ (W z) (V v w)
+  let r := d₃+d₁+d₂+d₀
+  have hEq : A (du₃ z v w) = -r := branch_third_derivative_equation hu hF hsol z v w
+  have huv : A.inverse (-r) = du₃ z v w :=
+    (congrArg (fun y : Y => A.inverse y) hEq).symm.trans (hi.inverse_apply_self (du₃ z v w))
+  let P := ‖z‖*‖v‖*‖w‖
+  have P0 : 0 ≤ P := by dsimp only [P]; positivity
+  have h₀ : ‖d₀‖ ≤ H₂*R*U₂*P :=
+    (bound₂ (hW z) (hV v w)).trans_eq (by dsimp only [P]; ring)
+  have h₁ : ‖d₁‖ ≤ H₂*R*U₂*P :=
+    (bound₂ (hV z v) (hW w)).trans_eq (by dsimp only [P]; ring)
+  have h₂' : ‖d₂‖ ≤ H₂*R*U₂*P :=
+    (bound₂ (hW v) (hV z w)).trans_eq (by dsimp only [P]; ring)
+  have h₃' : ‖d₃‖ ≤ H₃*R^3*P := (bound₃ z v w).trans_eq (by dsimp only [P]; ring)
+  have hr : ‖r‖ ≤ C*P := by
+    calc
+      ‖r‖ ≤ ‖d₃‖+‖d₁‖+‖d₂‖+‖d₀‖ :=
+        (norm_add_le _ _).trans (add_le_add (norm_add_le _ _ |>.trans
+          (add_le_add (norm_add_le _ _) le_rfl)) le_rfl)
+      _ ≤ H₃*R^3*P + H₂*R*U₂*P + H₂*R*U₂*P + H₂*R*U₂*P :=
+        add_le_add (add_le_add (add_le_add h₃' h₁) h₂') h₀
+      _ = C*P := by dsimp only [C]; ring
+  calc
+    ‖du₃ z v w‖ = ‖A.inverse (-r)‖ := congrArg (fun x : X => ‖x‖) huv.symm
+    _ ≤ ‖A.inverse‖*‖-r‖ := A.inverse.le_opNorm _
+    _ = ‖A.inverse‖*‖r‖ := by rw [norm_neg]
+    _ ≤ (2*B)*(C*P) := mul_le_mul hI hr (norm_nonneg _) (by positivity)
+    _ = (2*B*C)*(‖m 0‖*‖m 1‖*‖m 2‖) := by dsimp only [P,z,v,w]; ring
 
 end AnalyticBranch
 

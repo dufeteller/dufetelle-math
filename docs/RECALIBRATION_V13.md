@@ -1201,8 +1201,11 @@ de la branche donne alors `U₁ = 2BH₁` sous la borne sur la dérivée en
 données. La seconde différentiation de l’équation donne
 `J D²u[v,w] = −D²F[(v,Du v),(w,Du w)]`. Avec la borne `H₂` du
 hessien dans la norme somme sur les directions, on obtient
-`U₂ = 2BH₂(1+U₁)²`. Le raccord de ces hypothèses à la source périodique
-et le majorant `U₃` restent à établir.
+`U₂ = 2BH₂(1+U₁)²`. La troisième différentiation donne un terme avec
+la dérivée troisième du résidu et trois termes qui font intervenir
+son hessien et la dérivée seconde de la branche. Les bornes en norme
+somme donnent `U₃ = 2B[H₃(1+U₁)³ + 3H₂(1+U₁)U₂]`. Le raccord des
+bornes du résidu à la source périodique reste à établir.
 
 ## Transposition du payoff terminal au §6
 

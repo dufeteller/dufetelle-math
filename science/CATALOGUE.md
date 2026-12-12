@@ -90,6 +90,23 @@ after `import Foundations.Analysis.PreconditionedResidualRadii`. [Lean source](.
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Third derivative bound for a preconditioned analytic residual branch
+
+`dfm.analysis.preconditioned-analytic-branch-third-bound` · Level A · Certified
+
+**Hypotheses.** Take a local analytic zero branch, the preconditioned half-identity bound and directional sum-norm bounds H2 and H3 on the residual. Supply U1 and U2 on the first two branch derivatives.
+
+**Conclusion.** The third Fréchet derivative has operator norm at most 2B times the sum of H3(1+U1)^3 and 3H2(1+U1)U2.
+
+**Formal proof.** Differentiate the second residual equation. Apply the state inverse bound to the cubic residual term and the three Hessian terms, then take the multilinear operator norm.
+
+**Scope.** The residual and branch derivative bounds are abstract hypotheses.
+
+Lean declaration `DufetelleMath.Analysis.norm_iteratedFDeriv_three_preconditioned_branch_le`
+after `import Foundations.Analysis.PreconditionedResidualRadii`. [Lean source](../Foundations/Analysis/PreconditionedResidualRadii.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic binomial series in real or complex Banach algebras
 
 `dfm.analysis.banach-binomial-analytic-unit-ball` · Level B · Certified
