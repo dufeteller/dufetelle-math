@@ -137,6 +137,35 @@ theorem mem_closure_smoothPeriodicSobolev_zero_fibre (u : H)
       rw [periodicSobolevFibreProjection_on_smooth]
   exact closure_mono hImage (hd ⟨u, hQ⟩)
 
+/-- A quadratic estimate for the weighted form on smooth perturbations
+with zero marginal extends to the whole kernel of the Sobolev projection.
+Both gradient coordinates and the weighted dual pairing converge in the
+Sobolev graph norm. -/
+theorem periodicSobolev_zero_fibre_energy_of_smooth (A : H →L[ℝ] Dual) (S : H →L[ℝ] H)
+    (γ K : ℝ)
+    (hcore : ∀ w : smoothPeriodicFunctions 1 1, marginal 1 w.val = 0 →
+      let u := smoothPeriodicSobolevLinearJet 1 1 w
+      γ * (‖u.val.2.1‖ ^ 2 + ‖u.val.2.2‖ ^ 2) ≤ A u (S u) + K * ‖u.val.1‖ ^ 2)
+    (u : H) (hu : periodicSobolevFibreProjection u = 0) :
+    γ * (‖u.val.2.1‖ ^ 2 + ‖u.val.2.2‖ ^ 2) ≤ A u (S u) + K * ‖u.val.1‖ ^ 2 := by
+  let value := fun x : H => x.val.1
+  let dx := fun x : H => x.val.2.1
+  let dy := fun x : H => x.val.2.2
+  let grad (x : H) := γ * (‖dx x‖ ^ 2 + ‖dy x‖ ^ 2)
+  let energy (x : H) := A x (S x) + K * ‖value x‖ ^ 2
+  have cValue : Continuous value := continuous_subtype_val.fst
+  have cDx : Continuous dx := continuous_subtype_val.snd.fst
+  have cDy : Continuous dy := continuous_subtype_val.snd.snd
+  have cGrad : Continuous grad := continuous_const.mul ((cDx.norm.pow 2).add (cDy.norm.pow 2))
+  have cEnergy : Continuous energy := (A.continuous.clm_apply S.continuous).add
+    (continuous_const.mul (cValue.norm.pow 2))
+  have closed : IsClosed {x | grad x ≤ energy x} := isClosed_le cGrad cEnergy
+  have smooth : smoothPeriodicSobolevLinearJet 1 1 ''
+      {w : smoothPeriodicFunctions 1 1 | marginal 1 w.val = 0} ⊆ {x | grad x ≤ energy x} := by
+    rintro _ ⟨w, hw, rfl⟩
+    exact hcore w hw
+  exact closure_minimal smooth closed (mem_closure_smoothPeriodicSobolev_zero_fibre u hu)
+
 /-- The periodic H¹ projection is contractive in the Sobolev graph norm. -/
 theorem norm_periodicSobolevFibreProjection_le_one : ‖periodicSobolevFibreProjection‖ ≤ 1 := by
   refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun u => ?_

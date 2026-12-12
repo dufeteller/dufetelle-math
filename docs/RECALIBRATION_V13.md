@@ -602,12 +602,22 @@ uniquement `propext`, `Classical.choice` et `Quot.sound`.
 
 Dans `H¹`, la [densité des tests lisses à marginale nulle](../DufetelleMath/MathematicalFinance/PeriodicFibreProjection.lean)
 s’obtient en retranchant la moyenne de fibre au test approximant.
+L’inégalité quadratique satisfaite sur ces tests s’étend par fermeture
+à tout le noyau de la projection.
 L’[opérateur de multiplication par le poids](../DufetelleMath/MathematicalFinance/PeriodicSobolevWeight.lean)
 prolonge le produit et ses deux règles de Leibniz au graphe spatial.
 Son action est continue en norme d’opérateur pour la convergence
 uniforme du poids et de ses deux dérivées spatiales. La formule de
 dualité dans `L²` reste valable sur `H¹`. Les deux modules compilés
 sous Linux passent l’audit des axiomes.
+
+L’[estimation scalaire](../DufetelleMath/MathematicalFinance/PeriodicScalarPriceEnergy.lean)
+borne le champ marginal en `L²(H¹)` à partir de son équation faible et
+de sa trace initiale nulle. Pour `a/2 ≥ m > 0` et
+`|(aₓ + a)/2| ≤ K`, la constante est
+`exp((m + K²/m)T)/(m/2)`. Les signes du courant et de la divergence
+sont ceux de la forme faible. Le raccord de cette estimation avec la
+projection du chemin physique reste à compiler.
 
 Le problème qui reste à l’ordre énergie est de trouver un même `C` tel que
 `‖u‖ ≤ C ‖Aθ u‖` pour tout `θ ∈ [0,1]` et tout `u` du graphe à trace nulle,
