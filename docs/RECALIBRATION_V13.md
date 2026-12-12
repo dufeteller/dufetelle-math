@@ -472,8 +472,9 @@ de `Sources_et_calculs_V13.zip`. Les fichiers Lean générés pour le
 relevé de février sont présents. Les deux entrées sont requises pour
 comparer ces fichiers aux données originales et générer les fichiers
 des cinq autres relevés. Sous Linux, les témoins primaux, la géométrie
-et le module des diamètres de février ont compilé. La vérification des
-groupes de demandes et de la réponse observée reste ouverte.
+le module des diamètres de février et le premier groupe de demandes ont
+compilé. La vérification des autres groupes et de la réponse observée
+reste ouverte.
 
 ## Vérification du contre-exemple du 25 août 2023
 
@@ -623,7 +624,10 @@ Le lemme `tangentInverseFibreDensity_jet_continuity` établit la
 continuité jointe des trois coefficients du poids physique.
 `exists_continuous_tangentInverseFibreWeightCoefficients` prolonge ces
 coefficients par clampage, en norme uniforme, avec égalité presque
-partout pour la mesure de la cellule.
+partout pour la mesure de la cellule. Le prolongement donne une famille
+continue de multiplicateurs de `H¹`. Le poids amorti, avec prolongement
+constant aux deux extrémités, satisfait la symétrie, la positivité et
+la décroissance de la forme de masse utilisées par le test temporel.
 Ces modules compilent sous Linux et passent l’audit des axiomes.
 
 L’[estimation scalaire](../DufetelleMath/MathematicalFinance/PeriodicScalarPriceEnergy.lean)
@@ -635,6 +639,10 @@ de sa trace initiale nulle. Pour `a/2 ≥ m > 0` et
 est identifiée sur tout `H¹` par le courant `((aℓ)ₓ + aℓ)/2`.
 `norm_tangentParabolicFamily_marginal_value_le` raccorde cette borne à
 l’opérateur tangent dépendant du temps et à la projection de sa source.
+`norm_tangentParabolicFamily_marginal_le` borne aussi la dérivée
+temporelle dans `L²(H⁻¹)` en réutilisant l’équation projetée. Le contrôle
+du graphe marginal dépend du majorant de la forme spatiale sur le chemin
+temporel considéré.
 
 Le problème qui reste à l’ordre énergie est de trouver un même `C` tel que
 `‖u‖ ≤ C ‖Aθ u‖` pour tout `θ ∈ [0,1]` et tout `u` du graphe à trace nulle,
@@ -642,8 +650,8 @@ où `Aθ` est `interpolatedTangentParabolicFamily`. Pour le démontrer,
 il suffit de borner la composante `L²(H¹)` par la source. L’équation donne
 la borne sur la dérivée temporelle avec la constante explicite de
 `norm_timeEnergyGraph_le_of_value_bound`. La projection au graphe et
-l’invariance de son noyau sont établies. Restent le contrôle de la
-dérivée du champ marginal et le passage du bilan pondéré au graphe à marginale nulle.
+l’invariance de son noyau sont établies. Restent l’uniformité de ce contrôle marginal sur l’interpolation et le
+passage du bilan pondéré au graphe à marginale nulle.
 
 ### Dépendance des constantes de continuation
 

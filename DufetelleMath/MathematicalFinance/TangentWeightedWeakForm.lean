@@ -3,11 +3,13 @@ import DufetelleMath.MathematicalFinance.TangentCoefficientOperators
 import DufetelleMath.MathematicalFinance.TangentCoefficientContinuity
 import DufetelleMath.MathematicalFinance.PeriodicSobolevWeight
 import DufetelleMath.MathematicalFinance.PeriodicFibreProjection
+import Foundations.Analysis.TimeEnergyAveraging
+import Foundations.Analysis.TimeEnergyOperator
 
 /-! The spatial weighted coercivity inequality on the periodic Sobolev graph. -/
 
 open MeasureTheory Set LSV LSV.CommonMarginal
-open scoped ContDiff
+open scoped ContDiff InnerProductSpace
 
 namespace DufetelleMath.MathematicalFinance
 
@@ -215,6 +217,107 @@ theorem exists_continuous_tangentInverseFibreWeightCoefficients {P : Type*} [Top
     exact rectangleMeasure_ae_mem 1 1
   exact ⟨w, wx, wy, cw, cx, cy, fun p =>
     ⟨aeR.mono (ew p), aeR.mono (ex p), aeR.mono (ey p)⟩⟩
+
+/-- The physical inverse conditional density acts on the unit-periodic
+Sobolev graph as a continuous family of multiplication operators. -/
+theorem exists_continuous_tangentSobolevWeight {P : Type*} [TopologicalSpace P]
+    [FirstCountableTopology P] [LocallyCompactSpace P] (d : P → TorusLSVData)
+    (hx : ∀ p, (d p).Lx = 1) (hy : ∀ p, (d p).Ly = 1) (hd : TangentPrimitiveContinuity d) :
+    ∃ (S : P → H →L[ℝ] H), Continuous S ∧
+      (∀ p u v, let f := fun z => tangentInverseFibreDensity (d p) z * (u.val.1 z * v.val.1 z)
+        Integrable f ν ∧ periodicSobolevMass 1 1 u (S p v) = ∫ z, f z ∂ν) ∧
+      ∀ p, ∃ (w wx wy : BoundedContinuousFunction (ℝ × ℝ) ℝ) (g : smoothPeriodicFunctions 1 1)
+        (ew : (w : ℝ × ℝ → ℝ) =ᵐ[ν] g.val) (ex : (wx : ℝ × ℝ → ℝ) =ᵐ[ν] partialX g.val)
+        (ey : (wy : ℝ × ℝ → ℝ) =ᵐ[ν] partialY g.val),
+        g.val = tangentInverseFibreDensity (d p) ∧ S p = periodicSobolevWeight w wx wy g ew ex ey := by
+  obtain ⟨w, wx, wy, cw, cx, cy, e⟩ := exists_continuous_tangentInverseFibreWeightCoefficients d hy hd
+  let g (p : P) : smoothPeriodicFunctions 1 1 := by
+    refine ⟨tangentInverseFibreDensity (d p), ?_, ?_⟩
+    · exact ((d p).smooth_q.comp contDiff_fst).div (d p).sp (fun z => ((d p).pp z).ne')
+    · exact (congrArg₂ (PeriodicXY (tangentInverseFibreDensity (d p))) (hx p) (hy p)).mp
+        ((periodic_liftX _ _ _ (d p).per_q).div (d p).per_p)
+  let S (p : P) := periodicSobolevWeight (w p) (wx p) (wy p) (g p) (e p).1 (e p).2.1 (e p).2.2
+  refine ⟨S, continuous_periodicSobolevWeight w wx wy cw cx cy g
+    (fun p => (e p).1) (fun p => (e p).2.1) (fun p => (e p).2.2), ?_, ?_⟩
+  · intro p u v
+    refine ⟨?_, inner_periodicSobolevWeight_value (w p) (wx p) (wy p) (g p)
+      (e p).1 (e p).2.1 (e p).2.2 u v⟩
+    refine (L2.integrable_inner (𝕜 := ℝ) u.val.1 (S p v).val.1).congr ?_
+    rw [show (S p v).val.1 = _ from periodicSobolevWeight_value (w p) (wx p) (wy p) (g p)
+      (e p).1 (e p).2.1 (e p).2.2 v]
+    filter_upwards [Analysis.lpBoundedMultiplier_coe (w p) v.val.1, (e p).1] with z hz hw
+    rw [Real.inner_apply, hz, hw]
+    ring
+  · intro p
+    exact ⟨w p, wx p, wy p, g p, (e p).1, (e p).2.1, (e p).2.2, rfl, rfl⟩
+
+set_option maxHeartbeats 850000 in
+/-- The exponentially discounted, clamped physical test satisfies the
+symmetry, positivity and decay conditions of the weak time energy estimate. -/
+theorem tangent_clamped_weighted_mass {T : ℝ} (hT : 0 ≤ T) (d : ↥(Icc 0 T) → TorusLSVData)
+    (S₀ : ↥(Icc 0 T) → H →L[ℝ] H)
+    (hmass : ∀ s u v, let f := fun z => tangentInverseFibreDensity (d s) z * (u.val.1 z * v.val.1 z)
+      Integrable f ν ∧ periodicSobolevMass 1 1 u (S₀ s v) = ∫ z, f z ∂ν)
+    (g dg : ℝ → ℝ × ℝ → ℝ)
+    (hg : ∀ s : ↥(Icc 0 T), ∀ z, g s.val z = tangentInverseFibreDensity (d s) z)
+    {b k g₀ : ℝ} (hb : 0 ≤ b)
+    (hdg : ∀ s ∈ Icc 0 T, ∀ z, HasDerivAt (fun r => g r z) (dg s z) s)
+    (hrel : ∀ s ∈ Icc 0 T, ∀ z, dg s z ≤ b * g s z)
+    (hlower : ∀ s : ↥(Icc 0 T), ∀ᵐ z ∂ν, g₀ ≤ tangentInverseFibreDensity (d s) z) :
+    let S (t : ℝ) := Real.exp (-(k + b) * t) • S₀ (Analysis.clampTimeInterval hT t)
+    (∀ t u v, periodicSobolevMass 1 1 u (S t v) = periodicSobolevMass 1 1 v (S t u)) ∧
+      (∀ t u, 0 ≤ periodicSobolevMass 1 1 u (S t u)) ∧
+      (∀ t h : ℝ, 0 ≤ h → ∀ u,
+        periodicSobolevMass 1 1 u (S t u) ≤
+          Real.exp (-k * h) * periodicSobolevMass 1 1 u (S (t - h) u)) ∧
+      ∀ t u, (Real.exp (-(k + b) * t) * g₀) * ‖u.val.1‖^2 ≤ periodicSobolevMass 1 1 u (S t u) := by
+  intro S
+  let c := Analysis.clampTimeInterval hT
+  let e (t : ℝ) := Real.exp (-(k + b) * t)
+  let w (t : ℝ) (z : ℝ × ℝ) := e t * tangentInverseFibreDensity (d (c t)) z
+  have pairing (t : ℝ) (u v : H) : periodicSobolevMass 1 1 u (S t v) =
+      ∫ z, w t z * (u.val.1 z * v.val.1 z) ∂ν := by
+    change periodicSobolevMass 1 1 u (e t • (S₀ (c t) v)) = _
+    rw [map_smul, smul_eq_mul, (hmass (c t) u v).2, ← integral_const_mul]
+    apply integral_congr_ae
+    exact ae_of_all _ fun z => (mul_assoc _ _ _).symm
+  have integrable (t : ℝ) (u v : H) : Integrable (fun z => w t z * (u.val.1 z * v.val.1 z)) ν :=
+    ((hmass (c t) u v).1.const_mul (e t)).congr (ae_of_all _ fun z => (mul_assoc _ _ _).symm)
+  have wpos (t : ℝ) (z : ℝ × ℝ) : 0 ≤ w t z :=
+    mul_nonneg (Real.exp_nonneg _) (div_nonneg ((d (c t)).q_pos z.1).le ((d (c t)).pp z).le)
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro t u v
+    rw [pairing, pairing]
+    apply integral_congr_ae
+    exact ae_of_all _ fun z => congrArg (w t z * ·) (mul_comm _ _)
+  · intro t u
+    rw [pairing]
+    exact integral_nonneg_of_ae (ae_of_all _ fun z => mul_nonneg (wpos t z) (mul_self_nonneg _))
+  · intro t h hh u
+    have order (z : ℝ × ℝ) : w t z ≤ Real.exp (-k * h) * w (t - h) z := by
+      have hp (s : ℝ) (hs : s ∈ Icc 0 T) : 0 ≤ g s z := by
+        rw [hg ⟨s, hs⟩ z]
+        exact div_nonneg ((d ⟨s, hs⟩).q_pos z.1).le ((d ⟨s, hs⟩).pp z).le
+      have step := Analysis.exp_clamped_weight_le (k := k) hT hb
+        (w := fun s => g s z) (dw := fun s => dg s z)
+        (fun s hs => hdg s hs z) (fun s hs => hrel s hs z) hp t h hh
+      change e t * g (c t).val z ≤ Real.exp (-k * h) * (e (t - h) * g (c (t - h)).val z) at step
+      simpa only [hg, w] using step
+    rw [pairing, pairing, ← integral_const_mul]
+    refine integral_mono_ae (integrable t u u) ((integrable (t - h) u u).const_mul _) ?_
+    exact ae_of_all _ fun z => ((mul_le_mul_of_nonneg_right (order z) (mul_self_nonneg _))).trans_eq
+      (mul_assoc _ _ _)
+  · intro t u
+    rw [pairing]
+    have I := L2.integrable_inner (𝕜 := ℝ) u.val.1 u.val.1
+    have sq : (∫ z, u.val.1 z * u.val.1 z ∂ν) = ‖u.val.1‖ ^ 2 := by
+      simpa only [Real.inner_apply] using
+        (L2.inner_def (𝕜 := ℝ) u.val.1 u.val.1).symm.trans (real_inner_self_eq_norm_sq _)
+    rw [← sq, ← integral_const_mul]
+    refine integral_mono_ae ((by simpa only [Real.inner_apply] using I :
+        Integrable (fun z => u.val.1 z * u.val.1 z) ν).const_mul _) (integrable t u u) ?_
+    filter_upwards [hlower (c t)] with z hz
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hz (Real.exp_nonneg _)) (mul_self_nonneg _)
 
 end
 end DufetelleMath.MathematicalFinance

@@ -276,6 +276,67 @@ theorem norm_tangentParabolicFamily_marginal_value_le (hT : 0 ≤ T)
   exact norm_periodicScalarPriceMarginal_value_le hm principal drift
     (fun t _ => (bounds t).1) (fun t _ => (bounds t).2) U F fixed weak
 
+set_option maxHeartbeats 2000000 in
+set_option backward.isDefEq.respectTransparency false in
+/-- The projected equation controls the time derivative of the marginal
+as well as its Bochner H¹ value. The source is projected in H⁻¹. -/
+theorem norm_tangentParabolicFamily_marginal_le (hT : 0 ≤ T)
+    (hx : ∀ a, (d a).Lx = 1) (hy : ∀ a, (d a).Ly = 1) (p : P)
+    {m K : ℝ} (hm : 0 < m)
+    (ha : ∀ t : ↥(Icc 0 T), ∀ x ∈ Icc (0 : ℝ) 1, m ≤ (d (p, t)).a x / 2)
+    (hb : ∀ t : ↥(Icc 0 T), ∀ x ∈ Icc (0 : ℝ) 1, |(deriv (d (p, t)).a x + (d (p, t)).a x) / 2| ≤ K)
+    (u : UnitEnergyGraph T) :
+    let C := Real.exp ((m + K ^ 2 / m) * T) / (m / 2)
+    ‖periodicEnergyFibreProjection T u‖ ≤ max C (1 + ‖tangentSpatialTimePath d hc hT p‖ * C) *
+      ‖periodicLpFibreDualProjection T (tangentParabolicFamily d hc hT p u)‖ := by
+  intro C
+  let μ : Measure ℝ := UnitTimeMeasure T
+  let U := periodicEnergyFibreProjection T u
+  let Q : Dual →L[ℝ] Dual := periodicSobolevFibreDualProjection
+  let Q₂ : Lp Dual 2 μ →L[ℝ] Lp Dual 2 μ := periodicLpFibreDualProjection T
+  let A : BoundedContinuousFunction ℝ SpatialForm := tangentSpatialTimePath d hc hT p
+  let M : Lp Sobolev 2 μ →L[ℝ] Lp Dual 2 μ :=
+    Analysis.lpOperatorFamily A A.continuous.aestronglyMeasurable ‖A‖₊ (ae_of_all _ A.norm_coe_le_norm)
+  let F := Q₂ (tangentParabolicFamily d hc hT p u)
+  have he : F = Q₂ (tangentParabolicFamily d hc hT p U) :=
+    DFunLike.congr_fun (tangentParabolicFamily_comp_fibreProjection d hc hT hx hy p) u
+  have eqU : Q₂ U.val.2 = U.val.2 := by
+    change Q₂ (Q₂ u.val.2) = Q₂ u.val.2
+    have e₁ := periodicLpFibreDualProjection_coe T (Q₂ u.val.2)
+    have e₂ := periodicLpFibreDualProjection_coe T u.val.2
+    apply Lp.ext
+    filter_upwards [e₁, e₂] with t h₁ h₂
+    exact h₁.trans ((congrArg (fun f : Dual => Q f) h₂).trans
+      ((periodicSobolevFibreDualProjection_idempotent (u.val.2 t)).trans h₂.symm))
+  have hw : U.val.2 = F - Q₂ (M U.val.1) := by
+    have h : F = Q₂ (M U.val.1 + U.val.2) := he
+    have hsum : F = Q₂ (M U.val.1) + U.val.2 :=
+      h.trans ((Q₂.map_add (M U.val.1) U.val.2).trans (congrArg (Q₂ (M U.val.1) + ·) eqU))
+    exact (eq_sub_of_add_eq' hsum.symm)
+  have nM : ‖M‖ ≤ ‖A‖ := by
+    dsimp only [M, Analysis.lpOperatorFamily]
+    exact LinearMap.mkContinuous_norm_le _ (norm_nonneg A) _
+  have hu : ‖U.val.1‖ ≤ C * ‖F‖ :=
+    norm_tangentParabolicFamily_marginal_value_le d hc hT hx hy p hm ha hb u
+  have hM : ‖Q₂ (M U.val.1)‖ ≤ ‖A‖ * ‖U.val.1‖ := by
+    have contraction : ‖Q₂ (M U.val.1)‖ ≤ ‖M U.val.1‖ := by
+      apply Lp.norm_le_norm_of_ae_le
+      filter_upwards [periodicLpFibreDualProjection_coe T (M U.val.1)] with t ht
+      exact (congrArg (fun f : Dual => ‖f‖) ht).le.trans
+        (norm_periodicSobolevFibreDualProjection_apply_le (M U.val.1 t))
+    exact contraction.trans ((M.le_opNorm _).trans (mul_le_mul_of_nonneg_right nM (norm_nonneg _)))
+  have hn : ‖U.val.2‖ ≤ (1 + ‖A‖ * C) * ‖F‖ := by
+    calc
+      ‖U.val.2‖ = ‖F - Q₂ (M U.val.1)‖ := congrArg (fun v : Lp Dual 2 μ => ‖v‖) hw
+      _ ≤ ‖F‖ + ‖Q₂ (M U.val.1)‖ := norm_sub_le _ _
+      _ ≤ ‖F‖ + ‖A‖ * (C * ‖F‖) := by
+        exact add_le_add_right (hM.trans (mul_le_mul_of_nonneg_left hu (norm_nonneg _))) _
+      _ = _ := by ring
+  change max ‖U.val.1‖ ‖U.val.2‖ ≤ max C (1 + ‖A‖ * C) * ‖F‖
+  exact max_le
+    (hu.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _)))
+    (hn.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (norm_nonneg _)))
+
 end Parameterized
 
 private abbrev InterpolationParameter := ↥(Icc (0 : ℝ) 1)
