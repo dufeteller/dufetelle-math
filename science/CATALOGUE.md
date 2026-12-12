@@ -815,6 +815,23 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixHigherMarginal`. 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Reference-data norm bound for the normalized periodic nonlinear source
+
+`dfm.pde.periodic-lsv-normalized-nonlinear-source-bound` · Level A · Certified
+
+**Hypotheses.** Use the renormalized real time algebra. Supply the four relative perturbations on the half ball and the four ordinary field increments of norm at most one.
+
+**Conclusion.** The four-term normalized source obeys the reference-data bound M_N of Section 5 with spatial operator factor one in these norms.
+
+**Formal proof.** Each relative price factor and fractional factor is bounded by the unit norm plus two. Use submultiplicativity, the four spatial operator estimates and the triangle inequality for the perturbed fields.
+
+**Scope.** The relative half-ball conditions are hypotheses. The analytic estimate for derivatives also needs their connection with the physical data and the complex time graph.
+
+Lean declaration `DufetelleMath.MathematicalFinance.norm_periodicNormalizedNonlinearSource_le_reference`
+after `import DufetelleMath.MathematicalFinance.PeriodicNormalizedNonlinearSource`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicNormalizedNonlinearSource.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Relative entropy uniqueness for positive classical periodic solutions
 
 `dfm.pde.periodic-classical-entropy-uniqueness` · Level A · Certified

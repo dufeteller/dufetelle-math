@@ -1124,8 +1124,14 @@ ont chacun une norme au plus `‖1‖ + 2` pour `‖x‖ ≤ 1/2`. Sur
 la boule ouverte, l’évaluation en temps et en espace est contractante
 et commute avec les séries. Les deux facteurs représentent donc la
 racine carrée réelle positive de `1+x` et son inverse en chaque point.
-La construction du graphe temporel complexe, la carte LSV complète et
-les bornes de ses dérivées restent à établir.
+La [source périodique normalisée](../DufetelleMath/MathematicalFinance/PeriodicNormalizedNonlinearSource.lean)
+assemble les quatre termes de l’équation (1). Sous les conditions de
+demi-boule pour les quatre perturbations relatives, le produit des
+facteurs de prix est borné par `(‖1‖ + 2)^4`. La majoration `M_N`
+en normes de référence en découle pour des perturbations de norme au
+plus un et les opérateurs spatiaux contractants. Le raccord des
+conditions relatives aux données physiques, le graphe temporel complexe
+et les bornes des dérivées de la carte LSV restent à établir.
 
 ## Transposition du payoff terminal au §6
 
