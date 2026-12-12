@@ -1,7 +1,7 @@
 import DufetelleMath.MathematicalFinance.TangentFourierSobolev
 import DufetelleMath.MathematicalFinance.PeriodicSobolevFourierTests
 import Foundations.Analysis.DampedFourierDiffusion
-import Foundations.Analysis.TimeEnergyOperator
+import Foundations.Analysis.TimeEnergyShift
 
 /-! Higher-order constant periodic diffusion with drift. -/
 
@@ -220,6 +220,31 @@ theorem exists_periodicHigherDampedDiffusionOperator_preimage {Lx Ly T : ℝ}
   rw [eQt α, eGt j₀, eGt j₁, eGt j₂, eGt j₃, ec,
     map_add, map_sub, map_add, map_smul, map_smul, map_add, idRC]
   abel
+
+/-- The higher-order parabolic operator for constant diffusion and drift. -/
+def periodicHigherDiffusionOperator (Lx Ly T : ℝ) (s : ℕ) (κ β : ℝ) :
+    periodicHigherEnergyGraph Lx Ly T s →L[ℝ] Lp (periodicSobolevHn Lx Ly s) 2 (volume.restrict (Ioc 0 T)) :=
+  let P := periodicSobolevHnRestrict Lx Ly (Nat.le_add_right s 2)
+  Analysis.timeEnergyOperator (μ := volume.restrict (Ioc 0 T)) P 0
+    (-(periodicHigherDampedDiffusionForm Lx Ly s κ β + P))
+
+set_option maxHeartbeats 3000000 in
+/-- Constant diffusion and drift are surjective on the higher periodic
+parabolic graph. The original, undamped zero Fourier mode is included. -/
+theorem exists_periodicHigherDiffusionOperator_preimage {Lx Ly T : ℝ}
+    (hx : 0 < Lx) (hy : 0 < Ly) (hT : 0 ≤ T) (s : ℕ) (κ β : ℝ) (hκ : 0 < κ)
+    (F : Lp (periodicSobolevHn Lx Ly s) 2 (volume.restrict (Ioc 0 T))) :
+    ∃ G : periodicHigherEnergyGraph Lx Ly T s, periodicHigherDiffusionOperator Lx Ly T s κ β G = F := by
+  let J := periodicSobolevHnRestrict Lx Ly (Nat.le_add_right s 2)
+  let _ : CompleteSpace (periodicSobolevHn Lx Ly s) := completeSpace_periodicSobolevHn Lx Ly s
+  let D := periodicHigherDampedDiffusionForm Lx Ly s κ β
+  let μ : Measure ℝ := volume.restrict (Ioc 0 T)
+  have shift : -(D + J) + J = -D := by abel
+  have shifted : Function.Surjective (Analysis.timeEnergyOperator (μ := μ) J 0 (-(D + J) + J)) := by
+    rw [shift]
+    exact exists_periodicHigherDampedDiffusionOperator_preimage hx hy hT s κ β hκ
+  exact Analysis.timeEnergyOperator_surjective_of_shifted (T := T) J (-(D + J)) shifted F
+
 
 end
 end DufetelleMath.MathematicalFinance

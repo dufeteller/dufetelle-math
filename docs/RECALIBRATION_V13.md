@@ -712,8 +712,12 @@ Bochner dans le graphe réel `H^s`, en prenant la partie réelle de
 chaque coordonnée. Lean établit la [surjectivité sur le graphe supérieur](../DufetelleMath/MathematicalFinance/PeriodicHigherConstantDiffusion.lean)
 pour `∂t − κΔ − β∂ₓ + 1`, avec `κ > 0`, sur un rectangle périodique.
 La reconstruction traite toutes les sources `L²(H^s)` et produit la
-relation de primitive de Bochner dans `H^s`. Le raccord au générateur
-non amorti du manuscrit et la continuation supérieure restent à établir.
+relation de primitive de Bochner dans `H^s`. La [repondération exponentielle](../Foundations/Analysis/TimeEnergyShift.lean)
+préserve la trace nulle et retire l’amortissement, y compris au mode zéro.
+Avec `κ = β = 1/2` sur le tore unitaire, l’opérateur constant du
+point initial du manuscrit est donc surjectif à tout ordre entier.
+L’estimation et la continuation aux ordres supérieurs pour les
+coefficients physiques variables restent à établir.
 
 ### Dépendance des constantes de continuation
 

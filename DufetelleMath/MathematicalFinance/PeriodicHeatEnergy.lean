@@ -1,4 +1,5 @@
 import DufetelleMath.MathematicalFinance.PeriodicDampedHeat
+import Foundations.Analysis.BochnerPrimitive
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 
@@ -8,45 +9,6 @@ open MeasureTheory Set LSV LSV.CommonMarginal intervalIntegral
 open scoped InnerProductSpace Topology ContDiff
 
 namespace DufetelleMath.MathematicalFinance
-
-private theorem exp_mul_integral_primitive (a : ℝ) (F : ℝ → ℝ) {t : ℝ} (ht : 0 ≤ t)
-    (hF : IntervalIntegrable F volume 0 t) :
-    Real.exp (a * t) * (∫ s in 0..t, F s) =
-      ∫ s in 0..t, Real.exp (a * s) * (F s + a * ∫ q in 0..s, F q) := by
-  let e (s : ℝ) := Real.exp (a * s)
-  let G (s : ℝ) := ∫ q in 0..s, F q
-  have ce : ContDiff ℝ 1 e := Real.contDiff_exp.comp (contDiff_const.mul contDiff_id)
-  have acG := hF.absolutelyContinuousOnInterval_intervalIntegral (c := 0) left_mem_uIcc
-  have ac : AbsolutelyContinuousOnInterval (fun s => e s * G s) 0 t :=
-    ce.contDiffOn.absolutelyContinuousOnInterval.fun_mul acG
-  have hd (s : ℝ) : HasDerivAt e (e s * a) s := by
-    simpa only [id_eq,mul_one] using ((hasDerivAt_id s).const_mul a).exp
-  have d0 : e 0 * G 0 = 0 := by simp [G]
-  calc
-    e t * G t = ∫ s in 0..t, deriv (fun v => e v * G v) s := by
-      rw [ac.integral_deriv_eq_sub]
-      rw [d0,sub_zero]
-    _ = _ := by
-      apply intervalIntegral.integral_congr_ae_restrict
-      rw [uIoc_of_le ht]
-      filter_upwards [ae_restrict_of_ae (s := Ioc (0 : ℝ) t) hF.ae_hasDerivAt_integral,
-        ae_restrict_mem (μ := volume) measurableSet_Ioc] with s h hs
-      have hs' : s ∈ uIcc 0 t := by rw [uIcc_of_le ht]; exact Ioc_subset_Icc_self hs
-      have H : HasDerivAt (fun v => e v * G v) (e s * a * G s + e s * F s) s :=
-        (hd s).mul (h hs' 0 left_mem_uIcc)
-      rw [H.deriv]
-      change e s * a * G s + e s * F s = e s * (F s + a * G s)
-      ring
-
-private theorem memLp_exp_smul_on_interval {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {T : ℝ} (a : ℝ) {f : ℝ → E} (hf : MemLp f 2 (volume.restrict (Ioc 0 T))) :
-    MemLp (fun s => Real.exp (a * s) • f s) 2 (volume.restrict (Ioc 0 T)) := by
-  have ce : Continuous (fun s => Real.exp (a * s)) := Real.continuous_exp.comp (continuous_const.mul continuous_id)
-  obtain ⟨B,hB⟩ := isCompact_Icc.exists_bound_of_continuousOn (ce.continuousOn (s := Icc 0 T))
-  refine (hf.norm.const_mul B).mono' (ce.aestronglyMeasurable.smul hf.aestronglyMeasurable) ?_
-  filter_upwards [ae_restrict_mem (μ := volume) (s := Ioc (0 : ℝ) T) measurableSet_Ioc] with s hs
-  rw [norm_smul]
-  exact mul_le_mul_of_nonneg_right (hB s (Ioc_subset_Icc_self hs)) (norm_nonneg _)
 
 /-- The nonnegative Dirichlet form of the periodic Laplacian as a bounded
 map from the graph H¹ into its continuous dual. -/
@@ -92,12 +54,12 @@ theorem exists_periodic_diffusion_energy {Lx Ly T : ℝ} (hx : 0 < Lx) (hy : 0 <
   let e (s : ℝ) := Real.exp s
   let fd (s : ℝ) := Real.exp (-s) • f s
   have ifd : MemLp fd 2 μ := by
-    simpa only [neg_one_mul] using memLp_exp_smul_on_interval (-1) hf
+    simpa only [neg_one_mul] using Analysis.memLp_exp_smul_on_interval (-1) hf
   obtain ⟨v,g,cv,hv₀,ig,eg,idv,ew⟩ := exists_periodic_damped_diffusion_energy hx hy hT κ β hκ fd ifd
   let u := fun s => e s • v s
   let G := fun s => e s • g s
   have ce : Continuous e := Real.continuous_exp
-  have iG : MemLp G 2 μ := by simpa only [one_mul] using memLp_exp_smul_on_interval 1 ig
+  have iG : MemLp G 2 μ := by simpa only [one_mul] using Analysis.memLp_exp_smul_on_interval 1 ig
   have iAG : MemLp (periodicConstantDiffusionForm Lx Ly κ β 0 ∘ G) 2 μ :=
     ContinuousLinearMap.comp_memLp' (𝕜 := ℝ) (𝕜' := ℝ) (F := V) (σ := RingHom.id ℝ)
       (periodicConstantDiffusionForm Lx Ly κ β 0) iG
@@ -119,7 +81,7 @@ theorem exists_periodic_diffusion_energy {Lx Ly T : ℝ} (hx : 0 < Lx) (hy : 0 <
       change ⟪ψ.val.1,e t • v t⟫_ℝ = _
       rw [real_inner_smul_right, ew t ht ψ]
     _ = ∫ s in 0..t, e s * (F s + ∫ q in 0..s, F q) := by
-      simpa only [one_mul] using exp_mul_integral_primitive 1 F ht.1 it
+      simpa only [one_mul, smul_eq_mul] using Analysis.exp_smul_bochner_primitive 1 F ht.1 it
     _ = _ := by
       apply intervalIntegral.integral_congr_ae_restrict
       rw [uIoc_of_le ht.1]

@@ -1,3 +1,4 @@
+import Foundations.Analysis.BochnerPrimitive
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
@@ -197,5 +198,58 @@ theorem zeroTraceTimeGraphMap_coe [CompleteSpace E] [CompleteSpace F]
     (zeroTraceTimeGraphMap J J' a P Q h g).val = (P.compLpL 2 μ g.val.1, Q.compLpL 2 μ g.val.2) := rfl
 
 end GraphMap
+
+/-- Exponential reweighting preserves the zero-trace time graph and
+adds the expected order-zero term to the time derivative. -/
+theorem exists_zeroTraceTimeGraph_exp {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    (J : H →L[ℝ] E) {T : ℝ} (a : ℝ)
+    (g : zeroTraceTimeGraph (μ := volume.restrict (Ioc 0 T)) J 0) :
+    let μ := volume.restrict (Ioc 0 T)
+    ∃ G : zeroTraceTimeGraph (μ := μ) J 0,
+      (∀ᵐ t ∂μ, G.val.1 t = Real.exp (a * t) • g.val.1 t) ∧
+      (∀ᵐ t ∂μ, G.val.2 t = Real.exp (a * t) • (g.val.2 t + a • J (g.val.1 t))) := by
+  intro μ
+  let e (t : ℝ) := Real.exp (a * t)
+  let U (t : ℝ) := e t • g.val.1 t
+  let W (t : ℝ) := e t • (g.val.2 t + a • J (g.val.1 t))
+  have iU : MemLp U 2 μ := memLp_exp_smul_on_interval a (Lp.memLp g.val.1)
+  have iW : MemLp W 2 μ := memLp_exp_smul_on_interval a
+    ((Lp.memLp g.val.2).add ((J.comp_memLp' (Lp.memLp g.val.1)).const_smul a))
+  let u := iU.toLp U
+  let w := iW.toLp W
+  have eu : u =ᵐ[μ] U := MemLp.coeFn_toLp iU
+  have ew : w =ᵐ[μ] W := MemLp.coeFn_toLp iW
+  have eg := (mem_zeroTraceTimeGraph J 0 g.val.1 g.val.2).mp g.prop
+  have egG : (u,w) ∈ zeroTraceTimeGraph J 0 := by
+    apply (mem_zeroTraceTimeGraph J 0 u w).mpr
+    filter_upwards [eu, eg, ae_restrict_mem (μ := volume) (s := Ioc 0 T) measurableSet_Ioc] with t ht hP htI
+    rw [ht, show J (U t) = e t • J (g.val.1 t) from J.map_smul _ _, hP]
+    have he (s : ℝ) (hs : s ∈ Icc 0 T)
+        (f : ℝ → E) : (∫ r in 0..s, f r ∂μ) = ∫ r in 0..s, f r := by
+      rw [intervalIntegral.integral_of_le hs.1, intervalIntegral.integral_of_le hs.1,
+        Measure.restrict_restrict_of_subset (Ioc_subset_Ioc_right hs.2)]
+    have hr := he t (Ioc_subset_Icc_self htI) (fun r => g.val.2 r)
+    have hw := he t (Ioc_subset_Icc_self htI) (fun r => w r)
+    change e t • (∫ r in 0..t, g.val.2 r ∂μ) = ∫ r in 0..t, w r ∂μ
+    rw [hr, hw]
+    have iW₀ : IntegrableOn (fun r => g.val.2 r) (Ioc 0 T) volume :=
+      (Lp.memLp g.val.2).integrable (by norm_num)
+    have iw : IntervalIntegrable (fun r => g.val.2 r) volume 0 t :=
+      (intervalIntegrable_iff_integrableOn_Ioc_of_le htI.1.le).mpr
+        (iW₀.mono_set (Ioc_subset_Ioc_right htI.2))
+    rw [exp_smul_bochner_primitive a (fun r => g.val.2 r) htI.1.le iw]
+    apply intervalIntegral.integral_congr_ae_restrict
+    rw [uIoc_of_le htI.1.le]
+    apply ae_mono (Measure.restrict_mono_set volume (Ioc_subset_Ioc_right htI.2))
+    filter_upwards [eg, ew, ae_restrict_mem (μ := volume) (s := Ioc 0 T) measurableSet_Ioc] with s hgs hws hs
+    rw [hws]
+    change e s • (g.val.2 s + a • (∫ r in 0..s, g.val.2 r)) =
+      e s • (g.val.2 s + a • J (g.val.1 s))
+    have hgs' : J (g.val.1 s) = ∫ r in 0..s, g.val.2 r :=
+      hgs.trans (he s (Ioc_subset_Icc_self hs) (fun r => g.val.2 r))
+    rw [hgs']
+  exact ⟨⟨(u,w), egG⟩, eu, ew⟩
+
 
 end DufetelleMath.Analysis
