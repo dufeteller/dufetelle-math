@@ -966,9 +966,16 @@ coordonnée. Elle prolonge exactement la coercivité lisse avec le même
 apparie leurs jets aux gradients pondérés avant de prendre la
 divergence. Il coïncide avec le test lisse. Sur le graphe spatial de
 marginale nulle, la différence entre le test complet et le test
-principal garde la borne `W A (2 P₀ D + R_k A) + W R_k A D`. Le test
-fermé de la source, le bilan parabolique quantitatif complet et
-l’assemblage avec la partie marginale restent à formaliser.
+principal garde la borne `W A (2 P₀ D + R_k A) + W R_k A D`. Le
+[test de la source sur le graphe fermé](../DufetelleMath/MathematicalFinance/TangentAppendixClosedSourceTest.lean)
+apparie directement les dérivées d’ordre au plus `s`. À l’ordre
+`s+1`, il reporte une dérivée sur le champ pondéré. La continuité
+jointe en l’état et la source conserve la borne
+`2 cₖ W ‖f‖ₕˢ (A+D)`. Le [budget d’énergie spatial fermé](../DufetelleMath/MathematicalFinance/TangentAppendixClosedEnergyRate.lean)
+assemble cette borne, les deux courants et la contribution de
+la dérivée du poids avec les mêmes `g₀` et `K`. Identifier cette
+expression à la dérivée d’énergie du chemin parabolique fermé et
+assembler les estimations de la partie marginale restent à formaliser.
 
 Pour la référence homogène, l’[identité d’énergie par mode](../Foundations/Analysis/ForcedFourierModalEstimates.lean)
 est valable pour les sources de carré intégrable. La partie imaginaire

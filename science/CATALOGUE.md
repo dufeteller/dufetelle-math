@@ -288,6 +288,23 @@ after `import LSV.Periodic.Entropy.FourierAdmissibility`. [Lean source](../LSV/P
 
 [Related Lean applications](../AI/Domains/PDE.md)
 
+### Explicit Appendix A energy rate budget on the closed spatial graph
+
+`dfm.pde.periodic-lsv-appendix-closed-energy-rate` · Level A · Certified
+
+**Hypotheses.** Use a zero-marginal state at Sobolev order s+2, a source at order s, the physical coefficient bounds and a bound on the time derivative of the weight.
+
+**Conclusion.** The closed spatial rate divided by two plus g0 times the squared gradient norm is controlled by K times the same quadratic state, gradient and source expression as on smooth fields.
+
+**Formal proof.** At top order move one source derivative onto the weighted state. Extend the smooth source bound by joint continuity, bound the weight-rate term and combine these estimates with the closed flux error and principal coercivity.
+
+**Scope.** The spatial rate expression must be identified with the derivative of the closed parabolic trajectory energy to apply the time-integrated Appendix A bounds.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tangent_appendix_closed_energyRate_le`
+after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedEnergyRate`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixClosedEnergyRate.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Explicit Appendix A weighted energy budget for the smooth periodic LSV tangent
 
 `dfm.pde.periodic-lsv-appendix-weighted-energy-budget` · Level A · Certified

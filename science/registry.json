@@ -1483,6 +1483,29 @@
           "dfm.pde.periodic-lsv-appendix-closed-principal-coercivity"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-appendix-closed-energy-rate",
+        "title": "Explicit Appendix A energy rate budget on the closed spatial graph",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.tangent_appendix_closed_energyRate_le",
+        "import_module": "DufetelleMath.MathematicalFinance.TangentAppendixClosedEnergyRate",
+        "keywords": [
+          "weak source test",
+          "weighted Sobolev energy",
+          "zero marginal"
+        ],
+        "status": "certified",
+        "hypotheses": "Use a zero-marginal state at Sobolev order s+2, a source at order s, the physical coefficient bounds and a bound on the time derivative of the weight.",
+        "conclusion": "The closed spatial rate divided by two plus g0 times the squared gradient norm is controlled by K times the same quadratic state, gradient and source expression as on smooth fields.",
+        "proof": "At top order move one source derivative onto the weighted state. Extend the smooth source bound by joint continuity, bound the weight-rate term and combine these estimates with the closed flux error and principal coercivity.",
+        "limits": "The spatial rate expression must be identified with the derivative of the closed parabolic trajectory energy to apply the time-integrated Appendix A bounds.",
+        "related": [
+          "dfm.pde.periodic-lsv-appendix-closed-flux-error",
+          "dfm.pde.periodic-lsv-appendix-closed-principal-coercivity"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [
