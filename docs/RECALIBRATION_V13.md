@@ -660,7 +660,14 @@ dérivée faible en temps et donne un même `C` tel que `‖u‖ ≤ C ‖Aθ u�
 La continuation depuis le point initial certifié donne l’inverse sur
 le graphe d’énergie dès que ces bornes sont fournies. Le raccord des
 hypothèses de régularité du manuscrit à toutes ces bornes et la
-régularité Sobolev supérieure restent à établir.
+régularité Sobolev supérieure restent à établir. Pour cette dernière,
+les identités des noyaux séparés sont désormais disponibles à tout
+ordre. Dans la coordonnée prix, la formule de Leibniz agit sur le
+coefficient extérieur et la marginale du produit intérieur. Dans la
+coordonnée facteur, la dérivation de la sortie agit uniquement sur le
+coefficient extérieur et l’intégration périodique transfère les
+dérivées de l’entrée au coefficient intérieur. Ces identités sont
+prouvées sur les champs lisses.
 
 ### Dépendance des constantes de continuation
 
