@@ -122,7 +122,11 @@ seront vérifiés séparément de la logique du solveur.
   [rejeu des faces archivées](../Examples/ArchivedV13Faces.lean) contrôle
   le dual initial, les quatre certificats de suppression et le dual final.
   Une solution relâchée construite à la limite latérale atteint un et
-  l'atome physique atteint zéro.
+  l'atome physique atteint zéro. Le rejeu Linux des certificats
+  versionnés confirme ces deux valeurs, le rejet d’une activation
+  préalable des faces et la borne réelle sur la face admissible. Les
+  22 déclarations du module utilisent les axiomes standards de Lean.
+  La comparaison avec l’archive originale requiert `faces_v13.json`.
 - [Témoin SPX du 2 février 2022 à 09 h 39 New York](../Examples/ArchivedSPXWitness.lean),
   échéances du 18 mars et du 14 avril. Les 25 masses d'origine donnent
   une vraie martingale, vérifient les 22 fourchettes retenues et
