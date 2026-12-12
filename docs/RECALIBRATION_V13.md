@@ -471,12 +471,12 @@ empreintes des deux entrées `marches_v13.json` et `acquisition_v13.json`
 de `Sources_et_calculs_V13.zip`. Les fichiers Lean générés pour le
 relevé de février sont présents. Les deux entrées sont requises pour
 comparer ces fichiers aux données originales et générer les fichiers
-des cinq autres relevés. Sous Linux, les témoins primaux, la géométrie
-le module des diamètres de février et chacun des cinq groupes de
-demandes ont compilé séparément. La réponse observée compile après
-le raccord entre la loi canonique et le modèle d’origine. Les imports
-des cinq en-têtes générés sont compatibles après renommage des
-instances locales. Le nouveau rejeu du module d’assemblage est en cours.
+des cinq autres relevés. Le module complet du 2 février compile sous
+Linux. Lean certifie les vingt encadrements, le regret inférieur à
+`10⁻⁶` point de base, l’absence d’un gain de cette taille dans le pire
+cas et l’encadrement après la réponse observée. Les bornes exactes de
+diamètre s’arrondissent à `346,64` points de base avant la demande et
+à `343,86` après observation du put de strike `4350`.
 
 ## Vérification du contre-exemple du 25 août 2023
 
@@ -599,8 +599,8 @@ et la révision Mathlib épinglée. Le contrôle Linux des signatures
 historiques, lancé avec les imports de qualification hors exemples,
 retrouve 8 654 déclarations publiques et 1 627 modules historiques.
 Un projet Lake indépendant a vérifié les imports publics d’analyse et
-de finance ainsi que les énoncés de contraction, de marginale et du
-test pondéré faible.
+de finance ainsi que la contraction, l’inversibilité à l’ordre énergie
+et la dérivation du graphe supérieur.
 
 Sur Linux, le [test temporel pondéré](../Foundations/Analysis/TimeEnergyAveraging.lean)
 est établi sur le graphe de Bochner à trace nulle. L’argument prolonge
@@ -658,15 +658,17 @@ aux deux extrémités.
 
 Le [raccord sur le chemin physique](../DufetelleMath/MathematicalFinance/TangentEnergyContinuation.lean)
 applique la coercivité spatiale et le test temporel au même poids
-`1/π` et à la même famille tangentielle. Sous les bornes spatiales et
-temporelles uniformes explicites, la borne de la composante valeur est
-uniforme dans le paramètre. La décomposition par la projection de fibre
-la combine avec la borne marginale. L’équation contrôle alors la
-dérivée faible en temps et donne un même `C` tel que `‖u‖ ≤ C ‖Aθ u‖`.
-La continuation depuis le point initial certifié donne l’inverse sur
-le graphe d’énergie dès que ces bornes sont fournies. Le raccord des
-hypothèses de régularité du manuscrit à toutes ces bornes et la
-régularité Sobolev supérieure restent à établir. Pour cette dernière,
+`1/π` et à la même famille tangentielle. La compacité fournit les bornes
+spatiales uniformes à partir de la continuité jointe des champs
+primitifs et de leurs jets. La décomposition par la projection de fibre
+combine les deux estimations et l’équation borne la dérivée faible en
+temps. On obtient un même `C` tel que `‖u‖ ≤ C ‖Aθ u‖`.
+Le théorème `interpolatedTangentParabolicFamily_isInvertible_of_primitive_derivatives`
+donne l’inverse borné sur le tore unitaire à l’ordre énergie, sur toute
+l’interpolation. Il utilise des prolongements temporels de `p` et `q`,
+leurs minorants et des bornes uniformes de leurs dérivées, avec la
+corrélation uniformément strictement intérieure. La régularité
+Sobolev supérieure reste à établir. Pour cette dernière,
 les identités des noyaux séparés sont désormais disponibles à tout
 ordre. Dans la coordonnée prix, la formule de Leibniz agit sur le
 coefficient extérieur et la marginale du produit intérieur. Dans la
@@ -679,7 +681,12 @@ Le commutateur en facteur est borné en `L²` par la seule norme `L²`
 de l’entrée. Les [espaces de Sobolev d’ordre entier](../DufetelleMath/MathematicalFinance/PeriodicHigherSobolev.lean)
 sont définis par fermeture des jets lisses. Lean établit leur
 complétude, le passage aux ordres inférieurs et à `H¹`, ainsi que les
-applications linéaires bornées de dérivation en prix et en facteur.
+applications linéaires bornées de dérivation en prix et en facteur. Le
+graphe parabolique supérieur est complet, avec la composante spatiale
+en `L²(H^(s+2))`, la dérivée en `L²(H^s)` et la trace initiale nulle
+dans `H^s`. La restriction et les deux dérivations spatiales
+préservent cette trace. Le contrôle de la trace dans `H^(s+1)` et
+l’inverse dans ces espaces restent ouverts.
 
 ### Dépendance des constantes de continuation
 
@@ -704,7 +711,8 @@ Une fois la
 surjectivité obtenue par continuation, on peut déduire la norme de
 l’inverse final de l’estimation au seul point `θ = 1`, où ce terme
 disparaît. Cela conserve la dépendance temporelle annoncée par le
-théorème 4.2 pour l’inverse à la référence.
+théorème 4.2 pour l’inverse à la référence. Ce contrôle quantitatif
+au point final reste à formaliser.
 
 ## Chemin des sections 53 à 58
 

@@ -267,5 +267,200 @@ theorem exists_interpolatedTangent_time_weight_of_primitive_derivatives {T : ℝ
     exact interpolatedInverseFibreDensity_relative_le θ hq₀ hp₀ (qlow t ht z.1) (plow t ht z)
       (hq t ht z.1).2 (hp t ht z).2
 
+private theorem exists_uniform_cell_abs_bound {P : Type*} [TopologicalSpace P] [CompactSpace P]
+    (f : P × (ℝ × ℝ) → ℝ) (hf : Continuous f) :
+    ∃ B, 0 < B ∧ ∀ a z, z ∈ Cell → |f (a,z)| ≤ B := by
+  let K := (univ : Set P) ×ˢ Cell
+  have compact : IsCompact K := isCompact_univ.prod (isCompact_Icc.prod isCompact_Icc)
+  have continuousOnK : ContinuousOn f K := hf.continuousOn
+  obtain ⟨B, hB⟩ := compact.exists_bound_of_continuousOn (f := f) continuousOnK
+  refine ⟨max 1 B, zero_lt_one.trans_le (le_max_left _ _), fun a z hz => ?_⟩
+  rw [← Real.norm_eq_abs]
+  exact (hB (a,z) ⟨mem_univ _, hz⟩).trans (le_max_right _ _)
+
+private theorem exists_uniform_cell_positive_lower {P : Type*} [TopologicalSpace P] [CompactSpace P]
+    (f : P → (ℝ × ℝ) → ℝ) (hf : Continuous (Function.uncurry f)) (hpos : ∀ a z, 0 < f a z) :
+    ∃ b, 0 < b ∧ ∀ a z, z ∈ Cell → b ≤ f a z := by
+  let K := (univ : Set P) ×ˢ Cell
+  have compact : IsCompact K := isCompact_univ.prod (isCompact_Icc.prod isCompact_Icc)
+  have continuousOnK : ContinuousOn (Function.uncurry f) K := hf.continuousOn
+  obtain ⟨b, hb, hmin⟩ := compact.exists_forall_le' continuousOnK (a := 0) (fun a _ => hpos a.1 a.2)
+  exact ⟨b, hb, fun a z hz => hmin (a,z) ⟨mem_univ _, hz⟩⟩
+
+set_option maxHeartbeats 1200000 in
+set_option backward.isDefEq.respectTransparency false in
+/-- On a compact physical family, the primitive spatial continuity and
+strict pointwise positivity provide the spatial constants of the
+zero-marginal estimate. The time growth bound is supplied separately. -/
+theorem exists_uniform_tangentParabolicFamily_zero_fibre_value_bound_of_relative_weight {P : Type*}
+    [TopologicalSpace P] [CompactSpace P] [FirstCountableTopology P] [LocallyCompactSpace P]
+    {T : ℝ} (hT : 0 ≤ T) (d : P × ↥(Icc 0 T) → TorusLSVData)
+    (hc : Continuous (fun w : (P × ↥(Icc 0 T)) × ↥Cell =>
+      tangentCurrentCoefficientVector (d w.1) w.2.val))
+    (hx : ∀ a, (d a).Lx = 1) (hy : ∀ a, (d a).Ly = 1) (hd : TangentPrimitiveContinuity d)
+    (g dg : P → ℝ → ℝ × ℝ → ℝ)
+    (hg : ∀ p (t : ↥(Icc 0 T)) z, g p t.val z = tangentInverseFibreDensity (d (p, t)) z)
+    {b ρmax : ℝ} (hb : 0 ≤ b) (hρmax : ρmax < 1) (hρ : ∀ a z, |(d a).rho z| ≤ ρmax)
+    (hdg : ∀ p s, s ∈ Icc 0 T → ∀ z, HasDerivAt (fun r => g p r z) (dg p s z) s)
+    (hrel : ∀ p s, s ∈ Icc 0 T → ∀ z, dg p s z ≤ b * g p s z) :
+    ∃ C : ℝ≥0, ∀ p (u : periodicEnergyGraph 1 1 T), periodicEnergyFibreProjection T u = 0 →
+      ‖u.val.1‖ ≤ (C : ℝ) * ‖tangentParabolicFamily d hc hT p u‖ := by
+  let I := ↥(Icc 0 T)
+  let compactI : CompactSpace I := isCompact_iff_compactSpace.mp isCompact_Icc
+  let _ : LocallyCompactSpace I := (isClosed_Icc : IsClosed (Icc 0 T)).locallyCompactSpace
+  let Q := P × I
+  have jets := @tangentVarianceRatio_and_mixedMultiplier_jet_continuity Q
+    inferInstance inferInstance inferInstance d 1 hy hd
+  have weight := @tangentInverseFibreDensity_jet_continuity Q inferInstance inferInstance inferInstance d 1 hy hd
+  let aField (a : Q) (z : ℝ × ℝ) := (d a).a z.1
+  have ca : Continuous (Function.uncurry aField) := hd.localVariance.value
+  have pa (a : Q) (z : ℝ × ℝ) : 0 < aField a z := (d a).pa z.1
+  let topQ : TopologicalSpace Q := inferInstanceAs (TopologicalSpace (P × I))
+  let compactQ : @CompactSpace Q topQ := ⟨by
+    have prod : IsCompact ((univ : Set P) ×ˢ (univ : Set I)) :=
+      (isCompact_univ (X := P)).prod (@isCompact_univ I inferInstance compactI)
+    simpa only [univ_prod_univ] using prod⟩
+  have lowerA : ∃ m : ℝ, 0 < m ∧ ∀ (a : Q) (z : ℝ × ℝ), z ∈ Cell → m ≤ aField a z :=
+    @exists_uniform_cell_positive_lower Q topQ compactQ aField ca pa
+  obtain ⟨a₀, ha₀, ha⟩ := lowerA
+  let etaField (a : Q) (z : ℝ × ℝ) := (d a).eta z.2
+  have ce : Continuous (Function.uncurry etaField) := hd.volatility.value
+  have pe (a : Q) (z : ℝ × ℝ) : 0 < etaField a z := (d a).peta z.2
+  have lowerEta : ∃ m : ℝ, 0 < m ∧ ∀ (a : Q) (z : ℝ × ℝ), z ∈ Cell → m ≤ etaField a z :=
+    @exists_uniform_cell_positive_lower Q topQ compactQ etaField ce pe
+  obtain ⟨η₀, hη₀, hη⟩ := lowerEta
+  let varianceRatio (a : Q) (z : ℝ × ℝ) := (d a).w z
+  have cw : Continuous (Function.uncurry varianceRatio) := jets.1.value
+  have pw (a : Q) (z : ℝ × ℝ) : 0 < varianceRatio a z := (d a).w_pos z
+  have lowerRatio : ∃ m : ℝ, 0 < m ∧ ∀ (a : Q) (z : ℝ × ℝ), z ∈ Cell → m ≤ varianceRatio a z :=
+    @exists_uniform_cell_positive_lower Q topQ compactQ varianceRatio cw pw
+  obtain ⟨m₀, hm₀, hm⟩ := lowerRatio
+  let gField : Q × (ℝ × ℝ) → ℝ := Function.uncurry (fun a z => tangentInverseFibreDensity (d a) z)
+  have cg : Continuous gField := weight.value
+  have invg : Continuous (fun w : Q × (ℝ × ℝ) => (gField w)⁻¹) := cg.inv₀
+    (fun a => (div_pos ((d a.1).q_pos a.2.1) ((d a.1).pp a.2)).ne')
+  have eqInv : (fun a : Q × (ℝ × ℝ) => (d a.1).p a.2 / (d a.1).q a.2.1) = fun a => (gField a)⁻¹ := by
+    funext a
+    change (d a.1).p a.2 / (d a.1).q a.2.1 = ((d a.1).q a.2.1 / (d a.1).p a.2)⁻¹
+    exact (inv_div _ _).symm
+  have cπ : Continuous (fun a : Q × (ℝ × ℝ) => (d a.1).p a.2 / (d a.1).q a.2.1) := eqInv.symm ▸ invg
+  let πField (w : Q × (ℝ × ℝ)) := (d w.1).p w.2 / (d w.1).q w.2.1
+  have πBound := @exists_uniform_cell_abs_bound Q topQ compactQ πField cπ
+  obtain ⟨Pmax, hPmax, hπ⟩ := πBound
+  let mField (w : Q × (ℝ × ℝ)) := partialY (tangentMixedMultiplier (d w.1)) w.2
+  have cm : Continuous mField := jets.2.dy
+  have mBound := @exists_uniform_cell_abs_bound Q topQ compactQ mField cm
+  obtain ⟨M, _, hM⟩ := mBound
+  have coefficientBound := @exists_uniform_tangentCurrentCoefficientBound Q
+    topQ compactQ inferInstance inferInstance d 1 hy hd
+  obtain ⟨B, _, hB⟩ := coefficientBound
+  let gxField (w : Q × (ℝ × ℝ)) := partialX (tangentInverseFibreDensity (d w.1)) w.2
+  let gyField (w : Q × (ℝ × ℝ)) := partialY (tangentInverseFibreDensity (d w.1)) w.2
+  have cx : Continuous gxField := weight.dx
+  have cy : Continuous gyField := weight.dy
+  let weightSize (w : Q × (ℝ × ℝ)) := |gField w| + (|gxField w| + |gyField w|)
+  have cs : Continuous weightSize := cg.abs.add (cx.abs.add cy.abs)
+  have gBound : ∃ W : ℝ, 0 < W ∧ ∀ (a : Q) (z : ℝ × ℝ), z ∈ Cell → |weightSize (a,z)| ≤ W :=
+    @exists_uniform_cell_abs_bound Q topQ compactQ weightSize cs
+  obtain ⟨W, hW, hw⟩ := gBound
+  have hz (a : Q) (z : ℝ × ℝ) (hz : z ∈ Cell) : weightSize (a,z) ≤ W := (le_abs_self _).trans (hw a z hz)
+  have h₀ (a : Q) (z : ℝ × ℝ) (hc : z ∈ Cell) : |gField (a,z)| ≤ W :=
+    (le_add_of_nonneg_right (add_nonneg (abs_nonneg _) (abs_nonneg _))).trans (hz a z hc)
+  have hₓ (a : Q) (z : ℝ × ℝ) (hc : z ∈ Cell) : |gxField (a,z)| ≤ W :=
+    ((le_add_of_nonneg_right (abs_nonneg _)).trans (le_add_of_nonneg_left (abs_nonneg _))).trans (hz a z hc)
+  have hᵧ (a : Q) (z : ℝ × ℝ) (hc : z ∈ Cell) : |gyField (a,z)| ≤ W :=
+    ((le_add_of_nonneg_left (abs_nonneg _)).trans (le_add_of_nonneg_left (abs_nonneg _))).trans (hz a z hc)
+  have aeCell := rectangleMeasure_ae_mem 1 1
+  exact @exists_uniform_tangentParabolicFamily_zero_fibre_value_bound P inferInstance inferInstance
+    inferInstance inferInstance T hT d hc hx hy hd g dg hg b ρmax a₀ m₀ η₀ Pmax M B W
+    hb hρmax hρ ha₀ hm₀ hη₀ hPmax hW.le
+    (fun p x hx => ha p (x, 0) ⟨hx, left_mem_Icc.mpr zero_le_one⟩)
+    (fun p y hy => hη p (0, y) ⟨left_mem_Icc.mpr zero_le_one, hy⟩)
+    hm (fun p z hz => (le_abs_self _).trans (hπ p z hz)) hM hB
+    (fun p => aeCell.mono fun z hz => h₀ p z hz)
+    (fun p => aeCell.mono fun z hz => hₓ p z hz)
+    (fun p => aeCell.mono fun z hz => hᵧ p z hz)
+    hdg hrel
+
+set_option maxHeartbeats 1600000 in
+set_option backward.isDefEq.respectTransparency false in
+/-- The physical reference path is invertible at energy order when the
+inverse conditional weights have a common relative time growth bound. -/
+theorem interpolatedTangentParabolicFamily_isInvertible_of_relative_weight {T : ℝ} (hT : 0 ≤ T)
+    (d : ↥(Icc 0 T) → TorusLSVData) (hx : ∀ t, (d t).Lx = 1) (hy : ∀ t, (d t).Ly = 1)
+    (hd : TangentPrimitiveContinuity d) {ρmax b : ℝ}
+    (hρmax : ρmax < 1) (hρ : ∀ t z, |(d t).rho z| ≤ ρmax) (hb : 0 ≤ b)
+    (g dg : ↥(Icc (0 : ℝ) 1) → ℝ → ℝ × ℝ → ℝ)
+    (hg : ∀ θ (t : ↥(Icc 0 T)) z, g θ t.val z = tangentInverseFibreDensity (interpolateTangentReference θ (d t)) z)
+    (hdg : ∀ θ t, t ∈ Icc 0 T → ∀ z, HasDerivAt (fun s => g θ s z) (dg θ t z) t)
+    (hrel : ∀ θ t, t ∈ Icc 0 T → ∀ z, dg θ t z ≤ b * g θ t z)
+    (θ : ↥(Icc (0 : ℝ) 1)) : (interpolatedTangentParabolicFamily hT d hy hd θ).IsInvertible := by
+  let P := ↥(Icc (0 : ℝ) 1)
+  let I := ↥(Icc 0 T)
+  let compactP : CompactSpace P := isCompact_iff_compactSpace.mp isCompact_Icc
+  let compactI : CompactSpace I := isCompact_iff_compactSpace.mp isCompact_Icc
+  let _ : LocallyCompactSpace P := (isClosed_Icc : IsClosed (Icc (0 : ℝ) 1)).locallyCompactSpace
+  let _ : LocallyCompactSpace I := (isClosed_Icc : IsClosed (Icc 0 T)).locallyCompactSpace
+  let aField (t : I) (z : ℝ × ℝ) := (d t).a z.1
+  have ca : Continuous (Function.uncurry aField) := hd.localVariance.value
+  have pa (t : I) (z : ℝ × ℝ) : 0 < aField t z := (d t).pa z.1
+  have lowerA := @exists_uniform_cell_positive_lower I inferInstance compactI aField ca pa
+  obtain ⟨a₀, ha₀, ha⟩ := lowerA
+  have edx : (fun w : I × (ℝ × ℝ) => deriv (d w.1).a w.2.1) =
+      fun w => partialX (aField w.1) w.2 := by
+    funext w
+    exact (smooth_slice_derivative_x _ ((d w.1).sa.comp contDiff_fst) w.2.1 w.2.2).deriv
+  have cdx : Continuous (fun w : I × (ℝ × ℝ) => deriv (d w.1).a w.2.1) := edx.symm ▸ hd.localVariance.dx
+  let drift (w : I × (ℝ × ℝ)) := (deriv (d w.1).a w.2.1 + (d w.1).a w.2.1) / 2
+  have cd : Continuous drift := (cdx.add ca).div_const 2
+  have driftBound := @exists_uniform_cell_abs_bound I inferInstance compactI drift cd
+  obtain ⟨K, _, hK⟩ := driftBound
+  let dθ (a : P × I) := interpolateTangentReference a.1 (d a.2)
+  have hdθ : TangentPrimitiveContinuity dθ := hd.interpolate
+  have hyθ (a : P × I) : (dθ a).Ly = 1 := hy a.2
+  have hxθ (a : P × I) : (dθ a).Lx = 1 := hx a.2
+  have cθ : Continuous (fun w : (P × I) × ↥Cell =>
+      tangentCurrentCoefficientVector (dθ w.1) w.2.val) :=
+    (@continuous_tangentCurrentCoefficientVector (P × I) inferInstance inferInstance inferInstance dθ 1 hyθ hdθ).comp
+      (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+  have rhoθ (a : P × I) (z : ℝ × ℝ) : |(dθ a).rho z| ≤ ρmax :=
+    interpolateTangentReference_rho_le a.1 (d a.2) (hρ a.2 z)
+  have kernel := @exists_uniform_tangentParabolicFamily_zero_fibre_value_bound_of_relative_weight P
+    inferInstance compactP inferInstance inferInstance T hT dθ cθ hxθ hyθ hdθ
+    g dg hg b ρmax hb hρmax rhoθ hdg hrel
+  obtain ⟨C₀, hZero⟩ := kernel
+  exact @interpolatedTangentParabolicFamily_isInvertible_of_zero_fibre_value_bound T hT d hx hy hd
+    (a₀ / 2) K (half_pos ha₀)
+    (fun t x hx => div_le_div_of_nonneg_right (ha t (x,0) ⟨hx, left_mem_Icc.mpr zero_le_one⟩) (by norm_num))
+    (fun t x hx => hK t (x,0) ⟨hx, left_mem_Icc.mpr zero_le_one⟩) C₀ hZero θ
+
+set_option maxHeartbeats 850000 in
+set_option backward.isDefEq.respectTransparency false in
+/-- On the unit torus the primitive interpolation has a bounded inverse
+at energy order for a smooth positive reference with uniformly bounded
+time derivatives of the density and its price marginal. -/
+theorem interpolatedTangentParabolicFamily_isInvertible_of_primitive_derivatives {T : ℝ} (hT : 0 ≤ T)
+    (d : ↥(Icc 0 T) → TorusLSVData) (hx : ∀ t, (d t).Lx = 1) (hy : ∀ t, (d t).Ly = 1)
+    (hd : TangentPrimitiveContinuity d) {ρmax : ℝ}
+    (hρmax : ρmax < 1) (hρ : ∀ t z, |(d t).rho z| ≤ ρmax)
+    (q qdot : ℝ → ℝ → ℝ) (p pdot : ℝ → ℝ × ℝ → ℝ)
+    (eq : ∀ t : ↥(Icc 0 T), ∀ x, q t.val x = (d t).q x)
+    (ep : ∀ t : ↥(Icc 0 T), ∀ z, p t.val z = (d t).p z)
+    {q₀ p₀ Bq Bp : ℝ} (hq₀ : 0 < q₀) (hp₀ : 0 < p₀)
+    (qlow : ∀ t ∈ Icc 0 T, ∀ x, q₀ ≤ q t x) (plow : ∀ t ∈ Icc 0 T, ∀ z, p₀ ≤ p t z)
+    (hq : ∀ t ∈ Icc 0 T, ∀ x, HasDerivAt (fun s => q s x) (qdot t x) t ∧ |qdot t x| ≤ Bq)
+    (hp : ∀ t ∈ Icc 0 T, ∀ z, HasDerivAt (fun s => p s z) (pdot t z) t ∧ |pdot t z| ≤ Bp)
+    (θ : Parameter) : (interpolatedTangentParabolicFamily hT d hy hd θ).IsInvertible := by
+  have t₀ : (0 : ℝ) ∈ Icc 0 T := left_mem_Icc.mpr hT
+  have hBq : 0 ≤ Bq := (abs_nonneg _).trans (hq 0 t₀ 0).2
+  have hBp : 0 ≤ Bp := (abs_nonneg _).trans (hp 0 t₀ (0,0)).2
+  have bpos : 0 ≤ Bq / min 1 q₀ + Bp / min 1 p₀ :=
+    add_nonneg (div_nonneg hBq (lt_min zero_lt_one hq₀).le) (div_nonneg hBp (lt_min zero_lt_one hp₀).le)
+  have temporal := @exists_interpolatedTangent_time_weight_of_primitive_derivatives T d hy q qdot p pdot eq ep
+    q₀ p₀ Bq Bp hq₀ hp₀ qlow plow hq hp
+  obtain ⟨g, dg, exactWeight, gDeriv, gBound⟩ := temporal
+  exact interpolatedTangentParabolicFamily_isInvertible_of_relative_weight hT d hx hy hd
+    hρmax hρ bpos g dg exactWeight gDeriv gBound θ
+
 end
 end DufetelleMath.MathematicalFinance

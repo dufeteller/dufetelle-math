@@ -1,4 +1,5 @@
 import DufetelleMath.MathematicalFinance.PeriodicSmoothSobolev
+import Foundations.Analysis.TimePrimitiveLp
 import LSV.FiniteH4Penalty
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
@@ -277,6 +278,85 @@ theorem norm_periodicSobolevHnDy_apply_le (Lx Ly : ℝ) (s : ℕ)
   change ‖periodicCoordinateSelection Lx Ly PeriodicDerivativeIndex.shiftY u.val‖ ≤ ‖u.val‖
   exact (pi_norm_le_iff_of_nonneg (norm_nonneg _)).mpr fun α =>
     norm_le_pi_norm _ (PeriodicDerivativeIndex.shiftY α)
+
+section HigherEnergy
+
+set_option synthInstance.maxHeartbeats 120000
+set_option maxHeartbeats 850000
+
+/-- The order-`s` parabolic graph has its value in `H^(s+2)` and its
+weak time derivative in `H^s`, with zero initial trace in `H^s`. -/
+def periodicHigherEnergyGraph (Lx Ly T : ℝ) (s : ℕ) :=
+  Analysis.zeroTraceTimeGraph (H := periodicSobolevHn Lx Ly (s + 2))
+    (E := periodicSobolevHn Lx Ly s) (μ := volume.restrict (Ioc 0 T))
+    (periodicSobolevHnRestrict Lx Ly (Nat.le_add_right s 2)) 0
+
+/-- The higher parabolic graph is complete with the inherited norm. -/
+theorem completeSpace_periodicHigherEnergyGraph (Lx Ly T : ℝ) (s : ℕ) :
+    CompleteSpace (periodicHigherEnergyGraph Lx Ly T s) := by
+  let _ : CompleteSpace (periodicSobolevHn Lx Ly (s + 2)) := completeSpace_periodicSobolevHn Lx Ly (s + 2)
+  let _ : CompleteSpace (periodicSobolevHn Lx Ly s) := completeSpace_periodicSobolevHn Lx Ly s
+  exact Analysis.completeSpace_zeroTraceTimeGraph (μ := volume.restrict (Ioc 0 T))
+    (periodicSobolevHnRestrict Lx Ly (Nat.le_add_right s 2)) 0
+
+private theorem periodicSobolevHnRestrict_comp {Lx Ly : ℝ} {r s t : ℕ} (hrs : r ≤ s) (hst : s ≤ t) :
+    (periodicSobolevHnRestrict Lx Ly hrs).comp (periodicSobolevHnRestrict Lx Ly hst) =
+      periodicSobolevHnRestrict Lx Ly (hrs.trans hst) := rfl
+
+/-- Restricting the two Sobolev orders together preserves the zero initial trace. -/
+def periodicHigherEnergyGraphRestrict (Lx Ly T : ℝ) {r s : ℕ} (h : r ≤ s) :
+    periodicHigherEnergyGraph Lx Ly T s →L[ℝ] periodicHigherEnergyGraph Lx Ly T r := by
+  let _ : CompleteSpace (periodicSobolevHn Lx Ly s) := completeSpace_periodicSobolevHn Lx Ly s
+  let _ : CompleteSpace (periodicSobolevHn Lx Ly r) := completeSpace_periodicSobolevHn Lx Ly r
+  refine Analysis.zeroTraceTimeGraphMap (μ := volume.restrict (Ioc 0 T))
+    (periodicSobolevHnRestrict Lx Ly (Nat.le_add_right s 2))
+    (periodicSobolevHnRestrict Lx Ly (Nat.le_add_right r 2)) 0
+    (periodicSobolevHnRestrict Lx Ly (Nat.add_le_add_right h 2))
+    (periodicSobolevHnRestrict Lx Ly h) ?_
+  rw [periodicSobolevHnRestrict_comp, periodicSobolevHnRestrict_comp]
+
+private def periodicHigherEnergyGraphDerivative (Lx Ly T : ℝ) (s : ℕ)
+    (D : ∀ n : ℕ, periodicSobolevHn Lx Ly (n + 1) →L[ℝ] periodicSobolevHn Lx Ly n)
+    (hD : (periodicSobolevHnRestrict Lx Ly (Nat.le_add_right s 2)).comp (D (s + 2)) =
+      (D s).comp (periodicSobolevHnRestrict Lx Ly (Nat.le_add_right (s + 1) 2))) :
+    periodicHigherEnergyGraph Lx Ly T (s + 1) →L[ℝ] periodicHigherEnergyGraph Lx Ly T s := by
+  let E := periodicSobolevHn Lx Ly (s + 1)
+  let F := periodicSobolevHn Lx Ly s
+  let H := periodicSobolevHn Lx Ly (s + 3)
+  let K := periodicSobolevHn Lx Ly (s + 2)
+  let μ : Measure ℝ := volume.restrict (Ioc 0 T)
+  exact @Analysis.zeroTraceTimeGraphMap E
+    (inferInstanceAs (NormedAddCommGroup E)) (inferInstanceAs (NormedSpace ℝ E)) μ inferInstance inferInstance
+    H K F (inferInstanceAs (NormedAddCommGroup H)) (inferInstanceAs (NormedSpace ℝ H))
+    (inferInstanceAs (NormedAddCommGroup K)) (inferInstanceAs (NormedSpace ℝ K))
+    (inferInstanceAs (NormedAddCommGroup F)) (inferInstanceAs (NormedSpace ℝ F))
+    (completeSpace_periodicSobolevHn Lx Ly (s + 1)) (completeSpace_periodicSobolevHn Lx Ly s)
+    (periodicSobolevHnRestrict Lx Ly (Nat.le_add_right (s + 1) 2))
+    (periodicSobolevHnRestrict Lx Ly (Nat.le_add_right s 2)) 0 (D (s + 2)) (D s) hD
+
+/-- Price differentiation of both Bochner coordinates preserves the zero
+trace while lowering the spatial order by one. -/
+def periodicHigherEnergyGraphDx (Lx Ly T : ℝ) (s : ℕ) :
+    periodicHigherEnergyGraph Lx Ly T (s + 1) →L[ℝ] periodicHigherEnergyGraph Lx Ly T s :=
+  periodicHigherEnergyGraphDerivative Lx Ly T s (periodicSobolevHnDx Lx Ly) (by
+    apply ContinuousLinearMap.ext
+    intro u
+    apply Subtype.ext
+    funext α
+    rfl)
+
+/-- Factor differentiation of both Bochner coordinates preserves the zero
+trace while lowering the spatial order by one. -/
+def periodicHigherEnergyGraphDy (Lx Ly T : ℝ) (s : ℕ) :
+    periodicHigherEnergyGraph Lx Ly T (s + 1) →L[ℝ] periodicHigherEnergyGraph Lx Ly T s :=
+  periodicHigherEnergyGraphDerivative Lx Ly T s (periodicSobolevHnDy Lx Ly) (by
+    apply ContinuousLinearMap.ext
+    intro u
+    apply Subtype.ext
+    funext α
+    rfl)
+
+end HigherEnergy
 
 end
 end DufetelleMath.MathematicalFinance
