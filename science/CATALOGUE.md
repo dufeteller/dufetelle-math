@@ -288,6 +288,23 @@ after `import LSV.Periodic.Entropy.FourierAdmissibility`. [Lean source](../LSV/P
 
 [Related Lean applications](../AI/Domains/PDE.md)
 
+### Explicit Appendix A weighted energy budget for the smooth periodic LSV tangent
+
+`dfm.pde.periodic-lsv-appendix-weighted-energy-budget` · Level A · Certified
+
+**Hypotheses.** Use the unit-periodic physical tangent and a smooth periodic zero-marginal state at order s+1. Supply bounds on the reference coefficients, weight and its derivatives, and the flux coefficient jets.
+
+**Conclusion.** One half of the weighted energy rate plus the Appendix A dissipation coefficient times the squared gradient norm is controlled by its displayed coefficient K and the quadratic state, gradient, and source norms.
+
+**Formal proof.** Use the physical principal and weighted test bounds, move one top-order derivative of the source onto its periodic test, and bound the time derivative of the weight by the state norm. A companion theorem identifies this rate with the actual smooth energy derivative.
+
+**Scope.** The result is stated on the smooth periodic core. The uniform time integration uses a supplied differential bound along the path.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tangent_appendix_energyRate_le`
+after `import DufetelleMath.MathematicalFinance.TangentAppendixWeightedEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixWeightedEnergy.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Explicit Fourier Sobolev bound for the homogeneous periodic tangent inverse
 
 `dfm.pde.periodic-homogeneous-inverse-spectral-bound` · Level A · Certified

@@ -1369,6 +1369,29 @@
           "dfm.pde.periodic-lsv-summed-flux-remainder-bound"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-appendix-weighted-energy-budget",
+        "title": "Explicit Appendix A weighted energy budget for the smooth periodic LSV tangent",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.tangent_appendix_energyRate_le",
+        "import_module": "DufetelleMath.MathematicalFinance.TangentAppendixWeightedEnergy",
+        "keywords": [
+          "weighted energy",
+          "explicit dissipation",
+          "Sobolev source"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the unit-periodic physical tangent and a smooth periodic zero-marginal state at order s+1. Supply bounds on the reference coefficients, weight and its derivatives, and the flux coefficient jets.",
+        "conclusion": "One half of the weighted energy rate plus the Appendix A dissipation coefficient times the squared gradient norm is controlled by its displayed coefficient K and the quadratic state, gradient, and source norms.",
+        "proof": "Use the physical principal and weighted test bounds, move one top-order derivative of the source onto its periodic test, and bound the time derivative of the weight by the state norm. A companion theorem identifies this rate with the actual smooth energy derivative.",
+        "limits": "The result is stated on the smooth periodic core. The uniform time integration uses a supplied differential bound along the path.",
+        "related": [
+          "dfm.pde.periodic-lsv-appendix-principal-coercivity",
+          "dfm.pde.periodic-lsv-appendix-weighted-flux-test-error"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [

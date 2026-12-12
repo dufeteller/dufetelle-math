@@ -17,7 +17,8 @@ private theorem repeatedPartialX_partialY (f : ℝ × ℝ → ℝ) (sf : ContDif
     change partialX (repeatedPartialX m (partialY f)) = partialY (partialX (repeatedPartialX m f))
     rw [ih, smooth_partialX_partialY_commute _ (repeatedPartialX_smooth m f sf)]
 
-private theorem mixedPartial_partialY (f : ℝ × ℝ → ℝ) (sf : ContDiff ℝ ∞ f) (m n : ℕ) :
+/-- The factor derivative commutes with every mixed derivative of a smooth field. -/
+theorem mixedPartial_partialY (f : ℝ × ℝ → ℝ) (sf : ContDiff ℝ ∞ f) (m n : ℕ) :
     mixedPartial (m,n) (partialY f) = partialY (mixedPartial (m,n) f) := by
   have move (n : ℕ) : repeatedPartialY n (partialY f) = partialY (repeatedPartialY n f) := by
     induction n with
@@ -28,7 +29,8 @@ private theorem mixedPartial_partialY (f : ℝ × ℝ → ℝ) (sf : ContDiff �
   change repeatedPartialX m (repeatedPartialY n (partialY f)) = partialY (repeatedPartialX m (repeatedPartialY n f))
   rw [move, repeatedPartialX_partialY _ (repeatedPartialY_smooth n f sf)]
 
-private theorem mixedPartial_add_fields (f g : ℝ × ℝ → ℝ) (sf : ContDiff ℝ ∞ f)
+/-- Mixed derivatives distribute over sums of smooth fields. -/
+theorem mixedPartial_add_fields (f g : ℝ × ℝ → ℝ) (sf : ContDiff ℝ ∞ f)
     (sg : ContDiff ℝ ∞ g) (m n : ℕ) :
     mixedPartial (m,n) (f + g) = mixedPartial (m,n) f + mixedPartial (m,n) g := by
   have addY (n : ℕ) : repeatedPartialY n (f + g) = repeatedPartialY n f + repeatedPartialY n g := by
@@ -146,7 +148,8 @@ private theorem mixedPartial_sub_fields (f g : ℝ × ℝ → ℝ) (sf : ContDif
   rw [sub_add_cancel] at h
   exact eq_sub_iff_add_eq.mpr h.symm
 
-private theorem mixedPartial_partialX (f : ℝ × ℝ → ℝ) (sf : ContDiff ℝ ∞ f) (m n : ℕ) :
+/-- The price derivative commutes with every mixed derivative of a smooth field. -/
+theorem mixedPartial_partialX (f : ℝ × ℝ → ℝ) (sf : ContDiff ℝ ∞ f) (m n : ℕ) :
     mixedPartial (m,n) (partialX f) = partialX (mixedPartial (m,n) f) := by
   have moveY (n : ℕ) : repeatedPartialY n (partialX f) = partialX (repeatedPartialY n f) := by
     induction n with

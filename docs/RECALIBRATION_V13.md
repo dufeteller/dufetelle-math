@@ -936,8 +936,16 @@ La [borne des erreurs de test](../DufetelleMath/MathematicalFinance/TangentAppen
 utilise le produit de la norme du gradient du poids et du flux total,
 puis le produit du poids et des restes de flux. Après sommation, la
 borne est `W A (2 P₀ D + R_k A) + W R_k A D` dans les normes
-quadratiques de l’annexe. Le terme de source et le bilan temporel
-complet restent à raccorder.
+quadratiques de l’annexe. Le [bilan temporel pondéré sur le cœur lisse](../DufetelleMath/MathematicalFinance/TangentAppendixWeightedEnergy.lean)
+traite la dérivée de source d’ordre `s+1` par intégration par parties,
+ce qui ne demande que sa norme `Hˢ`. La somme des tests introduit
+`cₖ = √#{α : |α| ≤ k}` et le terme du poids ne requiert qu’une dérivée
+temporelle. L’identité de la dérivée d’énergie de l’équation physique
+et les bornes spatiales donnent `E′/2 + g₀ D² ≤ K[A² + AD + (A+D)F]`.
+La comparaison `A² ≤ P E` permet d’appliquer `L` et `S` aux trajectoires
+lisses à trace nulle sous un bilan uniforme en temps. Le prolongement
+quantitatif de ce bilan au graphe et l’assemblage avec la partie
+marginale restent à formaliser.
 
 Pour la référence homogène, l’[identité d’énergie par mode](../Foundations/Analysis/ForcedFourierModalEstimates.lean)
 est valable pour les sources de carré intégrable. La partie imaginaire

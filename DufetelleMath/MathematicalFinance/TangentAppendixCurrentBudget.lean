@@ -14,7 +14,8 @@ private noncomputable abbrev ν' := (cellMeasure 1).prod (cellMeasure 1)
 
 private theorem unitMeasure_eq : ν = ν' := by simp [ν, ν', rectangleMeasure, cellMeasure]
 
-private theorem norm_eq_lpNorm_of_ae {f : ℝ × ℝ → ℝ} {a : PeriodicRectangleL2 1 1}
+/-- The norm of a periodic L² class is the physical norm of its almost-everywhere representative. -/
+theorem norm_periodicRectangleL2_eq_lpNorm_of_ae {f : ℝ × ℝ → ℝ} {a : PeriodicRectangleL2 1 1}
     (ha : a =ᵐ[ν'] f) : ‖a‖ = lpNorm f 2 ν := by
   rw [unitMeasure_eq, Lp.norm_def, lpNorm, eLpNorm_congr_ae ha]
 
@@ -27,7 +28,7 @@ theorem norm_smoothPeriodicHigherSobolevLinearMap_le_tangentAppendixStateNorm (k
   change ‖j.val‖ ≤ _
   refine (pi_norm_le_iff_of_nonneg (Real.sqrt_nonneg _)).mpr fun a => ?_
   let U (a : PeriodicDerivativeIndex k) := lpNorm (mixedPartial (a.val.1.val,a.val.2.val) u.val) 2 ν
-  have h : ‖j.val a‖ = U a := norm_eq_lpNorm_of_ae (smoothPeriodicHigherSobolevJet_coe 1 1 k u a)
+  have h : ‖j.val a‖ = U a := norm_periodicRectangleL2_eq_lpNorm_of_ae (smoothPeriodicHigherSobolevJet_coe 1 1 k u a)
   rw [h]
   change U a ≤ Real.sqrt (∑ b, U b ^ 2)
   refine Real.le_sqrt_of_sq_le ?_
@@ -53,14 +54,14 @@ theorem lpNorm_tangentPrincipalCurrents_le (d : TorusLSVData) (hy : d.Ly = 1)
   have ae := periodicPhysicalPrincipalFlux_on_smooth_zero_marginal d hy u su pu hz
   have hG : ‖v‖ ≤ G := by
     change max ‖J.val.2.1‖ ‖J.val.2.2‖ ≤ G
-    rw [norm_eq_lpNorm_of_ae aeX, norm_eq_lpNorm_of_ae aeY]
+    rw [norm_periodicRectangleL2_eq_lpNorm_of_ae aeX, norm_periodicRectangleL2_eq_lpNorm_of_ae aeY]
     exact max_le (Real.le_sqrt_of_sq_le (le_add_of_nonneg_right (sq_nonneg _)))
       (Real.le_sqrt_of_sq_le (le_add_of_nonneg_left (sq_nonneg _)))
   have hP : ‖L‖ ≤ P₀ := norm_periodicPhysicalPrincipalFlux_le d
   have hF : ‖F‖ ≤ P₀ * G := (L.le_opNorm v).trans
     (mul_le_mul hP hG (norm_nonneg _) ((norm_nonneg L).trans hP))
-  exact ⟨le_of_eq (norm_eq_lpNorm_of_ae ae.1).symm |>.trans ((norm_fst_le F).trans hF),
-    le_of_eq (norm_eq_lpNorm_of_ae ae.2).symm |>.trans ((norm_snd_le F).trans hF)⟩
+  exact ⟨le_of_eq (norm_periodicRectangleL2_eq_lpNorm_of_ae ae.1).symm |>.trans ((norm_fst_le F).trans hF),
+    le_of_eq (norm_periodicRectangleL2_eq_lpNorm_of_ae ae.2).symm |>.trans ((norm_snd_le F).trans hF)⟩
 
 /-- The spatial error when the two differentiated fluxes are tested
 against the weighted perturbation. -/
@@ -156,7 +157,8 @@ private theorem tangent_sum_test_errors_le {ι : Type*} [Fintype ι]
       (add_le_add (mul_le_mul_of_nonneg_left had (by positivity)) hrd) hW
     _ = _ := by ring
 
-private theorem tangentPhysicalFluxRemainderBudget_nonneg_of_jet_bound (d : TorusLSVData)
+/-- Coefficient jets bounded on the cell give a nonnegative remainder budget. -/
+theorem tangentPhysicalFluxRemainderBudget_nonneg_of_jet_bound (d : TorusLSVData)
     (hx : d.Lx = 1) (hy : d.Ly = 1) (k : ℕ) (B : Fin 9 → ℕ → ℕ → ℝ)
     (hB : ∀ l i j, i + j ≤ k → ∀ z ∈ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1,
       |mixedPartial (i,j) (fun w => tangentCurrentCoefficientVector d w l) z| ≤ B l i j) :
@@ -173,7 +175,7 @@ private theorem tangentPhysicalFluxRemainderBudget_nonneg_of_jet_bound (d : Toru
     simp [Measure.real, mass]
   have au : ‖U.val a‖ = 1 := by
     have e : ‖U.val a‖ = lpNorm (1 : (ℝ × ℝ) → ℝ) 2 ν :=
-      norm_eq_lpNorm_of_ae (smoothPeriodicHigherSobolevJet_coe 1 1 k u a)
+      norm_periodicRectangleL2_eq_lpNorm_of_ae (smoothPeriodicHigherSobolevJet_coe 1 1 k u a)
     exact e.trans one_norm
   have hU : 0 < ‖U‖ := by
     change 0 < ‖U.val‖

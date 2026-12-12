@@ -145,7 +145,8 @@ theorem tangent_normalized_fibre_principal_signed (π m η ρ u ux uy C' : ℝ �
   rw [neg_mul, ← sub_eq_add_neg, sub_le_iff_le_add] at h
   exact h
 
-private theorem tangent_abs_integral_product_le {Z : Type*} [MeasurableSpace Z] {ν : Measure Z}
+/-- The absolute real pairing is bounded by the two L² norms. -/
+theorem tangent_abs_integral_product_le {Z : Type*} [MeasurableSpace Z] {ν : Measure Z}
     {f g : Z → ℝ} (hf : MemLp f 2 ν) (hg : MemLp g 2 ν) :
     |∫ z, f z * g z ∂ν| ≤ lpNorm f 2 ν * lpNorm g 2 ν := by
   have hf' : MemLp f (ENNReal.ofReal 2) ν := by simpa using hf
