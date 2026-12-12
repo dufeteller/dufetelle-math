@@ -1175,9 +1175,16 @@ l’état et les chemins de coefficients reste à établir.
 La [dérivée d’état de la source](../DufetelleMath/MathematicalFinance/PeriodicNonlinearSourceDerivative.lean)
 fait apparaître `u − pℓ(u)` dans le flux diagonal et `u − pℓ(u)/2`
 dans le flux mixte, avec `ℓ(u) = P(vu)/A − P(u)/q`. L’évaluation de
-`ℓ(u)` donne les deux rapports des intégrales de fibre. Le raccord entre
-cette formule dans l’algèbre temporelle et l’opérateur parabolique
-physique de l’annexe A reste à établir.
+`ℓ(u)` donne les deux rapports des intégrales de fibre. Pour `q = Pp`
+et `A = P(vp)` inversibles, la [règle d’extraction des facteurs constants sur la fibre](../DufetelleMath/MathematicalFinance/PeriodicTangentMoment.lean)
+donne `ℓ(u) = P((v/A − 1/q)u)` dans l’algèbre temporelle.
+Dans le [graphe spatial fort](../DufetelleMath/MathematicalFinance/PeriodicTangentSourceSpatial.lean),
+la divergence négative des deux courants tangents est l’opposé des
+quatre termes spatiaux de la source. La preuve utilise la commutation
+de chaque dérivée avec la restriction d’ordre. Sur ce graphe, le
+[produit de Sobolev par un jet lisse](../DufetelleMath/MathematicalFinance/PeriodicUnitSobolevProduct.lean)
+coïncide avec le multiplicateur borné. Le transfert de cette identité au
+graphe parabolique reste à établir.
 
 ## Transposition du payoff terminal au §6
 

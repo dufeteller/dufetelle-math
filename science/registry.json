@@ -2092,6 +2092,51 @@
           "dfm.pde.periodic-lsv-real-source-analyticity"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-state-moment-kernel",
+        "title": "Moment kernel in the periodic density differential",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.periodicRelativeFactorMomentDerivative_eq_projection",
+        "import_module": "DufetelleMath.MathematicalFinance.PeriodicTangentMoment",
+        "keywords": [
+          "fibre average",
+          "moment kernel",
+          "state derivative"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the real periodic time algebra with invertible reference marginal q and variance moment A.",
+        "conclusion": "The relative state variation of the factor moment equals the fibre average of the state increment multiplied by the kernel v/A minus 1/q.",
+        "proof": "Evaluate on each fibre and extract the inverse marginal and moment as constant factors. Use injectivity of evaluation on the time cylinder.",
+        "limits": "The identity is stated in the periodic time algebra.",
+        "related": [
+          "dfm.pde.periodic-lsv-state-source-differential"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-spatial-tangent-source",
+        "title": "Four source terms of the strong spatial tangent",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.tangentHigherSpatialOperatorFromMultipliers_source",
+        "import_module": "DufetelleMath.MathematicalFinance.PeriodicTangentSourceSpatial",
+        "keywords": [
+          "tangent currents",
+          "Sobolev order restriction",
+          "spatial source"
+        ],
+        "status": "certified",
+        "hypotheses": "Take six bounded multipliers on the unit-periodic Sobolev space of order s+2.",
+        "conclusion": "The spatial negative generator is the negative of the four source terms with the respective full and half conditional moment corrections.",
+        "proof": "Extend commutation of first derivatives with order restriction by density of smooth periodic functions, then expand the negative divergence of the currents.",
+        "limits": "The identity applies to each spatial form from order s+2 to order s.",
+        "related": [
+          "dfm.pde.periodic-lsv-state-moment-kernel",
+          "dfm.pde.periodic-lsv-state-source-differential"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [

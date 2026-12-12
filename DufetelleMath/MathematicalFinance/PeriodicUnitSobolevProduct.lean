@@ -401,4 +401,19 @@ theorem exists_periodicUnitSobolevProduct_memLp_two {α : Type*} [MeasurableSpac
 
 end
 
+/-- Multiplication by a smooth factor through the Sobolev product agrees with its
+bounded multiplier on the whole completed jet graph. -/
+theorem periodicUnitSobolevProduct_smooth_left (r : ℕ) (hr : 4 ≤ r)
+    (u : smoothPeriodicFunctions 1 1) :
+    periodicUnitSobolevProduct r hr (smoothPeriodicHigherSobolevLinearMap 1 1 (r+1) u) =
+      periodicUnitSobolevMultiplier (r+1) u := by
+  have he := periodicUnitSobolevProduct_on_smooth r hr u
+  let P := periodicUnitSobolevProduct r hr (smoothPeriodicHigherSobolevLinearMap 1 1 (r+1) u)
+  let M := periodicUnitSobolevMultiplier (r+1) u
+  have h : (fun y => P y) = fun y => M y := by
+    refine (denseRange_smoothPeriodicHigherSobolevLinearMap 1 1 (r+1)).equalizer P.continuous M.continuous ?_
+    funext y
+    exact (he y).trans (periodicUnitSobolevMultiplier_on_smooth (r+1) u y).symm
+  exact ContinuousLinearMap.ext (congrFun h)
+
 end DufetelleMath.MathematicalFinance

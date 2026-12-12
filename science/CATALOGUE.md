@@ -696,6 +696,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicSobolevTimeOperators`. [
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Four source terms of the strong spatial tangent
+
+`dfm.pde.periodic-lsv-spatial-tangent-source` · Level A · Certified
+
+**Hypotheses.** Take six bounded multipliers on the unit-periodic Sobolev space of order s+2.
+
+**Conclusion.** The spatial negative generator is the negative of the four source terms with the respective full and half conditional moment corrections.
+
+**Formal proof.** Extend commutation of first derivatives with order restriction by density of smooth periodic functions, then expand the negative divergence of the currents.
+
+**Scope.** The identity applies to each spatial form from order s+2 to order s.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tangentHigherSpatialOperatorFromMultipliers_source`
+after `import DufetelleMath.MathematicalFinance.PeriodicTangentSourceSpatial`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicTangentSourceSpatial.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Fractional powers in the periodic real Sobolev time algebra
 
 `dfm.pde.periodic-lsv-time-algebra-fractional-powers` · Level A · Certified
@@ -761,6 +778,23 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedTimeIncreme
 
 Lean declaration `DufetelleMath.MathematicalFinance.tendsto_integral_tangentAppendixClosedSourceTest_polarized`
 after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedTimeIncrement`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixClosedTimeIncrement.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Moment kernel in the periodic density differential
+
+`dfm.pde.periodic-lsv-state-moment-kernel` · Level A · Certified
+
+**Hypotheses.** Use the real periodic time algebra with invertible reference marginal q and variance moment A.
+
+**Conclusion.** The relative state variation of the factor moment equals the fibre average of the state increment multiplied by the kernel v/A minus 1/q.
+
+**Formal proof.** Evaluate on each fibre and extract the inverse marginal and moment as constant factors. Use injectivity of evaluation on the time cylinder.
+
+**Scope.** The identity is stated in the periodic time algebra.
+
+Lean declaration `DufetelleMath.MathematicalFinance.periodicRelativeFactorMomentDerivative_eq_projection`
+after `import DufetelleMath.MathematicalFinance.PeriodicTangentMoment`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicTangentMoment.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

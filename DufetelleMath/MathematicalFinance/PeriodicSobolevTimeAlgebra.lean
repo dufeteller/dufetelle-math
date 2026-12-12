@@ -305,5 +305,11 @@ def PeriodicSobolevTimeAlgebra.evalAlgHom (tx : ↥(Icc 0 T) × PeriodicUnitCell
     rw [Algebra.algebraMap_eq_smul_one, evaluate_smul, evaluate_one]
     exact mul_one c
 
+/-- Evaluation on the whole time cylinder determines the time-algebra element. -/
+theorem PeriodicSobolevTimeAlgebra.ext_eval {u v : PeriodicSobolevTimeAlgebra hT s}
+    (h : ∀ tx, PeriodicSobolevTimeAlgebra.evalAlgHom tx u =
+      PeriodicSobolevTimeAlgebra.evalAlgHom tx v) : u = v :=
+  evaluate_injective Fact.out (funext h)
+
 end
 end DufetelleMath.MathematicalFinance
