@@ -1036,6 +1036,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicPhysicalNonlinearSource`
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### State derivative of the periodic residual on the strong graph
+
+`dfm.pde.periodic-lsv-parabolic-residual-state-derivative` · Level A · Certified
+
+**Hypotheses.** Use the unit-periodic renormalized zero-trace graph, invertible reference marginal and moment, and agreement of the six coefficient representatives with the smooth physical jets.
+
+**Conclusion.** The Fréchet derivative in the state of the time rate minus the periodic nonlinear source equals the physical strong parabolic tangent.
+
+**Formal proof.** Represent the two corrected fluxes and four spatial maps in the strong Bochner coordinate. Identify their sign using the spatial divergence, transport the time derivative by the graph map and apply the Fréchet chain rule.
+
+**Scope.** The theorem assumes agreement of the six reference fields. A separate theorem supplies this agreement from their scalar evaluations.
+
+Lean declaration `DufetelleMath.MathematicalFinance.fderiv_periodicParabolicResidual_state_eq_physical`
+after `import DufetelleMath.MathematicalFinance.PeriodicTangentBochner`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicTangentBochner.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Supremum-norm time derivative of the physical inverse-density weight
 
 `dfm.pde.periodic-lsv-appendix-inverse-weight-time-derivative` · Level A · Certified

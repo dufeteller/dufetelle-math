@@ -53,4 +53,63 @@ theorem analyticOnNhd_periodicPhysicalNonlinearSourceOnIncrements
     p v ρ η b (periodicPhysicalPriceCoefficient a v p) sqrtc a⁻¹ʳ v⁻¹ʳ
     (periodicPriceFibreAverage p)⁻¹ʳ (periodicPriceFibreAverage (v*p))⁻¹ʳ hR hra hrv hrq hrA).1
 
+set_option maxHeartbeats 1500000 in
+/-- At the origin a positive admissible radius exists for any reference
+fields in the time algebra. -/
+theorem analyticAt_periodicPhysicalNonlinearSourceOnIncrements_zero
+    (a v p ρ η b sqrtc : Z (hT := hT) (s := s)) :
+    AnalyticAt ℝ (periodicPhysicalNonlinearSourceOnIncrements a v p ρ η b sqrtc) 0 := by
+  let A := ‖a⁻¹ʳ‖
+  let V := ‖v⁻¹ʳ‖
+  let Q := ‖(periodicPriceFibreAverage p)⁻¹ʳ‖
+  let M := (‖v‖ + ‖p‖ + 1) * ‖(periodicPriceFibreAverage (v*p))⁻¹ʳ‖
+  have hA : 0 ≤ A := norm_nonneg _
+  have hV : 0 ≤ V := norm_nonneg _
+  have hQ : 0 ≤ Q := norm_nonneg _
+  have hM : 0 ≤ M := by dsimp only [M]; positivity
+  let C := 1 + A + V + Q + M
+  have hC : 1 ≤ C := by dsimp only [C]; linarith
+  let R := (2*C)⁻¹
+  have hR : 0 < R := inv_pos.mpr (by linarith)
+  have hR₁ : R ≤ 1 := inv_le_one_of_one_le₀ (by linarith)
+  have half {x : ℝ} (hx : x ≤ C) : R * x ≤ 1/2 := by
+    have hc : 0 < 2*C := by linarith
+    change (2*C)⁻¹*x ≤ 1/2
+    rw [← div_eq_inv_mul]
+    exact (div_le_iff₀ hc).mpr (by linarith)
+  have ha := half (x := A) (by dsimp only [C]; linarith)
+  have hv := half (x := V) (by dsimp only [C]; linarith)
+  have hq := half (x := Q) (by dsimp only [C]; linarith)
+  have h := half (x := M) (by dsimp only [C]; linarith)
+  let _ : CompleteSpace (periodicSobolevHn 1 1 s) := completeSpace_periodicSobolevHn 1 1 s
+  apply analyticOnNhd_periodicPhysicalNonlinearSourceOnIncrements a v p ρ η b sqrtc hR₁ ha hv hq ?_ 0
+    (Metric.mem_ball_self hR)
+  rw [mul_assoc]
+  exact h
+
+set_option maxHeartbeats 1500000 in
+/-- The state slice of the physical source, with all data fixed, is
+analytic at zero in the periodic algebra. -/
+theorem analyticAt_periodicPhysicalNonlinearSource_state_zero
+    (a v p ρ η b sqrtc : Z (hT := hT) (s := s)) :
+    AnalyticAt ℝ (fun z => periodicPhysicalNonlinearSource a v p ρ η b sqrtc 0 0 z 0 0 0) 0 := by
+  let E := Z (hT := hT) (s := s)
+  let J : E →L[ℝ] (Fin 6 → E) := ContinuousLinearMap.pi
+    (fun i => if i = 0 then ContinuousLinearMap.id ℝ E else 0)
+  let F := periodicPhysicalNonlinearSourceOnIncrements a v p ρ η b sqrtc
+  have hF : AnalyticAt ℝ F (J 0) := by
+    rw [map_zero]
+    exact analyticAt_periodicPhysicalNonlinearSourceOnIncrements_zero a v p ρ η b sqrtc
+  have he : F ∘ J = (fun z => periodicPhysicalNonlinearSource a v p ρ η b sqrtc 0 0 z 0 0 0) := by
+    funext z
+    have hj₀ : J z 0 = z := rfl
+    have hj₁ : J z 1 = 0 := rfl
+    have hj₂ : J z 2 = 0 := rfl
+    have hj₃ : J z 3 = 0 := rfl
+    have hj₄ : J z 4 = 0 := rfl
+    have hj₅ : J z 5 = 0 := rfl
+    change periodicPhysicalNonlinearSource a v p ρ η b sqrtc (J z 1) (J z 2) (J z 0) (J z 3) (J z 4) (J z 5) = _
+    rw [hj₀, hj₁, hj₂, hj₃, hj₄, hj₅]
+  exact he ▸ hF.comp (J.analyticAt 0)
+
 end DufetelleMath.MathematicalFinance

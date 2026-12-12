@@ -1183,8 +1183,15 @@ la divergence négative des deux courants tangents est l’opposé des
 quatre termes spatiaux de la source. La preuve utilise la commutation
 de chaque dérivée avec la restriction d’ordre. Sur ce graphe, le
 [produit de Sobolev par un jet lisse](../DufetelleMath/MathematicalFinance/PeriodicUnitSobolevProduct.lean)
-coïncide avec le multiplicateur borné. Le transfert de cette identité au
-graphe parabolique reste à établir.
+coïncide avec le multiplicateur borné. Dans l’[espace de Bochner](../DufetelleMath/MathematicalFinance/PeriodicTangentBochner.lean),
+le différentiel de la source est presque partout l’opposé du générateur
+spatial lorsque les six champs de référence ont les mêmes représentants
+que les coefficients tangents. L’égalité ponctuelle suffit à vérifier
+cette compatibilité pour les familles de jets continus. Sur le graphe
+renormalisé à trace nulle, la dérivée de Fréchet du résidu d’état
+`u ↦ uₜ − N(p+u)` à la référence coïncide alors avec l’opérateur
+parabolique physique. Le passage au théorème de contraction requiert
+encore les bornes en norme somme de l’état et des données.
 
 Pour une branche de zéros d’un résidu analytique, le [majorant par résidu et le théorème implicite](../Foundations/Analysis/PreconditionedResidualRadii.lean)
 donnent la continuité puis l’analyticité locale. Quand la dérivée d’état

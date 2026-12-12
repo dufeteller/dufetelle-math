@@ -2159,6 +2159,29 @@
           "dfm.pde.periodic-lsv-renormalized-inverse-bound"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-parabolic-residual-state-derivative",
+        "title": "State derivative of the periodic residual on the strong graph",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.fderiv_periodicParabolicResidual_state_eq_physical",
+        "import_module": "DufetelleMath.MathematicalFinance.PeriodicTangentBochner",
+        "keywords": [
+          "parabolic graph",
+          "Bochner representative",
+          "tangent operator"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the unit-periodic renormalized zero-trace graph, invertible reference marginal and moment, and agreement of the six coefficient representatives with the smooth physical jets.",
+        "conclusion": "The Fréchet derivative in the state of the time rate minus the periodic nonlinear source equals the physical strong parabolic tangent.",
+        "proof": "Represent the two corrected fluxes and four spatial maps in the strong Bochner coordinate. Identify their sign using the spatial divergence, transport the time derivative by the graph map and apply the Fréchet chain rule.",
+        "limits": "The theorem assumes agreement of the six reference fields. A separate theorem supplies this agreement from their scalar evaluations.",
+        "related": [
+          "dfm.pde.periodic-lsv-spatial-tangent-source",
+          "dfm.pde.periodic-lsv-renormalized-inverse-bound"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [
