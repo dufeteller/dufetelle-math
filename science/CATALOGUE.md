@@ -39,6 +39,23 @@ after `import Foundations.Analysis.ComplexCauchyBounds`. [Lean source](../Founda
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Projective complexification preserves the norm of bounded linear maps
+
+`dfm.analysis.projective-complexification-operator-norm` · Level A · Certified
+
+**Hypotheses.** Take a bounded real linear map between real normed spaces.
+
+**Conclusion.** Its canonical complex-linear extension has the same operator norm in the projective complexification.
+
+**Formal proof.** Apply the map to each real factor of a tensor representation. The infimum of the representation costs gives the upper bound. Test on the isometric image of the real space for the reverse bound.
+
+**Scope.** The norm identity uses the projective norm on both complexifications.
+
+Lean declaration `DufetelleMath.Analysis.Complexification.norm_extend`
+after `import Foundations.Analysis.ProjectiveComplexification`. [Lean source](../Foundations/Analysis/ProjectiveComplexification.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic binomial series in real or complex Banach algebras
 
 `dfm.analysis.banach-binomial-analytic-unit-ball` · Level B · Certified

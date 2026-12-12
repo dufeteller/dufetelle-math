@@ -1148,8 +1148,13 @@ donne `‖Dʲf‖ ≤ (2j/R)^j M` sur la demi-boule fermée pour toute carte
 complexe analytique majorée par `M` sur la boule ouverte de rayon `R`.
 On applique l’estimation de Cauchy d’ordre un le long de droites
 complexes à chaque dérivée successive, puis on passe à la limite au
-rayon `R/(2j)`. Le graphe temporel complexe et le raccord de cette
-estimation à la source périodique restent à établir.
+rayon `R/(2j)`. La [complexification projective](../Foundations/Analysis/ProjectiveComplexification.lean)
+d’un espace de Banach réel est complète. L’inclusion réelle est
+isométrique et le prolongement complexe d’un opérateur linéaire borné
+conserve sa norme. La norme projective est sous-multiplicative pour une
+algèbre commutative et l’inclusion préserve alors le produit et l’unité.
+Le prolongement analytique de la source LSV et l’application de la
+borne de Cauchy à ce prolongement restent à établir.
 
 ## Transposition du payoff terminal au §6
 

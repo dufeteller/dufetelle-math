@@ -1979,6 +1979,28 @@
           "dfm.pde.periodic-lsv-real-source-analyticity"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.analysis.projective-complexification-operator-norm",
+        "title": "Projective complexification preserves the norm of bounded linear maps",
+        "domain": "analysis",
+        "tier": "A",
+        "name": "DufetelleMath.Analysis.Complexification.norm_extend",
+        "import_module": "Foundations.Analysis.ProjectiveComplexification",
+        "keywords": [
+          "complexification",
+          "projective norm",
+          "operator norm"
+        ],
+        "status": "certified",
+        "hypotheses": "Take a bounded real linear map between real normed spaces.",
+        "conclusion": "Its canonical complex-linear extension has the same operator norm in the projective complexification.",
+        "proof": "Apply the map to each real factor of a tensor representation. The infimum of the representation costs gives the upper bound. Test on the isometric image of the real space for the reverse bound.",
+        "limits": "The norm identity uses the projective norm on both complexifications.",
+        "related": [
+          "dfm.analysis.complex-ball-cauchy-operator-bounds"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [
