@@ -1169,8 +1169,12 @@ norme devient une borne d’opérateur sur le graphe renormalisé.
 Sur le tore unité, l’[inclusion des données continues](../DufetelleMath/MathematicalFinance/PeriodicContinuousDataEmbedding.lean)
 est bornée par `4 · 2^(s+2) (1 + √T)`. Le terme `1` vient de la
 restriction spatiale de la trace et `√T` de la norme de Bochner du
-chemin de données. Le raccord des six incréments à la norme somme sur
-l’état et les chemins de coefficients reste à établir.
+chemin de données. La [norme des cinq chemins encodés](../DufetelleMath/MathematicalFinance/PeriodicContinuousDataEmbedding.lean)
+est exactement la somme de leurs normes uniformes multipliée par cette
+constante. Le passage du [produit en norme somme de l’état et des données](../DufetelleMath/MathematicalFinance/PeriodicSourceSumNorm.lean)
+aux six incréments de l’algèbre est contractant. La composition est donc
+analytique sur la boule ouverte de rayon `R` et garde les bornes `Hⱼ`
+sur la demi-boule fermée pour les chemins continus de coefficients.
 
 La [dérivée d’état de la source](../DufetelleMath/MathematicalFinance/PeriodicNonlinearSourceDerivative.lean)
 fait apparaître `u − pℓ(u)` dans le flux diagonal et `u − pℓ(u)/2`
@@ -1197,8 +1201,8 @@ référence `a`, `v`, `q` et `A` sont inversibles dans l’algèbre. Les
 valeurs des six coefficients recalculés donnent les représentants
 physiques requis, et le majorant d’inverse de l’annexe A se transporte
 à la dérivée d’état dans la norme de la section 5. Le passage au
-théorème de contraction requiert encore les bornes de la source en
-norme somme de l’état et des données.
+théorème de contraction utilise les bornes de la source dans cette
+norme somme.
 
 Pour une branche de zéros d’un résidu analytique, le [majorant par résidu et le théorème implicite](../Foundations/Analysis/PreconditionedResidualRadii.lean)
 donnent la continuité puis l’analyticité locale. Quand la dérivée d’état

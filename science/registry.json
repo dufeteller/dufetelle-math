@@ -2041,7 +2041,7 @@
         "hypotheses": "Use the finite-radius bounds of Section 5 and a positive derivative order on the closed half-ball.",
         "conclusion": "The real operator norm in each positive order j is at most (2j/R)^j M_N.",
         "proof": "Apply the complex Cauchy estimate to the bounded periodic extension. Show agreement with the real source by functoriality of the binomial sums and ring inverse along the real embedding. Transport the bound by restriction of scalars and the isometric embeddings.",
-        "limits": "The estimate is on six field increments. A separate result must connect it to the state and data spaces of the fixed-point equation.",
+        "limits": "The estimate is stated on the six field increments.",
         "related": [
           "dfm.analysis.complex-ball-cauchy-operator-bounds",
           "dfm.pde.periodic-lsv-holomorphic-source-radius"
@@ -2248,6 +2248,29 @@
         "limits": "The residual identity concerns the state derivative at the reference.",
         "related": [
           "dfm.pde.periodic-lsv-parabolic-residual-state-derivative",
+          "dfm.pde.periodic-lsv-renormalized-inverse-bound"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-source-state-data-sum-bounds",
+        "title": "Cauchy bounds for the periodic source in the state and data sum norm",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.analyticOnNhd_and_cauchy_periodicSourceOnContinuousData",
+        "import_module": "DufetelleMath.MathematicalFinance.PeriodicSourceSumNorm",
+        "keywords": [
+          "periodic source",
+          "state and data",
+          "Cauchy derivative bounds"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the renormalized periodic state graph, five continuous coefficient paths in their scaled sum norm, and the finite-radius inequalities of Section 5.",
+        "conclusion": "The source is analytic on the open sum-norm ball and satisfies the same Cauchy constants on the closed half-ball.",
+        "proof": "The state projection is contractive, and the coefficient norms are scaled by the continuous path inclusion constant. The joint embedding into the six increments is contractive. Compose the analytic source and its iterated derivatives with that embedding.",
+        "limits": "The coefficient coordinates are continuous paths on the unit torus.",
+        "related": [
+          "dfm.pde.periodic-lsv-real-source-cauchy-bounds",
           "dfm.pde.periodic-lsv-renormalized-inverse-bound"
         ],
         "guide": "docs/RECALIBRATION_V13.md"

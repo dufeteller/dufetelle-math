@@ -373,6 +373,23 @@ after `import DufetelleMath.MathematicalFinance.TangentHigherConditionalEndpoint
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Cauchy bounds for the periodic source in the state and data sum norm
+
+`dfm.pde.periodic-lsv-source-state-data-sum-bounds` · Level A · Certified
+
+**Hypotheses.** Use the renormalized periodic state graph, five continuous coefficient paths in their scaled sum norm, and the finite-radius inequalities of Section 5.
+
+**Conclusion.** The source is analytic on the open sum-norm ball and satisfies the same Cauchy constants on the closed half-ball.
+
+**Formal proof.** The state projection is contractive, and the coefficient norms are scaled by the continuous path inclusion constant. The joint embedding into the six increments is contractive. Compose the analytic source and its iterated derivatives with that embedding.
+
+**Scope.** The coefficient coordinates are continuous paths on the unit torus.
+
+Lean declaration `DufetelleMath.MathematicalFinance.analyticOnNhd_and_cauchy_periodicSourceOnContinuousData`
+after `import DufetelleMath.MathematicalFinance.PeriodicSourceSumNorm`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicSourceSumNorm.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Cauchy bounds for the real periodic source derivatives
 
 `dfm.pde.periodic-lsv-real-source-cauchy-bounds` · Level A · Certified
@@ -383,7 +400,7 @@ after `import DufetelleMath.MathematicalFinance.TangentHigherConditionalEndpoint
 
 **Formal proof.** Apply the complex Cauchy estimate to the bounded periodic extension. Show agreement with the real source by functoriality of the binomial sums and ring inverse along the real embedding. Transport the bound by restriction of scalars and the isometric embeddings.
 
-**Scope.** The estimate is on six field increments. A separate result must connect it to the state and data spaces of the fixed-point equation.
+**Scope.** The estimate is stated on the six field increments.
 
 Lean declaration `DufetelleMath.MathematicalFinance.norm_iteratedFDeriv_periodicPhysicalNonlinearSourceOnIncrements_le`
 after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearSourceComplex`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicNonlinearSourceComplex.lean)
