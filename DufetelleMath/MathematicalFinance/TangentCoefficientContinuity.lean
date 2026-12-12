@@ -158,6 +158,14 @@ private theorem tangentPriceMarginalJet {P : Type*} [TopologicalSpace P]
   rw [e]
   exact hd.density.marginal L
 
+/-- The conditional density has jointly continuous first spatial jets
+whenever the primitive fields do. -/
+theorem tangentConditionalDensity_jet_continuity {P : Type*} [TopologicalSpace P]
+    [FirstCountableTopology P] [LocallyCompactSpace P] (d : P → TorusLSVData) (L : ℝ)
+    (hL : ∀ p, (d p).Ly = L) (hd : TangentPrimitiveContinuity d) :
+    TangentSpatialJetContinuity (fun p z => (d p).p z / (d p).q z.1) :=
+  hd.density.div (tangentPriceMarginalJet d L hL hd) fun p z => ((d p).q_pos z.1).ne'
+
 /-- The inverse reference conditional density and its two first spatial
 derivatives are jointly continuous along the primitive path. -/
 theorem tangentInverseFibreDensity_jet_continuity {P : Type*} [TopologicalSpace P]

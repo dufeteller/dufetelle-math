@@ -419,6 +419,49 @@ theorem continuous_interpolatedTangentParabolicFamily {T : ℝ} (hT : 0 ≤ T) (
     Continuous (interpolatedTangentParabolicFamily hT d hy hd) :=
   continuous_tangentParabolicFamily (interpolatedCylinder d) (continuous_interpolatedCylinderCoefficients d hy hd) hT
 
+set_option synthInstance.maxHeartbeats 150000 in
+set_option maxHeartbeats 2000000 in
+/-- The weak physical endpoints agree when their two currents agree on
+the smooth core at every time. -/
+theorem interpolatedTangentParabolicFamily_one_eq_of_currents {T : ℝ} (hT : 0 ≤ T)
+    (d e : ↥(Icc 0 T) → TorusLSVData) (hx : ∀ t, (d t).Lx = 1) (hy : ∀ t, (d t).Ly = 1)
+    (ex : ∀ t, (e t).Lx = 1) (ey : ∀ t, (e t).Ly = 1)
+    (hd : TangentPrimitiveContinuity d) (he : TangentPrimitiveContinuity e)
+    (hp : ∀ t (u : smoothPeriodicFunctions 1 1), tangentPriceCurrent (d t) u.val = tangentPriceCurrent (e t) u.val)
+    (hf : ∀ t (u : smoothPeriodicFunctions 1 1), tangentFactorCurrent (d t) u.val = tangentFactorCurrent (e t) u.val) :
+    interpolatedTangentParabolicFamily hT d hy hd ⟨1, right_mem_Icc.mpr zero_le_one⟩ =
+      interpolatedTangentParabolicFamily hT e ey he ⟨1, right_mem_Icc.mpr zero_le_one⟩ := by
+  let endpoint : InterpolationParameter := ⟨1, right_mem_Icc.mpr zero_le_one⟩
+  let D := interpolatedCylinder d
+  let E := interpolatedCylinder e
+  let cd := continuous_interpolatedCylinderCoefficients d hy hd
+  let ce := continuous_interpolatedCylinderCoefficients e ey he
+  let A := tangentSpatialTimePath D cd hT endpoint
+  let B := tangentSpatialTimePath E ce hT endpoint
+  have forms : A = B := by
+    apply BoundedContinuousFunction.ext
+    intro t
+    let τ := Analysis.clampTimeInterval hT t
+    apply spatialForm_eq_of_eq_smooth
+    intro u v su sv pu pv
+    let U : smoothPeriodicFunctions 1 1 := ⟨u,su,pu⟩
+    have d_eq : D (endpoint,τ) = d τ := interpolateTangentReference_one (d τ)
+    have e_eq : E (endpoint,τ) = e τ := interpolateTangentReference_one (e τ)
+    have p_eq : tangentPriceCurrent (d τ) u = tangentPriceCurrent (e τ) u := hp τ U
+    have f_eq : tangentFactorCurrent (d τ) u = tangentFactorCurrent (e τ) u := hf τ U
+    have da := tangentSpatialTimePath_on_smooth_clamped D cd hT (fun p => hx p.2)
+      (fun p => hy p.2) endpoint t u v su sv pu pv
+    have eb := tangentSpatialTimePath_on_smooth_clamped E ce hT (fun p => ex p.2)
+      (fun p => ey p.2) endpoint t u v su sv pu pv
+    change A t _ _ = -(∫ z, v z * (partialX (tangentPriceCurrent (D (endpoint,τ)) u) z +
+      partialY (tangentFactorCurrent (D (endpoint,τ)) u) z) ∂rectangleMeasure 1 1) at da
+    change B t _ _ = -(∫ z, v z * (partialX (tangentPriceCurrent (E (endpoint,τ)) u) z +
+      partialY (tangentFactorCurrent (E (endpoint,τ)) u) z) ∂rectangleMeasure 1 1) at eb
+    rw [d_eq, p_eq, f_eq] at da
+    rw [e_eq] at eb
+    exact da.trans eb.symm
+  exact congrArg (unitTimeEnergyOperator (T := T)) forms
+
 set_option maxHeartbeats 450000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The estimate for the marginal is uniform along the physical

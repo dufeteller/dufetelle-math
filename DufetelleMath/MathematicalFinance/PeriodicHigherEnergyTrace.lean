@@ -268,6 +268,27 @@ theorem exists_periodicHigherEnergyGraph_trace_bound {Lx Ly T : ℝ}
     (inferInstanceAs (NormedSpace ℝ V)) (RingHom.id ℝ) inferInstance B
   exact ⟨⟨C₀,h₀.le⟩, fun u => ⟨B u, (hB u).1, (hB u).2, hC₀ u⟩⟩
 
+set_option maxHeartbeats 2400000 in
+set_option synthInstance.maxHeartbeats 150000 in
+/-- The sum of the three norms in the manuscript is bounded by the
+higher graph norm. The continuous representative has zero trace. -/
+theorem exists_periodicHigherEnergyGraph_trace_sum_bound {Lx Ly T : ℝ} (hx : 0 < Lx) (hy : 0 < Ly)
+    (hT : 0 ≤ T) (s : ℕ) :
+    ∃ C : ℝ≥0, ∀ u : periodicHigherEnergyGraph Lx Ly T s,
+      ∃ U : C(↥(Icc 0 T), periodicSobolevHn Lx Ly (s + 1)),
+        U ⟨0,left_mem_Icc.mpr hT⟩ = 0 ∧
+        (fun t => U (Analysis.clampTimeInterval hT t)) =ᵐ[volume.restrict (Ioc 0 T)]
+          (fun t => periodicSobolevHnRestrict Lx Ly (Nat.le_succ (s + 1)) (u.val.1 t)) ∧
+        ‖U‖ + ‖u.val.1‖ + ‖u.val.2‖ ≤ (C : ℝ) * ‖u‖ := by
+  obtain ⟨C,hC⟩ := exists_periodicHigherEnergyGraph_trace_bound hx hy hT s
+  refine ⟨C + 2, fun u => ?_⟩
+  obtain ⟨U,h0,he,hU⟩ := hC u
+  refine ⟨U,h0,he,?_⟩
+  have h1 : ‖u.val.1‖ ≤ ‖u‖ := norm_fst_le u.val
+  have h2 : ‖u.val.2‖ ≤ ‖u‖ := norm_snd_le u.val
+  push_cast
+  linarith only [h1,h2,hU]
+
 end
 
 end DufetelleMath.MathematicalFinance

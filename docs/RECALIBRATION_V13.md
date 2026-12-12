@@ -215,7 +215,11 @@ Un rejeu ciblé sous Linux confirme les tests d’acceptation et de rejet des
 [enveloppes convexes](../Examples/CertifiedConvexEnvelope.lean).
 Les exemples rationnels de [butterflies](../Examples/ButterflyCertificates.lean)
 et de [prix à deux fixings](../Examples/CertifiedTwoFixingPrice.lean) compilent
-également.
+également. Un rejeu Linux des données lisibles dans le PDF retrouve les
+prix digitaux `1` et `1/6` au seuil `4340` du §54 et la valeur `1/3` de
+l’exemple à sommet commun. Les deux martingales du §56.2 ont les mêmes
+marginales et leurs prix digitaux diffèrent de `1/20`.
+[Exemple à six chemins](../Examples/V13Dependence.lean).
 
 ## Vérification des projections à un fixing
 
@@ -356,7 +360,11 @@ deux équations normales en fractions exactes et la positivité du forward
 et du facteur d’actualisation. Une constante volontairement perturbée est
 rejetée. Le [script de rejeu](../scripts/import_spx_parity.py) vérifie les
 empreintes des deux archives de données. Les 90 déclarations compilées
-sont auditées sur les trois axiomes standards.
+sont auditées sur les trois axiomes standards. La compilation ciblée sous
+Linux a rejoué les 36 ajustements à partir des 180 observations
+versionnées. La comparaison aux archives d’origine a été effectuée lors
+du rejeu antérieur consigné ci-dessus.
+[Certificats des ajustements](../Examples/ArchivedSPXParity.lean).
 
 ## Vérification des décisions RFQ V12
 
@@ -713,7 +721,9 @@ sommable des modes à partir des champs dans `L²(H^(s+2))` et
 s’annule à l’instant initial. Son identification presque partout
 avec la valeur du graphe donne une [application de trace bornée](../DufetelleMath/MathematicalFinance/PeriodicHigherEnergyTrace.lean).
 Le graphe de cette application est fermé. Sa norme d’opérateur borne
-la norme uniforme en temps dans `H^(s+1)` par la norme du graphe parabolique.
+la norme uniforme en temps dans `H^(s+1)` par la norme du graphe parabolique. Une constante borne également
+la somme de cette norme, de `‖u‖_{L²(H^(s+2))}` et de `‖uₜ‖_{L²(H^s)}`.
+Combinée à la borne d’inversion, elle donne l’estimation dans la norme `Xs` du manuscrit.
 
 Pour préparer l’inverse à l’ordre supérieur au point initial,
 [le problème diagonal amorti](../Foundations/Analysis/ForcedFourierEvolutionL2.lean)
@@ -847,10 +857,15 @@ formule de dérivation de `1/πθ` et majore sa croissance relative à
 partir des dérivées temporelles de `p` et `q` et de leurs minorants. Le
 lemme `exists_interpolatedTangent_time_weight_of_primitive_derivatives`
 construit cette famille de poids et sa dérivée sur le chemin physique.
-Le théorème `exists_interpolatedTangentParabolicFamily_endpoint_inverse_bound`
-établit séparément la borne au point `θ = 1`. Il contrôle le graphe
-entier et l’action de l’inverse obtenu par continuation. Son seul
-contrôle de dérivée temporelle est celui de `∂t π` à la référence.
+Au point `θ = 1`, la [normalisation par fibre](../DufetelleMath/MathematicalFinance/TangentConditionalReference.lean)
+remplace `p` par `π = p/q`, laisse le moment conditionnel et les deux
+courants tangents identiques, et fixe la marginale de référence à un.
+Le chemin auxiliaire interpole alors les champs normalisés. Le
+[théorème d’inversion au point final](../DufetelleMath/MathematicalFinance/TangentHigherConditionalEndpoint.lean)
+donne l’inverse fort sous le seul contrôle temporel de `∂t π`.
+La même réduction donne l’inverse à l’ordre énergie sous les hypothèses
+spatiales de cet ordre. Les constantes numériques
+explicites de l’annexe, dont celle de la référence homogène, restent à formaliser.
 
 ## Chemin des sections 53 à 58
 
