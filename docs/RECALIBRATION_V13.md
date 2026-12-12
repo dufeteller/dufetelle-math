@@ -426,6 +426,13 @@ de lois définies sur des espaces probabilisés distincts.
 Le rejeu reproduit les six fichiers à l’octet près. La bibliothèque et
 les exemples compilent. Les 1 390 déclarations auditées dépendent
 uniquement de `propext`, `Classical.choice` et `Quot.sound`.
+Le [rejeu Linux de la clôture du 25 août](../Examples/ArchivedSPXRibbons/AugustClose.lean)
+vérifie les cinq duaux et les cinq couples de lois de même marginale
+ainsi que la largeur de 0,25 point de base sur les quatre segments.
+La marque couvre tout coupon réel de 0 à 16 % avec une erreur d’au
+plus 0,125 point de base. L’audit ciblé de 32 déclarations retrouve les
+trois axiomes standards. La comparaison aux données originales du
+ruban requiert `ruban_v13.json`.
 
 ## Vérification des sélections et des largeurs SPX
 
