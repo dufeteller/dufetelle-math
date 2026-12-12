@@ -13,6 +13,7 @@ import Foundations.Analysis.IntegratedDissipativeEnergy
 import Foundations.Analysis.TimePrimitiveLp
 import Foundations.Analysis.TimeEnergyOperator
 import Foundations.Analysis.TimeEnergyRegularity
+import Foundations.Analysis.BoundedZeroTrace
 import Foundations.Analysis.TimeEnergyShift
 import Foundations.Analysis.TimeEnergyAveraging
 import Foundations.Analysis.PreconditionedResidual

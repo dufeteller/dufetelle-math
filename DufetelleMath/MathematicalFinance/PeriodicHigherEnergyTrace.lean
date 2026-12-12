@@ -1,11 +1,12 @@
 import DufetelleMath.MathematicalFinance.PeriodicSobolevFourierTests
 import Foundations.Analysis.ForcedFourierSource
+import Foundations.Analysis.BoundedZeroTrace
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 
 /-! The continuous intermediate Sobolev trace of the periodic parabolic graph. -/
 
 open MeasureTheory Set intervalIntegral LSV LSV.CommonMarginal
-open scoped InnerProductSpace ENNReal
+open scoped InnerProductSpace ENNReal NNReal
 
 namespace DufetelleMath.MathematicalFinance
 
@@ -204,6 +205,68 @@ theorem exists_periodicHigherEnergyGraph_continuous_trace {Lx Ly T : ℝ}
     dsimp only [trace]
     rw [dite_eq_left (Ioc_subset_Icc_self hti)]
     exact ht
+
+set_option synthInstance.maxHeartbeats 150000 in
+set_option maxHeartbeats 5800000 in
+/-- The order-`s` parabolic graph admits a bounded linear trace into the
+continuous intermediate Sobolev space. The trace is initially zero and
+represents the restriction of the value field. -/
+theorem exists_periodicHigherEnergyGraph_bounded_trace {Lx Ly T : ℝ}
+    (hx : 0 < Lx) (hy : 0 < Ly) (hT : 0 ≤ T) (s : ℕ) :
+    ∃ B : periodicHigherEnergyGraph Lx Ly T s →L[ℝ] C(↥(Icc 0 T), periodicSobolevHn Lx Ly (s + 1)),
+      ∀ u, B u ⟨0,left_mem_Icc.mpr hT⟩ = 0 ∧
+        (fun t => B u (Analysis.clampTimeInterval hT t)) =ᵐ[volume.restrict (Ioc 0 T)]
+          fun t => periodicSobolevHnRestrict Lx Ly (Nat.le_succ (s + 1)) (u.val.1 t) := by
+  let μ : Measure ℝ := volume.restrict (Ioc 0 T)
+  let Y := periodicHigherEnergyGraph Lx Ly T s
+  let W := periodicSobolevHn Lx Ly (s + 2)
+  let Z := periodicSobolevHn Lx Ly s
+  let V := periodicSobolevHn Lx Ly (s + 1)
+  let P := periodicSobolevHnRestrict Lx Ly (Nat.le_succ (s + 1))
+  let fst := ContinuousLinearMap.fst ℝ (Lp W 2 μ) (Lp Z 2 μ)
+  let R := (P.compLpL 2 μ).comp (fst.comp Y.subtypeL)
+  let _ : CompleteSpace Y := completeSpace_periodicHigherEnergyGraph Lx Ly T s
+  let _ : CompleteSpace V := completeSpace_periodicSobolevHn Lx Ly (s + 1)
+  have he (u : Y) : R u =ᵐ[μ] fun t => P (u.val.1 t) := P.coeFn_compLpL u.val.1
+  have ht (u : Y) : ∃ f : C(↥(Icc 0 T), V), f ⟨0,left_mem_Icc.mpr hT⟩ = 0 ∧
+      (fun t => f (Analysis.clampTimeInterval hT t)) =ᵐ[μ] R u := by
+    obtain ⟨U,cU,zU,eU⟩ := exists_periodicHigherEnergyGraph_continuous_trace hx hy hT s u
+    let f : C(↥(Icc 0 T), V) :=
+      ⟨fun t => U t.val, (continuousOn_iff_continuous_domRestrict.mp cU)⟩
+    refine ⟨f, zU, ?_⟩
+    filter_upwards [eU, he u, ae_restrict_mem (μ := volume) (s := Ioc 0 T) measurableSet_Ioc] with t hu hr hi
+    have e : f (Analysis.clampTimeInterval hT t) = U t := by
+      rw [Analysis.clampTimeInterval_apply_of_mem hT (Ioc_subset_Icc_self hi)]
+      rfl
+    exact e.trans (hu.trans hr.symm)
+  obtain ⟨B,hB⟩ := @Analysis.exists_bounded_zeroTrace_of_continuous_representatives Y V
+    (inferInstanceAs (NormedAddCommGroup Y)) (inferInstanceAs (NormedSpace ℝ Y))
+    (inferInstanceAs (CompleteSpace Y))
+    (inferInstanceAs (NormedAddCommGroup V)) (inferInstanceAs (NormedSpace ℝ V))
+    (inferInstanceAs (CompleteSpace V)) T hT R ht
+  refine ⟨B,fun u => ⟨(hB u).1,?_⟩⟩
+  have ea : (fun t => B u (Analysis.clampTimeInterval hT t)) =ᵐ[μ] R u := (hB u).2
+  exact ea.trans (he u)
+
+set_option maxHeartbeats 2100000 in
+/-- The uniform-in-time intermediate Sobolev norm is controlled by one
+constant times the higher parabolic graph norm. -/
+theorem exists_periodicHigherEnergyGraph_trace_bound {Lx Ly T : ℝ}
+    (hx : 0 < Lx) (hy : 0 < Ly) (hT : 0 ≤ T) (s : ℕ) :
+    ∃ C : ℝ≥0, ∀ u : periodicHigherEnergyGraph Lx Ly T s,
+      ∃ U : C(↥(Icc 0 T), periodicSobolevHn Lx Ly (s + 1)),
+        U ⟨0,left_mem_Icc.mpr hT⟩ = 0 ∧
+        (fun t => U (Analysis.clampTimeInterval hT t)) =ᵐ[volume.restrict (Ioc 0 T)]
+          (fun t => periodicSobolevHnRestrict Lx Ly (Nat.le_succ (s + 1)) (u.val.1 t)) ∧
+        ‖U‖ ≤ (C : ℝ) * ‖u‖ := by
+  obtain ⟨B,hB⟩ := exists_periodicHigherEnergyGraph_bounded_trace hx hy hT s
+  let G := periodicHigherEnergyGraph Lx Ly T s
+  let V := C(↥(Icc 0 T), periodicSobolevHn Lx Ly (s + 1))
+  obtain ⟨C₀,h₀,hC₀⟩ := @ContinuousLinearMap.bound ℝ ℝ G V
+    (inferInstanceAs (SeminormedAddCommGroup G)) (inferInstanceAs (SeminormedAddCommGroup V))
+    inferInstance inferInstance (inferInstanceAs (NormedSpace ℝ G))
+    (inferInstanceAs (NormedSpace ℝ V)) (RingHom.id ℝ) inferInstance B
+  exact ⟨⟨C₀,h₀.le⟩, fun u => ⟨B u, (hB u).1, (hB u).2, hC₀ u⟩⟩
 
 end
 

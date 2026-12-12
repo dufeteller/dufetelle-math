@@ -709,8 +709,10 @@ chacun, une dérivée spatiale se transfère entre les deux facteurs de
 la dérivée temporelle de son carré. Parseval donne un majorant
 sommable des modes à partir des champs dans `L²(H^(s+2))` et
 `L²(H^s)`. La courbe reconstruite représente le champ de valeur et
-s’annule à l’instant initial. L’inversibilité aux ordres supérieurs
-reste à établir.
+s’annule à l’instant initial. Son identification presque partout
+avec la valeur du graphe donne une [application de trace bornée](../DufetelleMath/MathematicalFinance/PeriodicHigherEnergyTrace.lean).
+Le graphe de cette application est fermé. Sa norme d’opérateur borne
+la norme uniforme en temps dans `H^(s+1)` par la norme du graphe parabolique.
 
 Pour préparer l’inverse à l’ordre supérieur au point initial,
 [le problème diagonal amorti](../Foundations/Analysis/ForcedFourierEvolutionL2.lean)
@@ -810,9 +812,11 @@ Lean déduit la borne du champ et de sa dérivée temporelle sous
 les deux bornes de commutateur de `H¹` vers `H⁻¹`, établies pour
 l’opérateur physique complet. Les [estimations uniformes par ordre](../DufetelleMath/MathematicalFinance/PeriodicHigherEnergyUniformEstimate.lean)
 sont aussi formalisées pour le passage depuis le graphe d’énergie et pour
-chaque passage entre deux ordres forts consécutifs. Le raccord à la famille
-parabolique physique et la surjectivité supérieure restent à établir le
-long du chemin.
+chaque passage entre deux ordres forts consécutifs. Elles donnent
+l’[estimation uniforme pour le chemin physique](../DufetelleMath/MathematicalFinance/TangentHigherPhysicalRegularity.lean)
+à partir d’une estimation uniforme au niveau énergie. La récurrence
+utilise les bornes des commutateurs et le graphe fermé à chaque ordre.
+La surjectivité supérieure par continuation reste à établir.
 
 ### Dépendance des constantes de continuation
 
