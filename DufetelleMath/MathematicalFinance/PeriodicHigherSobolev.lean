@@ -1,7 +1,6 @@
 import DufetelleMath.MathematicalFinance.PeriodicSmoothSobolev
 import Foundations.Analysis.TimePrimitiveLp
-import LSV.FiniteH4Penalty
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import LSV.PeriodicMixedLeibniz
 
 /-! Periodic Sobolev graphs of arbitrary integer order, realized by the
 closures of tuples of square-integrable derivatives. -/
@@ -175,19 +174,6 @@ theorem norm_periodicSobolevHnToH1_apply_le (Lx Ly : ℝ) {s : ℕ} (h : 1 ≤ s
     (max ‖u.val (PeriodicDerivativeIndex.ofTotalLe 1 0 (by simpa using h))‖
       ‖u.val (PeriodicDerivativeIndex.ofTotalLe 0 1 (by simpa using h))‖) ≤ ‖u.val‖
   exact max_le (norm_le_pi_norm _ _) (max_le (norm_le_pi_norm _ _) (norm_le_pi_norm _ _))
-
-private theorem smooth_partialX_partialY_commute (f : ℝ × ℝ → ℝ) (sf : ContDiff ℝ ∞ f) :
-    partialX (partialY f) = partialY (partialX f) := by
-  funext z
-  have cd : ContDiff ℝ ∞ (fderiv ℝ f) := sf.fderiv_right (by simp)
-  have differential (v : ℝ × ℝ) : fderiv ℝ (fun w => fderiv ℝ f w v) z =
-      (ContinuousLinearMap.apply ℝ ℝ v).comp (fderiv ℝ (fderiv ℝ f) z) :=
-    ((ContinuousLinearMap.apply ℝ ℝ v).hasFDerivAt.comp z ((cd.differentiable (by simp) z).hasFDerivAt)).fderiv
-  have symmetric : IsSymmSndFDerivAt ℝ f z := sf.contDiffAt.isSymmSndFDerivAt (by simp)
-  change fderiv ℝ (fun w => fderiv ℝ f w (0,1)) z (1,0) =
-    fderiv ℝ (fun w => fderiv ℝ f w (1,0)) z (0,1)
-  rw [differential, differential]
-  exact symmetric.eq (1,0) (0,1)
 
 private theorem periodicTestDx_commute_Dy (Lx Ly : ℝ) :
     Commute (periodicTestDx Lx Ly) (periodicTestDy Lx Ly) := by

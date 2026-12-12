@@ -740,7 +740,12 @@ courants physiques de `H^(s+2)` vers `H^s`. Son action sur un champ lisse
 restitue tout le jet d’ordre `s` de la divergence. Lorsque les jets
 spatiaux jusqu’à l’ordre `s+2` des six champs de coefficient sont
 conjointement continus sur le cylindre, les opérateurs paraboliques sur
-le graphe supérieur varient continûment en norme. Le [passage au graphe
+le graphe supérieur varient continûment en norme. La continuité jointe des
+jets des six champs primitifs au même ordre suffit. Le [recalcul des
+coefficients](../DufetelleMath/MathematicalFinance/TangentHigherPrimitiveContinuity.lean)
+préserve cette continuité le long de l’interpolation, y compris pour les
+moments conditionnels, les quotients et la racine carrée de la variance.
+Le [passage au graphe
 d’énergie](../DufetelleMath/MathematicalFinance/PeriodicHigherEnergyEmbedding.lean)
 conserve la trace nulle et injecte le graphe supérieur dans le graphe faible.
 Il envoie la source supérieure dans le dual d’énergie par le produit scalaire

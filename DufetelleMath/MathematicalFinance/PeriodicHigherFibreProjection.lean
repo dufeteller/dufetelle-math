@@ -19,39 +19,11 @@ private abbrev average : X →L[ℝ] X := Analysis.l2FibreProjection
 private theorem mixedPartial_smoothFibreAverage (m n : ℕ) (u : smoothPeriodicFunctions 1 1) :
     mixedPartial (m,n) (periodicSmoothFibreAverage u).val =
       if n = 0 then liftX (marginal 1 (mixedPartial (m,n) u.val)) else 0 := by
-  cases n with
-  | zero =>
-    simp only [mixedPartial, repeatedPartialY, ite_true]
-    induction m with
-    | zero => rfl
-    | succ m ih =>
-      rw [repeatedPartialX, repeatedPartialX, ih]
-      funext z
-      let f := repeatedPartialX m u.val
-      have sf := repeatedPartialX_smooth m u.val u.prop.1
-      have c : ContDiff ℝ ∞ (liftX (marginal 1 f)) :=
-        (smooth_marginal 1 f sf).comp contDiff_fst
-      exact (smooth_slice_derivative_x _ c z.1 z.2).unique (marginal_derivative 1 f sf z.1)
-  | succ n =>
-    simp only [mixedPartial, Nat.succ_ne_zero, ite_false]
-    have y (k : ℕ) : repeatedPartialY (k + 1) (periodicSmoothFibreAverage u).val = 0 := by
-      induction k with
-      | zero =>
-        simp only [repeatedPartialY]
-        funext z
-        exact (smooth_slice_derivative_y _ (periodicSmoothFibreAverage u).prop.1 z.1 z.2).unique
-          (hasDerivAt_const z.2 (marginal 1 u.val z.1))
-      | succ k ih =>
-        rw [repeatedPartialY, ih]
-        funext z
-        simp [partialY]
-    rw [y n]
-    induction m with
-    | zero => rfl
-    | succ m ih =>
-      rw [repeatedPartialX, ih]
-      funext z
-      simp [partialX]
+  change mixedPartial (m,n) (liftX (marginal 1 u.val)) = _
+  by_cases hn : n = 0
+  · subst n
+    exact mixedPartial_marginal 1 m 0 u.prop.1
+  · simpa only [hn, ite_false] using mixedPartial_marginal 1 m n u.prop.1
 
 private def averageHigherJet (s : ℕ) : (PeriodicDerivativeIndex s → X) →L[ℝ] (PeriodicDerivativeIndex s → X) :=
   ContinuousLinearMap.pi fun α =>

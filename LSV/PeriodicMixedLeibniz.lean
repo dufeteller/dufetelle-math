@@ -1,4 +1,5 @@
 import LSV.FiniteH4Penalty
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 
 /-! Spatial Leibniz rules for iterated partial derivatives on the plane. -/
@@ -89,5 +90,46 @@ theorem mixedPartial_product (m n : ℕ) (b u : ℝ × ℝ → ℝ)
     repeatedPartialX_product_pointwise m _ _ (repeatedPartialY_smooth j b sb)
       (repeatedPartialY_smooth (n - j) u su), Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ => by simp only [mixedPartial]; ring
+
+/-- The two coordinate derivatives commute on a smooth field. -/
+theorem smooth_partialX_partialY_commute (f : ℝ × ℝ → ℝ) (sf : ContDiff ℝ ∞ f) :
+    partialX (partialY f) = partialY (partialX f) := by
+  funext z
+  have cd : ContDiff ℝ ∞ (fderiv ℝ f) := sf.fderiv_right (by simp)
+  have differential (v : ℝ × ℝ) : fderiv ℝ (fun w => fderiv ℝ f w v) z =
+      (ContinuousLinearMap.apply ℝ ℝ v).comp (fderiv ℝ (fderiv ℝ f) z) :=
+    ((ContinuousLinearMap.apply ℝ ℝ v).hasFDerivAt.comp z ((cd.differentiable (by simp) z).hasFDerivAt)).fderiv
+  have symmetric : IsSymmSndFDerivAt ℝ f z := sf.contDiffAt.isSymmSndFDerivAt (by simp)
+  change fderiv ℝ (fun w => fderiv ℝ f w (0,1)) z (1,0) =
+    fderiv ℝ (fun w => fderiv ℝ f w (1,0)) z (0,1)
+  rw [differential, differential]
+  exact symmetric.eq (1,0) (0,1)
+
+/-- A fibre average has only price derivatives, which commute with integration. -/
+theorem mixedPartial_marginal (L : ℝ) (m n : ℕ) {f : ℝ × ℝ → ℝ} (hf : ContDiff ℝ ∞ f) :
+    mixedPartial (m,n) (liftX (marginal L f)) =
+      if n = 0 then liftX (marginal L (repeatedPartialX m f)) else 0 := by
+  cases n with
+  | zero =>
+    simp only [mixedPartial, repeatedPartialY, ite_true]
+    induction m with
+    | zero => rfl
+    | succ m ih =>
+      rw [repeatedPartialX, ih, repeatedPartialX]
+      funext z
+      exact (smooth_slice_derivative_x _ ((smooth_marginal L _ (repeatedPartialX_smooth m f hf)).comp
+        contDiff_fst) z.1 z.2).unique (marginal_derivative L _ (repeatedPartialX_smooth m f hf) z.1)
+  | succ n =>
+    have sa : ContDiff ℝ ∞ (liftX (marginal L f)) := (smooth_marginal L _ hf).comp contDiff_fst
+    have e : repeatedPartialY (n + 1) (liftX (marginal L f)) = 0 := by
+      funext z
+      rw [repeatedPartialY_eq_iteratedDeriv_slice _ _ sa z.1 z.2]
+      simp only [liftX, iteratedDeriv_const, Nat.succ_ne_zero, ite_false, Pi.zero_apply]
+    have z (m : ℕ) : repeatedPartialX m (0 : ℝ × ℝ → ℝ) = 0 := by
+      funext z
+      change repeatedPartialX m (fun _ : ℝ × ℝ => (0 : ℝ)) (z.1,z.2) = 0
+      rw [repeatedPartialX_eq_iteratedDeriv_slice m _ contDiff_const z.1 z.2]
+      simp only [iteratedDeriv_const, ite_self]
+    simp only [Nat.succ_ne_zero, ite_false, mixedPartial, e, z]
 
 end LSV
