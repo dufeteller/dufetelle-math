@@ -50,6 +50,14 @@ theorem TangentHigherPrimitiveContinuity.interpolate {P : Type*} [TopologicalSpa
     w'.add (w.mul (hd.volatility.pullback Prod.snd continuous_snd)),
     w.mul (hd.drift.pullback Prod.snd continuous_snd)⟩
 
+/-- Joint continuity through a higher order supplies the same hypotheses
+at every lower order. -/
+theorem TangentHigherPrimitiveContinuity.restrict {P : Type*} [TopologicalSpace P]
+    {r s : ℕ} {d : P → TorusLSVData} (hd : TangentHigherPrimitiveContinuity s d) (h : r ≤ s) :
+    TangentHigherPrimitiveContinuity r d :=
+  ⟨hd.density.restrict h, hd.variance.restrict h, hd.correlation.restrict h,
+    hd.localVariance.restrict h, hd.volatility.restrict h, hd.drift.restrict h⟩
+
 /-- Joint continuity of the primitive spatial jets gives joint continuity
 of the six strong current coefficient jets after recalculation. -/
 theorem continuous_tangentHigherSmoothCoefficients {P : Type*} [TopologicalSpace P]

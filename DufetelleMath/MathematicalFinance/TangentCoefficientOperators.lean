@@ -220,6 +220,18 @@ private theorem rectangleClamp_val (z : ℝ × ℝ) (hz : z ∈ unitRectangle) :
   change (max 0 (min z.1 1), max 0 (min z.2 1)) = z
   rw [min_eq_left hz.1.2, min_eq_left hz.2.2, max_eq_right hz.1.1, max_eq_right hz.2.1]
 
+/-- Extend a continuous field on the closed unit rectangle by clamping
+each coordinate. This gives a bounded continuous field on the plane. -/
+def unitRectangleExtension : C(↥(Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1), ℝ) →L[ℝ]
+    BoundedContinuousFunction (ℝ × ℝ) ℝ := extendCoefficient
+
+/-- The clamped extension equals the original field on the rectangle. -/
+theorem unitRectangleExtension_apply (f : C(↥(Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1), ℝ))
+    (z : ℝ × ℝ) (hz : z ∈ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) :
+    unitRectangleExtension f z = f ⟨z,hz⟩ := by
+  change f (rectangleClamp z) = f ⟨z,hz⟩
+  rw [show rectangleClamp z = ⟨z,hz⟩ from Subtype.ext (rectangleClamp_val z hz)]
+
 /-- Jointly continuous real fields on the unit rectangle extend by
 clamping to a family of bounded continuous coefficients. The family is
 continuous in the supremum norm. -/

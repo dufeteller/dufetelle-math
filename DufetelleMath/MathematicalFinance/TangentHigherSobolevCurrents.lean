@@ -280,5 +280,40 @@ theorem exists_continuous_tangentHigherParabolicFamily {P : Type*} [TopologicalS
   rw [Analysis.compactTimeOperatorPath_apply, Analysis.clampTimeInterval_apply_of_mem hT ht]
   exact hF (p, ⟨t,ht⟩) u
 
+set_option synthInstance.maxHeartbeats 150000 in
+set_option maxHeartbeats 2400000 in
+/-- Multipliers identifying the six smooth coefficients give the
+physical negative divergence on the entire smooth spatial core. -/
+theorem tangentHigherSpatialOperatorFromMultipliers_physical_on_smooth (s : ℕ)
+    (d : TorusLSVData) (hx : d.Lx = 1) (hy : d.Ly = 1)
+    (M : Fin 6 → H (s + 2) →L[ℝ] H (s + 2))
+    (hM : ∀ i u, M i (smoothPeriodicHigherSobolevLinearMap 1 1 (s + 2) u) =
+      let g := tangentHigherSmoothCoefficients d hx hy i
+      smoothPeriodicHigherSobolevLinearMap 1 1 (s + 2)
+        ⟨fun z => g.val z * u.val z, g.prop.1.mul u.prop.1, g.prop.2.mul u.prop.2⟩)
+    (u : Smooth) :
+    ∃ v : Smooth,
+      v.val = (fun z => -(partialX (tangentPriceCurrent d u.val) z +
+        partialY (tangentFactorCurrent d u.val) z)) ∧
+      tangentHigherSpatialOperatorFromMultipliers s M (smoothPeriodicHigherSobolevLinearMap 1 1 (s + 2) u) =
+        smoothPeriodicHigherSobolevLinearMap 1 1 s v := by
+  let c := tangentHigherSmoothCoefficients d hx hy
+  let X := priceField c u
+  let Y := factorField c u
+  let v := -(dxField X + dyField Y)
+  have eq := tangentHigherCurrentsFromMultipliers_on_smooth s M c hM u
+  refine ⟨v, ?_, ?_⟩
+  · change (fun z => -(partialX X.val z + partialY Y.val z)) = _
+    rw [show X.val = _ from priceField_physical d hx hy u,
+      show Y.val = _ from factorField_physical d hx hy u]
+  · let j := smoothPeriodicHigherSobolevLinearMap 1 1 (s + 1)
+    let j₀ := smoothPeriodicHigherSobolevLinearMap 1 1 s
+    let F := tangentHigherCurrentsFromMultipliers s M (smoothPeriodicHigherSobolevLinearMap 1 1 (s + 2) u)
+    change -(periodicSobolevHnDx 1 1 s F.1 + periodicSobolevHnDy 1 1 s F.2) = j₀ v
+    rw [show F = (j X,j Y) from eq, periodicSobolevHnDx_on_smooth, periodicSobolevHnDy_on_smooth]
+    rw [map_neg, map_add]
+    rfl
+
+
 end
 end DufetelleMath.MathematicalFinance

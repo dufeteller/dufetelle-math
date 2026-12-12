@@ -764,7 +764,13 @@ mixtes faibles commutent sur le graphe spatial d’ordre un. La différence
 entre l’opérateur faible appliqué après dérivation et la dérivée faible
 de l’opérateur fort se factorise ainsi par la restriction à `H¹`, avec
 le signe opposé à celui du commutateur fort. Ces restes varient
-continûment avec les multiplicateurs et leurs dérivées.
+continûment avec les multiplicateurs et leurs dérivées. Les
+[commutateurs des coefficients physiques](../DufetelleMath/MathematicalFinance/TangentHigherPhysicalCommutators.lean)
+satisfont par conséquent des bornes communes sur le cylindre compact.
+Pour le dual d’énergie, deux ordres de jets des champs primitifs
+suffisent et le reste est contrôlé par la norme `H¹` de la valeur.
+Pour une source forte dans `H^s`, les jets jusqu’à l’ordre `s+3`
+donnent une borne en norme `H^(s+2)` de la valeur.
 L’[opérateur tangent fort](../DufetelleMath/MathematicalFinance/TangentHigherSobolevCurrents.lean)
 combine ces deux constructions pour réaliser la divergence négative des
 courants physiques de `H^(s+2)` vers `H^s`. Son action sur un champ lisse
@@ -801,9 +807,10 @@ donne une borne explicite pour tout le graphe à partir de l’estimation
 inférieure, des normes des applications sur les sources et des
 constantes des commutateurs spatiaux. À l’ordre zéro du graphe fort,
 Lean déduit déjà la borne du champ et de sa dérivée temporelle sous
-les deux bornes de commutateur de `H¹` vers `H⁻¹`. La vérification
-de ces bornes pour l’opérateur physique complet, l’estimation uniforme et la surjectivité
-aux ordres supérieurs restent à établir le long du chemin.
+les deux bornes de commutateur de `H¹` vers `H⁻¹`, établies pour
+l’opérateur physique complet. Le raccord des estimations uniformes
+et la surjectivité aux ordres supérieurs restent à établir le long du
+chemin.
 
 ### Dépendance des constantes de continuation
 

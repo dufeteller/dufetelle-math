@@ -208,6 +208,19 @@ theorem sqrt (hF : HigherSpatialJetContinuity s F) (hp : ∀ p z, 0 < F p z) :
     fun _ hx => (Real.contDiffAt_sqrt (ne_of_gt hx)).contDiffWithinAt
   exact comp_scalar isOpen_Ioi hs hF hp
 
+
+/-- A price derivative has jointly continuous jets one order lower. -/
+theorem derivative_x (hF : HigherSpatialJetContinuity (s + 1) F) :
+    HigherSpatialJetContinuity s (fun p => LSV.partialX (F p)) :=
+  ⟨fun p => smooth_partialX _ (hF.smooth p), fun m n hm => by
+    simpa only [price_shift m n (hF.smooth _)] using hF.continuous_mixed (m + 1) n (by omega)⟩
+
+/-- A factor derivative has jointly continuous jets one order lower. -/
+theorem derivative_y (hF : HigherSpatialJetContinuity (s + 1) F) :
+    HigherSpatialJetContinuity s (fun p => LSV.partialY (F p)) :=
+  ⟨fun p => smooth_partialY _ (hF.smooth p), fun m n hm => by
+    simpa only [factor_shift] using hF.continuous_mixed m (n + 1) (by omega)⟩
+
 end HigherSpatialJetContinuity
 
 /-- Fibre integration preserves joint continuity of all the spatial jets
