@@ -952,9 +952,15 @@ donne les coefficients carrés `Cₜ = P S` pour la trace et
 `Cᵤ = T P S + L(1+T P S)/g₀` pour la valeur spatiale intégrée.
 Sur le graphe fort, sous les deux majorations correspondantes,
 `K_L` donne la constante `1 + (1+K_L) √Cᵤ + √Cₜ` pour la somme
-de la valeur, de la trace et de la dérivée temporelle. Le prolongement
-des majorations quantitatives au graphe et l’assemblage avec la partie
-marginale restent à formaliser.
+de la valeur, de la trace et de la dérivée temporelle. Sur le
+[graphe Sobolev fermé](../DufetelleMath/MathematicalFinance/TangentAppendixClosedEnergy.lean),
+les normes quadratiques sont continues et coïncident avec les normes
+lisses. L’énergie multiplie chaque coordonnée de dérivée par le poids
+physique, ce qui prolonge exactement l’énergie lisse et la comparaison
+`A² ≤ P E`. L’approximation par les jets lisses de marginale nulle
+passe par la projection complémentaire à tout ordre. Le prolongement
+du bilan différentiel quantitatif au graphe parabolique et l’assemblage
+avec la partie marginale restent à formaliser.
 
 Pour la référence homogène, l’[identité d’énergie par mode](../Foundations/Analysis/ForcedFourierModalEstimates.lean)
 est valable pour les sources de carré intégrable. La partie imaginaire

@@ -1415,6 +1415,29 @@
           "dfm.pde.periodic-lsv-time-derivative-bound"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-appendix-closed-physical-energy",
+        "title": "Physical Appendix A weighted energy on the closed periodic Sobolev graph",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.tangentAppendixClosedStateNorm_sq_le_physicalEnergy",
+        "import_module": "DufetelleMath.MathematicalFinance.TangentAppendixClosedEnergy",
+        "keywords": [
+          "weighted energy",
+          "closed Sobolev graph",
+          "conditional density"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the unit-periodic Sobolev graph and a physical reference whose conditional density is bounded above by P on the closed cell.",
+        "conclusion": "The squared quadratic state norm is at most P times the closed weighted energy, which agrees with the physical smooth energy on the dense smooth core.",
+        "proof": "The weight acts as a bounded multiplier on each L2 coordinate. On the cell it equals the inverse conditional density, so the pointwise density comparison gives the quadratic estimate after integration and summation.",
+        "limits": "The result concerns the spatial energy and does not impose a time evolution.",
+        "related": [
+          "dfm.pde.periodic-lsv-appendix-graph-bounds",
+          "dfm.pde.periodic-lsv-appendix-weighted-energy-budget"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [

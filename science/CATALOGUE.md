@@ -492,6 +492,23 @@ after `import LSV.Periodic.Entropy.WeakStrongUniqueness`. [Lean source](../LSV/P
 
 [Related Lean applications](../AI/Domains/PDE.md)
 
+### Physical Appendix A weighted energy on the closed periodic Sobolev graph
+
+`dfm.pde.periodic-lsv-appendix-closed-physical-energy` · Level A · Certified
+
+**Hypotheses.** Use the unit-periodic Sobolev graph and a physical reference whose conditional density is bounded above by P on the closed cell.
+
+**Conclusion.** The squared quadratic state norm is at most P times the closed weighted energy, which agrees with the physical smooth energy on the dense smooth core.
+
+**Formal proof.** The weight acts as a bounded multiplier on each L2 coordinate. On the cell it equals the inverse conditional density, so the pointwise density comparison gives the quadratic estimate after integration and summation.
+
+**Scope.** The result concerns the spatial energy and does not impose a time evolution.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tangentAppendixClosedStateNorm_sq_le_physicalEnergy`
+after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixClosedEnergy.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Physical principal coercivity with the explicit Appendix A coefficient
 
 `dfm.pde.periodic-lsv-appendix-principal-coercivity` · Level A · Certified
