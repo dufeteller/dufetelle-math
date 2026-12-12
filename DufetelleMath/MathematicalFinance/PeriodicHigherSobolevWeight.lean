@@ -330,6 +330,30 @@ theorem periodicHigherSobolevWeight_dy_commutator
     (smooth_slice_derivative_y u.val u.prop.1 z.1 z.2)
   exact (smooth_slice_derivative_y _ (f.prop.1.mul u.prop.1) z.1 z.2).unique h |>.trans (add_comm _ _)
 
+/-- The higher multiplier commutes with removal of higher derivative
+coordinates whenever the coefficients represent the same smooth weight. -/
+theorem periodicHigherSobolevWeight_commutes_restrict {Lx Ly : ℝ} {r s : ℕ} (h : r ≤ s)
+    (g : smoothPeriodicFunctions Lx Ly)
+    (a : PeriodicDerivativeIndex s → Weight) (b : PeriodicDerivativeIndex r → Weight)
+    (ha : ∀ α, (a α : ℝ × ℝ → ℝ) =ᵐ[(cellMeasure Lx).prod (cellMeasure Ly)]
+      mixedPartial (α.val.1.val,α.val.2.val) g.val)
+    (hb : ∀ α, (b α : ℝ × ℝ → ℝ) =ᵐ[(cellMeasure Lx).prod (cellMeasure Ly)]
+      mixedPartial (α.val.1.val,α.val.2.val) g.val) :
+    (periodicSobolevHnRestrict Lx Ly h).comp (periodicHigherSobolevWeight a g ha) =
+      (periodicHigherSobolevWeight b g hb).comp (periodicSobolevHnRestrict Lx Ly h) := by
+  let R := periodicSobolevHnRestrict Lx Ly h
+  let M := periodicHigherSobolevWeight a g ha
+  let N := periodicHigherSobolevWeight b g hb
+  let F := R.comp M
+  let G := N.comp R
+  apply ContinuousLinearMap.ext
+  intro u
+  change F u = G u
+  refine (denseRange_smoothPeriodicHigherSobolevLinearMap Lx Ly s).induction_on u
+    (isClosed_eq F.continuous G.continuous) fun v => ?_
+  change R (M (smoothPeriodicHigherSobolevLinearMap Lx Ly s v)) =
+    N (R (smoothPeriodicHigherSobolevLinearMap Lx Ly s v))
+  simp only [M, N, R, periodicHigherSobolevWeight_on_smooth, periodicSobolevHnRestrict_on_smooth]
 
 end
 end DufetelleMath.MathematicalFinance

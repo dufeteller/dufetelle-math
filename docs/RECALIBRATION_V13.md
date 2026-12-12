@@ -722,13 +722,19 @@ multiplicateurs est bornée en norme d’opérateur par `2^s` fois la norme
 uniforme maximale des différences de leurs dérivées jusqu’à l’ordre `s`.
 Pour chacune des deux directions, le commutateur sur le graphe fermé
 est exactement la multiplication par la dérivée du coefficient,
-appliquée à la restriction de l’entrée à l’ordre inférieur.
+appliquée à la restriction de l’entrée à l’ordre inférieur. La multiplication
+commute avec la restriction quand les deux niveaux utilisent le même poids.
 La [projection de fibre sur `H^s`](../DufetelleMath/MathematicalFinance/PeriodicHigherFibreProjection.lean)
 est contractive. Elle commute avec la restriction et la dérivée de prix,
 et son image a une dérivée de facteur nulle. La moyenne de la dérivée
 de facteur est aussi nulle. La projection préserve le graphe
 parabolique à trace nulle. Les perturbations lisses de marginale nulle
-sont denses dans son noyau spatial. L’[opérateur tangent fort](../DufetelleMath/MathematicalFinance/TangentHigherSobolevCurrents.lean)
+sont denses dans son noyau spatial. Pour un opérateur de fibre composé
+d’une moyenne entre deux multiplicateurs, chaque commutateur est la somme
+des deux termes où la dérivée touche l’un des coefficients. Sa norme est
+bornée par la norme de l’entrée à l’ordre inférieur multipliée par la somme
+des produits des normes des multiplicateurs correspondants.
+L’[opérateur tangent fort](../DufetelleMath/MathematicalFinance/TangentHigherSobolevCurrents.lean)
 combine ces deux constructions pour réaliser la divergence négative des
 courants physiques de `H^(s+2)` vers `H^s`. Son action sur un champ lisse
 restitue tout le jet d’ordre `s` de la divergence. Lorsque les jets

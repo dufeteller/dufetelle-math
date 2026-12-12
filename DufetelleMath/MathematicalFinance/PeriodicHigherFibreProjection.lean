@@ -242,5 +242,95 @@ def periodicHigherEnergyFibreProjection (T : ℝ) (s : ℕ) :
     (periodicHigherFibreProjection (s + 2)) (periodicHigherFibreProjection s)
     (periodicHigherFibreProjection_commutes_restrict (Nat.le_add_right s 2))
 
+local notation "H" => periodicSobolevHn 1 1
+
+/-- The price commutator of the separated fibre operator differentiates its
+outer and inner multipliers once. The result acts on the lower-order input
+through restriction. The two product rules are the price multiplier identities. -/
+theorem periodicHigherSeparatedFibre_dx_commutator (s : ℕ)
+    (A B : H (s + 1) →L[ℝ] H (s + 1)) (a b aₓ bₓ : H s →L[ℝ] H s)
+    (ha : (periodicSobolevHnDx 1 1 s).comp A = a.comp (periodicSobolevHnDx 1 1 s) +
+      aₓ.comp (periodicSobolevHnRestrict 1 1 (Nat.le_succ s)))
+    (hb : (periodicSobolevHnDx 1 1 s).comp B = b.comp (periodicSobolevHnDx 1 1 s) +
+      bₓ.comp (periodicSobolevHnRestrict 1 1 (Nat.le_succ s)))
+    (hr : (periodicSobolevHnRestrict 1 1 (Nat.le_succ s)).comp B =
+      b.comp (periodicSobolevHnRestrict 1 1 (Nat.le_succ s))) :
+    (periodicSobolevHnDx 1 1 s).comp (A.comp ((periodicHigherFibreProjection (s + 1)).comp B)) -
+      (a.comp ((periodicHigherFibreProjection s).comp b)).comp (periodicSobolevHnDx 1 1 s) =
+    (aₓ.comp ((periodicHigherFibreProjection s).comp b) +
+      a.comp ((periodicHigherFibreProjection s).comp bₓ)).comp
+        (periodicSobolevHnRestrict 1 1 (Nat.le_succ s)) := by
+  let D := periodicSobolevHnDx 1 1 s
+  let R := periodicSobolevHnRestrict 1 1 (Nat.le_succ s)
+  let P := periodicHigherFibreProjection (s + 1)
+  let Q := periodicHigherFibreProjection s
+  apply ContinuousLinearMap.ext
+  intro u
+  have ha' (v : H (s + 1)) : D (A v) = a (D v) + aₓ (R v) := DFunLike.congr_fun ha v
+  have hb' : D (B u) = b (D u) + bₓ (R u) := DFunLike.congr_fun hb u
+  have hD : D (P (B u)) = Q (D (B u)) :=
+    DFunLike.congr_fun (periodicHigherFibreProjection_commutes_dx s) (B u)
+  have hR : R (P (B u)) = Q (R (B u)) :=
+    DFunLike.congr_fun (periodicHigherFibreProjection_commutes_restrict (Nat.le_succ s)) (B u)
+  have hr' : R (B u) = b (R u) := DFunLike.congr_fun hr u
+  change D (A (P (B u))) - a (Q (b (D u))) = aₓ (Q (b (R u))) + a (Q (bₓ (R u)))
+  rw [ha', hD, hR, hb', hr', map_add, map_add]
+  abel
+
+/-- The factor commutator differentiates the two multipliers with a plus
+sign. The right differentiation transfers to the inner coefficient because
+the factor derivative has zero periodic average. -/
+theorem periodicHigherSeparatedFibre_dy_commutator (s : ℕ)
+    (A B : H (s + 1) →L[ℝ] H (s + 1)) (a b aᵧ bᵧ : H s →L[ℝ] H s)
+    (ha : (periodicSobolevHnDy 1 1 s).comp A = a.comp (periodicSobolevHnDy 1 1 s) +
+      aᵧ.comp (periodicSobolevHnRestrict 1 1 (Nat.le_succ s)))
+    (hb : (periodicSobolevHnDy 1 1 s).comp B = b.comp (periodicSobolevHnDy 1 1 s) +
+      bᵧ.comp (periodicSobolevHnRestrict 1 1 (Nat.le_succ s)))
+    (hr : (periodicSobolevHnRestrict 1 1 (Nat.le_succ s)).comp B =
+      b.comp (periodicSobolevHnRestrict 1 1 (Nat.le_succ s))) :
+    (periodicSobolevHnDy 1 1 s).comp (A.comp ((periodicHigherFibreProjection (s + 1)).comp B)) -
+      (a.comp ((periodicHigherFibreProjection s).comp b)).comp (periodicSobolevHnDy 1 1 s) =
+    (aᵧ.comp ((periodicHigherFibreProjection s).comp b) +
+      a.comp ((periodicHigherFibreProjection s).comp bᵧ)).comp
+        (periodicSobolevHnRestrict 1 1 (Nat.le_succ s)) := by
+  let D := periodicSobolevHnDy 1 1 s
+  let R := periodicSobolevHnRestrict 1 1 (Nat.le_succ s)
+  let P := periodicHigherFibreProjection (s + 1)
+  let Q := periodicHigherFibreProjection s
+  apply ContinuousLinearMap.ext
+  intro u
+  have ha' (v : H (s + 1)) : D (A v) = a (D v) + aᵧ (R v) := DFunLike.congr_fun ha v
+  have hb' : D (B u) = b (D u) + bᵧ (R u) := DFunLike.congr_fun hb u
+  have hD : D (P (B u)) = 0 :=
+    DFunLike.congr_fun (periodicHigherFibreProjection_dy_eq_zero s) (B u)
+  have hQ : Q (D (B u)) = 0 :=
+    DFunLike.congr_fun (periodicHigherFibreProjection_comp_dy_eq_zero s) (B u)
+  have hR : R (P (B u)) = Q (R (B u)) :=
+    DFunLike.congr_fun (periodicHigherFibreProjection_commutes_restrict (Nat.le_succ s)) (B u)
+  have hr' : R (B u) = b (R u) := DFunLike.congr_fun hr u
+  have right : Q (b (D u)) = -Q (bᵧ (R u)) := by
+    rw [hb', map_add] at hQ
+    exact (eq_neg_iff_add_eq_zero).mpr hQ
+  change D (A (P (B u))) - a (Q (b (D u))) = aᵧ (Q (b (R u))) + a (Q (bᵧ (R u)))
+  rw [ha', hD, hR, hr', right, map_neg, map_zero, zero_add, sub_neg_eq_add]
+
+/-- Both separated-fibre commutators are bounded in terms of the lower
+Sobolev norm. The intermediate averaging operator is a contraction. -/
+theorem norm_periodicHigherSeparatedFibreRemainder_apply_le (s : ℕ)
+    (a b da db : H s →L[ℝ] H s) (u : H (s + 1)) :
+    let R := periodicSobolevHnRestrict 1 1 (Nat.le_succ s)
+    let Q := periodicHigherFibreProjection s
+    ‖da (Q (b (R u))) + a (Q (db (R u)))‖ ≤ (‖da‖ * ‖b‖ + ‖a‖ * ‖db‖) * ‖R u‖ := by
+  intro R Q
+  have hQ (v : H s) : ‖Q v‖ ≤ ‖v‖ :=
+    (Q.le_opNorm _).trans (mul_le_of_le_one_left (norm_nonneg _)
+      (norm_periodicHigherFibreProjection_le_one s))
+  have pairBound (c d : H s →L[ℝ] H s) : ‖c (Q (d (R u)))‖ ≤ (‖c‖ * ‖d‖) * ‖R u‖ := by
+    rw [mul_assoc]
+    exact (c.le_opNorm _).trans (mul_le_mul_of_nonneg_left
+      ((hQ _).trans (d.le_opNorm _)) (norm_nonneg _))
+  rw [add_mul]
+  exact (norm_add_le _ _).trans (add_le_add (pairBound da b) (pairBound a db))
+
 end
 end DufetelleMath.MathematicalFinance
