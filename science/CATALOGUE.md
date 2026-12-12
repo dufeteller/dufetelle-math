@@ -730,6 +730,23 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedEnergy`. [L
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Physical diagonal coefficient and positive root from normalized price factors
+
+`dfm.pde.periodic-lsv-physical-price-coefficients` · Level A · Certified
+
+**Hypotheses.** Use the unit-periodic real time algebra. Supply invertible reference variances, price marginal and factor moment, a reference square root, and the half-ball bounds for the relative increments. Assume the root is nonnegative at the evaluation point.
+
+**Conclusion.** At the evaluation point the normalized coefficients equal the perturbed physical quotient with actual fibre integrals and its positive real square root.
+
+**Formal proof.** The lifted fibre projection agrees with integration on the dense smooth core and extends by continuity. The relative denominator is a unit by the half-ball bound. Its algebraic transport gives the quotient, and the binomial identities give the square and its pointwise sign.
+
+**Scope.** The result treats the real time algebra on the unit torus.
+
+Lean declaration `DufetelleMath.MathematicalFinance.eval_periodicNormalizedPriceCoefficients_physical`
+after `import DufetelleMath.MathematicalFinance.PeriodicPhysicalNonlinearSource`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicPhysicalNonlinearSource.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Physical principal coercivity with the explicit Appendix A coefficient
 
 `dfm.pde.periodic-lsv-appendix-principal-coercivity` · Level A · Certified
@@ -848,6 +865,23 @@ Lean declaration `DufetelleMath.MathematicalFinance.classical_relative_entropy_u
 after `import LSV.Periodic.Entropy.ClassicalUniqueness`. [Lean source](../LSV/Periodic/Entropy/ClassicalUniqueness.lean)
 
 [Related Lean applications](../AI/Domains/PDE.md)
+
+### Source bound on the real physical-data radius
+
+`dfm.pde.periodic-lsv-physical-data-radius-source-bound` · Level A · Certified
+
+**Hypotheses.** Use the renormalized real time algebra, the reference inverse fields and the finite-radius inequalities of Section 5.
+
+**Conclusion.** The physical-data parametrization of the four-term source satisfies the reference bound M_N throughout the real radius.
+
+**Formal proof.** Use contraction of the fibre projection for the price marginal and expand the perturbation of the projected product for the factor moment. The resulting four half-ball bounds feed the normalized source estimate.
+
+**Scope.** The complex time algebra and the derivative estimates require further results.
+
+Lean declaration `DufetelleMath.MathematicalFinance.norm_periodicPhysicalNonlinearSource_le_reference`
+after `import DufetelleMath.MathematicalFinance.PeriodicPhysicalNonlinearSource`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicPhysicalNonlinearSource.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
 
 ### Supremum-norm time derivative of the physical inverse-density weight
 

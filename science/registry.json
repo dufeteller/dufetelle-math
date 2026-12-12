@@ -1887,6 +1887,52 @@
           "dfm.pde.periodic-lsv-time-algebra-fractional-powers"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-physical-price-coefficients",
+        "title": "Physical diagonal coefficient and positive root from normalized price factors",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.eval_periodicNormalizedPriceCoefficients_physical",
+        "import_module": "DufetelleMath.MathematicalFinance.PeriodicPhysicalNonlinearSource",
+        "keywords": [
+          "physical quotient",
+          "fibre integral",
+          "positive square root"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the unit-periodic real time algebra. Supply invertible reference variances, price marginal and factor moment, a reference square root, and the half-ball bounds for the relative increments. Assume the root is nonnegative at the evaluation point.",
+        "conclusion": "At the evaluation point the normalized coefficients equal the perturbed physical quotient with actual fibre integrals and its positive real square root.",
+        "proof": "The lifted fibre projection agrees with integration on the dense smooth core and extends by continuity. The relative denominator is a unit by the half-ball bound. Its algebraic transport gives the quotient, and the binomial identities give the square and its pointwise sign.",
+        "limits": "The result treats the real time algebra on the unit torus.",
+        "related": [
+          "dfm.pde.periodic-lsv-time-algebra-pointwise-fractional-powers",
+          "dfm.pde.periodic-lsv-time-algebra-fibre-projection"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-physical-data-radius-source-bound",
+        "title": "Source bound on the real physical-data radius",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.norm_periodicPhysicalNonlinearSource_le_reference",
+        "import_module": "DufetelleMath.MathematicalFinance.PeriodicPhysicalNonlinearSource",
+        "keywords": [
+          "physical perturbations",
+          "data radius",
+          "nonlinear source estimate"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the renormalized real time algebra, the reference inverse fields and the finite-radius inequalities of Section 5.",
+        "conclusion": "The physical-data parametrization of the four-term source satisfies the reference bound M_N throughout the real radius.",
+        "proof": "Use contraction of the fibre projection for the price marginal and expand the perturbation of the projected product for the factor moment. The resulting four half-ball bounds feed the normalized source estimate.",
+        "limits": "The complex time algebra and the derivative estimates require further results.",
+        "related": [
+          "dfm.pde.periodic-lsv-normalized-nonlinear-source-bound",
+          "dfm.pde.periodic-lsv-physical-price-coefficients"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [

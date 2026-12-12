@@ -1129,9 +1129,17 @@ assemble les quatre termes de l’équation (1). Sous les conditions de
 demi-boule pour les quatre perturbations relatives, le produit des
 facteurs de prix est borné par `(‖1‖ + 2)^4`. La majoration `M_N`
 en normes de référence en découle pour des perturbations de norme au
-plus un et les opérateurs spatiaux contractants. Le raccord des
-conditions relatives aux données physiques, le graphe temporel complexe
-et les bornes des dérivées de la carte LSV restent à établir.
+plus un et les opérateurs spatiaux contractants. Le
+[raccord au rayon des données](../DufetelleMath/MathematicalFinance/PeriodicPhysicalNonlinearSource.lean)
+contrôle les quatre variations relatives. Il utilise la contraction
+de la projection de fibre pour `q'−q` et le développement du produit
+pour `A'−A`. L’évaluation de la projection est l’intégrale du champ
+continu en facteur à chaque temps. Si les quatre champs de référence
+sont inversibles et que la racine de référence représente la branche
+positive, les deux coefficients normalisés retrouvent le quotient
+physique `a'v'q'/A'` et sa racine carrée positive. La majoration
+`M_N` s’applique ainsi aux données du rayon réel. Le graphe temporel
+complexe et les bornes des dérivées de la carte LSV restent à établir.
 
 ## Transposition du payoff terminal au §6
 
