@@ -22,6 +22,23 @@ index also covers structural and technical declarations.
 
 ## Analysis
 
+### Analytic binomial series in real or complex Banach algebras
+
+`dfm.analysis.banach-binomial-analytic-unit-ball` · Level B · Certified
+
+**Hypotheses.** Use a complete normed algebra over the real or complex field and a real exponent with absolute value at most one.
+
+**Conclusion.** The binomial multilinear series represents its sum analytically throughout the open unit ball.
+
+**Formal proof.** The binomial recurrence bounds every coefficient by one. The multilinear coefficient norms at positive degrees satisfy the same bound, giving radius at least one.
+
+**Scope.** The claim concerns the series based at the unit of the algebra.
+
+Lean declaration `DufetelleMath.Analysis.binomialSeries_hasFPowerSeriesOnBall_of_abs_le_one`
+after `import Foundations.Analysis.BanachBinomial`. [Lean source](../Foundations/Analysis/BanachBinomial.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Explicit dissipative bounds for an energy given by a time primitive
 
 `dfm.analysis.dissipative-energy-integral-budget` · Level B · Certified
@@ -574,6 +591,23 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedFluxTest`. 
 
 Lean declaration `DufetelleMath.MathematicalFinance.abs_tangentAppendixTestFluxErrorSum_le`
 after `import DufetelleMath.MathematicalFinance.TangentAppendixCurrentBudget`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixCurrentBudget.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Fractional powers in the periodic real Sobolev time algebra
+
+`dfm.pde.periodic-lsv-time-algebra-fractional-powers` · Level A · Certified
+
+**Hypotheses.** Use the renormalized real periodic Sobolev time algebra at order s at least four.
+
+**Conclusion.** The square-root and inverse-square-root factors have the exact binomial expansions on the open unit ball.
+
+**Formal proof.** Instantiate the general Banach-algebra series. Addition of the exponents gives the multiplicative identities, and comparison of the nonconstant terms with the geometric series bounds the two factors on the half ball.
+
+**Scope.** The construction is for the normalized perturbation of the unit and the real time algebra.
+
+Lean declaration `DufetelleMath.MathematicalFinance.PeriodicSobolevTimeAlgebra.fractionalPowers_hasFPowerSeriesOnBall`
+after `import DufetelleMath.MathematicalFinance.PeriodicSobolevTimeFractionalPowers`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicSobolevTimeFractionalPowers.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

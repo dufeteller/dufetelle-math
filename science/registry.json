@@ -1755,6 +1755,48 @@
           "dfm.pde.periodic-lsv-appendix-inverse-marginal-reconstruction"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.analysis.banach-binomial-analytic-unit-ball",
+        "title": "Analytic binomial series in real or complex Banach algebras",
+        "domain": "analysis",
+        "tier": "B",
+        "name": "DufetelleMath.Analysis.binomialSeries_hasFPowerSeriesOnBall_of_abs_le_one",
+        "import_module": "Foundations.Analysis.BanachBinomial",
+        "keywords": [
+          "Banach algebra",
+          "analytic power series",
+          "fractional power"
+        ],
+        "status": "certified",
+        "hypotheses": "Use a complete normed algebra over the real or complex field and a real exponent with absolute value at most one.",
+        "conclusion": "The binomial multilinear series represents its sum analytically throughout the open unit ball.",
+        "proof": "The binomial recurrence bounds every coefficient by one. The multilinear coefficient norms at positive degrees satisfy the same bound, giving radius at least one.",
+        "limits": "The claim concerns the series based at the unit of the algebra.",
+        "related": [],
+        "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-time-algebra-fractional-powers",
+        "title": "Fractional powers in the periodic real Sobolev time algebra",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.PeriodicSobolevTimeAlgebra.fractionalPowers_hasFPowerSeriesOnBall",
+        "import_module": "DufetelleMath.MathematicalFinance.PeriodicSobolevTimeFractionalPowers",
+        "keywords": [
+          "square root",
+          "inverse square root",
+          "periodic time algebra"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the renormalized real periodic Sobolev time algebra at order s at least four.",
+        "conclusion": "The square-root and inverse-square-root factors have the exact binomial expansions on the open unit ball.",
+        "proof": "Instantiate the general Banach-algebra series. Addition of the exponents gives the multiplicative identities, and comparison of the nonconstant terms with the geometric series bounds the two factors on the half ball.",
+        "limits": "The construction is for the normalized perturbation of the unit and the real time algebra.",
+        "related": [
+          "dfm.analysis.banach-binomial-analytic-unit-ball"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [

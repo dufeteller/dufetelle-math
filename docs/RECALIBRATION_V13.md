@@ -1108,8 +1108,16 @@ est au plus `4 · 2^(s+2)` fois le produit des normes sommes. Le même
 facteur donne la [norme sous-multiplicative de l’algèbre réelle](../DufetelleMath/MathematicalFinance/PeriodicSobolevTimeAlgebra.lean).
 L’algèbre est unitaire et complète. Pour `‖x‖ < 1`, la série géométrique
 alternée représente l’inverse de `1 + x`. Pour `‖x‖ ≤ 1/2`, cet inverse
-a une norme au plus `‖1‖ + 2`. La construction complexe, les puissances
-fractionnaires et les bornes des dérivées de la carte LSV restent à établir.
+a une norme au plus `‖1‖ + 2`. Les
+[séries binomiales en algèbre de Banach](../Foundations/Analysis/BanachBinomial.lean)
+sont analytiques sur la boule unité pour les exposants réels de valeur
+absolue au plus un, sur les corps réel et complexe. L’identité de
+Vandermonde donne le produit des séries. Pour les exposants `1/2`
+et `−1/2`, elle identifie une racine dont le carré vaut `1+x` et
+son inverse. Les [deux facteurs dans l’algèbre temporelle réelle](../DufetelleMath/MathematicalFinance/PeriodicSobolevTimeFractionalPowers.lean)
+ont chacun une norme au plus `‖1‖ + 2` pour `‖x‖ ≤ 1/2`. La
+construction du graphe temporel complexe, la carte LSV complète et
+les bornes de ses dérivées restent à établir.
 
 ## Transposition du payoff terminal au §6
 
