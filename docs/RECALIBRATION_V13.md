@@ -907,8 +907,16 @@ norme de la source est fini par Parseval et il est majoré par
 maximale. Après extraction des racines et prise du supremum de la trace,
 la constante de la norme somme vaut
 `KZ · (C + √C) + √(1 + ω₀⁻²)` avec `C = max(T, 2 + 2/ω₀²)`.
-La conversion de cette borne vers la norme maximale utilisée par les
-interfaces de l’inverse demeure ouverte.
+La [conversion vers les normes de graphe](../DufetelleMath/MathematicalFinance/PeriodicHomogeneousGraphBound.lean)
+majore chaque dérivée par la norme de Fourier. En norme de Bochner,
+le carré de la norme maximale est majoré par la somme des carrés des
+coordonnées. Le nombre de dérivées d’ordre au plus `j` est au plus
+`(j+1)²`. Le facteur global de conversion est donc
+`(s+3) · √(3^(s+1))`. En multipliant la constante de Fourier par ce
+facteur, on obtient une borne pour la somme physique avec trace. Pour
+`KZ = 1`, elle majore la norme d’opérateur de l’inverse sur le graphe
+parabolique public. La surjectivité vient de la résolution de Fourier,
+et le même majorant donne l’injectivité.
 
 ### Représentant continu et produit spatial du §5
 

@@ -305,6 +305,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicHomogeneousInverseBound`
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Explicit operator-norm bound for the homogeneous periodic graph inverse
+
+`dfm.pde.periodic-homogeneous-inverse-graph-bound` · Level A · Certified
+
+**Hypotheses.** Use the unit-periodic homogeneous LSV reference on a nonnegative time interval and any integer Sobolev order.
+
+**Conclusion.** The higher periodic parabolic operator is invertible. Its inverse operator norm is bounded by the Fourier Sobolev estimate with KZ equal to one, multiplied by (s+3) times the square root of 3 to the power s+1.
+
+**Formal proof.** Each derivative coordinate is controlled by the weighted Fourier sum. Integration of the squared maximum derivative norm costs at most the number of coordinates, bounded by the square of the order plus one. The bound includes the continuous intermediate trace, gives injectivity, and combines with the known Fourier surjectivity.
+
+**Scope.** The bound concerns the homogeneous unit torus and uses conservative norm comparison constants.
+
+Lean declaration `DufetelleMath.MathematicalFinance.periodicHigherHomogeneousDiffusion_inverse_opNorm_bound`
+after `import DufetelleMath.MathematicalFinance.PeriodicHomogeneousGraphBound`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicHomogeneousGraphBound.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Nonlinear uniqueness for regular periodic calibrated densities
 
 `dfm.pde.regular-common-marginal-uniqueness` · Level A · Certified
