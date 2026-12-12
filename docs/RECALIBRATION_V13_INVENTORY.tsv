@@ -18,7 +18,7 @@ section	type	référence	label	page	titre	dépendances explicites	statut	déclar
 5	identité ou inégalité numérotée	4	eq:radii	9	—	th:inverse	Rayons et inégalités de contraction vérifiés sous les bornes abstraites de la carte.	DufetelleMath.Analysis.preconditioned_radii_bounds; DufetelleMath.Analysis.exists_zero_of_preconditioned_radii
 5	identité ou inégalité numérotée	5	eq:constants	9	—	—	Non commencé	—
 6	section	6	sec:adj	9	Tangentes, adjoint continu et risque d'un portefeuille	—	Recensement des résultats	—
-6	théorème	6.1	th:adj	10	Représentation duale et densité de risque	—	Non commencé	—
+6	théorème	6.1	th:adj	10	Représentation duale et densité de risque	—	Transposition abstraite unique du payoff terminal, linéarité en portefeuille, norme d’opérateur et identité de perturbation du générateur prouvées. Le raccord de la carte analytique, le gain de régularité adjoint et la densité de risque restent ouverts.	DufetelleMath.Analysis.terminalTraceTransposition; terminalTraceTransposition_spec; terminalTraceTransposition_perturbation
 6	corollaire	6.2	—	—	Paiements à plusieurs dates sur le tore	—	Non commencé	—
 6	identité ou inégalité numérotée	6	eq:tangent	10	—	—	Non commencé	—
 6	identité ou inégalité numérotée	7	eq:gradient	10	—	—	Non commencé	—

@@ -921,6 +921,17 @@ majoration donne le facteur de renormalisation de la norme de produit.
 La construction de la carte LSV analytique et les bornes de ses dérivées
 restent à raccorder.
 
+## Transposition du payoff terminal au §6
+
+La [transposition de la trace terminale](../Foundations/Analysis/TerminalTraceTransposition.lean)
+associe au payoff `Φ` l’adjoint `Φ ∘ tr ∘ L⁻¹`. Cet adjoint est unique
+sur l’espace des sources, dépend linéairement de `Φ` et sa norme est
+majorée par `‖Φ‖ ‖tr‖ ‖L⁻¹‖`. Quand le générateur passe de `L` à `K`
+et le payoff de `Φ` à `Ψ`, la variation appliquée à `Lz` vaut
+`(Ψ − Φ)(tr z) − λ_K((K − L)z)`. Le signe suit de `Lz = Kz − (K − L)z`
+et correspond à l’identité affichée dans le manuscrit. La régularité de
+l’adjoint et la densité de risque de l’équation (7) restent à établir.
+
 ## Chemin des sections 53 à 58
 
 | Référence | Dépendances à formaliser ou à raccorder | Difficulté et réemploi |
