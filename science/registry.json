@@ -1506,6 +1506,28 @@
           "dfm.pde.periodic-lsv-appendix-closed-principal-coercivity"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-appendix-closed-energy-increment",
+        "title": "Polarized weighted energy increments of closed periodic Sobolev jets",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.tangentAppendixClosedEnergy_sub_eq_increment",
+        "import_module": "DufetelleMath.MathematicalFinance.TangentAppendixClosedIncrements",
+        "keywords": [
+          "Sobolev energy increment",
+          "weak source test",
+          "symmetric weight"
+        ],
+        "status": "certified",
+        "hypotheses": "Take two states at the same order of the closed unit-periodic Sobolev graph and two bounded continuous real weights.",
+        "conclusion": "The energy difference is the previous-weight pairing of the sum and difference of the states plus the new state's quadratic form for the weight difference.",
+        "proof": "The bounded multiplier is symmetric in the real L2 pairing. Expand each derivative coordinate and cancel the two cross terms.",
+        "limits": "The companion source identity represents this pairing on strong state increments. A separate time limit is required to identify the derivative for an arbitrary closed parabolic graph trajectory.",
+        "related": [
+          "dfm.pde.periodic-lsv-appendix-closed-energy-rate"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [

@@ -973,9 +973,15 @@ apparie directement les dérivées d’ordre au plus `s`. À l’ordre
 jointe en l’état et la source conserve la borne
 `2 cₖ W ‖f‖ₕˢ (A+D)`. Le [budget d’énergie spatial fermé](../DufetelleMath/MathematicalFinance/TangentAppendixClosedEnergyRate.lean)
 assemble cette borne, les deux courants et la contribution de
-la dérivée du poids avec les mêmes `g₀` et `K`. Identifier cette
-expression à la dérivée d’énergie du chemin parabolique fermé et
-assembler les estimations de la partie marginale restent à formaliser.
+la dérivée du poids avec les mêmes `g₀` et `K`. L’[identité d’incrément fermée](../DufetelleMath/MathematicalFinance/TangentAppendixClosedIncrements.lean)
+décompose la variation d’énergie en une paire pondérée de jets et la
+variation du poids. Le test faible de la source reproduit cette paire
+quand la source est la restriction d’un jet fort. Appliqué à
+l’opérateur spatial physique, il reproduit le test des deux courants.
+Le taux spatial peut donc être écrit avec le résidu `f − A u`, la
+dérivée faible en temps selon l’équation du graphe. Le passage à la
+limite des incréments sur le chemin parabolique et l’assemblage avec
+la partie marginale restent à formaliser.
 
 Pour la référence homogène, l’[identité d’énergie par mode](../Foundations/Analysis/ForcedFourierModalEstimates.lean)
 est valable pour les sources de carré intégrable. La partie imaginaire

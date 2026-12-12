@@ -577,6 +577,23 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixPrincipal`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Polarized weighted energy increments of closed periodic Sobolev jets
+
+`dfm.pde.periodic-lsv-appendix-closed-energy-increment` · Level A · Certified
+
+**Hypotheses.** Take two states at the same order of the closed unit-periodic Sobolev graph and two bounded continuous real weights.
+
+**Conclusion.** The energy difference is the previous-weight pairing of the sum and difference of the states plus the new state's quadratic form for the weight difference.
+
+**Formal proof.** The bounded multiplier is symmetric in the real L2 pairing. Expand each derivative coordinate and cancel the two cross terms.
+
+**Scope.** The companion source identity represents this pairing on strong state increments. A separate time limit is required to identify the derivative for an arbitrary closed parabolic graph trajectory.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tangentAppendixClosedEnergy_sub_eq_increment`
+after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedIncrements`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixClosedIncrements.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Relative entropy uniqueness for positive classical periodic solutions
 
 `dfm.pde.periodic-classical-entropy-uniqueness` · Level A · Certified
