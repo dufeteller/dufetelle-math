@@ -1210,7 +1210,52 @@
         "dfm.pde.periodic-homogeneous-inverse-spectral-bound"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
-    }
+    },
+      {
+        "id": "dfm.pde.periodic-lsv-principal-flux-bound",
+        "title": "Explicit principal flux norm for periodic LSV",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.norm_periodicPhysicalPrincipalFlux_le",
+        "import_module": "DufetelleMath.MathematicalFinance.TangentPrincipalFluxBudget",
+        "keywords": [
+          "principal flux",
+          "fibre average",
+          "operator norm"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the physical LSV coefficient fields on the unit cell. The input is any square-integrable pair of spatial gradients.",
+        "conclusion": "The operator norm in the maximum pair norm is at most the uniform norm of am/2 times one plus the product of the uniform norms of pi and m, plus the uniform norms of C and eta squared over two.",
+        "proof": "The normalized fibre mean is contractive in L2. Each multiplication is bounded by the uniform norm of its coefficient. On smooth fields with zero price marginal the physical moment kernel gives the same principal flux.",
+        "limits": "The bound concerns the principal part of the current in the maximum pair norm on the unit cell.",
+        "related": [
+          "dfm.pde.periodic-lsv-tangent-inverse"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-time-derivative-bound",
+        "title": "Explicit temporal derivative bound for the higher periodic LSV graph",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.tangentHigherPhysical_timeDerivative_norm_le_of_jet_bounds",
+        "import_module": "DufetelleMath.MathematicalFinance.TangentHigherPhysicalBudgets",
+        "keywords": [
+          "time derivative",
+          "periodic Sobolev graph",
+          "coefficient jets"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the physical unit-periodic operator path with continuous primitive jets. Supply uniform bounds for the spatial derivatives through order s+2 of the six scalar coefficient fields.",
+        "conclusion": "The L2 in time norm of the time derivative in H^s is at most the source norm plus the explicit polynomial K_L in the coefficient bounds times the L2 in time norm of the value in H^(s+2).",
+        "proof": "Leibniz bounds each coefficient multiplier by 2^(s+2) times its jet bound. Estimate each current using fibre projection, then both divergence terms. Apply the induced operator path to the Bochner value and use the parabolic graph equation.",
+        "limits": "The bound uses the maximum derivative graph norms on the unit torus.",
+        "related": [
+          "dfm.pde.periodic-lsv-tangent-inverse",
+          "dfm.pde.periodic-lsv-principal-flux-bound"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
+      }
   ],
   "open_questions": [
     {

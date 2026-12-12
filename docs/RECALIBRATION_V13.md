@@ -882,7 +882,22 @@ l’[absorption et l’intégration](../Foundations/Analysis/DissipativeEnergyBu
 donnent les constantes du manuscrit `L = 4(K + K²/g₀ + 1)` et
 `S = L exp(L P₊ T)`. Sous `A² ≤ P₊ E` et à trace nulle, elles donnent
 `A(t)² ≤ P₊ S ∫ F²` à tout instant et
-`∫ D² ≤ L(1 + T P₊ S) ∫ F² / g₀`. La comparaison avec les coefficients physiques reste à formaliser.
+`∫ D² ≤ L(1 + T P₊ S) ∫ F² / g₀`.
+La [borne du courant principal](../DufetelleMath/MathematicalFinance/TangentPrincipalFluxBudget.lean)
+utilise les normes uniformes sur la cellule unité et donne
+`P₀ = ‖am/2‖∞ (1 + ‖π‖∞ ‖m‖∞) + ‖C‖∞ + ‖η²/2‖∞`.
+Le courant ainsi borné agit sur les couples de gradients de carré
+intégrable. Il coïncide avec le courant principal du générateur sur
+les champs lisses à marginale nulle.
+Si `Bᵢ` borne les dérivées spatiales jusqu’à l’ordre `s+2` du coefficient
+`i` de la liste `(am, p, (m−1)/q, C, η², b)`, posons
+`bᵢ = 2^(s+2) Bᵢ`. La [borne du générateur fort](../DufetelleMath/MathematicalFinance/TangentHigherPhysicalBudgets.lean)
+donne `K_L = b₀ (1 + b₁ b₂) + b₃ (1 + b₁ b₂/2) + b₄/2 + b₅`.
+Pour des bornes uniformes en temps, elle donne
+`‖uₜ‖_{L²(Hˢ)} ≤ ‖Lu‖_{L²(Hˢ)} + K_L ‖u‖_{L²(Hˢ⁺²)}` sur le
+graphe parabolique. La somme `R_k` des flux commutés et l’assemblage du
+coefficient physique `K` dans le bilan restent à formaliser.
+
 Pour la référence homogène, l’[identité d’énergie par mode](../Foundations/Analysis/ForcedFourierModalEstimates.lean)
 est valable pour les sources de carré intégrable. La partie imaginaire
 du taux disparaît du bilan de l’amplitude. Les trois normes d’un mode

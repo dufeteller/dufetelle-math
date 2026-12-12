@@ -232,6 +232,17 @@ theorem unitRectangleExtension_apply (f : C(↥(Icc (0 : ℝ) 1 ×ˢ Icc (0 : �
   change f (rectangleClamp z) = f ⟨z,hz⟩
   rw [show rectangleClamp z = ⟨z,hz⟩ from Subtype.ext (rectangleClamp_val z hz)]
 
+/-- Clamping preserves the supremum norm of the coefficient on the cell. -/
+theorem norm_unitRectangleExtension (f : C(↥unitRectangle, ℝ)) :
+    ‖unitRectangleExtension f‖ = ‖f‖ := by
+  let B := ContinuousMap.linearIsometryBoundedOfCompact (↥unitRectangle) ℝ ℝ
+  have he : unitRectangleExtension f = (B f).compContinuous rectangleClamp := rfl
+  refine le_antisymm ?_ ((ContinuousMap.norm_le f (norm_nonneg _)).mpr fun z => ?_)
+  · rw [he]
+    exact (BoundedContinuousFunction.norm_compContinuous_le (B f) rectangleClamp).trans_eq (B.norm_map f)
+  · have h := (unitRectangleExtension f).norm_coe_le_norm z.val
+    rwa [unitRectangleExtension_apply f z.val z.prop] at h
+
 /-- Jointly continuous real fields on the unit rectangle extend by
 clamping to a family of bounded continuous coefficients. The family is
 continuous in the supremum norm. -/

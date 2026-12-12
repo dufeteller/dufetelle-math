@@ -322,6 +322,40 @@ after `import DufetelleMath.MathematicalFinance.PeriodicHomogeneousGraphBound`. 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Explicit principal flux norm for periodic LSV
+
+`dfm.pde.periodic-lsv-principal-flux-bound` · Level A · Certified
+
+**Hypotheses.** Use the physical LSV coefficient fields on the unit cell. The input is any square-integrable pair of spatial gradients.
+
+**Conclusion.** The operator norm in the maximum pair norm is at most the uniform norm of am/2 times one plus the product of the uniform norms of pi and m, plus the uniform norms of C and eta squared over two.
+
+**Formal proof.** The normalized fibre mean is contractive in L2. Each multiplication is bounded by the uniform norm of its coefficient. On smooth fields with zero price marginal the physical moment kernel gives the same principal flux.
+
+**Scope.** The bound concerns the principal part of the current in the maximum pair norm on the unit cell.
+
+Lean declaration `DufetelleMath.MathematicalFinance.norm_periodicPhysicalPrincipalFlux_le`
+after `import DufetelleMath.MathematicalFinance.TangentPrincipalFluxBudget`. [Lean source](../DufetelleMath/MathematicalFinance/TangentPrincipalFluxBudget.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Explicit temporal derivative bound for the higher periodic LSV graph
+
+`dfm.pde.periodic-lsv-time-derivative-bound` · Level A · Certified
+
+**Hypotheses.** Use the physical unit-periodic operator path with continuous primitive jets. Supply uniform bounds for the spatial derivatives through order s+2 of the six scalar coefficient fields.
+
+**Conclusion.** The L2 in time norm of the time derivative in H^s is at most the source norm plus the explicit polynomial K_L in the coefficient bounds times the L2 in time norm of the value in H^(s+2).
+
+**Formal proof.** Leibniz bounds each coefficient multiplier by 2^(s+2) times its jet bound. Estimate each current using fibre projection, then both divergence terms. Apply the induced operator path to the Bochner value and use the parabolic graph equation.
+
+**Scope.** The bound uses the maximum derivative graph norms on the unit torus.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tangentHigherPhysical_timeDerivative_norm_le_of_jet_bounds`
+after `import DufetelleMath.MathematicalFinance.TangentHigherPhysicalBudgets`. [Lean source](../DufetelleMath/MathematicalFinance/TangentHigherPhysicalBudgets.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Nonlinear uniqueness for regular periodic calibrated densities
 
 `dfm.pde.regular-common-marginal-uniqueness` · Level A · Certified
