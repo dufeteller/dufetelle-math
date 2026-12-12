@@ -509,6 +509,40 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixCurrentBudget`. [
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Integrated higher weighted energy identity on the closed parabolic graph interior
+
+`dfm.pde.periodic-lsv-appendix-closed-interior-energy-identity` · Level A · Certified
+
+**Hypotheses.** Use a continuous intermediate Sobolev trace, the closed time primitive relation for a square-integrable weak derivative, and a bounded time derivative of the inverse conditional density in the supremum norm.
+
+**Conclusion.** On each compact subinterval of positive interior times the energy increment is the integral of twice the tested weak derivative plus the quadratic term for the derivative of the weight.
+
+**Formal proof.** Polarize the finite energy increment. Use the primitive relation and the Bochner translation limit for the state term, dominated convergence for the weight term, and continuity of the trace for the endpoint averages.
+
+**Scope.** The identity is local to the time interior. Applying the explicit inverse constant also uses the physical weight regularity, endpoint limits and the scalar marginal estimate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tangentAppendixClosedEnergy_interval_identity`
+after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedTimeIncrement`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixClosedTimeIncrement.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Limit of the polarized physical state term in the higher time energy
+
+`dfm.pde.periodic-lsv-appendix-closed-time-state-limit` · Level A · Certified
+
+**Hypotheses.** Use a continuous physical primitive path on the unit torus, a Bochner L2 state of spatial order s+2 and a Bochner L2 derivative field of order s.
+
+**Conclusion.** The integrated backward mean of the derivative paired with the sum of the two states converges to twice the instantaneous weak derivative test in the physical weight.
+
+**Formal proof.** Construct the bounded bilinear source form and prove continuity in the physical coefficients. Use time translations in Bochner L2 and a shrinking right average of the resulting pairings.
+
+**Scope.** The limit covers the state increment. The interior identity combines it with the separately controlled time difference quotient of the weight.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tendsto_integral_tangentAppendixClosedSourceTest_polarized`
+after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedTimeIncrement`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixClosedTimeIncrement.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Nonlinear uniqueness for regular periodic calibrated densities
 
 `dfm.pde.regular-common-marginal-uniqueness` · Level A · Certified

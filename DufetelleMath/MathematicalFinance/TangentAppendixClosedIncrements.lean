@@ -2,8 +2,8 @@ import DufetelleMath.MathematicalFinance.TangentAppendixClosedEnergyRate
 
 /-! Weighted energy increments and the tested physical generator on closed Sobolev jets. -/
 
-open MeasureTheory Set LSV LSV.CommonMarginal
-open scoped InnerProductSpace ContDiff
+open Filter MeasureTheory Set LSV LSV.CommonMarginal
+open scoped InnerProductSpace ContDiff Topology
 
 namespace DufetelleMath.MathematicalFinance
 
@@ -126,6 +126,27 @@ theorem tangentAppendixClosedEnergy_sub_eq_increment (k : ℕ)
   rw [map_add, inner_sub_right, inner_add_left, inner_add_left, lpBoundedMultiplier_sub_apply, inner_sub_right,
     weightedInner_symm w₀ U V, real_inner_comm (W₀ U) U, real_inner_comm (W₀ V) V]
   ring
+
+/-- The diagonal energy is linear in differences of the weight. -/
+theorem tangentAppendixClosedEnergy_sub_weights (k : ℕ)
+    (w₀ w₁ : BoundedContinuousFunction (ℝ × ℝ) ℝ) (u : H k) :
+    tangentAppendixClosedEnergy k (w₁-w₀) u =
+      tangentAppendixClosedEnergy k w₁ u - tangentAppendixClosedEnergy k w₀ u := by
+  unfold tangentAppendixClosedEnergy
+  rw [← Finset.sum_sub_distrib]
+  exact Finset.sum_congr rfl fun a _ => by rw [lpBoundedMultiplier_sub_apply, inner_sub_right]
+
+/-- At the new weight, the polarized state increment pairs the sum of the
+two states with their difference. The weight increment uses the old
+state. -/
+theorem tangentAppendixClosedEnergy_sub_eq_increment_at_right (k : ℕ)
+    (w₀ w₁ : BoundedContinuousFunction (ℝ × ℝ) ℝ) (u₀ u₁ : H k) :
+    tangentAppendixClosedEnergy k w₁ u₁ - tangentAppendixClosedEnergy k w₀ u₀ =
+      tangentAppendixClosedMass k w₁ (u₁+u₀) (u₁-u₀) +
+        tangentAppendixClosedEnergy k (w₁-w₀) u₀ := by
+  have h := tangentAppendixClosedEnergy_sub_eq_increment k w₁ w₁ u₀ u₁
+  rw [tangentAppendixClosedEnergy_sub_weights] at h ⊢
+  linarith only [h]
 
 private noncomputable abbrev ν := rectangleMeasure 1 1
 
@@ -257,5 +278,142 @@ theorem tangentAppendixClosedEnergyRate_eq_timeDerivativeTest_ae (μ : Measure �
       2 * tangentAppendixClosedSourceTest (d t) s (u t) (du t) +
         tangentAppendixClosedEnergy (s+1) (dw t) (periodicSobolevHnRestrict 1 1 (Nat.le_succ (s+1)) (u t)) :=
   heq.mono fun t ht => by rw [tangentAppendixClosedEnergyRate_eq_residual, ht, add_sub_cancel_left]
+
+/-- The diagonal energy is jointly continuous in the bounded weight and
+the closed state. -/
+theorem continuous_tangentAppendixClosedEnergy_joint (k : ℕ) :
+    Continuous (fun p : BoundedContinuousFunction (ℝ × ℝ) ℝ × H k =>
+      tangentAppendixClosedEnergy k p.1 p.2) := by
+  let W : BoundedContinuousFunction (ℝ × ℝ) ℝ → X →L[ℝ] X := Analysis.lpBoundedMultiplier
+  have cw : Continuous W := Analysis.lipschitz_lpBoundedMultiplier.continuous
+  unfold tangentAppendixClosedEnergy
+  refine continuous_finsetSum _ fun a _ => ?_
+  have c (a : PeriodicDerivativeIndex k) :
+      Continuous (fun p : BoundedContinuousFunction (ℝ × ℝ) ℝ × H k => p.2.val a) :=
+    (continuous_apply a).comp (continuous_subtype_val.comp continuous_snd)
+  exact (c a).inner ((cw.comp continuous_fst).clm_apply (c a))
+
+private theorem norm_weightMultiplier_le (w : BoundedContinuousFunction (ℝ × ℝ) ℝ) :
+    ‖(Analysis.lpBoundedMultiplier w : X →L[ℝ] X)‖ ≤ ‖w‖ := by
+  have h₀ : (Analysis.lpBoundedMultiplier 0 : X →L[ℝ] X) = 0 := by
+    ext1 u
+    apply Lp.ext
+    filter_upwards [Analysis.lpBoundedMultiplier_coe (0 : BoundedContinuousFunction (ℝ × ℝ) ℝ) u,
+      Lp.coeFn_zero (E := ℝ) (p := 2) (μ := μ)] with z hz hz₀
+    rw [zero_apply, hz, hz₀]
+    simp
+  simpa only [h₀, sub_zero] using Analysis.norm_lpBoundedMultiplier_sub_le (μ := μ) (p := 2) w 0
+
+/-- A signed weight, in particular a time difference quotient of a
+weight, is controlled by its supremum norm in the diagonal energy. -/
+theorem abs_tangentAppendixClosedEnergy_le (k : ℕ) (w : BoundedContinuousFunction (ℝ × ℝ) ℝ)
+    (u : H k) :
+    |tangentAppendixClosedEnergy k w u| ≤ ‖w‖ * tangentAppendixClosedStateNorm k u ^ 2 := by
+  unfold tangentAppendixClosedStateNorm tangentAppendixClosedEnergy
+  rw [Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _), Finset.mul_sum]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun a _ => ?_)
+  let U := u.val a
+  let W : X →L[ℝ] X := Analysis.lpBoundedMultiplier w
+  calc
+    |⟪U, W U⟫_ℝ| ≤ ‖U‖ * ‖W U‖ := abs_real_inner_le_norm _ _
+    _ ≤ ‖U‖ * (‖w‖ * ‖U‖) := mul_le_mul_of_nonneg_left
+      ((W.le_opNorm U).trans (mul_le_mul_of_nonneg_right (norm_weightMultiplier_le w) (norm_nonneg _)))
+      (norm_nonneg _)
+    _ = ‖w‖ * ‖U‖ ^ 2 := by ring
+
+private theorem lpBoundedMultiplier_smul_apply (c : ℝ) (w : BoundedContinuousFunction (ℝ × ℝ) ℝ)
+    (u : X) : Analysis.lpBoundedMultiplier (c • w) u = c • Analysis.lpBoundedMultiplier w u := by
+  apply Lp.ext
+  filter_upwards [Analysis.lpBoundedMultiplier_coe (c • w) u, Analysis.lpBoundedMultiplier_coe w u,
+    Lp.coeFn_smul c (Analysis.lpBoundedMultiplier w u)] with z h₁ h₂ h₃
+  rw [h₁, h₃, Pi.smul_apply, h₂]
+  change (c * w z) * u z = c * (w z * u z)
+  ring
+
+/-- Scalar multiplication of the weight factors out of the energy. -/
+theorem tangentAppendixClosedEnergy_smul_weight (k : ℕ) (c : ℝ)
+    (w : BoundedContinuousFunction (ℝ × ℝ) ℝ) (u : H k) :
+    tangentAppendixClosedEnergy k (c • w) u = c * tangentAppendixClosedEnergy k w u := by
+  unfold tangentAppendixClosedEnergy
+  rw [Finset.mul_sum]
+  exact Finset.sum_congr rfl fun a _ => by rw [lpBoundedMultiplier_smul_apply, inner_smul_right]
+
+set_option maxHeartbeats 1300000 in
+/-- The weight contribution to the backward energy difference converges
+to the energy with the time derivative of the weight. The state needs
+only a continuous trace on the time interval. -/
+theorem tendsto_integral_tangentAppendixClosedEnergy_weight_difference (k : ℕ) {T a b : ℝ}
+    (ha : 0 < a) (hb : b < T)
+    (w dw : ℝ → BoundedContinuousFunction (ℝ × ℝ) ℝ) (cw : Continuous w)
+    (hw : ∀ t ∈ Ioo 0 T, HasDerivAt w (dw t) t)
+    (C : ℝ) (hC : ∀ t ∈ Ioo 0 T, ‖dw t‖ ≤ C)
+    (u : ℝ → H k) (cu : Continuous u) :
+    Tendsto (fun h : ℝ => h⁻¹ * ∫ t in Ioc a b,
+      tangentAppendixClosedEnergy k (w t - w (t-h)) (u (t-h)))
+      (𝓝[>] 0) (𝓝 (∫ t in Ioc a b, tangentAppendixClosedEnergy k (dw t) (u t))) := by
+  by_cases hba : b ≤ a
+  · have he : Ioc a b = ∅ := Ioc_eq_empty (not_lt.mpr hba)
+    simp [he]
+  let A := tangentAppendixClosedStateNorm k
+  let Q := fun p : BoundedContinuousFunction (ℝ × ℝ) ℝ × H k => tangentAppendixClosedEnergy k p.1 p.2
+  have cQ : Continuous Q := continuous_tangentAppendixClosedEnergy_joint k
+  let F (h t : ℝ) := h⁻¹ • (w t - w (t-h))
+  have cF (h : ℝ) : Continuous (F h) := by
+    change Continuous (fun t : ℝ => h⁻¹ • (w t - w (t-h)))
+    fun_prop
+  have he (h : ℝ) : h⁻¹ * ∫ t in Ioc a b,
+      tangentAppendixClosedEnergy k (w t - w (t-h)) (u (t-h)) =
+      ∫ t in Ioc a b, Q (F h t, u (t-h)) := by
+    rw [← integral_const_mul]
+    exact integral_congr_ae (ae_of_all _ fun t => (tangentAppendixClosedEnergy_smul_weight k _ _ _).symm)
+  simp_rw [he]
+  have cN : Continuous (fun t => A (u t) ^ 2) := ((continuous_tangentAppendixClosedStateNorm k).comp cu).pow 2
+  obtain ⟨M, hM⟩ := isCompact_Icc.exists_bound_of_continuousOn (s := Icc (0 : ℝ) T) cN.continuousOn
+  have hC₀ : 0 ≤ C := (norm_nonneg _).trans
+    (hC a ⟨ha, (lt_of_not_ge hba).trans hb⟩)
+  refine tendsto_integral_filter_of_dominated_convergence (fun _ => C*M) ?_ ?_ (integrable_const _) ?_
+  · exact Eventually.of_forall fun h => (cQ.comp ((cF h).prodMk (cu.comp (continuous_id.sub continuous_const)))).aestronglyMeasurable
+  · have hs : ∀ᶠ h : ℝ in 𝓝[>] 0, 0 < h ∧ h < a :=
+      Filter.Eventually.and (self_mem_nhdsWithin : ∀ᶠ h : ℝ in 𝓝[>] 0, h ∈ Ioi 0)
+        (nhdsWithin_le_nhds (gt_mem_nhds ha))
+    filter_upwards [hs] with h hh
+    filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Ioc] with t ht
+    have hp : t-h ∈ Ioo 0 T := ⟨sub_pos.mpr (hh.2.trans ht.1),
+      (sub_le_self t hh.1.le).trans_lt (ht.2.trans_lt hb)⟩
+    have hseg : Icc (t-h) t ⊆ Ioo 0 T := by
+      intro r hr
+      exact ⟨hp.1.trans_le hr.1, hr.2.trans_lt (ht.2.trans_lt hb)⟩
+    have hB := norm_image_sub_le_of_norm_deriv_le_segment'
+      (fun r hr => (hw r (hseg hr)).hasDerivWithinAt)
+      (fun r hr => hC r (hseg (Ico_subset_Icc_self hr))) t
+      ⟨sub_le_self t hh.1.le, le_rfl⟩
+    have hF : ‖F h t‖ ≤ C := by
+      unfold F
+      rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hh.1.le)]
+      calc
+        _ ≤ h⁻¹ * (C * (t - (t-h))) := mul_le_mul_of_nonneg_left hB (inv_nonneg.mpr hh.1.le)
+        _ = C := by rw [show t-(t-h) = h by ring, mul_comm C h, ← mul_assoc, inv_mul_cancel₀ hh.1.ne', one_mul]
+    calc
+      ‖Q (F h t, u (t-h))‖ ≤ ‖F h t‖ * A (u (t-h))^2 := by
+        rw [Real.norm_eq_abs]
+        exact abs_tangentAppendixClosedEnergy_le k _ _
+      _ ≤ C * M := mul_le_mul hF ((le_abs_self _).trans (hM (t-h) (Ioo_subset_Icc_self hp))) (sq_nonneg _) hC₀
+  · filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Ioc] with t ht
+    have hwt := hw t ⟨ha.trans ht.1, ht.2.trans_lt hb⟩
+    have hd : HasDerivAt (fun h : ℝ => w t - w (t-h)) (dw t) 0 := by
+      have ht' : HasDerivAt (fun h : ℝ => t-h) (-1) 0 := (hasDerivAt_id 0).const_sub t
+      have h := (hwt.scomp_of_eq 0 ht' (by simp)).const_sub (w t)
+      simpa only [Function.comp_def, neg_one_smul, neg_neg] using h
+    have hwlim : Tendsto (fun h => F h t) (𝓝[>] 0) (𝓝 (dw t)) := by
+      simpa only [F, zero_add, sub_zero, sub_self] using hd.tendsto_slope_zero_right
+    have hulim : Tendsto (fun h => u (t-h)) (𝓝[>] 0) (𝓝 (u t)) := by
+      have cshift : Continuous (fun h : ℝ => u (t-h)) := cu.comp (continuous_const.sub continuous_id)
+      simpa only [sub_zero] using cshift.continuousAt.tendsto.mono_left
+        (show 𝓝[>] (0 : ℝ) ≤ 𝓝 0 from nhdsWithin_le_nhds)
+    let Ψ := fun h : ℝ => (F h t, u (t-h))
+    have hΨ : Tendsto Ψ (𝓝[>] 0) (𝓝 (dw t, u t)) := hwlim.prodMk_nhds hulim
+    have hQ : ContinuousAt Q (dw t, u t) := cQ.continuousAt
+    change Tendsto (Q ∘ Ψ) (𝓝[>] 0) (𝓝 (Q (dw t, u t)))
+    exact hQ.tendsto.comp hΨ
 
 end DufetelleMath.MathematicalFinance

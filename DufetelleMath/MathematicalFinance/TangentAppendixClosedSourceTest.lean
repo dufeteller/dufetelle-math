@@ -221,4 +221,155 @@ theorem abs_tangentAppendixClosedSourceTest_le (d : TorusLSVData) (hx : d.Lx = 1
     tangentAppendixClosedGradientNorm_on_smooth]
   exact abs_tangentAppendixSourceTestSum_le s v g w sw pw W hW hw hwx hwy
 
+noncomputable section
+
+private abbrev Weight := BoundedContinuousFunction (ℝ × ℝ) ℝ
+
+local instance sourceCoordinateNorm (k : ℕ) : NormedAddCommGroup (H k →L[ℝ] X) :=
+  @ContinuousLinearMap.toNormedAddCommGroup ℝ ℝ (H k) X inferInstance inferInstance
+    inferInstance inferInstance inferInstance inferInstance (RingHom.id ℝ) inferInstance
+
+local instance sourceDualNorm (s : ℕ) : NormedAddCommGroup (H s →L[ℝ] ℝ) :=
+  @ContinuousLinearMap.toNormedAddCommGroup ℝ ℝ (H s) ℝ inferInstance inferInstance
+    inferInstance inferInstance inferInstance inferInstance (RingHom.id ℝ) inferInstance
+
+local instance sourceFormNorm (s : ℕ) : NormedAddCommGroup (H (s+2) →L[ℝ] H s →L[ℝ] ℝ) :=
+  @ContinuousLinearMap.toNormedAddCommGroup ℝ ℝ (H (s+2)) (H s →L[ℝ] ℝ) inferInstance inferInstance
+    inferInstance inferInstance inferInstance inferInstance (RingHom.id ℝ) inferInstance
+
+private noncomputable def derivativeCoordinate {k : ℕ} (a : PeriodicDerivativeIndex k) :
+    H k →L[ℝ] X :=
+  (ContinuousLinearMap.proj a).comp (periodicSobolevHn 1 1 k).subtypeL
+
+private noncomputable def tangentAppendixClosedSourceStateCoordinate (s : ℕ) (w wx wy : Weight)
+    (a : PeriodicDerivativeIndex (s+1)) : H (s+2) →L[ℝ] X :=
+  let v := (derivativeCoordinate a).comp (periodicSobolevHnRestrict 1 1 (Nat.le_succ (s+1)))
+  let x := (derivativeCoordinate a).comp (periodicSobolevHnDx 1 1 (s+1))
+  let y := (derivativeCoordinate a).comp (periodicSobolevHnDy 1 1 (s+1))
+  if priceOrder a + factorOrder a ≤ s then (Analysis.lpBoundedMultiplier w).comp v
+  else if 0 < priceOrder a then
+    -((Analysis.lpBoundedMultiplier wx).comp v + (Analysis.lpBoundedMultiplier w).comp x)
+  else
+    -((Analysis.lpBoundedMultiplier wy).comp v + (Analysis.lpBoundedMultiplier w).comp y)
+
+/-- The weak source test as a bounded bilinear map, with an independent
+bounded coefficient for the weight and each of its first derivatives. -/
+noncomputable def tangentAppendixClosedSourceForm (s : ℕ) (w wx wy : Weight) :
+    H (s+2) →L[ℝ] H s →L[ℝ] ℝ :=
+  ∑ a : PeriodicDerivativeIndex (s+1),
+    (innerSL ℝ : X →L[ℝ] X →L[ℝ] ℝ).bilinearComp
+      (tangentAppendixClosedSourceStateCoordinate s w wx wy a) (derivativeCoordinate (sourceIndex s a))
+
+/-- The bilinear map with the physical weight and its derivatives gives
+the previously defined closed source test. -/
+theorem tangentAppendixClosedSourceForm_apply (d : TorusLSVData) (s : ℕ) (u : H (s+2)) (f : H s) :
+    tangentAppendixClosedSourceForm s (tangentAppendixClosedWeight d)
+      (tangentAppendixClosedWeightDerivative d 0) (tangentAppendixClosedWeightDerivative d 1) u f =
+        tangentAppendixClosedSourceTest d s u f := by
+  simp only [tangentAppendixClosedSourceForm, tangentAppendixClosedSourceTest,
+    sum_apply, ContinuousLinearMap.bilinearComp_apply, innerSL_apply_apply]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  unfold tangentAppendixClosedSourceStateCoordinate
+  split
+  · rfl
+  · split <;> simp only [neg_apply, add_apply,
+      ContinuousLinearMap.comp_apply, inner_neg_left, derivativeCoordinate,
+      ContinuousLinearMap.proj_apply, Submodule.subtypeL_apply]
+
+set_option synthInstance.maxHeartbeats 150000 in
+set_option maxHeartbeats 1300000 in
+/-- Uniform-norm continuity of the weight and its gradients gives
+operator-norm continuity of the tested source along a parameter path. -/
+theorem continuous_tangentAppendixClosedSourceForm {P : Type*} [TopologicalSpace P]
+    (s : ℕ) (w wx wy : P → Weight) (cw : Continuous w) (cx : Continuous wx) (cy : Continuous wy) :
+    Continuous (fun p => tangentAppendixClosedSourceForm s (w p) (wx p) (wy p)) := by
+  have C : Continuous (Analysis.lpBoundedMultiplier (μ := μ) (p := 2)) :=
+    Analysis.lipschitz_lpBoundedMultiplier.continuous
+  let k := s+1
+  unfold tangentAppendixClosedSourceForm
+  refine continuous_finsetSum _ fun a _ => ?_
+  let I : X →L[ℝ] H s →L[ℝ] ℝ :=
+    (innerSL ℝ : X →L[ℝ] X →L[ℝ] ℝ).bilinearComp (ContinuousLinearMap.id ℝ X)
+      (derivativeCoordinate (sourceIndex s a))
+  have e (p : P) :
+      (innerSL ℝ : X →L[ℝ] X →L[ℝ] ℝ).bilinearComp
+        (tangentAppendixClosedSourceStateCoordinate s (w p) (wx p) (wy p) a)
+        (derivativeCoordinate (sourceIndex s a)) =
+      I.comp (tangentAppendixClosedSourceStateCoordinate s (w p) (wx p) (wy p) a) := by
+    ext x y
+    rfl
+  simp only [e]
+  let L : (H (s+2) →L[ℝ] X) →L[ℝ] H (s+2) →L[ℝ] H s →L[ℝ] ℝ :=
+    ContinuousLinearMap.compL ℝ (H (s+2)) X (H s →L[ℝ] ℝ) I
+  change Continuous (fun p => L (tangentAppendixClosedSourceStateCoordinate s (w p) (wx p) (wy p) a))
+  refine L.continuous.comp' ?_
+  let v := (derivativeCoordinate a).comp (periodicSobolevHnRestrict 1 1 (Nat.le_succ k))
+  let x := (derivativeCoordinate a).comp (periodicSobolevHnDx 1 1 k)
+  let y := (derivativeCoordinate a).comp (periodicSobolevHnDy 1 1 k)
+  have cW (a : P → Weight) (ca : Continuous a) (D : H (s+2) →L[ℝ] X) :
+      Continuous (fun p => (Analysis.lpBoundedMultiplier (a p)).comp D) := by
+    have c : Continuous (fun p : P => (Analysis.lpBoundedMultiplier (a p) : X →L[ℝ] X)) :=
+      C.comp' ca
+    exact c.clm_comp_const D
+  by_cases h : priceOrder a + factorOrder a ≤ s
+  · simpa [tangentAppendixClosedSourceStateCoordinate, h, k, v] using cW w cw v
+  by_cases hx : 0 < priceOrder a
+  · have hc : Continuous (fun p => -((Analysis.lpBoundedMultiplier (wx p)).comp v +
+          (Analysis.lpBoundedMultiplier (w p)).comp x)) :=
+      continuous_neg.comp' ((cW wx cx v).add (cW w cw x))
+    simpa [tangentAppendixClosedSourceStateCoordinate, h, hx, k, v, x] using hc
+  · have hc : Continuous (fun p => -((Analysis.lpBoundedMultiplier (wy p)).comp v +
+          (Analysis.lpBoundedMultiplier (w p)).comp y)) :=
+      continuous_neg.comp' ((cW wy cy v).add (cW w cw y))
+    simpa [tangentAppendixClosedSourceStateCoordinate, h, hx, k, v, y] using hc
+
+private abbrev Cell := ↥(Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1)
+
+private theorem continuous_clamped_field {P : Type*} [TopologicalSpace P] {f : P → ℝ × ℝ → ℝ}
+    (cf : Continuous (fun p : P × (ℝ × ℝ) => f p.1 p.2)) :
+    let F : C(P × Cell, ℝ) :=
+      ⟨fun p => f p.1 p.2.val, cf.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))⟩
+    Continuous (fun p => unitRectangleExtension (F.curry p)) := by
+  intro F
+  exact unitRectangleExtension.continuous.comp F.curry.continuous
+
+/-- The clamped Sobolev weight depends continuously on the physical
+primitive path in the supremum norm. -/
+theorem continuous_tangentAppendixClosedWeight {P : Type*} [TopologicalSpace P]
+    [FirstCountableTopology P] [LocallyCompactSpace P] (d : P → TorusLSVData)
+    (hy : ∀ p, (d p).Ly = 1) (hd : TangentPrimitiveContinuity d) :
+    Continuous (fun p => tangentAppendixClosedWeight (d p)) := by
+  exact continuous_clamped_field (f := fun p z => tangentInverseFibreDensity (d p) z)
+    (tangentInverseFibreDensity_jet_continuity d 1 hy hd).value
+
+/-- The clamped first derivatives of the Sobolev weight depend continuously
+on the primitive path in the supremum norm. -/
+theorem continuous_tangentAppendixClosedWeightDerivative {P : Type*} [TopologicalSpace P]
+    [FirstCountableTopology P] [LocallyCompactSpace P] (d : P → TorusLSVData)
+    (hy : ∀ p, (d p).Ly = 1) (hd : TangentPrimitiveContinuity d) (i : Fin 2) :
+    Continuous (fun p => tangentAppendixClosedWeightDerivative (d p) i) := by
+  have h := tangentInverseFibreDensity_jet_continuity d 1 hy hd
+  by_cases hi : i = 0
+  · have c := continuous_clamped_field (f := fun p z => partialX (tangentInverseFibreDensity (d p)) z) h.dx
+    refine c.congr fun p => ?_
+    simp only [tangentAppendixClosedWeightDerivative, hi, ite_true]
+    congr 1
+  · have c := continuous_clamped_field (f := fun p z => partialY (tangentInverseFibreDensity (d p)) z) h.dy
+    refine c.congr fun p => ?_
+    simp only [tangentAppendixClosedWeightDerivative, hi, ite_false]
+    congr 1
+
+/-- The order-`s` weak source form varies continuously along the physical
+path. This uses the inverse conditional density and its two first spatial
+derivatives as bounded multipliers. -/
+theorem continuous_tangentAppendixClosedPhysicalSourceForm {P : Type*} [TopologicalSpace P]
+    [FirstCountableTopology P] [LocallyCompactSpace P] (s : ℕ) (d : P → TorusLSVData)
+    (hy : ∀ p, (d p).Ly = 1) (hd : TangentPrimitiveContinuity d) :
+    Continuous (fun p => tangentAppendixClosedSourceForm s (tangentAppendixClosedWeight (d p))
+      (tangentAppendixClosedWeightDerivative (d p) 0) (tangentAppendixClosedWeightDerivative (d p) 1)) :=
+  continuous_tangentAppendixClosedSourceForm s _ _ _ (continuous_tangentAppendixClosedWeight d hy hd)
+    (continuous_tangentAppendixClosedWeightDerivative d hy hd 0)
+    (continuous_tangentAppendixClosedWeightDerivative d hy hd 1)
+
+end
 end DufetelleMath.MathematicalFinance

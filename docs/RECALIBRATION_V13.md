@@ -979,9 +979,22 @@ variation du poids. Le test faible de la source reproduit cette paire
 quand la source est la restriction d’un jet fort. Appliqué à
 l’opérateur spatial physique, il reproduit le test des deux courants.
 Le taux spatial peut donc être écrit avec le résidu `f − A u`, la
-dérivée faible en temps selon l’équation du graphe. Le passage à la
-limite des incréments sur le chemin parabolique et l’assemblage avec
-la partie marginale restent à formaliser.
+dérivée faible en temps selon l’équation du graphe. La
+[formulation bilinéaire bornée du test de la source](../DufetelleMath/MathematicalFinance/TangentAppendixClosedSourceTest.lean)
+varie continûment en norme d’opérateur le long du chemin physique.
+Sur un sous-intervalle intérieur, la
+[formule d’incrément temporel](../DufetelleMath/MathematicalFinance/TangentAppendixClosedTimeIncrement.lean)
+remplace la différence d’état par l’intégrale de la dérivée faible.
+Les [quotients d’incrément intégrés](../Foundations/Analysis/TimeEnergyDifferenceQuotients.lean)
+convergent pour les deux termes d’état en exploitant les translations
+dans les espaces de Bochner de carré intégrable. Leur limite est deux
+fois le test de la dérivée faible. Lorsque le poids a une dérivée
+temporelle bornée en norme uniforme, la contribution du poids converge
+par domination. Ces deux limites donnent l’identité intégrée exacte sur
+les sous-intervalles intérieurs du graphe, avec la trace continue et la
+dérivée faible en temps. Le raccord de cette hypothèse au poids physique
+du manuscrit, le passage aux extrémités, puis l’application de `L` et
+`S` et l’assemblage marginal restent à formaliser.
 
 Pour la référence homogène, l’[identité d’énergie par mode](../Foundations/Analysis/ForcedFourierModalEstimates.lean)
 est valable pour les sources de carré intégrable. La partie imaginaire

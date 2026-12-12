@@ -1528,6 +1528,51 @@
           "dfm.pde.periodic-lsv-appendix-closed-energy-rate"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-appendix-closed-time-state-limit",
+        "title": "Limit of the polarized physical state term in the higher time energy",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.tendsto_integral_tangentAppendixClosedSourceTest_polarized",
+        "import_module": "DufetelleMath.MathematicalFinance.TangentAppendixClosedTimeIncrement",
+        "keywords": [
+          "weak time derivative",
+          "weighted Sobolev testing",
+          "Bochner time translation"
+        ],
+        "status": "certified",
+        "hypotheses": "Use a continuous physical primitive path on the unit torus, a Bochner L2 state of spatial order s+2 and a Bochner L2 derivative field of order s.",
+        "conclusion": "The integrated backward mean of the derivative paired with the sum of the two states converges to twice the instantaneous weak derivative test in the physical weight.",
+        "proof": "Construct the bounded bilinear source form and prove continuity in the physical coefficients. Use time translations in Bochner L2 and a shrinking right average of the resulting pairings.",
+        "limits": "The limit covers the state increment. The interior identity combines it with the separately controlled time difference quotient of the weight.",
+        "related": [
+          "dfm.pde.periodic-lsv-appendix-closed-energy-increment"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-appendix-closed-interior-energy-identity",
+        "title": "Integrated higher weighted energy identity on the closed parabolic graph interior",
+        "domain": "partial-differential-equations",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.tangentAppendixClosedEnergy_interval_identity",
+        "import_module": "DufetelleMath.MathematicalFinance.TangentAppendixClosedTimeIncrement",
+        "keywords": [
+          "weak energy balance",
+          "weighted Sobolev trace",
+          "Bochner difference quotients"
+        ],
+        "status": "certified",
+        "hypotheses": "Use a continuous intermediate Sobolev trace, the closed time primitive relation for a square-integrable weak derivative, and a bounded time derivative of the inverse conditional density in the supremum norm.",
+        "conclusion": "On each compact subinterval of positive interior times the energy increment is the integral of twice the tested weak derivative plus the quadratic term for the derivative of the weight.",
+        "proof": "Polarize the finite energy increment. Use the primitive relation and the Bochner translation limit for the state term, dominated convergence for the weight term, and continuity of the trace for the endpoint averages.",
+        "limits": "The identity is local to the time interior. Applying the explicit inverse constant also uses the physical weight regularity, endpoint limits and the scalar marginal estimate.",
+        "related": [
+          "dfm.pde.periodic-lsv-appendix-closed-time-state-limit",
+          "dfm.pde.periodic-lsv-appendix-closed-energy-rate"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [
