@@ -22,8 +22,10 @@ algorithmes, contre-exemples et identités non numérotés et leur analyse
 mathématique restent en cours. Les entrées en prose prioritaires sont
 suivies explicitement ci-dessous.
 
-Les archives locales `Sources_et_calculs_V12.zip` et
-`Sources_et_calculs_V13.zip` sont disponibles. La V12 contient notamment
+Les archives `Sources_et_calculs_V12.zip` et `Sources_et_calculs_V13.zip`
+ont servi aux vérifications locales précédentes. Elles sont absentes
+du dépôt, des actifs des versions GitHub et des fichiers fournis à
+l’environnement Codex Cloud. La V12 contient notamment
 `resultats_rfq.json` et `repli_rfq.json`. La V13 contient
 `experiences_v13.json`, `marches_v13.json`, `arbre_v13.json`,
 `acquisition_v13.json`, `couvertures_v13.json` et `ruban_v13.json`.
@@ -464,8 +466,11 @@ de ces deux modules compilent et leur audit retrouve uniquement
 L’[instance du 2 février 2022 à 09 h 39](../Examples/ArchivedSPXAcquisition/February0939.lean)
 regroupe vingt demandes de cotation et la réponse observée pour le put choisi.
 Le [script de rejeu](../scripts/import_v13_spx_acquisition.py) contrôle les
-empreintes des données sources. Le rejeu complet de cette instance et la
-certification des cinq autres relevés restent à vérifier.
+empreintes des deux entrées `marches_v13.json` et `acquisition_v13.json`
+de `Sources_et_calculs_V13.zip`. Les fichiers Lean générés pour le
+relevé de février sont présents. Les deux entrées sont requises pour
+comparer ces fichiers aux données originales et générer les fichiers
+des cinq autres relevés.
 
 ## Vérification du contre-exemple du 25 août 2023
 
@@ -582,6 +587,17 @@ La projection de fibre et l’invariance du sous-espace à marginale nulle
 compilent via `DufetelleMath`. Un client Lean vérifie l’invariance depuis
 l’import public de finance. Les 258 déclarations des sept modules audités
 dépendent seulement de `propext`, `Classical.choice` et `Quot.sound`.
+
+Sur Linux, le [test temporel pondéré](../Foundations/Analysis/TimeEnergyAveraging.lean)
+est établi sur le graphe de Bochner à trace nulle. L’argument prolonge
+les champs par zéro, polarise l’énergie entre deux instants et passe à
+la limite dans le produit de dualité via la continuité forte des
+translations dans les deux espaces L². Une décroissance exponentielle
+du poids contrôle la contribution du terme temporel. Un test coercif de
+la forme faible donne alors une borne de la composante valeur par la
+norme du second membre. Ces lemmes sont indépendants des coefficients
+de la tangente. L’audit Linux de leurs neuf déclarations retrouve
+uniquement `propext`, `Classical.choice` et `Quot.sound`.
 
 Le problème qui reste à l’ordre énergie est de trouver un même `C` tel que
 `‖u‖ ≤ C ‖Aθ u‖` pour tout `θ ∈ [0,1]` et tout `u` du graphe à trace nulle,
