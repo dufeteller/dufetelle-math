@@ -209,6 +209,13 @@ Les tests rationnels vérifient le facteur de mélange en présence de
 signaux identiques, de largeur nulle et de catalogue vide. Les seuls
 axiomes trouvés sont les trois axiomes standards.
 
+Un rejeu ciblé sous Linux confirme les tests d’acceptation et de rejet des
+[certificats à un fixing](../Examples/OneFixingCertificates.lean) et des
+[enveloppes convexes](../Examples/CertifiedConvexEnvelope.lean).
+Les exemples rationnels de [butterflies](../Examples/ButterflyCertificates.lean)
+et de [prix à deux fixings](../Examples/CertifiedTwoFixingPrice.lean) compilent
+également.
+
 ## Vérification des projections à un fixing
 
 La suite complète a réussi sur `89591b4`, avec 19 266 déclarations
@@ -754,7 +761,13 @@ spatiales](../DufetelleMath/MathematicalFinance/TangentHigherEnergyCompatibility
 identifie les deux opérateurs sur les graphes de Bochner. Lean en déduit
 l’injectivité de la famille supérieure sur tout le chemin physique lorsque
 les jets des coefficients sont conjointement continus et que la famille
-d’énergie est inversible. L’estimation a priori uniforme et la surjectivité
+d’énergie est inversible. La [norme du graphe à l’ordre suivant](../DufetelleMath/MathematicalFinance/PeriodicHigherSobolev.lean)
+est majorée par la somme des normes des trois graphes d’ordre inférieur
+obtenus par restriction et par les deux dérivées spatiales. Un
+[commutateur parabolique](../Foundations/Analysis/TimeEnergyOperator.lean)
+hérite de la borne spatiale presque partout en temps, car les termes
+de dérivée temporelle s’annulent. L’application de cette borne à
+l’opérateur physique complet, l’estimation uniforme et la surjectivité
 aux ordres supérieurs restent à établir le long du chemin.
 
 ### Dépendance des constantes de continuation

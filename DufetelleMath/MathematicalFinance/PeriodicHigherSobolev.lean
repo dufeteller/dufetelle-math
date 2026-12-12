@@ -306,6 +306,83 @@ theorem norm_periodicSobolevHnDy_apply_le (Lx Ly : ℝ) (s : ℕ)
   exact (pi_norm_le_iff_of_nonneg (norm_nonneg _)).mpr fun α =>
     norm_le_pi_norm _ (PeriodicDerivativeIndex.shiftY α)
 
+/-- The order-`s+1` Sobolev norm is recovered from the order-`s`
+restriction and both first spatial derivatives. -/
+theorem norm_periodicSobolevHn_succ_eq (Lx Ly : ℝ) (s : ℕ)
+    (u : periodicSobolevHn Lx Ly (s + 1)) :
+    ‖u‖ = max ‖periodicSobolevHnRestrict Lx Ly (Nat.le_succ s) u‖
+      (max ‖periodicSobolevHnDx Lx Ly s u‖ ‖periodicSobolevHnDy Lx Ly s u‖) := by
+  let R := periodicSobolevHnRestrict Lx Ly (Nat.le_succ s)
+  let Dx := periodicSobolevHnDx Lx Ly s
+  let Dy := periodicSobolevHnDy Lx Ly s
+  have upper := max_le (norm_periodicSobolevHnRestrict_apply_le Lx Ly (Nat.le_succ s) u)
+    (max_le (norm_periodicSobolevHnDx_apply_le Lx Ly s u) (norm_periodicSobolevHnDy_apply_le Lx Ly s u))
+  refine le_antisymm ?_ upper
+  change ‖u.val‖ ≤ max ‖R u‖ (max ‖Dx u‖ ‖Dy u‖)
+  apply (pi_norm_le_iff_of_nonneg ((norm_nonneg _).trans (le_max_left _ _))).mpr
+  intro α
+  rcases α with ⟨⟨⟨i, hi⟩, ⟨j, hj⟩⟩, hij⟩
+  change i + j ≤ s + 1 at hij
+  by_cases h : i + j ≤ s
+  · let β := PeriodicDerivativeIndex.ofTotalLe i j h
+    change ‖(R u).val β‖ ≤ _
+    exact (norm_le_pi_norm _ β).trans (le_max_left _ _)
+  · cases i with
+    | zero =>
+      cases j with
+      | zero => omega
+      | succ j =>
+        let β := PeriodicDerivativeIndex.ofTotalLe 0 j (by omega : 0 + j ≤ s)
+        change ‖(Dy u).val β‖ ≤ _
+        exact (norm_le_pi_norm _ β).trans ((le_max_right _ _).trans (le_max_right _ _))
+    | succ i =>
+      let β := PeriodicDerivativeIndex.ofTotalLe i j (by omega : i + j ≤ s)
+      change ‖(Dx u).val β‖ ≤ _
+      exact (norm_le_pi_norm _ β).trans ((le_max_left _ _).trans (le_max_right _ _))
+
+set_option synthInstance.maxHeartbeats 150000 in
+set_option maxHeartbeats 1700000 in
+/-- The corresponding Bochner norm is bounded by the sum of the three
+lower-order Bochner norms. -/
+theorem norm_periodicSobolevHn_succ_lp_le {μ : Measure ℝ} (Lx Ly : ℝ) (s : ℕ)
+    (u : Lp (periodicSobolevHn Lx Ly (s + 1)) 2 μ) :
+    @norm (Lp (periodicSobolevHn Lx Ly (s + 1)) 2 μ) Lp.instNorm u ≤
+      ‖(periodicSobolevHnRestrict Lx Ly (Nat.le_succ s)).compLpL 2 μ u‖ +
+      ‖(periodicSobolevHnDx Lx Ly s).compLpL 2 μ u‖ +
+      ‖(periodicSobolevHnDy Lx Ly s).compLpL 2 μ u‖ := by
+  let R := periodicSobolevHnRestrict Lx Ly (Nat.le_succ s)
+  let Dx := periodicSobolevHnDx Lx Ly s
+  let Dy := periodicSobolevHnDy Lx Ly s
+  let V := periodicSobolevHn Lx Ly s
+  let r := R.compLpL 2 μ u
+  let x := Dx.compLpL 2 μ u
+  let y := Dy.compLpL 2 μ u
+  let scalar (v : Lp V 2 μ) := (Lp.memLp v).norm.toLp (fun t => ‖v t‖)
+  have scalarNorm (v : Lp V 2 μ) : ‖scalar v‖ = ‖v‖ := by
+    exact (Lp.norm_toLp _ _).trans (congrArg ENNReal.toReal (eLpNorm_norm _ (Lp.aestronglyMeasurable v)))
+  have en (v : Lp V 2 μ) : scalar v =ᵐ[μ] fun t => ‖v t‖ := (Lp.memLp v).norm.coeFn_toLp
+  let sum := scalar r + scalar x + scalar y
+  have point : ∀ᵐ t ∂μ, ‖u t‖ ≤ ‖sum t‖ := by
+    filter_upwards [R.coeFn_compLpL u, Dx.coeFn_compLpL u, Dy.coeFn_compLpL u,
+      en r, en x, en y, Lp.coeFn_add (scalar r) (scalar x),
+      Lp.coeFn_add (scalar r + scalar x) (scalar y)] with t hr hx hy er ex ey ea eb
+    change r t = R (u t) at hr
+    change x t = Dx (u t) at hx
+    change y t = Dy (u t) at hy
+    change ‖u t‖ ≤ ‖(scalar r + scalar x + scalar y) t‖
+    rw [eb, Pi.add_apply, ea, Pi.add_apply, er, ex, ey, Real.norm_of_nonneg (by positivity), hr, hx, hy,
+      norm_periodicSobolevHn_succ_eq Lx Ly s (u t)]
+    have hR := norm_nonneg (R (u t))
+    have hX := norm_nonneg (Dx (u t))
+    have hY := norm_nonneg (Dy (u t))
+    exact max_le (by linarith) (max_le (by linarith) (by linarith))
+  change ‖u‖ ≤ ‖r‖ + ‖x‖ + ‖y‖
+  calc
+    ‖u‖ ≤ ‖sum‖ := Lp.norm_le_norm_of_ae_le point
+    _ ≤ ‖scalar r + scalar x‖ + ‖scalar y‖ := norm_add_le _ _
+    _ ≤ ‖scalar r‖ + ‖scalar x‖ + ‖scalar y‖ := add_le_add (norm_add_le _ _) le_rfl
+    _ = ‖r‖ + ‖x‖ + ‖y‖ := by rw [scalarNorm, scalarNorm, scalarNorm]
+
 section HigherEnergy
 
 set_option synthInstance.maxHeartbeats 120000
@@ -382,6 +459,26 @@ def periodicHigherEnergyGraphDy (Lx Ly T : ℝ) (s : ℕ) :
     apply Subtype.ext
     funext α
     rfl)
+
+set_option synthInstance.maxHeartbeats 150000 in
+set_option maxHeartbeats 2000000 in
+/-- One step of the parabolic graph norm is controlled by the three lower
+graphs obtained by restriction and by the two spatial derivatives. -/
+theorem norm_periodicHigherEnergyGraph_succ_le (Lx Ly T : ℝ) (s : ℕ)
+    (u : periodicHigherEnergyGraph Lx Ly T (s + 1)) :
+    ‖u‖ ≤ ‖periodicHigherEnergyGraphRestrict Lx Ly T (Nat.le_succ s) u‖ +
+      ‖periodicHigherEnergyGraphDx Lx Ly T s u‖ + ‖periodicHigherEnergyGraphDy Lx Ly T s u‖ := by
+  let R := periodicHigherEnergyGraphRestrict Lx Ly T (Nat.le_succ s) u
+  let X := periodicHigherEnergyGraphDx Lx Ly T s u
+  let Y := periodicHigherEnergyGraphDy Lx Ly T s u
+  change max ‖u.val.1‖ ‖u.val.2‖ ≤ ‖R‖ + ‖X‖ + ‖Y‖
+  have v : ‖u.val.1‖ ≤ ‖R.val.1‖ + ‖X.val.1‖ + ‖Y.val.1‖ :=
+    norm_periodicSobolevHn_succ_lp_le Lx Ly (s + 2) u.val.1
+  have d : ‖u.val.2‖ ≤ ‖R.val.2‖ + ‖X.val.2‖ + ‖Y.val.2‖ :=
+    norm_periodicSobolevHn_succ_lp_le Lx Ly s u.val.2
+  exact max_le
+    (v.trans (add_le_add (add_le_add (le_max_left _ _) (le_max_left _ _)) (le_max_left _ _)))
+    (d.trans (add_le_add (add_le_add (le_max_right _ _) (le_max_right _ _)) (le_max_right _ _)))
 
 end HigherEnergy
 

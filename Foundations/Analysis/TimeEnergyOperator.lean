@@ -244,6 +244,41 @@ theorem timeEnergyOperatorPath_comp_graphMap
   change (Q.compLpL 2 μ Au) t = BR t
   rw [hl, hAu, hBR, hP, hQ, map_add, h]
 
+variable {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+
+/-- Passing spatial forms through a map of zero-trace time graphs carries
+their spatial commutator bound to Bochner norms. The time-derivative terms
+cancel, and the bound can use a weaker spatial norm of the value. -/
+theorem norm_timeEnergyOperatorPath_commutator_le
+    (J : H →L[ℝ] V) (J' : K →L[ℝ] F) (a : ℝ)
+    (A : BoundedContinuousFunction ℝ (H →L[ℝ] V))
+    (B : BoundedContinuousFunction ℝ (K →L[ℝ] F))
+    (P : H →L[ℝ] K) (Q : V →L[ℝ] F) (hJ : J'.comp P = Q.comp J)
+    (S : H →L[ℝ] Z) {C : ℝ} (hC : 0 ≤ C)
+    (hA : ∀ᵐ t ∂μ, ∀ u, ‖B t (P u) - Q (A t u)‖ ≤ C * ‖S u‖)
+    (u : zeroTraceTimeGraph (μ := μ) J a) :
+    ‖timeEnergyOperatorPath J' a B (zeroTraceTimeGraphMap J J' a P Q hJ u) -
+      Q.compLpL 2 μ (timeEnergyOperatorPath J a A u)‖ ≤ C * ‖S.compLpL 2 μ u.val.1‖ := by
+  let R := zeroTraceTimeGraphMap (μ := μ) J J' a P Q hJ u
+  let Au := timeEnergyOperatorPath J a A u
+  let BR := timeEnergyOperatorPath J' a B R
+  let Qu := Q.compLpL 2 μ Au
+  let Su := S.compLpL 2 μ u.val.1
+  have hp : R.val.1 =ᵐ[μ] fun t => P (u.val.1 t) := P.coeFn_compLpL _
+  have hq : R.val.2 =ᵐ[μ] fun t => Q (u.val.2 t) := Q.coeFn_compLpL _
+  have e : ∀ᵐ t ∂μ, ‖(BR - Qu) t‖ ≤ ‖(C • Su) t‖ := by
+    filter_upwards [Q.coeFn_compLpL Au, timeEnergyOperatorPath_coe J a A u,
+      timeEnergyOperatorPath_coe J' a B R, hp, hq, hA, Lp.coeFn_sub BR Qu, Lp.coeFn_smul C Su,
+      S.coeFn_compLpL u.val.1] with t hl hAu hBR hP hQ h hsub hsmul hS
+    change Qu t = Q (Au t) at hl
+    change Su t = S (u.val.1 t) at hS
+    rw [hsub, hsmul, Pi.sub_apply, Pi.smul_apply, hl, hAu, hBR, hP, hQ, map_add,
+      add_sub_add_right_eq_sub, hS, norm_smul, Real.norm_of_nonneg hC]
+    exact h _
+  calc
+    ‖BR - Qu‖ ≤ ‖C • Su‖ := Lp.norm_le_norm_of_ae_le e
+    _ = C * ‖Su‖ := by rw [norm_smul, Real.norm_of_nonneg hC]
+
 end GraphMap
 
 end DufetelleMath.Analysis
