@@ -328,6 +328,23 @@ after `import Foundations.Analysis.PreconditionedResidualRadii`. [Lean source](.
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Unique integral Bochner adjoint of a terminal trace
+
+`dfm.analysis.bochner-terminal-adjoint-representation` · Level A · Certified
+
+**Hypotheses.** The source is Bochner L² of the dual of a real normed space with continuous linear Hilbert coordinates. The state operator is invertible and the terminal observation is bounded.
+
+**Conclusion.** There is a unique Bochner L² primal adjoint that gives the terminal payoff by integrated source duality. Its original norm is bounded by the product of both Hilbert coordinate bounds, the terminal map norm, the payoff norm and the inverse operator norm.
+
+**Formal proof.** Use the Hilbert coordinates on the pointwise dual and on the primal Bochner space. Riesz representation yields the integral pairing and inversion of the state operator gives uniqueness.
+
+**Scope.** The theorem gives the energy norm of the adjoint. Higher spatial regularity uses separate coefficient estimates.
+
+Lean declaration `DufetelleMath.Analysis.existsUnique_terminalTraceTransposition_bochner`
+after `import Foundations.Analysis.BochnerDualRepresentation`. [Lean source](../Foundations/Analysis/BochnerDualRepresentation.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Weighted Fourier derivative estimate from translation differences
 
 `dfm.analysis.fourier-derivative-difference-quotient-bound` · Level A · Certified

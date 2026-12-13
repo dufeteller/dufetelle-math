@@ -3461,6 +3461,69 @@
         "dfm.calibration.periodic-fourier-truncation-graph-convergence"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.bochner-terminal-adjoint-representation",
+      "title": "Unique integral Bochner adjoint of a terminal trace",
+      "domain": "analysis",
+      "tier": "A",
+      "name": "DufetelleMath.Analysis.existsUnique_terminalTraceTransposition_bochner",
+      "import_module": "Foundations.Analysis.BochnerDualRepresentation",
+      "keywords": [
+        "Bochner spaces",
+        "terminal transposition",
+        "Hilbert coordinates"
+      ],
+      "status": "certified",
+      "hypotheses": "The source is Bochner L² of the dual of a real normed space with continuous linear Hilbert coordinates. The state operator is invertible and the terminal observation is bounded.",
+      "conclusion": "There is a unique Bochner L² primal adjoint that gives the terminal payoff by integrated source duality. Its original norm is bounded by the product of both Hilbert coordinate bounds, the terminal map norm, the payoff norm and the inverse operator norm.",
+      "proof": "Use the Hilbert coordinates on the pointwise dual and on the primal Bochner space. Riesz representation yields the integral pairing and inversion of the state operator gives uniqueness.",
+      "limits": "The theorem gives the energy norm of the adjoint. Higher spatial regularity uses separate coefficient estimates.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.calibration.periodic-weak-energy-pivot-trace",
+      "title": "Bounded continuous pivot trace of the periodic weak energy graph",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.exists_periodicEnergyGraph_bounded_trace",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicEnergyPivotTrace",
+      "keywords": [
+        "periodic energy graph",
+        "pivot space",
+        "terminal trace"
+      ],
+      "status": "certified",
+      "hypotheses": "The spatial periods are positive. A state is in the zero-initial-trace periodic weak energy graph.",
+      "conclusion": "The pivot L² representative is continuous in time, agrees almost everywhere with the graph value and is zero initially. Evaluation at the terminal time defines a bounded linear map.",
+      "proof": "Use the constant diffusion inverse and identify the original graph value and dual rate of the constructed solution. The continuous representative is unique and the closed graph theorem gives boundedness.",
+      "limits": "The trace is measured in the pivot L² norm of the spatial field.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.calibration.periodic-energy-bochner-terminal-adjoint",
+      "title": "Unique periodic terminal adjoint in the weak Bochner energy space",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.existsUnique_periodicEnergyTerminalAdjoint",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicEnergyBochnerAdjoint",
+      "keywords": [
+        "periodic graph",
+        "weak adjoint",
+        "integral transposition"
+      ],
+      "status": "certified",
+      "hypotheses": "The spatial periods are positive and the periodic weak state operator is invertible. The observation is a bounded functional of the terminal pivot trace.",
+      "conclusion": "The terminal payoff has a unique integral representative in Bochner L² of the periodic first Sobolev jets. Its original norm is bounded by the terminal observation and inverse operator bounds times the factor sqrt(3).",
+      "proof": "The three original jet coordinates give a Hilbert chart with forward bound sqrt(3) and inverse bound one. Apply the integral Bochner representation to the weak graph's terminal pivot trace.",
+      "limits": "The result certifies the weak energy regularity H¹. An additional argument is needed for H² along the physical coefficient path.",
+      "related": [
+        "dfm.analysis.bochner-terminal-adjoint-representation",
+        "dfm.calibration.periodic-weak-energy-pivot-trace"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

@@ -1394,6 +1394,24 @@ l’adjoint se transporte par l’inverse de l’équivalence des sources.
 La différence en norme d’opérateur est majorée par
 `(‖Ψ−Φ‖ ‖tr‖ + ‖λ_K‖ ‖K−L‖) ‖L⁻¹‖`.
 
+Dans le graphe d’énergie, la valeur dans `L²` possède une représentante
+continue nulle à l’origine. Elle est obtenue par l’inverse de la
+diffusion constante, et sa restriction au temps terminal est une
+application linéaire bornée. Pour une source de Bochner à valeurs
+dans le dual d’un espace isomorphe à un Hilbert, le fonctionnel de
+transposition est représenté de façon unique par une trajectoire
+de Bochner dans l’espace primal. La paire intégrée utilise les
+formes linéaires originales et la borne inclut les deux normes du
+changement de coordonnées. Le transport du fonctionnel par un
+changement de coordonnées sur les tests transporte aussi cette
+trajectoire. Les bornes linéaires des incréments du générateur et
+du payoff donnent alors la même dépendance au pas de transport.
+Pour les jets périodiques d’ordre un, cette construction donne
+l’unique adjoint terminal dans `L²ₜH¹` de tout opérateur inversible
+du graphe d’énergie vers sa source duale. Le facteur de comparaison
+entre les normes de jets est `√3`.
+[Adjoint du graphe d’énergie](../DufetelleMath/MathematicalFinance/PeriodicEnergyBochnerAdjoint.lean) · [Trace du graphe d’énergie](../DufetelleMath/MathematicalFinance/PeriodicEnergyPivotTrace.lean) · [Représentation intégrale et transport](../Foundations/Analysis/BochnerDualRepresentation.lean)
+
 Le prix terminal est analytique sur la branche et sa dérivée vaut
 `λ(f_e)` sous la borne d’inversibilité du différentiel d’état. La
 composition avec la trace périodique renormalisée donne les restes

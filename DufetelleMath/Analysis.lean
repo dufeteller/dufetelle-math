@@ -41,6 +41,8 @@ import Foundations.Analysis.OrderedIntegralRemainder
 import Foundations.Analysis.ImplicitHolderTransfer
 import Foundations.Analysis.SchwartzQuadraticExponential
 import Foundations.Analysis.TerminalTraceTransposition
+import Foundations.Analysis.BochnerLinearEquiv
+import Foundations.Analysis.BochnerDualRepresentation
 import Foundations.Analysis.LinearLeastSquaresResidual
 import Foundations.Analysis.AnalyticTerminalPayoff
 import Foundations.Analysis.AnalyticMarkedPropagation
