@@ -3700,6 +3700,29 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.calibration.physical-marked-fibre-flux-bounds",
+      "title": "Total variation bounds for the weak flux defects in one factor fibre",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.physicalMarkedFibreFlux_integral_bounds",
+      "import_module": "DufetelleMath.MathematicalFinance.PhysicalMarkedFibreFlux",
+      "keywords": [
+        "marked densities",
+        "total variation",
+        "unbounded Heston factor",
+        "fibre masses"
+      ],
+      "status": "certified",
+      "hypotheses": "Both laws have positive mass and positive tilted mass on the fibre. The signed marks are dominated by their total densities, and the weighted displacement is integrable.",
+      "conclusion": "The diagonal, crossed and CIR-weighted defects after subtraction of the fixed-surface linear variations have explicit quadratic bounds in the weighted mass displacements.",
+      "proof": "Control the mass ratios by the same weighted displacement, apply Cauchy\u2013Schwarz to the crossed field, and use the exact flux cancellation identities before restoring the physical density units.",
+      "limits": "The estimate is on a single fibre. The market law, the rates of displacement across price and time and the adjoint pairings have to be established separately.",
+      "related": [
+        "dfm.calibration.exact-weak-dual-price-defect"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.finite-energy-squared-return-price-interval",
       "title": "Rational squared-return price interval for a finite-energy Itô increment",
       "domain": "finance",

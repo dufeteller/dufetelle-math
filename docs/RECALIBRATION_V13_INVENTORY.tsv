@@ -64,7 +64,7 @@ section	type	référence	label	page	titre	dépendances explicites	statut	déclar
 17	corollaire	17.2	cor:diracnew	33	Départ ponctuel et risque antérieur à la trace	th:arbit	Non commencé	—
 17	corollaire	17.3	cor:digitalnew	34	Coupons digitaux à dates discrètes	th:arbit, cor:diracnew, th:real	Non commencé	—
 18	section	18	sec:quotcancel	35	Reste de flux de Heston en topologie faible	—	Recensement des résultats	—
-18	proposition	18.1	prop:cancel	35	Défaut mesuré par les masses en fibre	sec:weakobservable, sec:comp	Non commencé	—
+18	proposition	18.1	prop:cancel	35	Défaut mesuré par les masses en fibre	sec:weakobservable, sec:comp	Les trois identités de flux, les bornes des déplacements normalisés et les trois bornes de variation totale en unités physiques sont démontrées pour les fibres positives et les marques dominées satisfaisant les hypothèses d’intégrabilité. L’intégration du reste de prix, le corollaire gamma et les vitesses sur les branches sélectionnées restent ouverts.	DufetelleMath.MathematicalFinance.physicalMarkedFibreFlux_integral_bounds; normalizedMarkedFibreFlux_integral_bounds; physicalMarkedFibreFlux_remainders_eq; normalizedFibre_mass_ratios_le_displacement; cirMultiplier_eq_normalizedProduct
 18	proposition	18.2	prop:concentration	36	Concentration dans l'espace d'énergie de Heston	sec:comp, prop:cancel	Non commencé	—
 19	section	19	sec:cirbranch	36	Fermeture non linéaire autour du facteur CIR	—	Recensement des résultats	—
 19	théorème	19.1	th:cirbranch	37	Branche locale pour $v=y$, à corrélation fixée	sec:comp	Non commencé	—
