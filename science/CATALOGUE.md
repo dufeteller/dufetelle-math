@@ -1495,6 +1495,23 @@ after `import LSV.MainTheorems.CalibratedWeakExistence`. [Lean source](../LSV/Ma
 
 [Related Lean applications](../Examples/ConstantCoefficients.lean)
 
+### Causal transfer of the renormalized periodic inverse bound
+
+`dfm.pde.periodic-lsv-initial-interval-inverse-bound` · Level A · Certified
+
+**Hypotheses.** Take invertible operators on a full and a shorter initial interval whose spatial families agree on the short interval. Assume the full inverse bound in the renormalized norm.
+
+**Conclusion.** The same bound applies to the short inverse in the renormalized norm that includes the continuous trace.
+
+**Formal proof.** Extend the short source by zero and restrict the full solution. Bochner coordinate restrictions preserve the primitive relation and intertwine the operators. The continuous traces agree on the shorter interval and their norm does not increase.
+
+**Scope.** The comparison uses identical spatial coefficients inside the shorter interval.
+
+Lean declaration `DufetelleMath.MathematicalFinance.periodicHigherInitialInverse_renormalized_bound`
+after `import DufetelleMath.MathematicalFinance.PeriodicInitialGraphRestriction`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicInitialGraphRestriction.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Certified price bounds on a prescribed two-fixing grid
 
 `dfm.finance.two-fixing-price-bounds` · Level A · Certified

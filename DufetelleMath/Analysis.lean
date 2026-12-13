@@ -30,6 +30,7 @@ import Foundations.Analysis.PreconditionedResidual
 import Foundations.Analysis.PreconditionedResidualRadii
 import Foundations.Analysis.PreconditionedSourceBranch
 import Foundations.Analysis.ShortTimeSource
+import Foundations.Analysis.InitialIntervalGraphRestriction
 import Foundations.Analysis.TaylorSegmentRemainder
 import Foundations.Analysis.TerminalTraceTransposition
 import Foundations.Analysis.BochnerPrimitive

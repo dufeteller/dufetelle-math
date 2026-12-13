@@ -1288,9 +1288,19 @@ de la branche donne l’analyticité en présence de la source fixe. Un même
 `τ` suffit pour toutes les données du rayon réduit. Lorsque la source
 continue représente la valeur du résidu spatial à la référence, sa
 coupure annule le terme de centrage presque partout sur `(0,τ]`. Le
-raccord à la référence stationnaire du tore et la restriction causale
-de l’inverse restent ouverts.
+raccord à la référence stationnaire du tore reste ouvert.
 [Branche analytique forcée](../Foundations/Analysis/PreconditionedSourceBranch.lean) · [Coupure initiale](../Foundations/Analysis/ShortTimeSource.lean)
+
+La restriction du graphe aux temps de `(0,τ]` conserve l’identité de
+primitive à trace initiale nulle. Les opérateurs paraboliques commutent
+avec la restriction lorsque leurs coefficients spatiaux coïncident sur
+cet intervalle. Si les deux opérateurs sont inversibles, la solution
+courte dépend seulement de la restriction de la source. Le prolongement
+par zéro de la source courte est isométrique. Sur le graphe périodique,
+la trace continue se restreint à chaque instant et la norme d’état
+renormalisée est contractante. La borne d’inverse `B` de l’intervalle
+auxiliaire vaut donc aussi sur l’intervalle court.
+[Restriction du graphe](../Foundations/Analysis/InitialIntervalGraphRestriction.lean) · [Borne périodique](../DufetelleMath/MathematicalFinance/PeriodicInitialGraphRestriction.lean)
 
 ## Transposition du payoff terminal au §6
 

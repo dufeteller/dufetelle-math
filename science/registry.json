@@ -2501,6 +2501,29 @@
           "dfm.pde.periodic-lsv-positive-perturbation-margin"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-initial-interval-inverse-bound",
+        "title": "Causal transfer of the renormalized periodic inverse bound",
+        "domain": "mathematical-finance",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.periodicHigherInitialInverse_renormalized_bound",
+        "import_module": "DufetelleMath.MathematicalFinance.PeriodicInitialGraphRestriction",
+        "keywords": [
+          "periodic parabolic graph",
+          "causal restriction",
+          "renormalized inverse"
+        ],
+        "status": "certified",
+        "hypotheses": "Take invertible operators on a full and a shorter initial interval whose spatial families agree on the short interval. Assume the full inverse bound in the renormalized norm.",
+        "conclusion": "The same bound applies to the short inverse in the renormalized norm that includes the continuous trace.",
+        "proof": "Extend the short source by zero and restrict the full solution. Bochner coordinate restrictions preserve the primitive relation and intertwine the operators. The continuous traces agree on the shorter interval and their norm does not increase.",
+        "limits": "The comparison uses identical spatial coefficients inside the shorter interval.",
+        "related": [
+          "dfm.pde.periodic-lsv-branch-from-physical-endpoint",
+          "dfm.analysis.analytic-forced-branch-initial-cutoff"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [
