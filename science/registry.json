@@ -3679,6 +3679,30 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.finance.gamma-factor-calendar-budget",
+      "title": "Certified squared-return variance budget for the stationary gamma factor",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.publishedGammaFactorVariance_le_calendar",
+      "import_module": "DufetelleMath.MathematicalFinance.SquaredReturnMomentLaws",
+      "keywords": [
+        "gamma factor",
+        "conditional variance",
+        "inverse moments",
+        "rational certificates"
+      ],
+      "status": "certified",
+      "hypotheses": "The positive factor has the gamma law with shape 12 and rate 12 on a standard Borel probability space. Conditioning is on a sub-sigma-algebra.",
+      "conclusion": "The normalized conditional variance averaged over the price law is at most the rational factor budget used by the stationary gamma row of the verified calendar.",
+      "proof": "Integrate positive and negative powers against the gamma density. The centered fourth moment and inverse fourth moment yield the bound by conditional Jensen and Cauchy–Schwarz. Check its outward rational square root with the calendar verifier.",
+      "limits": "The stationary marginal law is a hypothesis. The result holds for any coupling with the price.",
+      "related": [
+        "dfm.finance.normalized-conditional-factor-variance",
+        "dfm.finance.realized-squared-return-calendar"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.marked-path-price-analyticity",
       "title": "Analyticity of a finite Markov path payoff under marked propagation",
       "domain": "finance",

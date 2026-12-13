@@ -6,5 +6,7 @@ import DufetelleMath.Probability.BrownianFiltrationCompletion
 import Foundations.Probability.RationalTwoTimeLaw
 import Foundations.Probability.FiniteRealLaw
 import Foundations.Probability.MarkovMarkedPayoff
+import Foundations.Probability.CenteredFourthExpansion
+import Foundations.Probability.GammaPowerMoments
 
 /-! Probability laws, couplings, martingales and continuous paths. -/
