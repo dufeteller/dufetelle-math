@@ -3043,6 +3043,50 @@
         "dfm.pde.periodic-lsv-local-initial-primitive-mass"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.numerics.active-quote-reconstruction",
+      "title": "Unique quote reconstruction certified by the active KKT equations",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.activeQuoteKKT_strict_minimum",
+      "import_module": "DufetelleMath.MathematicalFinance.ActiveQuoteReconstruction",
+      "keywords": [
+        "quote reconstruction",
+        "quadratic objective",
+        "active constraints"
+      ],
+      "status": "certified",
+      "hypotheses": "The symmetric quadratic form is positive definite. The candidate satisfies stationarity and the active equalities with nonnegative multipliers.",
+      "conclusion": "Every different candidate satisfying the active inequalities has strictly higher objective.",
+      "proof": "Expand the quadratic objective around the stationary point. The linear term becomes the nonnegative multiplier pairing with the constraint slacks.",
+      "limits": "The result certifies a finite-dimensional reconstruction. Conditions on the entire reconstructed price surface must be supplied by its basis or constraints.",
+      "related": [
+        "dfm.numerics.conforming-least-squares"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.numerics.dupire-pointwise-differential",
+      "title": "Pointwise differential of the Dupire variance quotient",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.hasDerivAt_dupireVarianceFromJets",
+      "import_module": "DufetelleMath.MathematicalFinance.ActiveQuoteReconstruction",
+      "keywords": [
+        "Dupire",
+        "local variance",
+        "quote sensitivity"
+      ],
+      "status": "certified",
+      "hypotheses": "The strike and the second strike derivative of the call price are strictly positive.",
+      "conclusion": "The line derivative in a direction of time and strike derivatives is the quotient-rule expression of the manuscript.",
+      "proof": "Differentiate the affine numerator and denominator and simplify the quotient rule.",
+      "limits": "The inputs are the two price derivatives at a fixed point. Extending this map on a Banach space of price surfaces is a separate construction.",
+      "related": [
+        "dfm.numerics.active-quote-reconstruction"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

@@ -1950,6 +1950,23 @@ after `import DufetelleMath.MathematicalFinance.ButterflyColumns`. [Lean source]
 
 [Compiled application](../Examples/ButterflyCertificates.lean)
 
+### Pointwise differential of the Dupire variance quotient
+
+`dfm.numerics.dupire-pointwise-differential` · Level A · Certified
+
+**Hypotheses.** The strike and the second strike derivative of the call price are strictly positive.
+
+**Conclusion.** The line derivative in a direction of time and strike derivatives is the quotient-rule expression of the manuscript.
+
+**Formal proof.** Differentiate the affine numerator and denominator and simplify the quotient rule.
+
+**Scope.** The inputs are the two price derivatives at a fixed point. Extending this map on a Banach space of price surfaces is a separate construction.
+
+Lean declaration `DufetelleMath.MathematicalFinance.hasDerivAt_dupireVarianceFromJets`
+after `import DufetelleMath.MathematicalFinance.ActiveQuoteReconstruction`. [Lean source](../DufetelleMath/MathematicalFinance/ActiveQuoteReconstruction.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Quantitative analytic branch of the centered periodic LSV residual
 
 `dfm.pde.periodic-lsv-quantitative-recalibration-branch` · Level A · Certified
@@ -2196,6 +2213,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicUnforcedReference`. [Lea
 
 Lean declaration `DufetelleMath.MathematicalFinance.periodicStationaryRecalibration_unforced_initialPrimitive_physical`
 after `import DufetelleMath.MathematicalFinance.PeriodicShortTimeSourceLocality`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicShortTimeSourceLocality.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Unique quote reconstruction certified by the active KKT equations
+
+`dfm.numerics.active-quote-reconstruction` · Level A · Certified
+
+**Hypotheses.** The symmetric quadratic form is positive definite. The candidate satisfies stationarity and the active equalities with nonnegative multipliers.
+
+**Conclusion.** Every different candidate satisfying the active inequalities has strictly higher objective.
+
+**Formal proof.** Expand the quadratic objective around the stationary point. The linear term becomes the nonnegative multiplier pairing with the constraint slacks.
+
+**Scope.** The result certifies a finite-dimensional reconstruction. Conditions on the entire reconstructed price surface must be supplied by its basis or constraints.
+
+Lean declaration `DufetelleMath.MathematicalFinance.activeQuoteKKT_strict_minimum`
+after `import DufetelleMath.MathematicalFinance.ActiveQuoteReconstruction`. [Lean source](../DufetelleMath/MathematicalFinance/ActiveQuoteReconstruction.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

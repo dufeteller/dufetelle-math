@@ -1422,6 +1422,21 @@ l’identification de cette observation par la propriété de Markov restent
 à établir.
 [Propagation linéaire et marquage](../Foundations/Analysis/AnalyticMarkedPropagation.lean)
 
+## Reconstruction des cotations au §8
+
+Pour un strike positif et une courbure strictement positive, Lean
+vérifie le différentiel ponctuel de la variance de Dupire. Avec des
+contraintes actives de lignes indépendantes et une forme quadratique
+définie positive, le système actif est un isomorphisme linéaire. L’écart
+d’objectif est la somme du terme quadratique et des multiplicateurs
+pondérant les écarts aux contraintes. Des multiplicateurs non négatifs
+certifient ainsi l’unique optimum. Les signes stricts des multiplicateurs
+et des écarts inactifs se propagent dans un voisinage pour des chemins
+continus. Dans l’exemple scalaire, la projection `max(z,0)` est l’unique
+solution et sa différentiabilité échoue en zéro. Le raccord des surfaces
+continues admissibles au domaine périodique reste à établir.
+[Reconstruction et différentiel de Dupire](../DufetelleMath/MathematicalFinance/ActiveQuoteReconstruction.lean)
+
 ## Sensibilités numériques du §9
 
 Sur un sous-espace conforme de dimension finie, la projection orthogonale
