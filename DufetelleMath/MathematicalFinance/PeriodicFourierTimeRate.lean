@@ -2,6 +2,7 @@ import DufetelleMath.MathematicalFinance.PeriodicConformingSpaceTime
 import DufetelleMath.MathematicalFinance.PeriodicFourierGraphTail
 import DufetelleMath.MathematicalFinance.PeriodicSobolevTimeAlgebra
 import Foundations.Analysis.TimeMeshApproximation
+import Mathlib.Analysis.Real.Pi.Bounds
 
 /-! The combined Fourier and time mesh approximation estimate. -/
 
@@ -170,6 +171,50 @@ theorem exists_periodicFourierTime_spatial_temporal_error {T : ℝ} (hT : 0 ≤ 
   obtain ⟨w, hw, ht⟩ := exists_periodicFourierTime_approximation_error hT s N n v q hq g d₀ hg
   have hs := norm_periodicHigherEnergyGraphFourierBox_restrict_sub_le N j u
   exact ⟨w,hw,(norm_sub_le_norm_sub_add_norm_sub _ (Z T s N v) _).trans (add_le_add hs ht)⟩
+
+private theorem unit_periodic_spectral_factor_le_inverse_pow (N j : ℕ) (hN : 1 ≤ N) :
+    (1 + (2*Real.pi*N)^2)^(-(j : ℝ)/2) ≤ ((N : ℝ)^j)⁻¹ := by
+  have hNp : 0 < (N : ℝ) := by exact_mod_cast (show 0 < N by omega)
+  have hπ : 1 ≤ 2*Real.pi := by linarith [Real.pi_gt_three]
+  have hB : (N : ℝ) ^ 2 ≤ 1 + (2*Real.pi*N)^2 := by
+    have hC : (N : ℝ) ≤ 2*Real.pi*N := by
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right hπ hNp.le
+    exact ((sq_le_sq₀ hNp.le (hNp.le.trans hC)).mpr hC).trans (le_add_of_nonneg_left zero_le_one)
+  calc
+    _ ≤ ((N : ℝ)^2)^(-(j : ℝ)/2) :=
+      Real.rpow_le_rpow_of_nonpos (by positivity) hB (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (Nat.cast_nonneg j)) (by norm_num))
+    _ = ((N : ℝ)^j)⁻¹ := by
+      rw [← Real.rpow_natCast, ← Real.rpow_mul hNp.le]
+      rw [show (↑(2 : ℕ) : ℝ) * (-(j : ℝ)/2) = -(j : ℝ) by push_cast; ring]
+      rw [Real.rpow_neg hNp.le, Real.rpow_natCast]
+
+
+set_option maxHeartbeats 3000000 in
+set_option synthInstance.maxHeartbeats 180000 in
+/-- For an integer gain of spatial regularity, the actual conforming
+candidate has the rate `N⁻ʲ + k` in the parabolic graph. -/
+theorem exists_periodicFourierTime_trial_rate {T : ℝ} (hT : 0 ≤ T) (s j : ℕ)
+    (u : X T (s+j)) (q : Y T (s+2)) (g : Y T s) (d₀ : H s) :
+    let v := periodicHigherEnergyGraphRestrict 1 1 T (Nat.le_add_right s j) u
+    (J s).compLpL 2 (μ T) q = v.val.2 →
+    (v.val.2 =ᵐ[μ T] fun t => d₀ + ∫ x in (0 : ℝ)..t, g x ∂μ T) →
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ N n : ℕ, 1 ≤ N →
+      ∃ w : X T s, w ∈ periodicConformingFourierTimeSpace hT s N n ∧
+        ‖v-w‖ ≤ C * (((N : ℝ)^j)⁻¹ + T/((n : ℝ)+1)) := by
+  intro v hq hg
+  let cS := Real.sqrt ((3 : ℝ)^(s+j+3)) * ‖u‖
+  let cT := max (chartNorm (s+2) * ‖q‖) (chartNorm s * ‖g‖)
+  have hcS : 0 ≤ cS := mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg u)
+  refine ⟨max cS cT, hcS.trans (le_max_left _ _), fun N n hN => ?_⟩
+  have hex := @exists_periodicFourierTime_spatial_temporal_error T hT s N n j u q g d₀ hq hg
+  obtain ⟨w,hw,herr⟩ := hex
+  refine ⟨w,hw, herr.trans ?_⟩
+  have hs : (1 + (2*Real.pi*N)^2)^(-(j : ℝ)/2) * cS ≤ ((N : ℝ)^j)⁻¹ * max cS cT :=
+    (mul_le_mul_of_nonneg_right (unit_periodic_spectral_factor_le_inverse_pow N j hN) hcS).trans
+      (mul_le_mul_of_nonneg_left (le_max_left _ _) (by positivity))
+  have ht : T/((n : ℝ)+1) * cT ≤ T/((n : ℝ)+1) * max cS cT :=
+    mul_le_mul_of_nonneg_left (le_max_right _ _) (by positivity)
+  exact (add_le_add (by simpa only [cS,mul_assoc] using hs) ht).trans_eq (by ring)
 
 end
 end DufetelleMath.MathematicalFinance

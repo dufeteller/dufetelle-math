@@ -126,5 +126,39 @@ theorem periodicConformingFourierTimeSpace_mono {T : ℝ} (hT : 0 ≤ T) (s n : 
   rintro w ⟨c,rfl⟩
   exact ⟨fun j => I (c j), rfl⟩
 
+private theorem density_of_refined_cutoffs {E : Type*} [PseudoMetricSpace E]
+    (u : E) (z : ℕ → E) (W : ℕ → ℕ → Set E)
+    (hmono : ∀ {N M} (n : ℕ), N ≤ M → W N n ⊆ W M n)
+    (hs : Tendsto z atTop (𝓝 u))
+    (ht : ∀ N (ε : ℝ), 0 < ε → ∀ᶠ n in atTop, ∃ w ∈ W N n, dist w (z N) < ε)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ N₀ n₀ : ℕ, ∀ N ≥ N₀, ∀ n ≥ n₀, ∃ w ∈ W N n, dist w u < ε := by
+  obtain ⟨N₀, hN₀⟩ := Metric.tendsto_atTop.mp hs (ε/2) (by positivity)
+  have hz := hN₀ N₀ le_rfl
+  obtain ⟨n₀,hfine⟩ := eventually_atTop.mp (ht N₀ (ε/2) (by positivity))
+  refine ⟨N₀,n₀,fun N hN n hn => ?_⟩
+  obtain ⟨w, hw, hdist⟩ := hfine n hn
+  exact ⟨w, hmono n hN hw, (dist_triangle _ (z N₀) _).trans_lt
+    ((add_lt_add hdist hz).trans_eq (by ring))⟩
+
+set_option maxHeartbeats 3200000 in
+set_option synthInstance.maxHeartbeats 180000 in
+/-- Each trajectory can be approximated in the original parabolic graph
+by every sufficiently large frequency cutoff and every sufficiently fine time mesh. -/
+theorem exists_periodicConformingFourierTimeSpace_dist_lt {T : ℝ} (hT : 0 ≤ T) (s : ℕ)
+    (u : X T s) {ε : ℝ} (hε : 0 < ε) :
+    ∃ N₀ n₀ : ℕ, ∀ N ≥ N₀, ∀ n ≥ n₀, ∃ w : X T s,
+      w ∈ periodicConformingFourierTimeSpace hT s N n ∧ dist w u < ε := by
+  let W (N n : ℕ) : Set ↥(X T s) := periodicConformingFourierTimeSpace hT s N n
+  let z (N : ℕ) : X T s := Z T s N u
+  have hmono (N M n : ℕ) (h : N ≤ M) : W N n ⊆ W M n :=
+    periodicConformingFourierTimeSpace_mono hT s n h
+  have hS : Tendsto z atTop (𝓝 u) :=
+    tendsto_periodicHigherEnergyGraphFourierBox zero_lt_one zero_lt_one T s u
+  have hT' (N : ℕ) (δ : ℝ) (hδ : 0 < δ) :
+      ∀ᶠ n in atTop, ∃ w ∈ W N n, dist w (z N) < δ :=
+    eventually_exists_periodicConformingFourierTimeSpace_dist_lt_cutoff hT s N u hδ
+  exact density_of_refined_cutoffs (E := ↥(X T s)) u z W (fun {N M} => hmono N M) hS hT' hε
+
 end
 end DufetelleMath.MathematicalFinance

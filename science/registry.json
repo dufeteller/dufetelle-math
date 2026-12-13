@@ -3612,6 +3612,29 @@
         "dfm.calibration.torus-bochner-fourier-difference-quotient"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.calibration.periodic-fourier-time-independent-density",
+      "title": "Conforming density with independent periodic space and time refinements",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.exists_periodicConformingFourierTimeSpace_dist_lt",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicFourierTimeDensity",
+      "keywords": [
+        "conforming periodic space",
+        "independent refinements",
+        "graph norm density"
+      ],
+      "status": "certified",
+      "hypotheses": "The spatial periods are one. The target belongs to the zero-trace parabolic graph.",
+      "conclusion": "For any positive tolerance there are independent spatial and temporal thresholds such that every trial space beyond both thresholds contains an approximation within that tolerance.",
+      "proof": "Choose a fixed frequency box for half of the tolerance, use density in time within that box, then use inclusion for every larger frequency box.",
+      "limits": "The statement gives approximation in the state norm. A separate least-squares estimate transfers this convergence to minimizers.",
+      "related": [
+        "dfm.calibration.periodic-fourier-time-density-at-cutoff",
+        "dfm.calibration.periodic-fourier-time-least-squares"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

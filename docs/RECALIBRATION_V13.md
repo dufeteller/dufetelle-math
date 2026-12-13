@@ -1595,7 +1595,18 @@ Pour une trajectoire quelconque, à coupure spatiale fixée, la
 restriction de Sobolev est un isomorphisme entre les espaces d’essai
 du même ensemble de modes. La densité des taux temporels donne alors
 la convergence vers la trajectoire tronquée. L’espace conforme est
-croissant en la coupure spatiale.
+croissant en la coupure spatiale. On peut fixer un seuil pour chacune
+des deux résolutions. Au-delà des deux seuils, une trajectoire
+conforme se trouve dans le voisinage demandé de toute solution
+du graphe. Pour les trajectoires régulières, la majoration
+spectrale donne explicitement le taux `N⁻ʲ + k` des candidats lorsque
+`N ≥ 1`.
+
+La comparaison d’erreur est également certifiée pour tout
+minimiseur exact du résidu hilbertien. Elle multiplie l’erreur de
+n’importe quel candidat conforme par `B ‖E L‖`, où `E` est
+l’identification de la source avec sa norme hilbertienne.
+[Comparaison avec le minimiseur](../DufetelleMath/MathematicalFinance/PeriodicFourierTimeMinimizerBound.lean)
 [Erreur combinée](../DufetelleMath/MathematicalFinance/PeriodicFourierTimeRate.lean) · [Densité après coupure](../DufetelleMath/MathematicalFinance/PeriodicFourierTimeDensity.lean)
 [Espace d’essai et minimiseur](../DufetelleMath/MathematicalFinance/PeriodicConformingSpaceTime.lean) · [Reconstruction et erreurs de Bochner](../Foundations/Analysis/TimeMeshReconstruction.lean) · [Densité et transport des estimations](../Foundations/Analysis/TimeMeshApproximation.lean) · [Borne spectrale dans le graphe](../DufetelleMath/MathematicalFinance/PeriodicFourierGraphTail.lean) · [Troncature dans le graphe parabolique](../DufetelleMath/MathematicalFinance/PeriodicFourierGraphTruncation.lean)
 
