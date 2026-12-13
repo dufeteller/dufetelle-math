@@ -1553,6 +1553,24 @@ d’ordres `r l` et `−r l′`. Les conditions sur les moments des
 profils non compacts sont traitées séparément.
 [Perte centrée en fibre et bornes intégrées](../DufetelleMath/MathematicalFinance/CenteredMomentSharpness.lean)
 
+## Trace gaussienne du facteur au §12.2
+
+La loi jointe combine une normale standard pour `X` et, conditionnellement
+à `X = x`, deux normales de variance `σ²` et de moyennes `bx` et `−bx`.
+Lean identifie cette désintégration et la marginale du facteur,
+une normale centrée de variance `σ² + b²`. La loi jointe a une densité
+lisse et strictement positive dès que `σ² > 0`. Elle admet un moment
+exponentiel quadratique ainsi que tous les moments réels de `exp(βY)`.
+
+La transformée de Laplace conditionnelle donne
+`M(x) = exp(σ² β²/2) cosh(βbx)` et
+`J(x) = exp(σ² β²) cosh²(βbx)`. Si `βb ≠ 0`, chaque borne pour `J`
+est dépassée sur un ouvert de masse gaussienne positive. La quantité
+de Fisher de la densité est finie dans chaque direction, par la borne
+quadratique des scores de ses deux composantes et les seconds moments
+des marginales. Les semi-normes de Schwartz restent à formaliser.
+[Mélange gaussien et mesure conditionnelle](../DufetelleMath/MathematicalFinance/GaussianOUTrace.lean)
+
 ## Chemin des sections 53 à 58
 
 | Référence | Dépendances à formaliser ou à raccorder | Difficulté et réemploi |

@@ -3233,6 +3233,26 @@
       "limits": "In a normalized fibre the coefficient J−1 is attained by the inverse-weight score. The result requires the stated moment budget on the marginal measure.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.calibration.gaussian-ou-trace-moment-obstruction",
+      "title": "Unbounded conditional moment product under a Gaussian price marginal",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.gaussianOUTrace_not_ae_bounded_moment_product",
+      "import_module": "DufetelleMath.MathematicalFinance.GaussianOUTrace",
+      "keywords": [
+        "Gaussian mixture",
+        "conditional inverse moment",
+        "Ornstein–Uhlenbeck trace"
+      ],
+      "status": "certified",
+      "hypotheses": "The price has the standard Gaussian law. The two conditional factor means have opposite slopes b and −b and a common variance. The variance profile is exp(beta y), with b and beta nonzero.",
+      "conclusion": "The direct and inverse conditional variance moments have an essentially unbounded product under the Gaussian price law.",
+      "proof": "Compute the conditional Gaussian Laplace transforms. The product is the square of a hyperbolic cosine times a fixed positive constant. A strict superlevel set is open, nonempty and has positive Gaussian measure.",
+      "limits": "This is a statement about an initial trace. The construction does not assert that a point-start diffusion attains it at a later time.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
