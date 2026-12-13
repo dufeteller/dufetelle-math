@@ -1404,6 +1404,34 @@ l’identification de cette observation par la propriété de Markov restent
 à établir.
 [Propagation linéaire et marquage](../Foundations/Analysis/AnalyticMarkedPropagation.lean)
 
+## Sensibilités numériques du §9
+
+Sur un sous-espace conforme de dimension finie, la projection orthogonale
+sur l’image de l’opérateur donne l’unique minimiseur du résidu continu.
+La borne d’inversion `B` contrôle son erreur dans la norme d’état. La
+minimalité borne cette erreur par `B ‖L‖ ‖L⁻¹ f − v‖` pour tout
+concurrent conforme `v`. Si une famille de concurrents converge dans
+la norme d’état, les minimiseurs convergent vers la même tangente.
+Pour appliquer la projection au graphe périodique, il reste à raccorder
+la norme hilbertienne des jets à la norme du graphe utilisée par
+l’inverse parabolique.
+[Minimisation et convergence](../Foundations/Analysis/LinearLeastSquaresResidual.lean)
+
+Le résidu est orthogonal à chaque image d’un élément de base. Lean
+vérifie alors les équations normales, la positivité stricte de la forme
+de Gram sur les vecteurs de coefficients non nuls et l’identité de
+transposition `payoff · c = z · d`.
+[Équations normales et transposition](../Foundations/Analysis/LinearLeastSquaresResidual.lean)
+
+Le certificat pour tout candidat `w` inclut les erreurs de l’opérateur
+et de la source. Avec `K` et `g` approchés et leurs erreurs bornées par
+`εL` et `εf`, sa borne vaut `B (‖g − K w‖ + εf + εL ‖w‖)`.
+Une observation terminale linéaire bornée multiplie le certificat de
+résidu par la norme de l’observation. La construction des sous-espaces
+de Fourier avec interpolation affine en temps, leur densité et le taux
+`N⁻ʲ + k` restent à établir.
+[Certificats de résidu](../Foundations/Analysis/LinearLeastSquaresResidual.lean)
+
 ## Chemin des sections 53 à 58
 
 | Référence | Dépendances à formaliser ou à raccorder | Difficulté et réemploi |

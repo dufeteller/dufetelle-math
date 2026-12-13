@@ -2888,6 +2888,50 @@
         "dfm.pde.periodic-lsv-analytic-initial-primitive-branch"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.numerics.conforming-least-squares",
+      "title": "Unique conforming least-squares sensitivity and residual bound",
+      "domain": "numerical-analysis",
+      "tier": "A",
+      "name": "DufetelleMath.Analysis.existsUnique_conforming_leastSquares",
+      "import_module": "Foundations.Analysis.LinearLeastSquaresResidual",
+      "keywords": [
+        "periodic LSV",
+        "least squares",
+        "residual certificate"
+      ],
+      "status": "certified",
+      "hypotheses": "The continuous linear state operator into a real inner-product space is invertible with inverse norm at most B. The conforming trial space is finite dimensional.",
+      "conclusion": "There is a unique conforming minimizer. B times its continuous residual bounds the state error and is at most B times the operator norm times any conforming approximation error.",
+      "proof": "Orthogonally project the source onto the finite-dimensional operator image and use injectivity and the inverse bound.",
+      "limits": "Convergence requires approximation in the state norm. The Fourier and time approximation rates require separate estimates.",
+      "related": [
+        "dfm.numerics.continuous-sensitivity-approximate-residual"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.numerics.continuous-sensitivity-approximate-residual",
+      "title": "Continuous sensitivity certificate from an approximate source and operator",
+      "domain": "numerical-analysis",
+      "tier": "A",
+      "name": "DufetelleMath.Analysis.norm_inverse_sub_le_approximate_residual",
+      "import_module": "Foundations.Analysis.LinearLeastSquaresResidual",
+      "keywords": [
+        "periodic LSV",
+        "sensitivity",
+        "residual certificate"
+      ],
+      "status": "certified",
+      "hypotheses": "The true state operator is invertible with a known inverse bound. The source error and the operator error are bounded in their continuous norms.",
+      "conclusion": "For any candidate the error is bounded by the inverse bound times the approximate continuous residual plus the source error and the operator error times the candidate norm.",
+      "proof": "Decompose the true residual, apply the triangle inequality and then the inverse bound.",
+      "limits": "Application to numeric data requires certified bounds in the continuous norms, including any discretization and quadrature errors.",
+      "related": [
+        "dfm.numerics.conforming-least-squares"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

@@ -1381,6 +1381,40 @@ This result was already indexed in release 1.0.0.
 
 ## Numerical analysis
 
+### Continuous sensitivity certificate from an approximate source and operator
+
+`dfm.numerics.continuous-sensitivity-approximate-residual` · Level A · Certified
+
+**Hypotheses.** The true state operator is invertible with a known inverse bound. The source error and the operator error are bounded in their continuous norms.
+
+**Conclusion.** For any candidate the error is bounded by the inverse bound times the approximate continuous residual plus the source error and the operator error times the candidate norm.
+
+**Formal proof.** Decompose the true residual, apply the triangle inequality and then the inverse bound.
+
+**Scope.** Application to numeric data requires certified bounds in the continuous norms, including any discretization and quadrature errors.
+
+Lean declaration `DufetelleMath.Analysis.norm_inverse_sub_le_approximate_residual`
+after `import Foundations.Analysis.LinearLeastSquaresResidual`. [Lean source](../Foundations/Analysis/LinearLeastSquaresResidual.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Unique conforming least-squares sensitivity and residual bound
+
+`dfm.numerics.conforming-least-squares` · Level A · Certified
+
+**Hypotheses.** The continuous linear state operator into a real inner-product space is invertible with inverse norm at most B. The conforming trial space is finite dimensional.
+
+**Conclusion.** There is a unique conforming minimizer. B times its continuous residual bounds the state error and is at most B times the operator norm times any conforming approximation error.
+
+**Formal proof.** Orthogonally project the source onto the finite-dimensional operator image and use injectivity and the inverse bound.
+
+**Scope.** Convergence requires approximation in the state norm. The Fourier and time approximation rates require separate estimates.
+
+Lean declaration `DufetelleMath.Analysis.existsUnique_conforming_leastSquares`
+after `import Foundations.Analysis.LinearLeastSquaresResidual`. [Lean source](../Foundations/Analysis/LinearLeastSquaresResidual.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Checked uniform width of convex envelopes
 
 `dfm.optimization.checked-convex-envelope` · Level B · Certified

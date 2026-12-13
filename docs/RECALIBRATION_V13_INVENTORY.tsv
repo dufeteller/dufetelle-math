@@ -30,7 +30,7 @@ section	type	référence	label	page	titre	dépendances explicites	statut	déclar
 7	proposition	7.1	prop:line	11	Borne de risque après recalibration sur la droite	—	Non commencé	—
 8	section	8	sec:quotes	12	Des cotations aux sensibilités	—	Recensement des résultats	—
 9	section	9	sec:num	13	Sensibilités numériques et certificat de résidu	—	Recensement des résultats	—
-9	proposition	9.1	prop:disc	13	Erreur de sensibilité et consistance	—	Non commencé	—
+9	proposition	9.1	prop:disc	13	Erreur de sensibilité et consistance	—	Formalisation partielle. Dans un espace de sources à produit scalaire, existence et unicité du minimiseur conforme de dimension finie, contrôle du résidu et quasi-optimalité. Positivité de la matrice de Gram, équations normales exactes et identité de la résolution transposée. Convergence conditionnée à l’approximation dans la norme d’état et certificats pour l’observation et les erreurs de source et d’opérateur. Le raccord de la norme hilbertienne périodique, la construction du maillage et de la coupure de Fourier, leur densité et le taux N⁻ʲ + k restent à établir.	DufetelleMath.Analysis.existsUnique_conforming_leastSquares; norm_inverse_sub_le_residual; norm_inverse_sub_le_approximate_residual; norm_observation_sub_le_residual; conforming_leastSquares_gram_pos; conforming_leastSquares_normal_equations; conforming_leastSquares_transpose_value; tendsto_conforming_leastSquares
 10	section	10	sec:open	14	Facteurs non compacts et questions ouvertes	—	Recensement des résultats	—
 11	section	11	sec:lean	15	Inventaire DufetelleMath et dépendances de preuve	—	Recensement des résultats	—
 12	section	12	sec:noncompact	18	Le poids conditionnel sur un domaine non compact	—	Recensement des résultats	—
