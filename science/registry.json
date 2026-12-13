@@ -3839,6 +3839,29 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.calibration.exponential-ou-energy-multiplier-obstruction",
+      "title": "Failure of the exponential multiplier bound in Gaussian energy",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.not_expOUGaussian_energyMultiplier_bound_mean",
+      "import_module": "DufetelleMath.MathematicalFinance.ExponentialOUEnergyObstruction",
+      "keywords": [
+        "exponential factor",
+        "Gaussian energy",
+        "smooth compact test",
+        "unbounded multiplier"
+      ],
+      "status": "certified",
+      "hypotheses": "The Gaussian variance is positive and the exponential slope is nonzero. The Gaussian mean is arbitrary.",
+      "conclusion": "No constant bounds the exponential weighted square integral by the Gaussian square norm and gradient energy on every smooth compact test.",
+      "proof": "Translate a smooth compact bump of fixed width smaller than the absolute slope times the Gaussian variance. The maximum possible Gaussian decay across the strip is slower than the exponential weight grows. Reflection and translation handle the other slope sign and mean.",
+      "limits": "The estimate concerns the Gaussian energy of the factor tests. It does not settle differentiability of market-selected prices.",
+      "related": [
+        "dfm.calibration.exponential-ou-compensation-obstruction"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.finite-energy-squared-return-price-interval",
       "title": "Rational squared-return price interval for a finite-energy Itô increment",
       "domain": "finance",
