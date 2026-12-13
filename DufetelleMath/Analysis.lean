@@ -52,5 +52,6 @@ import Foundations.Analysis.FourierDifferenceQuotient
 import Foundations.Analysis.BochnerPrimitive
 import Foundations.Analysis.PeriodicFibreKernel
 import Foundations.Analysis.UniformIntervalSubdivision
+import Foundations.Analysis.BochnerL2Representation
 
 /-! Analysis, weak differentiation, Sobolev estimates and Hilbert-space tools. -/

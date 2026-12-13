@@ -8,5 +8,6 @@ import Foundations.Probability.FiniteRealLaw
 import Foundations.Probability.MarkovMarkedPayoff
 import Foundations.Probability.CenteredFourthExpansion
 import Foundations.Probability.GammaPowerMoments
+import Foundations.Probability.MartingaleIncrementSecondMoment
 
 /-! Probability laws, couplings, martingales and continuous paths. -/

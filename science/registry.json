@@ -3679,6 +3679,29 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.finance.finite-energy-squared-return-price-interval",
+      "title": "Rational squared-return price interval for a finite-energy Itô increment",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.SquaredReturnDailyBudget.interval_of_finiteEnergy_logIncrement",
+      "import_module": "DufetelleMath.MathematicalFinance.RealizedItoIncrement",
+      "keywords": [
+        "Itô isometry",
+        "quadratic variance",
+        "Bochner integral",
+        "squared log returns"
+      ],
+      "status": "certified",
+      "hypotheses": "The log increment is the difference of a finite-energy stochastic integral and half the variance drift. The instantaneous variance has an integrable L² representative and its mean and dispersion obey a verified daily rational budget.",
+      "conclusion": "The expected squared log increment lies between the verified rational price endpoints.",
+      "proof": "Obtain the interval Itô isometry by subtracting deterministic prefix isometries and using martingale orthogonality. Match the Bochner integral to the variance on each path by testing measurable sets before applying the squared-return envelope.",
+      "limits": "The log dynamics and the bounds on the variance process are hypotheses.",
+      "related": [
+        "dfm.finance.realized-squared-return-calendar"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.prescribed-lognormal-mixture-spatial-regularity",
       "title": "Uniform first and second derivatives of the prescribed mixture local variance",
       "domain": "finance",
