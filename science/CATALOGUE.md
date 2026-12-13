@@ -1595,6 +1595,23 @@ after `import DufetelleMath.MathematicalFinance.RationalTwoTimeMarket`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.QuotePolicy.not_guarantees_of_common_box`
 after `import DufetelleMath.MathematicalFinance.AdaptiveQuoteLowerBound`. [Lean source](../DufetelleMath/MathematicalFinance/AdaptiveQuoteLowerBound.lean)
 
+### Continuous strong source at a smooth periodic reference
+
+`dfm.pde.periodic-lsv-continuous-reference-source` · Level A · Certified
+
+**Hypotheses.** Use smooth unit-periodic reference data with jointly continuous spatial jets to order s+2, and time-algebra coefficients realizing the smooth flux coefficients.
+
+**Conclusion.** The spatial source at zero increment has a continuous time representative in H^s for the strong Bochner equation.
+
+**Formal proof.** Realize each of the four physical flux products by its continuous H^(s+2) representative. Apply the four bounded spatial source maps and combine their values.
+
+**Scope.** The result concerns the reference source used in the initial-interval cutoff.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_periodicPhysicalSource_continuous_reference`
+after `import DufetelleMath.MathematicalFinance.PeriodicContinuousReferenceSource`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicContinuousReferenceSource.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Direct data differential of the recalculated periodic LSV source
 
 `dfm.pde.periodic-lsv-direct-data-source-derivative` · Level A · Certified

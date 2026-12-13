@@ -1296,6 +1296,16 @@ Lean obtient alors l’équation non forcée au sens de la primitive de
 Bochner sur `(0,τ]` avec la valeur initiale prescrite.
 [Calcul stationnaire](../DufetelleMath/MathematicalFinance/PeriodicUnforcedReference.lean) · [Branche analytique forcée](../Foundations/Analysis/PreconditionedSourceBranch.lean) · [Coupure initiale](../Foundations/Analysis/ShortTimeSource.lean)
 
+
+Les quatre flux de la source au centre ont des représentants continus
+en temps lorsque leurs coefficients sont réalisés par les jets spatiaux
+continus de la référence. Les opérateurs spatiaux bornés donnent alors
+un représentant continu dans `H^s` de la source de Bochner. Pour une
+densité stationnaire positive, la densité conditionnelle hérite d’un
+minorant strict sur le tore et se prolonge par constance en temps avec
+dérivée nulle.
+[Source de référence continue](../DufetelleMath/MathematicalFinance/PeriodicContinuousReferenceSource.lean) · [Densité conditionnelle stationnaire](../DufetelleMath/MathematicalFinance/PeriodicStationaryWeight.lean)
+
 La restriction du graphe aux temps de `(0,τ]` conserve l’identité de
 primitive à trace initiale nulle. Les opérateurs paraboliques commutent
 avec la restriction lorsque leurs coefficients spatiaux coïncident sur

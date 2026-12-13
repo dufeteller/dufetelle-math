@@ -2682,6 +2682,29 @@
         "dfm.analysis.analytic-terminal-payoff-adjoint-derivative"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.pde.periodic-lsv-continuous-reference-source",
+      "title": "Continuous strong source at a smooth periodic reference",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.exists_periodicPhysicalSource_continuous_reference",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicContinuousReferenceSource",
+      "keywords": [
+        "periodic LSV",
+        "continuous source",
+        "initial interval"
+      ],
+      "status": "certified",
+      "hypotheses": "Use smooth unit-periodic reference data with jointly continuous spatial jets to order s+2, and time-algebra coefficients realizing the smooth flux coefficients.",
+      "conclusion": "The spatial source at zero increment has a continuous time representative in H^s for the strong Bochner equation.",
+      "proof": "Realize each of the four physical flux products by its continuous H^(s+2) representative. Apply the four bounded spatial source maps and combine their values.",
+      "limits": "The result concerns the reference source used in the initial-interval cutoff.",
+      "related": [
+        "dfm.pde.periodic-lsv-stationary-cutoff-unforced-primitive",
+        "dfm.pde.periodic-lsv-branch-from-physical-endpoint"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
