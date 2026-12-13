@@ -1498,9 +1498,25 @@ Les sommes finies des modes de Fourier d’un champ de Bochner
 convergent fortement vers ce champ lorsque les ensembles de modes
 croissent par inclusion. La synthèse finie dans le jet réel applique
 à chaque coefficient les multiplicateurs de dérivation de la
-coordonnée demandée. Le gain `H²` de l’adjoint sur le chemin physique
-reste ouvert.
+coordonnée demandée.
 [Sommes de Fourier de Bochner](../DufetelleMath/MathematicalFinance/PeriodicBochnerFourierSynthesis.lean) · [Synthèse du jet](../DufetelleMath/MathematicalFinance/PeriodicFourierGraphTruncation.lean)
+
+Sur le chemin physique, des jets primitifs d’ordre deux conjointement
+continus bornent uniformément les neuf coefficients et leurs dérivées
+spatiales. La projection de fibre et les multiplications commutent
+avec la translation selon les coefficients translatés. Le commutateur
+de la forme faible se relève au graphe parabolique et contrôle la
+variation du générateur conjugué en norme d’opérateur.
+
+L’adjoint terminal associé à l’opérateur d’énergie inversible possède
+un représentant dans `L²ₜ H²` pour tout payoff périodique dans `H¹`.
+La translation axiale du payoff dans le pivot est bornée par
+`|δ| ‖Φ‖_{H¹}`. Les invariances du graphe et de l’appariement dual
+donnent la borne de différence de l’adjoint. Le critère de Fourier
+assemble alors un jet de Bochner d’ordre deux dont la restriction
+coïncide avec l’adjoint faible. La paire de cet adjoint avec la source
+d’énergie évalue le payoff terminal.
+[Gain de Sobolev sur le chemin physique](../DufetelleMath/MathematicalFinance/PeriodicPhysicalAdjointRegularity.lean) · [Payoffs périodiques dans le pivot](../DufetelleMath/MathematicalFinance/PeriodicTerminalPayoffShift.lean) · [Relèvement de Bochner par quotients de différences](../DufetelleMath/MathematicalFinance/PeriodicBochnerSobolevDifference.lean)
 
 Pour le corollaire 6.2, le relèvement d’une donnée initiale suivi de la
 correction à trace nulle résout l’équation homogène et conserve la

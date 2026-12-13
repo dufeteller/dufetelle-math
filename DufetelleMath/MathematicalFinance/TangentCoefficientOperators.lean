@@ -1,3 +1,5 @@
+import DufetelleMath.MathematicalFinance.RectangleTranslationCoefficientCovariance
+import DufetelleMath.MathematicalFinance.PeriodicWeakEnergyTranslation
 import DufetelleMath.MathematicalFinance.TangentSobolevCurrents
 import Foundations.Analysis.LpBoundedMultiplier
 import Foundations.MeasureTheory.L2FibreIntegral
@@ -6,7 +8,7 @@ import Mathlib.Topology.ContinuousMap.Compact
 /-! Supremum norm dependence of the unit-periodic tangent currents. -/
 
 open MeasureTheory Set LSV LSV.CommonMarginal
-open scoped ContDiff InnerProductSpace
+open scoped ContDiff InnerProductSpace BoundedContinuousFunction NNReal
 
 namespace DufetelleMath.MathematicalFinance
 
@@ -506,6 +508,113 @@ theorem exists_continuous_tangentSpatialOperator {P : Type*} [TopologicalSpace P
   intro p
   exact tangentSpatialOperatorFromCoefficients_on_smooth _ (d p) (hx p) (hy p)
     (tangentCoefficientPath_eq_on_rectangle d hc p)
+
+private abbrev rectangleShift (c : ℝ × ℝ) :=
+  periodicRectangleRealTranslate zero_lt_one zero_lt_one (normalizedTorusPoint 1 1 c)
+
+private theorem tangentCurrentsFromCoefficients_translate
+    (a : Coefficients) (ha : ∀ i, PeriodicXY (a i) 1 1)
+    (c : ℝ × ℝ) (u : Sobolev) :
+    let P := rectangleShift c
+    let A := periodicUnitH1Translate c
+    let b := fun i => periodicCoefficientTranslate c (a i)
+    let J := tangentCurrentsFromCoefficients a u
+    tangentCurrentsFromCoefficients b (A u) = (P J.1,P J.2) := by
+  intro P A b J
+  have m (i : Fin 9) (v : State) :
+      multiplyCoefficient b i (P v) = P (multiplyCoefficient a i v) :=
+    (periodicUnitRectangleTranslate_mul (a i) (ha i) c v).symm
+  have k (i j : Fin 9) (v : State) :
+      separatedCurrentKernel b i j (P v) = P (separatedCurrentKernel a i j v) := by
+    change multiplyCoefficient b i (averageFibre (multiplyCoefficient b j (P v))) =
+      P (multiplyCoefficient a i (averageFibre (multiplyCoefficient a j v)))
+    have hP (v : State) : averageFibre (P v) = P (averageFibre v) :=
+      (periodicUnitRectangleTranslate_fibreProjection c v).symm
+    rw [m j, hP, m i]
+  have hU : valueCoordinate (A u) = P (valueCoordinate u) :=
+    periodicUnitH1Translate_value c u
+  have hx : priceGradientCoordinate (A u) = P (priceGradientCoordinate u) :=
+    (periodicUnitH1Translate_gradients c u).1
+  have hy : factorGradientCoordinate (A u) = P (factorGradientCoordinate u) :=
+    (periodicUnitH1Translate_gradients c u).2
+  have ex : priceCurrent b (A u) = P (priceCurrent a u) := by
+    unfold priceCurrent
+    simp only [add_apply,sub_apply,ContinuousLinearMap.comp_apply,hx,hy,hU,m,k,map_add,map_sub]
+  have ey : factorCurrent b (A u) = P (factorCurrent a u) := by
+    unfold factorCurrent
+    simp only [add_apply,ContinuousLinearMap.comp_apply,hy,hU,m,map_add]
+  change tangentCurrentsFromCoefficients b (A u) =
+    (P (tangentCurrentsFromCoefficients a u).1,P (tangentCurrentsFromCoefficients a u).2)
+  have eval (d : Coefficients) (v : Sobolev) :
+      tangentCurrentsFromCoefficients d v = (priceCurrent d v,factorCurrent d v) := by
+    ext <;> simp [tangentCurrentsFromCoefficients]
+  rw [eval,eval,ex,ey]
+
+/-- The weak periodic generator intertwines the Sobolev translation of
+its input and the dual translation of its output. The translated generator
+uses the same nine coefficient fields evaluated at the shifted coordinates. -/
+theorem tangentSpatialOperatorFromCoefficients_translate
+    (a : Coefficients) (ha : ∀ i, PeriodicXY (a i) 1 1)
+    (c : ℝ × ℝ) (u : Sobolev) :
+    tangentSpatialOperatorFromCoefficients (fun i => periodicCoefficientTranslate c (a i))
+      (periodicUnitH1Translate c u) =
+        periodicUnitDualTranslate c (tangentSpatialOperatorFromCoefficients a u) := by
+  change periodicCurrentsNegativeDivergence 1 1 (tangentCurrentsFromCoefficients
+    (fun i => periodicCoefficientTranslate c (a i)) (periodicUnitH1Translate c u)) =
+      periodicUnitDualTranslate c (periodicCurrentsNegativeDivergence 1 1 (tangentCurrentsFromCoefficients a u))
+  rw [tangentCurrentsFromCoefficients_translate a ha c u,
+    periodicUnitCurrentsNegativeDivergence_translate]
+
+
+/-- The assembled weak spatial generator depends only on the coefficient
+values in the actual unit cell. -/
+theorem tangentSpatialOperatorFromCoefficients_congr_on_rectangle
+    (a b : Coefficients) (h : ∀ i z, z ∈ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1 → a i z = b i z) :
+    tangentSpatialOperatorFromCoefficients a = tangentSpatialOperatorFromCoefficients b := by
+  have hm (i : Fin 9) : multiplyCoefficient a i = multiplyCoefficient b i := by
+    apply ContinuousLinearMap.ext
+    intro u
+    apply Lp.ext
+    filter_upwards [Analysis.lpBoundedMultiplier_coe (a i) u, Analysis.lpBoundedMultiplier_coe (b i) u,
+      ae_unitRectangle] with z ha hb hz
+    exact ha.trans ((congrArg (fun d => d * u z) (h i z hz)).trans hb.symm)
+  have hc : tangentCurrentsFromCoefficients a = tangentCurrentsFromCoefficients b := by
+    simp only [tangentCurrentsFromCoefficients, priceCurrent, factorCurrent, separatedCurrentKernel, hm]
+  unfold tangentSpatialOperatorFromCoefficients
+  rw [hc]
+
+set_option maxHeartbeats 1200000 in
+/-- The commutator in the original weak domain is bounded by the spatial
+shift whenever the physical coefficients are bounded and Lipschitz. -/
+theorem norm_tangentSpatialOperator_translation_commutator_le
+    (a : Coefficients) (ha : ∀ i, PeriodicXY (a i) 1 1)
+    (B : ℝ≥0) (C : ℝ) (hB : ∀ i, LipschitzWith B (a i)) (hC : ∀ i, ‖a i‖ ≤ C)
+    (c : ℝ × ℝ) (u : Sobolev) :
+    let A := tangentSpatialOperatorFromCoefficients a
+    ‖A (periodicUnitH1Translate c u) - periodicUnitDualTranslate c (A u)‖ ≤
+      (2 * (3 + 6 * C) * B) * ‖c‖ * ‖u‖ := by
+  intro A
+  let b : Coefficients := fun i => periodicCoefficientTranslate c (a i)
+  let V := periodicUnitH1Translate c u
+  have hb (i : Fin 9) : ‖b i‖ ≤ C := by
+    apply (BoundedContinuousFunction.norm_le ((norm_nonneg (a i)).trans (hC i))).mpr
+    intro z
+    exact ((a i).norm_coe_le_norm (z+c)).trans (hC i)
+  have hd (i : Fin 9) : ‖a i - b i‖ ≤ B * ‖c‖ := by
+    rw [norm_sub_rev]
+    exact norm_periodicCoefficientTranslate_sub_le c (a i) (hB i)
+  have h := norm_tangentSpatialOperatorFromCoefficients_sub_le a b hC hb hd
+  have cov : tangentSpatialOperatorFromCoefficients b V = periodicUnitDualTranslate c (A u) :=
+    tangentSpatialOperatorFromCoefficients_translate a ha c u
+  rw [← cov]
+  change ‖(A - tangentSpatialOperatorFromCoefficients b) V‖ ≤ _
+  calc
+    _ ≤ ‖A - tangentSpatialOperatorFromCoefficients b‖ * ‖V‖ := ContinuousLinearMap.le_opNorm _ V
+    _ ≤ (2 * ((3 + 6 * C) * (B * ‖c‖))) * ‖V‖ := mul_le_mul_of_nonneg_right h (norm_nonneg V)
+    _ = _ := by
+      dsimp only [V]
+      rw [(periodicUnitH1Translate c).norm_map]
+      ring
 
 end
 end DufetelleMath.MathematicalFinance

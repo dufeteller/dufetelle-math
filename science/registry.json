@@ -3679,6 +3679,30 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.calibration.periodic-physical-terminal-adjoint-h2",
+      "title": "One-order Sobolev gain for the physical terminal adjoint",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.exists_tangentParabolicFamily_terminalAdjoint_H2",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicPhysicalAdjointRegularity",
+      "keywords": [
+        "terminal adjoint",
+        "Sobolev regularity",
+        "spatial difference quotients",
+        "Fourier synthesis"
+      ],
+      "status": "certified",
+      "hypotheses": "The unit-periodic physical path has jointly continuous second-order spatial jets of the primitive data, and its weak parabolic graph operator is invertible. The terminal payoff belongs to periodic H¹.",
+      "conclusion": "The weak Bochner H¹ adjoint is the exact first-order restriction of a Bochner H² field on the same time interval.",
+      "proof": "Translate the physical coefficients, the weak equation, and the terminal payoff. The coefficient and payoff increments bound the adjoint difference quotients on both axes. Assemble the differentiated Fourier modes in the closed periodic Sobolev graph.",
+      "limits": "The graph inverse and the compact physical coefficient path are required. The conclusion is periodic spatial regularity.",
+      "related": [
+        "dfm.calibration.periodic-weak-energy-adjoint-translation",
+        "dfm.calibration.periodic-weak-generator-coefficient-increment"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.calibration.periodic-weak-generator-coefficient-increment",
       "title": "Quantitative coefficient dependence of the weak periodic tangent generator",
       "domain": "calibration",

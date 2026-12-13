@@ -5,7 +5,7 @@ import Foundations.Analysis.LpBoundedMultiplier
 
 /-! Uniform translation estimates for smooth periodic coefficient fields. -/
 
-open MeasureTheory LSV
+open MeasureTheory Set LSV
 open scoped ENNReal ContDiff NNReal BoundedContinuousFunction
 
 namespace DufetelleMath.MathematicalFinance
@@ -104,5 +104,44 @@ theorem norm_periodicCoefficientTranslate_multiplier_sub_le {ν : Measure (ℝ �
     (norm_periodicCoefficientTranslate_sub_le c g hg)
 
 end
+
+private theorem periodicXY_fract (f : ℝ × ℝ → ℝ) (hp : PeriodicXY f 1 1) (z : ℝ × ℝ) :
+    f (Int.fract z.1,Int.fract z.2) = f z := by
+  have hx := (hp.1 (Int.fract z.2)).sub_zsmul_eq ⌊z.1⌋ (x := z.1)
+  have hy := (hp.2 z.1).sub_zsmul_eq ⌊z.2⌋ (x := z.2)
+  simp only [zsmul_one] at hx hy
+  exact hx.trans hy
+
+/-- A jointly continuous compact family of periodic real fields has one
+global supremum bound on the covering plane. -/
+theorem exists_uniform_bound_of_periodic_continuous {P : Type*}
+    [TopologicalSpace P] [CompactSpace P] (f : P → (ℝ × ℝ) → ℝ)
+    (hf : Continuous (Function.uncurry f)) (hp : ∀ p, PeriodicXY (f p) 1 1) :
+    ∃ B : ℝ≥0, ∀ p z, ‖f p z‖ ≤ B := by
+  let K := (univ : Set P) ×ˢ (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1)
+  have hK : IsCompact K := isCompact_univ.prod (isCompact_Icc.prod isCompact_Icc)
+  obtain ⟨b,hb⟩ := hK.exists_bound_of_continuousOn hf.continuousOn
+  refine ⟨⟨max 0 b,le_max_left _ _⟩, fun p z => ?_⟩
+  have h (x : ℝ) : Int.fract x ∈ Icc (0 : ℝ) 1 :=
+    ⟨Int.fract_nonneg x,(Int.fract_lt_one x).le⟩
+  have hb' : ‖f p (Int.fract z.1,Int.fract z.2)‖ ≤ b :=
+    hb (p,(Int.fract z.1,Int.fract z.2)) ⟨mem_univ p,h z.1,h z.2⟩
+  rw [periodicXY_fract (f p) (hp p) z] at hb'
+  exact hb'.trans (le_max_right _ _)
+
+/-- Joint continuity of the two spatial derivatives gives a common
+spatial Lipschitz constant for the entire compact family. -/
+theorem exists_uniform_lipschitzWith_of_smooth_periodic {P : Type*}
+    [TopologicalSpace P] [CompactSpace P] (f : P → (ℝ × ℝ) → ℝ)
+    (hf : ∀ p, ContDiff ℝ ∞ (f p)) (hp : ∀ p, PeriodicXY (f p) 1 1)
+    (hx : Continuous (fun w : P × (ℝ × ℝ) => partialX (f w.1) w.2))
+    (hy : Continuous (fun w : P × (ℝ × ℝ) => partialY (f w.1) w.2)) :
+    ∃ B : ℝ≥0, ∀ p, LipschitzWith B (f p) := by
+  obtain ⟨Bx,hBx⟩ := exists_uniform_bound_of_periodic_continuous (fun p => partialX (f p)) hx
+    (fun p => periodicXY_partialX _ _ _ (hf p) (hp p))
+  obtain ⟨By,hBy⟩ := exists_uniform_bound_of_periodic_continuous (fun p => partialY (f p)) hy
+    (fun p => periodicXY_partialY _ _ _ (hf p) (hp p))
+  exact ⟨Bx + By,fun p => lipschitzWith_of_periodic_partial_bounds (f p)
+    ((hf p).differentiable (by simp)) Bx By (hBx p) (hBy p)⟩
 
 end DufetelleMath.MathematicalFinance
