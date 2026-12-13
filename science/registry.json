@@ -4259,6 +4259,30 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.finance.conditional-gaussian-borel-payoff-taylor",
+      "title": "Quadratic Taylor remainder for bounded Borel payoffs of conditional Gaussian returns",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.ConditionalGaussianSegment.abs_integral_payoff_taylor_remainder_le",
+      "import_module": "DufetelleMath.MathematicalFinance.ConditionalGaussianSegment",
+      "keywords": [
+        "conditional Gaussian returns",
+        "bounded Borel payoff",
+        "integral Taylor remainder",
+        "fixed return coordinates"
+      ],
+      "status": "certified",
+      "hypotheses": "The conditional return variances are positive and affine along the parameter segment. The mean jets have the stated derivatives. The weighted density and first variation are absolutely continuous along almost all segments, and the averaged score budget is finite and uniform.",
+      "conclusion": "The absolute integrated error of the linearized portfolio price is at most half the product of the payoff bound and the averaged second-variation budget.",
+      "proof": "Identify the joint Gaussian return density. Integrate the pointwise second variation in the fixed return coordinates and use the averaged score bound. Apply integration by parts on the parameter segment and Fubini to retain the factor one half.",
+      "limits": "The conditional Gaussian representation and the absolute continuity along the parameter segments are supplied. The statement permits discontinuous bounded Borel payoffs.",
+      "related": [
+        "dfm.finance.conditional-gaussian-path-score-bound",
+        "dfm.finance.conditional-gaussian-moment-budgets"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.expou-averaged-factor-inverse-moments",
       "title": "Uniform inverse moments of the time-averaged exp-OU factor",
       "domain": "finance",
