@@ -236,17 +236,15 @@ private theorem iteratedFDeriv_affine_eq_zero
 end Affine
 
 omit [CompleteSpace X] in
-/-- At every point of the source ball, all residual derivatives from the
-second order onwards come from the source. Their directional bounds use
-the sum of the two norms, including in the ordinary product coordinates. -/
-theorem norm_iteratedFDeriv_centeredSourceResidual_apply_le
+/-- The affine part of the residual contributes no derivative of order two
+or higher. The remaining multiderivative is the negative source derivative. -/
+theorem iteratedFDeriv_centeredSourceResidual_apply
     (rate : X →L[ℝ] Y) (N : SumDomain X D → Y)
-    {R M : ℝ} (hN : AnalyticOnNhd ℝ N (ball 0 R)) {j : ℕ} (hj : 2 ≤ j)
+    {R : ℝ} (hN : AnalyticOnNhd ℝ N (ball 0 R)) {j : ℕ} (hj : 2 ≤ j)
     (z : D × X) (hz : dataStateToSum z ∈ ball (0 : SumDomain X D) R)
-    (hM : ‖iteratedFDeriv ℝ j N (dataStateToSum z)‖ ≤ M)
     (m : Fin j → D × X) :
-    ‖iteratedFDeriv ℝ j (fun w : D × X => centeredSourceResidual rate N w.2 w.1) z m‖ ≤
-      M * ∏ i, (‖(m i).1‖ + ‖(m i).2‖) := by
+    iteratedFDeriv ℝ j (fun w : D × X => centeredSourceResidual rate N w.2 w.1) z m =
+      -iteratedFDeriv ℝ j N (dataStateToSum z) (fun i => dataStateToSum (m i)) := by
   let L : D × X →L[ℝ] SumDomain X D := dataStateToSum
   let A : D × X →L[ℝ] Y := rate.comp (ContinuousLinearMap.snd ℝ D X)
   let f (z : D × X) := A z + N 0
@@ -260,9 +258,24 @@ theorem norm_iteratedFDeriv_centeredSourceResidual_apply_le
   have hg := L.iteratedFDerivWithin_comp_right hcd hB.uniqueDiffOn hpre.uniqueDiffOn hz le_rfl
   rw [iteratedFDerivWithin_of_isOpen j hpre hz, iteratedFDerivWithin_of_isOpen j hB hz] at hg
   have he : iteratedFDeriv ℝ j f z = 0 := iteratedFDeriv_affine_eq_zero A (N 0) hj z
-  change ‖iteratedFDeriv ℝ j (f-g) z m‖ ≤ _
-  rw [iteratedFDeriv_sub_apply hfa hga, he, zero_sub, neg_apply, norm_neg, hg,
+  change iteratedFDeriv ℝ j (f-g) z m = _
+  rw [iteratedFDeriv_sub_apply hfa hga, he, zero_sub, neg_apply, hg,
     ContinuousMultilinearMap.compContinuousLinearMap_apply]
+
+omit [CompleteSpace X] in
+/-- At every point of the source ball, all residual derivatives from the
+second order onwards come from the source. Their directional bounds use
+the sum of the two norms, including in the ordinary product coordinates. -/
+theorem norm_iteratedFDeriv_centeredSourceResidual_apply_le
+    (rate : X →L[ℝ] Y) (N : SumDomain X D → Y)
+    {R M : ℝ} (hN : AnalyticOnNhd ℝ N (ball 0 R)) {j : ℕ} (hj : 2 ≤ j)
+    (z : D × X) (hz : dataStateToSum z ∈ ball (0 : SumDomain X D) R)
+    (hM : ‖iteratedFDeriv ℝ j N (dataStateToSum z)‖ ≤ M)
+    (m : Fin j → D × X) :
+    ‖iteratedFDeriv ℝ j (fun w : D × X => centeredSourceResidual rate N w.2 w.1) z m‖ ≤
+      M * ∏ i, (‖(m i).1‖ + ‖(m i).2‖) := by
+  rw [iteratedFDeriv_centeredSourceResidual_apply rate N hN hj z hz m, norm_neg]
+  let L : D × X →L[ℝ] SumDomain X D := dataStateToSum
   have hb := (iteratedFDeriv ℝ j N (L z)).le_opNorm (fun i => L (m i))
   have hpos : 0 ≤ ∏ i : Fin j, ‖L (m i)‖ := Finset.prod_nonneg fun i _ => norm_nonneg (L (m i))
   refine hb.trans ?_
@@ -524,5 +537,69 @@ theorem exists_analytic_centeredSourceResidual_forced_branch [CompleteSpace D]
         _ ≤ 1/2 := hsmall
     exact analyticAt_and_norm_fderiv_preconditioned_branch L hF hsol herr hL halfJ hdata
   exact ⟨u,solution, fun e he => (branch e he).1,fun e he => (branch e he).2⟩
+
+/-- The state tangent of a centered source branch solves the state
+linearization with the direct data variation as right hand side. -/
+theorem centeredSourceBranch_first_variation [CompleteSpace D]
+    (rate : X →L[ℝ] Y) (N : SumDomain X D → Y) {R : ℝ}
+    (hN : AnalyticOnNhd ℝ N (ball 0 R)) {u : D → X} {e : D}
+    (hu : AnalyticAt ℝ u e) (he : dataStateToSum (e,u e) ∈ ball (0 : SumDomain X D) R)
+    (hsol : ∀ᶠ d in 𝓝 e, centeredSourceResidual rate N (u d) d = centeredSourceResidual rate N (u e) e)
+    (hJ : (centeredSourceResidualStateDerivative rate N (u e) e).IsInvertible) (v : D) :
+    centeredSourceResidualStateDerivative rate N (u e) e (fderiv ℝ u e v) =
+      fderiv ℝ N (dataStateToSum (e,u e)) (dataStateToSum (v,(0 : X))) := by
+  let z := (e,u e)
+  let W : D × X →L[ℝ] SumDomain X D := dataStateToSum
+  let F (z : D × X) := centeredSourceResidual rate N z.2 z.1
+  let A := centeredSourceResidualStateDerivative rate N (u e) e
+  let G := fderiv ℝ N (W z)
+  have hNz := hN (W z) he
+  have hF : AnalyticAt ℝ F z := by
+    have hl := (rate.comp (ContinuousLinearMap.snd ℝ D X)).analyticAt z
+    exact (hl.add analyticAt_const).sub (hNz.comp (W.analyticAt z))
+  have hJA : fderiv ℝ F z ∘L ContinuousLinearMap.inr ℝ D X = A :=
+    fderiv_centeredSourceResidual_comp_inr rate N z hNz.differentiableAt
+  have hJ' : (fderiv ℝ F z ∘L ContinuousLinearMap.inr ℝ D X).IsInvertible := hJA.symm ▸ hJ
+  have heq := (analyticAt_branch_of_eventually_residual_eq hu.continuousAt hF hsol hJ').2
+  have hD : (fderiv ℝ F z ∘L ContinuousLinearMap.inl ℝ D X) v = -G (W (v,0)) := by
+    rw [(hasFDerivAt_centeredSourceResidual_product rate N z hNz.differentiableAt).fderiv]
+    change rate 0 - G (W (v,0)) = -G (W (v,0))
+    rw [map_zero, zero_sub]
+  change A (fderiv ℝ u e v) = G (W (v,0))
+  rw [heq,hJA]
+  change A (-(A.inverse ((fderiv ℝ F z ∘L ContinuousLinearMap.inl ℝ D X) v))) = G (W (v,0))
+  rw [hD, map_neg A.inverse, neg_neg, hJ.self_apply_inverse]
+
+/-- The mixed second variation has the same state operator as the first
+variation. Its source is the nonlinear Hessian on the two full directions. -/
+theorem centeredSourceBranch_mixed_variation_eq [CompleteSpace D]
+    (rate : X →L[ℝ] Y) (N : SumDomain X D → Y) {R : ℝ}
+    (hN : AnalyticOnNhd ℝ N (ball 0 R)) {u : D → X} {e : D}
+    (hu : AnalyticAt ℝ u e) (he : dataStateToSum (e,u e) ∈ ball (0 : SumDomain X D) R)
+    (hsol : ∀ᶠ d in 𝓝 e, centeredSourceResidual rate N (u d) d = centeredSourceResidual rate N (u e) e)
+    (v w : D) :
+    centeredSourceResidualStateDerivative rate N (u e) e (fderiv ℝ (fderiv ℝ u) e v w) =
+      fderiv ℝ (fderiv ℝ N) (dataStateToSum (e,u e))
+        (dataStateToSum (v,fderiv ℝ u e v)) (dataStateToSum (w,fderiv ℝ u e w)) := by
+  let z := (e,u e)
+  let W : D × X →L[ℝ] SumDomain X D := dataStateToSum
+  let F (z : D × X) := centeredSourceResidual rate N z.2 z.1
+  let A := centeredSourceResidualStateDerivative rate N (u e) e
+  let m₁ := (v,fderiv ℝ u e v)
+  let m₂ := (w,fderiv ℝ u e w)
+  have hNz := hN (W z) he
+  have hF : AnalyticAt ℝ F z := by
+    have hl := (rate.comp (ContinuousLinearMap.snd ℝ D X)).analyticAt z
+    exact (hl.add analyticAt_const).sub (hNz.comp (W.analyticAt z))
+  have hJA : fderiv ℝ F z ∘L ContinuousLinearMap.inr ℝ D X = A :=
+    fderiv_centeredSourceResidual_comp_inr rate N z hNz.differentiableAt
+  have hEq := branch_second_derivative_equation hu hF hsol v w
+  change (fderiv ℝ F z ∘L ContinuousLinearMap.inr ℝ D X) (fderiv ℝ (fderiv ℝ u) e v w) =
+    -fderiv ℝ (fderiv ℝ F) z m₁ m₂ at hEq
+  rw [hJA] at hEq
+  have hMixed := iteratedFDeriv_centeredSourceResidual_apply rate N hN (j := 2) le_rfl z he ![m₁,m₂]
+  simp only [iteratedFDeriv_two_apply, Matrix.cons_val_zero, Matrix.cons_val_one] at hMixed
+  rw [hEq]
+  exact (congrArg Neg.neg hMixed).trans (neg_neg _)
 
 end DufetelleMath.Analysis

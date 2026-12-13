@@ -1309,6 +1309,15 @@ auxiliaire vaut donc aussi sur l’intervalle court.
 
 ## Transposition du payoff terminal au §6
 
+La variation directe à densité fixée vérifie `k = δv/v − P(p δv)/A`.
+La variation du coefficient de prix est `c(δa/a + k)`. Dans le flux
+mixte, les variations de `ρ`, de `η` et de la racine de `c` interviennent
+par la règle du produit, y compris à corrélation nulle. Sur la branche,
+le premier différentiel résout l’équation d’état avec cette source
+directe. La variation mixte utilise le même opérateur et le hessien de
+la source sur les deux directions complètes état et données.
+[Source directe](../DufetelleMath/MathematicalFinance/PeriodicNonlinearSourceDerivative.lean) · [Équations des variations](../Foundations/Analysis/PreconditionedSourceBranch.lean)
+
 La [transposition de la trace terminale](../Foundations/Analysis/TerminalTraceTransposition.lean)
 associe au payoff `Φ` l’adjoint `Φ ∘ tr ∘ L⁻¹`. Cet adjoint est unique
 sur l’espace des sources, dépend linéairement de `Φ` et sa norme est

@@ -2615,6 +2615,51 @@
           "dfm.analysis.analytic-branch-taylor-segment-remainders"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.analysis.centered-source-mixed-variation-equation",
+        "title": "Mixed variation equation of an analytic centered source branch",
+        "domain": "analysis",
+        "tier": "A",
+        "name": "DufetelleMath.Analysis.centeredSourceBranch_mixed_variation_eq",
+        "import_module": "Foundations.Analysis.PreconditionedSourceBranch",
+        "keywords": [
+          "analytic source",
+          "mixed variation",
+          "Hessian"
+        ],
+        "status": "certified",
+        "hypotheses": "Use an analytic source on the combined state and data space and an analytic branch on which the centered residual is locally constant.",
+        "conclusion": "The state derivative applied to the mixed second variation equals the Hessian of the source on the full directions formed by the data and the first state variations.",
+        "proof": "Differentiate the residual twice along the branch. Its affine terms have zero second derivative, leaving the nonlinear source composed with the state and data map.",
+        "limits": "Uniqueness for the resulting linear equation follows when the state derivative is invertible.",
+        "related": [
+          "dfm.analysis.analytic-source-branch-sum-norm-radii"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-direct-data-source-derivative",
+        "title": "Direct data differential of the recalculated periodic LSV source",
+        "domain": "mathematical-finance",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.fderiv_periodicPhysicalNonlinearSourceOnIncrements_data_apply",
+        "import_module": "DufetelleMath.MathematicalFinance.PeriodicNonlinearSourceDerivative",
+        "keywords": [
+          "periodic LSV",
+          "data derivative",
+          "price and mixed fluxes"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the physical source on the time algebra at the reference. Vary local variance, factor variance, correlation, volatility and drift with the density held fixed.",
+        "conclusion": "The direct derivative is the sum of the four spatial source terms with their explicit coefficient variations, including the weighted factor variance correction.",
+        "proof": "Differentiate the normalized quotient factors along a line and apply the product rule to the square-root flux, without dividing by the correlation.",
+        "limits": "The result is the direct source variation at the reference, which is the right hand side for the state tangent.",
+        "related": [
+          "dfm.analysis.centered-source-mixed-variation-equation",
+          "dfm.pde.periodic-lsv-branch-from-physical-endpoint"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [

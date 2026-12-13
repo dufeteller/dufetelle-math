@@ -141,6 +141,23 @@ after `import Foundations.Analysis.PreconditionedSourceBranch`. [Lean source](..
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Mixed variation equation of an analytic centered source branch
+
+`dfm.analysis.centered-source-mixed-variation-equation` · Level A · Certified
+
+**Hypotheses.** Use an analytic source on the combined state and data space and an analytic branch on which the centered residual is locally constant.
+
+**Conclusion.** The state derivative applied to the mixed second variation equals the Hessian of the source on the full directions formed by the data and the first state variations.
+
+**Formal proof.** Differentiate the residual twice along the branch. Its affine terms have zero second derivative, leaving the nonlinear source composed with the state and data map.
+
+**Scope.** Uniqueness for the resulting linear equation follows when the state derivative is invertible.
+
+Lean declaration `DufetelleMath.Analysis.centeredSourceBranch_mixed_variation_eq`
+after `import Foundations.Analysis.PreconditionedSourceBranch`. [Lean source](../Foundations/Analysis/PreconditionedSourceBranch.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Projective complexification preserves the norm of bounded linear maps
 
 `dfm.analysis.projective-complexification-operator-norm` · Level A · Certified
@@ -1560,6 +1577,23 @@ after `import DufetelleMath.MathematicalFinance.RationalTwoTimeMarket`. [Lean so
 
 Lean declaration `DufetelleMath.MathematicalFinance.QuotePolicy.not_guarantees_of_common_box`
 after `import DufetelleMath.MathematicalFinance.AdaptiveQuoteLowerBound`. [Lean source](../DufetelleMath/MathematicalFinance/AdaptiveQuoteLowerBound.lean)
+
+### Direct data differential of the recalculated periodic LSV source
+
+`dfm.pde.periodic-lsv-direct-data-source-derivative` · Level A · Certified
+
+**Hypotheses.** Use the physical source on the time algebra at the reference. Vary local variance, factor variance, correlation, volatility and drift with the density held fixed.
+
+**Conclusion.** The direct derivative is the sum of the four spatial source terms with their explicit coefficient variations, including the weighted factor variance correction.
+
+**Formal proof.** Differentiate the normalized quotient factors along a line and apply the product rule to the square-root flux, without dividing by the correlation.
+
+**Scope.** The result is the direct source variation at the reference, which is the right hand side for the state tangent.
+
+Lean declaration `DufetelleMath.MathematicalFinance.fderiv_periodicPhysicalNonlinearSourceOnIncrements_data_apply`
+after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearSourceDerivative`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicNonlinearSourceDerivative.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
 
 ### Exact first and second terminal price remainders on the periodic branch
 
