@@ -1381,6 +1381,23 @@ This result was already indexed in release 1.0.0.
 
 ## Numerical analysis
 
+### Bochner primitive interpolation error on one time cell
+
+`dfm.numerics.bochner-cell-interpolation` · Level A · Certified
+
+**Hypotheses.** The cell has positive finite atomless time mass and the rate is a Bochner L² curve in a real Hilbert space.
+
+**Conclusion.** The L² distance between the primitive and the primitive of the cell average is bounded by the cell mass times the L² norm of the rate.
+
+**Formal proof.** Subtracting the average is an orthogonal projection onto zero-mean curves. Apply the Bochner primitive bound to the centered rate.
+
+**Scope.** On an interval the constant-rate primitive is the affine interpolant. The theorem estimates each cell individually.
+
+Lean declaration `DufetelleMath.Analysis.norm_timePrimitiveLp_sub_primitive_cell_average_le`
+after `import Foundations.Analysis.TimeCellCentering`. [Lean source](../Foundations/Analysis/TimeCellCentering.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Conforming periodic Sobolev least squares with the jet inner product
 
 `dfm.numerics.periodic-sobolev-least-squares` · Level A · Certified
@@ -1412,6 +1429,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicHilbertSource`. [Lean so
 
 Lean declaration `DufetelleMath.Analysis.norm_inverse_sub_le_approximate_residual`
 after `import Foundations.Analysis.LinearLeastSquaresResidual`. [Lean source](../Foundations/Analysis/LinearLeastSquaresResidual.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Spectral tail bound outside the periodic rectangular cutoff
+
+`dfm.numerics.periodic-fourier-tail` · Level A · Certified
+
+**Hypotheses.** The nonnegative squared mode coefficients have a finite weighted sum at the strengthened order.
+
+**Conclusion.** Outside the rectangular cutoff, the lower-order spectral norm is bounded by the strengthened-order norm times the cutoff weight to exponent −j/2.
+
+**Formal proof.** At least one frequency exceeds the cutoff. Apply the lower bound to each spectral weight, sum the nonnegative terms, and take square roots.
+
+**Scope.** The inequality is on the spectral budgets. Realizing the cutoff as an operator on the time graph is a separate construction.
+
+Lean declaration `DufetelleMath.MathematicalFinance.periodicUnitFourierTail_sqrt_le`
+after `import DufetelleMath.MathematicalFinance.PeriodicFourierTail`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicFourierTail.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

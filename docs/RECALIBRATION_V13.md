@@ -1441,10 +1441,20 @@ Le certificat pour tout candidat `w` inclut les erreurs de l’opérateur
 et de la source. Avec `K` et `g` approchés et leurs erreurs bornées par
 `εL` et `εf`, sa borne vaut `B (‖g − K w‖ + εf + εL ‖w‖)`.
 Une observation terminale linéaire bornée multiplie le certificat de
-résidu par la norme de l’observation. La construction des sous-espaces
-de Fourier avec interpolation affine en temps, leur densité et le taux
-`N⁻ʲ + k` restent à établir.
+résidu par la norme de l’observation.
 [Certificats de résidu](../Foundations/Analysis/LinearLeastSquaresResidual.lean)
+
+Hors du carré `|n|∞ ≤ N`, le poids spectral est au moins
+`1 + 4π² N²`. La somme d’ordre renforcé contrôle la norme de la queue
+avec le facteur `(1 + 4π² N²)^(-j/2)`. Sur une maille de temps, la
+moyenne de la dérivée donne la pente de l’interpolant affine qui
+retrouve l’incrément entre les deux nœuds. La soustraction de cette
+moyenne est contractive dans `L²` hilbertien. Les deux estimations
+locales contrôlent l’erreur de valeur et l’erreur de dérivée par la
+longueur de la maille, fois la norme `L²` de la dérivée correspondante.
+L’assemblage des mailles, la projection de Fourier dans le graphe et
+la convergence au taux `N⁻ʲ + k` restent à établir.
+[Queue spectrale](../DufetelleMath/MathematicalFinance/PeriodicFourierTail.lean) · [Interpolation sur une maille](../Foundations/Analysis/TimeCellCentering.lean)
 
 ## Chemin des sections 53 à 58
 

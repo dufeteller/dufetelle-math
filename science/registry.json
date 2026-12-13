@@ -2976,6 +2976,50 @@
         "dfm.pde.periodic-lsv-local-initial-primitive-mass"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.numerics.periodic-fourier-tail",
+      "title": "Spectral tail bound outside the periodic rectangular cutoff",
+      "domain": "numerical-analysis",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.periodicUnitFourierTail_sqrt_le",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicFourierTail",
+      "keywords": [
+        "Sobolev approximation",
+        "Fourier cutoff",
+        "periodic LSV"
+      ],
+      "status": "certified",
+      "hypotheses": "The nonnegative squared mode coefficients have a finite weighted sum at the strengthened order.",
+      "conclusion": "Outside the rectangular cutoff, the lower-order spectral norm is bounded by the strengthened-order norm times the cutoff weight to exponent −j/2.",
+      "proof": "At least one frequency exceeds the cutoff. Apply the lower bound to each spectral weight, sum the nonnegative terms, and take square roots.",
+      "limits": "The inequality is on the spectral budgets. Realizing the cutoff as an operator on the time graph is a separate construction.",
+      "related": [
+        "dfm.numerics.periodic-sobolev-least-squares"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.numerics.bochner-cell-interpolation",
+      "title": "Bochner primitive interpolation error on one time cell",
+      "domain": "numerical-analysis",
+      "tier": "A",
+      "name": "DufetelleMath.Analysis.norm_timePrimitiveLp_sub_primitive_cell_average_le",
+      "import_module": "Foundations.Analysis.TimeCellCentering",
+      "keywords": [
+        "time interpolation",
+        "Bochner integration",
+        "Poincaré inequality"
+      ],
+      "status": "certified",
+      "hypotheses": "The cell has positive finite atomless time mass and the rate is a Bochner L² curve in a real Hilbert space.",
+      "conclusion": "The L² distance between the primitive and the primitive of the cell average is bounded by the cell mass times the L² norm of the rate.",
+      "proof": "Subtracting the average is an orthogonal projection onto zero-mean curves. Apply the Bochner primitive bound to the centered rate.",
+      "limits": "On an interval the constant-rate primitive is the affine interpolant. The theorem estimates each cell individually.",
+      "related": [
+        "dfm.numerics.periodic-sobolev-least-squares"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
