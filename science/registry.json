@@ -3679,6 +3679,29 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.finance.prescribed-lognormal-mixture-forward-law",
+      "title": "Scalar forward equation for the prescribed lognormal mixture",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.prescribedLognormalMixture_hasDerivAt_forward",
+      "import_module": "DufetelleMath.MathematicalFinance.PrescribedLognormalMixture",
+      "keywords": [
+        "lognormal mixture",
+        "local variance",
+        "scalar forward equation",
+        "squared returns"
+      ],
+      "status": "certified",
+      "hypotheses": "Both accumulated variances are positive and differentiable at the observation time. The two component log densities are normal with the minus-half-variance drift from the same starting price.",
+      "conclusion": "The time derivative of the mixture density equals half the sum of the first and second price derivatives of its local-variance flux.",
+      "proof": "Reflect the backward Gaussian variance identity to obtain its forward form. Use the mixture flux identity and linearity of differentiation.",
+      "limits": "The derivative is at times when the accumulated variances are differentiable. This is a scalar marginal statement.",
+      "related": [
+        "dfm.finance.realized-squared-return-calendar"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.gamma-factor-calendar-budget",
       "title": "Certified squared-return variance budget for the stationary gamma factor",
       "domain": "finance",
