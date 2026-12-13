@@ -4141,6 +4141,76 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.finance.log-price-time-conditional-variance",
+      "title": "Positive conditional variance projection onto the time and log-price law",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.exists_logPriceTime_conditionalVariance",
+      "import_module": "DufetelleMath.MathematicalFinance.LogPriceTimeProjection",
+      "keywords": [
+        "conditional variance",
+        "Markovian projection",
+        "log-price occupation law",
+        "Doob-Dynkin"
+      ],
+      "status": "certified",
+      "hypotheses": "The log-price is measurable on the time-path product, the factor there is positive almost everywhere and integrable, and the deterministic leverage is positive and bounded.",
+      "conclusion": "There is a positive measurable conditional factor on time and log-price. Multiplying by the deterministic leverage supplies a local variance. The LSV normalized variance agrees along the original paths, and its weak pairing projects onto the same observed time-price law.",
+      "proof": "Prove almost-everywhere positivity of conditional expectation by testing its zero set. Factor the conditional expectation through the observed state and choose a positive version. Pull out the bounded state test and use the pushforward integration identity.",
+      "limits": "The time and path law are given. The assertion needs no density for the projected law.",
+      "related": [
+        "dfm.finance.log-square-volterra-maturity-calibration",
+        "dfm.probability.conditional-calibration"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.expou-two-time-price-kernels",
+      "title": "Explicit exp-OU half-moment and cross kernels",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.expOU_priceKernels_at_times",
+      "import_module": "DufetelleMath.MathematicalFinance.ExpOUMomentPriceKernels",
+      "keywords": [
+        "exponential Ornstein-Uhlenbeck",
+        "Gaussian moment-generating function",
+        "two-time price kernel",
+        "stationary start"
+      ],
+      "status": "certified",
+      "hypotheses": "The initial log-factor coordinate and the transition innovation have the given centered Gaussian product law, with the OU variances for either initial regime.",
+      "conclusion": "The factor has mean theta, its half-moment and crossed price kernel are the exponential formulas in the two-time Ornstein-Uhlenbeck calculation.",
+      "proof": "Evaluate the affine Gaussian exponential moments, then substitute the OU variance propagation identity and normalize each factor by its own log variance.",
+      "limits": "The Gaussian transition law and the crossed integrand are specified. The OU stochastic representation is separate.",
+      "related": [
+        "dfm.finance.marked-ito-chronological-covariance"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-mild-two-time-price-kernels",
+      "title": "Explicit Heston price kernels from the mild CIR factor",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.cir_mild_priceKernels",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRTimeMomentKernels",
+      "keywords": [
+        "Heston factor",
+        "CIR integrating factor",
+        "It\u00f4 covariance",
+        "two-time price kernel"
+      ],
+      "status": "certified",
+      "hypotheses": "The nonnegative CIR factor starts at its long-run mean and has the displayed integrating-factor representation by a unit-clock finite-energy martingale.",
+      "conclusion": "The half-moment and crossed kernel have the stated Heston formulas at the two observation times.",
+      "proof": "Use the martingale mean and its bilinear chronological pairing, evaluate the finite-energy isometry with the physical square-root coefficient, and integrate the exponential weight exactly.",
+      "limits": "The mild stochastic representation is a hypothesis.",
+      "related": [
+        "dfm.finance.marked-ito-chronological-covariance"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.finite-energy-squared-return-price-interval",
       "title": "Rational squared-return price interval for a finite-energy Itô increment",
       "domain": "finance",

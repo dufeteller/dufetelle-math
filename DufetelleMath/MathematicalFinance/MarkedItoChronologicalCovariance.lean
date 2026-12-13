@@ -14,7 +14,9 @@ set_option autoImplicit false
 namespace DufetelleMath.MathematicalFinance
 open LSV DufetelleMath.Analysis
 
-private theorem integral_martingale_mul_measurable_at
+/-- A square-integrable test at an earlier time pairs with a martingale
+through its value at that earlier time. -/
+theorem integral_martingale_mul_measurable_at
     {Ω T : Type*} [mΩ : MeasurableSpace Ω] [Preorder T]
     {μ : Measure Ω} [IsProbabilityMeasure μ] {ℱ : Filtration T mΩ}
     {J : T → Ω → ℝ} (hJ : Martingale J ℱ μ) {s t : T} (hst : s ≤ t)
@@ -29,7 +31,8 @@ private theorem integral_martingale_mul_measurable_at
   change (μ[J t * V | ℱ s]) ω = (μ[J t | ℱ s]) ω * V ω at hw
   rw [hw, hc]
 
-private theorem finiteEnergyIto_initial_zero
+/-- The finite-energy stochastic integral starts at zero almost surely. -/
+theorem finiteEnergyIto_initial_zero
     {d : OriginalLSVCoefficientValues} {hT : 0 < d.T}
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
     {ℱ : Filtration (Icc (0 : ℝ) d.T) (inferInstance : MeasurableSpace Ω)}
