@@ -1565,6 +1565,23 @@ This result was already indexed in release 1.0.0.
 
 ## Mathematical finance
 
+### Analytic periodic recalibration with perturbations on the short cylinder
+
+`dfm.pde.periodic-lsv-intrinsic-short-time-branch` · Level A · Certified
+
+**Hypotheses.** Take a positive horizon and smooth unit-periodic physical fields with strictly positive density and variances and a uniform strict correlation bound.
+
+**Conclusion.** There is a common positive initial interval and an analytic branch in the native short coefficient space. Its zero-trace increment solves the exact short physical source equation and has zero total mass at every time.
+
+**Formal proof.** Freeze the initial density and use the inverse on the auxiliary cylinder. A continuous extension transfers the short perturbation to the auxiliary analytic cutoff solution. Restriction preserves its state, rate, and physical source. Conservation transfers through the continuous trace.
+
+**Scope.** The solution is constructed in the periodic higher Sobolev graph. Identifying it with a stochastic path law uses a separate result.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_analytic_periodicShortTimeRecalibration_fromInitial`
+after `import DufetelleMath.MathematicalFinance.PeriodicShortTimeBranch`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicShortTimeBranch.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic recalibration branch from the physical endpoint inverse
 
 `dfm.pde.periodic-lsv-branch-from-physical-endpoint` · Level A · Certified

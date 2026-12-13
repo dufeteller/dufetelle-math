@@ -3020,6 +3020,29 @@
         "dfm.numerics.periodic-sobolev-least-squares"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.pde.periodic-lsv-intrinsic-short-time-branch",
+      "title": "Analytic periodic recalibration with perturbations on the short cylinder",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.exists_analytic_periodicShortTimeRecalibration_fromInitial",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicShortTimeBranch",
+      "keywords": [
+        "periodic LSV",
+        "initial density",
+        "short-time branch"
+      ],
+      "status": "certified",
+      "hypotheses": "Take a positive horizon and smooth unit-periodic physical fields with strictly positive density and variances and a uniform strict correlation bound.",
+      "conclusion": "There is a common positive initial interval and an analytic branch in the native short coefficient space. Its zero-trace increment solves the exact short physical source equation and has zero total mass at every time.",
+      "proof": "Freeze the initial density and use the inverse on the auxiliary cylinder. A continuous extension transfers the short perturbation to the auxiliary analytic cutoff solution. Restriction preserves its state, rate, and physical source. Conservation transfers through the continuous trace.",
+      "limits": "The solution is constructed in the periodic higher Sobolev graph. Identifying it with a stochastic path law uses a separate result.",
+      "related": [
+        "dfm.pde.periodic-lsv-native-initial-increments",
+        "dfm.pde.periodic-lsv-local-initial-primitive-mass"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

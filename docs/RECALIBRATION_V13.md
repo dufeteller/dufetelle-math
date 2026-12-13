@@ -1353,6 +1353,15 @@ se restreignent aux mêmes composantes du graphe court. La construction
 de la branche auxiliaire expose le témoin de coupure de la source.
 [Coordonnées de données et d’état](../DufetelleMath/MathematicalFinance/PeriodicShortTimeDataExtension.lean) · [Témoin de coupure](../DufetelleMath/MathematicalFinance/PeriodicStationaryRecalibration.lean)
 
+Pour une densité initiale lisse et strictement positive, Lean construit
+un intervalle court commun et une branche analytique dont les données
+vivent sur cet intervalle. Dans le graphe à trace nulle, la dérivée en
+temps de l’incrément satisfait l’équation de source recalculée à partir
+des champs restreints. La masse de l’incrément est nulle à chaque instant.
+Le rayon des données courtes est celui du problème auxiliaire divisé
+par le facteur du prolongement.
+[Reconstruction de la source restreinte](../DufetelleMath/MathematicalFinance/PeriodicNativeSourceRestriction.lean) · [Branche sur les données courtes](../DufetelleMath/MathematicalFinance/PeriodicShortTimeBranch.lean)
+
 ## Transposition du payoff terminal au §6
 
 La variation directe à densité fixée vérifie `k = δv/v − P(p δv)/A`.
