@@ -2705,6 +2705,52 @@
         "dfm.pde.periodic-lsv-branch-from-physical-endpoint"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.pde.periodic-lsv-spatial-tangent-adjoint",
+      "title": "Spatial adjoint of the periodic calibrated tangent",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.tangent_divergence_pairing_eq_spatialAdjoint",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicTangentSpatialAdjoint",
+      "keywords": [
+        "periodic LSV",
+        "spatial adjoint",
+        "conditional moment"
+      ],
+      "status": "certified",
+      "hypotheses": "Use smooth periodic state and test functions on the physical price and factor rectangle.",
+      "conclusion": "Pairing the physical tangent divergence against a test equals pairing the state against the local backward generator with its exact fibre correction.",
+      "proof": "Integrate the price and factor currents by parts, then transpose each rank-one fibre term by exchanging the two scalar fibre integrals.",
+      "limits": "The equality is on smooth spatial tests. The Bochner adjoint regularity is a separate step.",
+      "related": [
+        "dfm.analysis.analytic-terminal-payoff-adjoint-derivative",
+        "dfm.pde.periodic-lsv-direct-data-source-derivative"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.pde.periodic-lsv-local-variance-risk-density",
+      "title": "Local variance risk density on the smooth periodic core",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.tangentLocalVarianceSource_pairing",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicTangentSpatialAdjoint",
+      "keywords": [
+        "periodic LSV",
+        "local variance",
+        "risk density"
+      ],
+      "status": "certified",
+      "hypotheses": "Take a smooth periodic adjoint test and a smooth local variance direction depending on the price coordinate.",
+      "conclusion": "The spatial source pairing equals the price integral of the direction times the fibre-averaged risk density in equation (7).",
+      "proof": "Integrate the diagonal and mixed price fluxes by parts and take the price-only direction outside the factor integral.",
+      "limits": "The displayed pairing concerns one smooth spatial slice.",
+      "related": [
+        "dfm.pde.periodic-lsv-spatial-tangent-adjoint",
+        "dfm.pde.periodic-lsv-direct-data-source-derivative"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

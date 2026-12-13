@@ -1341,10 +1341,18 @@ et correspond à l’identité affichée dans le manuscrit.
 Le prix terminal est analytique sur la branche et sa dérivée vaut
 `λ(f_e)` sous la borne d’inversibilité du différentiel d’état. La
 composition avec la trace périodique renormalisée donne les restes
-`‖Φ‖ ‖tr_T‖ U₂ ‖e‖²/2` et `‖Φ‖ ‖tr_T‖ U₃ ‖e‖³/6`. Le gain de
-régularité de l’adjoint et la densité de risque de l’équation (7) restent
-à établir.
+`‖Φ‖ ‖tr_T‖ U₂ ‖e‖²/2` et `‖Φ‖ ‖tr_T‖ U₃ ‖e‖³/6`.
 [Différentiel par transposition](../Foundations/Analysis/AnalyticTerminalPayoff.lean) · [Restes de prix périodiques](../DufetelleMath/MathematicalFinance/PeriodicAnalyticTerminalPayoff.lean)
+
+Sur les fonctions périodiques lisses, les deux intégrations par parties
+identifient le générateur adjoint spatial. L’échange des deux facteurs
+intégrés sur chaque fibre transpose le moment conditionnel. La
+correction du flux mixte porte le facteur `1/2`. Pour une variation
+de variance locale seule, la paire spatiale se réduit exactement à
+l’intégrale en prix de `h G_Φ`, avec la densité de l’équation (7).
+Le prolongement de cette paire à l’adjoint de Bochner et son estimation
+dans `L²_t H²` restent à établir.
+[Adjoint spatial et densité de risque](../DufetelleMath/MathematicalFinance/PeriodicTangentSpatialAdjoint.lean)
 
 
 Pour le corollaire 6.2, le relèvement d’une donnée initiale suivi de la

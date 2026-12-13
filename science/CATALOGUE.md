@@ -1695,6 +1695,23 @@ after `import LSV.MainTheorems.HestonCalibratedWeakExistence`. [Lean source](../
 
 [Related Lean applications](../Examples/Heston.lean)
 
+### Local variance risk density on the smooth periodic core
+
+`dfm.pde.periodic-lsv-local-variance-risk-density` · Level A · Certified
+
+**Hypotheses.** Take a smooth periodic adjoint test and a smooth local variance direction depending on the price coordinate.
+
+**Conclusion.** The spatial source pairing equals the price integral of the direction times the fibre-averaged risk density in equation (7).
+
+**Formal proof.** Integrate the diagonal and mixed price fluxes by parts and take the price-only direction outside the factor integral.
+
+**Scope.** The displayed pairing concerns one smooth spatial slice.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tangentLocalVarianceSource_pairing`
+after `import DufetelleMath.MathematicalFinance.PeriodicTangentSpatialAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicTangentSpatialAdjoint.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Mass conservation for the centered periodic LSV equation
 
 `dfm.pde.periodic-lsv-mass-conservation` · Level A · Certified
@@ -1875,6 +1892,23 @@ after `import DufetelleMath.MathematicalFinance.SemiStaticHedge`. [Lean source](
 
 Lean declaration `DufetelleMath.MathematicalFinance.periodicStationaryRecalibration_unforced_initialPrimitive`
 after `import DufetelleMath.MathematicalFinance.PeriodicUnforcedReference`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicUnforcedReference.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Spatial adjoint of the periodic calibrated tangent
+
+`dfm.pde.periodic-lsv-spatial-tangent-adjoint` · Level A · Certified
+
+**Hypotheses.** Use smooth periodic state and test functions on the physical price and factor rectangle.
+
+**Conclusion.** Pairing the physical tangent divergence against a test equals pairing the state against the local backward generator with its exact fibre correction.
+
+**Formal proof.** Integrate the price and factor currents by parts, then transpose each rank-one fibre term by exchanging the two scalar fibre integrals.
+
+**Scope.** The equality is on smooth spatial tests. The Bochner adjoint regularity is a separate step.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tangent_divergence_pairing_eq_spatialAdjoint`
+after `import DufetelleMath.MathematicalFinance.PeriodicTangentSpatialAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicTangentSpatialAdjoint.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
