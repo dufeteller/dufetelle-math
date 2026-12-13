@@ -4165,6 +4165,29 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.finance.conditional-gaussian-path-score-bound",
+      "title": "Integrated second variation for conditional Gaussian return densities",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.conditionalGaussianJointDensity_secondVariation_returnLaw_bound",
+      "import_module": "DufetelleMath.MathematicalFinance.ConditionalGaussianPathScores",
+      "keywords": [
+        "Gaussian likelihood score",
+        "multiple observation dates",
+        "second density variation",
+        "product Gaussian law"
+      ],
+      "status": "certified",
+      "hypotheses": "The conditional return coordinates have a product Gaussian law with given positive scales. The score coefficients and normalized second mean derivatives are fixed on the conditional slice.",
+      "conclusion": "The absolute second variation divided by the product density is integrable under the return law and bounded in aggregate by the sum of the coordinate budgets in (S) of Theorem 23.1.",
+      "proof": "Differentiate the Gaussian location-scale log density at fixed returns. Obtain standard normal moments through the fourth order from the moment-generating function. Use independence to sum the score variances and bound the absolute score slopes, then transfer along the affine location-scale map.",
+      "limits": "The statement applies to the conditional Gaussian slice. Stochastic coefficient bounds and differentiation of its outer expectation are separate.",
+      "related": [
+        "dfm.finance.log-square-volterra-marked-price-remainder"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.log-price-time-conditional-variance",
       "title": "Positive conditional variance projection onto the time and log-price law",
       "domain": "finance",
