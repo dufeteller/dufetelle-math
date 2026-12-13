@@ -1422,6 +1422,23 @@ l’identification de cette observation par la propriété de Markov restent
 à établir.
 [Propagation linéaire et marquage](../Foundations/Analysis/AnalyticMarkedPropagation.lean)
 
+## Risque des paiements sur le prix au §7
+
+Pour deux lois dont la marginale du prix est la même, l’espérance
+d’un paiement du seul prix est la même. Si cette marginale reste
+fixée dans un voisinage des paramètres, le différentiel par rapport
+à ces paramètres est nul.
+
+Sous les deux identités de perturbation de Duhamel, l’erreur de
+premier ordre se réduit à une intégrale sur `0 ≤ u ≤ t ≤ T`.
+Une borne uniforme `M` sur son intégrande donne le majorant
+`M T²/2`. Si le premier terme est linéaire continu dans l’incrément
+et si `M ≤ C ‖e‖²`, le reste quadratique certifie le différentiel.
+Les identités pour la diffusion scalaire sur la droite, la
+régularité des propagateurs et la densité du noyau de risque
+restent à établir.
+[Invariance marginale et reste de Duhamel](../DufetelleMath/MathematicalFinance/ScalarRiskOrderedRemainder.lean) · [Intégrale ordonnée](../Foundations/Analysis/OrderedIntegralRemainder.lean)
+
 ## Reconstruction des cotations au §8
 
 Pour un strike positif et une courbure strictement positive, Lean

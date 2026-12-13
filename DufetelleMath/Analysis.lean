@@ -34,6 +34,7 @@ import Foundations.Analysis.ShortTimeSource
 import Foundations.Analysis.InitialIntervalGraphRestriction
 import Foundations.Analysis.AffineTimePrimitive
 import Foundations.Analysis.TaylorSegmentRemainder
+import Foundations.Analysis.OrderedIntegralRemainder
 import Foundations.Analysis.TerminalTraceTransposition
 import Foundations.Analysis.LinearLeastSquaresResidual
 import Foundations.Analysis.AnalyticTerminalPayoff

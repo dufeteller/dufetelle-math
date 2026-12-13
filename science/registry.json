@@ -3087,6 +3087,50 @@
         "dfm.numerics.active-quote-reconstruction"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.numerics.scalar-payoff-duhamel-remainder",
+      "title": "Scalar payoff sensitivity from a twofold Duhamel identity",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.hasFDerivAt_pricePayoff_of_duhamel",
+      "import_module": "DufetelleMath.MathematicalFinance.ScalarRiskOrderedRemainder",
+      "keywords": [
+        "scalar price",
+        "Duhamel identity",
+        "payoff sensitivity"
+      ],
+      "status": "certified",
+      "hypotheses": "The payoff increments admit the two Duhamel identities. Their first-order term is a bounded linear functional and the ordered second integrand has a uniform quadratic bound in the perturbation.",
+      "conclusion": "The linear functional is the Fréchet derivative. With uniform bound M on the second integrand, the remainder is at most M times T squared divided by two.",
+      "proof": "Subtract the first integral, apply the second identity, and integrate the norm bound on the ordered time triangle. A quadratic remainder gives the little-o criterion.",
+      "limits": "The Duhamel identities and the scalar propagator estimates are hypotheses of this theorem.",
+      "related": [
+        "dfm.numerics.scalar-payoff-fixed-marginal"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.numerics.scalar-payoff-fixed-marginal",
+      "title": "Price-only payoffs have zero sensitivity at fixed price marginal",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.hasFDerivAt_pricePayoff_eq_zero_of_fixed_marginal",
+      "import_module": "DufetelleMath.MathematicalFinance.ScalarRiskOrderedRemainder",
+      "keywords": [
+        "calibration",
+        "price marginal",
+        "vanilla payoff"
+      ],
+      "status": "certified",
+      "hypotheses": "A family of model laws has the same scalar price marginal on a neighborhood of the parameter base point. The payoff is strongly measurable under that marginal.",
+      "conclusion": "The price-only payoff integral has zero Fréchet derivative in those parameters.",
+      "proof": "Write the integral under the common pushforward. The resulting local constant value has zero derivative.",
+      "limits": "The hypothesis fixes the entire marginal of the price observable of interest.",
+      "related": [
+        "dfm.numerics.scalar-payoff-duhamel-remainder"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

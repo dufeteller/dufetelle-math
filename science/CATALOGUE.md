@@ -1967,6 +1967,23 @@ after `import DufetelleMath.MathematicalFinance.ActiveQuoteReconstruction`. [Lea
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Price-only payoffs have zero sensitivity at fixed price marginal
+
+`dfm.numerics.scalar-payoff-fixed-marginal` · Level A · Certified
+
+**Hypotheses.** A family of model laws has the same scalar price marginal on a neighborhood of the parameter base point. The payoff is strongly measurable under that marginal.
+
+**Conclusion.** The price-only payoff integral has zero Fréchet derivative in those parameters.
+
+**Formal proof.** Write the integral under the common pushforward. The resulting local constant value has zero derivative.
+
+**Scope.** The hypothesis fixes the entire marginal of the price observable of interest.
+
+Lean declaration `DufetelleMath.MathematicalFinance.hasFDerivAt_pricePayoff_eq_zero_of_fixed_marginal`
+after `import DufetelleMath.MathematicalFinance.ScalarRiskOrderedRemainder`. [Lean source](../DufetelleMath/MathematicalFinance/ScalarRiskOrderedRemainder.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Quantitative analytic branch of the centered periodic LSV residual
 
 `dfm.pde.periodic-lsv-quantitative-recalibration-branch` · Level A · Certified
@@ -2030,6 +2047,23 @@ after `import LSV.Calibration.ConditionalSobolev.Regularity`. [Lean source](../L
 
 Lean declaration `DufetelleMath.MathematicalFinance.periodicContinuousSumIncrements_initialRestriction`
 after `import DufetelleMath.MathematicalFinance.PeriodicShortTimeDataExtension`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicShortTimeDataExtension.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Scalar payoff sensitivity from a twofold Duhamel identity
+
+`dfm.numerics.scalar-payoff-duhamel-remainder` · Level A · Certified
+
+**Hypotheses.** The payoff increments admit the two Duhamel identities. Their first-order term is a bounded linear functional and the ordered second integrand has a uniform quadratic bound in the perturbation.
+
+**Conclusion.** The linear functional is the Fréchet derivative. With uniform bound M on the second integrand, the remainder is at most M times T squared divided by two.
+
+**Formal proof.** Subtract the first integral, apply the second identity, and integrate the norm bound on the ordered time triangle. A quadratic remainder gives the little-o criterion.
+
+**Scope.** The Duhamel identities and the scalar propagator estimates are hypotheses of this theorem.
+
+Lean declaration `DufetelleMath.MathematicalFinance.hasFDerivAt_pricePayoff_of_duhamel`
+after `import DufetelleMath.MathematicalFinance.ScalarRiskOrderedRemainder`. [Lean source](../DufetelleMath/MathematicalFinance/ScalarRiskOrderedRemainder.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
