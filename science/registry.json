@@ -2570,6 +2570,51 @@
           "dfm.pde.periodic-lsv-initial-interval-inverse-bound"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.analysis.analytic-terminal-payoff-adjoint-derivative",
+        "title": "Analytic terminal payoff and its derivative by transposition",
+        "domain": "analysis",
+        "tier": "A",
+        "name": "DufetelleMath.Analysis.analytic_terminalPayoff_and_fderiv_of_branch",
+        "import_module": "Foundations.Analysis.AnalyticTerminalPayoff",
+        "keywords": [
+          "terminal adjoint",
+          "analytic branch",
+          "source sensitivity"
+        ],
+        "status": "certified",
+        "hypotheses": "Use an analytic solution branch of an analytic residual with invertible state derivative, and take a bounded linear terminal trace and payoff.",
+        "conclusion": "The terminal price is analytic and its derivative on each direction is the adjoint applied to the direct source variation.",
+        "proof": "Differentiate the residual on the branch by the implicit function theorem. Compose with the terminal trace and use the transpose of the state inverse.",
+        "limits": "The result uses bounded linear observations and the invertible state derivative at the evaluation point.",
+        "related": [
+          "dfm.analysis.analytic-source-branch-sum-norm-radii"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-terminal-payoff-taylor-bounds",
+        "title": "Exact first and second terminal price remainders on the periodic branch",
+        "domain": "mathematical-finance",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.periodicTerminalPayoff_taylor_segment_remainders",
+        "import_module": "DufetelleMath.MathematicalFinance.PeriodicAnalyticTerminalPayoff",
+        "keywords": [
+          "periodic LSV",
+          "terminal trace",
+          "Taylor price bounds"
+        ],
+        "status": "certified",
+        "hypotheses": "Take a segment in the open analytic branch with second and third derivative bounds, and a bounded linear payoff applied to its renormalized periodic terminal trace.",
+        "conclusion": "The price remainder bounds are the state Taylor bounds with factors 1/2 and 1/6 times the payoff and trace operator norms.",
+        "proof": "Pass the Taylor expression through the bounded linear observation and apply its operator norm estimate.",
+        "limits": "The payoff is a bounded functional of the terminal Sobolev trace.",
+        "related": [
+          "dfm.analysis.analytic-terminal-payoff-adjoint-derivative",
+          "dfm.analysis.analytic-branch-taylor-segment-remainders"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [

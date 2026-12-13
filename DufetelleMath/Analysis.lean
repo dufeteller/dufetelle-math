@@ -34,6 +34,7 @@ import Foundations.Analysis.InitialIntervalGraphRestriction
 import Foundations.Analysis.AffineTimePrimitive
 import Foundations.Analysis.TaylorSegmentRemainder
 import Foundations.Analysis.TerminalTraceTransposition
+import Foundations.Analysis.AnalyticTerminalPayoff
 import Foundations.Analysis.BochnerPrimitive
 import Foundations.Analysis.PeriodicFibreKernel
 import Foundations.Analysis.UniformIntervalSubdivision

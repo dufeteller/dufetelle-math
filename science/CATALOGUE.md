@@ -73,6 +73,23 @@ after `import Foundations.Analysis.PreconditionedResidualRadii`. [Lean source](.
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analytic terminal payoff and its derivative by transposition
+
+`dfm.analysis.analytic-terminal-payoff-adjoint-derivative` · Level A · Certified
+
+**Hypotheses.** Use an analytic solution branch of an analytic residual with invertible state derivative, and take a bounded linear terminal trace and payoff.
+
+**Conclusion.** The terminal price is analytic and its derivative on each direction is the adjoint applied to the direct source variation.
+
+**Formal proof.** Differentiate the residual on the branch by the implicit function theorem. Compose with the terminal trace and use the transpose of the state inverse.
+
+**Scope.** The result uses bounded linear observations and the invertible state derivative at the evaluation point.
+
+Lean declaration `DufetelleMath.Analysis.analytic_terminalPayoff_and_fderiv_of_branch`
+after `import Foundations.Analysis.AnalyticTerminalPayoff`. [Lean source](../Foundations/Analysis/AnalyticTerminalPayoff.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Cauchy operator bounds for iterated Fréchet derivatives on a half-ball
 
 `dfm.analysis.complex-ball-cauchy-operator-bounds` · Level A · Certified
@@ -1543,6 +1560,23 @@ after `import DufetelleMath.MathematicalFinance.RationalTwoTimeMarket`. [Lean so
 
 Lean declaration `DufetelleMath.MathematicalFinance.QuotePolicy.not_guarantees_of_common_box`
 after `import DufetelleMath.MathematicalFinance.AdaptiveQuoteLowerBound`. [Lean source](../DufetelleMath/MathematicalFinance/AdaptiveQuoteLowerBound.lean)
+
+### Exact first and second terminal price remainders on the periodic branch
+
+`dfm.pde.periodic-lsv-terminal-payoff-taylor-bounds` · Level A · Certified
+
+**Hypotheses.** Take a segment in the open analytic branch with second and third derivative bounds, and a bounded linear payoff applied to its renormalized periodic terminal trace.
+
+**Conclusion.** The price remainder bounds are the state Taylor bounds with factors 1/2 and 1/6 times the payoff and trace operator norms.
+
+**Formal proof.** Pass the Taylor expression through the bounded linear observation and apply its operator norm estimate.
+
+**Scope.** The payoff is a bounded functional of the terminal Sobolev trace.
+
+Lean declaration `DufetelleMath.MathematicalFinance.periodicTerminalPayoff_taylor_segment_remainders`
+after `import DufetelleMath.MathematicalFinance.PeriodicAnalyticTerminalPayoff`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicAnalyticTerminalPayoff.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
 
 ### Finite compression of two-time martingale laws
 

@@ -1317,8 +1317,15 @@ instancie cette construction de `X_s^0` vers `H^(s+1)` au temps terminal.
 Quand le générateur passe de `L` à `K`
 et le payoff de `Φ` à `Ψ`, la variation appliquée à `Lz` vaut
 `(Ψ − Φ)(tr z) − λ_K((K − L)z)`. Le signe suit de `Lz = Kz − (K − L)z`
-et correspond à l’identité affichée dans le manuscrit. La régularité de
-l’adjoint et la densité de risque de l’équation (7) restent à établir.
+et correspond à l’identité affichée dans le manuscrit.
+
+Le prix terminal est analytique sur la branche et sa dérivée vaut
+`λ(f_e)` sous la borne d’inversibilité du différentiel d’état. La
+composition avec la trace périodique renormalisée donne les restes
+`‖Φ‖ ‖tr_T‖ U₂ ‖e‖²/2` et `‖Φ‖ ‖tr_T‖ U₃ ‖e‖³/6`. Le gain de
+régularité de l’adjoint et la densité de risque de l’équation (7) restent
+à établir.
+[Différentiel par transposition](../Foundations/Analysis/AnalyticTerminalPayoff.lean) · [Restes de prix périodiques](../DufetelleMath/MathematicalFinance/PeriodicAnalyticTerminalPayoff.lean)
 
 ## Chemin des sections 53 à 58
 
