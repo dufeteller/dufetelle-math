@@ -538,6 +538,23 @@ This result was already indexed in release 1.0.0.
 
 ## Probability
 
+### Martingale criterion by a Lyapunov bound under stopped densities
+
+`dfm.probability.stopped-density-lyapunov-martingale` · Level A · Certified
+
+**Hypotheses.** A nonnegative local martingale has integrable slices. Each normalized density agrees with the current slice off its exit event. The exit events eventually disappear almost surely. The Lyapunov function grows at least linearly with the exit level and has a uniform expectation under the stopped densities.
+
+**Conclusion.** The local martingale is a martingale. At a fixed time the stopped density mass on the n-th exit event is bounded by the Lyapunov expectation bound divided by n+1.
+
+**Formal proof.** Integrate the Lyapunov lower bound on each exit event and use positivity to extend to the whole space. The mass of exits tends to zero, so dominated convergence on their complements gives constant expectations. Apply the nonnegative local martingale upgrade.
+
+**Scope.** The stopped densities and the tilted Lyapunov expectations are supplied. The theorem needs no model-specific change of measure.
+
+Lean declaration `DufetelleMath.Probability.martingale_of_stopped_density_lyapunov`
+after `import Foundations.Probability.StoppedDensityMartingale`. [Lean source](../Foundations/Probability/StoppedDensityMartingale.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### A Mathlib martingale from verified rational row moments
 
 `dfm.probability.rational-two-time-martingale` · Level B · Certified

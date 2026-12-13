@@ -6,6 +6,7 @@ import Foundations.Probability.DoobL2Continuous
 import Foundations.Probability.LinearProjectionIndependence
 import Foundations.Probability.LocalMartingaleInitialShift
 import Foundations.Probability.NonnegativeLocalMartingale
+import Foundations.Probability.StoppedDensityMartingale
 import Foundations.Probability.RelativeCompletion
 import Foundations.Probability.RelativeCompletionPullback
 import Foundations.Probability.RieszProbabilityCurve

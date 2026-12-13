@@ -4235,6 +4235,30 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.probability.stopped-density-lyapunov-martingale",
+      "title": "Martingale criterion by a Lyapunov bound under stopped densities",
+      "domain": "probability",
+      "tier": "A",
+      "name": "DufetelleMath.Probability.martingale_of_stopped_density_lyapunov",
+      "import_module": "Foundations.Probability.StoppedDensityMartingale",
+      "keywords": [
+        "local martingale",
+        "stopped density",
+        "Lyapunov function",
+        "exit probability"
+      ],
+      "status": "certified",
+      "hypotheses": "A nonnegative local martingale has integrable slices. Each normalized density agrees with the current slice off its exit event. The exit events eventually disappear almost surely. The Lyapunov function grows at least linearly with the exit level and has a uniform expectation under the stopped densities.",
+      "conclusion": "The local martingale is a martingale. At a fixed time the stopped density mass on the n-th exit event is bounded by the Lyapunov expectation bound divided by n+1.",
+      "proof": "Integrate the Lyapunov lower bound on each exit event and use positivity to extend to the whole space. The mass of exits tends to zero, so dominated convergence on their complements gives constant expectations. Apply the nonnegative local martingale upgrade.",
+      "limits": "The stopped densities and the tilted Lyapunov expectations are supplied. The theorem needs no model-specific change of measure.",
+      "related": [
+        "dfm.finance.cir-mild-two-time-price-kernels",
+        "dfm.finance.expou-two-time-price-kernels"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.cir-mild-two-time-price-kernels",
       "title": "Explicit Heston price kernels from the mild CIR factor",
       "domain": "finance",
