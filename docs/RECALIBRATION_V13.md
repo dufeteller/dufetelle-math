@@ -1412,10 +1412,15 @@ La borne d’inversion `B` contrôle son erreur dans la norme d’état. La
 minimalité borne cette erreur par `B ‖L‖ ‖L⁻¹ f − v‖` pour tout
 concurrent conforme `v`. Si une famille de concurrents converge dans
 la norme d’état, les minimiseurs convergent vers la même tangente.
-Pour appliquer la projection au graphe périodique, il reste à raccorder
-la norme hilbertienne des jets à la norme du graphe utilisée par
-l’inverse parabolique.
 [Minimisation et convergence](../Foundations/Analysis/LinearLeastSquaresResidual.lean)
+
+Dans le graphe périodique, la norme hilbertienne s’obtient en sommant
+les carrés des normes des coordonnées du jet. L’équivalence de Bochner
+conserve chaque coordonnée, et le retour vers la norme initiale est
+contractif. Le même `B` certifie ainsi le minimiseur pour le résidu
+hilbertien. Le produit scalaire d’assemblage est l’intégrale temporelle
+de la somme des produits scalaires spatiaux des jets.
+[Sources et moindres carrés périodiques](../DufetelleMath/MathematicalFinance/PeriodicHilbertSource.lean)
 
 Le résidu est orthogonal à chaque image d’un élément de base. Lean
 vérifie alors les équations normales, la positivité stricte de la forme

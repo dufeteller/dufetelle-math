@@ -1381,6 +1381,23 @@ This result was already indexed in release 1.0.0.
 
 ## Numerical analysis
 
+### Conforming periodic Sobolev least squares with the jet inner product
+
+`dfm.numerics.periodic-sobolev-least-squares` · Level A · Certified
+
+**Hypotheses.** Take an invertible parabolic state operator into the periodic Bochner source space, a bound B on its inverse, and a finite-dimensional conforming trial space.
+
+**Conclusion.** The residual in the Hilbert sum of derivative norms has a unique minimizing state. The existing inverse bound B controls the state error through this Hilbert residual.
+
+**Formal proof.** Transfer the derivative tuple to the Hilbert sum of its coordinate spaces. The inverse transfer is contractive, so projection in the Hilbert source gives the original inverse bound.
+
+**Scope.** This result gives exact continuous minimization on each conforming space. The Fourier cutoff and time interpolation error require separate estimates.
+
+Lean declaration `DufetelleMath.MathematicalFinance.existsUnique_periodic_conforming_leastSquares`
+after `import DufetelleMath.MathematicalFinance.PeriodicHilbertSource`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicHilbertSource.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Continuous sensitivity certificate from an approximate source and operator
 
 `dfm.numerics.continuous-sensitivity-approximate-residual` · Level A · Certified
