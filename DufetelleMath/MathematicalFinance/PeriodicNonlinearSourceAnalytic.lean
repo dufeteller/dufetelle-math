@@ -54,11 +54,13 @@ theorem analyticOnNhd_periodicPhysicalNonlinearSourceOnIncrements
     (periodicPriceFibreAverage p)⁻¹ʳ (periodicPriceFibreAverage (v*p))⁻¹ʳ hR hra hrv hrq hrA).1
 
 set_option maxHeartbeats 1500000 in
-/-- At the origin a positive admissible radius exists for any reference
-fields in the time algebra. -/
-theorem analyticAt_periodicPhysicalNonlinearSourceOnIncrements_zero
-    (a v p ρ η b sqrtc : Z (hT := hT) (s := s)) :
-    AnalyticAt ℝ (periodicPhysicalNonlinearSourceOnIncrements a v p ρ η b sqrtc) 0 := by
+/-- The four relative increments satisfy the half-ball conditions for some
+positive radius below any prescribed positive cap. -/
+theorem exists_periodicPhysicalSourceRadius
+    (a v p : Z (hT := hT) (s := s)) {cap : ℝ} (hcap : 0 < cap) :
+    ∃ R : ℝ, 0 < R ∧ R ≤ cap ∧ R ≤ 1 ∧ R * ‖a⁻¹ʳ‖ ≤ 1/2 ∧ R * ‖v⁻¹ʳ‖ ≤ 1/2 ∧
+      R * ‖(periodicPriceFibreAverage p)⁻¹ʳ‖ ≤ 1/2 ∧
+      R * (‖v‖ + ‖p‖ + 1) * ‖(periodicPriceFibreAverage (v*p))⁻¹ʳ‖ ≤ 1/2 := by
   let A := ‖a⁻¹ʳ‖
   let V := ‖v⁻¹ʳ‖
   let Q := ‖(periodicPriceFibreAverage p)⁻¹ʳ‖
@@ -69,23 +71,35 @@ theorem analyticAt_periodicPhysicalNonlinearSourceOnIncrements_zero
   have hM : 0 ≤ M := by dsimp only [M]; positivity
   let C := 1 + A + V + Q + M
   have hC : 1 ≤ C := by dsimp only [C]; linarith
-  let R := (2*C)⁻¹
-  have hR : 0 < R := inv_pos.mpr (by linarith)
-  have hR₁ : R ≤ 1 := inv_le_one_of_one_le₀ (by linarith)
-  have half {x : ℝ} (hx : x ≤ C) : R * x ≤ 1/2 := by
-    have hc : 0 < 2*C := by linarith
-    change (2*C)⁻¹*x ≤ 1/2
-    rw [← div_eq_inv_mul]
-    exact (div_le_iff₀ hc).mpr (by linarith)
-  have ha := half (x := A) (by dsimp only [C]; linarith)
-  have hv := half (x := V) (by dsimp only [C]; linarith)
-  have hq := half (x := Q) (by dsimp only [C]; linarith)
-  have h := half (x := M) (by dsimp only [C]; linarith)
-  let _ : CompleteSpace (periodicSobolevHn 1 1 s) := completeSpace_periodicSobolevHn 1 1 s
-  apply analyticOnNhd_periodicPhysicalNonlinearSourceOnIncrements a v p ρ η b sqrtc hR₁ ha hv hq ?_ 0
-    (Metric.mem_ball_self hR)
+  let R₀ := (2*C)⁻¹
+  let R := min R₀ cap
+  have hR₀ : 0 < R₀ := inv_pos.mpr (by linarith)
+  have hR₁ : R₀ ≤ 1 := inv_le_one_of_one_le₀ (by linarith)
+  have half {x : ℝ} (hx₀ : 0 ≤ x) (hx : x ≤ C) : R * x ≤ 1/2 := by
+    have hb : R₀ * x ≤ 1/2 := by
+      have hc : 0 < 2*C := by linarith
+      change (2*C)⁻¹*x ≤ 1/2
+      rw [← div_eq_inv_mul]
+      exact (div_le_iff₀ hc).mpr (by linarith)
+    exact (mul_le_mul_of_nonneg_right (min_le_left R₀ cap) hx₀).trans hb
+  have ha := half hA (by dsimp only [C]; linarith)
+  have hv := half hV (by dsimp only [C]; linarith)
+  have hq := half hQ (by dsimp only [C]; linarith)
+  have h := half hM (by dsimp only [C]; linarith)
+  refine ⟨R, lt_min hR₀ hcap, min_le_right _ _, (min_le_left _ _).trans hR₁, ha, hv, hq, ?_⟩
   rw [mul_assoc]
   exact h
+
+set_option maxHeartbeats 1500000 in
+/-- At the origin a positive admissible radius exists for any reference
+fields in the time algebra. -/
+theorem analyticAt_periodicPhysicalNonlinearSourceOnIncrements_zero
+    (a v p ρ η b sqrtc : Z (hT := hT) (s := s)) :
+    AnalyticAt ℝ (periodicPhysicalNonlinearSourceOnIncrements a v p ρ η b sqrtc) 0 := by
+  obtain ⟨R,hR,_,hR₁,ha,hv,hq,hA⟩ := exists_periodicPhysicalSourceRadius a v p zero_lt_one
+  let _ : CompleteSpace (periodicSobolevHn 1 1 s) := completeSpace_periodicSobolevHn 1 1 s
+  exact analyticOnNhd_periodicPhysicalNonlinearSourceOnIncrements a v p ρ η b sqrtc hR₁ ha hv hq hA 0
+    (Metric.mem_ball_self hR)
 
 set_option maxHeartbeats 1500000 in
 /-- The state slice of the physical source, with all data fixed, is

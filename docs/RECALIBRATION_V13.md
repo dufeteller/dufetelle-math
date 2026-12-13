@@ -1232,9 +1232,19 @@ référence est la dérivée d’état du résidu parabolique. Les constantes
 `U_j` du manuscrit dès que la dérivée d’état à la référence est inversible
 et que son inverse est borné par `B`. La branche existe pour le résidu
 centré `u_t + N(0) − N(u,e)`, qui correspond à l’équation non forcée
-lorsque la densité de référence satisfait (1). La préservation de la
-positivité, de la masse et de la calibration du théorème 3.1 reste à
-raccorder à cette branche.
+lorsque la densité de référence satisfait (1). La conservation de la
+masse et de la calibration du théorème 3.1 reste à raccorder à cette
+branche.
+
+La [marge physique sur le cylindre](../DufetelleMath/MathematicalFinance/PeriodicPhysicalAdmissibility.lean)
+est uniformément positive pour des champs de référence ponctuellement
+admissibles. Si la norme somme de l’état et des données est au plus
+la moitié de cette marge, la densité, les deux variances et la volatilité
+du facteur restent strictement positives et la corrélation reste dans
+`(−1, 1)`. Les [conditions sur les quatre inverses](../DufetelleMath/MathematicalFinance/PeriodicNonlinearSourceAnalytic.lean)
+admettent un rayon positif sous tout plafond positif. On peut donc choisir
+`R` sous la demi-marge en conservant les estimations de Cauchy. Dans les
+boules de contraction, la norme somme est au plus `Rp + Rd ≤ R/2`.
 
 Les [restes intégraux le long d’un segment](../Foundations/Analysis/TaylorSegmentRemainder.lean)
 donnent les facteurs `1/2` au premier ordre et `1/6` au second ordre.

@@ -1542,6 +1542,23 @@ after `import LSV.StrongExistence.PeriodicEntropyCorrelatedUniqueness`. [Lean so
 
 [Related Lean applications](../AI/Domains/MathematicalFinance.md)
 
+### Physical admissibility in the periodic state and data norm
+
+`dfm.pde.periodic-lsv-positive-perturbation-margin` · Level A · Certified
+
+**Hypotheses.** Take an admissible reference with a positive margin and embed the coefficient increments contractively in the time algebra.
+
+**Conclusion.** Increments bounded by half the margin in the combined norm preserve strict positivity of the density, local variance, factor variance and factor volatility, and keep the correlation in the open unit interval in absolute value.
+
+**Formal proof.** Bound the evaluations of each perturbation by the contractive embedding and use the scalar half-margin inequalities. A separate compactness argument provides a positive common margin for a pointwise admissible reference.
+
+**Scope.** The bounds are pointwise on the periodic time cylinder and do not require the perturbed fields to solve the equation.
+
+Lean declaration `DufetelleMath.MathematicalFinance.periodicSumIncrements_eval_admissible`
+after `import DufetelleMath.MathematicalFinance.PeriodicPhysicalAdmissibility`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicPhysicalAdmissibility.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Physical realization of feasible butterfly columns
 
 `dfm.finance.butterfly-realization` · Level A · Certified

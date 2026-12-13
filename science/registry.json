@@ -2343,6 +2343,29 @@
           "dfm.pde.periodic-lsv-quantitative-recalibration-branch"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-positive-perturbation-margin",
+        "title": "Physical admissibility in the periodic state and data norm",
+        "domain": "mathematical-finance",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.periodicSumIncrements_eval_admissible",
+        "import_module": "DufetelleMath.MathematicalFinance.PeriodicPhysicalAdmissibility",
+        "keywords": [
+          "periodic LSV",
+          "positivity",
+          "correlation",
+          "perturbation radius"
+        ],
+        "status": "certified",
+        "hypotheses": "Take an admissible reference with a positive margin and embed the coefficient increments contractively in the time algebra.",
+        "conclusion": "Increments bounded by half the margin in the combined norm preserve strict positivity of the density, local variance, factor variance and factor volatility, and keep the correlation in the open unit interval in absolute value.",
+        "proof": "Bound the evaluations of each perturbation by the contractive embedding and use the scalar half-margin inequalities. A separate compactness argument provides a positive common margin for a pointwise admissible reference.",
+        "limits": "The bounds are pointwise on the periodic time cylinder and do not require the perturbed fields to solve the equation.",
+        "related": [
+          "dfm.pde.periodic-lsv-quantitative-recalibration-branch"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [
