@@ -575,6 +575,23 @@ This result was already indexed in release 1.0.0.
 
 ## Stochastic calculus
 
+### Product martingale of finite-energy Itô integrals against a Brownian pair
+
+`dfm.stochastic.orthogonal-finite-energy-ito-integrals` · Level A · Certified
+
+**Hypotheses.** The joint increments have centered Gaussian product laws and are independent of the past. Both integrals are adapted versions in the finite-energy completion.
+
+**Conclusion.** The product of the two Itô integrals is a martingale in the same filtration.
+
+**Formal proof.** Derive the driver product martingale from its conditional increments. Apply the compensated product identity to the two elementary integrals on each common grid. Pass twice from square-integrable integrals to their integrable products.
+
+**Scope.** The statement applies to the uniform-grid finite-energy completion on a finite deterministic horizon.
+
+Lean declaration `LSV.OriginalLSVCoefficientValues.IsFiniteEnergyItoIntegral.product_martingale_of_brownian_pair`
+after `import LSV.OrthogonalFiniteEnergyIto`. [Lean source](../LSV/OrthogonalFiniteEnergyIto.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Brownian restart at a deterministic time
 
 `dfm.stochastic.brownian-restart` · Level B · Certified

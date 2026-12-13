@@ -3976,6 +3976,53 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.stochastic.orthogonal-finite-energy-ito-integrals",
+      "title": "Product martingale of finite-energy It\u00f4 integrals against a Brownian pair",
+      "domain": "stochastic-calculus",
+      "tier": "A",
+      "name": "LSV.OriginalLSVCoefficientValues.IsFiniteEnergyItoIntegral.product_martingale_of_brownian_pair",
+      "import_module": "LSV.OrthogonalFiniteEnergyIto",
+      "keywords": [
+        "Brownian pair",
+        "orthogonality",
+        "finite-energy It\u00f4 integral",
+        "product martingale"
+      ],
+      "status": "certified",
+      "hypotheses": "The joint increments have centered Gaussian product laws and are independent of the past. Both integrals are adapted versions in the finite-energy completion.",
+      "conclusion": "The product of the two It\u00f4 integrals is a martingale in the same filtration.",
+      "proof": "Derive the driver product martingale from its conditional increments. Apply the compensated product identity to the two elementary integrals on each common grid. Pass twice from square-integrable integrals to their integrable products.",
+      "limits": "The statement applies to the uniform-grid finite-energy completion on a finite deterministic horizon.",
+      "related": [
+        "dfm.stochastic.local-ito-restart"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.marked-ito-chronological-covariance",
+      "title": "Chronological factor covariance of a two-driver marked It\u00f4 return",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.integral_markedIto_mul_factor_eq_kernel",
+      "import_module": "DufetelleMath.MathematicalFinance.MarkedItoChronologicalCovariance",
+      "keywords": [
+        "marked return",
+        "cross covariance",
+        "Volterra kernel",
+        "factor representation"
+      ],
+      "status": "certified",
+      "hypotheses": "The return and the future factor value admit their specified finite-energy It\u00f4 representations with a random initial term measurable at time zero. The two drivers have martingale product.",
+      "conclusion": "The expected product of the marked return martingale and the weighted factor value is the negative of the integral of the signed covariance kernel up to the factor observation time.",
+      "proof": "Condition on the factor observation time and use zero initial value to cancel the initial term. Apply the bilinear It\u00f4 isometry to the same-driver leg and use the product martingale to cancel the orthogonal leg. Fubini gives the signed kernel.",
+      "limits": "The proposition uses a factor representation and integrands on a given probability space.",
+      "related": [
+        "dfm.stochastic.orthogonal-finite-energy-ito-integrals",
+        "dfm.finance.log-square-maturity-volterra-rate"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.finite-energy-squared-return-price-interval",
       "title": "Rational squared-return price interval for a finite-energy Itô increment",
       "domain": "finance",
