@@ -4235,6 +4235,31 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.finance.cir-integrated-variance-inverse-moments",
+      "title": "All inverse moments from the affine Laplace law of integrated CIR variance",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.cirIntegratedVariance_inverse_moment_of_laplace",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRIntegratedVarianceLaplace",
+      "keywords": [
+        "CIR factor",
+        "integrated variance",
+        "affine Riccati equation",
+        "Mellin integration",
+        "inverse moments"
+      ],
+      "status": "certified",
+      "hypotheses": "The integrated factor is positive almost surely and its Laplace transform has the affine CIR form. The physical CIR parameters and the positive lower bound on maturity are given.",
+      "conclusion": "Every strictly negative moment is integrable with an explicit bound uniform over maturities separated from zero.",
+      "proof": "Verify the affine Riccati coefficient and the backward equation for the factor and its cumulative integral. Use the coefficient's square-root lower bound to obtain stretched exponential decay at large Laplace parameters. Integrate the Laplace envelope using the Gamma identity and Fubini.",
+      "limits": "The affine law follows from the tested expected It\u00f4 balance. The CIR law still needs to supply that balance.",
+      "related": [
+        "dfm.finance.cir-mild-two-time-price-kernels",
+        "dfm.finance.conditional-gaussian-path-score-bound"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.probability.stopped-density-lyapunov-martingale",
       "title": "Martingale criterion by a Lyapunov bound under stopped densities",
       "domain": "probability",
