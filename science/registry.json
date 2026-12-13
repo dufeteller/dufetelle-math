@@ -3679,6 +3679,27 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.finance.fragmented-butterfly-grid-extrema",
+      "title": "Butterfly price extrema with several knots per cell and shared vertices",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.OneFixingMarket.FragmentedButterflyGrid.exact_price_extrema",
+      "import_module": "DufetelleMath.MathematicalFinance.FragmentedButterflyGrid",
+      "keywords": [
+        "butterfly capacities",
+        "piecewise affine payoffs",
+        "one-sided limits",
+        "exact put prices"
+      ],
+      "status": "certified",
+      "hypotheses": "An admissible law realizes the exact vanilla quotes. The given static portfolio replicates the reference spline. The residual is affine between finitely many interior knots, with prescribed point values and lateral limits and continuity at the quoted vertices.",
+      "conclusion": "The physical price infimum and supremum equal the spline price minus and plus the respective vertex-capacity program values, with shared resources at common vertices.",
+      "proof": "Select the physical point column at a knot and the adjacent lateral columns on each open fragment. Their interpolated rewards recover the residual and their charges are bounded by the quoted hats. Apply the butterfly realization theorem in both directions.",
+      "limits": "The static portfolio for the reference spline is supplied. Lateral extrema may be reached as limits of physical prices.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.realized-squared-return-calendar",
       "title": "Certified calendar price envelope for squared log returns",
       "domain": "finance",
