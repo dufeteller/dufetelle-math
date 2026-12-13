@@ -1536,10 +1536,15 @@ correction à trace nulle résout l’équation homogène et conserve la
 trace prescrite. L’opérateur qui relie les traces est analytique au
 voisinage d’un opérateur à trace nulle inversible. Une suite finie de
 propagations et de multiplications bornées donne une observation finale
-analytique. Le raccord des opérateurs gelés du modèle périodique et
-l’identification de cette observation par la propriété de Markov restent
-à établir.
-[Propagation linéaire et marquage](../Foundations/Analysis/AnalyticMarkedPropagation.lean)
+analytique. Pour une suite d’observations adaptée, le produit des
+marques passées sort de l’espérance conditionnelle. Lean identifie
+alors l’espérance réelle du produit, y compris pour des marques
+signées, à la récurrence des noyaux de transition. Si le propagateur
+direct et le noyau ont le même appariement avec les tests mesurables
+bornés, le prix sur la loi de trajectoire est analytique. Il reste à
+construire les propagateurs gelés du modèle périodique et à établir
+cet appariement pour la diffusion correspondante.
+[Propagation linéaire](../Foundations/Analysis/AnalyticMarkedPropagation.lean) · [Récurrence de Markov](../Foundations/Probability/MarkovMarkedPayoff.lean) · [Analyticité du prix de trajectoire](../DufetelleMath/MathematicalFinance/MarkedKernelPropagation.lean)
 
 ## Risque des paiements sur le prix au §7
 

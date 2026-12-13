@@ -3679,6 +3679,27 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.finance.marked-path-price-analyticity",
+      "title": "Analyticity of a finite Markov path payoff under marked propagation",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.analyticOnNhd_markedPathExpectation",
+      "import_module": "DufetelleMath.MathematicalFinance.MarkedKernelPropagation",
+      "keywords": [
+        "Markov transitions",
+        "discrete observations",
+        "marked densities",
+        "analytic prices"
+      ],
+      "status": "certified",
+      "hypotheses": "The adapted process has the stated Markov transition kernels. The initial density, mark multipliers and analytic forward operators pair with bounded measurable tests by the same initial law, marks and kernels.",
+      "conclusion": "The expectation of the product of finitely many bounded real marks is analytic in the parameter on the specified open region.",
+      "proof": "Use the conditional expectation pull-out property to integrate the last marked payoff against its transition kernel. Iterate on the smaller calendar and identify the result with the bounded linear forward compositions.",
+      "limits": "The Markov conditional expectations and the pairing of each forward operator with its transition kernel are hypotheses.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.put-spline-replication",
       "title": "Replication of finite put splines on the whole price line",
       "domain": "finance",
