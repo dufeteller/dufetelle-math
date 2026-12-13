@@ -32,6 +32,7 @@ import Foundations.Analysis.SmoothTimeScaledSeries
 import Foundations.Analysis.WeakHilbertCompactness
 import Foundations.Analysis.SublinearMomentGrowth
 import Foundations.Analysis.IntegratedTaylorRemainder
+import Foundations.Analysis.PreconditionedTaylorInverse
 
 /-!
 # Analysis

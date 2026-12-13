@@ -4259,6 +4259,52 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.finance.compact-smile-spot-deformation",
+      "title": "Global spot inversion on a positive local smile chart",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.smileSpotDeformation_compact_profiles",
+      "import_module": "DufetelleMath.MathematicalFinance.LocalSmileDeformation",
+      "keywords": [
+        "spot-dependent leverage",
+        "compact strike profiles",
+        "smile calibration",
+        "global spatial inverse"
+      ],
+      "status": "certified",
+      "hypotheses": "The finite family of payoff profiles is compactly supported with two continuous derivatives, and the time cutoffs are bounded in absolute value by one.",
+      "conclusion": "An explicit positive radius gives a globally invertible map of log-price at every time. The spatial derivative at its inverse takes values between one half and three halves.",
+      "proof": "Integrate the compact generator test using the derivative and payoff as a bounded primitive. Bound the derivative perturbation by the finite sum of the generator suprema. Strict monotonicity and bounded displacement give bijectivity.",
+      "limits": "The construction is deterministic. The law under the transformed Brownian dynamics and the market Jacobian need additional arguments.",
+      "related": [
+        "dfm.finance.conditional-gaussian-borel-payoff-taylor"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.preconditioned-dual-taylor-inverse",
+      "title": "Effective preconditioned inverse with a dual price Taylor bound",
+      "domain": "analysis",
+      "tier": "A",
+      "name": "DufetelleMath.Analysis.exists_finite_smile_calibration_with_dual_remainder",
+      "import_module": "Foundations.Analysis.PreconditionedTaylorInverse",
+      "keywords": [
+        "local inverse",
+        "preconditioned contraction",
+        "quadratic remainder",
+        "dual risk"
+      ],
+      "status": "certified",
+      "hypotheses": "The center derivative is invertible, the quote derivative has a controlled linear modulus on the ball, and the payoff has a quadratic Taylor estimate. The shock norm is at most the specified radius divided by twice the inverse norm bound.",
+      "conclusion": "There is a unique calibrated parameter in the ball, with norm at most twice the inverse norm bound times the shock norm. The adjoint gives the explicit second-order remainder in Theorem 24.1.",
+      "proof": "Apply the preconditioned residual contraction with factor one half. Integrate the derivative estimate on each radius of the ball. Eliminate the linear parameter term by the dual inverse equation, then combine the quote and payoff Taylor estimates.",
+      "limits": "The result supplies the local root and the price remainder given the derivative bounds. It applies to Banach spaces as well as finite quote vectors.",
+      "related": [
+        "dfm.finance.compact-smile-spot-deformation"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.volterra-payoff-l2-adjoint",
       "title": "Backward L\u00b2 adjoint for a calibrated payoff with an L\u00b2-bounded leverage derivative",
       "domain": "finance",

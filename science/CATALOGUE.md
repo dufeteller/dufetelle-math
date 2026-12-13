@@ -175,6 +175,23 @@ after `import Foundations.Analysis.TimeMeshApproximation`. [Lean source](../Foun
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Effective preconditioned inverse with a dual price Taylor bound
+
+`dfm.analysis.preconditioned-dual-taylor-inverse` · Level A · Certified
+
+**Hypotheses.** The center derivative is invertible, the quote derivative has a controlled linear modulus on the ball, and the payoff has a quadratic Taylor estimate. The shock norm is at most the specified radius divided by twice the inverse norm bound.
+
+**Conclusion.** There is a unique calibrated parameter in the ball, with norm at most twice the inverse norm bound times the shock norm. The adjoint gives the explicit second-order remainder in Theorem 24.1.
+
+**Formal proof.** Apply the preconditioned residual contraction with factor one half. Integrate the derivative estimate on each radius of the ball. Eliminate the linear parameter term by the dual inverse equation, then combine the quote and payoff Taylor estimates.
+
+**Scope.** The result supplies the local root and the price remainder given the derivative bounds. It applies to Banach spaces as well as finite quote vectors.
+
+Lean declaration `DufetelleMath.Analysis.exists_finite_smile_calibration_with_dual_remainder`
+after `import Foundations.Analysis.PreconditionedTaylorInverse`. [Lean source](../Foundations/Analysis/PreconditionedTaylorInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Exact factorial Taylor bounds on a Banach-space segment
 
 `dfm.analysis.analytic-branch-taylor-segment-remainders` · Level A · Certified
