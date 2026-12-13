@@ -3770,6 +3770,29 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.calibration.compensated-product-tangent-energy",
+      "title": "Energy inequality from the tested compensated-product tangent balance",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.compensatedProduct_tangentEnergy_le",
+      "import_module": "DufetelleMath.MathematicalFinance.CompensatedTangentCurrents",
+      "keywords": [
+        "compensated product",
+        "tangent energy",
+        "dual source",
+        "coercivity"
+      ],
+      "status": "certified",
+      "hypotheses": "The tested energy balance holds with the stated coercivity, lower-order current bound and dual source estimate. The ellipticity floor is positive and the correlation bound is below one.",
+      "conclusion": "The inequality retains one quarter of the correlation margin in the dissipation and has the explicit source constant in equation (9).",
+      "proof": "Apply Young\u2019s inequality to the product of the dual source norm with the square root of the dissipation, then use the tested balance.",
+      "limits": "The balance on a noncompact closed graph and the variational inverse require further arguments.",
+      "related": [
+        "dfm.calibration.compensated-product-reference-flux-balance"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.finite-energy-squared-return-price-interval",
       "title": "Rational squared-return price interval for a finite-energy Itô increment",
       "domain": "finance",
