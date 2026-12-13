@@ -3524,6 +3524,50 @@
         "dfm.calibration.periodic-weak-energy-pivot-trace"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.calibration.periodic-terminal-trace-compatibility",
+      "title": "Agreement of weak and higher terminal traces and source pairings",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.periodicEnergyTerminalAdjoint_pairs_higher_source",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicTerminalTraceCompatibility",
+      "keywords": [
+        "weak and strong graphs",
+        "terminal trace",
+        "adjoint pairing"
+      ],
+      "status": "certified",
+      "hypotheses": "The spatial periods are one. The higher equation and the weak equation intertwine via the graph and source coordinate maps, and the weak integral adjoint represents the terminal payoff.",
+      "conclusion": "The weak integral adjoint evaluated against a higher source equals the terminal payoff on the order-zero value of the higher graph's trace.",
+      "proof": "The pivot traces agree almost everywhere and have the same zero initial value. Their continuous representatives therefore agree. Apply the weak transposition to the graph embedding.",
+      "limits": "The source intertwining is supplied by the operator construction. The result uses the weak energy pairing.",
+      "related": [
+        "dfm.calibration.periodic-energy-bochner-terminal-adjoint"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.calibration.torus-bochner-fourier-difference-quotient",
+      "title": "Fourier derivative budget from Bochner torus translations",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.unitTorusBochner_derivativeModes_of_differenceQuotient_bound",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicFourierTranslation",
+      "keywords": [
+        "periodic translation",
+        "Bochner Fourier modes",
+        "difference quotients"
+      ],
+      "status": "certified",
+      "hypotheses": "The complex field is Bochner L² on the unit torus and axial difference quotients have a uniform squared norm bound near zero.",
+      "conclusion": "The sum of the squares of the differentiated spatial Fourier amplitudes integrated over the Bochner measure is bounded by the same constant.",
+      "proof": "The torus translation is measure preserving and each Fourier coefficient acquires its character phase. Bessel's inequality controls every finite family of modes. Integration in time and the modal difference quotient limit preserve the bound.",
+      "limits": "The difference quotient bound is a hypothesis. Deriving it from the physical generator and identifying the higher Sobolev representative are separate steps.",
+      "related": [
+        "dfm.calibration.periodic-energy-bochner-terminal-adjoint"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

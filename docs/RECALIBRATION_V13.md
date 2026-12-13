@@ -1412,6 +1412,13 @@ du graphe d’énergie vers sa source duale. Le facteur de comparaison
 entre les normes de jets est `√3`.
 [Adjoint du graphe d’énergie](../DufetelleMath/MathematicalFinance/PeriodicEnergyBochnerAdjoint.lean) · [Trace du graphe d’énergie](../DufetelleMath/MathematicalFinance/PeriodicEnergyPivotTrace.lean) · [Représentation intégrale et transport](../Foundations/Analysis/BochnerDualRepresentation.lean)
 
+La trace pivot faible et la trace d’ordre supérieur ont la même
+valeur terminale après projection sur le jet d’ordre zéro. Quand
+les opérateurs faible et fort s’entrelacent, la paire intégrale
+avec l’adjoint de Bochner évalue donc les sources du problème
+d’ordre supérieur pour le même payoff.
+[Compatibilité des traces et des sources](../DufetelleMath/MathematicalFinance/PeriodicTerminalTraceCompatibility.lean)
+
 Le prix terminal est analytique sur la branche et sa dérivée vaut
 `λ(f_e)` sous la borne d’inversibilité du différentiel d’état. La
 composition avec la trace périodique renormalisée donne les restes
@@ -1437,8 +1444,13 @@ La variation d’une phase de Fourier est bornée en norme par
 `|δ| |ω|`. Le quotient de différences au carré converge vers `ω²`.
 Une même borne pour toutes les sommes finies pondérées se transmet à la
 série des modes dérivés. Les poids peuvent inclure les intégrales en
-temps des carrés des coefficients.
-[Critère spectral par quotients de différences](../Foundations/Analysis/FourierDifferenceQuotient.lean)
+temps des carrés des coefficients. Sur le tore unitaire, la
+translation est isométrique et multiplie chaque coefficient par
+son caractère au pas choisi. Pour une trajectoire de Bochner,
+une borne uniforme sur le quotient de différences spatial
+contrôle les sommes finies des modes, puis la série des modes
+dérivés avec les poids intégrés en temps.
+[Translation et quotients de différences de Bochner](../DufetelleMath/MathematicalFinance/PeriodicFourierTranslation.lean) · [Critère spectral par quotients de différences](../Foundations/Analysis/FourierDifferenceQuotient.lean)
 
 
 Pour le corollaire 6.2, le relèvement d’une donnée initiale suivi de la
