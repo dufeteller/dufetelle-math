@@ -3353,6 +3353,28 @@
       "limits": "The bound concerns spatial truncation. A conforming time interpolation is a separate step.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.calibration.periodic-fourier-time-least-squares",
+      "title": "Periodic Fourier and affine-time conforming least squares",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.existsUnique_periodicFourierTime_leastSquares",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicConformingSpaceTime",
+      "keywords": [
+        "Fourier trial space",
+        "affine time interpolation",
+        "conforming least squares"
+      ],
+      "status": "certified",
+      "hypotheses": "The spatial periods are one and the time horizon is nonnegative. A bounded linear operator from the periodic zero-trace graph to its source is invertible with an upper bound on its inverse norm.",
+      "conclusion": "The exact Hilbert least-squares residual has a unique minimizer in the finite-dimensional Fourier and affine-time trial space. Its graph error is bounded by the Hilbert residual times the inverse bound, with the corresponding error estimate against every trial trajectory.",
+      "proof": "Integrate the piecewise constant Sobolev Fourier slopes and restrict them to the derivative coordinate. The range is finite-dimensional, and exact minimization uses the Hilbert source product.",
+      "limits": "The theorem is for exact products and any invertible operator. Approximation rates for the trial space are a separate estimate.",
+      "related": [
+        "dfm.calibration.periodic-fourier-graph-tail-bound"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

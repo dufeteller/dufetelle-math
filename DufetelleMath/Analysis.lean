@@ -23,6 +23,7 @@ import Foundations.Analysis.TimeContinuousImageGraph
 import Foundations.Analysis.TimePrimitiveLp
 import Foundations.Analysis.TimeCellCentering
 import Foundations.Analysis.TimeMeshInterpolation
+import Foundations.Analysis.TimeMeshReconstruction
 import Foundations.Analysis.TimeEnergyOperator
 import Foundations.Analysis.TimeEnergyRegularity
 import Foundations.Analysis.BoundedZeroTrace

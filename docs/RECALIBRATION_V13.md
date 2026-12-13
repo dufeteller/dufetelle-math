@@ -1516,10 +1516,20 @@ dans leurs normes respectives lorsque la coupure s’étend. Parseval
 transmet le facteur de queue `(1 + 4π²N²)^(-j/2)` aux deux
 coordonnées du graphe. Dans la norme du graphe à base de maxima,
 la borne multiplie ce facteur par `√(3^(s+j+3))` et par la norme
-de la trajectoire dans le graphe d’ordre `s+j`. Le taux combiné
-`N⁻ʲ + k` et l’espace d’essai conforme en espace-temps restent à
-établir.
-[Borne spectrale dans le graphe](../DufetelleMath/MathematicalFinance/PeriodicFourierGraphTail.lean) · [Troncature dans le graphe parabolique](../DufetelleMath/MathematicalFinance/PeriodicFourierGraphTruncation.lean) · [Interpolation et erreur sur le maillage](../Foundations/Analysis/TimeMeshInterpolation.lean)
+de la trajectoire dans le graphe d’ordre `s+j`.
+
+Une pente par maille dans l’espace de Fourier d’ordre `s+2` donne
+une trajectoire continue, affine sur chaque maille fermée et nulle
+en zéro. Les valeurs restent dans le même espace de Fourier. La
+dérivée dans le graphe est la restriction de Sobolev de la pente
+par morceaux. L’image de cette construction linéaire est un espace
+d’essai conforme de dimension finie. Sur cet espace, Lean vérifie
+l’unicité du minimiseur et ses deux bornes de résidu pour toute
+application périodique inversible du graphe vers la source. Les
+estimations temporelles s’appliquent aux coordonnées de Bochner.
+Le taux combiné `N⁻ʲ + k` et la convergence générale par densité de
+cet espace d’essai restent à établir.
+[Espace d’essai et minimiseur](../DufetelleMath/MathematicalFinance/PeriodicConformingSpaceTime.lean) · [Reconstruction et erreurs de Bochner](../Foundations/Analysis/TimeMeshReconstruction.lean) · [Borne spectrale dans le graphe](../DufetelleMath/MathematicalFinance/PeriodicFourierGraphTail.lean) · [Troncature dans le graphe parabolique](../DufetelleMath/MathematicalFinance/PeriodicFourierGraphTruncation.lean)
 
 ## Obstacles sur les domaines non compacts au §10
 
