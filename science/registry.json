@@ -3816,6 +3816,29 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.calibration.exponential-ou-compensation-obstruction",
+      "title": "Unbounded compensated correlation for an exponential OU factor",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.not_expOUCompensatingFactor_bounded",
+      "import_module": "DufetelleMath.MathematicalFinance.ExponentialOUProductObstruction",
+      "keywords": [
+        "exponential factor",
+        "Gaussian density",
+        "product compensation",
+        "unbounded correlation"
+      ],
+      "status": "certified",
+      "hypotheses": "The centered Gaussian factor law has positive variance, the exponential tilt is nonzero and the price transport current is nonzero.",
+      "conclusion": "The compensated factor flux multiplied by the price current cannot be bounded by a constant times the square root of the normalized variance factor.",
+      "proof": "Identify the tilted density as a translated Gaussian and use a tail strip of width one over the factor value for a lower bound. The exponential growth divided by the factor value diverges. Reflection handles negative tilt.",
+      "limits": "This concerns the compensated product reference. It does not assert an obstruction to every nonproduct calibration.",
+      "related": [
+        "dfm.calibration.compensated-product-reference-flux-balance"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.finite-energy-squared-return-price-interval",
       "title": "Rational squared-return price interval for a finite-energy Itô increment",
       "domain": "finance",
