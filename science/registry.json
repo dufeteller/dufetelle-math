@@ -3313,6 +3313,26 @@
       "limits": "The time estimate concerns the continuous Bochner norm. Combining it with the spatial Fourier projection is a separate approximation result.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.calibration.periodic-fourier-truncation-graph-convergence",
+      "title": "Strong convergence of periodic Fourier truncations on the parabolic graph",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.tendsto_periodicHigherEnergyGraphFourierBox",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicFourierGraphTruncation",
+      "keywords": [
+        "Fourier cutoff",
+        "periodic parabolic graph",
+        "Bochner convergence"
+      ],
+      "status": "certified",
+      "hypotheses": "The rectangle has positive periods. The trajectory is in the periodic zero-trace parabolic graph and the frequency boxes exhaust the rectangular Fourier basis.",
+      "conclusion": "Truncating the value and time derivative with the same Fourier box preserves the graph condition and converges in its original norm.",
+      "proof": "The spatial jets of the finite Fourier polynomials live in the selected finite-dimensional Sobolev trial space. Truncation commutes with Sobolev restriction and the time primitive, and contraction yields convergence of both Bochner coordinates.",
+      "limits": "The convergence theorem uses an exhausting sequence. The quantitative combined time and spatial approximation is a separate estimate.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

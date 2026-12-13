@@ -1509,9 +1509,13 @@ une trajectoire continue affine par morceaux. Les estimations locales
 au carré s’additionnent. Sur un maillage uniforme de `[0,T]` à `n+1`
 mailles, chacune des deux bornes globales garde le facteur `T/(n+1)`.
 L’estimation de la dérivée utilise une dérivée seconde dans `L²`.
-La projection de Fourier dans le graphe et la convergence au taux
-`N⁻ʲ + k` restent à établir.
-[Queue spectrale](../DufetelleMath/MathematicalFinance/PeriodicFourierTail.lean) · [Interpolation sur une maille](../Foundations/Analysis/TimeCellCentering.lean) · [Interpolation et erreur sur le maillage](../Foundations/Analysis/TimeMeshInterpolation.lean)
+La troncature rectangulaire agit sur tous les jets de Sobolev, prend
+ses valeurs dans un espace d’essai de dimension finie et préserve
+la trace initiale nulle. Les deux coordonnées de Bochner convergent
+dans leurs normes respectives lorsque la coupure s’étend. Le taux
+combiné `N⁻ʲ + k` et l’espace d’essai conforme en espace-temps
+restent à établir.
+[Queue spectrale](../DufetelleMath/MathematicalFinance/PeriodicFourierTail.lean) · [Troncature dans le graphe parabolique](../DufetelleMath/MathematicalFinance/PeriodicFourierGraphTruncation.lean) · [Interpolation et erreur sur le maillage](../Foundations/Analysis/TimeMeshInterpolation.lean)
 
 ## Obstacles sur les domaines non compacts au §10
 
