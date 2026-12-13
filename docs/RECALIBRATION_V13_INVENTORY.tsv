@@ -75,7 +75,8 @@ section	type	référence	label	page	titre	dépendances explicites	statut	déclar
 20	proposition	20.1	prop:treebound	44	Borne calculable pour le prix mis à jour	—	Non commencé	—
 21	section	21	sec:statusv3	48	Portée, vérifications et questions encore ouvertes	—	Recensement des résultats	—
 22	section	22	sec:volterra4	49	Une branche exacte déterminée par une courbe de prix vanilles	—	Recensement des résultats	—
-22	lemme	22.1	lem:mom4	49	Noyaux de prix	—	Non commencé	—
+22	identité non numérotée	22	—	49	Réplication du carré du log par la bande des vanilles	—	Certifié sous positivité presque sûre, intégrabilité du cours et moment du log d’ordre deux. Taylor intégral donne la réplication trajectorielle. Le premier moment du cours contrôle les calls et le moment du log contrôle les puts.	DufetelleMath.MathematicalFinance.logSquared_eq_vanillaPriceStrip; integrableOn_logSquaredVanillaWeight_callTail; integral_logSquared_eq_vanillaPriceStrip
+22	lemme	22.1	lem:mom4	49	Noyaux de prix	sec:volterra4	Le calcul de la norme carrée et l’assemblage du portefeuille signé sont vérifiés avec les deux identités stochastiques en hypothèses. Le passage à l’intégrale ordonnée et la dérivée de maturité presque partout sont vérifiés pour des noyaux intégrables. Reste à démontrer la covariance chronologique et à l’identifier aux noyaux à partir des représentations d’Itô du facteur et du rendement.	DufetelleMath.MathematicalFinance.sq_norm_markedForwardRate_eq_market_kernels; sum_markedForwardRate_eq_portfolio_kernels; integral_ordered_eq_intervalIntegral; ae_hasDerivAt_logSquareMaturity_eq_volterra
 22	théorème	22.2	th:volterra4	49	Recalibration continue, unicité et adjoint	—	Non commencé	—
 23	section	23	sec:score4	51	Départ ponctuel et risques de coupons boréliens	—	Recensement des résultats	—
 23	théorème	23.1	th:score4	51	Observables multidates dans la branche de moments	th:volterra4	Non commencé	—

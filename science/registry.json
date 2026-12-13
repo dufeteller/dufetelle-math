@@ -3932,6 +3932,50 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.finance.log-square-vanilla-replication",
+      "title": "Static vanilla replication of the expected squared logarithmic return",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.integral_logSquared_eq_vanillaPriceStrip",
+      "import_module": "DufetelleMath.MathematicalFinance.LogSquaredVanillaReplication",
+      "keywords": [
+        "log-square payoff",
+        "vanilla strip",
+        "static replication",
+        "strike integrability"
+      ],
+      "status": "certified",
+      "hypotheses": "The spot is positive. Under the probability law the terminal asset is positive almost surely and its first moment and squared logarithmic return are integrable.",
+      "conclusion": "The expected squared logarithmic return equals the integral of put prices below spot and call prices above spot against the exact signed strike weight.",
+      "proof": "Use Taylor integration on the active interval of strikes. Integrable powers dominate the call weight at large strike. The nonnegative put strip is controlled by the pathwise square and the absolute call bound. Apply Fubini to both integrable product payoffs.",
+      "limits": "The formula uses undiscounted option values and a continuum of strikes.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.log-square-maturity-volterra-rate",
+      "title": "Almost-everywhere Volterra rate of the ordered log-square maturity price",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.ae_hasDerivAt_logSquareMaturity_eq_volterra",
+      "import_module": "DufetelleMath.MathematicalFinance.OrderedSquarePriceKernels",
+      "keywords": [
+        "maturity derivative",
+        "ordered time kernel",
+        "Volterra rate",
+        "marked square"
+      ],
+      "status": "certified",
+      "hypotheses": "The diagonal contribution is interval integrable, and the two-time contribution is integrable on the product of the full maturity interval with itself.",
+      "conclusion": "The diagonal-plus-ordered-kernel price is absolutely continuous. Its maturity derivative equals the leverage multiplied by the sum of the factor mean and the earlier-time kernel integral.",
+      "proof": "Apply Fubini on the strict time triangle and remove the single endpoint of the inner integral by atomlessness. Rewrite the cumulative price as the integral of the rate. Apply the Lebesgue differentiation theorem.",
+      "limits": "The inputs are the two price kernels. Their stochastic identification requires the corresponding martingale isometry and chronological covariance.",
+      "related": [
+        "dfm.finance.log-square-vanilla-replication"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.finite-energy-squared-return-price-interval",
       "title": "Rational squared-return price interval for a finite-energy Itô increment",
       "domain": "finance",
