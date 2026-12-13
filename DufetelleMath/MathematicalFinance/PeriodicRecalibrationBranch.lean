@@ -18,7 +18,9 @@ private noncomputable abbrev D (T : ℝ) (s : ℕ) := PeriodicContinuousDataIncr
 
 set_option maxHeartbeats 3800000 in
 set_option synthInstance.maxHeartbeats 140000 in
-private theorem periodic_centeredSourceResidualStateDerivative_eq
+/-- At the reference, the centered state derivative agrees with the physical
+state residual derivative on the renormalized graph. -/
+theorem periodicCenteredSourceResidualStateDerivative_eq
     (a v p ρ η b sqrtc : Z (hT := hT) (s := s))
     (hN : DifferentiableAt ℝ (periodicSourceOnContinuousData a v p ρ η b sqrtc) 0) :
     Analysis.centeredSourceResidualStateDerivative (periodicRenormalizedRate hT s)
@@ -74,7 +76,7 @@ theorem exists_analytic_periodicRecalibrationBranch
   obtain ⟨hN,hk⟩ := analyticOnNhd_and_cauchy_periodicSourceOnContinuousData (hT := hT) (s := s)
     a v p ρ η b sqrtc hR₀ hR hra hrv hrq hrA
   have h0 : DifferentiableAt ℝ N 0 := (hN 0 (mem_ball_self hR₀)).differentiableAt
-  have he := periodic_centeredSourceResidualStateDerivative_eq (hT := hT) (s := s) a v p ρ η b sqrtc h0
+  have he := periodicCenteredSourceResidualStateDerivative_eq (hT := hT) (s := s) a v p ρ η b sqrtc h0
   have hA : (Analysis.centeredSourceResidualStateDerivative rate N 0 0).IsInvertible := he.symm ▸ hJ
   have hAnorm : ‖(Analysis.centeredSourceResidualStateDerivative rate N 0 0).inverse‖ ≤ B :=
     he.symm ▸ hInv

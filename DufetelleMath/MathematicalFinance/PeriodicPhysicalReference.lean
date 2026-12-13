@@ -286,6 +286,46 @@ private theorem canonical_residual_diff_eq
 
 set_option maxHeartbeats 1500000 in
 set_option synthInstance.maxHeartbeats 110000 in
+/-- The canonical reference realizes the physical tangent and the smooth
+spatial coefficients of the source at the same time. -/
+theorem exists_periodicParabolicResidual_state_eq_physical_with_coefficients
+    {P : Type*} [TopologicalSpace P] [FirstCountableTopology P] [LocallyCompactSpace P]
+    (d : P × Time T → TorusLSVData)
+    (hx : ∀ q, (d q).Lx = 1) (hy : ∀ q, (d q).Ly = 1)
+    (hd : TangentHigherPrimitiveContinuity (s+2) d) (q : P) :
+    ∃ a v p ρ η b sqrtc : Z (hT := hT) (s := s),
+      (∀ tx : Time T × PeriodicUnitCell,
+        let ev := PeriodicSobolevTimeAlgebra.evalAlgHom tx
+        let g := d (q,tx.1)
+        let z := tx.2.val
+        ev a = g.a z.1 ∧ ev v = g.V z ∧ ev p = g.p z ∧ ev ρ = g.rho z ∧
+          ev η = g.eta z.2 ∧ ev b = g.b z.2) ∧
+      IsUnit a ∧ IsUnit v ∧ IsUnit (periodicPriceFibreAverage p) ∧
+        IsUnit (periodicPriceFibreAverage (v*p)) ∧
+        sqrtc^2 = periodicPhysicalPriceCoefficient a v p ∧
+        (∀ tx : Time T × PeriodicUnitCell, 0 < PeriodicSobolevTimeAlgebra.evalAlgHom tx sqrtc) ∧
+        (∀ i (tx : Time T × PeriodicUnitCell),
+          let w := (![periodicPhysicalPriceCoefficient a v p, p,
+            v * (periodicPriceFibreAverage (v*p))⁻¹ʳ - (periodicPriceFibreAverage p)⁻¹ʳ,
+            ρ * η * sqrtc, η^2, b] : Fin 6 → Z (hT := hT) (s := s)) i
+          PeriodicSobolevTimeAlgebra.evalAlgHom tx w =
+            (tangentHigherSmoothCoefficients (d (q,tx.1)) (hx (q,tx.1)) (hy (q,tx.1)) i).val tx.2.val) ∧
+        fderiv ℝ (periodicParabolicStateResidual a v p ρ η b sqrtc) 0 =
+          (tangentHigherPhysicalParabolicOperator hT s d hx hy hd q).comp (periodicRenormalizedToOriginal hT s) := by
+  let j (t : Time T) := (q,t)
+  have cj : Continuous j := continuous_const.prodMk continuous_id
+  have hc : TangentHigherPrimitiveContinuity (s+2) (fun t => d (j t)) :=
+    ⟨hd.density.pullback j cj, hd.variance.pullback j cj, hd.correlation.pullback j cj,
+      hd.localVariance.pullback j cj, hd.volatility.pullback j cj, hd.drift.pullback j cj⟩
+  obtain ⟨a,v,p,ρ,η,b,sqrtc,hfields,ua,uv,uq,ur,hs,hpos,he⟩ :=
+    exists_periodicPhysicalReferenceTimeAlgebra (hT := hT) (s := s)
+      (fun t => d (j t)) (fun t => hx (j t)) (fun t => hy (j t)) hc
+  have hJ := canonical_residual_diff_eq (hT := hT) (s := s) d hx hy hd q a v p ρ η b sqrtc uq ur he
+  exact ⟨a,v,p,ρ,η,b,sqrtc,hfields,ua,uv,uq,ur,hs,hpos,he,hJ⟩
+
+
+set_option maxHeartbeats 2700000 in
+set_option synthInstance.maxHeartbeats 135000 in
 /-- The canonical periodic reference data realize the physical residual
 derivative on the renormalized graph. -/
 theorem exists_periodicParabolicResidual_state_eq_physical
@@ -306,17 +346,9 @@ theorem exists_periodicParabolicResidual_state_eq_physical
         (∀ tx : Time T × PeriodicUnitCell, 0 < PeriodicSobolevTimeAlgebra.evalAlgHom tx sqrtc) ∧
         fderiv ℝ (periodicParabolicStateResidual a v p ρ η b sqrtc) 0 =
           (tangentHigherPhysicalParabolicOperator hT s d hx hy hd q).comp (periodicRenormalizedToOriginal hT s) := by
-  let j (t : Time T) := (q,t)
-  have cj : Continuous j := continuous_const.prodMk continuous_id
-  have hc : TangentHigherPrimitiveContinuity (s+2) (fun t => d (j t)) :=
-    ⟨hd.density.pullback j cj, hd.variance.pullback j cj, hd.correlation.pullback j cj,
-      hd.localVariance.pullback j cj, hd.volatility.pullback j cj, hd.drift.pullback j cj⟩
-  obtain ⟨a,v,p,ρ,η,b,sqrtc,hfields,ua,uv,uq,ur,hs,hpos,he⟩ :=
-    exists_periodicPhysicalReferenceTimeAlgebra (hT := hT) (s := s)
-      (fun t => d (j t)) (fun t => hx (j t)) (fun t => hy (j t)) hc
-  have hJ := canonical_residual_diff_eq (hT := hT) (s := s) d hx hy hd q a v p ρ η b sqrtc uq ur he
+  obtain ⟨a,v,p,ρ,η,b,sqrtc,hfields,ua,uv,uq,ur,hs,hpos,_,hJ⟩ :=
+    exists_periodicParabolicResidual_state_eq_physical_with_coefficients (hT := hT) (s := s) d hx hy hd q
   exact ⟨a,v,p,ρ,η,b,sqrtc,hfields,ua,uv,uq,ur,hs,hpos,hJ⟩
-
 
 set_option maxHeartbeats 1300000 in
 set_option synthInstance.maxHeartbeats 110000 in

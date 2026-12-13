@@ -2818,6 +2818,31 @@
       "limits": "The result constructs fragments in an individual quote cell. A full grid program includes row charges and physical columns.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.pde.periodic-lsv-analytic-initial-primitive-branch",
+      "title": "Short-time analytic periodic recalibration from a smooth initial density",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.exists_analytic_periodicRecalibration_fromInitial",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicStationaryRecalibration",
+      "keywords": [
+        "periodic LSV",
+        "short-time existence",
+        "analytic recalibration",
+        "initial density"
+      ],
+      "status": "certified",
+      "hypotheses": "Use smooth unit-periodic physical fields with jointly continuous high spatial jets, strictly positive initial density, and a uniform strict correlation bound.",
+      "conclusion": "One positive initial horizon works for the reduced coefficient radius. The restricted solution perturbation is analytic and its unforced Bochner primitive has the prescribed initial value.",
+      "proof": "Freeze the initial density while keeping the five coefficient fields. Obtain the physical state inverse and continuous reference source, use the fixed-forcing contraction, and cancel the centering term on the initial cutoff interval.",
+      "limits": "The spatial source in the primitive is the restriction of the auxiliary source. Identification with classical or entropy solutions and the path law is a separate step.",
+      "related": [
+        "dfm.pde.periodic-lsv-stationary-cutoff-unforced-primitive",
+        "dfm.pde.periodic-lsv-continuous-reference-source",
+        "dfm.pde.periodic-lsv-branch-from-physical-endpoint"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

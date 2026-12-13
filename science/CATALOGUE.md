@@ -1929,6 +1929,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearMarginal`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.twoFixing_put_hedge_upper`
 after `import DufetelleMath.MathematicalFinance.SemiStaticHedge`. [Lean source](../DufetelleMath/MathematicalFinance/SemiStaticHedge.lean)
 
+### Short-time analytic periodic recalibration from a smooth initial density
+
+`dfm.pde.periodic-lsv-analytic-initial-primitive-branch` · Level A · Certified
+
+**Hypotheses.** Use smooth unit-periodic physical fields with jointly continuous high spatial jets, strictly positive initial density, and a uniform strict correlation bound.
+
+**Conclusion.** One positive initial horizon works for the reduced coefficient radius. The restricted solution perturbation is analytic and its unforced Bochner primitive has the prescribed initial value.
+
+**Formal proof.** Freeze the initial density while keeping the five coefficient fields. Obtain the physical state inverse and continuous reference source, use the fixed-forcing contraction, and cancel the centering term on the initial cutoff interval.
+
+**Scope.** The spatial source in the primitive is the restriction of the auxiliary source. Identification with classical or entropy solutions and the path law is a separate step.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_analytic_periodicRecalibration_fromInitial`
+after `import DufetelleMath.MathematicalFinance.PeriodicStationaryRecalibration`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicStationaryRecalibration.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Short-time unforced primitive from a stationary periodic reference
 
 `dfm.pde.periodic-lsv-stationary-cutoff-unforced-primitive` · Level A · Certified

@@ -1295,10 +1295,14 @@ de la branche donne l’analyticité en présence de la source fixe. Un même
 `τ` suffit pour toutes les données du rayon réduit. Lorsque la source
 continue représente la valeur du résidu spatial à la référence, sa
 coupure annule le terme de centrage presque partout sur `(0,τ]`. Le
-raccord est établi pour une référence dont la densité est stationnaire
-et dont la source de référence admet le représentant continu prescrit.
-Lean obtient alors l’équation non forcée au sens de la primitive de
-Bochner sur `(0,τ]` avec la valeur initiale prescrite.
+raccord fournit une branche analytique pour les champs périodiques
+lisses en fixant la densité de référence à sa valeur initiale. La
+référence fournit le représentant continu de sa source et la borne
+d’inverse. Pour un `τ > 0` commun aux données du rayon réduit, la
+perturbation restreinte est analytique et satisfait la primitive de
+Bochner non forcée avec la valeur initiale prescrite. La source sur le
+court intervalle est la restriction de la source auxiliaire.
+[Branche au départ d’une densité lisse](../DufetelleMath/MathematicalFinance/PeriodicStationaryRecalibration.lean)
 [Calcul stationnaire](../DufetelleMath/MathematicalFinance/PeriodicUnforcedReference.lean) · [Branche analytique forcée](../Foundations/Analysis/PreconditionedSourceBranch.lean) · [Coupure initiale](../Foundations/Analysis/ShortTimeSource.lean)
 
 
