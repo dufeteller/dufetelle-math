@@ -2454,6 +2454,29 @@
           "dfm.analysis.centered-residual-forced-radii"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.analysis.analytic-forced-branch-initial-cutoff",
+        "title": "Analytic branch for a source cut to a short initial interval",
+        "domain": "analysis",
+        "tier": "A",
+        "name": "DufetelleMath.Analysis.exists_analytic_centeredSourceResidual_initial_cutoff",
+        "import_module": "Foundations.Analysis.ShortTimeSource",
+        "keywords": [
+          "forced equation",
+          "analytic branch",
+          "short time"
+        ],
+        "status": "certified",
+        "hypotheses": "Let the first two source derivatives have the sum-norm bounds and let the reference state derivative have a bounded inverse. Take a continuous Bochner source on a positive auxiliary interval.",
+        "conclusion": "A single positive cutoff length works for every datum in the reduced data radius. The solutions of the forced centered equation form a real analytic branch on its interior.",
+        "proof": "Choose the cutoff to meet the quarter-radius forcing budget. The solution certificate yields continuity, and the same state derivative bound gives the analytic implicit function at each interior datum.",
+        "limits": "The branch is constructed in the graph of the auxiliary interval. A separate identity identifies the unforced rate on the initial interval when the continuous source represents the reference spatial source.",
+        "related": [
+          "dfm.analysis.centered-residual-forced-radii",
+          "dfm.analysis.continuous-source-initial-bochner-cutoff"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [

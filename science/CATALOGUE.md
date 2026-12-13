@@ -22,6 +22,23 @@ index also covers structural and technical declarations.
 
 ## Analysis
 
+### Analytic branch for a source cut to a short initial interval
+
+`dfm.analysis.analytic-forced-branch-initial-cutoff` · Level A · Certified
+
+**Hypotheses.** Let the first two source derivatives have the sum-norm bounds and let the reference state derivative have a bounded inverse. Take a continuous Bochner source on a positive auxiliary interval.
+
+**Conclusion.** A single positive cutoff length works for every datum in the reduced data radius. The solutions of the forced centered equation form a real analytic branch on its interior.
+
+**Formal proof.** Choose the cutoff to meet the quarter-radius forcing budget. The solution certificate yields continuity, and the same state derivative bound gives the analytic implicit function at each interior datum.
+
+**Scope.** The branch is constructed in the graph of the auxiliary interval. A separate identity identifies the unforced rate on the initial interval when the continuous source represents the reference spatial source.
+
+Lean declaration `DufetelleMath.Analysis.exists_analytic_centeredSourceResidual_initial_cutoff`
+after `import Foundations.Analysis.ShortTimeSource`. [Lean source](../Foundations/Analysis/ShortTimeSource.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic branch for a source on the sum-norm product
 
 `dfm.analysis.analytic-source-branch-sum-norm-radii` · Level A · Certified

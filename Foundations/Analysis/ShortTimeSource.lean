@@ -1,3 +1,4 @@
+import Foundations.Analysis.PreconditionedSourceBranch
 import Foundations.Analysis.TimeEnergyOperator
 import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -87,5 +88,65 @@ theorem exists_L2_initialIntervalSource_of_budget {T ε : ℝ} (hT : 0 < T) (hε
     _ ≤ r * ‖f‖ := mul_le_mul_of_nonneg_right hS (norm_nonneg f)
     _ = ε * (‖f‖ / (‖f‖+1)) := by dsimp only [r]; ring
     _ ≤ ε := mul_le_of_le_one_right hε.le hfrac
+
+/-- A continuous source can be cut to an initial interval so the forced
+centered equation has an analytic branch on the reduced data radius. -/
+theorem exists_analytic_centeredSourceResidual_initial_cutoff
+    {X D : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
+    [NormedAddCommGroup D] [NormedSpace ℝ D] [CompleteSpace D] [CompleteSpace E]
+    {T : ℝ} (hT : 0 < T) (g : C(Time T, E))
+    (rate : X →L[ℝ] Lp E 2 (volume.restrict (Ioc 0 T)))
+    (N : WithLp 1 (X × D) → Lp E 2 (volume.restrict (Ioc 0 T)))
+    {R B H₁ H₂ : ℝ} (hR : 0 < R) (hB : 0 < B) (hH₁ : 0 < H₁) (hH₂ : 0 < H₂)
+    (hN : AnalyticOnNhd ℝ N (Metric.ball 0 R))
+    (h₁ : ∀ z, ‖z‖ ≤ R/2 → ‖fderiv ℝ N z‖ ≤ H₁)
+    (h₂ : ∀ z, ‖z‖ ≤ R/2 → ‖iteratedFDeriv ℝ 2 N z‖ ≤ H₂)
+    (hJ : (centeredSourceResidualStateDerivative rate N 0 0).IsInvertible)
+    (hJnorm : ‖(centeredSourceResidualStateDerivative rate N 0 0).inverse‖ ≤ B) :
+    let μ := volume.restrict (Ioc 0 T)
+    let r := min (R/4) ((4*B*H₂)⁻¹)
+    let d := min r (r/(4*B*H₁))
+    ∃ (τ : ℝ) (f : Lp E 2 μ) (u : D → X),
+      0 < τ ∧ τ ≤ T ∧ f =ᵐ[μ] (Ioc 0 τ).indicator (fun t => g (clampTimeInterval hT.le t)) ∧
+      (∀ e ∈ Metric.closedBall 0 d, u e ∈ Metric.closedBall 0 r ∧ centeredSourceResidual rate N (u e) e = f) ∧
+      AnalyticOnNhd ℝ u (Metric.ball 0 d) := by
+  intro μ r d
+  have hr : 0 < r := lt_min (by positivity) (inv_pos.mpr (by positivity))
+  obtain ⟨τ,f,hτ,hτT,hf,hNorm⟩ := exists_L2_initialIntervalSource_of_budget
+    hT (div_pos hr (show 0 < 4*B by positivity)) g
+  have hbudget : B * ‖f‖ ≤ r/4 := (mul_le_mul_of_nonneg_left hNorm hB.le).trans_eq (by field_simp)
+  obtain ⟨u,hsol,hu,_⟩ := exists_analytic_centeredSourceResidual_forced_branch
+    rate N f hR hB hH₁ hH₂ hN h₁ h₂ hJ hJnorm hbudget
+  exact ⟨τ,f,u,hτ,hτT,hf,fun e he => ⟨(hsol e he).1,(hsol e he).2.1⟩,hu⟩
+
+/-- If the continuous source represents the reference value of the nonlinear
+source, the cutoff cancels the centering term on the initial interval. -/
+theorem rate_eq_of_centeredSourceResidual_initial_cutoff
+    {X D : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup D] [NormedSpace ℝ D]
+    {T τ : ℝ} (hT : 0 ≤ T) (hτT : τ ≤ T) (g : C(Time T, E))
+    (rate : X →L[ℝ] Lp E 2 (volume.restrict (Ioc 0 T)))
+    (N : WithLp 1 (X × D) → Lp E 2 (volume.restrict (Ioc 0 T)))
+    (f : Lp E 2 (volume.restrict (Ioc 0 T))) (u : X) (d : D)
+    (hg : N 0 =ᵐ[volume.restrict (Ioc 0 T)] fun t => g (clampTimeInterval hT t))
+    (hf : f =ᵐ[volume.restrict (Ioc 0 T)] (Ioc 0 τ).indicator (fun t => g (clampTimeInterval hT t)))
+    (hzero : centeredSourceResidual rate N u d = f) :
+    rate u =ᵐ[volume.restrict (Ioc 0 τ)] N (WithLp.toLp 1 (u,d)) := by
+  let w := N (WithLp.toLp 1 (u,d))
+  have he : rate u + N 0 - w = f := hzero
+  have hw := (Lp.coeFn_sub (rate u + N 0) w).trans
+    ((Lp.coeFn_add (rate u) (N 0)).sub Filter.EventuallyEq.rfl)
+  rw [he] at hw
+  have hμ : volume.restrict (Ioc 0 τ) ≤ volume.restrict (Ioc 0 T) :=
+    Measure.restrict_mono_set _ (Ioc_subset_Ioc_right hτT)
+  filter_upwards [ae_mono hμ hw, ae_mono hμ hg, ae_mono hμ hf,
+    ae_restrict_mem (μ := volume) (s := Ioc 0 τ) measurableSet_Ioc] with t h₁ h₂ h₃ ht
+  change f t = (rate u) t + (N 0) t - w t at h₁
+  rw [indicator_of_mem ht, ← h₂] at h₃
+  apply sub_eq_zero.mp
+  change (rate u) t - w t = 0
+  calc
+    _ = ((rate u) t + (N 0) t - w t) - (N 0) t := by abel
+    _ = 0 := by rw [← h₁, h₃, sub_self]
 
 end DufetelleMath.Analysis

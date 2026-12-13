@@ -1274,8 +1274,14 @@ Pour une source continue, la [coupure initiale en norme de Bochner](../Foundatio
 a une norme au plus `√τ ‖f‖∞` et rentre dans tout budget positif
 pour un `τ > 0` sur un horizon auxiliaire positif. Le prolongement
 constant des données après `τ` conserve leur norme uniforme.
-La construction de la référence stationnaire forcée sur le tore et
-la restriction causale de l’inverse au court intervalle restent à raccorder.
+Sur la boule ouverte de rayon réduit, l’inverse préconditionné au point
+de la branche donne l’analyticité en présence de la source fixe. Un même
+`τ` suffit pour toutes les données du rayon réduit. Lorsque la source
+continue représente la valeur du résidu spatial à la référence, sa
+coupure annule le terme de centrage presque partout sur `(0,τ]`. Le
+raccord à la référence stationnaire du tore et la restriction causale
+de l’inverse restent ouverts.
+[Branche analytique forcée](../Foundations/Analysis/PreconditionedSourceBranch.lean) · [Coupure initiale](../Foundations/Analysis/ShortTimeSource.lean)
 
 ## Transposition du payoff terminal au §6
 

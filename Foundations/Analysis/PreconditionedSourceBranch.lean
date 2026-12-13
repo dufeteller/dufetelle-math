@@ -434,4 +434,95 @@ theorem exists_analytic_centeredSourceResidual_branch [CompleteSpace D]
     exact ⟨hu,hU₁,hU₂,hU₃⟩
   exact ⟨u,hzero,solution,fun e he => (branch e he).1,fun e he => (branch e he).2⟩
 
+/-- For a fixed additive source within the quarter-radius budget, the
+perturbed branch is analytic on the interior reduced data ball. -/
+theorem exists_analytic_centeredSourceResidual_forced_branch [CompleteSpace D]
+    (rate : X →L[ℝ] Y) (N : SumDomain X D → Y) (f : Y)
+    {R B H₁ H₂ : ℝ} (hR : 0 < R) (hB : 0 < B) (hH₁ : 0 < H₁) (hH₂ : 0 < H₂)
+    (hN : AnalyticOnNhd ℝ N (ball 0 R))
+    (h₁ : ∀ z, ‖z‖ ≤ R/2 → ‖fderiv ℝ N z‖ ≤ H₁)
+    (h₂ : ∀ z, ‖z‖ ≤ R/2 → ‖iteratedFDeriv ℝ 2 N z‖ ≤ H₂)
+    (hJ : (centeredSourceResidualStateDerivative rate N 0 0).IsInvertible)
+    (hJnorm : ‖(centeredSourceResidualStateDerivative rate N 0 0).inverse‖ ≤ B)
+    (hf : B * ‖f‖ ≤ min (R/4) ((4*B*H₂)⁻¹) / 4) :
+    let r := min (R/4) ((4*B*H₂)⁻¹)
+    let d := min r (r/(4*B*H₁))
+    ∃ u : D → X,
+      (∀ e ∈ closedBall 0 d, u e ∈ closedBall 0 r ∧ centeredSourceResidual rate N (u e) e = f ∧
+        (∀ x ∈ closedBall 0 r, centeredSourceResidual rate N x e = f → x = u e) ∧
+        ∀ x ∈ closedBall 0 r, ‖x-u e‖ ≤
+          2 * ‖(centeredSourceResidualStateDerivative rate N 0 0).inverse
+            (centeredSourceResidual rate N x e - f)‖) ∧
+      AnalyticOnNhd ℝ u (ball 0 d) ∧ ∀ e ∈ ball 0 d, ‖fderiv ℝ u e‖ ≤ 2*B*H₁ := by
+  classical
+  intro r d
+  let F₀ (z : D × X) := centeredSourceResidual rate N z.2 z.1
+  let F (z : D × X) := F₀ z - f
+  let A := centeredSourceResidualStateDerivative rate N
+  let W : D × X →L[ℝ] SumDomain X D := dataStateToSum
+  have hroot := fun e he => exists_zero_of_centeredSourceResidual_forced_radii
+    rate N hR hB hH₁ hH₂ hN h₁ h₂ hJ hJnorm e f he hf
+  let u (e : D) := if he : e ∈ closedBall (0 : D) d
+    then (hroot e (mem_closedBall_zero_iff.mp he)).choose else 0
+  have solution (e : D) (he : e ∈ closedBall (0 : D) d) :
+      u e ∈ closedBall (0 : X) r ∧ F₀ (e,u e) = f ∧
+        (∀ x ∈ closedBall (0 : X) r, F₀ (e,x) = f → x = u e) ∧
+        ∀ x ∈ closedBall (0 : X) r, ‖x-u e‖ ≤ 2 * ‖(A 0 0).inverse (F (e,x))‖ := by
+    simpa only [u, dite_eq_left he, F₀, F, A] using (hroot e (mem_closedBall_zero_iff.mp he)).choose_spec
+  obtain ⟨L,hInv,hL,hl,_,hcurv,_⟩ := centeredSourceResidual_contraction_data rate N hR hN h₁ h₂ hJ hJnorm
+  have hd : d ≤ r := min_le_left _ _
+  have hhalf : r+d ≤ R/2 := by
+    have hb : r ≤ R/4 := min_le_left _ _
+    linarith
+  have hsmall : B * H₂ * (r+d) ≤ 1/2 := by
+    have hb : r ≤ (4*B*H₂)⁻¹ := min_le_right _ _
+    have hp : 0 < 4*B*H₂ := by positivity
+    have hi := mul_le_mul_of_nonneg_right hb hp.le
+    rw [inv_mul_cancel₀ hp.ne'] at hi
+    have hw := mul_le_mul_of_nonneg_left hd (show 0 ≤ B*H₂ by positivity)
+    nlinarith only [hi,hw]
+  have branch (e : D) (he : e ∈ ball (0 : D) d) :
+      AnalyticAt ℝ u e ∧ ‖fderiv ℝ u e‖ ≤ 2*B*H₁ := by
+    have hclose := ball_subset_closedBall he
+    have hstate := (solution e hclose).1
+    have hs : ‖u e‖+‖e‖ ≤ r+d :=
+      add_le_add (mem_closedBall_zero_iff.mp hstate) (mem_closedBall_zero_iff.mp hclose)
+    have hinside : ‖W (e,u e)‖ ≤ R/2 := by
+      rw [norm_dataStateToSum, add_comm]
+      exact hs.trans hhalf
+    have hw := hN (W (e,u e)) (mem_ball_zero_iff.mpr (hinside.trans_lt (by linarith)))
+    have hF₀ : AnalyticAt ℝ F₀ (e,u e) := by
+      have hlinear := ((rate.comp (ContinuousLinearMap.snd ℝ D X)).analyticAt (e,u e))
+      exact (hlinear.add analyticAt_const).sub (hw.comp (W.analyticAt (e,u e)))
+    have hF : AnalyticAt ℝ F (e,u e) := hF₀.sub analyticAt_const
+    have hshift : fderiv ℝ F (e,u e) = fderiv ℝ F₀ (e,u e) :=
+      (hF₀.differentiableAt.hasFDerivAt.sub_const f).fderiv
+    have hnear : ∀ᶠ e' in 𝓝 e, e' ∈ ball (0 : D) d := isOpen_ball.mem_nhds he
+    have hsol : ∀ᶠ e' in 𝓝 e, F (e',u e') = 0 :=
+      hnear.mono fun e' he' => sub_eq_zero.mpr (solution e' (ball_subset_closedBall he')).2.1
+    have herr : ∀ᶠ e' in 𝓝 e, ‖u e - u e'‖ ≤ 2 * ‖L (F (e',u e))‖ := by
+      refine hnear.mono fun e' he' => ?_
+      change ‖u e - u e'‖ ≤ 2 * ‖L.toContinuousLinearMap (F (e',u e))‖
+      rw [← hInv]
+      exact (solution e' (ball_subset_closedBall he')).2.2.2 (u e) hstate
+    have hdata : ‖fderiv ℝ F (e,u e) ∘L ContinuousLinearMap.inl ℝ D X‖ ≤ H₁ := by
+      rw [hshift]
+      exact norm_fderiv_centeredSourceResidual_comp_inl_le rate N _ hw.differentiableAt (h₁ _ hinside)
+    have hJA : fderiv ℝ F (e,u e) ∘L ContinuousLinearMap.inr ℝ D X = A (u e) e := by
+      rw [hshift]
+      exact fderiv_centeredSourceResidual_comp_inr rate N _ hw.differentiableAt
+    have halfJ : ‖ContinuousLinearMap.id ℝ X - L.toContinuousLinearMap.comp
+        (fderiv ℝ F (e,u e) ∘L ContinuousLinearMap.inr ℝ D X)‖ ≤ 1/2 := by
+      rw [hJA, ← hl, ← ContinuousLinearMap.comp_sub]
+      calc
+        _ ≤ ‖L.toContinuousLinearMap‖ * ‖A 0 0 - A (u e) e‖ := ContinuousLinearMap.opNorm_comp_le _ _
+        _ ≤ B * (H₂*(‖u e‖+‖e‖)) :=
+          mul_le_mul hL (by rw [norm_sub_rev]; exact hcurv (u e) e (hs.trans hhalf))
+            (norm_nonneg _) hB.le
+        _ = B*H₂*(‖u e‖+‖e‖) := by ring
+        _ ≤ B*H₂*(r+d) := mul_le_mul_of_nonneg_left hs (by positivity)
+        _ ≤ 1/2 := hsmall
+    exact analyticAt_and_norm_fderiv_preconditioned_branch L hF hsol herr hL halfJ hdata
+  exact ⟨u,solution, fun e he => (branch e he).1,fun e he => (branch e he).2⟩
+
 end DufetelleMath.Analysis
