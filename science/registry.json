@@ -2366,6 +2366,50 @@
           "dfm.pde.periodic-lsv-quantitative-recalibration-branch"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-nonlinear-marginal-equation",
+        "title": "Scalar price projection of the nonlinear periodic recalibration equation",
+        "domain": "mathematical-finance",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.periodicRecalibration_project",
+        "import_module": "DufetelleMath.MathematicalFinance.PeriodicNonlinearMarginal",
+        "keywords": [
+          "periodic LSV",
+          "marginal calibration",
+          "nonlinear source"
+        ],
+        "status": "certified",
+        "hypotheses": "Let the reference and perturbed local variances be constant along factor fibres. Assume the units and half-ball condition for the physical quotient and a zero of the centered residual.",
+        "conclusion": "The lifted marginal of the time derivative is the scalar price operator applied to the difference between the perturbed and reference price fluxes.",
+        "proof": "In the product flux, pull the local variance and marginal terms outside the factor average. The average of the remaining factor is the denominator of the recalibration quotient. Project the four spatial operators on the Bochner space.",
+        "limits": "The equation is centered at the reference and uses the lifted marginal on the unit torus.",
+        "related": [
+          "dfm.pde.periodic-lsv-quantitative-recalibration-branch"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-mass-conservation",
+        "title": "Mass conservation for the centered periodic LSV equation",
+        "domain": "mathematical-finance",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.periodicRecalibration_mass_increment_eq_zero",
+        "import_module": "DufetelleMath.MathematicalFinance.PeriodicNonlinearMass",
+        "keywords": [
+          "periodic LSV",
+          "mass conservation",
+          "Fourier zero mode"
+        ],
+        "status": "certified",
+        "hypotheses": "Take a perturbation with zero initial trace that solves the centered nonlinear periodic residual equation.",
+        "conclusion": "The spatial integral of the perturbation vanishes at every time, including both endpoints of the cylinder.",
+        "proof": "Identify the zero Fourier coefficient with the spatial integral. Each source term has zero coefficient because it contains a spatial derivative. Apply the scalar bounded linear map to the time primitive and use the continuous trace.",
+        "limits": "The spatial measure is the cell measure on the unit torus. The conserved mass of the perturbed reference is inherited from the reference density.",
+        "related": [
+          "dfm.pde.periodic-lsv-nonlinear-marginal-equation"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [

@@ -1232,9 +1232,7 @@ référence est la dérivée d’état du résidu parabolique. Les constantes
 `U_j` du manuscrit dès que la dérivée d’état à la référence est inversible
 et que son inverse est borné par `B`. La branche existe pour le résidu
 centré `u_t + N(0) − N(u,e)`, qui correspond à l’équation non forcée
-lorsque la densité de référence satisfait (1). La conservation de la
-masse et de la calibration du théorème 3.1 reste à raccorder à cette
-branche.
+lorsque la densité de référence satisfait (1).
 
 La [marge physique sur le cylindre](../DufetelleMath/MathematicalFinance/PeriodicPhysicalAdmissibility.lean)
 est uniformément positive pour des champs de référence ponctuellement
@@ -1253,6 +1251,19 @@ on intègre le poids `(1−t)^n/n!`. Pour la branche analytique, les bornes
 `U₂` et `U₃` donnent respectivement `U₂ ‖v‖²/2` et `U₃ ‖v‖³/6` pour
 tout segment dans la boule ouverte des données. La translation par la
 densité de référence s’annule dans les deux restes.
+
+La [projection du résidu périodique non linéaire](../DufetelleMath/MathematicalFinance/PeriodicNonlinearMarginal.lean)
+donne l’équation scalaire centrée. Le flux de prix satisfait exactement
+`P(cp) = a Pp` lorsque la variance locale est constante sur les fibres.
+Les trois termes contenant une dérivée du facteur disparaissent en
+norme de Bochner. À un zéro du résidu centré, le taux marginal est donc
+`B* ((a+δa) P(p+u) − a Pp)` lorsque la variance locale perturbée reste
+constante sur les fibres et que les hypothèses du quotient sont satisfaites.
+La [conservation de la masse](../DufetelleMath/MathematicalFinance/PeriodicNonlinearMass.lean)
+utilise le mode de Fourier nul, identifié à l’intégrale spatiale. Les
+quatre termes du générateur s’y annulent. Le taux de ce mode est nul et
+la trace initiale de l’incrément est nulle. L’intégrale de l’incrément
+est ainsi nulle à chaque instant, y compris aux extrémités du cylindre.
 
 ## Transposition du payoff terminal au §6
 

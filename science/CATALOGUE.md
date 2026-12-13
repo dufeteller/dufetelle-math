@@ -1508,6 +1508,23 @@ after `import LSV.MainTheorems.HestonCalibratedWeakExistence`. [Lean source](../
 
 [Related Lean applications](../Examples/Heston.lean)
 
+### Mass conservation for the centered periodic LSV equation
+
+`dfm.pde.periodic-lsv-mass-conservation` · Level A · Certified
+
+**Hypotheses.** Take a perturbation with zero initial trace that solves the centered nonlinear periodic residual equation.
+
+**Conclusion.** The spatial integral of the perturbation vanishes at every time, including both endpoints of the cylinder.
+
+**Formal proof.** Identify the zero Fourier coefficient with the spatial integral. Each source term has zero coefficient because it contains a spatial derivative. Apply the scalar bounded linear map to the time primitive and use the continuous trace.
+
+**Scope.** The spatial measure is the cell measure on the unit torus. The conserved mass of the perturbed reference is inherited from the reference density.
+
+Lean declaration `DufetelleMath.MathematicalFinance.periodicRecalibration_mass_increment_eq_zero`
+after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearMass`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicNonlinearMass.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Pathwise uniqueness for planar equations with a fixed conditional moment
 
 `dfm.calibration.fixed-moment-pathwise-uniqueness` · Level A · Certified
@@ -1624,6 +1641,23 @@ Lean declaration `DufetelleMath.MathematicalFinance.reciprocal_conditional_momen
 after `import LSV.Calibration.ConditionalSobolev.Regularity`. [Lean source](../LSV/Calibration/ConditionalSobolev/Regularity.lean)
 
 [Related Lean applications](../AI/Domains/MathematicalFinance.md)
+
+### Scalar price projection of the nonlinear periodic recalibration equation
+
+`dfm.pde.periodic-lsv-nonlinear-marginal-equation` · Level A · Certified
+
+**Hypotheses.** Let the reference and perturbed local variances be constant along factor fibres. Assume the units and half-ball condition for the physical quotient and a zero of the centered residual.
+
+**Conclusion.** The lifted marginal of the time derivative is the scalar price operator applied to the difference between the perturbed and reference price fluxes.
+
+**Formal proof.** In the product flux, pull the local variance and marginal terms outside the factor average. The average of the remaining factor is the denominator of the recalibration quotient. Project the four spatial operators on the Bochner space.
+
+**Scope.** The equation is centered at the reference and uses the lifted marginal on the unit torus.
+
+Lean declaration `DufetelleMath.MathematicalFinance.periodicRecalibration_project`
+after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearMarginal`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicNonlinearMarginal.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
 
 ### Semi-static put hedges on two-time martingale laws
 
