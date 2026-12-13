@@ -4259,6 +4259,30 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.finance.volterra-payoff-l2-adjoint",
+      "title": "Backward L\u00b2 adjoint for a calibrated payoff with an L\u00b2-bounded leverage derivative",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.LogSquareVolterraData.exists_calibrated_payoff_L2_adjoint_of_derivative_bound",
+      "import_module": "DufetelleMath.MathematicalFinance.LogSquareVolterraL2Adjoint",
+      "keywords": [
+        "Volterra calibration",
+        "square-integrable adjoint",
+        "Riesz representation",
+        "payoff sensitivity"
+      ],
+      "status": "certified",
+      "hypotheses": "The reference leverage has a measurable representative in the positive band. The payoff has a Fr\u00e9chet derivative in bounded leverage coordinates, bounded also in the L\u00b2 time norm.",
+      "conclusion": "The leverage derivative has an L\u00b2 source. The backward Jacobian equation has an L\u00b2 solution even for unbounded sources, and its integral pairing with the rate shock gives the locally calibrated derivative.",
+      "proof": "Extend the bounded derivative on embedded time classes using Hahn\u2013Banach and take its Riesz representative. The normalized backward integral maps integrable fields into bounded fields. Solve the bounded correction using the earlier backward resolvent. Fubini transposes the differentiated market equation and the local inverse gives the derivative in rate coordinates.",
+      "limits": "The leverage derivative and its L\u00b2 bound are supplied. The result does not require a bounded source.",
+      "related": [
+        "dfm.finance.log-square-volterra-calibrated-adjoint",
+        "dfm.finance.conditional-gaussian-borel-payoff-taylor"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.conditional-gaussian-borel-payoff-taylor",
       "title": "Quadratic Taylor remainder for bounded Borel payoffs of conditional Gaussian returns",
       "domain": "finance",
