@@ -2774,6 +2774,29 @@
         "dfm.pde.periodic-lsv-spatial-tangent-adjoint"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.fourier-derivative-difference-quotient-bound",
+      "title": "Weighted Fourier derivative estimate from translation differences",
+      "domain": "analysis",
+      "tier": "A",
+      "name": "DufetelleMath.Analysis.fourierDerivative_summable_of_differenceQuotient_bound",
+      "import_module": "Foundations.Analysis.FourierDifferenceQuotient",
+      "keywords": [
+        "Fourier modes",
+        "translation",
+        "difference quotients",
+        "Sobolev regularity"
+      ],
+      "status": "certified",
+      "hypotheses": "Use real frequencies, nonnegative modal weights, and one bound for all finite sums of weighted squared difference multipliers near zero.",
+      "conclusion": "The differentiated Fourier square sum is summable and bounded by the same constant.",
+      "proof": "Differentiate the complex phase, pass to the limit in each finite sum, and use the bounded partial sum criterion for nonnegative series.",
+      "limits": "The result is a spectral estimate. Comparison with a particular Sobolev norm uses its Fourier realization.",
+      "related": [
+        "dfm.analysis.terminal-adjoint-operator-perturbation"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

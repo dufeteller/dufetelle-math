@@ -1359,6 +1359,13 @@ Le prolongement de cette paire à l’adjoint de Bochner et son estimation
 dans `L²_t H²` restent à établir.
 [Adjoint spatial et densité de risque](../DufetelleMath/MathematicalFinance/PeriodicTangentSpatialAdjoint.lean)
 
+La variation d’une phase de Fourier est bornée en norme par
+`|δ| |ω|`. Le quotient de différences au carré converge vers `ω²`.
+Une même borne pour toutes les sommes finies pondérées se transmet à la
+série des modes dérivés. Les poids peuvent inclure les intégrales en
+temps des carrés des coefficients.
+[Critère spectral par quotients de différences](../Foundations/Analysis/FourierDifferenceQuotient.lean)
+
 
 Pour le corollaire 6.2, le relèvement d’une donnée initiale suivi de la
 correction à trace nulle résout l’équation homogène et conserve la

@@ -260,6 +260,23 @@ after `import Foundations.Analysis.PreconditionedResidualRadii`. [Lean source](.
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Weighted Fourier derivative estimate from translation differences
+
+`dfm.analysis.fourier-derivative-difference-quotient-bound` · Level A · Certified
+
+**Hypotheses.** Use real frequencies, nonnegative modal weights, and one bound for all finite sums of weighted squared difference multipliers near zero.
+
+**Conclusion.** The differentiated Fourier square sum is summable and bounded by the same constant.
+
+**Formal proof.** Differentiate the complex phase, pass to the limit in each finite sum, and use the bounded partial sum criterion for nonnegative series.
+
+**Scope.** The result is a spectral estimate. Comparison with a particular Sobolev norm uses its Fourier realization.
+
+Lean declaration `DufetelleMath.Analysis.fourierDerivative_summable_of_differenceQuotient_bound`
+after `import Foundations.Analysis.FourierDifferenceQuotient`. [Lean source](../Foundations/Analysis/FourierDifferenceQuotient.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic binomial series in real or complex Banach algebras
 
 `dfm.analysis.banach-binomial-analytic-unit-ball` · Level B · Certified
