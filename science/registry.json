@@ -3746,6 +3746,30 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.calibration.price-derivative-from-fibre-displacement-rates",
+      "title": "Fr\u00e9chet price derivative from weak fibre displacement rates",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.hasFDerivAt_of_fibreDisplacement_rates",
+      "import_module": "DufetelleMath.MathematicalFinance.MarkedFibrePriceRemainder",
+      "keywords": [
+        "adjoint sensitivity",
+        "weak flux remainders",
+        "fibre displacement",
+        "Fr\u00e9chet derivative"
+      ],
+      "status": "certified",
+      "hypotheses": "The normalized fibre displacements have order \u03b1 greater than one half. The relative market increment has order one and the adjoint price pairing gives the stated remainder budget.",
+      "conclusion": "The candidate continuous linear price sensitivity is the Fr\u00e9chet derivative.",
+      "proof": "Apply Cauchy\u2013Schwarz to the tested flux remainders, then bound the norm products by powers of orders 2\u03b1, 1+\u03b1 and 2. Each has order strictly greater than one.",
+      "limits": "The selected-law rates, cancellation in the weak identity and convergence of the noncompact cutoffs are external inputs.",
+      "related": [
+        "dfm.calibration.physical-marked-fibre-flux-bounds",
+        "dfm.calibration.exact-weak-dual-price-defect"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.finite-energy-squared-return-price-interval",
       "title": "Rational squared-return price interval for a finite-energy Itô increment",
       "domain": "finance",
