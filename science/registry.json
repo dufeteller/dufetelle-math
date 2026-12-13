@@ -3273,6 +3273,26 @@
       "limits": "The construction uses a strictly positive quadratic decay coefficient.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.calibration.periodic-bochner-variance-risk-density",
+      "title": "Bounded periodic Bochner operator for the local-variance risk density",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.exists_periodicPhysicalBochnerVarianceRiskOperator",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicLocalVarianceRiskLp",
+      "keywords": [
+        "LSV recalibration",
+        "variance risk density",
+        "Bochner Sobolev space"
+      ],
+      "status": "certified",
+      "hypotheses": "The factor cell has unit length and the two physical multiplier fields are jointly continuous on the closed unit cylinder.",
+      "conclusion": "The risk density is a bounded linear map from the second Sobolev Bochner source to a price-only L2 class. It agrees with the physical fibre formula on smooth jets.",
+      "proof": "Express the formula as bounded multiplication of weak derivative coordinates followed by a contractive fibre integral. Lift the continuously varying spatial operators to the Bochner space.",
+      "limits": "The construction takes an order-two adjoint field as input. The additional derivative of the terminal adjoint is a separate estimate.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

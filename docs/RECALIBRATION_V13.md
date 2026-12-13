@@ -1406,9 +1406,14 @@ intégrés sur chaque fibre transpose le moment conditionnel. La
 correction du flux mixte porte le facteur `1/2`. Pour une variation
 de variance locale seule, la paire spatiale se réduit exactement à
 l’intégrale en prix de `h G_Φ`, avec la densité de l’équation (7).
-Le prolongement de cette paire à l’adjoint de Bochner et son estimation
-dans `L²_t H²` restent à établir.
-[Adjoint spatial et densité de risque](../DufetelleMath/MathematicalFinance/PeriodicTangentSpatialAdjoint.lean)
+Les deux multiplications et l’intégrale en fibre définissent un
+opérateur borné de `L²ₜ H²` vers `L²ₜ L²ₓ`. Sa norme est majorée
+par une borne uniforme sur la somme des normes uniformes des
+coefficients `p m` et `p C/(2a)`. Le contrôle du produit intégré
+avec une direction de variance locale utilise le même facteur.
+Sur les jets lisses, l’opérateur coïncide avec (7) presque partout.
+Il reste à établir que l’adjoint de Bochner appartient à `L²ₜ H²`.
+[Adjoint spatial et densité de risque](../DufetelleMath/MathematicalFinance/PeriodicTangentSpatialAdjoint.lean) · [Opérateur de densité de risque sur les espaces de Bochner](../DufetelleMath/MathematicalFinance/PeriodicLocalVarianceRiskLp.lean)
 
 La variation d’une phase de Fourier est bornée en norme par
 `|δ| |ω|`. Le quotient de différences au carré converge vers `ω²`.
