@@ -3679,6 +3679,29 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.finance.prescribed-lognormal-mixture-spatial-regularity",
+      "title": "Uniform first and second derivatives of the prescribed mixture local variance",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.prescribedLognormalMixtureVariance_uniform_deriv_bounds",
+      "import_module": "DufetelleMath.MathematicalFinance.PrescribedMixtureRegularity",
+      "keywords": [
+        "lognormal mixture",
+        "local variance",
+        "spatial derivatives",
+        "logistic weights"
+      ],
+      "status": "certified",
+      "hypotheses": "The two accumulated variances are ordered and belong to a fixed compact strictly positive interval.",
+      "conclusion": "Explicit bounds control the first and second spatial derivatives of the local variance on the whole log-price line.",
+      "proof": "Write the local variance as an affine function of the logistic posterior weight. Bound the derivatives using exponential decay of the quadratic log-odds tail.",
+      "limits": "The derivative constants also depend on the difference of the two component variance levels.",
+      "related": [
+        "dfm.finance.prescribed-lognormal-mixture-forward-law"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.prescribed-lognormal-mixture-forward-law",
       "title": "Scalar forward equation for the prescribed lognormal mixture",
       "domain": "finance",
