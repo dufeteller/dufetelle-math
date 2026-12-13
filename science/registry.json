@@ -3568,6 +3568,50 @@
         "dfm.calibration.periodic-energy-bochner-terminal-adjoint"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.calibration.torus-bochner-fourier-derivative-synthesis",
+      "title": "Bochner synthesis of differentiated torus coefficients",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.exists_unitTorusBochner_derivative_field_of_differenceBound",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicBochnerFourierSynthesis",
+      "keywords": [
+        "Bochner synthesis",
+        "orthogonal Fourier modes",
+        "spatial derivatives"
+      ],
+      "status": "certified",
+      "hypotheses": "The torus field is Bochner L². Its axial difference quotients satisfy a uniform squared norm bound near zero.",
+      "conclusion": "A Bochner L² field has exactly the differentiated Fourier coefficient paths and its squared norm obeys the same bound. The full collection of coefficient paths determines the field.",
+      "proof": "Embed each coefficient path in its isometric single-mode component, synthesize the orthogonal series, and apply the integrated mode budget.",
+      "limits": "This constructs the field in Fourier coordinates. Its identification with a derivative in the physical Sobolev graph is separate.",
+      "related": [
+        "dfm.calibration.torus-bochner-fourier-difference-quotient"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.calibration.periodic-real-rectangle-translation",
+      "title": "Real periodic rectangle translation and its torus Fourier chart",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.periodicRectangleRealTranslate_fourier_chart",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicRectangleTorusTranslation",
+      "keywords": [
+        "periodic rectangle",
+        "measure preserving translation",
+        "Fourier chart"
+      ],
+      "status": "certified",
+      "hypotheses": "The rectangle has positive periods and normalized product measure.",
+      "conclusion": "Real L² translation is isometric and corresponds to the torus translation after complexification. It agrees almost everywhere with ordinary translation of a continuous periodic representative.",
+      "proof": "Normalize to the torus by a measure-preserving isomorphism. Translation and complexification commute by their pointwise formulas. The periodic representative descends continuously to the quotient.",
+      "limits": "The result concerns spatial L². Applying the same shift to a Sobolev jet requires compatibility with weak spatial derivatives.",
+      "related": [
+        "dfm.calibration.torus-bochner-fourier-difference-quotient"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

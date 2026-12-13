@@ -1452,6 +1452,16 @@ contrôle les sommes finies des modes, puis la série des modes
 dérivés avec les poids intégrés en temps.
 [Translation et quotients de différences de Bochner](../DufetelleMath/MathematicalFinance/PeriodicFourierTranslation.lean) · [Critère spectral par quotients de différences](../Foundations/Analysis/FourierDifferenceQuotient.lean)
 
+À partir des coefficients dérivés, la synthèse orthogonale construit
+un champ de Bochner dont le carré de la norme est la somme des
+carrés des coefficients. Les trajectoires des coefficients
+déterminent le champ. Sur le rectangle physique, le changement de
+coordonnées réel est isométrique. Il reproduit la translation
+usuelle des représentants continus périodiques. Après
+complexification, la translation du rectangle coïncide avec
+celle utilisée dans les estimations de Fourier.
+[Synthèse des trajectoires de Fourier](../DufetelleMath/MathematicalFinance/PeriodicBochnerFourierSynthesis.lean) · [Translation sur le rectangle physique](../DufetelleMath/MathematicalFinance/PeriodicRectangleTorusTranslation.lean)
+
 
 Pour le corollaire 6.2, le relèvement d’une donnée initiale suivi de la
 correction à trace nulle résout l’équation homogène et conserve la
