@@ -1462,6 +1462,17 @@ complexification, la translation du rectangle coïncide avec
 celle utilisée dans les estimations de Fourier.
 [Synthèse des trajectoires de Fourier](../DufetelleMath/MathematicalFinance/PeriodicBochnerFourierSynthesis.lean) · [Translation sur le rectangle physique](../DufetelleMath/MathematicalFinance/PeriodicRectangleTorusTranslation.lean)
 
+La translation agit isométriquement sur tous les jets de Sobolev
+périodiques d’ordre entier. Elle translate chaque coordonnée,
+commute avec la restriction d’ordre et s’inverse par le pas
+opposé. Une coupure finie sur un jet d’ordre inférieur se relève
+dans l’espace de Fourier d’ordre supérieur. Les coefficients du
+jet relevé suivent les multiplicateurs de dérivation du manuscrit.
+Pour un jet de Bochner à coordonnées en nombre fini, la convergence
+forte de chaque coordonnée donne un champ limite dans le même
+sous-espace fermé de valeurs.
+[Translation des jets](../DufetelleMath/MathematicalFinance/PeriodicSobolevTranslation.lean) · [Relèvement de la coupure](../DufetelleMath/MathematicalFinance/PeriodicFourierSobolevLift.lean) · [Limites de Bochner par coordonnées](../Foundations/Analysis/BochnerFiniteProduct.lean)
+
 
 Pour le corollaire 6.2, le relèvement d’une donnée initiale suivi de la
 correction à trace nulle résout l’équation homogène et conserve la

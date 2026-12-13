@@ -3635,6 +3635,48 @@
         "dfm.calibration.periodic-fourier-time-least-squares"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.calibration.periodic-sobolev-jet-translation",
+      "title": "Isometric spatial translation on periodic Sobolev jets",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.periodicSobolevHnTranslateEquiv",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicSobolevTranslation",
+      "keywords": [
+        "periodic Sobolev jets",
+        "translation",
+        "isometry"
+      ],
+      "status": "certified",
+      "hypotheses": "The spatial periods are positive and the derivative order is an integer.",
+      "conclusion": "Physical translation of each derivative coordinate is an isometric equivalence of the full Sobolev space. The inverse is the opposite shift, and restriction to a lower order commutes with the equivalence.",
+      "proof": "On smooth periodic fields, translating a mixed derivative equals taking that derivative of the translated field. The componentwise isometry preserves the closed Sobolev subspace by density.",
+      "limits": "The spatial translation of the full parabolic graph also requires the dual rate transformation.",
+      "related": [
+        "dfm.calibration.periodic-real-rectangle-translation"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.bochner-closed-subspace-coordinate-limit",
+      "title": "Bochner convergence in a closed finite product subspace",
+      "domain": "analysis",
+      "tier": "A",
+      "name": "DufetelleMath.Analysis.exists_bochnerPiSubmodule_of_tendsto_coordinates",
+      "import_module": "Foundations.Analysis.BochnerFiniteProduct",
+      "keywords": [
+        "finite products",
+        "strong convergence",
+        "Bochner subspaces"
+      ],
+      "status": "certified",
+      "hypotheses": "The field values belong to a complete linear subspace of a finite product of real normed spaces. Every component converges strongly in Bochner L² along a nontrivial filter.",
+      "conclusion": "The limiting components assemble to a field valued in the same subspace, and there is strong convergence in its original Bochner norm.",
+      "proof": "The sum of the component norms controls the Bochner product norm. Assemble the limiting coordinates and use the closed range of the isometric inclusion of the complete subspace.",
+      "limits": "The theorem uses a finite family of coordinates and strong convergence.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

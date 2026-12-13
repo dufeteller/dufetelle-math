@@ -107,6 +107,23 @@ after `import Foundations.Analysis.AnalyticTerminalPayoff`. [Lean source](../Fou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Bochner convergence in a closed finite product subspace
+
+`dfm.analysis.bochner-closed-subspace-coordinate-limit` · Level A · Certified
+
+**Hypotheses.** The field values belong to a complete linear subspace of a finite product of real normed spaces. Every component converges strongly in Bochner L² along a nontrivial filter.
+
+**Conclusion.** The limiting components assemble to a field valued in the same subspace, and there is strong convergence in its original Bochner norm.
+
+**Formal proof.** The sum of the component norms controls the Bochner product norm. Assemble the limiting coordinates and use the closed range of the isometric inclusion of the complete subspace.
+
+**Scope.** The theorem uses a finite family of coordinates and strong convergence.
+
+Lean declaration `DufetelleMath.Analysis.exists_bochnerPiSubmodule_of_tendsto_coordinates`
+after `import Foundations.Analysis.BochnerFiniteProduct`. [Lean source](../Foundations/Analysis/BochnerFiniteProduct.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Cauchy operator bounds for iterated Fréchet derivatives on a half-ball
 
 `dfm.analysis.complex-ball-cauchy-operator-bounds` · Level A · Certified
