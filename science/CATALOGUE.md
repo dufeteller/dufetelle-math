@@ -209,6 +209,23 @@ after `import Foundations.Analysis.PreconditionedSourceBranch`. [Lean source](..
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Exponential resolvent bound for a bounded Volterra kernel on L-infinity
+
+`dfm.analysis.bounded-volterra-finite-horizon-resolvent` · Level A · Certified
+
+**Hypotheses.** The measurable kernel has an absolute bound on the chronological triangle of a finite nonnegative time horizon.
+
+**Conclusion.** The identity plus the kernel operator on bounded time classes has a two-sided inverse with norm bounded by the exponential of the kernel bound times the horizon.
+
+**Formal proof.** Build the operator on almost-everywhere classes using Fubini and the measurable integral. Integrate the previous power bound on each maturity prefix to obtain the factorial. Sum the alternating powers in operator norm.
+
+**Scope.** The resolvent acts on L-infinity of the finite horizon.
+
+Lean declaration `DufetelleMath.Analysis.BoundedVolterraKernel.exists_resolvent`
+after `import Foundations.Analysis.BoundedVolterraOperator`. [Lean source](../Foundations/Analysis/BoundedVolterraOperator.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Global value and rate bounds for Bochner time interpolation
 
 `dfm.analysis.uniform-bochner-time-interpolation-error` · Level A · Certified

@@ -4070,6 +4070,53 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.analysis.bounded-volterra-finite-horizon-resolvent",
+      "title": "Exponential resolvent bound for a bounded Volterra kernel on L-infinity",
+      "domain": "analysis",
+      "tier": "A",
+      "name": "DufetelleMath.Analysis.BoundedVolterraKernel.exists_resolvent",
+      "import_module": "Foundations.Analysis.BoundedVolterraOperator",
+      "keywords": [
+        "Volterra resolvent",
+        "factorial powers",
+        "bounded time classes",
+        "operator norm"
+      ],
+      "status": "certified",
+      "hypotheses": "The measurable kernel has an absolute bound on the chronological triangle of a finite nonnegative time horizon.",
+      "conclusion": "The identity plus the kernel operator on bounded time classes has a two-sided inverse with norm bounded by the exponential of the kernel bound times the horizon.",
+      "proof": "Build the operator on almost-everywhere classes using Fubini and the measurable integral. Integrate the previous power bound on each maturity prefix to obtain the factorial. Sum the alternating powers in operator norm.",
+      "limits": "The resolvent acts on L-infinity of the finite horizon.",
+      "related": [
+        "dfm.finance.log-square-volterra-picard-estimate"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.log-square-volterra-analytic-inverse",
+      "title": "Analytic local inverse of the log-square Volterra market rate",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.LogSquareVolterraData.exists_analytic_marketRateLp_localInverse",
+      "import_module": "DufetelleMath.MathematicalFinance.LogSquareVolterraAnalytic",
+      "keywords": [
+        "Volterra market map",
+        "analytic inverse",
+        "Fr\u00e9chet derivative",
+        "leverage"
+      ],
+      "status": "certified",
+      "hypotheses": "The measurable market inputs satisfy the positive Volterra bands. The reference leverage class has a measurable representative in the positive invariant band.",
+      "conclusion": "There is a positive analytic local inverse in bounded market-rate coordinates. Its derivative has the exponential inverse-Jacobian bound in Theorem 22.2.",
+      "proof": "Compose bounded multiplication, chronological integral operators and the analytic positive square root. Normalize the differentiated equation by the positive rate factor. Invert the Volterra part by its factorial resolvent and apply the analytic inverse theorem.",
+      "limits": "The local inverse concerns the market-rate map for fixed deterministic factor kernels.",
+      "related": [
+        "dfm.analysis.bounded-volterra-finite-horizon-resolvent",
+        "dfm.finance.log-square-volterra-maturity-calibration"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.finite-energy-squared-return-price-interval",
       "title": "Rational squared-return price interval for a finite-energy Itô increment",
       "domain": "finance",

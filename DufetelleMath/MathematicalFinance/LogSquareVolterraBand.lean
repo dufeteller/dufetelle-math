@@ -249,8 +249,10 @@ Volterra step acts on measurable functions on the whole real axis. -/
 noncomputable def bandUpdate (b : ℝ → ℝ) : ℝ → ℝ :=
   (Icc 0 d.T).piecewise (d.update b) (fun _ => d.bLower)
 
-theorem measurable_bandUpdate {b : ℝ → ℝ} (hb : Measurable b) :
-    Measurable (d.bandUpdate b) := by
+/-- A measurable representative of the Volterra factor agrees with
+its interval integral throughout the time horizon. -/
+theorem exists_measurable_rateFactor_eq {b : ℝ → ℝ} (hb : Measurable b) :
+    ∃ f : ℝ → ℝ, Measurable f ∧ EqOn f (d.rateFactor b) (Icc 0 d.T) := by
   let A : Set (ℝ × ℝ) := {z | 0 < z.1 ∧ z.1 ≤ z.2}
   let K := fun z : ℝ × ℝ =>
     d.drift z * b z.1 + d.leverage z * Real.sqrt (b z.1)
@@ -261,16 +263,22 @@ theorem measurable_bandUpdate {b : ℝ → ℝ} (hb : Measurable b) :
       (d.measurable_leverage.mul (Real.continuous_sqrt.measurable.comp (hb.comp measurable_fst)))
   have hM : Measurable (fun t => ∫ s, A.indicator K (s,t) ∂volume) :=
     (hK.indicator hA).stronglyMeasurable.integral_prod_left'.measurable
-  have hEq : d.bandUpdate b = (Icc 0 d.T).piecewise
-      (fun t => d.g t / (d.m t + ∫ s, A.indicator K (s,t) ∂volume)) (fun _ => d.bLower) := by
+  refine ⟨fun t => d.m t + ∫ s, A.indicator K (s,t) ∂volume,
+    d.measurable_m.add hM, ?_⟩
+  intro t ht
+  rw [rateFactor, intervalIntegral.integral_of_le ht.1, ← integral_indicator measurableSet_Ioc]
+  rfl
+
+theorem measurable_bandUpdate {b : ℝ → ℝ} (hb : Measurable b) :
+    Measurable (d.bandUpdate b) := by
+  obtain ⟨f, hf, he⟩ := d.exists_measurable_rateFactor_eq hb
+  have hEq : d.bandUpdate b = (Icc 0 d.T).piecewise (fun t => d.g t / f t) (fun _ => d.bLower) := by
     funext t
     by_cases ht : t ∈ Icc 0 d.T
-    · simp only [bandUpdate, piecewise_eq_of_mem _ _ _ ht, update, rateFactor]
-      rw [intervalIntegral.integral_of_le ht.1, ← integral_indicator measurableSet_Ioc]
-      rfl
+    · simp only [bandUpdate, piecewise_eq_of_mem _ _ _ ht, update, he ht]
     · simp only [bandUpdate, piecewise_eq_of_notMem _ _ _ ht]
   rw [hEq]
-  exact (d.measurable_g.div (d.measurable_m.add hM)).piecewise measurableSet_Icc measurable_const
+  exact (d.measurable_g.div hf).piecewise measurableSet_Icc measurable_const
 
 theorem bandUpdate_mem {b : ℝ → ℝ} (hb : Measurable b)
     (hBound : ∀ t ∈ Icc 0 d.T, b t ∈ Icc d.bLower d.bUpper)
