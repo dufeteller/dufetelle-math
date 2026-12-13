@@ -402,6 +402,12 @@ les fourchettes révélées. Le [script de rejeu](../scripts/import_v12_rfq_repl
 régénère les [dossiers Lean](../Examples/ArchivedRFQReplies/Row00.lean)
 à l’octet près. L’audit de 6 588 déclarations retrouve les trois
 axiomes standards.
+Le rejeu Linux de `Row00` confirme 24 intervalles, 48 extrema signés et
+leurs témoins physiques. Le calcul de la marque après réponse est
+identique à celui du portefeuille initial sur les fourchettes révélées.
+La régénération lit `rows` dans `cotations_rfq.json` et `runs` dans
+`resultats_rfq.json`.
+[Réponses du premier dossier RFQ](../Examples/ArchivedRFQReplies/Row00.lean)
 
 ## Vérification du portefeuille optimal à un fixing
 
