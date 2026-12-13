@@ -1948,6 +1948,23 @@ after `import LSV.Calibration.ConditionalSobolev.Regularity`. [Lean source](../L
 
 [Related Lean applications](../AI/Domains/MathematicalFinance.md)
 
+### Restriction of intrinsic periodic state and coefficient increments
+
+`dfm.pde.periodic-lsv-native-initial-increments` · Level A · Certified
+
+**Hypotheses.** Take two nested initial intervals and the corresponding periodic Sobolev spaces, with spatial order at least four.
+
+**Conclusion.** Restricting the state and five extended data coordinates gives the shorter renormalized state and the original short coefficient paths.
+
+**Formal proof.** Extend each short path by its terminal value with the explicit ratio of the data scales. The ratio cancels upon decoding. Restrict the zero-trace state graph and use its canonical continuous representation.
+
+**Scope.** The result concerns the six increments and their coordinate maps. The solution equation on the shorter graph is a separate step.
+
+Lean declaration `DufetelleMath.MathematicalFinance.periodicContinuousSumIncrements_initialRestriction`
+after `import DufetelleMath.MathematicalFinance.PeriodicShortTimeDataExtension`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicShortTimeDataExtension.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Scalar price projection of the nonlinear periodic recalibration equation
 
 `dfm.pde.periodic-lsv-nonlinear-marginal-equation` · Level A · Certified

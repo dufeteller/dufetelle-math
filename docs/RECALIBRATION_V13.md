@@ -1344,6 +1344,15 @@ Dans les coordonnées renormalisées, sa norme est multipliée par le
 rapport des échelles `C(T)/C(τ)`.
 [Restriction de l’algèbre et du quotient](../DufetelleMath/MathematicalFinance/PeriodicTimeAlgebraInitialRestriction.lean) · [Primitive locale et conservation](../DufetelleMath/MathematicalFinance/PeriodicShortTimeSourceLocality.lean)
 
+Dans les coordonnées de données du cylindre court, le prolongement est
+linéaire continu et préserve exactement les cinq chemins après décodage
+et restriction. Une fonction analytique sur la boule auxiliaire de rayon
+`d` se compose avec ce prolongement sur la boule de rayon
+`d C(τ)/C(T)`. Les composantes valeur et dérivée du graphe renormalisé
+se restreignent aux mêmes composantes du graphe court. La construction
+de la branche auxiliaire expose le témoin de coupure de la source.
+[Coordonnées de données et d’état](../DufetelleMath/MathematicalFinance/PeriodicShortTimeDataExtension.lean) · [Témoin de coupure](../DufetelleMath/MathematicalFinance/PeriodicStationaryRecalibration.lean)
+
 ## Transposition du payoff terminal au §6
 
 La variation directe à densité fixée vérifie `k = δv/v − P(p δv)/A`.

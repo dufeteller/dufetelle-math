@@ -42,9 +42,9 @@ def HasAnalyticPeriodicInitialPrimitiveBranch
 set_option maxHeartbeats 5000000 in
 set_option synthInstance.maxHeartbeats 150000 in
 set_option backward.isDefEq.respectTransparency false in
-/-- The periodic source with a stationary reference and a continuous value at
-zero yields a short-time analytic solution of the unforced primitive equation. -/
-theorem exists_analytic_periodicInitialPrimitiveBranch
+/-- The analytic branch retains the continuous source cutoff that compensates
+for the stationary reference on its initial interval. -/
+theorem exists_analytic_periodicInitialCutoffBranch
     (hTpos : 0 < T) (a v p ρ η b sqrtc : PeriodicSobolevTimeAlgebra hT s)
     {R B : ℝ} (hR : 0 < R) (hB : 0 < B) (hR₁ : R ≤ 1)
     (ha : R * ‖a⁻¹ʳ‖ ≤ 1/2) (hv : R * ‖v⁻¹ʳ‖ ≤ 1/2)
@@ -52,12 +52,20 @@ theorem exists_analytic_periodicInitialPrimitiveBranch
     (hA₀ : R * (‖v‖ + ‖p‖ + 1) * ‖(periodicPriceFibreAverage (v*p))⁻¹ʳ‖ ≤ 1/2)
     (hInv : (fderiv ℝ (periodicParabolicStateResidual a v p ρ η b sqrtc) 0).IsInvertible)
     (hInvNorm : ‖(fderiv ℝ (periodicParabolicStateResidual a v p ρ η b sqrtc) 0).inverse‖ ≤ B)
-    (g : C(Time T, H s))
-    (hg : periodicSourceOnContinuousData a v p ρ η b sqrtc 0 =ᵐ[μ T]
-      fun t => g (Analysis.clampTimeInterval hT t))
-    (hp : ∀ (t : Time T) (z : PeriodicUnitCell), PeriodicSobolevTimeAlgebra.evalAlgHom (t,z) p =
-      PeriodicSobolevTimeAlgebra.evalAlgHom (⟨0,left_mem_Icc.mpr hT⟩,z) p) :
-    HasAnalyticPeriodicInitialPrimitiveBranch a v p ρ η b sqrtc R B := by
+    (g : C(Time T, H s)) :
+    let M := periodicNonlinearSourceReferenceBound p ρ η b (periodicPhysicalPriceCoefficient a v p) sqrtc
+    let H₁ := (2 / R)^1 * M
+    let H₂ := (4 / R)^2 * M
+    let r := min (R/4) ((4*B*H₂)⁻¹)
+    let d := min r (r/(4*B*H₁))
+    let N := periodicSourceOnContinuousData a v p ρ η b sqrtc
+    let rate := periodicRenormalizedRate hT s
+    ∃ (τ : ℝ) (f : Lp (H s) 2 (μ T)) (u : D T s → X hT s),
+      0 < τ ∧ τ ≤ T ∧
+      f =ᵐ[μ T] (Ioc 0 τ).indicator (fun t => g (Analysis.clampTimeInterval hT t)) ∧
+      (∀ e ∈ Metric.closedBall 0 d, u e ∈ Metric.closedBall 0 r ∧
+        Analysis.centeredSourceResidual rate N (u e) e = f) ∧
+      AnalyticOnNhd ℝ u (Metric.ball 0 d) := by
   let X₀ := X hT s
   let D₀ := D T s
   let E₀ := H s
@@ -80,7 +88,7 @@ theorem exists_analytic_periodicInitialPrimitiveBranch
     ((hN 0 (Metric.mem_ball_self hR)).differentiableAt)
   have hA : (Analysis.centeredSourceResidualStateDerivative rate N 0 0).IsInvertible := hEq.symm ▸ hInv
   have hAnorm : ‖(Analysis.centeredSourceResidualStateDerivative rate N 0 0).inverse‖ ≤ B := hEq.symm ▸ hInvNorm
-  obtain ⟨τ,f,u,hτ,hτT,hf,hsol,hu⟩ :=
+  exact
     @Analysis.exists_analytic_centeredSourceResidual_initial_cutoff E₀
       (inferInstance : NormedAddCommGroup E₀) (inferInstance : NormedSpace ℝ E₀) X₀ D₀
       (inferInstance : NormedAddCommGroup X₀) (inferInstance : NormedSpace ℝ X₀)
@@ -91,6 +99,30 @@ theorem exists_analytic_periodicInitialPrimitiveBranch
       (fun z hz => by simpa only [norm_iteratedFDeriv_one, Nat.cast_one, mul_one] using hk 1 (by decide) z hz)
       (fun z hz => by simpa only [Nat.cast_ofNat, show (2 : ℝ)*2 = 4 by norm_num] using hk 2 (by decide) z hz)
       hA hAnorm
+
+set_option maxHeartbeats 5000000 in
+set_option synthInstance.maxHeartbeats 150000 in
+set_option backward.isDefEq.respectTransparency false in
+/-- The periodic source with a stationary reference and a continuous value at
+zero yields a short-time analytic solution of the unforced primitive equation. -/
+theorem exists_analytic_periodicInitialPrimitiveBranch
+    (hTpos : 0 < T) (a v p ρ η b sqrtc : PeriodicSobolevTimeAlgebra hT s)
+    {R B : ℝ} (hR : 0 < R) (hB : 0 < B) (hR₁ : R ≤ 1)
+    (ha : R * ‖a⁻¹ʳ‖ ≤ 1/2) (hv : R * ‖v⁻¹ʳ‖ ≤ 1/2)
+    (hq : R * ‖(periodicPriceFibreAverage p)⁻¹ʳ‖ ≤ 1/2)
+    (hA₀ : R * (‖v‖ + ‖p‖ + 1) * ‖(periodicPriceFibreAverage (v*p))⁻¹ʳ‖ ≤ 1/2)
+    (hInv : (fderiv ℝ (periodicParabolicStateResidual a v p ρ η b sqrtc) 0).IsInvertible)
+    (hInvNorm : ‖(fderiv ℝ (periodicParabolicStateResidual a v p ρ η b sqrtc) 0).inverse‖ ≤ B)
+    (g : C(Time T, H s))
+    (hg : periodicSourceOnContinuousData a v p ρ η b sqrtc 0 =ᵐ[μ T]
+      fun t => g (Analysis.clampTimeInterval hT t))
+    (hp : ∀ (t : Time T) (z : PeriodicUnitCell), PeriodicSobolevTimeAlgebra.evalAlgHom (t,z) p =
+      PeriodicSobolevTimeAlgebra.evalAlgHom (⟨0,left_mem_Icc.mpr hT⟩,z) p) :
+    HasAnalyticPeriodicInitialPrimitiveBranch a v p ρ η b sqrtc R B := by
+  let D₀ := D T s
+  obtain ⟨τ,f,u,hτ,hτT,hf,hsol,hu⟩ :=
+    exists_analytic_periodicInitialCutoffBranch (hT := hT) (s := s)
+      hTpos a v p ρ η b sqrtc hR hB hR₁ ha hv hq hA₀ hInv hInvNorm g
   refine ⟨τ,hτT,u,hτ,?_,?_⟩
   · intro e he
     obtain ⟨hstate,hsol⟩ := hsol e he
@@ -102,7 +134,6 @@ theorem exists_analytic_periodicInitialPrimitiveBranch
   · intro e he
     let R₀ := (periodicHigherInitialGraphRestriction hτT s).comp (periodicRenormalizedToOriginal hT s)
     exact AnalyticAt.comp (f := u) (R₀.analyticAt (u e)) (hu e he)
-
 
 set_option maxHeartbeats 3200000 in
 set_option synthInstance.maxHeartbeats 150000 in

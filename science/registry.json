@@ -2954,6 +2954,28 @@
         "dfm.numerics.conforming-least-squares"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.pde.periodic-lsv-native-initial-increments",
+      "title": "Restriction of intrinsic periodic state and coefficient increments",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.periodicContinuousSumIncrements_initialRestriction",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicShortTimeDataExtension",
+      "keywords": [
+        "periodic LSV",
+        "causal restriction",
+        "coefficient paths"
+      ],
+      "status": "certified",
+      "hypotheses": "Take two nested initial intervals and the corresponding periodic Sobolev spaces, with spatial order at least four.",
+      "conclusion": "Restricting the state and five extended data coordinates gives the shorter renormalized state and the original short coefficient paths.",
+      "proof": "Extend each short path by its terminal value with the explicit ratio of the data scales. The ratio cancels upon decoding. Restrict the zero-trace state graph and use its canonical continuous representation.",
+      "limits": "The result concerns the six increments and their coordinate maps. The solution equation on the shorter graph is a separate step.",
+      "related": [
+        "dfm.pde.periodic-lsv-local-initial-primitive-mass"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
