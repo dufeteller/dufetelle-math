@@ -13,6 +13,7 @@ import Foundations.Analysis.SmoothAbsoluteComparison
 import Foundations.Analysis.TaylorTranslationL1
 import Foundations.Analysis.VolterraComparison
 import Foundations.Analysis.BoundedVolterraOperator
+import Foundations.Analysis.BackwardVolterraOperator
 import Foundations.Analysis.LpTopPositive
 import Foundations.Analysis.WeakDerivativeSections
 import Foundations.Analysis.WeakInverseQuotient

@@ -4117,6 +4117,30 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.finance.log-square-volterra-calibrated-adjoint",
+      "title": "Backward adjoint for a calibrated portfolio of marked squares",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.LogSquareVolterraData.exists_calibratedMarkedPrice_adjoint",
+      "import_module": "DufetelleMath.MathematicalFinance.LogSquareVolterraAdjoint",
+      "keywords": [
+        "backward Volterra adjoint",
+        "marked squared return",
+        "portfolio sensitivity",
+        "analytic calibration"
+      ],
+      "status": "certified",
+      "hypotheses": "The reference leverage lies in the positive invariant band and has a measurable representative. The signed observation kernel is measurable and bounded on the triangle and diagonal.",
+      "conclusion": "The local calibrated marked price is analytic. Its strict derivative is the integral pairing against the backward adjoint with the exact diagonal and two ordered terms of its source.",
+      "proof": "Differentiate multiplication and the ordered price kernels in L-infinity and transpose the derivative by Fubini. Reflect the normalized Volterra operator in time to construct the backward resolvent. Pair the backward solution with the differentiated market equation to remove the leverage derivative.",
+      "limits": "The factor and price kernels are prescribed. The stochastic law is a separate input.",
+      "related": [
+        "dfm.finance.log-square-volterra-analytic-inverse",
+        "dfm.finance.marked-ito-chronological-covariance"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.finite-energy-squared-return-price-interval",
       "title": "Rational squared-return price interval for a finite-energy Itô increment",
       "domain": "finance",

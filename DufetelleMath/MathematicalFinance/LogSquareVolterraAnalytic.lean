@@ -184,7 +184,9 @@ theorem jacobianLp_ae_eq {b : TimeLinf d.T}
   dsimp only [linearKernel]
   ring
 
-private noncomputable def normalizedJacobianKernel (b f : ℝ → ℝ)
+/-- Normalized Volterra kernel after division by the rate factor at
+the receiving time. -/
+noncomputable def normalizedJacobianKernel (b f : ℝ → ℝ)
     (hb : Measurable b) (hf : Measurable f)
     (hBand : ∀ t ∈ Icc 0 d.T, b t ∈ Icc d.bLower d.bUpper)
     (hfLower : ∀ t ∈ Icc 0 d.T, d.mLower ≤ f t) : BoundedVolterraKernel d.T where
@@ -207,6 +209,40 @@ private noncomputable def normalizedJacobianKernel (b f : ℝ → ℝ)
         mul_le_mul (div_le_div₀ d.bUpper_pos.le hbt.2 d.mLower_pos hft) hK.2 hK.1
           (div_nonneg d.bUpper_pos.le d.mLower_pos.le)
       _ = _ := by ring
+
+/-- The actual Jacobian factors into the positive rate multiplier
+and the identity plus a bounded Volterra operator. -/
+theorem jacobianLp_eq_normalized {b : TimeLinf d.T}
+    (hb : ∀ᵐ t ∂d.timeMeasure, d.bLower ≤ b t)
+    {b₀ f : ℝ → ℝ} (hRep : (b : ℝ → ℝ) =ᵐ[d.timeMeasure] b₀)
+    (hb₀ : Measurable b₀) (hf : Measurable f)
+    (hBand : ∀ t ∈ Icc 0 d.T, b₀ t ∈ Icc d.bLower d.bUpper)
+    (hfLower : ∀ t ∈ Icc 0 d.T, d.mLower ≤ f t)
+    (he : EqOn f (d.rateFactor b₀) (Icc 0 d.T)) :
+    d.jacobianLp b hb = mulLpTop d.timeMeasure (d.rateFactorLp b) *
+      (1+(d.normalizedJacobianKernel b₀ f hb₀ hf hBand hfLower).operator d.T_nonneg) := by
+  let K := d.normalizedJacobianKernel b₀ f hb₀ hf hBand hfLower
+  let A := K.operator d.T_nonneg
+  let F := d.rateFactorLp b
+  let D := mulLpTop d.timeMeasure F
+  have hF : (F : ℝ → ℝ) =ᵐ[d.timeMeasure] f := by
+    filter_upwards [d.rateFactorLp_ae_eq hRep, ae_restrict_mem measurableSet_Ioc] with t ht htI
+    exact ht.trans (he ⟨htI.1.le, htI.2⟩).symm
+  apply ContinuousLinearMap.ext
+  intro v
+  apply Lp.ext
+  filter_upwards [d.jacobianLp_ae_eq hb hRep v, hF, ae_restrict_mem measurableSet_Ioc,
+    mulLpTop_ae d.timeMeasure F (v+A v), Lp.coeFn_add v (A v),
+    K.operator_ae_eq_applyFun d.T_nonneg v] with t hj ht htm hD hA hK
+  change d.jacobianLp b hb v t = D (v+A v) t
+  rw [hj, show D (v+A v) t = F t * (v+A v) t from hD, hA, Pi.add_apply, ht,
+    show A v t = K.applyFun v t from hK, K.applyFun_eq_intervalIntegral v htm, linearMarketRate,
+    ← he ⟨htm.1.le,htm.2⟩]
+  change f t * v t + b₀ t * (∫ s in 0..t, d.linearKernel b₀ s t * v s) =
+    f t * (v t + ∫ s in 0..t, ((b₀ t/f t) * d.linearKernel b₀ s t) * v s)
+  simp_rw [mul_assoc (b₀ t/f t), intervalIntegral.integral_const_mul, mul_add, ← mul_assoc (f t)]
+  rw [mul_comm (f t) (b₀ t/f t), div_mul_cancel₀ _ (d.mLower_pos.trans_le
+    (hfLower t ⟨htm.1.le,htm.2⟩)).ne']
 
 /-- On the positive leverage band the strict derivative has a bounded
 inverse on the full horizon. Its norm has the exact exponential
@@ -237,22 +273,8 @@ theorem exists_equiv_jacobianLp {b : TimeLinf d.T}
     exact hfLower t ⟨htI.1.le,htI.2⟩
   let E := mulLpTop d.timeMeasure (positiveInvLpTop d.timeMeasure F d.mLower_pos hF₀)
   obtain ⟨hDE,hED⟩ := mulLpTop_positiveInv_inverse d.timeMeasure F d.mLower_pos hF₀
-  have hFactor : d.jacobianLp b hb = D * (1+A) := by
-    apply ContinuousLinearMap.ext
-    intro v
-    apply Lp.ext
-    filter_upwards [d.jacobianLp_ae_eq hb hRep v, hF, ae_restrict_mem measurableSet_Ioc,
-      mulLpTop_ae d.timeMeasure F (v+A v), Lp.coeFn_add v (A v),
-      K.operator_ae_eq_applyFun d.T_nonneg v] with t hj ht htm hD hA hK
-    change d.jacobianLp b hb v t = D (v+A v) t
-    rw [hj, show D (v+A v) t = F t * (v+A v) t from hD, hA, Pi.add_apply, ht,
-      show A v t = K.applyFun v t from hK, K.applyFun_eq_intervalIntegral v htm, linearMarketRate,
-      ← he ⟨htm.1.le,htm.2⟩]
-    change f t * v t + b₀ t * (∫ s in 0..t, d.linearKernel b₀ s t * v s) =
-      f t * (v t + ∫ s in 0..t, ((b₀ t/f t) * d.linearKernel b₀ s t) * v s)
-    simp_rw [mul_assoc (b₀ t/f t), intervalIntegral.integral_const_mul, mul_add, ← mul_assoc (f t)]
-    rw [mul_comm (f t) (b₀ t/f t), div_mul_cancel₀ _ (d.mLower_pos.trans_le
-      (hfLower t ⟨htm.1.le,htm.2⟩)).ne']
+  have hFactor : d.jacobianLp b hb = D * (1+A) :=
+    d.jacobianLp_eq_normalized hb hRep hb₀ hf hBand hfLower he
   obtain ⟨S,hAS,hSA,hS⟩ := K.exists_resolvent d.T_nonneg
   let J := d.jacobianLp b hb
   let R := S*E
