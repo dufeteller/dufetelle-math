@@ -98,7 +98,8 @@ private theorem intervalIntegrable_linear_direction {b h : ℝ → ℝ} (hb : Me
   rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg hK.1]
   exact mul_le_mul hK.2 (hM s hs') (abs_nonneg _) d.kernelLipschitz_nonneg
 
-private theorem abs_kernel_sub_linear_le
+/-- Pointwise quadratic remainder of the kernel contribution. -/
+theorem abs_kernel_sub_linear_le
     {s t x y M : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) (ht : t ≤ d.T)
     (hx : d.bLower ≤ x) (hy : d.bLower ≤ y) (hM : |y-x| ≤ M) :
     |(d.drift (s,t) * y + d.leverage (s,t) * Real.sqrt y) -

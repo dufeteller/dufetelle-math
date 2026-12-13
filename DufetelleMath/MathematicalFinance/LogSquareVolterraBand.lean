@@ -156,7 +156,8 @@ private theorem abs_sqrt_sub_le {l x y : ℝ} (hl : 0 < l) (hx : l ≤ x) (hy : 
       congr 1
       nlinarith only [Real.sq_sqrt (hl.le.trans hx), Real.sq_sqrt (hl.le.trans hy)]
 
-private theorem kernel_abs_sub_le {s t x y : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) (ht : t ≤ d.T)
+/-- Pointwise Lipschitz bound for the kernel contribution on the positive band. -/
+theorem kernel_abs_sub_le {s t x y : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) (ht : t ≤ d.T)
     (hx : d.bLower ≤ x) (hy : d.bLower ≤ y) :
     |(d.drift (s,t) * x + d.leverage (s,t) * Real.sqrt x) -
       (d.drift (s,t) * y + d.leverage (s,t) * Real.sqrt y)| ≤ d.kernelLipschitz * |x-y| := by

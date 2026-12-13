@@ -4141,6 +4141,30 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.finance.log-square-volterra-marked-price-remainder",
+      "title": "Explicit quadratic market remainder for a calibrated portfolio of marked squares",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.LogSquareVolterraData.abs_markedPriceLp_market_linear_remainder_le",
+      "import_module": "DufetelleMath.MathematicalFinance.LogSquareVolterraPriceBounds",
+      "keywords": [
+        "Volterra market rate",
+        "quadratic remainder",
+        "marked squared return",
+        "positive leverage band"
+      ],
+      "status": "certified",
+      "hypotheses": "Both leverage classes have measurable representatives in the positive invariant band. The signed observation kernel is measurable and bounded on the triangle and diagonal. The reference inverse Jacobian exists with the published exponential bound, as furnished by the analytic inverse theorem.",
+      "conclusion": "In observed maturity-rate coordinates the absolute error of the linearized marked-price increment is bounded by the squared rate shock times the explicit Theorem 22.2 constant.",
+      "proof": "Normalize the exact two-leverage secant and use the factorial resolvent to bound the leverage shock. Control the square-root remainder in the leverage band and integrate the weighted chronological kernels. Apply the portfolio derivative bound to the inverse linearization error.",
+      "limits": "The deterministic factor kernels and the weight are prescribed. The stochastic law is a separate input.",
+      "related": [
+        "dfm.finance.log-square-volterra-analytic-inverse",
+        "dfm.finance.log-square-volterra-calibrated-adjoint"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.log-price-time-conditional-variance",
       "title": "Positive conditional variance projection onto the time and log-price law",
       "domain": "finance",

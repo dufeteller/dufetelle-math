@@ -61,7 +61,8 @@ private theorem diagonalWeight_memLp : MemLp (fun t => W.weight (t,t) * d.m t) �
 private noncomputable def diagonalWeightLp : TimeLinf d.T :=
   (d.diagonalWeight_memLp W).toLp _
 
-private def weightedDriftKernel : BoundedVolterraKernel d.T where
+/-- The observation weight times the drift price kernel. -/
+def weightedDriftKernel : BoundedVolterraKernel d.T where
   kernel := fun z => W.weight z * d.drift z
   measurable_kernel := W.measurable_weight.mul d.measurable_drift
   bound := W.bound * d.driftUpper
@@ -71,7 +72,8 @@ private def weightedDriftKernel : BoundedVolterraKernel d.T where
     rw [abs_mul, abs_of_nonneg hB.1]
     exact mul_le_mul (W.abs_weight_le s t hs.le hst.le ht) hB.2 hB.1 W.bound_nonneg
 
-private def weightedLeverageKernel : BoundedVolterraKernel d.T where
+/-- The observation weight times the crossed price kernel. -/
+def weightedLeverageKernel : BoundedVolterraKernel d.T where
   kernel := fun z => W.weight z * d.leverage z
   measurable_kernel := W.measurable_weight.mul d.measurable_leverage
   bound := W.bound * d.leverageUpper
@@ -81,7 +83,8 @@ private def weightedLeverageKernel : BoundedVolterraKernel d.T where
     rw [abs_mul, abs_of_nonneg hC.1]
     exact mul_le_mul (W.abs_weight_le s t hs.le hst.le ht) hC.2 hC.1 W.bound_nonneg
 
-private noncomputable def markedFactorLp (b : TimeLinf d.T) : TimeLinf d.T :=
+/-- The diagonal and ordered factor of the marked portfolio price. -/
+noncomputable def markedFactorLp (b : TimeLinf d.T) : TimeLinf d.T :=
   d.diagonalWeightLp W + (d.weightedDriftKernel W).operator d.T_nonneg b +
     (d.weightedLeverageKernel W).operator d.T_nonneg (sqrtLpTop d.timeMeasure b)
 
@@ -99,7 +102,8 @@ private theorem weightedAction_congr_ae {f g : ℝ → ℝ} (h : f =ᵐ[d.timeMe
     with s hst
   rw [hst]
 
-private theorem markedFactorLp_ae_eq {b : TimeLinf d.T} {b₀ : ℝ → ℝ}
+/-- The marked factor in its ordinary interval-integral representation. -/
+theorem markedFactorLp_ae_eq {b : TimeLinf d.T} {b₀ : ℝ → ℝ}
     (hb : (b : ℝ → ℝ) =ᵐ[d.timeMeasure] b₀) :
     (d.markedFactorLp W b : ℝ → ℝ) =ᵐ[d.timeMeasure] fun t =>
       W.weight (t,t) * d.m t + (∫ s in 0..t, W.weight (s,t) *
@@ -273,7 +277,8 @@ theorem hasStrictFDerivAt_markedPriceLp (b : TimeLinf d.T)
     rw [hm, add_comm]
   exact (d.analyticAt_markedPriceLp W b hb).hasStrictFDerivAt.congr_fderiv he.fderiv
 
-private theorem weightedJacobianKernel_ae_eq {b : TimeLinf d.T}
+/-- The weighted ordered derivative in its ordinary interval-integral representation. -/
+theorem weightedJacobianKernel_ae_eq {b : TimeLinf d.T}
     (hb : ∀ᵐ t ∂d.timeMeasure, d.bLower ≤ b t)
     {b₀ : ℝ → ℝ} (hRep : (b : ℝ → ℝ) =ᵐ[d.timeMeasure] b₀) (h : TimeLinf d.T) :
     ((((d.weightedDriftKernel W).operator d.T_nonneg h +
