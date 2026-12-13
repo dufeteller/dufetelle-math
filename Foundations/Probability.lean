@@ -15,6 +15,7 @@ import Foundations.Probability.VectorPathConditionalCoupling
 import Foundations.Probability.WeightedQuadraticPartition
 import Foundations.Probability.ConditionalInverseMoment
 import Foundations.Probability.InverseMomentsStretchedLaplace
+import Foundations.Probability.InverseMomentAveraging
 import Foundations.Probability.ConditionalPinsker
 
 /-!

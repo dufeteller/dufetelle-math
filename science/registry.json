@@ -4259,6 +4259,30 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.finance.expou-averaged-factor-inverse-moments",
+      "title": "Uniform inverse moments of the time-averaged exp-OU factor",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.expOU_interval_average_inverse_moment",
+      "import_module": "DufetelleMath.MathematicalFinance.ExpOUFactorPowerMoments",
+      "keywords": [
+        "exponential Ornstein-Uhlenbeck",
+        "inverse moments",
+        "time average",
+        "Jensen inequality"
+      ],
+      "status": "certified",
+      "hypotheses": "The jointly measurable log-factor has centered Gaussian marginals with a uniform variance bound. The factor is normalized with a positive scale and the time interval has positive length.",
+      "conclusion": "Every inverse power of the time-averaged factor is integrable with the uniform lognormal bound.",
+      "proof": "Compute the exact real-order moments of each normalized lognormal marginal. Apply H\u00f6lder to obtain Jensen's inequality for inverse powers of a positive average. Average over the path law by Fubini.",
+      "limits": "The centered Gaussian marginals are given. The statement applies in both the point-start and stationary regimes.",
+      "related": [
+        "dfm.finance.expou-two-time-price-kernels",
+        "dfm.finance.cir-integrated-variance-inverse-moments"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.cir-integrated-variance-inverse-moments",
       "title": "All inverse moments from the affine Laplace law of integrated CIR variance",
       "domain": "finance",
