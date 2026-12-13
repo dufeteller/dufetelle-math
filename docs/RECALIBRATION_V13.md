@@ -1503,6 +1503,26 @@ L’assemblage des mailles, la projection de Fourier dans le graphe et
 la convergence au taux `N⁻ʲ + k` restent à établir.
 [Queue spectrale](../DufetelleMath/MathematicalFinance/PeriodicFourierTail.lean) · [Interpolation sur une maille](../Foundations/Analysis/TimeCellCentering.lean)
 
+## Obstacles sur les domaines non compacts au §10
+
+Dans le contre-exemple imprimé, les masses proportionnelles à
+`2⁻ⁿ` donnent un premier moment direct divergent, car le terme
+`2⁻ⁿ eⁿ/2` est minoré par `1/2`. Les masses proportionnelles à
+`exp(−n²)` donnent une loi de probabilité avec deux atomes de même
+poids sur chaque fibre. Toute puissance réelle de la variance est
+intégrable. Le produit conditionnel `Jₙ = cosh²(n)` dépasse tout
+majorant sur une fibre de masse positive. La correction des poids
+établit l’obstruction aux bornes déduites des seuls moments.
+[Contre-exemple des moments en fibre](../DufetelleMath/MathematicalFinance/FibreMomentObstruction.lean)
+
+Pour la densité gaussienne du départ ponctuel, de moyenne
+`x₀ − at/2` et de variance `at`, Lean vérifie le score
+`−1/(2a) + (x−x₀)²/(2a²t) − t/8`. Ce score est non borné
+en prix à chaque temps strictement positif. L’intégrale spatiale
+du carré de la dérivée de la racine de la densité vaut `1/(4at)`,
+et cette énergie diverge en temps à l’origine.
+[Score et énergie du départ ponctuel](../DufetelleMath/MathematicalFinance/PointStartGaussianScore.lean)
+
 ## Chemin des sections 53 à 58
 
 | Référence | Dépendances à formaliser ou à raccorder | Difficulté et réemploi |

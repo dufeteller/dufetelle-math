@@ -3153,6 +3153,46 @@
         "dfm.pde.periodic-lsv-intrinsic-short-time-branch"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.fibre-moments-essential-obstruction",
+      "title": "A fibre law with all power moments and no essential bound on the conditional cost",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.gaussianTwoPointFibreMeasure_not_ae_bounded_moment_product",
+      "import_module": "DufetelleMath.MathematicalFinance.FibreMomentObstruction",
+      "keywords": [
+        "conditional moments",
+        "essential bound",
+        "counterexample"
+      ],
+      "status": "certified",
+      "hypotheses": "On fibre n put equal masses on exp(n) and exp(−n). Use outer masses proportional to exp(−n²) for n ≥ 1.",
+      "conclusion": "The product of the direct and inverse fibre moments exceeds every proposed essential bound. Every real power moment is integrable under the same law.",
+      "proof": "Normalize the positive countable masses. Gaussian decay controls each weighted exponential moment. The fibre product is cosh²(n), and every fibre has positive mass.",
+      "limits": "The countable law isolates what moment bounds imply. The printed dyadic masses instead give a divergent first moment.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.pde.gaussian-point-start-energy",
+      "title": "Exact square-root density energy for a Gaussian point start",
+      "domain": "partial-differential-equations",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.integral_sq_deriv_sqrt_pointStartGaussianDensity",
+      "import_module": "DufetelleMath.MathematicalFinance.PointStartGaussianScore",
+      "keywords": [
+        "Gaussian density",
+        "point start",
+        "energy"
+      ],
+      "status": "certified",
+      "hypotheses": "The scalar log-price has positive constant variance a and starts at a point. The observation time t is strictly positive.",
+      "conclusion": "The spatial integral of the squared derivative of the square-root density is 1/(4 a t).",
+      "proof": "Differentiate the square root of the Gaussian density and integrate its centered square using the Gaussian variance identity.",
+      "limits": "The result applies to the scalar Gaussian case. The reciprocal-in-time energy then fails to be integrable at zero.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

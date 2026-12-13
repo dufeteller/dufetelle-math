@@ -662,6 +662,23 @@ after `import LSV.Periodic.Entropy.FourierAdmissibility`. [Lean source](../LSV/P
 
 [Related Lean applications](../AI/Domains/PDE.md)
 
+### Exact square-root density energy for a Gaussian point start
+
+`dfm.pde.gaussian-point-start-energy` · Level A · Certified
+
+**Hypotheses.** The scalar log-price has positive constant variance a and starts at a point. The observation time t is strictly positive.
+
+**Conclusion.** The spatial integral of the squared derivative of the square-root density is 1/(4 a t).
+
+**Formal proof.** Differentiate the square root of the Gaussian density and integrate its centered square using the Gaussian variance identity.
+
+**Scope.** The result applies to the scalar Gaussian case. The reciprocal-in-time energy then fails to be integrable at zero.
+
+Lean declaration `DufetelleMath.MathematicalFinance.integral_sq_deriv_sqrt_pointStartGaussianDensity`
+after `import DufetelleMath.MathematicalFinance.PointStartGaussianScore`. [Lean source](../DufetelleMath/MathematicalFinance/PointStartGaussianScore.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Explicit Appendix A energy rate budget on the closed spatial graph
 
 `dfm.pde.periodic-lsv-appendix-closed-energy-rate` · Level A · Certified
@@ -1564,6 +1581,23 @@ This result was already indexed in release 1.0.0.
 
 
 ## Mathematical finance
+
+### A fibre law with all power moments and no essential bound on the conditional cost
+
+`dfm.finance.fibre-moments-essential-obstruction` · Level A · Certified
+
+**Hypotheses.** On fibre n put equal masses on exp(n) and exp(−n). Use outer masses proportional to exp(−n²) for n ≥ 1.
+
+**Conclusion.** The product of the direct and inverse fibre moments exceeds every proposed essential bound. Every real power moment is integrable under the same law.
+
+**Formal proof.** Normalize the positive countable masses. Gaussian decay controls each weighted exponential moment. The fibre product is cosh²(n), and every fibre has positive mass.
+
+**Scope.** The countable law isolates what moment bounds imply. The printed dyadic masses instead give a divergent first moment.
+
+Lean declaration `DufetelleMath.MathematicalFinance.gaussianTwoPointFibreMeasure_not_ae_bounded_moment_product`
+after `import DufetelleMath.MathematicalFinance.FibreMomentObstruction`. [Lean source](../DufetelleMath/MathematicalFinance/FibreMomentObstruction.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
 
 ### Analytic periodic recalibration with perturbations on the short cylinder
 
