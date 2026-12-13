@@ -3885,6 +3885,29 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.calibration.cir-concentrating-diagonal-pairing",
+      "title": "Inverse-width lower bound for the concentrated physical diagonal pairing",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.eventually_cirConcentration_physicalDiagonal_ge",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRConcentrationCoefficientLimit",
+      "keywords": [
+        "parabolic concentration",
+        "physical diagonal flux",
+        "coefficient freezing",
+        "Dirichlet energy"
+      ],
+      "status": "certified",
+      "hypotheses": "The price density and market variance are continuous and strictly positive at the centre, the compact profile keeps the perturbed moment positive, and the centre test has positive Dirichlet energy.",
+      "conclusion": "For all sufficiently small widths the rescaled physical diagonal pairing has magnitude at least the centre coefficients times half the Dirichlet energy divided by the strip width, uniformly on the time plateau.",
+      "proof": "Use the exact price-coordinate rescaling and uniform convergence on the compact rescaled strip. At constant centre coefficients integrate the second derivative against its own profile by parts.",
+      "limits": "This is the diagonal physical pairing. Identification with the full generator in the transported energy graph is a further step.",
+      "related": [
+        "dfm.calibration.cir-concentrating-product-marginals"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.finite-energy-squared-return-price-interval",
       "title": "Rational squared-return price interval for a finite-energy Itô increment",
       "domain": "finance",
