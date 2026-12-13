@@ -1763,6 +1763,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearMass`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Measurable payoff fragments with several thresholds in a quote cell
+
+`dfm.finance.butterfly-multiple-breakpoint-fragments` · Level A · Certified
+
+**Hypotheses.** Use a finite portfolio of puts and digital jumps, an affine baseline hedge and a price in a half-open grid cell.
+
+**Conclusion.** A finite measurable selector computes the nearest fragment endpoints. The residual is the affine interpolation of the actual lower reward and the left upper reward.
+
+**Formal proof.** Select the closest thresholds on either side, prove their values have the prescribed limits, and use mass and first-moment preservation of the barycentric weights.
+
+**Scope.** The result constructs fragments in an individual quote cell. A full grid program includes row charges and physical columns.
+
+Lean declaration `DufetelleMath.MathematicalFinance.ButterflyColumns.CellBreakpoint.sum_payoff_sub_affine_on_selected_fragment`
+after `import DufetelleMath.MathematicalFinance.ButterflyMultipleBreakpoints`. [Lean source](../DufetelleMath/MathematicalFinance/ButterflyMultipleBreakpoints.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Pathwise uniqueness for planar equations with a fixed conditional moment
 
 `dfm.calibration.fixed-moment-pathwise-uniqueness` · Level A · Certified

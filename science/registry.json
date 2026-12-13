@@ -2797,6 +2797,27 @@
         "dfm.analysis.terminal-adjoint-operator-perturbation"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.butterfly-multiple-breakpoint-fragments",
+      "title": "Measurable payoff fragments with several thresholds in a quote cell",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.ButterflyColumns.CellBreakpoint.sum_payoff_sub_affine_on_selected_fragment",
+      "import_module": "DufetelleMath.MathematicalFinance.ButterflyMultipleBreakpoints",
+      "keywords": [
+        "butterfly budget",
+        "digital",
+        "put",
+        "affine fragment"
+      ],
+      "status": "certified",
+      "hypotheses": "Use a finite portfolio of puts and digital jumps, an affine baseline hedge and a price in a half-open grid cell.",
+      "conclusion": "A finite measurable selector computes the nearest fragment endpoints. The residual is the affine interpolation of the actual lower reward and the left upper reward.",
+      "proof": "Select the closest thresholds on either side, prove their values have the prescribed limits, and use mass and first-moment preservation of the barycentric weights.",
+      "limits": "The result constructs fragments in an individual quote cell. A full grid program includes row charges and physical columns.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

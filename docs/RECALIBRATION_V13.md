@@ -26,7 +26,7 @@ Les archives `Sources_et_calculs_V12.zip` et `Sources_et_calculs_V13.zip`
 ont servi aux vérifications locales précédentes. Elles sont absentes
 du dépôt, des actifs des versions GitHub et des fichiers fournis à
 l’environnement Codex Cloud. La V12 contient notamment
-`resultats_rfq.json` et `repli_rfq.json`. La V13 contient
+`cotations_rfq.json`, `resultats_rfq.json` et `repli_rfq.json`. La V13 contient
 `experiences_v13.json`, `marches_v13.json`, `arbre_v13.json`,
 `acquisition_v13.json`, `couvertures_v13.json` et `ruban_v13.json`.
 Les fractions des témoins, leur marché et la portée des certificats
@@ -382,7 +382,12 @@ avec un regret d’au plus `1/10000000` en unités terminales. Les
 Le [script de rejeu](../scripts/import_v12_rfq_ranking.py) régénère
 les [dossiers Lean](../Examples/ArchivedRFQRanking/Row00.lean)
 à partir des archives à empreintes fixées. L’audit de 10 554
-déclarations retrouve les trois axiomes standards.
+déclarations retrouve les trois axiomes standards. Le rejeu Linux de
+`Row00` confirme 24 certificats de regret, pour quatre paiements, deux
+protocoles de largeur et trois budgets. Pour régénérer ce dossier,
+le script lit `rows` dans `cotations_rfq.json` et `runs` dans
+`resultats_rfq.json`.
+[Premier dossier RFQ](../Examples/ArchivedRFQRanking/Row00.lean)
 
 ## Vérification des réponses RFQ V12
 
@@ -1385,7 +1390,7 @@ l’identification de cette observation par la propriété de Markov restent
 | 53.2, fermeture | Égalité entre le maximum fermé et le supremum physique, optimum rationnel et approximation par des couples physiques rationnels certifiés. | Élevée. Retour d'un problème fermé aux modèles physiques. |
 | (14) et (15), couverture | Bornes avant et après réponse, coût optimal signé et marque affine établis. La formulation équivalente par oscillation du paiement résiduel est établie. Les portefeuilles historiques sont suivis séparément. | Couvertures et prix rapides sur le domaine continu. |
 | 53.3, réemploi des témoins | Mélanges de lois physiques, facteur rationnel, certificat de regret et 288 sélections historiques V12 vérifiés. | Élimination d'ensembles concurrents de cotations. |
-| 54.1–2, masses des butterflies | Les deux directions à prix exacts et l’existence du certificat rationnel sont établies. La génération des fragments, la formule du supremum atomique et le contre-exemple à sommet commun sont certifiés pour les seuils isolés du corollaire. Restent les autres familles de contrats à fragments multiples. | Valorisation robuste à prix exacts. |
+| 54.1–2, masses des butterflies | Les deux directions à prix exacts et l’existence du certificat rationnel sont établies. La génération des fragments, la formule du supremum atomique et le contre-exemple à sommet commun sont certifiés pour les seuils isolés du corollaire. Le sélecteur mesurable construit les fragments pour plusieurs puts et digitales dans une cellule. Le raccord de ces fragments aux colonnes du programme reste à établir. | Valorisation robuste à prix exacts. |
 | 55, résultats V12 | Les 288 classements sont certifiés avec l’énumération de tous les concurrents. Les 288 intervalles après réponse et leurs deux extrema sont également vérifiés. | Élevée. Validation du vérificateur sur les cas originaux. |
 | 56.1, compression | Théorème formalisé. La compression est raccordée aux bandes de marché et de signaux du programme extérieur. Les deux contrats historiques sont instanciés. Les autres familles de contrats restent à raccorder. | Réduction exacte du domaine continu lorsque les paiements ont la forme du théorème. |
 | 56.2, réduction des faces | Fermeture réelle et approche par des témoins rationnels physiques établies. Les quatre certificats de face et les deux objectifs du jeu versionné ont été rejoués sous Linux. `faces_v13.json` est nécessaire pour la comparaison à l’archive originale. | Contraintes exactes aux frontières et distinction entre maximum et supremum. |
@@ -1394,6 +1399,18 @@ l’identification de cette observation par la propriété de Markov restent
 | §57–58, diamètres par sélection de jambes | Les 48 sélections et les 24 cas à largeurs variables sont certifiés sur le marché avec bandes de puts. Les 12 cas avec courbes marginales communes et les six contrôles séparables sont également certifiés. | Comparaison des gains de cotation entre sélections. |
 | 57.2, enveloppes | Producteur de subdivisions certifié et six enveloppes SPX validées à 0,25 point de base de largeur. La marque de chaque coupon rationnel est calculable. La [borne lipschitzienne](../Examples/ArchivedSPXRibbons/Lipschitz.lean) en coupon vaut le facteur d’actualisation du dernier fixing. | Encadrement paramétrique uniforme. |
 | 58, expériences V13 | Témoins historiques et des variantes, 216 duaux, réponses communes, 204 couvertures et six enveloppes vérifiés. Les autres expériences sont suivies dans l’inventaire. | Élevée. Validation empirique de la portée annoncée. |
+
+
+Dans une cellule de cotation, les seuils d’un portefeuille fini de puts
+et de digitales déterminent un nombre fini de fragments. Le sélecteur
+mesurable prend le plus grand seuil inférieur ou égal au prix et le plus
+petit seuil strictement supérieur, avec les bornes de la cellule.
+L’interpolation utilise le paiement effectif au bord inférieur et la
+limite à gauche au bord supérieur. Cette formule vaut aussi pour le
+résidu après soustraction d’une couverture affine. Le raccord au
+programme complet requiert les charges et les colonnes sur toute la
+partition de marché.
+[Fragments à plusieurs seuils](../DufetelleMath/MathematicalFinance/ButterflyMultipleBreakpoints.lean)
 
 Le théorème 56.1 couvre les masses et les nœuds réels. La cellule
 terminale peut être non bornée et un atome placé exactement sur une
