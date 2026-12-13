@@ -3793,6 +3793,29 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.calibration.compensated-price-transport-pivot",
+      "title": "Conservation of the integral of the compensated price pivot",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.compensatedPriceTransport_integral_eq",
+      "import_module": "DufetelleMath.MathematicalFinance.CompensatedPriceTransport",
+      "keywords": [
+        "price characteristics",
+        "Jacobian",
+        "transported pivot",
+        "change of variables"
+      ],
+      "status": "certified",
+      "hypotheses": "The price characteristic is monotone and onto, and its derivative satisfies pointwise conservation of density times Jacobian.",
+      "conclusion": "The two weighted integrals agree for every test function. Integrability is equivalent in both coordinates.",
+      "proof": "Apply the one-dimensional Bochner change-of-variables theorem on the whole real line and replace the transported density times Jacobian by the initial density.",
+      "limits": "The characteristic and its differentiability are inputs. Separate lemmas verify conservation and its Jacobian bounds from the characteristic equations.",
+      "related": [
+        "dfm.calibration.compensated-product-tangent-energy"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.finite-energy-squared-return-price-interval",
       "title": "Rational squared-return price interval for a finite-energy Itô increment",
       "domain": "finance",
