@@ -3679,6 +3679,28 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.finance.put-spline-replication",
+      "title": "Replication of finite put splines on the whole price line",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.exists_put_spline_replication",
+      "import_module": "DufetelleMath.MathematicalFinance.PutSplineReplication",
+      "keywords": [
+        "static replication",
+        "quoted vanilla puts",
+        "piecewise affine spline"
+      ],
+      "status": "certified",
+      "hypotheses": "A real payoff is affine on every closed interval whose open interior has no knot from a given finite set.",
+      "conclusion": "One portfolio of cash, underlying and puts struck at those knots replicates the payoff on the whole real line.",
+      "proof": "Subtract the put position matching the slope jump at one knot. The remaining payoff is affine across that knot. Induct over the finite set.",
+      "limits": "The payoff uses affine tails and agrees with each affine segment at its endpoints.",
+      "related": [
+        "dfm.finance.fragmented-butterfly-grid-extrema"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.fragmented-butterfly-grid-extrema",
       "title": "Butterfly price extrema with several knots per cell and shared vertices",
       "domain": "finance",
