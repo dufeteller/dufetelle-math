@@ -56,6 +56,23 @@ after `import Foundations.Analysis.PreconditionedSourceBranch`. [Lean source](..
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analytic propagation with a finite sequence of marks
+
+`dfm.analysis.analytic-marked-linear-propagation` · Level A · Certified
+
+**Hypotheses.** Use a finite sequence of analytic families of bounded trace operators, fixed bounded marking operators, and an analytic initial state.
+
+**Conclusion.** The final bounded linear observation of the successively propagated and marked state is analytic.
+
+**Formal proof.** Correcting an initial lift by the zero-trace inverse constructs an analytic trace propagator at invertible parameters. Compose the propagation and marking maps by induction over the list of dates.
+
+**Scope.** The result applies to finitely many dates. The connection to a stochastic path expectation uses the particular model and its Markov property.
+
+Lean declaration `DufetelleMath.Analysis.analyticOnNhd_markedLinearPropagation`
+after `import Foundations.Analysis.AnalyticMarkedPropagation`. [Lean source](../Foundations/Analysis/AnalyticMarkedPropagation.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic residual branch with its first derivative bound
 
 `dfm.analysis.preconditioned-analytic-branch-first-bound` · Level A · Certified

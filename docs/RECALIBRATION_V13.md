@@ -1336,6 +1336,17 @@ régularité de l’adjoint et la densité de risque de l’équation (7) resten
 à établir.
 [Différentiel par transposition](../Foundations/Analysis/AnalyticTerminalPayoff.lean) · [Restes de prix périodiques](../DufetelleMath/MathematicalFinance/PeriodicAnalyticTerminalPayoff.lean)
 
+
+Pour le corollaire 6.2, le relèvement d’une donnée initiale suivi de la
+correction à trace nulle résout l’équation homogène et conserve la
+trace prescrite. L’opérateur qui relie les traces est analytique au
+voisinage d’un opérateur à trace nulle inversible. Une suite finie de
+propagations et de multiplications bornées donne une observation finale
+analytique. Le raccord des opérateurs gelés du modèle périodique et
+l’identification de cette observation par la propriété de Markov restent
+à établir.
+[Propagation linéaire et marquage](../Foundations/Analysis/AnalyticMarkedPropagation.lean)
+
 ## Chemin des sections 53 à 58
 
 | Référence | Dépendances à formaliser ou à raccorder | Difficulté et réemploi |

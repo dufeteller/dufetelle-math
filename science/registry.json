@@ -2660,7 +2660,29 @@
           "dfm.pde.periodic-lsv-branch-from-physical-endpoint"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
-      }
+      },
+    {
+      "id": "dfm.analysis.analytic-marked-linear-propagation",
+      "title": "Analytic propagation with a finite sequence of marks",
+      "domain": "analysis",
+      "tier": "A",
+      "name": "DufetelleMath.Analysis.analyticOnNhd_markedLinearPropagation",
+      "import_module": "Foundations.Analysis.AnalyticMarkedPropagation",
+      "keywords": [
+        "analytic parameter dependence",
+        "linear propagator",
+        "discrete monitoring"
+      ],
+      "status": "certified",
+      "hypotheses": "Use a finite sequence of analytic families of bounded trace operators, fixed bounded marking operators, and an analytic initial state.",
+      "conclusion": "The final bounded linear observation of the successively propagated and marked state is analytic.",
+      "proof": "Correcting an initial lift by the zero-trace inverse constructs an analytic trace propagator at invertible parameters. Compose the propagation and marking maps by induction over the list of dates.",
+      "limits": "The result applies to finitely many dates. The connection to a stochastic path expectation uses the particular model and its Markov property.",
+      "related": [
+        "dfm.analysis.analytic-terminal-payoff-adjoint-derivative"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    }
   ],
   "open_questions": [
     {
