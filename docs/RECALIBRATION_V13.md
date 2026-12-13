@@ -1568,8 +1568,10 @@ La transformée de Laplace conditionnelle donne
 est dépassée sur un ouvert de masse gaussienne positive. La quantité
 de Fisher de la densité est finie dans chaque direction, par la borne
 quadratique des scores de ses deux composantes et les seconds moments
-des marginales. Les semi-normes de Schwartz restent à formaliser.
-[Mélange gaussien et mesure conditionnelle](../DufetelleMath/MathematicalFinance/GaussianOUTrace.lean)
+des marginales. La densité jointe est un élément de l’espace de
+Schwartz. Les dérivées des exponentielles sont dominées par un
+polynôme fois une gaussienne qui décroît dans toutes les directions.
+[Mélange gaussien et mesure conditionnelle](../DufetelleMath/MathematicalFinance/GaussianOUTrace.lean) · [Densité de Schwartz](../DufetelleMath/MathematicalFinance/GaussianOUTraceSchwartz.lean)
 
 ## Chemin des sections 53 à 58
 

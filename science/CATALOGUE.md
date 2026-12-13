@@ -226,6 +226,23 @@ after `import Foundations.Analysis.ProjectiveComplexification`. [Lean source](..
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Schwartz exponential of a temperate exponent with quadratic decay
+
+`dfm.analysis.schwartz-negative-quadratic-exponential` · Level A · Certified
+
+**Hypotheses.** The real exponent is smooth with temperate growth, and a negative multiple of the square of the norm bounds it from above.
+
+**Conclusion.** Its exponential defines a Schwartz function, with all weighted derivative seminorms finite.
+
+**Formal proof.** For each derivative order, use the composition bound with the common temperate growth budget. Bound the polynomially weighted Gaussian by a single term of the exponential series.
+
+**Scope.** The construction uses a strictly positive quadratic decay coefficient.
+
+Lean declaration `DufetelleMath.Analysis.schwartzExpOfQuadraticUpperBound`
+after `import Foundations.Analysis.SchwartzQuadraticExponential`. [Lean source](../Foundations/Analysis/SchwartzQuadraticExponential.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Second derivative bound for a preconditioned analytic residual branch
 
 `dfm.analysis.preconditioned-analytic-branch-second-bound` · Level A · Certified

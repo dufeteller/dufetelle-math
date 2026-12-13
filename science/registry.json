@@ -3253,6 +3253,26 @@
       "limits": "This is a statement about an initial trace. The construction does not assert that a point-start diffusion attains it at a later time.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.schwartz-negative-quadratic-exponential",
+      "title": "Schwartz exponential of a temperate exponent with quadratic decay",
+      "domain": "analysis",
+      "tier": "A",
+      "name": "DufetelleMath.Analysis.schwartzExpOfQuadraticUpperBound",
+      "import_module": "Foundations.Analysis.SchwartzQuadraticExponential",
+      "keywords": [
+        "Schwartz function",
+        "Gaussian decay",
+        "temperate growth"
+      ],
+      "status": "certified",
+      "hypotheses": "The real exponent is smooth with temperate growth, and a negative multiple of the square of the norm bounds it from above.",
+      "conclusion": "Its exponential defines a Schwartz function, with all weighted derivative seminorms finite.",
+      "proof": "For each derivative order, use the composition bound with the common temperate growth budget. Bound the polynomially weighted Gaussian by a single term of the exponential series.",
+      "limits": "The construction uses a strictly positive quadratic decay coefficient.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
