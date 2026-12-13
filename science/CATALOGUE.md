@@ -1933,6 +1933,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicPhysicalAdmissibility`. 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Physical admissibility of the analytic periodic short-time solution
+
+`dfm.pde.periodic-lsv-admissible-short-time-branch` · Level A · Certified
+
+**Hypotheses.** Use the smooth strictly positive unit-periodic physical fields, a positive horizon, and a uniform strict correlation bound.
+
+**Conclusion.** The short analytic branch has strictly positive density, local and factor variances, and factor volatility, and correlation magnitude below one throughout the closed data ball.
+
+**Formal proof.** The auxiliary radius lies below a compact reference half-margin. Exact restriction of all six coordinates transfers the evaluation inequalities to the short time algebra.
+
+**Scope.** The result constructs a physically admissible solution in the periodic Sobolev graph. Path-law identification is separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_admissible_analytic_periodicShortTimeRecalibration_fromInitial`
+after `import DufetelleMath.MathematicalFinance.PeriodicShortTimeBranch`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicShortTimeBranch.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Physical realization of feasible butterfly columns
 
 `dfm.finance.butterfly-realization` · Level A · Certified

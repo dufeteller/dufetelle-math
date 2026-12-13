@@ -3131,6 +3131,28 @@
         "dfm.numerics.scalar-payoff-duhamel-remainder"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.pde.periodic-lsv-admissible-short-time-branch",
+      "title": "Physical admissibility of the analytic periodic short-time solution",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.exists_admissible_analytic_periodicShortTimeRecalibration_fromInitial",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicShortTimeBranch",
+      "keywords": [
+        "periodic LSV",
+        "short-time branch",
+        "physical margins"
+      ],
+      "status": "certified",
+      "hypotheses": "Use the smooth strictly positive unit-periodic physical fields, a positive horizon, and a uniform strict correlation bound.",
+      "conclusion": "The short analytic branch has strictly positive density, local and factor variances, and factor volatility, and correlation magnitude below one throughout the closed data ball.",
+      "proof": "The auxiliary radius lies below a compact reference half-margin. Exact restriction of all six coordinates transfers the evaluation inequalities to the short time algebra.",
+      "limits": "The result constructs a physically admissible solution in the periodic Sobolev graph. Path-law identification is separate.",
+      "related": [
+        "dfm.pde.periodic-lsv-intrinsic-short-time-branch"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

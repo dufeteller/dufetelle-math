@@ -1362,6 +1362,12 @@ Le rayon des données courtes est celui du problème auxiliaire divisé
 par le facteur du prolongement.
 [Reconstruction de la source restreinte](../DufetelleMath/MathematicalFinance/PeriodicNativeSourceRestriction.lean) · [Branche sur les données courtes](../DufetelleMath/MathematicalFinance/PeriodicShortTimeBranch.lean)
 
+La demi-marge de la référence se transmet au cylindre court.
+Sur toute la boule de données courtes, la densité, la variance locale,
+la variance du facteur et sa volatilité sont strictement positives.
+La corrélation reste de module strictement inférieur à un.
+[Demi-marge sur le cylindre court](../DufetelleMath/MathematicalFinance/PeriodicShortTimeAdmissibility.lean)
+
 ## Transposition du payoff terminal au §6
 
 La variation directe à densité fixée vérifie `k = δv/v − P(p δv)/A`.
