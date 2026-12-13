@@ -90,6 +90,23 @@ after `import Foundations.Analysis.TaylorSegmentRemainder`. [Lean source](../Fou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Explicit contraction radii for a centered residual with additive forcing
+
+`dfm.analysis.centered-residual-forced-radii` · Level A · Certified
+
+**Hypotheses.** Assume the first two source derivative bounds in the combined norm and a bound B for the reference state inverse. The source perturbation obeys the quarter-radius budget and the data norm obeys the reduced radius.
+
+**Conclusion.** The centered nonlinear residual reaches the prescribed forcing at a unique state in the original closed state ball, with the same a posteriori estimate for the forced residual.
+
+**Formal proof.** Subtract the forcing from the residual and bound its preconditioned displacement at zero by the sum of the data and forcing budgets. The forcing leaves the state derivative of the iteration unchanged.
+
+**Scope.** This theorem concerns the forced residual on the auxiliary interval.
+
+Lean declaration `DufetelleMath.Analysis.exists_zero_of_centeredSourceResidual_forced_radii`
+after `import Foundations.Analysis.PreconditionedSourceBranch`. [Lean source](../Foundations/Analysis/PreconditionedSourceBranch.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Projective complexification preserves the norm of bounded linear maps
 
 `dfm.analysis.projective-complexification-operator-norm` · Level A · Certified
@@ -121,6 +138,23 @@ after `import Foundations.Analysis.ProjectiveComplexification`. [Lean source](..
 
 Lean declaration `DufetelleMath.Analysis.norm_iteratedFDeriv_two_preconditioned_branch_le`
 after `import Foundations.Analysis.PreconditionedResidualRadii`. [Lean source](../Foundations/Analysis/PreconditionedResidualRadii.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Short initial cutoff of a continuous Bochner source
+
+`dfm.analysis.continuous-source-initial-bochner-cutoff` · Level A · Certified
+
+**Hypotheses.** Take a continuous source on a compact interval of positive length and a strictly positive Bochner norm budget.
+
+**Conclusion.** There is a positive shorter length such that the source cut to the initial interval meets the prescribed L² budget.
+
+**Formal proof.** Bound the L² norm of the cutoff by the supremum of the source times the square root of the interval length. Choose a positive length using this estimate.
+
+**Scope.** The bounded source is represented almost everywhere in the Bochner space of the auxiliary interval.
+
+Lean declaration `DufetelleMath.Analysis.exists_L2_initialIntervalSource_of_budget`
+after `import Foundations.Analysis.ShortTimeSource`. [Lean source](../Foundations/Analysis/ShortTimeSource.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

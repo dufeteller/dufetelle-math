@@ -94,26 +94,24 @@ private theorem norm_centeredSourceResidualStateDerivative_sub_le
     _ ≤ H₂ * (‖x‖+‖e‖) := by
       simpa only [z, WithLp.prod_norm_eq_of_L1, WithLp.toLp_fst, WithLp.toLp_snd, Prod.fst, Prod.snd] using hlip
 
-/-- The radii of equation (4) apply when the first two source derivatives have
-the stated bounds in the combined state and data sum norm. -/
-theorem exists_zero_of_centeredSourceResidual_radii
+omit [CompleteSpace X] in
+private theorem centeredSourceResidual_contraction_data
     (rate : X →L[ℝ] Y) (N : SumDomain X D → Y)
-    {R B H₁ H₂ : ℝ} (hR : 0 < R) (hB : 0 < B) (hH₁ : 0 < H₁) (hH₂ : 0 < H₂)
+    {R B H₁ H₂ : ℝ} (hR : 0 < R)
     (hN : AnalyticOnNhd ℝ N (ball 0 R))
     (h₁ : ∀ z, ‖z‖ ≤ R/2 → ‖fderiv ℝ N z‖ ≤ H₁)
     (h₂ : ∀ z, ‖z‖ ≤ R/2 → ‖iteratedFDeriv ℝ 2 N z‖ ≤ H₂)
     (hJ : (centeredSourceResidualStateDerivative rate N 0 0).IsInvertible)
     (hJnorm : ‖(centeredSourceResidualStateDerivative rate N 0 0).inverse‖ ≤ B) :
-    let r := min (R/4) ((4*B*H₂)⁻¹)
-    let d := min r (r/(2*B*H₁))
-    ∀ e : D, ‖e‖ ≤ d → ∃ x ∈ closedBall (0 : X) r,
-      centeredSourceResidual rate N x e = 0 ∧
-      (∀ y ∈ closedBall (0 : X) r, centeredSourceResidual rate N y e = 0 → y = x) ∧
-      ∀ y ∈ closedBall (0 : X) r, ‖y-x‖ ≤
-        2 * ‖(centeredSourceResidualStateDerivative rate N 0 0).inverse (centeredSourceResidual rate N y e)‖ := by
-  intro r d
-  let G := centeredSourceResidual rate N
-  let A := centeredSourceResidualStateDerivative rate N
+    let G := centeredSourceResidual rate N
+    let A := centeredSourceResidualStateDerivative rate N
+    ∃ L : Y ≃L[ℝ] X,
+      (A 0 0).inverse = L.toContinuousLinearMap ∧ ‖L.toContinuousLinearMap‖ ≤ B ∧
+      L.toContinuousLinearMap.comp (A 0 0) = ContinuousLinearMap.id ℝ X ∧
+      (∀ x e, ‖x‖+‖e‖ ≤ R/2 → HasFDerivAt (fun y => G y e) (A x e) x) ∧
+      (∀ x e, ‖x‖+‖e‖ ≤ R/2 → ‖A x e - A 0 0‖ ≤ H₂*(‖x‖+‖e‖)) ∧
+      (∀ e, ‖e‖ ≤ R/2 → ‖G 0 e‖ ≤ H₁*‖e‖) := by
+  intro G A
   let I : X →L[ℝ] SumDomain X D := sumStateInclusion
   let S := closedBall (0 : SumDomain X D) (R/2)
   have hc : Convex ℝ S := convex_closedBall 0 _
@@ -154,8 +152,54 @@ theorem exists_zero_of_centeredSourceResidual_radii
   have hl : L.toContinuousLinearMap.comp (A 0 0) = ContinuousLinearMap.id ℝ X := by
     rw [← hJa]
     exact ContinuousLinearMap.ext J.symm_apply_apply
-  rw [show (centeredSourceResidualStateDerivative rate N 0 0).inverse = L.toContinuousLinearMap from hInv]
-  exact exists_zero_of_preconditioned_radii G A L hR hB hH₁ hH₂ hL hl hD hcurv hres
+  exact ⟨L,hInv,hL,hl,hD,hcurv,hres⟩
+
+/-- The radii of equation (4) apply when the first two source derivatives have
+the stated bounds in the combined state and data sum norm. -/
+theorem exists_zero_of_centeredSourceResidual_radii
+    (rate : X →L[ℝ] Y) (N : SumDomain X D → Y)
+    {R B H₁ H₂ : ℝ} (hR : 0 < R) (hB : 0 < B) (hH₁ : 0 < H₁) (hH₂ : 0 < H₂)
+    (hN : AnalyticOnNhd ℝ N (ball 0 R))
+    (h₁ : ∀ z, ‖z‖ ≤ R/2 → ‖fderiv ℝ N z‖ ≤ H₁)
+    (h₂ : ∀ z, ‖z‖ ≤ R/2 → ‖iteratedFDeriv ℝ 2 N z‖ ≤ H₂)
+    (hJ : (centeredSourceResidualStateDerivative rate N 0 0).IsInvertible)
+    (hJnorm : ‖(centeredSourceResidualStateDerivative rate N 0 0).inverse‖ ≤ B) :
+    let r := min (R/4) ((4*B*H₂)⁻¹)
+    let d := min r (r/(2*B*H₁))
+    ∀ e : D, ‖e‖ ≤ d → ∃ x ∈ closedBall (0 : X) r,
+      centeredSourceResidual rate N x e = 0 ∧
+      (∀ y ∈ closedBall (0 : X) r, centeredSourceResidual rate N y e = 0 → y = x) ∧
+      ∀ y ∈ closedBall (0 : X) r, ‖y-x‖ ≤
+        2 * ‖(centeredSourceResidualStateDerivative rate N 0 0).inverse (centeredSourceResidual rate N y e)‖ := by
+  obtain ⟨L,hInv,hL,hl,hD,hcurv,hres⟩ :=
+    centeredSourceResidual_contraction_data rate N hR hN h₁ h₂ hJ hJnorm
+  rw [hInv]
+  exact exists_zero_of_preconditioned_radii (centeredSourceResidual rate N)
+    (centeredSourceResidualStateDerivative rate N) L hR hB hH₁ hH₂ hL hl hD hcurv hres
+
+/-- A fixed source perturbation can use half of the displacement budget
+for the centered nonlinear source, with the same state radius. -/
+theorem exists_zero_of_centeredSourceResidual_forced_radii
+    (rate : X →L[ℝ] Y) (N : SumDomain X D → Y)
+    {R B H₁ H₂ : ℝ} (hR : 0 < R) (hB : 0 < B) (hH₁ : 0 < H₁) (hH₂ : 0 < H₂)
+    (hN : AnalyticOnNhd ℝ N (ball 0 R))
+    (h₁ : ∀ z, ‖z‖ ≤ R/2 → ‖fderiv ℝ N z‖ ≤ H₁)
+    (h₂ : ∀ z, ‖z‖ ≤ R/2 → ‖iteratedFDeriv ℝ 2 N z‖ ≤ H₂)
+    (hJ : (centeredSourceResidualStateDerivative rate N 0 0).IsInvertible)
+    (hJnorm : ‖(centeredSourceResidualStateDerivative rate N 0 0).inverse‖ ≤ B) :
+    let r := min (R/4) ((4*B*H₂)⁻¹)
+    let d := min r (r/(4*B*H₁))
+    ∀ (e : D) (f : Y), ‖e‖ ≤ d → B * ‖f‖ ≤ r/4 → ∃ x ∈ closedBall (0 : X) r,
+      centeredSourceResidual rate N x e = f ∧
+      (∀ y ∈ closedBall (0 : X) r, centeredSourceResidual rate N y e = f → y = x) ∧
+      ∀ y ∈ closedBall (0 : X) r, ‖y-x‖ ≤
+        2 * ‖(centeredSourceResidualStateDerivative rate N 0 0).inverse
+          (centeredSourceResidual rate N y e - f)‖ := by
+  obtain ⟨L,hInv,hL,hl,hD,hcurv,hres⟩ :=
+    centeredSourceResidual_contraction_data rate N hR hN h₁ h₂ hJ hJnorm
+  rw [hInv]
+  exact exists_zero_of_preconditioned_forced_radii (centeredSourceResidual rate N)
+    (centeredSourceResidualStateDerivative rate N) L hR hB hH₁ hH₂ hL hl hD hcurv hres
 
 
 /-- Exchange the two parameter coordinates and equip the resulting product with its sum norm. -/

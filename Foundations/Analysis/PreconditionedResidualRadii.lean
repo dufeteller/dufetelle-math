@@ -34,6 +34,65 @@ theorem preconditioned_radii_bounds {R B H₁ H₂ : ℝ} (hR : 0 < R)
   have hdr := mul_le_mul_of_nonneg_left dr (show 0 ≤ B * H₂ by positivity)
   exact ⟨rpos, dpos, by linarith, by linarith only [hr₂, hdr], by linarith only [hd₁]⟩
 
+/-- At the state radius, a half-radius bound on the displacement at the origin
+suffices for the contraction. It can include an additive source perturbation. -/
+theorem exists_zero_of_preconditioned_radius_of_displacement
+    {E F D : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup D]
+    (G : E → D → F) (G' : E → D → E →L[ℝ] F) (L : F ≃L[ℝ] E)
+    {R B H₂ : ℝ} (hR : 0 < R) (hB : 0 < B) (hH₂ : 0 < H₂)
+    (hL : ‖L.toContinuousLinearMap‖ ≤ B)
+    (hJ : L.toContinuousLinearMap.comp (G' 0 0) = ContinuousLinearMap.id ℝ E)
+    (hD : ∀ x e, ‖x‖ + ‖e‖ ≤ R / 2 → HasFDerivAt (fun y => G y e) (G' x e) x)
+    (hcurv : ∀ x e, ‖x‖ + ‖e‖ ≤ R / 2 →
+      ‖G' x e - G' 0 0‖ ≤ H₂ * (‖x‖ + ‖e‖)) :
+    let r := min (R / 4) ((4 * B * H₂)⁻¹)
+    ∀ e : D, ‖e‖ ≤ r → ‖L (G 0 e)‖ ≤ r / 2 → ∃ x ∈ closedBall (0 : E) r, G x e = 0 ∧
+      (∀ y ∈ closedBall (0 : E) r, G y e = 0 → y = x) ∧
+      ∀ y ∈ closedBall (0 : E) r, ‖y - x‖ ≤ 2 * ‖L (G y e)‖ := by
+  intro r e he hm
+  have hr : 0 < r := lt_min (by positivity) (inv_pos.mpr (by positivity))
+  have hhalf : r+r ≤ R/2 := by
+    have hb : r ≤ R/4 := min_le_left _ _
+    linarith
+  have hsmall : B * H₂ * (r+r) ≤ 1/2 := by
+    have hb : r ≤ (4*B*H₂)⁻¹ := min_le_right _ _
+    have hp : 0 < 4*B*H₂ := by positivity
+    have hi := mul_le_mul_of_nonneg_right hb hp.le
+    rw [inv_mul_cancel₀ hp.ne'] at hi
+    nlinarith only [hi]
+  have parts (x : E) (hx : x ∈ closedBall (0 : E) r) : ‖x‖ + ‖e‖ ≤ r + r := by
+    exact add_le_add (by simpa only [mem_closedBall, dist_zero_right] using hx) he
+  have reduce (x : E) (hx : x ∈ closedBall (0 : E) r) :
+      ‖ContinuousLinearMap.id ℝ E - L.toContinuousLinearMap.comp (G' x e)‖ ≤ (1 / 2 : ℝ) := by
+    rw [← hJ, ← ContinuousLinearMap.comp_sub]
+    calc
+      ‖L.toContinuousLinearMap.comp (G' 0 0 - G' x e)‖ ≤
+          ‖L.toContinuousLinearMap‖ * ‖G' 0 0 - G' x e‖ := ContinuousLinearMap.opNorm_comp_le _ _
+      _ ≤ B * (H₂ * (‖x‖ + ‖e‖)) :=
+        mul_le_mul hL (by rw [norm_sub_rev]; exact hcurv x e ((parts x hx).trans hhalf)) (norm_nonneg _) hB.le
+      _ ≤ 1 / 2 := by
+        calc
+          B * (H₂ * (‖x‖ + ‖e‖)) = B * H₂ * (‖x‖ + ‖e‖) := by ring
+          _ ≤ B * H₂ * (r + r) :=
+            mul_le_mul_of_nonneg_left (parts x hx) (by positivity)
+          _ ≤ 1 / 2 := hsmall
+  have move : ‖L (G 0 e)‖ ≤ (1 - ((1 / 2 : ℝ≥0) : ℝ)) * r := by
+    convert hm using 1
+    push_cast
+    ring
+  obtain ⟨x,hx,hx0,herr⟩ := exists_zero_of_preconditioned_residual
+    (fun x => G x e) (fun x => G' x e) L 0 hr.le (q := (1 / 2 : ℝ≥0)) (by norm_num)
+    (fun x hx => (hD x e ((parts x hx).trans hhalf)).hasFDerivWithinAt)
+    (fun x hx => by exact_mod_cast reduce x hx) move
+  have error (y : E) (hy : y ∈ closedBall (0 : E) r) :
+      ‖y - x‖ ≤ 2 * ‖L (G y e)‖ := by
+    refine (herr y hy).trans_eq ?_
+    push_cast
+    ring
+  refine ⟨x,hx,hx0,fun y hy hzero => sub_eq_zero.mp (norm_eq_zero.mp ?_),error⟩
+  exact le_antisymm (by simpa only [hzero, map_zero, norm_zero, mul_zero] using error y hy) (norm_nonneg _)
+
 /-- The explicit radii produce a unique nearby zero for each allowed datum.
 The conclusion includes the a posteriori bound for every trial state in the
 same ball. The hypotheses bound the original derivative and residual. -/
@@ -54,45 +113,55 @@ theorem exists_zero_of_preconditioned_radii
       (∀ y ∈ closedBall (0 : E) r, G y e = 0 → y = x) ∧
       ∀ y ∈ closedBall (0 : E) r, ‖y - x‖ ≤ 2 * ‖L (G y e)‖ := by
   intro r d e he
-  obtain ⟨hr, _, hhalf, hsmall, hcenter⟩ := preconditioned_radii_bounds hR hB hH₁ hH₂
-  have parts (x : E) (hx : x ∈ closedBall (0 : E) r) : ‖x‖ + ‖e‖ ≤ r + d := by
-    exact add_le_add (by simpa only [mem_closedBall, dist_zero_right] using hx) he
+  obtain ⟨hr, hd, hhalf, _, hcenter⟩ := preconditioned_radii_bounds hR hB hH₁ hH₂
   have hdata : ‖e‖ ≤ R / 2 := by linarith
-  have reduce (x : E) (hx : x ∈ closedBall (0 : E) r) :
-      ‖ContinuousLinearMap.id ℝ E - L.toContinuousLinearMap.comp (G' x e)‖ ≤ (1 / 2 : ℝ) := by
-    rw [← hJ, ← ContinuousLinearMap.comp_sub]
-    calc
-      ‖L.toContinuousLinearMap.comp (G' 0 0 - G' x e)‖ ≤
-          ‖L.toContinuousLinearMap‖ * ‖G' 0 0 - G' x e‖ := ContinuousLinearMap.opNorm_comp_le _ _
-      _ ≤ B * (H₂ * (‖x‖ + ‖e‖)) :=
-        mul_le_mul hL (by rw [norm_sub_rev]; exact hcurv x e ((parts x hx).trans hhalf)) (norm_nonneg _) hB.le
-      _ ≤ 1 / 2 := by
-        calc
-          B * (H₂ * (‖x‖ + ‖e‖)) = B * H₂ * (‖x‖ + ‖e‖) := by ring
-          _ ≤ B * H₂ * (r + d) :=
-            mul_le_mul_of_nonneg_left (parts x hx) (by positivity)
-          _ ≤ 1 / 2 := hsmall
-  have move : ‖L (G 0 e)‖ ≤ (1 - ((1 / 2 : ℝ≥0) : ℝ)) * r := by
+  have move : ‖L (G 0 e)‖ ≤ r/2 := by
     calc
       ‖L (G 0 e)‖ ≤ ‖L.toContinuousLinearMap‖ * ‖G 0 e‖ := L.toContinuousLinearMap.le_opNorm _
       _ ≤ B * (H₁ * ‖e‖) := mul_le_mul hL (hres e hdata) (norm_nonneg _) hB.le
       _ ≤ B * H₁ * d := by
         rw [mul_assoc]
         exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left he hH₁.le) hB.le
-      _ ≤ (1 - ((1 / 2 : ℝ≥0) : ℝ)) * r := by
-        push_cast
-        linarith only [hcenter]
-  obtain ⟨x,hx,hx0,herr⟩ := exists_zero_of_preconditioned_residual
-    (fun x => G x e) (fun x => G' x e) L 0 hr.le (q := (1 / 2 : ℝ≥0)) (by norm_num)
-    (fun x hx => (hD x e ((parts x hx).trans hhalf)).hasFDerivWithinAt)
-    (fun x hx => by exact_mod_cast reduce x hx) move
-  have error (y : E) (hy : y ∈ closedBall (0 : E) r) :
-      ‖y - x‖ ≤ 2 * ‖L (G y e)‖ := by
-    refine (herr y hy).trans_eq ?_
-    push_cast
-    ring
-  refine ⟨x,hx,hx0,fun y hy hzero => sub_eq_zero.mp (norm_eq_zero.mp ?_),error⟩
-  exact le_antisymm (by simpa only [hzero, map_zero, norm_zero, mul_zero] using error y hy) (norm_nonneg _)
+      _ ≤ r/2 := hcenter
+  exact exists_zero_of_preconditioned_radius_of_displacement G G' L hR hB hH₂ hL hJ hD hcurv
+    e (he.trans (min_le_left _ _)) move
+
+/-- The state radius still works with a fixed additive source. A quarter
+of the state radius can be allotted to each of the data and the source. -/
+theorem exists_zero_of_preconditioned_forced_radii
+    {E F D : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup D]
+    (G : E → D → F) (G' : E → D → E →L[ℝ] F) (L : F ≃L[ℝ] E)
+    {R B H₁ H₂ : ℝ} (hR : 0 < R) (hB : 0 < B) (hH₁ : 0 < H₁) (hH₂ : 0 < H₂)
+    (hL : ‖L.toContinuousLinearMap‖ ≤ B)
+    (hJ : L.toContinuousLinearMap.comp (G' 0 0) = ContinuousLinearMap.id ℝ E)
+    (hD : ∀ x e, ‖x‖ + ‖e‖ ≤ R / 2 → HasFDerivAt (fun y => G y e) (G' x e) x)
+    (hcurv : ∀ x e, ‖x‖ + ‖e‖ ≤ R / 2 →
+      ‖G' x e - G' 0 0‖ ≤ H₂ * (‖x‖ + ‖e‖))
+    (hres : ∀ e, ‖e‖ ≤ R / 2 → ‖G 0 e‖ ≤ H₁ * ‖e‖) :
+    let r := min (R / 4) ((4 * B * H₂)⁻¹)
+    let d := min r (r / (4 * B * H₁))
+    ∀ (e : D) (f : F), ‖e‖ ≤ d → B * ‖f‖ ≤ r/4 →
+      ∃ x ∈ closedBall (0 : E) r, G x e = f ∧
+        (∀ y ∈ closedBall (0 : E) r, G y e = f → y = x) ∧
+        ∀ y ∈ closedBall (0 : E) r, ‖y - x‖ ≤ 2 * ‖L (G y e - f)‖ := by
+  intro r d e f he hf
+  have her : ‖e‖ ≤ r := he.trans (min_le_left _ _)
+  have her' : ‖e‖ ≤ R / 4 := her.trans (min_le_left _ _)
+  have hdata : ‖e‖ ≤ R / 2 := by linarith
+  have hmove : B * (H₁ * ‖e‖) ≤ r/4 := by
+    have h := (le_div_iff₀ (show 0 < 4*B*H₁ by positivity)).mp (he.trans (min_le_right _ _))
+    nlinarith only [h]
+  have move : ‖L (G 0 e - f)‖ ≤ r/2 := by
+    calc
+      _ ≤ ‖L.toContinuousLinearMap‖ * ‖G 0 e - f‖ := L.toContinuousLinearMap.le_opNorm _
+      _ ≤ B * (H₁ * ‖e‖ + ‖f‖) := mul_le_mul hL
+        ((norm_sub_le _ _).trans (add_le_add (hres e hdata) le_rfl)) (norm_nonneg _) hB.le
+      _ ≤ r/2 := by rw [mul_add]; linarith only [hmove,hf]
+  obtain ⟨x,hx,hx₀,hu,herr⟩ := exists_zero_of_preconditioned_radius_of_displacement
+    (fun x e => G x e - f) G' L hR hB hH₂ hL hJ (fun x e h => (hD x e h).sub_const f)
+    hcurv e her move
+  exact ⟨x,hx,sub_eq_zero.mp hx₀,fun y hy hy₀ => hu y hy (sub_eq_zero.mpr hy₀),herr⟩
 
 open Filter
 open scoped ContDiff Topology

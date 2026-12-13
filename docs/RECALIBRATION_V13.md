@@ -1265,6 +1265,18 @@ quatre termes du générateur s’y annulent. Le taux de ce mode est nul et
 la trace initiale de l’incrément est nulle. L’intégrale de l’incrément
 est ainsi nulle à chaque instant, y compris aux extrémités du cylindre.
 
+Pour le cas forcé de la section 5, le [critère de déplacement au centre](../Foundations/Analysis/PreconditionedResidualRadii.lean)
+conserve le rayon d’état `Rp` lorsque le résidu reçoit une source
+additive `f`. La condition `‖e‖ ≤ min(Rp, Rp/(4BH₁))` laisse `Rp/4`
+au déplacement préconditionné de la source, à savoir `B ‖f‖ ≤ Rp/4`.
+Ce critère s’applique au [résidu analytique centré](../Foundations/Analysis/PreconditionedSourceBranch.lean).
+Pour une source continue, la [coupure initiale en norme de Bochner](../Foundations/Analysis/ShortTimeSource.lean)
+a une norme au plus `√τ ‖f‖∞` et rentre dans tout budget positif
+pour un `τ > 0` sur un horizon auxiliaire positif. Le prolongement
+constant des données après `τ` conserve leur norme uniforme.
+La construction de la référence stationnaire forcée sur le tore et
+la restriction causale de l’inverse au court intervalle restent à raccorder.
+
 ## Transposition du payoff terminal au §6
 
 La [transposition de la trace terminale](../Foundations/Analysis/TerminalTraceTransposition.lean)

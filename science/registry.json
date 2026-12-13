@@ -2410,6 +2410,50 @@
           "dfm.pde.periodic-lsv-nonlinear-marginal-equation"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.analysis.centered-residual-forced-radii",
+        "title": "Explicit contraction radii for a centered residual with additive forcing",
+        "domain": "analysis",
+        "tier": "A",
+        "name": "DufetelleMath.Analysis.exists_zero_of_centeredSourceResidual_forced_radii",
+        "import_module": "Foundations.Analysis.PreconditionedSourceBranch",
+        "keywords": [
+          "forced equation",
+          "preconditioned residual",
+          "contraction radius"
+        ],
+        "status": "certified",
+        "hypotheses": "Assume the first two source derivative bounds in the combined norm and a bound B for the reference state inverse. The source perturbation obeys the quarter-radius budget and the data norm obeys the reduced radius.",
+        "conclusion": "The centered nonlinear residual reaches the prescribed forcing at a unique state in the original closed state ball, with the same a posteriori estimate for the forced residual.",
+        "proof": "Subtract the forcing from the residual and bound its preconditioned displacement at zero by the sum of the data and forcing budgets. The forcing leaves the state derivative of the iteration unchanged.",
+        "limits": "This theorem concerns the forced residual on the auxiliary interval.",
+        "related": [
+          "dfm.analysis.analytic-source-branch-sum-norm-radii"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.analysis.continuous-source-initial-bochner-cutoff",
+        "title": "Short initial cutoff of a continuous Bochner source",
+        "domain": "analysis",
+        "tier": "A",
+        "name": "DufetelleMath.Analysis.exists_L2_initialIntervalSource_of_budget",
+        "import_module": "Foundations.Analysis.ShortTimeSource",
+        "keywords": [
+          "Bochner space",
+          "short time",
+          "initial cutoff"
+        ],
+        "status": "certified",
+        "hypotheses": "Take a continuous source on a compact interval of positive length and a strictly positive Bochner norm budget.",
+        "conclusion": "There is a positive shorter length such that the source cut to the initial interval meets the prescribed L² budget.",
+        "proof": "Bound the L² norm of the cutoff by the supremum of the source times the square root of the interval length. Choose a positive length using this estimate.",
+        "limits": "The bounded source is represented almost everywhere in the Bochner space of the auxiliary interval.",
+        "related": [
+          "dfm.analysis.centered-residual-forced-radii"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [
