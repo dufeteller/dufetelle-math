@@ -3333,6 +3333,26 @@
       "limits": "The convergence theorem uses an exhausting sequence. The quantitative combined time and spatial approximation is a separate estimate.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.calibration.periodic-fourier-graph-tail-bound",
+      "title": "Spectral tail bound in the periodic parabolic graph norm",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.norm_periodicHigherEnergyGraphFourierBox_restrict_sub_le",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicFourierGraphTail",
+      "keywords": [
+        "Fourier cutoff",
+        "Sobolev approximation",
+        "parabolic graph"
+      ],
+      "status": "certified",
+      "hypotheses": "The periods are one and the state belongs to the zero-trace parabolic graph of integer order s+j.",
+      "conclusion": "The rectangular Fourier tail in the lower graph norm is bounded by the higher graph norm times (1+4 pi^2 N^2)^(-j/2) and the graph coordinate comparison factor sqrt(3^(s+j+3)).",
+      "proof": "Parseval identifies the Fourier remainder on each derivative coordinate. The high-order jets control the weighted mode budget. Apply the spatial estimates to both Bochner coordinates.",
+      "limits": "The bound concerns spatial truncation. A conforming time interpolation is a separate step.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

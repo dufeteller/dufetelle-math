@@ -1512,10 +1512,14 @@ L’estimation de la dérivée utilise une dérivée seconde dans `L²`.
 La troncature rectangulaire agit sur tous les jets de Sobolev, prend
 ses valeurs dans un espace d’essai de dimension finie et préserve
 la trace initiale nulle. Les deux coordonnées de Bochner convergent
-dans leurs normes respectives lorsque la coupure s’étend. Le taux
-combiné `N⁻ʲ + k` et l’espace d’essai conforme en espace-temps
-restent à établir.
-[Queue spectrale](../DufetelleMath/MathematicalFinance/PeriodicFourierTail.lean) · [Troncature dans le graphe parabolique](../DufetelleMath/MathematicalFinance/PeriodicFourierGraphTruncation.lean) · [Interpolation et erreur sur le maillage](../Foundations/Analysis/TimeMeshInterpolation.lean)
+dans leurs normes respectives lorsque la coupure s’étend. Parseval
+transmet le facteur de queue `(1 + 4π²N²)^(-j/2)` aux deux
+coordonnées du graphe. Dans la norme du graphe à base de maxima,
+la borne multiplie ce facteur par `√(3^(s+j+3))` et par la norme
+de la trajectoire dans le graphe d’ordre `s+j`. Le taux combiné
+`N⁻ʲ + k` et l’espace d’essai conforme en espace-temps restent à
+établir.
+[Borne spectrale dans le graphe](../DufetelleMath/MathematicalFinance/PeriodicFourierGraphTail.lean) · [Troncature dans le graphe parabolique](../DufetelleMath/MathematicalFinance/PeriodicFourierGraphTruncation.lean) · [Interpolation et erreur sur le maillage](../Foundations/Analysis/TimeMeshInterpolation.lean)
 
 ## Obstacles sur les domaines non compacts au §10
 
