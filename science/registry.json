@@ -3908,6 +3908,30 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.calibration.cir-concentrating-score-spatial-energy",
+      "title": "Physical spatial energy bound for the concentrated CIR score",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.cirConcentration_scoreSpatialEnergy_integral_le",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRConcentrationScoreEnergy",
+      "keywords": [
+        "compensated CIR tangent",
+        "parabolic scaling",
+        "spatial energy",
+        "noncompact price domain"
+      ],
+      "status": "certified",
+      "hypotheses": "The smooth price profile and its derivative have finite square integrals, the stated factor moments exist, and the density inverse and logarithmic price derivative are bounded on the support of the localized profiles.",
+      "conclusion": "The spatial energy in the physical reference density is integrable. The exact width powers multiplying its lower-order and horizontal derivative budgets are one and minus one.",
+      "proof": "Integrate the factor profile moments first, bound the squared horizontal derivative using Young\u2019s inequality, and use the exact dilation formula on the real price line.",
+      "limits": "The bound uses the physical score and its explicit derivatives. The identification of the transported tangent graph and its full generator is separate.",
+      "related": [
+        "dfm.calibration.cir-concentrating-product-marginals",
+        "dfm.calibration.cir-concentrating-diagonal-pairing"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.finite-energy-squared-return-price-interval",
       "title": "Rational squared-return price interval for a finite-energy Itô increment",
       "domain": "finance",
