@@ -3862,6 +3862,29 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.calibration.cir-concentrating-product-marginals",
+      "title": "Exact marginals and tilted mass of a separated CIR density score",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.cirConcentratingProduct_marginals_eq",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRConcentrationProfile",
+      "keywords": [
+        "Heston concentration",
+        "admissible perturbations",
+        "gamma factor",
+        "tilted fibre mass"
+      ],
+      "status": "certified",
+      "hypotheses": "The factor law is a probability and the reference price density integrates to one. The separated factor score and the price-density-weighted amplitude each have zero mean, with the indicated integrability.",
+      "conclusion": "The perturbed density has both original marginals and its tilted factor mass is exactly the original price density times one plus the amplitude times the tilted factor score.",
+      "proof": "Integrate the two separated terms in each coordinate and use the exact zero means. Multiplying by the reference normalized variance extracts the tilted score moment.",
+      "limits": "This is a law admissibility and fibre identity. The strong-norm concentration bounds for the whole generator require additional estimates.",
+      "related": [
+        "dfm.calibration.physical-marked-fibre-flux-bounds"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.finite-energy-squared-return-price-interval",
       "title": "Rational squared-return price interval for a finite-energy Itô increment",
       "domain": "finance",
