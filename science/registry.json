@@ -3213,6 +3213,26 @@
       "limits": "This is a conditional bound. The weighted drift and diffusion hypotheses for specific noncompact models are separate.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.calibration.centered-defect-holder-loss",
+      "title": "Integrated Hölder loss for the centered calibration defect",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.centered_defect_holder_loss",
+      "import_module": "DufetelleMath.MathematicalFinance.CenteredMomentSharpness",
+      "keywords": [
+        "conditional moment",
+        "Hölder inequality",
+        "weighted variance"
+      ],
+      "status": "certified",
+      "hypotheses": "The nonnegative fibre loss J−1 has a finite rth moment for r at least one, the centered weighted variance V is integrable, and the squared defect d is at most (J−1)V almost everywhere.",
+      "conclusion": "The squared L^(2r/(r+1)) seminorm of d is bounded by the L^r seminorm of J−1 times the integral of V.",
+      "proof": "Raise the pointwise inequality to r/(r+1), apply Hölder with exponents r+1 and (r+1)/r, and raise the resulting integral bound to (r+1)/r.",
+      "limits": "In a normalized fibre the coefficient J−1 is attained by the inverse-weight score. The result requires the stated moment budget on the marginal measure.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

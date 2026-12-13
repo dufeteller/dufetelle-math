@@ -1534,6 +1534,25 @@ sur le segment donne le facteur `1/(1+α)` du reste. L’application à
 Heston sur la demi-droite demande les prémisses dans les espaces pondérés.
 [Transfert implicite et reste höldérien](../Foundations/Analysis/ImplicitHolderTransfer.lean)
 
+## Perte d’exposant et constante optimale au §12.1
+
+Pour un poids de fibre `w` de moyenne un, soit `J = ∫ 1/w`.
+Le score `J − 1/w` a une moyenne nulle. Sa moyenne pondérée et sa
+variance centrée pondérée valent toutes deux `J − 1`. Si `J > 1`,
+ce score réfute toute constante strictement inférieure à `J − 1`.
+Les trois intégrandes de l’identification sont intégrables dès que
+`w` et `1/w` le sont.
+
+Pour `r ≥ 1`, la borne ponctuelle `d² ≤ (J − 1)V` donne la
+borne au carré en `L^(2r/(r+1))` par `‖J − 1‖_Lʳ ∫ V` et la
+borne d’appariement par `√(∫ V) √(∫ (J − 1)g²)`. La preuve obtient
+également l’intégrabilité des intégrandes. Hölder et Jensen
+conditionnelle contrôlent le moment de `J`, produit des espérances
+conditionnelles de `v` et `1/v`, par les moments inconditionnels
+d’ordres `r l` et `−r l′`. Les conditions sur les moments des
+profils non compacts sont traitées séparément.
+[Perte centrée en fibre et bornes intégrées](../DufetelleMath/MathematicalFinance/CenteredMomentSharpness.lean)
+
 ## Chemin des sections 53 à 58
 
 | Référence | Dépendances à formaliser ou à raccorder | Difficulté et réemploi |
