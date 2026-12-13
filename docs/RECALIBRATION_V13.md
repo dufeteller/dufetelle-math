@@ -1482,6 +1482,26 @@ transportant les tests dans l’appariement de Bochner.
 [Conjugaison sur le graphe d’énergie](../DufetelleMath/MathematicalFinance/PeriodicWeakEnergyTranslation.lean)
 
 
+Sur les fibres périodiques complètes, la translation commute avec la
+moyenne conditionnelle, sa normalisation et le courant horizontal
+différentié. Dans les espaces faibles, les deux coordonnées de
+gradient et la divergence négative se transportent par la même
+translation que la valeur. Quand les neuf coefficients des courants
+sont bornés par `C` et changent d’au plus `ε` en norme uniforme, la
+différence des générateurs faibles est bornée par `2(3+6C) ε` en norme
+d’opérateur. Les dérivées des coefficients périodiques donnent une
+constante de Lipschitz spatiale et donc une borne sur `ε` pour
+chaque translation.
+[Translation des fibres](../DufetelleMath/MathematicalFinance/TangentFibreTranslation.lean) · [Borne du générateur faible](../DufetelleMath/MathematicalFinance/TangentCoefficientOperators.lean) · [Variation des coefficients](../DufetelleMath/MathematicalFinance/PeriodicCoefficientLipschitz.lean)
+
+Les sommes finies des modes de Fourier d’un champ de Bochner
+convergent fortement vers ce champ lorsque les ensembles de modes
+croissent par inclusion. La synthèse finie dans le jet réel applique
+à chaque coefficient les multiplicateurs de dérivation de la
+coordonnée demandée. Le gain `H²` de l’adjoint sur le chemin physique
+reste ouvert.
+[Sommes de Fourier de Bochner](../DufetelleMath/MathematicalFinance/PeriodicBochnerFourierSynthesis.lean) · [Synthèse du jet](../DufetelleMath/MathematicalFinance/PeriodicFourierGraphTruncation.lean)
+
 Pour le corollaire 6.2, le relèvement d’une donnée initiale suivi de la
 correction à trace nulle résout l’équation homogène et conserve la
 trace prescrite. L’opérateur qui relie les traces est analytique au

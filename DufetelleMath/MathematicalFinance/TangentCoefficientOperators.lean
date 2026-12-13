@@ -6,7 +6,7 @@ import Mathlib.Topology.ContinuousMap.Compact
 /-! Supremum norm dependence of the unit-periodic tangent currents. -/
 
 open MeasureTheory Set LSV LSV.CommonMarginal
-open scoped ContDiff
+open scoped ContDiff InnerProductSpace
 
 namespace DufetelleMath.MathematicalFinance
 
@@ -185,6 +185,203 @@ nine coefficient fields. -/
 theorem continuous_tangentSpatialOperatorFromCoefficients :
     Continuous tangentSpatialOperatorFromCoefficients :=
   continuous_const.clm_comp continuous_tangentCurrentsFromCoefficients
+
+section
+variable {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+  [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+private theorem norm_simple_current_sub_le (A B : E →L[ℝ] E) (Q : H →L[ℝ] E)
+    (hQ : ‖Q‖ ≤ 1) {ε : ℝ} (he : ‖A-B‖ ≤ ε) (hε : 0 ≤ ε) :
+    ‖A.comp Q - B.comp Q‖ ≤ ε := by
+  rw [← ContinuousLinearMap.sub_comp]
+  exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
+    (by simpa only [mul_one] using mul_le_mul he hQ (norm_nonneg Q) hε)
+
+private theorem norm_fibre_current_sub_le (A A' B B' P : E →L[ℝ] E) (Q : H →L[ℝ] E)
+    (hP : ‖P‖ ≤ 1) (hQ : ‖Q‖ ≤ 1)
+    {C ε : ℝ} (hB : ‖B‖ ≤ C) (hA' : ‖A'‖ ≤ C)
+    (hA : ‖A-A'‖ ≤ ε) (hB' : ‖B-B'‖ ≤ ε) (hC : 0 ≤ C) (hε : 0 ≤ ε) :
+    ‖A.comp (P.comp (B.comp Q))-A'.comp (P.comp (B'.comp Q))‖ ≤ 2*C*ε := by
+  have e : A.comp (P.comp (B.comp Q))-A'.comp (P.comp (B'.comp Q)) =
+      (A-A').comp (P.comp (B.comp Q))+A'.comp (P.comp ((B-B').comp Q)) := by
+    ext u
+    simp only [ContinuousLinearMap.comp_apply,sub_apply,add_apply,map_sub]
+    abel
+  rw [e]
+  have hb : ‖P.comp (B.comp Q)‖ ≤ C := calc
+    _ ≤ ‖P‖ * (‖B‖ * ‖Q‖) := (ContinuousLinearMap.opNorm_comp_le _ _).trans
+      (mul_le_mul_of_nonneg_left (ContinuousLinearMap.opNorm_comp_le _ _) (norm_nonneg _))
+    _ ≤ 1 * (C*1) := mul_le_mul hP (mul_le_mul hB hQ (norm_nonneg _) hC) (by positivity) zero_le_one
+    _ = C := by ring
+  have hb' : ‖P.comp ((B-B').comp Q)‖ ≤ ε := calc
+    _ ≤ ‖P‖ * (‖B-B'‖ * ‖Q‖) := (ContinuousLinearMap.opNorm_comp_le _ _).trans
+      (mul_le_mul_of_nonneg_left (ContinuousLinearMap.opNorm_comp_le _ _) (norm_nonneg _))
+    _ ≤ 1 * (ε*1) := mul_le_mul hP (mul_le_mul hB' hQ (norm_nonneg _) hε) (by positivity) zero_le_one
+    _ = ε := by ring
+  calc
+    _ ≤ ‖(A-A').comp (P.comp (B.comp Q))‖ + ‖A'.comp (P.comp ((B-B').comp Q))‖ := norm_add_le _ _
+    _ ≤ ε*C+C*ε := add_le_add
+      ((ContinuousLinearMap.opNorm_comp_le _ _).trans (mul_le_mul hA hb (norm_nonneg _) hε))
+      ((ContinuousLinearMap.opNorm_comp_le _ _).trans (mul_le_mul hA' hb' (norm_nonneg _) hC))
+    _ = _ := by ring
+
+end
+
+private theorem norm_valueCoordinate_le : ‖valueCoordinate‖ ≤ 1 :=
+  valueCoordinate.opNorm_le_bound zero_le_one fun v => by
+    simpa [valueCoordinate] using norm_fst_le v.val
+
+private theorem norm_priceGradientCoordinate_le : ‖priceGradientCoordinate‖ ≤ 1 :=
+  priceGradientCoordinate.opNorm_le_bound zero_le_one fun v => by
+    simpa [priceGradientCoordinate] using (norm_fst_le v.val.2).trans (norm_snd_le v.val)
+
+private theorem norm_factorGradientCoordinate_le : ‖factorGradientCoordinate‖ ≤ 1 :=
+  factorGradientCoordinate.opNorm_le_bound zero_le_one fun v => by
+    simpa [factorGradientCoordinate] using (norm_snd_le v.val.2).trans (norm_snd_le v.val)
+
+private theorem norm_multiplyCoefficient_le (a : Coefficients) (i : Fin 9) :
+    ‖multiplyCoefficient a i‖ ≤ ‖a i‖ := by
+  have h := Analysis.norm_lpBoundedMultiplier_sub_le (μ := unitMeasure) (p := 2) (a i) 0
+  have hz : Analysis.lpBoundedMultiplier (μ := unitMeasure) (p := 2)
+      (0 : BoundedContinuousFunction (ℝ × ℝ) ℝ) = 0 := by
+    apply ContinuousLinearMap.ext
+    intro u
+    apply Lp.ext
+    filter_upwards [Analysis.lpBoundedMultiplier_coe (μ := unitMeasure) (p := 2) 0 u] with z hz
+    simp [hz]
+  simpa only [multiplyCoefficient,hz,sub_zero] using h
+
+private def coefficientIncrement (a b : Coefficients) (i : Fin 9) (Q : Sobolev →L[ℝ] State) :=
+  (multiplyCoefficient a i).comp Q - (multiplyCoefficient b i).comp Q
+
+private def fibreIncrement (a b : Coefficients) (i j : Fin 9) (Q : Sobolev →L[ℝ] State) :=
+  (separatedCurrentKernel a i j).comp Q - (separatedCurrentKernel b i j).comp Q
+
+set_option maxHeartbeats 1000000 in
+/-- A uniform perturbation of the nine scalar fields controls the two
+current operators in the product of their original L² norms. -/
+theorem norm_tangentCurrentsFromCoefficients_sub_le
+    (a b : Coefficients) {C ε : ℝ}
+    (ha : ∀ i, ‖a i‖ ≤ C) (hb : ∀ i, ‖b i‖ ≤ C) (he : ∀ i, ‖a i - b i‖ ≤ ε) :
+    ‖tangentCurrentsFromCoefficients a - tangentCurrentsFromCoefficients b‖ ≤ (3 + 6 * C) * ε := by
+  have hC : 0 ≤ C := (norm_nonneg (a 0)).trans (ha 0)
+  have hε : 0 ≤ ε := (norm_nonneg (a 0 - b 0)).trans (he 0)
+  have hm (i : Fin 9) : ‖multiplyCoefficient a i - multiplyCoefficient b i‖ ≤ ε :=
+    (Analysis.norm_lpBoundedMultiplier_sub_le (μ := unitMeasure) (p := 2) (a i) (b i)).trans (he i)
+  have hsimple (i : Fin 9) (Q : Sobolev →L[ℝ] State) (hQ : ‖Q‖ ≤ 1) :
+      ‖coefficientIncrement a b i Q‖ ≤ ε :=
+    norm_simple_current_sub_le _ _ Q hQ (hm i) hε
+  have hfibre (i j : Fin 9) (Q : Sobolev →L[ℝ] State) (hQ : ‖Q‖ ≤ 1) :
+      ‖fibreIncrement a b i j Q‖ ≤ 2 * C * ε := by
+    unfold fibreIncrement separatedCurrentKernel
+    simp only [ContinuousLinearMap.comp_assoc]
+    exact norm_fibre_current_sub_le _ _ _ _ averageFibre Q
+      Analysis.norm_l2FibreProjection_le_one hQ
+      ((norm_multiplyCoefficient_le a j).trans (ha j))
+      ((norm_multiplyCoefficient_le b i).trans (hb i)) (hm i) (hm j) hC hε
+  have hPrice : ‖priceCurrent a - priceCurrent b‖ ≤ (3 + 6 * C) * ε := by
+    have e : priceCurrent a - priceCurrent b =
+        coefficientIncrement a b 0 priceGradientCoordinate + coefficientIncrement a b 1 factorGradientCoordinate +
+          coefficientIncrement a b 5 valueCoordinate - fibreIncrement a b 2 3 priceGradientCoordinate -
+          fibreIncrement a b 6 3 valueCoordinate - fibreIncrement a b 2 4 valueCoordinate := by
+      unfold priceCurrent coefficientIncrement fibreIncrement
+      abel
+    rw [e]
+    have h₁ := hsimple 0 _ norm_priceGradientCoordinate_le
+    have h₂ := hsimple 1 _ norm_factorGradientCoordinate_le
+    have h₃ := hsimple 5 _ norm_valueCoordinate_le
+    have h₄ := hfibre 2 3 _ norm_priceGradientCoordinate_le
+    have h₅ := hfibre 6 3 _ norm_valueCoordinate_le
+    have h₆ := hfibre 2 4 _ norm_valueCoordinate_le
+    let X := coefficientIncrement a b 0 priceGradientCoordinate
+    let Y := coefficientIncrement a b 1 factorGradientCoordinate
+    let U := coefficientIncrement a b 5 valueCoordinate
+    let M := fibreIncrement a b 2 3 priceGradientCoordinate
+    let N := fibreIncrement a b 6 3 valueCoordinate
+    let K := fibreIncrement a b 2 4 valueCoordinate
+    change ‖X + Y + U - M - N - K‖ ≤ _
+    have hXY : ‖X + Y‖ ≤ ε + ε := (norm_add_le X Y).trans (add_le_add h₁ h₂)
+    have hU : ‖X + Y + U‖ ≤ ε + ε + ε := (norm_add_le (X + Y) U).trans (add_le_add hXY h₃)
+    have hM : ‖X + Y + U - M‖ ≤ ε + ε + ε + 2 * C * ε :=
+      (norm_sub_le (X + Y + U) M).trans (add_le_add hU h₄)
+    have hN : ‖X + Y + U - M - N‖ ≤ ε + ε + ε + 2 * C * ε + 2 * C * ε :=
+      (norm_sub_le (X + Y + U - M) N).trans (add_le_add hM h₅)
+    calc
+      _ ≤ ε + ε + ε + 2 * C * ε + 2 * C * ε + 2 * C * ε :=
+        (norm_sub_le (X + Y + U - M - N) K).trans (add_le_add hN h₆)
+      _ = (3 + 6 * C) * ε := by ring
+  have hFactor : ‖factorCurrent a - factorCurrent b‖ ≤ 2 * ε := by
+    have e : factorCurrent a - factorCurrent b =
+        coefficientIncrement a b 7 factorGradientCoordinate + coefficientIncrement a b 8 valueCoordinate := by
+      unfold factorCurrent coefficientIncrement
+      abel
+    rw [e,two_mul]
+    exact (norm_add_le (coefficientIncrement a b 7 factorGradientCoordinate)
+      (coefficientIncrement a b 8 valueCoordinate)).trans (add_le_add
+      (hsimple 7 _ norm_factorGradientCoordinate_le) (hsimple 8 _ norm_valueCoordinate_le))
+  let P := tangentCurrentsFromCoefficients a - tangentCurrentsFromCoefficients b
+  apply ContinuousLinearMap.opNorm_le_bound P (by positivity)
+  intro v
+  have eval : P v = ((priceCurrent a - priceCurrent b) v, (factorCurrent a - factorCurrent b) v) := by
+    ext <;> simp [P,tangentCurrentsFromCoefficients]
+  rw [eval]
+  exact max_le ((ContinuousLinearMap.le_opNorm _ v).trans
+    (mul_le_mul_of_nonneg_right hPrice (norm_nonneg v)))
+    ((ContinuousLinearMap.le_opNorm _ v).trans
+      (mul_le_mul_of_nonneg_right (hFactor.trans (by nlinarith)) (norm_nonneg v)))
+
+noncomputable local instance unitSobolevDualNorm : NormedAddCommGroup (Sobolev →L[ℝ] ℝ) :=
+  @ContinuousLinearMap.toNormedAddCommGroup ℝ ℝ Sobolev ℝ
+    inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance
+    (RingHom.id ℝ) inferInstance
+
+noncomputable local instance unitSobolevDualNormedSpace : NormedSpace ℝ (Sobolev →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedSpace
+
+private theorem norm_composed_difference_le {H E F : Type*}
+    [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (D : E →L[ℝ] F) (A B : H →L[ℝ] E) {C : ℝ} (h : ‖A - B‖ ≤ C) :
+    ‖D.comp A - D.comp B‖ ≤ ‖D‖ * C := by
+  rw [← ContinuousLinearMap.comp_sub]
+  exact (ContinuousLinearMap.opNorm_comp_le D (A - B)).trans
+    (mul_le_mul_of_nonneg_left h (norm_nonneg D))
+
+private def unitNegativeDivergence : (State × State) →L[ℝ] (Sobolev →L[ℝ] ℝ) :=
+  periodicCurrentsNegativeDivergence 1 1
+
+private theorem norm_unitNegativeDivergence_le : ‖unitNegativeDivergence‖ ≤ 2 := by
+  apply unitNegativeDivergence.opNorm_le_bound (by norm_num)
+  intro J
+  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+  intro v
+  change ‖periodicCurrentsNegativeDivergence 1 1 J v‖ ≤ _
+  rw [periodicCurrentsNegativeDivergence_apply]
+  have hx : ‖v.val.2.1‖ ≤ ‖v‖ := (norm_fst_le v.val.2).trans (norm_snd_le v.val)
+  have hy : ‖v.val.2.2‖ ≤ ‖v‖ := (norm_snd_le v.val.2).trans (norm_snd_le v.val)
+  calc
+    _ ≤ ‖⟪J.1,v.val.2.1⟫_ℝ‖ + ‖⟪J.2,v.val.2.2⟫_ℝ‖ := norm_add_le _ _
+    _ ≤ ‖J‖ * ‖v‖ + ‖J‖ * ‖v‖ := add_le_add
+      ((norm_inner_le_norm _ _).trans (mul_le_mul (norm_fst_le J) hx (norm_nonneg _) (norm_nonneg _)))
+      ((norm_inner_le_norm _ _).trans (mul_le_mul (norm_snd_le J) hy (norm_nonneg _) (norm_nonneg _)))
+    _ = (2 * ‖J‖) * ‖v‖ := by ring
+
+set_option synthInstance.maxHeartbeats 32000 in
+/-- Uniform coefficient increments control the weak spatial generator
+with an explicit factor for the negative divergence and both currents. -/
+theorem norm_tangentSpatialOperatorFromCoefficients_sub_le
+    (a b : Coefficients) {C ε : ℝ}
+    (ha : ∀ i, ‖a i‖ ≤ C) (hb : ∀ i, ‖b i‖ ≤ C) (he : ∀ i, ‖a i - b i‖ ≤ ε) :
+    ‖tangentSpatialOperatorFromCoefficients a - tangentSpatialOperatorFromCoefficients b‖ ≤
+      2 * ((3 + 6 * C) * ε) := by
+  have h := norm_tangentCurrentsFromCoefficients_sub_le a b ha hb he
+  have hC : 0 ≤ C := (norm_nonneg (a 0)).trans (ha 0)
+  have hε : 0 ≤ ε := (norm_nonneg (a 0 - b 0)).trans (he 0)
+  have hc : 0 ≤ (3 + 6 * C) * ε := by positivity
+  have e := @norm_composed_difference_le Sobolev (State × State) (Sobolev →L[ℝ] ℝ)
+    inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance
+    unitNegativeDivergence (tangentCurrentsFromCoefficients a) (tangentCurrentsFromCoefficients b) _ h
+  exact e.trans (mul_le_mul_of_nonneg_right norm_unitNegativeDivergence_le hc)
 
 /-- The continuous coefficient construction extends the exact physical
 negative tangent generator from the smooth periodic core. -/

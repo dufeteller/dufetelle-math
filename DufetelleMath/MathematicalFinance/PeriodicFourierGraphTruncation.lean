@@ -116,6 +116,39 @@ private def smoothPolynomialOfCoefficients {x y : ℝ} (hx : 0 < x) (hy : 0 < y)
     simp only [rectanglePolynomial, he, smul_mul_assoc, ← Finset.smul_sum]
     exact Complex.smul_re r _
 
+/-- Real finite Fourier synthesis into the full periodic Sobolev jet. -/
+def periodicSobolevFourierSynthesis {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (s : ℕ) (S : Finset Freq) :
+    (↥S → ℂ) →L[ℝ] H x y s :=
+  ((smoothPeriodicHigherSobolevLinearMap x y s).comp (smoothPolynomialOfCoefficients hx hy S)).toContinuousLinearMap
+
+set_option maxHeartbeats 1100000 in
+/-- Every derivative coordinate of the synthesis is the real part of
+the polynomial with the corresponding Fourier multiplier. -/
+theorem periodicSobolevFourierSynthesis_coordinate_ae {x y : ℝ} (hx : 0 < x) (hy : 0 < y)
+    (s : ℕ) (S : Finset Freq) (c : ↥S → ℂ) (i : PeriodicDerivativeIndex s) :
+    (periodicSobolevFourierSynthesis hx hy s S c).val i =ᵐ[MeasureOf x y]
+      fun z => (rectanglePolynomial x y S
+        (fun n => rectangleDerivativeMultiplier x (n 0)^(i.val.1 : ℕ) *
+          (rectangleDerivativeMultiplier y (n 1)^(i.val.2 : ℕ) * extendCoefficients S c n)) z).re := by
+  have h := smoothPeriodicHigherSobolevJet_coe x y s (smoothPolynomialOfCoefficients hx hy S c) i
+  change (periodicSobolevFourierSynthesis hx hy s S c).val i =ᵐ[MeasureOf x y]
+    mixedPartial (i.val.1.val,i.val.2.val)
+      (fun z => (rectanglePolynomial x y S (extendCoefficients S c) z).re) at h
+  rw [rectanglePolynomial_real_mixedPartial hx hy] at h
+  exact h
+
+/-- The finite Sobolev synthesis has the corresponding finite Fourier
+sum in each real jet coordinate. -/
+theorem periodicSobolevFourierSynthesis_coordinate {x y : ℝ} (hx : 0 < x) (hy : 0 < y)
+    (s : ℕ) (S : Finset Freq) (c : ↥S → ℂ) (i : PeriodicDerivativeIndex s) :
+    (periodicSobolevFourierSynthesis hx hy s S c).val i =
+      (Complex.reCLM.compLpL 2 (MeasureOf x y))
+        (∑ n ∈ S, (rectangleDerivativeMultiplier x (n 0)^(i.val.1 : ℕ) *
+          (rectangleDerivativeMultiplier y (n 1)^(i.val.2 : ℕ) * extendCoefficients S c n)) •
+            rectangleFourierBasis hx hy n) :=
+  Lp.ext ((periodicSobolevFourierSynthesis_coordinate_ae hx hy s S c i).trans
+    (rectangle_real_modes_represent_polynomial hx hy S _).symm)
+
 /-- The selected real Fourier polynomials form a finite-dimensional trial space. -/
 def periodicSobolevFourierTrial {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (s : ℕ) (S : Finset Freq) :
     Submodule ℝ (H x y s) :=

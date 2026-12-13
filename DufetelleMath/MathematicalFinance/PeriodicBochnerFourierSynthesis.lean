@@ -39,11 +39,13 @@ def unitTorusBochnerModeEmbed (n : Freq) : TimeCoefficients μ →ₗᵢ[ℂ] Ti
 def unitTorusBochnerCoefficient (n : Freq) : TimeFields μ →L[ℂ] TimeCoefficients μ :=
   (innerSL ℂ (b n : TorusState)).compLpL 2 μ
 
-private theorem unitTorusBochnerModeEmbed_ae (n : Freq) (f : TimeCoefficients μ) :
+/-- Almost-everywhere evaluation of a single spatial mode in Bochner time. -/
+theorem unitTorusBochnerModeEmbed_ae (n : Freq) (f : TimeCoefficients μ) :
     unitTorusBochnerModeEmbed μ n f =ᵐ[μ] fun t => f t • b n :=
   (modeCLM n).coeFn_compLpL (p := 2) f
 
-private theorem unitTorusBochnerCoefficient_ae (n : Freq) (q : TimeFields μ) :
+/-- Almost-everywhere evaluation of a Bochner Fourier coefficient path. -/
+theorem unitTorusBochnerCoefficient_ae (n : Freq) (q : TimeFields μ) :
     unitTorusBochnerCoefficient μ n q =ᵐ[μ] fun t => ⟪b n,q t⟫_ℂ :=
   (innerSL ℂ (b n : TorusState)).coeFn_compLpL (p := 2) q
 
@@ -88,6 +90,13 @@ theorem unitTorusBochnerCoefficient_injective :
   simp only [HilbertBasis.repr_apply_apply]
   exact ht n
 
+/-- Square summability of the coefficient paths implies convergence of
+the finite Bochner mode sums. -/
+theorem summable_unitTorusBochner_modeEmbed (c : Freq → TimeCoefficients μ)
+    (hc : Summable (fun n => ‖c n‖^2)) :
+    Summable (fun n => unitTorusBochnerModeEmbed μ n (c n)) :=
+  ((unitTorusBochnerModeOrthogonal μ).summable_iff_norm_sq_summable c).mpr hc
+
 set_option maxHeartbeats 1400000 in
 /-- A square-summable family of Bochner coefficient paths synthesizes a
 Bochner field with exactly those coefficients and the same norm budget. -/
@@ -97,7 +106,7 @@ theorem exists_unitTorusBochner_synthesis (c : Freq → TimeCoefficients μ)
       ‖u‖^2 = ∑' n, ‖c n‖^2 := by
   let w (n : Freq) := unitTorusBochnerModeEmbed μ n (c n)
   have ho := unitTorusBochnerModeOrthogonal μ
-  have hs : Summable w := (ho.summable_iff_norm_sq_summable c).mpr hc
+  have hs : Summable w := summable_unitTorusBochner_modeEmbed μ c hc
   refine ⟨∑' n, w n, ?_, ?_⟩
   · intro n
     rw [(unitTorusBochnerCoefficient μ n).map_tsum hs]
@@ -114,6 +123,43 @@ private theorem norm_unitTorusBochnerCoefficient_sq (q : TimeFields μ) (n : Fre
   apply integral_congr_ae
   filter_upwards [unitTorusBochnerCoefficient_ae μ n q] with t ht
   rw [ht,real_inner_self_eq_norm_sq]
+
+set_option maxHeartbeats 1200000 in
+/-- The Bochner Fourier coefficients of any square-integrable field
+satisfy Bessel's bound on every finite set of modes. -/
+theorem unitTorusBochner_coefficient_squareSum_le (q : TimeFields μ) (S : Finset Freq) :
+    (∑ n ∈ S, ‖unitTorusBochnerCoefficient μ n q‖^2) ≤ ‖q‖^2 := by
+  simp only [norm_unitTorusBochnerCoefficient_sq]
+  change (∑ n ∈ S, ∫ t, ‖⟪b n,q t⟫_ℂ‖^2 ∂μ) ≤ ‖q‖^2
+  rw [← integral_finsetSum S (fun n _ => integrable_unitTorusBochner_mode_norm_sq q n)]
+  have e : ‖q‖^2 = ∫ t, ‖q t‖^2 ∂μ := by
+    rw [← real_inner_self_eq_norm_sq, MeasureTheory.L2.inner_def]
+    simp only [real_inner_self_eq_norm_sq]
+  rw [e]
+  apply integral_mono
+  · exact integrable_finsetSum _ fun n _ => integrable_unitTorusBochner_mode_norm_sq q n
+  · exact (Lp.memLp q).integrable_norm_pow (by norm_num)
+  · exact fun t => b.orthonormal.sum_inner_products_le (q t)
+
+/-- The spatial Fourier coefficient paths of every Bochner field are square summable. -/
+theorem summable_unitTorusBochner_coefficient_sq (q : TimeFields μ) :
+    Summable (fun n => ‖unitTorusBochnerCoefficient μ n q‖^2) :=
+  summable_of_sum_le (fun _ => sq_nonneg _) (unitTorusBochner_coefficient_squareSum_le μ q)
+
+/-- A Bochner field is the strong limit of the finite sums of its Fourier
+coefficient paths. -/
+theorem hasSum_unitTorusBochner_modeEmbed_coefficient (q : TimeFields μ) :
+    HasSum (fun n => unitTorusBochnerModeEmbed μ n (unitTorusBochnerCoefficient μ n q)) q := by
+  let c := fun n => unitTorusBochnerCoefficient μ n q
+  have hc := summable_unitTorusBochner_coefficient_sq μ q
+  have h := summable_unitTorusBochner_modeEmbed μ c hc
+  convert h.hasSum using 1
+  apply unitTorusBochnerCoefficient_injective μ
+  funext n
+  change c n = unitTorusBochnerCoefficient μ n (∑' i, unitTorusBochnerModeEmbed μ i (c i))
+  rw [(unitTorusBochnerCoefficient μ n).map_tsum h,tsum_eq_single n]
+  · exact (unitTorusBochnerCoefficient_embed_same μ n (c n)).symm
+  · exact fun i hi => unitTorusBochnerCoefficient_embed_other μ n i hi.symm (c i)
 
 set_option maxHeartbeats 1400000 in
 /-- The spatial difference quotient bound synthesizes a field with the

@@ -1,4 +1,5 @@
 import DufetelleMath.MathematicalFinance.PeriodicSobolevTranslation
+import DufetelleMath.MathematicalFinance.TangentSobolevCurrents
 import Foundations.Analysis.ZeroTraceGraphTransport
 import DufetelleMath.MathematicalFinance.PeriodicHigherEnergyDerivative
 import DufetelleMath.MathematicalFinance.PeriodicEnergyBochnerAdjoint
@@ -53,6 +54,45 @@ theorem periodicUnitH1Translate_value (c : ℝ × ℝ) (u : H₁) :
 translation. -/
 def periodicUnitDualTranslate (c : ℝ × ℝ) : Dual →L[ℝ] Dual :=
   (ContinuousLinearMap.compL ℝ H₁ H₁ ℝ).flip (periodicUnitH1Translate c).symm.toContinuousLinearEquiv.toContinuousLinearMap
+
+set_option maxHeartbeats 1000000 in
+/-- The two derivative coordinates follow the same rectangle translation as the value. -/
+theorem periodicUnitH1Translate_gradients (c : ℝ × ℝ) (u : H₁) :
+    let P := periodicRectangleRealTranslate zero_lt_one zero_lt_one (normalizedTorusPoint 1 1 c)
+    (periodicUnitH1Translate c u).val.2.1 = P u.val.2.1 ∧
+      (periodicUnitH1Translate c u).val.2.2 = P u.val.2.2 := by
+  intro P
+  let i : PeriodicDerivativeIndex 1 := ⟨(1,0), by decide⟩
+  let j : PeriodicDerivativeIndex 1 := ⟨(0,1), by decide⟩
+  let z := periodicUnitFirstJetEquiv.symm u
+  have ex : z.val i = u.val.2.1 :=
+    congrArg (fun g : H₁ => g.val.2.1) (periodicUnitFirstJetEquiv.apply_symm_apply u)
+  have ey : z.val j = u.val.2.2 :=
+    congrArg (fun g : H₁ => g.val.2.2) (periodicUnitFirstJetEquiv.apply_symm_apply u)
+  constructor
+  · change (periodicSobolevHnTranslate zero_lt_one zero_lt_one 1 c z).val i = P u.val.2.1
+    rw [periodicSobolevHnTranslate_coordinate,ex]
+  · change (periodicSobolevHnTranslate zero_lt_one zero_lt_one 1 c z).val j = P u.val.2.2
+    rw [periodicSobolevHnTranslate_coordinate,ey]
+
+/-- Negative divergence is equivariant for physical translations of both currents. -/
+theorem periodicUnitCurrentsNegativeDivergence_translate (c : ℝ × ℝ) (J K : PeriodicRectangleL2 1 1) :
+    let P := periodicRectangleRealTranslate zero_lt_one zero_lt_one (normalizedTorusPoint 1 1 c)
+    periodicUnitDualTranslate c (periodicCurrentsNegativeDivergence 1 1 (J,K)) =
+      periodicCurrentsNegativeDivergence 1 1 (P J,P K) := by
+  intro P
+  let U := periodicUnitH1Translate c
+  apply ContinuousLinearMap.ext
+  intro v
+  change periodicCurrentsNegativeDivergence 1 1 (J,K) (U.symm v) =
+    periodicCurrentsNegativeDivergence 1 1 (P J,P K) v
+  rw [periodicCurrentsNegativeDivergence_apply,periodicCurrentsNegativeDivergence_apply]
+  have h := periodicUnitH1Translate_gradients c (U.symm v)
+  have e := U.apply_symm_apply v
+  change (U (U.symm v)).val.2.1 = P (U.symm v).val.2.1 ∧
+    (U (U.symm v)).val.2.2 = P (U.symm v).val.2.2 at h
+  rw [e] at h
+  rw [h.1,h.2,P.inner_map_map,P.inner_map_map]
 
 set_option maxHeartbeats 1700000 in
 set_option synthInstance.maxHeartbeats 160000 in

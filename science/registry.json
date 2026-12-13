@@ -3679,6 +3679,29 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.calibration.periodic-weak-generator-coefficient-increment",
+      "title": "Quantitative coefficient dependence of the weak periodic tangent generator",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.norm_tangentSpatialOperatorFromCoefficients_sub_le",
+      "import_module": "DufetelleMath.MathematicalFinance.TangentCoefficientOperators",
+      "keywords": [
+        "spatial coefficients",
+        "weak generator",
+        "operator norm",
+        "fibre average"
+      ],
+      "status": "certified",
+      "hypotheses": "The nine spatial coefficients of each current pair are bounded by C in supremum norm, and corresponding coefficients differ by at most epsilon.",
+      "conclusion": "The negative divergences of the two current pairs differ by at most 2(3+6C) times epsilon in the operator norm from periodic H¹ to its dual.",
+      "proof": "Use the contraction of multiplication in the coefficient supremum norm, the fibre projection and the three jet coordinates. Expand each two-coefficient difference and bound the negative divergence by 2 using the flux pairings.",
+      "limits": "The estimate concerns unit periods and the original maximum norms of the jets and currents.",
+      "related": [
+        "dfm.calibration.periodic-weak-energy-adjoint-translation"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.calibration.periodic-weak-energy-adjoint-translation",
       "title": "Conjugation by physical translation on the weak periodic energy graph",
       "domain": "calibration",
