@@ -55,9 +55,9 @@ section	type	référence	label	page	titre	dépendances explicites	statut	déclar
 14	identité ou inégalité numérotée	9	eq:noncompactenergy	25	—	—	Non commencé	—
 14	identité ou inégalité numérotée	10	eq:bilin	25	—	—	Non commencé	—
 15	section	15	sec:weakobservable	27	Une identité de risque pour deux lois recalibrées	—	Recensement des résultats	—
-15	proposition	15.1	prop:dualdef	28	Défaut dual exact, sans dérivée de la loi	cor:multidatenoncompact	Non commencé	—
-15	identité ou inégalité numérotée	11	eq:expost	28	—	—	Non commencé	—
-15	identité ou inégalité numérotée	12	eq:dualdef	28	—	—	Non commencé	—
+15	proposition	15.1	prop:dualdef	28	Défaut dual exact, sans dérivée de la loi	cor:multidatenoncompact	Le défaut de prix est identifié à partir du bilan faible testé et des paires intégrables. Les inégalités de Hölder donnent le reste du quotient, puis les bornes intégrées pour des rapports de densité et des signes bornés. La construction des bilans pour les lois marquées et le passage aux coupures non compactes restent ouverts.	DufetelleMath.MathematicalFinance.calibratedWeakPrice_defect_eq; lpNorm_relativeCalibratedVarianceChange_remainder_le; lpNorm_relativeCalibratedVarianceChange_le; integral_markedVarianceDefect_abs_le
+15	identité ou inégalité numérotée	11	eq:expost	28	—	—	Les deux restes algébriques sont exacts avec le dénominateur non nul et la variance nouvelle non négative. Le quotient multiplie le coefficient diagonal physique et sa racine multiplie le coefficient croisé, y compris à corrélation nulle.	DufetelleMath.MathematicalFinance.calibratedVariance_and_cross_relativeChange; relativeCalibratedVarianceChange_sub_linear; sqrt_varianceChange_sub_linear
+15	identité ou inégalité numérotée	12	eq:dualdef	28	—	—	Identité testée sur une famille finie de lignes, avec séparation de la direction directe de marché, du résidu linéarisé et des deux restes exacts. Le bilan faible des lignes est une hypothèse.	DufetelleMath.MathematicalFinance.calibratedWeakFlux_difference_eq_linear_and_defects; calibratedWeakPrice_defect_eq
 16	section	16	sec:summarynew	29	Portée des extensions et dépendances scientifiques	—	Recensement des résultats	—
 17	section	17	sec:finitecontrast	31	Branche de contraste fini et corrélation prescrite	—	Recensement des résultats	—
 17	théorème	17.1	th:arbit	31	Trace produit sur le domaine entier	sec:realbranch, sec:comp	Non commencé	—

@@ -3679,6 +3679,27 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.calibration.exact-weak-dual-price-defect",
+      "title": "Exact dual weak price defect for a pair of calibrated laws",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.calibratedWeakPrice_defect_eq",
+      "import_module": "DufetelleMath.MathematicalFinance.ExactDualFluxDefect",
+      "keywords": [
+        "weak calibration",
+        "adjoint defect",
+        "marked densities",
+        "relative flux remainders"
+      ],
+      "status": "certified",
+      "hypotheses": "The two tested weak balances give the stated difference of horizontal fluxes. All linear and remainder pairings on the finitely many marked lines are integrable.",
+      "conclusion": "The price change minus the direct source pairing is the residual of the state-only linear pairing plus the sum of the diagonal and crossed flux defects.",
+      "proof": "Expand the calibrated quotient and its square root. Split the direct market variation from the linear part of the weak flux. Integrate the exact remainder identities over every line.",
+      "limits": "The common balance includes time, factor, trace and marking terms. The weak balance for a specific diffusion and the convergence of noncompact test cutoffs are inputs.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.finite-energy-squared-return-price-interval",
       "title": "Rational squared-return price interval for a finite-energy Itô increment",
       "domain": "finance",
