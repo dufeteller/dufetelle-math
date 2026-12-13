@@ -1759,6 +1759,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearMarginal`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.twoFixing_put_hedge_upper`
 after `import DufetelleMath.MathematicalFinance.SemiStaticHedge`. [Lean source](../DufetelleMath/MathematicalFinance/SemiStaticHedge.lean)
 
+### Short-time unforced primitive from a stationary periodic reference
+
+`dfm.pde.periodic-lsv-stationary-cutoff-unforced-primitive` · Level A · Certified
+
+**Hypotheses.** The physical reference density is stationary. A continuous representative of its spatial source is cut to an initial interval, and the centered residual reaches that cutoff source.
+
+**Conclusion.** The restricted perturbed density satisfies the unforced primitive equation on the initial interval with the reference initial value.
+
+**Formal proof.** Use the stationarity of the continuous representative and the time graph compatibility to identify the reference Bochner value. The cutoff cancels the centering term on the shorter interval, and the perturbed value has zero initial increment there.
+
+**Scope.** The source on the shorter interval is the restriction of the auxiliary spatial source.
+
+Lean declaration `DufetelleMath.MathematicalFinance.periodicStationaryRecalibration_unforced_initialPrimitive`
+after `import DufetelleMath.MathematicalFinance.PeriodicUnforcedReference`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicUnforcedReference.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Stochastic superposition of a positive classical periodic comparator
 
 `dfm.calibration.periodic-comparator-superposition` · Level A · Certified
@@ -1807,6 +1824,23 @@ after `import LSV.StrongExistence.CalibratedLogRealization`. [Lean source](../LS
 
 Lean declaration `DufetelleMath.MathematicalFinance.transport_objective_le_dual`
 after `import DufetelleMath.MathematicalFinance.TransportDualBound`. [Lean source](../DufetelleMath/MathematicalFinance/TransportDualBound.lean)
+
+### Unforced periodic recalibration with the reference initial value
+
+`dfm.pde.periodic-lsv-unforced-initial-value` · Level A · Certified
+
+**Hypotheses.** The reference satisfies the Bochner primitive equation, and the perturbation solves the centered residual with zero initial trace.
+
+**Conclusion.** The perturbed physical density satisfies the unforced Bochner primitive equation with the source at the new data and the same continuous initial trace.
+
+**Formal proof.** Add the zero-trace primitive relation to the reference primitive relation. The residual identity gives the total derivative as the perturbed physical source.
+
+**Scope.** The result is stated in the Sobolev Bochner graph.
+
+Lean declaration `DufetelleMath.MathematicalFinance.periodicRecalibration_unforcedPrimitive`
+after `import DufetelleMath.MathematicalFinance.PeriodicUnforcedReference`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicUnforcedReference.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
 
 ### Worst compatible price diameter and minimax marking
 

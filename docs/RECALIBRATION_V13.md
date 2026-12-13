@@ -1231,8 +1231,10 @@ référence est la dérivée d’état du résidu parabolique. Les constantes
 `H_j = (2j/R)^j M_N` donnent les rayons `Rp`, `Rd` et les trois bornes
 `U_j` du manuscrit dès que la dérivée d’état à la référence est inversible
 et que son inverse est borné par `B`. La branche existe pour le résidu
-centré `u_t + N(0) − N(u,e)`, qui correspond à l’équation non forcée
-lorsque la densité de référence satisfait (1).
+centré `u_t + N(0) − N(u,e)`. Lorsque la référence satisfait l’équation (1)
+au sens de la primitive de Bochner, la densité `p+u` satisfait la même
+équation avec les données perturbées et retrouve la trace initiale de `p`.
+[Primitive non forcée](../DufetelleMath/MathematicalFinance/PeriodicUnforcedReference.lean)
 
 La [marge physique sur le cylindre](../DufetelleMath/MathematicalFinance/PeriodicPhysicalAdmissibility.lean)
 est uniformément positive pour des champs de référence ponctuellement
@@ -1288,8 +1290,11 @@ de la branche donne l’analyticité en présence de la source fixe. Un même
 `τ` suffit pour toutes les données du rayon réduit. Lorsque la source
 continue représente la valeur du résidu spatial à la référence, sa
 coupure annule le terme de centrage presque partout sur `(0,τ]`. Le
-raccord à la référence stationnaire du tore reste ouvert.
-[Branche analytique forcée](../Foundations/Analysis/PreconditionedSourceBranch.lean) · [Coupure initiale](../Foundations/Analysis/ShortTimeSource.lean)
+raccord est établi pour une référence dont la densité est stationnaire
+et dont la source de référence admet le représentant continu prescrit.
+Lean obtient alors l’équation non forcée au sens de la primitive de
+Bochner sur `(0,τ]` avec la valeur initiale prescrite.
+[Calcul stationnaire](../DufetelleMath/MathematicalFinance/PeriodicUnforcedReference.lean) · [Branche analytique forcée](../Foundations/Analysis/PreconditionedSourceBranch.lean) · [Coupure initiale](../Foundations/Analysis/ShortTimeSource.lean)
 
 La restriction du graphe aux temps de `(0,τ]` conserve l’identité de
 primitive à trace initiale nulle. Les opérateurs paraboliques commutent

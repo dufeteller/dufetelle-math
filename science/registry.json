@@ -2524,6 +2524,52 @@
           "dfm.analysis.analytic-forced-branch-initial-cutoff"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-unforced-initial-value",
+        "title": "Unforced periodic recalibration with the reference initial value",
+        "domain": "mathematical-finance",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.periodicRecalibration_unforcedPrimitive",
+        "import_module": "DufetelleMath.MathematicalFinance.PeriodicUnforcedReference",
+        "keywords": [
+          "periodic LSV",
+          "affine primitive",
+          "initial value"
+        ],
+        "status": "certified",
+        "hypotheses": "The reference satisfies the Bochner primitive equation, and the perturbation solves the centered residual with zero initial trace.",
+        "conclusion": "The perturbed physical density satisfies the unforced Bochner primitive equation with the source at the new data and the same continuous initial trace.",
+        "proof": "Add the zero-trace primitive relation to the reference primitive relation. The residual identity gives the total derivative as the perturbed physical source.",
+        "limits": "The result is stated in the Sobolev Bochner graph.",
+        "related": [
+          "dfm.pde.periodic-lsv-branch-from-physical-endpoint"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-stationary-cutoff-unforced-primitive",
+        "title": "Short-time unforced primitive from a stationary periodic reference",
+        "domain": "mathematical-finance",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.periodicStationaryRecalibration_unforced_initialPrimitive",
+        "import_module": "DufetelleMath.MathematicalFinance.PeriodicUnforcedReference",
+        "keywords": [
+          "periodic LSV",
+          "stationary reference",
+          "short interval",
+          "initial condition"
+        ],
+        "status": "certified",
+        "hypotheses": "The physical reference density is stationary. A continuous representative of its spatial source is cut to an initial interval, and the centered residual reaches that cutoff source.",
+        "conclusion": "The restricted perturbed density satisfies the unforced primitive equation on the initial interval with the reference initial value.",
+        "proof": "Use the stationarity of the continuous representative and the time graph compatibility to identify the reference Bochner value. The cutoff cancels the centering term on the shorter interval, and the perturbed value has zero initial increment there.",
+        "limits": "The source on the shorter interval is the restriction of the auxiliary spatial source.",
+        "related": [
+          "dfm.pde.periodic-lsv-unforced-initial-value",
+          "dfm.pde.periodic-lsv-initial-interval-inverse-bound"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [
