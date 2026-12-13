@@ -1465,6 +1465,16 @@ solution et sa différentiabilité échoue en zéro. Le raccord des surfaces
 continues admissibles au domaine périodique reste à établir.
 [Reconstruction et différentiel de Dupire](../DufetelleMath/MathematicalFinance/ActiveQuoteReconstruction.lean)
 
+Une perturbation de prix localisée en strike a une amplitude uniforme
+en `ε/(n+1)²`. Sur le plateau de la coupure, sa courbure varie
+exactement de `−ε` au strike central, à toute fréquence. La dérivée en
+maturité est conservée. Des marges strictes de décroissance en strike
+et de convexité, exprimées par les bornes sur la coupure et ses deux
+dérivées, assurent les mêmes signes pour les surfaces perturbées.
+Au strike central, la variance de Dupire a un écart strictement
+positif et indépendant de la fréquence.
+[Contre-exemple à la continuité en prix uniformes](../DufetelleMath/MathematicalFinance/DupireUniformPriceObstruction.lean)
+
 ## Sensibilités numériques du §9
 
 Sur un sous-espace conforme de dimension finie, la projection orthogonale

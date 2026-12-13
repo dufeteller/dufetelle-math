@@ -3395,6 +3395,26 @@
       "limits": "The density theorem uses the L² norm. Quantitative first-order bounds are available under the time regularity hypotheses of the associated interpolation estimates.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.calibration.dupire-uniform-price-obstruction",
+      "title": "Uniform price convergence with a fixed Dupire variance gap",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.exists_dupire_uniform_price_obstruction",
+      "import_module": "DufetelleMath.MathematicalFinance.DupireUniformPriceObstruction",
+      "keywords": [
+        "Dupire variance",
+        "strike curvature",
+        "uniform price convergence"
+      ],
+      "status": "certified",
+      "hypotheses": "The prices have the prescribed maturity and strike derivatives. The maturity derivative is positive, the strike slope and curvature have strict margins, and a bounded strike cutoff with bounded first and second derivatives equals one at the central strike with vanishing second derivative.",
+      "conclusion": "There are uniformly vanishing price perturbations preserving maturity growth, strike decrease and convexity on the domain, with the same strictly positive Dupire variance gap at the central strike for every frequency.",
+      "proof": "Multiply a centered cosine by the strike cutoff and the inverse square frequency. Differentiate twice, use uniform derivative budgets and evaluate the resulting curvature shift at the center.",
+      "limits": "The statement concerns the Dupire quotient on its price domain and leaves the design of complete price surface reconstructions to separate results.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
