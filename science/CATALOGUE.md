@@ -1395,6 +1395,23 @@ This result was already indexed in release 1.0.0.
 
 ## Mathematical finance
 
+### Analytic recalibration branch from the physical endpoint inverse
+
+`dfm.pde.periodic-lsv-branch-from-physical-endpoint` · Level A · Certified
+
+**Hypotheses.** Use the unit-periodic smooth primitive jets, a strict correlation bound and the lower bound and time derivative control of the conditional density required by the endpoint inverse theorem.
+
+**Conclusion.** The physical reference fields admit an analytic centered branch with a positive quantitative radius below the common half-margin. The four reciprocal constraints and the reference square-root representation are retained.
+
+**Formal proof.** Identify the Fréchet state derivative with the physical endpoint tangent, transfer its bounded inverse into the renormalized state norm, and apply the periodic analytic branch at the radius chosen by the admissibility estimate.
+
+**Scope.** The branch solves the centered equation. Identifying it with the original unforced equation uses the evolution equation of the reference.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_analytic_periodicPhysicalReferenceBranch`
+after `import DufetelleMath.MathematicalFinance.PeriodicPhysicalReferenceBranch`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicPhysicalReferenceBranch.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Butterfly price extrema at exact grid put prices
 
 `dfm.finance.exact-grid-butterfly-extrema` · Level A · Certified

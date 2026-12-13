@@ -2477,6 +2477,30 @@
           "dfm.analysis.continuous-source-initial-bochner-cutoff"
         ],
         "guide": "docs/RECALIBRATION_V13.md"
+      },
+      {
+        "id": "dfm.pde.periodic-lsv-branch-from-physical-endpoint",
+        "title": "Analytic recalibration branch from the physical endpoint inverse",
+        "domain": "mathematical-finance",
+        "tier": "A",
+        "name": "DufetelleMath.MathematicalFinance.exists_analytic_periodicPhysicalReferenceBranch",
+        "import_module": "DufetelleMath.MathematicalFinance.PeriodicPhysicalReferenceBranch",
+        "keywords": [
+          "periodic LSV",
+          "physical reference",
+          "analytic branch",
+          "conditional density"
+        ],
+        "status": "certified",
+        "hypotheses": "Use the unit-periodic smooth primitive jets, a strict correlation bound and the lower bound and time derivative control of the conditional density required by the endpoint inverse theorem.",
+        "conclusion": "The physical reference fields admit an analytic centered branch with a positive quantitative radius below the common half-margin. The four reciprocal constraints and the reference square-root representation are retained.",
+        "proof": "Identify the Fréchet state derivative with the physical endpoint tangent, transfer its bounded inverse into the renormalized state norm, and apply the periodic analytic branch at the radius chosen by the admissibility estimate.",
+        "limits": "The branch solves the centered equation. Identifying it with the original unforced equation uses the evolution equation of the reference.",
+        "related": [
+          "dfm.pde.periodic-lsv-quantitative-recalibration-branch",
+          "dfm.pde.periodic-lsv-positive-perturbation-margin"
+        ],
+        "guide": "docs/RECALIBRATION_V13.md"
       }
   ],
   "open_questions": [

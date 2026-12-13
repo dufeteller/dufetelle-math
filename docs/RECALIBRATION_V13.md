@@ -1244,6 +1244,15 @@ admettent un rayon positif sous tout plafond positif. On peut donc choisir
 `R` sous la demi-marge en conservant les estimations de Cauchy. Dans les
 boules de contraction, la norme somme est au plus `Rp + Rd ≤ R/2`.
 
+Pour une référence lisse du tore unité avec les hypothèses quantitatives
+sur la densité conditionnelle, l’inverse au bout du chemin physique
+fournit le majorant `B` dans la norme d’état. La construction récupère
+les six champs de référence et la racine positive, choisit `R` sous la
+demi-marge, puis obtient la branche analytique et les constantes `H_j`
+correspondantes. Le certificat conserve les quatre contraintes sur les
+inverses, utilisables pour retrouver le quotient physique.
+[Branche à la référence physique](../DufetelleMath/MathematicalFinance/PeriodicPhysicalReferenceBranch.lean)
+
 Les [restes intégraux le long d’un segment](../Foundations/Analysis/TaylorSegmentRemainder.lean)
 donnent les facteurs `1/2` au premier ordre et `1/6` au second ordre.
 On applique le théorème de Taylor à `t ↦ u(e + tv)` sur `[0,1]`, puis
