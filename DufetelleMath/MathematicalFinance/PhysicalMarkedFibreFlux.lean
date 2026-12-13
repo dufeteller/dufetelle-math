@@ -63,12 +63,20 @@ theorem physicalMarkedFibreFlux_remainders_eq {q U W m f f' c : ℝ}
             (U-W) * (Real.sqrt m * (Real.sqrt m*f))/2)) := by ring
       _ = _ := by rw [hWeightedCross', hWeighted, hWeightedFix, hDiag, hFix]; ring
 
-/-- The CIR multiplier times the normalized reference square root is the
-physical multiplier `√(ξ y)`, including the endpoint `y = 0`. -/
+/-- The factor multiplier in terms of its variance coefficient `ξ`,
+including the endpoint `y = 0`. -/
 theorem cirMultiplier_eq_normalizedProduct {ξ θ y : ℝ} (hξ : 0 ≤ ξ)
     (hθ : 0 < θ) (hy : 0 ≤ y) :
     Real.sqrt (ξ*y) = Real.sqrt (ξ*θ) * Real.sqrt (y/θ) := by
   rw [Real.sqrt_mul hξ, Real.sqrt_mul hξ, Real.sqrt_div hy]
+  field_simp [Real.sqrt_ne_zero'.mpr hθ]
+
+/-- The CIR normalization in terms of the diffusion coefficient `ξ` of
+`ξ √y dW`. The constant multiplying the normalized square root is `ξ √θ`. -/
+theorem cirDiffusionMultiplier_eq_normalizedProduct {ξ θ y : ℝ}
+    (hθ : 0 < θ) (hy : 0 ≤ y) :
+    ξ * Real.sqrt y = (ξ * Real.sqrt θ) * Real.sqrt (y/θ) := by
+  rw [Real.sqrt_div hy]
   field_simp [Real.sqrt_ne_zero'.mpr hθ]
 
 /-- Normalizing the variance factor by the new conditional mean changes its
@@ -81,8 +89,8 @@ theorem calibratedBumpedFactorWeight_eq {q q' A A' value : ℝ}
 /-- The factor variation estimates in the original density units. Both
 input densities and both signed marks have been divided by the original
 price marginal `q`. The CIR coefficient `c` may be zero. At a CIR product
-reference it is `√(ξ θ)`, which restores the physical `√(ξ y)` factor in the
-third remainder via `cirMultiplier_eq_normalizedProduct`. -/
+reference it is `ξ √θ`, which restores the physical `ξ √y` factor in the
+third remainder via `cirDiffusionMultiplier_eq_normalizedProduct`. -/
 theorem physicalMarkedFibreFlux_integral_bounds {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) (m p p' f f' : Ω → ℝ) {q c G : ℝ} (hq : 0 < q) (hc : 0 ≤ c)
     (hmMeas : AEMeasurable m μ) (hfMeas : AEMeasurable f μ) (hf'Meas : AEMeasurable f' μ)
@@ -141,5 +149,39 @@ theorem physicalMarkedFibreFlux_integral_bounds {Ω : Type*} [MeasurableSpace Ω
     simp_rw [abs_mul,abs_of_pos hq,abs_of_nonneg hc,integral_const_mul]
     rw [mul_assoc (c*q) z]
     exact hcR
+
+/-- The factor variation of the crossed flux tested with the actual CIR
+volatility multiplier `ξ √y`. The factor fibre measure is supported on
+nonnegative values and the reference factor mean is `θ`. -/
+theorem cirMarkedFibreFlux_integral_bound
+    (μ : Measure ℝ) (p p' f f' : ℝ → ℝ) {q ξ θ G : ℝ}
+    (hq : 0 < q) (hξ : 0 ≤ ξ) (hθ : 0 < θ) (hy : ∀ᵐ y ∂μ, 0 ≤ y)
+    (hfMeas : AEMeasurable f μ) (hf'Meas : AEMeasurable f' μ)
+    (hp₀ : ∀ᵐ y ∂μ, 0 ≤ p y) (hp'₀ : ∀ᵐ y ∂μ, 0 ≤ p' y)
+    (hp : Integrable p μ) (hp' : Integrable p' μ)
+    (hTilt : Integrable (fun y => (y/θ)*p y) μ) (hTilt' : Integrable (fun y => (y/θ)*p' y) μ)
+    (hP : (∫ y, p y ∂μ) = 1) (hM : (∫ y, (y/θ)*p y ∂μ) = 1)
+    (hU : 0 < ∫ y, p' y ∂μ) (hW : 0 < ∫ y, (y/θ)*p' y ∂μ) (hG : 0 ≤ G)
+    (hMark : ∀ᵐ y ∂μ, |f y| ≤ G*p y) (hMark' : ∀ᵐ y ∂μ, |f' y| ≤ G*p' y)
+    (hDelta : Integrable (fun y => (1+y/θ)*|f' y-f y|) μ) :
+    let U := ∫ y, p' y ∂μ
+    let W := ∫ y, (y/θ)*p' y ∂μ
+    let z := ∫ y, (1+y/θ)*|p' y-p y| ∂μ
+    let zi := ∫ y, (1+y/θ)*|f' y-f y| ∂μ
+    let bump := fun y => (y/θ)*(U/W)
+    let RL := fun y => Real.sqrt (bump y)*(q*f' y) - Real.sqrt (y/θ)*(q*f y) -
+      (Real.sqrt (y/θ)*(q*f' y-q*f y) + (U-W)*(Real.sqrt (y/θ)*(q*f y))/2)
+    (∫ y, |(ξ*Real.sqrt y)*RL y| ∂μ) ≤ ξ*Real.sqrt θ*q*z*(zi+5*G*z) := by
+  intro U W z zi bump RL
+  have hm : AEMeasurable (fun y : ℝ => y/θ) μ := (measurable_id.div_const θ).aemeasurable
+  have hm₀ := hy.mono fun y hy => div_nonneg hy hθ.le
+  have hc : 0 ≤ ξ*Real.sqrt θ := mul_nonneg hξ (Real.sqrt_nonneg θ)
+  have he : (fun y => |(ξ*Real.sqrt y)*RL y|) =ᵐ[μ]
+      fun y => |((ξ*Real.sqrt θ)*Real.sqrt (y/θ))*RL y| := by
+    filter_upwards [hy] with y hy
+    rw [cirDiffusionMultiplier_eq_normalizedProduct hθ hy]
+  rw [integral_congr_ae he]
+  exact (physicalMarkedFibreFlux_integral_bounds μ (fun y => y/θ) p p' f f' hq hc
+    hm hfMeas hf'Meas hm₀ hp₀ hp'₀ hp hp' hTilt hTilt' hP hM hU hW hG hMark hMark' hDelta).2.2
 
 end DufetelleMath.MathematicalFinance

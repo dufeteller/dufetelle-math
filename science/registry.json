@@ -3723,6 +3723,29 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.calibration.compensated-product-reference-flux-balance",
+      "title": "Interior flux balance for the compensated product reference",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.compensatedProductReference_fluxBalance",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRProductCompensation",
+      "keywords": [
+        "product reference",
+        "compensating flux",
+        "vertical derivative",
+        "stationary gamma factor"
+      ],
+      "status": "certified",
+      "hypotheses": "The scalar price density obeys the price current equation and the vertical compensating primitive has derivative equal to the centered variance multiplier times the stationary density.",
+      "conclusion": "The sum of the diagonal price flux and the crossed flux equals the time derivative of the product density.",
+      "proof": "Differentiate the separated factors. The diagonal price term carries the multiplier m, and the crossed term carries 1 minus m, so their sum gives the full time derivative of the product.",
+      "limits": "This identity holds for the interior derivatives. A distributional equation at a natural boundary and a stochastic realization require further hypotheses.",
+      "related": [
+        "dfm.calibration.physical-marked-fibre-flux-bounds"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.finite-energy-squared-return-price-interval",
       "title": "Rational squared-return price interval for a finite-energy Itô increment",
       "domain": "finance",
