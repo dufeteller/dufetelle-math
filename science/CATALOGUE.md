@@ -141,6 +141,23 @@ after `import Foundations.Analysis.TerminalTraceTransposition`. [Lean source](..
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Density of uniform step rates in Bochner L²
+
+`dfm.analysis.uniform-time-step-rate-density` · Level A · Certified
+
+**Hypotheses.** The measure is Lebesgue restricted to a finite time interval. The prescribed rate is Bochner L² in a real normed space.
+
+**Conclusion.** For each positive error tolerance and every sufficiently fine uniform time mesh, some piecewise constant rate lies within the tolerance in the L² norm.
+
+**Formal proof.** Bounded continuous rates are dense in Bochner L². Uniform continuity on the closed time interval controls the error of sampling at the left endpoint of each cell.
+
+**Scope.** The density theorem uses the L² norm. Quantitative first-order bounds are available under the time regularity hypotheses of the associated interpolation estimates.
+
+Lean declaration `DufetelleMath.Analysis.eventually_exists_timeMeshStepRate_dist_lt`
+after `import Foundations.Analysis.TimeMeshApproximation`. [Lean source](../Foundations/Analysis/TimeMeshApproximation.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Exact factorial Taylor bounds on a Banach-space segment
 
 `dfm.analysis.analytic-branch-taylor-segment-remainders` · Level A · Certified

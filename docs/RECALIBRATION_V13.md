@@ -1526,10 +1526,16 @@ par morceaux. L’image de cette construction linéaire est un espace
 d’essai conforme de dimension finie. Sur cet espace, Lean vérifie
 l’unicité du minimiseur et ses deux bornes de résidu pour toute
 application périodique inversible du graphe vers la source. Les
-estimations temporelles s’appliquent aux coordonnées de Bochner.
-Le taux combiné `N⁻ʲ + k` et la convergence générale par densité de
+estimations temporelles s’appliquent aux coordonnées de Bochner,
+y compris avec une norme équivalente à une norme hilbertienne. Le
+contrôle du taux dans ce cas fait apparaître la norme du changement
+de coordonnées. Sur les maillages uniformes, les taux constants
+par morceaux approchent toute donnée de Bochner `L²`. La preuve
+utilise la densité des fonctions continues bornées et estime
+l’erreur d’échantillonnage par leur module de continuité sur
+l’intervalle de temps. Le taux combiné `N⁻ʲ + k` et la convergence générale par densité de
 cet espace d’essai restent à établir.
-[Espace d’essai et minimiseur](../DufetelleMath/MathematicalFinance/PeriodicConformingSpaceTime.lean) · [Reconstruction et erreurs de Bochner](../Foundations/Analysis/TimeMeshReconstruction.lean) · [Borne spectrale dans le graphe](../DufetelleMath/MathematicalFinance/PeriodicFourierGraphTail.lean) · [Troncature dans le graphe parabolique](../DufetelleMath/MathematicalFinance/PeriodicFourierGraphTruncation.lean)
+[Espace d’essai et minimiseur](../DufetelleMath/MathematicalFinance/PeriodicConformingSpaceTime.lean) · [Reconstruction et erreurs de Bochner](../Foundations/Analysis/TimeMeshReconstruction.lean) · [Densité et transport des estimations](../Foundations/Analysis/TimeMeshApproximation.lean) · [Borne spectrale dans le graphe](../DufetelleMath/MathematicalFinance/PeriodicFourierGraphTail.lean) · [Troncature dans le graphe parabolique](../DufetelleMath/MathematicalFinance/PeriodicFourierGraphTruncation.lean)
 
 ## Obstacles sur les domaines non compacts au §10
 
