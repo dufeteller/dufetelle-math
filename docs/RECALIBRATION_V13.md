@@ -1337,6 +1337,11 @@ Quand le générateur passe de `L` à `K`
 et le payoff de `Φ` à `Ψ`, la variation appliquée à `Lz` vaut
 `(Ψ − Φ)(tr z) − λ_K((K − L)z)`. Le signe suit de `Lz = Kz − (K − L)z`
 et correspond à l’identité affichée dans le manuscrit.
+Si le générateur est conjugué par des équivalences des espaces d’état
+et de source et que la trace commute avec l’équivalence terminale,
+l’adjoint se transporte par l’inverse de l’équivalence des sources.
+La différence en norme d’opérateur est majorée par
+`(‖Ψ−Φ‖ ‖tr‖ + ‖λ_K‖ ‖K−L‖) ‖L⁻¹‖`.
 
 Le prix terminal est analytique sur la branche et sa dérivée vaut
 `λ(f_e)` sous la borne d’inversibilité du différentiel d’état. La

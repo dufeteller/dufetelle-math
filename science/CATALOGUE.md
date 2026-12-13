@@ -124,6 +124,23 @@ after `import Foundations.Analysis.ComplexCauchyBounds`. [Lean source](../Founda
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Conjugacy and norm of the change in a transposed terminal trace
+
+`dfm.analysis.terminal-adjoint-operator-perturbation` · Level A · Certified
+
+**Hypotheses.** Use two invertible bounded generators with the same bounded trace and possibly different terminal payoffs.
+
+**Conclusion.** The change of the source adjoint is bounded by the changes in the terminal payoff and the generator, multiplied by the norm of the reference inverse.
+
+**Formal proof.** Use the exact transposition perturbation identity on the inverse image of an arbitrary source and bound each of its two terms in operator norm.
+
+**Scope.** The operator bound uses the given norms of the trace, inverse and translated adjoint.
+
+Lean declaration `DufetelleMath.Analysis.norm_terminalTraceTransposition_sub_le`
+after `import Foundations.Analysis.TerminalTraceTransposition`. [Lean source](../Foundations/Analysis/TerminalTraceTransposition.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Exact factorial Taylor bounds on a Banach-space segment
 
 `dfm.analysis.analytic-branch-taylor-segment-remainders` · Level A · Certified

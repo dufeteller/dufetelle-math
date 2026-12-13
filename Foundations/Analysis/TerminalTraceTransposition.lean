@@ -44,5 +44,54 @@ theorem terminalTraceTransposition_perturbation (L K : X →L[ℝ] Y) (hL : L.Is
   simp only [sub_apply, map_sub, a, ← b]
   abel
 
+/-- Conjugate the state and source spaces and transport the terminal payoff
+by the associated trace map. The adjoint transports by the source map. -/
+theorem terminalTraceTransposition_conjugate
+    (L : X →L[ℝ] Y) (hL : L.IsInvertible) (tr : X →L[ℝ] V) (Φ : V →L[ℝ] ℝ)
+    (A : X ≃L[ℝ] X) (B : Y ≃L[ℝ] Y) (C : V ≃L[ℝ] V)
+    (htr : ∀ z, tr (A z) = C (tr z)) :
+    let K := B.toContinuousLinearMap.comp (L.comp A.symm.toContinuousLinearMap)
+    terminalTraceTransposition K tr (Φ.comp C.symm.toContinuousLinearMap) =
+      (terminalTraceTransposition L tr Φ).comp B.symm.toContinuousLinearMap := by
+  intro K
+  obtain ⟨L₀,hL₀⟩ := hL
+  let K₀ := (A.symm.trans L₀).trans B
+  have hK : K.IsInvertible := ⟨K₀, by ext z; exact congrArg B (congrFun (congrArg DFunLike.coe hL₀) (A.symm z))⟩
+  refine ((terminalTraceTransposition_spec K hK tr (Φ.comp C.symm.toContinuousLinearMap)).2.1 _ ?_).symm
+  intro z
+  change terminalTraceTransposition L tr Φ (B.symm (B (L (A.symm z)))) = Φ (C.symm (tr z))
+  rw [B.symm_apply_apply, (terminalTraceTransposition_spec L ⟨L₀,hL₀⟩ tr Φ).1,
+    ← A.apply_symm_apply z, htr, C.symm_apply_apply, A.symm_apply_apply]
+
+/-- The operator norm version of the perturbation identity. This applies to
+translated payoffs and generators once their increments are bounded. -/
+theorem norm_terminalTraceTransposition_sub_le (L K : X →L[ℝ] Y)
+    (hL : L.IsInvertible) (hK : K.IsInvertible) (tr : X →L[ℝ] V) (Φ Ψ : V →L[ℝ] ℝ) :
+    let adj := terminalTraceTransposition K tr Ψ
+    ‖adj - terminalTraceTransposition L tr Φ‖ ≤
+      (‖Ψ - Φ‖ * ‖tr‖ + ‖adj‖ * ‖K - L‖) * ‖L.inverse‖ := by
+  intro adj
+  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+  intro f
+  let z := L.inverse f
+  have hLf : L z = f := hL.self_apply_inverse f
+  calc
+    ‖(adj - terminalTraceTransposition L tr Φ) f‖
+      = ‖(Ψ - Φ) (tr z) - adj ((K - L) z)‖ := by
+        rw [← hLf, terminalTraceTransposition_perturbation L K hL hK tr Φ Ψ z]
+    _ ≤ ‖(Ψ - Φ) (tr z)‖ + ‖adj ((K - L) z)‖ := norm_sub_le _ _
+    _ ≤ (‖Ψ - Φ‖ * ‖tr‖) * ‖z‖ + (‖adj‖ * ‖K - L‖) * ‖z‖ := by
+      apply add_le_add
+      · rw [mul_assoc]
+        exact ((Ψ - Φ).le_opNorm _).trans
+          (mul_le_mul_of_nonneg_left (tr.le_opNorm _) (norm_nonneg _))
+      · rw [mul_assoc]
+        exact (adj.le_opNorm _).trans
+          (mul_le_mul_of_nonneg_left ((K - L).le_opNorm _) (norm_nonneg _))
+    _ = (‖Ψ - Φ‖ * ‖tr‖ + ‖adj‖ * ‖K - L‖) * ‖z‖ := (add_mul _ _ _).symm
+    _ ≤ (‖Ψ - Φ‖ * ‖tr‖ + ‖adj‖ * ‖K - L‖) * ‖L.inverse‖ * ‖f‖ := by
+      rw [mul_assoc]
+      exact mul_le_mul_of_nonneg_left (L.inverse.le_opNorm f) (by positivity)
+
 end
 end DufetelleMath.Analysis
