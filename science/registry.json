@@ -3679,6 +3679,29 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.calibration.periodic-bochner-variance-source-pairing",
+      "title": "Physical variance source pairing on the weak and higher Bochner jets",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.periodicBochnerVarianceSource_pairing_H2",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicBochnerVarianceSourcePairing",
+      "keywords": [
+        "variance risk density",
+        "Bochner adjoint",
+        "spatial integration by parts",
+        "weak source"
+      ],
+      "status": "certified",
+      "hypotheses": "The two bounded risk coefficients, the spatial source and the variance direction agree almost everywhere with the physical smooth-in-space representatives. The weak adjoint is the first-order restriction of the second-order Bochner field.",
+      "conclusion": "The original time-integrated energy pairing with the variance source equals the time-integrated price-coordinate pairing with the risk density of equation (7).",
+      "proof": "Extend the smooth integration by parts to all value jets in H² by continuity and density. Use Bochner multiplication and fibre integration to identify the two sides almost everywhere in time.",
+      "limits": "The physical variance direction is smooth in space on each represented time slice. Values are taken on the unit periodic rectangle.",
+      "related": [
+        "dfm.calibration.periodic-physical-terminal-adjoint-h2"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.calibration.periodic-physical-terminal-adjoint-h2",
       "title": "One-order Sobolev gain for the physical terminal adjoint",
       "domain": "calibration",

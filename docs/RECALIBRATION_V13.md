@@ -1518,6 +1518,16 @@ coïncide avec l’adjoint faible. La paire de cet adjoint avec la source
 d’énergie évalue le payoff terminal.
 [Gain de Sobolev sur le chemin physique](../DufetelleMath/MathematicalFinance/PeriodicPhysicalAdjointRegularity.lean) · [Payoffs périodiques dans le pivot](../DufetelleMath/MathematicalFinance/PeriodicTerminalPayoffShift.lean) · [Relèvement de Bochner par quotients de différences](../DufetelleMath/MathematicalFinance/PeriodicBochnerSobolevDifference.lean)
 
+La formule (7) se paire avec un jet périodique quelconque dans
+`H²`. Pour une direction lisse de variance locale, l’identité entre
+la source forte et la densité de risque passe du cœur lisse au
+graphe fermé par continuité des deux formes. Dans le temps, elle
+donne la même intégrale que l’appariement avec l’adjoint faible dès
+que la source duale et les représentants physiques coïncident
+presque partout. Le fonctionnel terminal évalue cette intégrale
+avec le même adjoint que celui construit par l’inverse d’énergie.
+[Appariement de la source spatiale](../DufetelleMath/MathematicalFinance/PeriodicVarianceSourcePairingH2.lean) · [Appariement de Bochner](../DufetelleMath/MathematicalFinance/PeriodicBochnerVarianceSourcePairing.lean)
+
 Pour le corollaire 6.2, le relèvement d’une donnée initiale suivi de la
 correction à trace nulle résout l’équation homogène et conserve la
 trace prescrite. L’opérateur qui relie les traces est analytique au
