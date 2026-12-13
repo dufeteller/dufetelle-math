@@ -26,6 +26,7 @@ import Foundations.Analysis.TimeMeshInterpolation
 import Foundations.Analysis.TimeMeshReconstruction
 import Foundations.Analysis.TimeMeshApproximation
 import Foundations.Analysis.TimeEnergyOperator
+import Foundations.Analysis.ZeroTraceGraphTransport
 import Foundations.Analysis.TimeEnergyRegularity
 import Foundations.Analysis.BoundedZeroTrace
 import Foundations.Analysis.TimeEnergyShift

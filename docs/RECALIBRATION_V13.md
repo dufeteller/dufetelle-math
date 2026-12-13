@@ -1473,6 +1473,14 @@ forte de chaque coordonnée donne un champ limite dans le même
 sous-espace fermé de valeurs.
 [Translation des jets](../DufetelleMath/MathematicalFinance/PeriodicSobolevTranslation.lean) · [Relèvement de la coupure](../DufetelleMath/MathematicalFinance/PeriodicFourierSobolevLift.lean) · [Limites de Bochner par coordonnées](../Foundations/Analysis/BochnerFiniteProduct.lean)
 
+Sur le graphe d’énergie faible, la translation simultanée de la
+valeur et de la source duale conserve l’identité du primitif
+et la trace initiale nulle. Elle commute avec l’évaluation
+terminale dans le pivot. Pour un opérateur faible inversible,
+son conjugué par cette translation a un adjoint obtenu en
+transportant les tests dans l’appariement de Bochner.
+[Conjugaison sur le graphe d’énergie](../DufetelleMath/MathematicalFinance/PeriodicWeakEnergyTranslation.lean)
+
 
 Pour le corollaire 6.2, le relèvement d’une donnée initiale suivi de la
 correction à trace nulle résout l’équation homogène et conserve la

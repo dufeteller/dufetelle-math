@@ -3677,6 +3677,29 @@
       "limits": "The theorem uses a finite family of coordinates and strong convergence.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.calibration.periodic-weak-energy-adjoint-translation",
+      "title": "Conjugation by physical translation on the weak periodic energy graph",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.periodicUnitEnergyTerminalAdjoint_translate",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicWeakEnergyTranslation",
+      "keywords": [
+        "weak energy graph",
+        "spatial translation",
+        "terminal adjoint"
+      ],
+      "status": "certified",
+      "hypotheses": "The graph has unit periods, zero initial trace and nonnegative time horizon. The original weak state operator is invertible.",
+      "conclusion": "The translated graph operator and terminal payoff produce the source adjoint obtained by pulling tests back through the physical translation of the primal energy jet.",
+      "proof": "The mass pairing is equivariant when the value and dual source are translated together. The Bochner primitive and terminal trace commute with the same transformation. Apply the exact transposition conjugation identity.",
+      "limits": "The conjugacy formula gives the shifted operator. Bounding its increment in terms of the shift remains a separate estimate for the physical coefficients.",
+      "related": [
+        "dfm.calibration.periodic-sobolev-jet-translation",
+        "dfm.calibration.periodic-energy-bochner-terminal-adjoint"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
