@@ -1504,9 +1504,14 @@ retrouve l’incrément entre les deux nœuds. La soustraction de cette
 moyenne est contractive dans `L²` hilbertien. Les deux estimations
 locales contrôlent l’erreur de valeur et l’erreur de dérivée par la
 longueur de la maille, fois la norme `L²` de la dérivée correspondante.
-L’assemblage des mailles, la projection de Fourier dans le graphe et
-la convergence au taux `N⁻ʲ + k` restent à établir.
-[Queue spectrale](../DufetelleMath/MathematicalFinance/PeriodicFourierTail.lean) · [Interpolation sur une maille](../Foundations/Analysis/TimeCellCentering.lean)
+La moyenne par maille conserve le primitif à tous les nœuds et donne
+une trajectoire continue affine par morceaux. Les estimations locales
+au carré s’additionnent. Sur un maillage uniforme de `[0,T]` à `n+1`
+mailles, chacune des deux bornes globales garde le facteur `T/(n+1)`.
+L’estimation de la dérivée utilise une dérivée seconde dans `L²`.
+La projection de Fourier dans le graphe et la convergence au taux
+`N⁻ʲ + k` restent à établir.
+[Queue spectrale](../DufetelleMath/MathematicalFinance/PeriodicFourierTail.lean) · [Interpolation sur une maille](../Foundations/Analysis/TimeCellCentering.lean) · [Interpolation et erreur sur le maillage](../Foundations/Analysis/TimeMeshInterpolation.lean)
 
 ## Obstacles sur les domaines non compacts au §10
 

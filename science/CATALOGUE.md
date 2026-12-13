@@ -175,6 +175,23 @@ after `import Foundations.Analysis.PreconditionedSourceBranch`. [Lean source](..
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Global value and rate bounds for Bochner time interpolation
+
+`dfm.analysis.uniform-bochner-time-interpolation-error` · Level A · Certified
+
+**Hypotheses.** The uniform mesh has n+1 steps on a finite nonnegative time horizon, and the input rate is Bochner square integrable in a real Hilbert space.
+
+**Conclusion.** The affine interpolant of the primitive and the cell-average approximation of a primitive rate have squared L2 errors at most the squared mesh width times the squared L2 norm of the supplied rate or rate derivative, respectively.
+
+**Formal proof.** Cell averages preserve every nodal primitive integral. Apply the cell estimate to each cell and sum the squared errors on the disjoint cells.
+
+**Scope.** The time estimate concerns the continuous Bochner norm. Combining it with the spatial Fourier projection is a separate approximation result.
+
+Lean declaration `DufetelleMath.Analysis.integral_uniformTimeMesh_error_sq_le`
+after `import Foundations.Analysis.TimeMeshInterpolation`. [Lean source](../Foundations/Analysis/TimeMeshInterpolation.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Hölder bound for the differential of a conditional implicit branch
 
 `dfm.analysis.implicit-holder-differential` · Level A · Certified
