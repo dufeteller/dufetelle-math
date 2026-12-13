@@ -3679,6 +3679,50 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.finance.realized-squared-return-calendar",
+      "title": "Certified calendar price envelope for squared log returns",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.verifySquaredReturnCalendar_sum_variance_process",
+      "import_module": "DufetelleMath.MathematicalFinance.RealizedSquaredReturnCalendar",
+      "keywords": [
+        "realized variance",
+        "squared log returns",
+        "rational certificates",
+        "fixing calendar"
+      ],
+      "status": "certified",
+      "hypotheses": "Each fixing has a centered L² martingale increment and an integrable L²-valued variance process. The second moment and mean variance agree with the rational budget. The integrated instantaneous standard deviation obeys its budget.",
+      "conclusion": "The expected sum of squared log returns is in the verified rational interval.",
+      "proof": "Use the exact L² expansion, Cauchy–Schwarz and the Bochner triangle inequality to bound each squared return. Check rational upper bounds on square roots and sum the resulting inequalities.",
+      "limits": "The increment decomposition and the mean and dispersion inputs are hypotheses on the price law.",
+      "related": [
+        "dfm.finance.normalized-conditional-factor-variance"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.normalized-conditional-factor-variance",
+      "title": "Fourth-moment bound for normalized conditional factor variance",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.integral_normalized_condVar_le_fourth_moments",
+      "import_module": "DufetelleMath.MathematicalFinance.NormalizedConditionalFactorVariance",
+      "keywords": [
+        "conditional variance",
+        "inverse moments",
+        "conditional probabilities",
+        "local stochastic volatility"
+      ],
+      "status": "certified",
+      "hypotheses": "A positive real factor with direct and inverse fourth moments is given on a standard Borel probability space, with conditioning on a sub-sigma-algebra.",
+      "conclusion": "The average conditional variance divided by the squared conditional mean is bounded by the square root of the product of the direct centered and inverse fourth moments.",
+      "proof": "Use the regular conditional probability to apply the centered second-moment inequality and the reciprocal-square Jensen inequality on almost every fibre. Apply Cauchy–Schwarz and conditional L² contraction to the two moment fields.",
+      "limits": "The factor is positive almost surely and the centering reference is deterministic.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.calibration.periodic-bochner-variance-source-pairing",
       "title": "Physical variance source pairing on the weak and higher Bochner jets",
       "domain": "calibration",
