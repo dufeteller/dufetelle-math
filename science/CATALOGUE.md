@@ -175,6 +175,23 @@ after `import Foundations.Analysis.PreconditionedSourceBranch`. [Lean source](..
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Hölder bound for the differential of a conditional implicit branch
+
+`dfm.analysis.implicit-holder-differential` · Level A · Certified
+
+**Hypotheses.** The differentiated implicit equations hold, the inverse state differential is bounded by 2B, the branch differential by K, and the total derivative has Hölder modulus M along a graph that stretches distance by at most 1+K.
+
+**Conclusion.** The difference of branch derivatives is bounded by 2 B M (1+K)^(1+alpha) times the data distance to the power alpha.
+
+**Formal proof.** Subtract the differentiated equations, apply the inverse at the first point, and multiply the Hölder increment by the state derivative bound and the graph distortion.
+
+**Scope.** This is a conditional bound. The weighted drift and diffusion hypotheses for specific noncompact models are separate.
+
+Lean declaration `DufetelleMath.Analysis.norm_implicitDerivative_sub_le_holder`
+after `import Foundations.Analysis.ImplicitHolderTransfer`. [Lean source](../Foundations/Analysis/ImplicitHolderTransfer.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Mixed variation equation of an analytic centered source branch
 
 `dfm.analysis.centered-source-mixed-variation-equation` · Level A · Certified

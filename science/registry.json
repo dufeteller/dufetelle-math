@@ -3193,6 +3193,26 @@
       "limits": "The result applies to the scalar Gaussian case. The reciprocal-in-time energy then fails to be integrable at zero.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.implicit-holder-differential",
+      "title": "Hölder bound for the differential of a conditional implicit branch",
+      "domain": "analysis",
+      "tier": "A",
+      "name": "DufetelleMath.Analysis.norm_implicitDerivative_sub_le_holder",
+      "import_module": "Foundations.Analysis.ImplicitHolderTransfer",
+      "keywords": [
+        "implicit function",
+        "Hölder modulus",
+        "differential"
+      ],
+      "status": "certified",
+      "hypotheses": "The differentiated implicit equations hold, the inverse state differential is bounded by 2B, the branch differential by K, and the total derivative has Hölder modulus M along a graph that stretches distance by at most 1+K.",
+      "conclusion": "The difference of branch derivatives is bounded by 2 B M (1+K)^(1+alpha) times the data distance to the power alpha.",
+      "proof": "Subtract the differentiated equations, apply the inverse at the first point, and multiply the Hölder increment by the state derivative bound and the graph distortion.",
+      "limits": "This is a conditional bound. The weighted drift and diffusion hypotheses for specific noncompact models are separate.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

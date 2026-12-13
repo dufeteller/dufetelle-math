@@ -1523,6 +1523,17 @@ du carré de la dérivée de la racine de la densité vaut `1/(4at)`,
 et cette énergie diverge en temps à l’origine.
 [Score et énergie du départ ponctuel](../DufetelleMath/MathematicalFinance/PointStartGaussianScore.lean)
 
+Pour le transfert conditionnel, l’inversion de la dérivée d’état
+donne une branche locale `C¹` et l’unicité près du point de référence.
+Lean vérifie l’équation différentiée sur une branche de résidu constant.
+En prenant `K = 2BL`, la borne sur la variation de la dérivée est
+`2B M (1+K)^(1+α)` fois la distance des données à la puissance
+`α`, sous les bornes sur l’inverse, la dérivée d’état, le graphe de la
+branche et le module `M` du différentiel complet. L’intégration
+sur le segment donne le facteur `1/(1+α)` du reste. L’application à
+Heston sur la demi-droite demande les prémisses dans les espaces pondérés.
+[Transfert implicite et reste höldérien](../Foundations/Analysis/ImplicitHolderTransfer.lean)
+
 ## Chemin des sections 53 à 58
 
 | Référence | Dépendances à formaliser ou à raccorder | Difficulté et réemploi |
