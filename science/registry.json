@@ -4165,6 +4165,30 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.finance.conditional-gaussian-moment-budgets",
+      "title": "Moment budgets for Gaussian location, scale and curvature scores",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.stochastic_score_published_budgets",
+      "import_module": "DufetelleMath.MathematicalFinance.ConditionalGaussianMomentBudgets",
+      "keywords": [
+        "conditional Gaussian score",
+        "H\u00f6lder inequality",
+        "stopped It\u00f4 integral",
+        "directional second moment"
+      ],
+      "status": "certified",
+      "hypotheses": "The conditional variance lies above its positive band lower bound times the accumulated factor. The weighted quotient integrals of the deterministic and Brownian terms satisfy the stated deterministic budgets.",
+      "conclusion": "The squares of the normalized location and scale coefficients and the absolute curvature are integrable, with the three explicit Theorem 23.1 constants.",
+      "proof": "Use the leverage lower bound in each denominator. Apply the quadratic inequality to the location split, then Cauchy-Schwarz to the curvature expectation. The associated even It\u00f4 moment estimate follows from H\u00f6lder and the regularized fractional-power differential inequality.",
+      "limits": "The quotient budgets and stopped expected It\u00f4 differential inequality are supplied.",
+      "related": [
+        "dfm.finance.conditional-gaussian-path-score-bound",
+        "dfm.finance.cir-integrated-variance-inverse-moments"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.conditional-gaussian-path-score-bound",
       "title": "Integrated second variation for conditional Gaussian return densities",
       "domain": "finance",

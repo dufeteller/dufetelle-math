@@ -29,6 +29,7 @@ import Foundations.Analysis.HilbertProjection
 import Foundations.Analysis.PartialDerivativeContinuity
 import Foundations.Analysis.SmoothTimeScaledSeries
 import Foundations.Analysis.WeakHilbertCompactness
+import Foundations.Analysis.SublinearMomentGrowth
 
 /-!
 # Analysis
