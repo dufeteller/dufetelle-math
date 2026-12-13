@@ -308,5 +308,32 @@ theorem tendsto_periodicHigherEnergyGraphFourierBox {x y : ℝ} (hx : 0 < x) (hy
       atTop (𝓝 u) :=
   tendsto_periodicHigherEnergyGraphFourierTruncation hx hy T s periodicFrequencyBox tendsto_periodicFrequencyBox u
 
+/-- Enlarging the set of frequencies enlarges the spatial trial space. -/
+theorem periodicSobolevFourierTrial_mono {x y : ℝ} (hx : 0 < x) (hy : 0 < y)
+    (s : ℕ) {S R : Finset Freq} (hSR : S ⊆ R) :
+    periodicSobolevFourierTrial hx hy s S ≤ periodicSobolevFourierTrial hx hy s R := by
+  classical
+  rintro z ⟨c,rfl⟩
+  let d (i : ↥R) := extendCoefficients S c i.val
+  refine ⟨d, ?_⟩
+  have he : ∀ i, extendCoefficients R d i = extendCoefficients S c i := by
+    intro i
+    by_cases hi : i ∈ R
+    · simp [extendCoefficients, hi, d]
+    · have hs : i ∉ S := fun h => hi (hSR h)
+      simp [extendCoefficients, hi, hs]
+  change smoothPeriodicHigherSobolevLinearMap x y s (smoothPolynomialOfCoefficients hx hy R d) =
+    smoothPeriodicHigherSobolevLinearMap x y s (smoothPolynomialOfCoefficients hx hy S c)
+  congr 1
+  apply Subtype.ext
+  funext z
+  change (rectanglePolynomial x y R (extendCoefficients R d) z).re =
+    (rectanglePolynomial x y S (extendCoefficients S c) z).re
+  rw [show extendCoefficients R d = extendCoefficients S c from funext he]
+  congr 1
+  unfold rectanglePolynomial
+  symm
+  exact Finset.sum_subset hSR (fun i _ hi => by simp [extendCoefficients,hi])
+
 end
 end DufetelleMath.MathematicalFinance

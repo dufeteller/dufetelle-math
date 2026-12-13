@@ -3415,6 +3415,52 @@
       "limits": "The statement concerns the Dupire quotient on its price domain and leaves the design of complete price surface reconstructions to separate results.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.calibration.periodic-fourier-time-trial-error",
+      "title": "Combined spectral and temporal error in the conforming periodic graph",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.exists_periodicFourierTime_spatial_temporal_error",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicFourierTimeRate",
+      "keywords": [
+        "conforming approximation",
+        "Fourier tail",
+        "time cell average"
+      ],
+      "status": "certified",
+      "hypotheses": "The periods are one. The state belongs to the higher zero-trace graph, its first time derivative has a representative in the value Sobolev space, and its second time derivative lies in the source Bochner space.",
+      "conclusion": "A conforming Fourier and affine-time candidate satisfies the sum of the exact spectral error estimate and the first-order time mesh estimate.",
+      "proof": "Project the first time derivative and average it on every cell. Commutation with Sobolev restriction and the zero-trace primitive relation identify both graph coordinates. Apply the time estimates and the spatial spectral tail.",
+      "limits": "This is an estimate for a conforming candidate. The exact least-squares minimizer obeys the residual certificate in a separate theorem.",
+      "related": [
+        "dfm.calibration.periodic-fourier-graph-tail-bound",
+        "dfm.calibration.periodic-fourier-time-least-squares"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.calibration.periodic-fourier-time-density-at-cutoff",
+      "title": "Conforming time approximation at a fixed periodic Fourier cutoff",
+      "domain": "calibration",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.eventually_exists_periodicConformingFourierTimeSpace_dist_lt_cutoff",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicFourierTimeDensity",
+      "keywords": [
+        "Fourier trial space",
+        "Bochner density",
+        "periodic parabolic graph"
+      ],
+      "status": "certified",
+      "hypotheses": "The trajectory is in the periodic zero-trace parabolic graph and the spatial Fourier cutoff is fixed.",
+      "conclusion": "For each positive tolerance and every sufficiently fine uniform time mesh, a conforming trajectory lies within the tolerance of the spatially truncated trajectory.",
+      "proof": "Restricting the Sobolev order is an isomorphism between the finite trial spaces of the same modes. Lift the truncated derivative through this inverse and approximate its Bochner rate by step functions. The lifted graph map is continuous.",
+      "limits": "The error is measured against the spatially truncated trajectory. The separate box exhaustion result controls the spatial error.",
+      "related": [
+        "dfm.analysis.uniform-time-step-rate-density",
+        "dfm.calibration.periodic-fourier-truncation-graph-convergence"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

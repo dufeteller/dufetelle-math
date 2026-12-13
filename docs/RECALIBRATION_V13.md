@@ -1543,8 +1543,20 @@ de coordonnées. Sur les maillages uniformes, les taux constants
 par morceaux approchent toute donnée de Bochner `L²`. La preuve
 utilise la densité des fonctions continues bornées et estime
 l’erreur d’échantillonnage par leur module de continuité sur
-l’intervalle de temps. Le taux combiné `N⁻ʲ + k` et la convergence générale par densité de
-cet espace d’essai restent à établir.
+l’intervalle de temps.
+
+Pour une trajectoire du graphe d’ordre `s+j`, si sa dérivée temporelle
+a un représentant dans `L²ₜH^{s+2}` et une dérivée dans `L²ₜH^s`, Lean
+construit un élément conforme par moyennes des pentes projetées.
+L’erreur est majorée par la somme de la borne spectrale et du pas
+`T/(n+1)` multiplié par le maximum des deux normes de dérivées
+pondérées par les normes des changements de coordonnées hilbertiens.
+Pour une trajectoire quelconque, à coupure spatiale fixée, la
+restriction de Sobolev est un isomorphisme entre les espaces d’essai
+du même ensemble de modes. La densité des taux temporels donne alors
+la convergence vers la trajectoire tronquée. L’espace conforme est
+croissant en la coupure spatiale.
+[Erreur combinée](../DufetelleMath/MathematicalFinance/PeriodicFourierTimeRate.lean) · [Densité après coupure](../DufetelleMath/MathematicalFinance/PeriodicFourierTimeDensity.lean)
 [Espace d’essai et minimiseur](../DufetelleMath/MathematicalFinance/PeriodicConformingSpaceTime.lean) · [Reconstruction et erreurs de Bochner](../Foundations/Analysis/TimeMeshReconstruction.lean) · [Densité et transport des estimations](../Foundations/Analysis/TimeMeshApproximation.lean) · [Borne spectrale dans le graphe](../DufetelleMath/MathematicalFinance/PeriodicFourierGraphTail.lean) · [Troncature dans le graphe parabolique](../DufetelleMath/MathematicalFinance/PeriodicFourierGraphTruncation.lean)
 
 ## Obstacles sur les domaines non compacts au §10
