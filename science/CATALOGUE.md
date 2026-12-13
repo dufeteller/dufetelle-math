@@ -2014,6 +2014,23 @@ after `import LSV.StrongExistence.CalibratedLogRealization`. [Lean source](../LS
 
 [Related Lean applications](../AI/Domains/MathematicalFinance.md)
 
+### Time locality of the exact periodic recalibration source
+
+`dfm.pde.periodic-lsv-physical-source-initial-restriction` · Level A · Certified
+
+**Hypotheses.** Use the unit reference denominators of the periodic physical model and relative increments in the algebra half ball.
+
+**Conclusion.** Restricting the Bochner source equals building the physical source from the restricted coefficient and state fields.
+
+**Formal proof.** Time restriction is a contractive algebra map. It commutes with the fibre average, inverse units and normalized square roots. The spatial operators are evaluated on the same strong values almost everywhere.
+
+**Scope.** The equality applies before solving the nonlinear equation and uses the stated relative-radius bound.
+
+Lean declaration `DufetelleMath.MathematicalFinance.periodicPhysicalNonlinearSource_initialRestriction`
+after `import DufetelleMath.MathematicalFinance.PeriodicTimeAlgebraInitialRestriction`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicTimeAlgebraInitialRestriction.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Two-fixing transport objective with a signed dual residual
 
 `dfm.finance.transport-dual-penalty` · Level A · Certified
@@ -2043,6 +2060,23 @@ after `import DufetelleMath.MathematicalFinance.TransportDualBound`. [Lean sourc
 
 Lean declaration `DufetelleMath.MathematicalFinance.periodicRecalibration_unforcedPrimitive`
 after `import DufetelleMath.MathematicalFinance.PeriodicUnforcedReference`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicUnforcedReference.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Unforced short-time physical primitive and conservation of mass
+
+`dfm.pde.periodic-lsv-local-initial-primitive-mass` · Level A · Certified
+
+**Hypotheses.** Take a stationary reference, a continuous representative of its source, and the matching cutoff in the centered residual. The state and data lie within the admissible radius.
+
+**Conclusion.** The shorter primitive uses the exact shorter-time quotient and the state increment has zero total mass at all shorter times.
+
+**Formal proof.** Cancel the centering term on the initial interval and apply source locality. The zero Fourier mode of the restricted source vanishes and the zero-trace time graph retains this mean.
+
+**Scope.** The result is a strong Sobolev primitive and a continuous-trace identity. Identification with a path law is a separate step.
+
+Lean declaration `DufetelleMath.MathematicalFinance.periodicStationaryRecalibration_unforced_initialPrimitive_physical`
+after `import DufetelleMath.MathematicalFinance.PeriodicShortTimeSourceLocality`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicShortTimeSourceLocality.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

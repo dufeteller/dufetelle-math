@@ -2843,6 +2843,51 @@
         "dfm.pde.periodic-lsv-branch-from-physical-endpoint"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.pde.periodic-lsv-physical-source-initial-restriction",
+      "title": "Time locality of the exact periodic recalibration source",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.periodicPhysicalNonlinearSource_initialRestriction",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicTimeAlgebraInitialRestriction",
+      "keywords": [
+        "periodic LSV",
+        "physical quotient",
+        "time restriction"
+      ],
+      "status": "certified",
+      "hypotheses": "Use the unit reference denominators of the periodic physical model and relative increments in the algebra half ball.",
+      "conclusion": "Restricting the Bochner source equals building the physical source from the restricted coefficient and state fields.",
+      "proof": "Time restriction is a contractive algebra map. It commutes with the fibre average, inverse units and normalized square roots. The spatial operators are evaluated on the same strong values almost everywhere.",
+      "limits": "The equality applies before solving the nonlinear equation and uses the stated relative-radius bound.",
+      "related": [
+        "dfm.pde.periodic-lsv-analytic-initial-primitive-branch"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.pde.periodic-lsv-local-initial-primitive-mass",
+      "title": "Unforced short-time physical primitive and conservation of mass",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.periodicStationaryRecalibration_unforced_initialPrimitive_physical",
+      "import_module": "DufetelleMath.MathematicalFinance.PeriodicShortTimeSourceLocality",
+      "keywords": [
+        "periodic LSV",
+        "local primitive",
+        "conservation of mass"
+      ],
+      "status": "certified",
+      "hypotheses": "Take a stationary reference, a continuous representative of its source, and the matching cutoff in the centered residual. The state and data lie within the admissible radius.",
+      "conclusion": "The shorter primitive uses the exact shorter-time quotient and the state increment has zero total mass at all shorter times.",
+      "proof": "Cancel the centering term on the initial interval and apply source locality. The zero Fourier mode of the restricted source vanishes and the zero-trace time graph retains this mean.",
+      "limits": "The result is a strong Sobolev primitive and a continuous-trace identity. Identification with a path law is a separate step.",
+      "related": [
+        "dfm.pde.periodic-lsv-physical-source-initial-restriction",
+        "dfm.pde.periodic-lsv-analytic-initial-primitive-branch"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

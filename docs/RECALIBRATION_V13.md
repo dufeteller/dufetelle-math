@@ -1332,6 +1332,18 @@ renormalisée est contractante. La borne d’inverse `B` de l’intervalle
 auxiliaire vaut donc aussi sur l’intervalle court.
 [Restriction du graphe](../Foundations/Analysis/InitialIntervalGraphRestriction.lean) · [Borne périodique](../DufetelleMath/MathematicalFinance/PeriodicInitialGraphRestriction.lean)
 
+Sur l’intervalle court, la restriction commute avec l’évaluation,
+la moyenne de fibre, les inverses de référence, les facteurs binomiaux
+et les quatre opérateurs spatiaux. Dans le rayon admissible, la source
+restreinte est donc exactement le calcul du quotient physique effectué
+sur le cylindre court. La primitive non forcée du résidu compensé
+utilise cette source locale et conserve la masse de l’incrément à
+chaque instant, trace initiale comprise. Le prolongement constant des
+cinq chemins courts réalise leurs valeurs d’origine sur ce cylindre.
+Dans les coordonnées renormalisées, sa norme est multipliée par le
+rapport des échelles `C(T)/C(τ)`.
+[Restriction de l’algèbre et du quotient](../DufetelleMath/MathematicalFinance/PeriodicTimeAlgebraInitialRestriction.lean) · [Primitive locale et conservation](../DufetelleMath/MathematicalFinance/PeriodicShortTimeSourceLocality.lean)
+
 ## Transposition du payoff terminal au §6
 
 La variation directe à densité fixée vérifie `k = δv/v − P(p δv)/A`.
