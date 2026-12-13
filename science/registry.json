@@ -4023,6 +4023,53 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.finance.log-square-volterra-picard-estimate",
+      "title": "Factorial estimate for positive log-square Volterra calibration",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.LogSquareVolterraData.abs_iterate_bandUpdate_sub_le",
+      "import_module": "DufetelleMath.MathematicalFinance.LogSquareVolterraPicard",
+      "keywords": [
+        "Volterra equation",
+        "Picard iteration",
+        "positive leverage",
+        "factorial estimate"
+      ],
+      "status": "certified",
+      "hypotheses": "The mean and target rate are bounded above and strictly bounded away from zero. The nonnegative kernels are bounded on the time triangle. Both input leverages lie in the invariant band.",
+      "conclusion": "The difference of the two n-fold quotient iterates at time t is bounded by the initial uniform difference times the nth power of the rate constant times t, divided by n factorial.",
+      "proof": "Bound the square-root increment using the lower leverage bound. Subtract the quotient updates and integrate the previous bound only over the time prefix. Integrating the nth power gives the next factorial.",
+      "limits": "This is a sup-norm comparison of the iterates on the invariant leverage band.",
+      "related": [
+        "dfm.finance.log-square-maturity-volterra-rate"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.log-square-volterra-maturity-calibration",
+      "title": "Existence and uniqueness for log-square maturity calibration",
+      "domain": "finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.exists_logSquareVolterra_maturity_calibration",
+      "import_module": "DufetelleMath.MathematicalFinance.LogSquareVolterraMaturity",
+      "keywords": [
+        "log-square calibration",
+        "almost-everywhere uniqueness",
+        "Volterra rate",
+        "maturity curve"
+      ],
+      "status": "certified",
+      "hypotheses": "The prescribed maturity curve is absolutely continuous and starts at zero. Its derivative and the factor mean have positive bounded bands. Both measurable price kernels are nonnegative and essentially bounded on the chronological triangle.",
+      "conclusion": "A positive bounded measurable leverage reproduces the prescribed price at each maturity through the diagonal and ordered kernels. Any nonnegative measurable solution of the same maturity-rate equation equals it almost everywhere.",
+      "proof": "Use bounded representatives of the coefficients and solve the fixed-point equation by factorial Picard convergence. Recover the original kernels almost everywhere by Fubini. Integrate the calibrated rate and apply the fundamental theorem of calculus for the market curve.",
+      "limits": "The statement uses the prescribed two-time price kernels. It does not construct the stochastic factor law.",
+      "related": [
+        "dfm.finance.log-square-volterra-picard-estimate",
+        "dfm.finance.log-square-maturity-volterra-rate"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.finite-energy-squared-return-price-interval",
       "title": "Rational squared-return price interval for a finite-energy Itô increment",
       "domain": "finance",
