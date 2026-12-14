@@ -4305,6 +4305,75 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.finance.smile-weighted-gaussian-density-minorant",
+      "title": "Constructive lower bound for the variance-weighted smile density",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.smile_weighted_density_lower_of_moment_budgets",
+      "import_module": "DufetelleMath.MathematicalFinance.SmileGaussianMinorant",
+      "keywords": [
+        "conditional Gaussian density",
+        "smile calibration",
+        "variance weighting",
+        "good-event bound"
+      ],
+      "status": "certified",
+      "hypotheses": "The factor has a positive mean lower bound and a finite second moment. Integrated variance, inverse integrated variance and squared correlated displacement have finite first-moment budgets. The conditional variance has prescribed lower and upper ratios to integrated variance.",
+      "conclusion": "The variance-weighted Gaussian mixture density has an explicit strictly positive lower bound on each specified bounded strike window.",
+      "proof": "Apply Markov to three tails, use the variance-weighted Cauchy inequality to retain at least half of the mean lower bound, and bound the Gaussian density pointwise on the good event. The same moment inputs give integrability of the weighted Gaussian density by H\u00f6lder.",
+      "limits": "The conditional variance and displacement budgets are inputs. The result is a bound for the stated mixture; applying it to a diffusion requires identification of its conditional law.",
+      "related": [
+        "dfm.finance.compact-smile-spot-deformation"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.smile-local-tilt-variations",
+      "title": "Directional derivatives and factor energy of the local smile tilt",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.smileLocalTilt_variations",
+      "import_module": "DufetelleMath.MathematicalFinance.SmileLocalTilt",
+      "keywords": [
+        "local smile",
+        "orthogonal Brownian drift",
+        "directional derivatives",
+        "factor moments"
+      ],
+      "status": "certified",
+      "hypotheses": "Restrict the affine spot deformation coefficients to one parameter line with positive spatial Jacobian at the given parameter.",
+      "conclusion": "The first and second ordinary derivatives of the orthogonal drift tilt are the explicit quotient variations. Companion theorems bound their generating terms and control the quadratic energy by the direct and inverse factor moments.",
+      "proof": "Differentiate both affine quotients explicitly, use the spatial Jacobian lower bound of one half, and separate the terms proportional to square-root variance and inverse square-root variance.",
+      "limits": "These are deterministic coefficient and energy statements. A stochastic change of measure is a separate construction.",
+      "related": [
+        "dfm.finance.compact-smile-spot-deformation"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.full-rank-puts-on-finite-grid",
+      "title": "Full rank for an individual strike selection from finite put strips",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.exists_full_rank_puts_on_grid",
+      "import_module": "DufetelleMath.MathematicalFinance.SmilePutSelection",
+      "keywords": [
+        "put strip",
+        "individual strikes",
+        "strike grid",
+        "market coordinates"
+      ],
+      "status": "certified",
+      "hypotheses": "In each zone a sensitivity row is a finite weighted sum of individual strike rows. The square matrix of the resulting rows has nonzero determinant.",
+      "conclusion": "There is a choice of one strike from each zone for which the matrix of individual rows has nonzero determinant.",
+      "proof": "Expand the determinant by multilinearity in every row. Every term uses one strike from each of the specified zones.",
+      "limits": "The result assumes invertibility of the finite strip matrix. The quantitative approximation from continuous strikes and the price sensitivity formulas concern separate steps.",
+      "related": [
+        "dfm.analysis.preconditioned-dual-taylor-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.volterra-payoff-l2-adjoint",
       "title": "Backward L\u00b2 adjoint for a calibrated payoff with an L\u00b2-bounded leverage derivative",
       "domain": "finance",

@@ -1935,6 +1935,23 @@ after `import DufetelleMath.MathematicalFinance.RationalTwoTimeMarket`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.QuotePolicy.not_guarantees_of_common_box`
 after `import DufetelleMath.MathematicalFinance.AdaptiveQuoteLowerBound`. [Lean source](../DufetelleMath/MathematicalFinance/AdaptiveQuoteLowerBound.lean)
 
+### Constructive lower bound for the variance-weighted smile density
+
+`dfm.finance.smile-weighted-gaussian-density-minorant` · Level A · Certified
+
+**Hypotheses.** The factor has a positive mean lower bound and a finite second moment. Integrated variance, inverse integrated variance and squared correlated displacement have finite first-moment budgets. The conditional variance has prescribed lower and upper ratios to integrated variance.
+
+**Conclusion.** The variance-weighted Gaussian mixture density has an explicit strictly positive lower bound on each specified bounded strike window.
+
+**Formal proof.** Apply Markov to three tails, use the variance-weighted Cauchy inequality to retain at least half of the mean lower bound, and bound the Gaussian density pointwise on the good event. The same moment inputs give integrability of the weighted Gaussian density by Hölder.
+
+**Scope.** The conditional variance and displacement budgets are inputs. The result is a bound for the stated mixture; applying it to a diffusion requires identification of its conditional law.
+
+Lean declaration `DufetelleMath.MathematicalFinance.smile_weighted_density_lower_of_moment_budgets`
+after `import DufetelleMath.MathematicalFinance.SmileGaussianMinorant`. [Lean source](../DufetelleMath/MathematicalFinance/SmileGaussianMinorant.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Continuous strong source at a smooth periodic reference
 
 `dfm.pde.periodic-lsv-continuous-reference-source` · Level A · Certified
@@ -1966,6 +1983,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicContinuousReferenceSourc
 
 Lean declaration `DufetelleMath.MathematicalFinance.fderiv_periodicPhysicalNonlinearSourceOnIncrements_data_apply`
 after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearSourceDerivative`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicNonlinearSourceDerivative.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Directional derivatives and factor energy of the local smile tilt
+
+`dfm.finance.smile-local-tilt-variations` · Level A · Certified
+
+**Hypotheses.** Restrict the affine spot deformation coefficients to one parameter line with positive spatial Jacobian at the given parameter.
+
+**Conclusion.** The first and second ordinary derivatives of the orthogonal drift tilt are the explicit quotient variations. Companion theorems bound their generating terms and control the quadratic energy by the direct and inverse factor moments.
+
+**Formal proof.** Differentiate both affine quotients explicitly, use the spatial Jacobian lower bound of one half, and separate the terms proportional to square-root variance and inverse square-root variance.
+
+**Scope.** These are deterministic coefficient and energy statements. A stochastic change of measure is a separate construction.
+
+Lean declaration `DufetelleMath.MathematicalFinance.smileLocalTilt_variations`
+after `import DufetelleMath.MathematicalFinance.SmileLocalTilt`. [Lean source](../DufetelleMath/MathematicalFinance/SmileLocalTilt.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
@@ -2017,6 +2051,23 @@ Lean declaration `LSV.OriginalLSVCoefficientValues.fixed_moment_weak_uniqueness_
 after `import LSV.StrongExistence.FixedMomentLawUniqueness`. [Lean source](../LSV/StrongExistence/FixedMomentLawUniqueness.lean)
 
 [Related Lean applications](../AI/Domains/MathematicalFinance.md)
+
+### Full rank for an individual strike selection from finite put strips
+
+`dfm.finance.full-rank-puts-on-finite-grid` · Level A · Certified
+
+**Hypotheses.** In each zone a sensitivity row is a finite weighted sum of individual strike rows. The square matrix of the resulting rows has nonzero determinant.
+
+**Conclusion.** There is a choice of one strike from each zone for which the matrix of individual rows has nonzero determinant.
+
+**Formal proof.** Expand the determinant by multilinearity in every row. Every term uses one strike from each of the specified zones.
+
+**Scope.** The result assumes invertibility of the finite strip matrix. The quantitative approximation from continuous strikes and the price sensitivity formulas concern separate steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_full_rank_puts_on_grid`
+after `import DufetelleMath.MathematicalFinance.SmilePutSelection`. [Lean source](../DufetelleMath/MathematicalFinance/SmilePutSelection.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
 
 ### Heston–LSV calibrated weak existence
 
