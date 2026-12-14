@@ -4420,6 +4420,71 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.finance.adaptive-diffusion-calendar-positive-inverse",
+      "title": "Exact positive inversion of finite diffusion quote calendars",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.existsUnique_adaptiveDiffusionCalendar_of_nonneg_kernels",
+      "import_module": "DufetelleMath.MathematicalFinance.AdaptiveDiffusionCalendar",
+      "keywords": [
+        "positive leverage",
+        "quote calendar",
+        "causal calibration",
+        "forward substitution"
+      ],
+      "status": "certified",
+      "hypotheses": "The direct coefficient and target of each maturity are positive. All integrated linear and square-root kernels are nonnegative.",
+      "conclusion": "The positive finite leverage calendar is unique and calibrates every target exactly. The companion continuity theorem applies to continuous positive quote paths and continuous earlier-cell coefficients.",
+      "proof": "Each scalar row starts at zero and increases by at least the direct coefficient times each positive leverage increment. Solve in chronological order and use well-founded induction for uniqueness.",
+      "limits": "The coefficients are given. In the diffusion application their identification with the integrated kernels and convergence as the calendar is refined are separate steps.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.adaptive-diffusion-observed-shock-defect",
+      "title": "Exact price defect after a finite observed quote shock",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.observedShock_exact_price_defect",
+      "import_module": "DufetelleMath.MathematicalFinance.ObservedShockCertificate",
+      "keywords": [
+        "price risk",
+        "adjoint cancellation",
+        "observed shock",
+        "certified remainder"
+      ],
+      "status": "certified",
+      "hypotheses": "The relative leverage shocks remain in the positive square-root chart, the price and quote rows use the given integrated kernels, and the adjoint pairs the linearized rows.",
+      "conclusion": "The signed price defect equals the sum of the exact quadratic and square-root remainders with the price kernels corrected by the adjoint. Companion estimates bound it by a uniform radius or by directional quadratic weights.",
+      "proof": "Expand the square root with its exact quadratic remainder. Subtract the adjoint-weighted quote rows and cancel the linear part. Bound each pair by allocated square terms and apply the finite weighted Cauchy inequality to the directional comparison system.",
+      "limits": "The exact identity assumes the adjoint equation and the observed calibration rows. The directional estimate uses componentwise domination by the positive triangular comparison system.",
+      "related": [
+        "dfm.finance.adaptive-diffusion-calendar-positive-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.dense-realized-calendar-risk-transfer",
+      "title": "Mesh bound for marked-source errors and their complex differentials",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.norm_dense_realizedCalendar_risk_of_ball",
+      "import_module": "DufetelleMath.MathematicalFinance.DenseRealizedCalendar",
+      "keywords": [
+        "fixing mesh",
+        "realized variance",
+        "marked increment",
+        "Cauchy estimate"
+      ],
+      "status": "certified",
+      "hypotheses": "An error map is complex differentiable on the market ball, continuous on its closure, and bounded on the sphere by M times the fixing mesh. The companion price estimate uses the stated causal marked-source envelope.",
+      "conclusion": "The differential norm at the center is bounded by the same mesh estimate divided by the radius. The price bound itself follows from the time envelope and grows at most linearly with mesh.",
+      "proof": "Bound each cell by its width times the integral of the envelope and sum the adjacent time integrals. Apply the scalar complex Cauchy estimate to the error along each unit direction.",
+      "limits": "The marked-increment identities and the uniform source and propagator bounds in the specified LSV branches are inputs to the mesh argument.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.volterra-payoff-l2-adjoint",
       "title": "Backward L\u00b2 adjoint for a calibrated payoff with an L\u00b2-bounded leverage derivative",
       "domain": "finance",

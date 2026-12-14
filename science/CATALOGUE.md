@@ -2037,6 +2037,40 @@ after `import DufetelleMath.MathematicalFinance.PeriodicAnalyticTerminalPayoff`.
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Exact positive inversion of finite diffusion quote calendars
+
+`dfm.finance.adaptive-diffusion-calendar-positive-inverse` · Level A · Certified
+
+**Hypotheses.** The direct coefficient and target of each maturity are positive. All integrated linear and square-root kernels are nonnegative.
+
+**Conclusion.** The positive finite leverage calendar is unique and calibrates every target exactly. The companion continuity theorem applies to continuous positive quote paths and continuous earlier-cell coefficients.
+
+**Formal proof.** Each scalar row starts at zero and increases by at least the direct coefficient times each positive leverage increment. Solve in chronological order and use well-founded induction for uniqueness.
+
+**Scope.** The coefficients are given. In the diffusion application their identification with the integrated kernels and convergence as the calendar is refined are separate steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.existsUnique_adaptiveDiffusionCalendar_of_nonneg_kernels`
+after `import DufetelleMath.MathematicalFinance.AdaptiveDiffusionCalendar`. [Lean source](../DufetelleMath/MathematicalFinance/AdaptiveDiffusionCalendar.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Exact price defect after a finite observed quote shock
+
+`dfm.finance.adaptive-diffusion-observed-shock-defect` · Level A · Certified
+
+**Hypotheses.** The relative leverage shocks remain in the positive square-root chart, the price and quote rows use the given integrated kernels, and the adjoint pairs the linearized rows.
+
+**Conclusion.** The signed price defect equals the sum of the exact quadratic and square-root remainders with the price kernels corrected by the adjoint. Companion estimates bound it by a uniform radius or by directional quadratic weights.
+
+**Formal proof.** Expand the square root with its exact quadratic remainder. Subtract the adjoint-weighted quote rows and cancel the linear part. Bound each pair by allocated square terms and apply the finite weighted Cauchy inequality to the directional comparison system.
+
+**Scope.** The exact identity assumes the adjoint equation and the observed calibration rows. The directional estimate uses componentwise domination by the positive triangular comparison system.
+
+Lean declaration `DufetelleMath.MathematicalFinance.observedShock_exact_price_defect`
+after `import DufetelleMath.MathematicalFinance.ObservedShockCertificate`. [Lean source](../DufetelleMath/MathematicalFinance/ObservedShockCertificate.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Finite compression of two-time martingale laws
 
 `dfm.finance.two-time-martingale-compression` · Level A · Certified
@@ -2151,6 +2185,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearMass`. [Lean so
 
 Lean declaration `DufetelleMath.MathematicalFinance.ButterflyColumns.CellBreakpoint.sum_payoff_sub_affine_on_selected_fragment`
 after `import DufetelleMath.MathematicalFinance.ButterflyMultipleBreakpoints`. [Lean source](../DufetelleMath/MathematicalFinance/ButterflyMultipleBreakpoints.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Mesh bound for marked-source errors and their complex differentials
+
+`dfm.finance.dense-realized-calendar-risk-transfer` · Level A · Certified
+
+**Hypotheses.** An error map is complex differentiable on the market ball, continuous on its closure, and bounded on the sphere by M times the fixing mesh. The companion price estimate uses the stated causal marked-source envelope.
+
+**Conclusion.** The differential norm at the center is bounded by the same mesh estimate divided by the radius. The price bound itself follows from the time envelope and grows at most linearly with mesh.
+
+**Formal proof.** Bound each cell by its width times the integral of the envelope and sum the adjacent time integrals. Apply the scalar complex Cauchy estimate to the error along each unit direction.
+
+**Scope.** The marked-increment identities and the uniform source and propagator bounds in the specified LSV branches are inputs to the mesh argument.
+
+Lean declaration `DufetelleMath.MathematicalFinance.norm_dense_realizedCalendar_risk_of_ball`
+after `import DufetelleMath.MathematicalFinance.DenseRealizedCalendar`. [Lean source](../DufetelleMath/MathematicalFinance/DenseRealizedCalendar.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
