@@ -4374,6 +4374,52 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.finance.fixed-put-strike-rank-bound",
+      "title": "Effective rank bound for prescribed put strikes",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.det_ne_zero_of_fixedStrike_smile_remainder",
+      "import_module": "DufetelleMath.MathematicalFinance.FixedStrikeSmileRank",
+      "keywords": [
+        "put quotes",
+        "strike interpolation",
+        "diagonal dominance",
+        "cell width"
+      ],
+      "status": "certified",
+      "hypotheses": "The main matrix is diagonal with entries at least m times the cell width delta. Every entry of the error is at most C times delta to the power three halves. The number of strikes times C times the square root of delta is strictly less than m.",
+      "conclusion": "The full block is invertible. Companion theorems supply compact smooth interpolating profiles at all prescribed distinct log strikes and integrate the lower bound for the weighted density against a nonnegative time cutoff.",
+      "proof": "Bound each row sum of absolute errors by the number of strikes times the entrywise bound, and apply strict row diagonal dominance.",
+      "limits": "The stochastic calculation of the entrywise error for the actual put-price Jacobian is a separate premise.",
+      "related": [
+        "dfm.finance.smile-weighted-gaussian-density-minorant"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.black-scholes-put-implied-coordinate",
+      "title": "Positive Black\u2013Scholes implied volatility coordinate for puts",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.existsUnique_forwardBlackScholesTotalDeviation",
+      "import_module": "DufetelleMath.MathematicalFinance.BlackScholesVega",
+      "keywords": [
+        "Black\u2013Scholes",
+        "implied volatility",
+        "vega",
+        "put price"
+      ],
+      "status": "certified",
+      "hypotheses": "The forward and strike are positive, and the undiscounted put price lies strictly between intrinsic value and the strike.",
+      "conclusion": "There is exactly one finite positive implied total standard deviation. The Black\u2013Scholes derivative is strictly positive and gives the inverse derivative and the sensitivity per unit implied volatility at positive maturity.",
+      "proof": "Differentiate the normal CDF formula using the weighted density identity. The price is strictly increasing with endpoint limits equal to intrinsic value and the strike. Apply the intermediate-value and local inverse theorems.",
+      "limits": "The argument concerns the undiscounted put with forward and strike held fixed. Applying the coordinate to a model requires its price to lie in the stated interval.",
+      "related": [
+        "dfm.finance.fixed-put-strike-rank-bound"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.volterra-payoff-l2-adjoint",
       "title": "Backward L\u00b2 adjoint for a calibrated payoff with an L\u00b2-bounded leverage derivative",
       "domain": "finance",

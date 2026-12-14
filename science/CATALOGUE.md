@@ -2003,6 +2003,23 @@ after `import DufetelleMath.MathematicalFinance.SmileLocalTilt`. [Lean source](.
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Effective rank bound for prescribed put strikes
+
+`dfm.finance.fixed-put-strike-rank-bound` · Level A · Certified
+
+**Hypotheses.** The main matrix is diagonal with entries at least m times the cell width delta. Every entry of the error is at most C times delta to the power three halves. The number of strikes times C times the square root of delta is strictly less than m.
+
+**Conclusion.** The full block is invertible. Companion theorems supply compact smooth interpolating profiles at all prescribed distinct log strikes and integrate the lower bound for the weighted density against a nonnegative time cutoff.
+
+**Formal proof.** Bound each row sum of absolute errors by the number of strikes times the entrywise bound, and apply strict row diagonal dominance.
+
+**Scope.** The stochastic calculation of the entrywise error for the actual put-price Jacobian is a separate premise.
+
+Lean declaration `DufetelleMath.MathematicalFinance.det_ne_zero_of_fixedStrike_smile_remainder`
+after `import DufetelleMath.MathematicalFinance.FixedStrikeSmileRank`. [Lean source](../DufetelleMath/MathematicalFinance/FixedStrikeSmileRank.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Exact first and second terminal price remainders on the periodic branch
 
 `dfm.pde.periodic-lsv-terminal-payoff-taylor-bounds` · Level A · Certified
@@ -2236,6 +2253,23 @@ after `import DufetelleMath.MathematicalFinance.ButterflyColumns`. [Lean source]
 
 Lean declaration `DufetelleMath.MathematicalFinance.hasDerivAt_dupireVarianceFromJets`
 after `import DufetelleMath.MathematicalFinance.ActiveQuoteReconstruction`. [Lean source](../DufetelleMath/MathematicalFinance/ActiveQuoteReconstruction.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Positive Black–Scholes implied volatility coordinate for puts
+
+`dfm.finance.black-scholes-put-implied-coordinate` · Level A · Certified
+
+**Hypotheses.** The forward and strike are positive, and the undiscounted put price lies strictly between intrinsic value and the strike.
+
+**Conclusion.** There is exactly one finite positive implied total standard deviation. The Black–Scholes derivative is strictly positive and gives the inverse derivative and the sensitivity per unit implied volatility at positive maturity.
+
+**Formal proof.** Differentiate the normal CDF formula using the weighted density identity. The price is strictly increasing with endpoint limits equal to intrinsic value and the strike. Apply the intermediate-value and local inverse theorems.
+
+**Scope.** The argument concerns the undiscounted put with forward and strike held fixed. Applying the coordinate to a model requires its price to lie in the stated interval.
+
+Lean declaration `DufetelleMath.MathematicalFinance.existsUnique_forwardBlackScholesTotalDeviation`
+after `import DufetelleMath.MathematicalFinance.BlackScholesVega`. [Lean source](../DufetelleMath/MathematicalFinance/BlackScholesVega.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
