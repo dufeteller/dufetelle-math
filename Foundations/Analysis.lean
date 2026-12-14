@@ -35,6 +35,8 @@ import Foundations.Analysis.IntegratedTaylorRemainder
 import Foundations.Analysis.PreconditionedTaylorInverse
 import Foundations.Analysis.HardyTimeAverage
 import Foundations.Analysis.HardyThresholdObstruction
+import Foundations.Analysis.MixedSchurComplement
+import Foundations.Analysis.LipschitzInverseDerivative
 
 /-!
 # Analysis

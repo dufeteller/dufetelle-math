@@ -4573,6 +4573,76 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.analysis.mixed-market-schur-inverse",
+      "title": "Schur inversion and adjoint of a mixed curve and strike market",
+      "domain": "analysis",
+      "tier": "A",
+      "name": "DufetelleMath.Analysis.mixedMarketBlockEquiv",
+      "import_module": "Foundations.Analysis.MixedSchurComplement",
+      "keywords": [
+        "Schur complement",
+        "curve and strikes",
+        "block inverse",
+        "pricing adjoint"
+      ],
+      "status": "certified",
+      "hypotheses": "The derivative in curve coordinates is a continuous linear equivalence, and the strike Schur complement is a continuous linear equivalence.",
+      "conclusion": "The joint block derivative is a continuous linear equivalence, with explicit inverse sensitivities and separate curve and strike price adjoints.",
+      "proof": "Eliminate the curve coordinate first, solve the Schur system in the strike coordinate, and substitute back. Pair the resulting coordinates with the price derivative.",
+      "limits": "The block rank and derivative inputs have to be verified for the actual quote map.",
+      "related": [
+        "dfm.finance.fixed-put-strike-rank-bound"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.preconditioned-local-inverse-lipschitz-derivative",
+      "title": "Effective local inverse with a Lipschitz derivative",
+      "domain": "analysis",
+      "tier": "A",
+      "name": "DufetelleMath.Analysis.exists_preconditioned_inverse_C11",
+      "import_module": "Foundations.Analysis.LipschitzInverseDerivative",
+      "keywords": [
+        "Banach inverse",
+        "C1,1",
+        "derivative perturbation",
+        "quantitative inverse"
+      ],
+      "status": "certified",
+      "hypotheses": "On the closed parameter ball of radius r, the forward derivative has Lipschitz constant H and its preconditioned distance to the identity is at most one half. The reference inverse norm is at most L.",
+      "conclusion": "The forward map has a local inverse for shocks of norm less than r/(2L), with parameter norm at most 2L times the shock norm. The inverse has a differential with Lipschitz constant at most 8L\u00b3H on this market ball.",
+      "proof": "Solve each market equation by the preconditioned residual contraction. The contraction estimate also bounds differences between the solutions. Invert each nearby derivative by a Neumann estimate, then subtract the inverse derivatives by the resolvent identity.",
+      "limits": "The derivative and its uniform bounds are input data for the theorem.",
+      "related": [
+        "dfm.analysis.preconditioned-dual-taylor-inverse",
+        "dfm.analysis.mixed-market-schur-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.mixed-market-shifted-density",
+      "title": "Shifted likelihood mixture under a positive spot deformation",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.integral_smile_shifted_mixture_density",
+      "import_module": "DufetelleMath.MathematicalFinance.MixedStrikeDensity",
+      "keywords": [
+        "spot deformation",
+        "likelihood weighting",
+        "Gaussian smoothing",
+        "mixed market"
+      ],
+      "status": "certified",
+      "hypotheses": "Use a bijective differentiable real deformation with positive Jacobian, a measurable factor mixture with the stated joint integrability, and an arbitrary terminal test.",
+      "conclusion": "The pushed-forward mixture has the stated inverse-coordinate formula in all test integrals, with the likelihood evaluated at the shifted inverse coordinate and the deterministic Jacobian in the denominator.",
+      "proof": "Change variables for each fixed factor coordinate and displacement, then use Fubini. Companion theorems construct disjoint smooth strike profiles away from the ATM coordinate and bound profile evaluations by the L\u00b9 derivative.",
+      "limits": "The stochastic conditional laws and the differentiability of the actual weighted likelihood fields are separate steps.",
+      "related": [
+        "dfm.finance.compact-smile-spot-deformation"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.volterra-payoff-l2-adjoint",
       "title": "Backward L\u00b2 adjoint for a calibrated payoff with an L\u00b2-bounded leverage derivative",
       "domain": "finance",

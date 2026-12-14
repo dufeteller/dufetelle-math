@@ -17,6 +17,7 @@ import Foundations.Probability.ConditionalInverseMoment
 import Foundations.Probability.InverseMomentsStretchedLaplace
 import Foundations.Probability.InverseMomentAveraging
 import Foundations.Probability.ConditionalPinsker
+import Foundations.Probability.LikelihoodVariations
 
 /-!
 # Probability

@@ -192,6 +192,23 @@ after `import Foundations.Analysis.TimeMeshApproximation`. [Lean source](../Foun
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Effective local inverse with a Lipschitz derivative
+
+`dfm.analysis.preconditioned-local-inverse-lipschitz-derivative` · Level A · Certified
+
+**Hypotheses.** On the closed parameter ball of radius r, the forward derivative has Lipschitz constant H and its preconditioned distance to the identity is at most one half. The reference inverse norm is at most L.
+
+**Conclusion.** The forward map has a local inverse for shocks of norm less than r/(2L), with parameter norm at most 2L times the shock norm. The inverse has a differential with Lipschitz constant at most 8L³H on this market ball.
+
+**Formal proof.** Solve each market equation by the preconditioned residual contraction. The contraction estimate also bounds differences between the solutions. Invert each nearby derivative by a Neumann estimate, then subtract the inverse derivatives by the resolvent identity.
+
+**Scope.** The derivative and its uniform bounds are input data for the theorem.
+
+Lean declaration `DufetelleMath.Analysis.exists_preconditioned_inverse_C11`
+after `import Foundations.Analysis.LipschitzInverseDerivative`. [Lean source](../Foundations/Analysis/LipschitzInverseDerivative.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Effective preconditioned inverse with a dual price Taylor bound
 
 `dfm.analysis.preconditioned-dual-taylor-inverse` · Level A · Certified
@@ -325,6 +342,23 @@ after `import Foundations.Analysis.PreconditionedSourceBranch`. [Lean source](..
 
 Lean declaration `DufetelleMath.Analysis.Complexification.norm_extend`
 after `import Foundations.Analysis.ProjectiveComplexification`. [Lean source](../Foundations/Analysis/ProjectiveComplexification.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Schur inversion and adjoint of a mixed curve and strike market
+
+`dfm.analysis.mixed-market-schur-inverse` · Level A · Certified
+
+**Hypotheses.** The derivative in curve coordinates is a continuous linear equivalence, and the strike Schur complement is a continuous linear equivalence.
+
+**Conclusion.** The joint block derivative is a continuous linear equivalence, with explicit inverse sensitivities and separate curve and strike price adjoints.
+
+**Formal proof.** Eliminate the curve coordinate first, solve the Schur system in the strike coordinate, and substitute back. Pair the resulting coordinates with the price derivative.
+
+**Scope.** The block rank and derivative inputs have to be verified for the actual quote map.
+
+Lean declaration `DufetelleMath.Analysis.mixedMarketBlockEquiv`
+after `import Foundations.Analysis.MixedSchurComplement`. [Lean source](../Foundations/Analysis/MixedSchurComplement.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
@@ -2506,6 +2540,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearMarginal`. [Lea
 
 Lean declaration `DufetelleMath.MathematicalFinance.twoFixing_put_hedge_upper`
 after `import DufetelleMath.MathematicalFinance.SemiStaticHedge`. [Lean source](../DufetelleMath/MathematicalFinance/SemiStaticHedge.lean)
+
+### Shifted likelihood mixture under a positive spot deformation
+
+`dfm.finance.mixed-market-shifted-density` · Level A · Certified
+
+**Hypotheses.** Use a bijective differentiable real deformation with positive Jacobian, a measurable factor mixture with the stated joint integrability, and an arbitrary terminal test.
+
+**Conclusion.** The pushed-forward mixture has the stated inverse-coordinate formula in all test integrals, with the likelihood evaluated at the shifted inverse coordinate and the deterministic Jacobian in the denominator.
+
+**Formal proof.** Change variables for each fixed factor coordinate and displacement, then use Fubini. Companion theorems construct disjoint smooth strike profiles away from the ATM coordinate and bound profile evaluations by the L¹ derivative.
+
+**Scope.** The stochastic conditional laws and the differentiability of the actual weighted likelihood fields are separate steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.integral_smile_shifted_mixture_density`
+after `import DufetelleMath.MathematicalFinance.MixedStrikeDensity`. [Lean source](../DufetelleMath/MathematicalFinance/MixedStrikeDensity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
 
 ### Short-time analytic periodic recalibration from a smooth initial density
 
