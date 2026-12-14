@@ -4485,6 +4485,94 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.analysis.half-hardy-time-inverse",
+      "title": "Short-time inversion of the half-Hardy market operator",
+      "domain": "analysis",
+      "tier": "A",
+      "name": "DufetelleMath.Analysis.HardyTimeWeight.exists_inverse_shortTime_halfHardy",
+      "import_module": "Foundations.Analysis.HardyTimeAverage",
+      "keywords": [
+        "Hardy average",
+        "L-infinity",
+        "causality",
+        "Neumann inverse"
+      ],
+      "status": "certified",
+      "hypotheses": "The time weight is bounded, measurable and nonnegative. The deviation from the identity minus one half of the weighted Hardy average has operator norm at most epsilon, with epsilon less than one half.",
+      "conclusion": "The market operator has a two-sided inverse of norm at most 1/(1/2\u2212epsilon). The weighted average is a causal contraction and fixes the constant one under a positive lower weight.",
+      "proof": "Use the bounded Volterra numerator and divide pointwise by its weight integral on the maturity prefix. Positivity bounds the quotient by the essential-supremum norm. Apply the Neumann inverse and its resolvent bound.",
+      "limits": "The short-time deviation estimate for a specific model is a separate input. The theorem concerns the L-infinity pivot.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.half-hardy-l2-obstruction",
+      "title": "An explicit L\u00b2 stability obstruction for the half-Hardy operator",
+      "domain": "analysis",
+      "tier": "A",
+      "name": "DufetelleMath.Analysis.not_exists_halfHardy_L2_lower_bound",
+      "import_module": "Foundations.Analysis.HardyThresholdObstruction",
+      "keywords": [
+        "Hardy average",
+        "L\u00b2 threshold",
+        "power test",
+        "stability"
+      ],
+      "status": "certified",
+      "hypotheses": "Use the constant-weight time average on the unit interval and the square-integrable test functions t to the power \u22121/2+epsilon, with epsilon positive.",
+      "conclusion": "There is no positive lower L\u00b2 stability constant for the identity minus one half of the Hardy average on these tests.",
+      "proof": "Integrate each power explicitly and compute its attenuation factor epsilon divided by 1/2+epsilon. Squaring and taking epsilon arbitrarily small excludes a positive uniform lower bound.",
+      "limits": "The explicit family uses unrestricted L\u00b2 test functions. A bounded truncation argument is a separate step.",
+      "related": [
+        "dfm.analysis.half-hardy-time-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.short-time-integrated-cir-inverse-budget",
+      "title": "Uniform small-cell inverse moments of normalized CIR occupation",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.cirIntegratedVariance_scaled_inverse_moment_of_laplace_le",
+      "import_module": "DufetelleMath.MathematicalFinance.ShortTimeIntegratedCIR",
+      "keywords": [
+        "integrated variance",
+        "CIR",
+        "short maturity",
+        "inverse moments"
+      ],
+      "status": "certified",
+      "hypotheses": "The positive occupation random variable has Laplace transform bounded by the comparison CIR affine test. The cell length is positive and bounded by the fixed horizon.",
+      "conclusion": "After dividing the occupation integral by cell length squared, every positive inverse moment has an explicit uniform bound. With a suitable early-exit probability, a companion theorem improves the scale to the physical time average near a positive start.",
+      "proof": "Apply the affine square-root-frequency bound with a frequency divided by cell length squared, which cancels the time dependence in the exponent. Integrate the resulting envelope by the Mellin identity and use Cauchy on the bad event for the stronger scale.",
+      "limits": "The comparison residual is verified. The conditional stochastic comparison and the needed early-exit probability bounds for actual factors are separate steps.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.atm-flat-trace-relative-variation",
+      "title": "Constant-factor ATM reference trace and its exact leading variation",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.atmFlatTrace_hasDerivAt_relative",
+      "import_module": "DufetelleMath.MathematicalFinance.AtmFlatTrace",
+      "keywords": [
+        "at-the-money put",
+        "Gaussian density",
+        "reference trace",
+        "Hardy variation"
+      ],
+      "status": "certified",
+      "hypotheses": "The constant variance factor and the maturity-averaged leverage are positive. The parameter shock is a relative variation of the averaged leverage.",
+      "conclusion": "The normalized trace is the Gaussian reference expression. The relative derivative is the shock times the trace times \u2212(1/2+v t b\u0304/8). The ATM implied-volatility speed and its variation have exact derivative formulas.",
+      "proof": "Evaluate the Gaussian density at the forward log-strike and differentiate its square-root prefactor and exponential. Differentiate the Black\u2013Scholes formula for the normalized implied-volatility speed.",
+      "limits": "Replacing the actual random factor by its constant starting value with a controlled derivative error is a separate step.",
+      "related": [
+        "dfm.analysis.half-hardy-time-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.volterra-payoff-l2-adjoint",
       "title": "Backward L\u00b2 adjoint for a calibrated payoff with an L\u00b2-bounded leverage derivative",
       "domain": "finance",

@@ -33,6 +33,8 @@ import Foundations.Analysis.WeakHilbertCompactness
 import Foundations.Analysis.SublinearMomentGrowth
 import Foundations.Analysis.IntegratedTaylorRemainder
 import Foundations.Analysis.PreconditionedTaylorInverse
+import Foundations.Analysis.HardyTimeAverage
+import Foundations.Analysis.HardyThresholdObstruction
 
 /-!
 # Analysis

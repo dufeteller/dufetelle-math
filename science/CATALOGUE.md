@@ -22,6 +22,23 @@ index also covers structural and technical declarations.
 
 ## Analysis
 
+### An explicit L² stability obstruction for the half-Hardy operator
+
+`dfm.analysis.half-hardy-l2-obstruction` · Level A · Certified
+
+**Hypotheses.** Use the constant-weight time average on the unit interval and the square-integrable test functions t to the power −1/2+epsilon, with epsilon positive.
+
+**Conclusion.** There is no positive lower L² stability constant for the identity minus one half of the Hardy average on these tests.
+
+**Formal proof.** Integrate each power explicitly and compute its attenuation factor epsilon divided by 1/2+epsilon. Squaring and taking epsilon arbitrarily small excludes a positive uniform lower bound.
+
+**Scope.** The explicit family uses unrestricted L² test functions. A bounded truncation argument is a separate step.
+
+Lean declaration `DufetelleMath.Analysis.not_exists_halfHardy_L2_lower_bound`
+after `import Foundations.Analysis.HardyThresholdObstruction`. [Lean source](../Foundations/Analysis/HardyThresholdObstruction.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic branch for a source cut to a short initial interval
 
 `dfm.analysis.analytic-forced-branch-initial-cutoff` · Level A · Certified
@@ -359,6 +376,23 @@ after `import Foundations.Analysis.PreconditionedResidualRadii`. [Lean source](.
 
 Lean declaration `DufetelleMath.Analysis.exists_L2_initialIntervalSource_of_budget`
 after `import Foundations.Analysis.ShortTimeSource`. [Lean source](../Foundations/Analysis/ShortTimeSource.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Short-time inversion of the half-Hardy market operator
+
+`dfm.analysis.half-hardy-time-inverse` · Level A · Certified
+
+**Hypotheses.** The time weight is bounded, measurable and nonnegative. The deviation from the identity minus one half of the weighted Hardy average has operator norm at most epsilon, with epsilon less than one half.
+
+**Conclusion.** The market operator has a two-sided inverse of norm at most 1/(1/2−epsilon). The weighted average is a causal contraction and fixes the constant one under a positive lower weight.
+
+**Formal proof.** Use the bounded Volterra numerator and divide pointwise by its weight integral on the maturity prefix. Positivity bounds the quotient by the essential-supremum norm. Apply the Neumann inverse and its resolvent bound.
+
+**Scope.** The short-time deviation estimate for a specific model is a separate input. The theorem concerns the L-infinity pivot.
+
+Lean declaration `DufetelleMath.Analysis.HardyTimeWeight.exists_inverse_shortTime_halfHardy`
+after `import Foundations.Analysis.HardyTimeAverage`. [Lean source](../Foundations/Analysis/HardyTimeAverage.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
@@ -1935,6 +1969,23 @@ after `import DufetelleMath.MathematicalFinance.RationalTwoTimeMarket`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.QuotePolicy.not_guarantees_of_common_box`
 after `import DufetelleMath.MathematicalFinance.AdaptiveQuoteLowerBound`. [Lean source](../DufetelleMath/MathematicalFinance/AdaptiveQuoteLowerBound.lean)
 
+### Constant-factor ATM reference trace and its exact leading variation
+
+`dfm.finance.atm-flat-trace-relative-variation` · Level A · Certified
+
+**Hypotheses.** The constant variance factor and the maturity-averaged leverage are positive. The parameter shock is a relative variation of the averaged leverage.
+
+**Conclusion.** The normalized trace is the Gaussian reference expression. The relative derivative is the shock times the trace times −(1/2+v t b̄/8). The ATM implied-volatility speed and its variation have exact derivative formulas.
+
+**Formal proof.** Evaluate the Gaussian density at the forward log-strike and differentiate its square-root prefactor and exponential. Differentiate the Black–Scholes formula for the normalized implied-volatility speed.
+
+**Scope.** Replacing the actual random factor by its constant starting value with a controlled derivative error is a separate step.
+
+Lean declaration `DufetelleMath.MathematicalFinance.atmFlatTrace_hasDerivAt_relative`
+after `import DufetelleMath.MathematicalFinance.AtmFlatTrace`. [Lean source](../DufetelleMath/MathematicalFinance/AtmFlatTrace.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Constructive lower bound for the variance-weighted smile density
 
 `dfm.finance.smile-weighted-gaussian-density-minorant` · Level A · Certified
@@ -2604,6 +2655,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicUnforcedReference`. [Lea
 
 Lean declaration `DufetelleMath.MathematicalFinance.periodicStationaryRecalibration_unforced_initialPrimitive_physical`
 after `import DufetelleMath.MathematicalFinance.PeriodicShortTimeSourceLocality`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicShortTimeSourceLocality.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Uniform small-cell inverse moments of normalized CIR occupation
+
+`dfm.finance.short-time-integrated-cir-inverse-budget` · Level A · Certified
+
+**Hypotheses.** The positive occupation random variable has Laplace transform bounded by the comparison CIR affine test. The cell length is positive and bounded by the fixed horizon.
+
+**Conclusion.** After dividing the occupation integral by cell length squared, every positive inverse moment has an explicit uniform bound. With a suitable early-exit probability, a companion theorem improves the scale to the physical time average near a positive start.
+
+**Formal proof.** Apply the affine square-root-frequency bound with a frequency divided by cell length squared, which cancels the time dependence in the exponent. Integrate the resulting envelope by the Mellin identity and use Cauchy on the bad event for the stronger scale.
+
+**Scope.** The comparison residual is verified. The conditional stochastic comparison and the needed early-exit probability bounds for actual factors are separate steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirIntegratedVariance_scaled_inverse_moment_of_laplace_le`
+after `import DufetelleMath.MathematicalFinance.ShortTimeIntegratedCIR`. [Lean source](../DufetelleMath/MathematicalFinance/ShortTimeIntegratedCIR.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
