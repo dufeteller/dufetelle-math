@@ -181,14 +181,14 @@ theorem exists_lampertiPath_damping {a a' X Z c : ℝ → ℝ}
 /-- With different nonnegative time weights, the coefficient of one
 path damps their difference. The time weight error goes into the
 additive input and the bound has factor two. -/
-theorem abs_sub_lampertiPaths_le
+theorem abs_sub_lampertiPaths_le_on
     {a a' X Z c d J₁ J₂ : ℝ → ℝ} (hDa : ∀ z, HasDerivAt a (a' z) z) (hCa' : Continuous a')
     (hX : Continuous X) (hZ : Continuous Z) (hc : Continuous c) (hd : Continuous d)
     (hJ₁ : Continuous J₁) (hJ₂ : Continuous J₂)
     (hNonneg : ∀ z, 0 ≤ a' z) (hc₀ : ∀ s, 0 ≤ c s)
-    (hEq₁ : ∀ s ≥ 0, X s = J₁ s-(∫ r in (0:ℝ)..s, c r*a (X r)))
-    (hEq₂ : ∀ s ≥ 0, Z s = J₂ s-(∫ r in (0:ℝ)..s, d r*a (Z r)))
     {t B : ℝ} (ht : 0 ≤ t)
+    (hEq₁ : ∀ s ∈ Icc 0 t, X s = J₁ s-(∫ r in (0:ℝ)..s, c r*a (X r)))
+    (hEq₂ : ∀ s ∈ Icc 0 t, Z s = J₂ s-(∫ r in (0:ℝ)..s, d r*a (Z r)))
     (hInput : ∀ s ∈ Icc 0 t, |J₁ s-J₂ s-(∫ r in (0:ℝ)..s, (c r-d r)*a (Z r))| ≤ B) :
     |X t-Z t| ≤ 2*B := by
   let E := fun s => X s-Z s
@@ -199,7 +199,7 @@ theorem abs_sub_lampertiPaths_le
   have hJ : Continuous J := (hJ₁.sub hJ₂).sub
     (intervalIntegral.continuous_primitive (fun s t => hSource.intervalIntegrable s t) 0)
   obtain ⟨A,hCA,hA₀,hFactor⟩ := exists_lampertiPath_damping hDa hCa' hX hZ hc hNonneg hc₀
-  have hEq (s : ℝ) (hs : 0 ≤ s) : E s = J s-(∫ r in (0:ℝ)..s, A r*E r) := by
+  have hEq (s : ℝ) (hs : s ∈ Icc (0 : ℝ) t) : E s = J s-(∫ r in (0:ℝ)..s, A r*E r) := by
     have hMerge : (∫ r in (0:ℝ)..s, c r*a (X r))-(∫ r in (0:ℝ)..s, d r*a (Z r)) =
         (∫ r in (0:ℝ)..s, source r)+(∫ r in (0:ℝ)..s, A r*E r) := by
       have hi₁ : IntervalIntegrable (fun r => c r*a (X r)) volume 0 s :=
@@ -218,6 +218,19 @@ theorem abs_sub_lampertiPaths_le
     dsimp only [E,J]
     rw [hEq₁ s hs,hEq₂ s hs]
     linarith only [hMerge]
-  exact abs_dampedVolterra_response_le hCA hJ (hX.sub hZ) hEq ht (fun s _ => hA₀ s) hInput
+  exact abs_dampedVolterra_response_le_on hCA hJ (hX.sub hZ) ht hEq (fun s _ => hA₀ s) hInput
+
+theorem abs_sub_lampertiPaths_le
+    {a a' X Z c d J₁ J₂ : ℝ → ℝ} (hDa : ∀ z, HasDerivAt a (a' z) z) (hCa' : Continuous a')
+    (hX : Continuous X) (hZ : Continuous Z) (hc : Continuous c) (hd : Continuous d)
+    (hJ₁ : Continuous J₁) (hJ₂ : Continuous J₂)
+    (hNonneg : ∀ z, 0 ≤ a' z) (hc₀ : ∀ s, 0 ≤ c s)
+    (hEq₁ : ∀ s ≥ 0, X s = J₁ s-(∫ r in (0:ℝ)..s, c r*a (X r)))
+    (hEq₂ : ∀ s ≥ 0, Z s = J₂ s-(∫ r in (0:ℝ)..s, d r*a (Z r)))
+    {t B : ℝ} (ht : 0 ≤ t)
+    (hInput : ∀ s ∈ Icc 0 t, |J₁ s-J₂ s-(∫ r in (0:ℝ)..s, (c r-d r)*a (Z r))| ≤ B) :
+    |X t-Z t| ≤ 2*B :=
+  abs_sub_lampertiPaths_le_on hDa hCa' hX hZ hc hd hJ₁ hJ₂ hNonneg hc₀ ht
+    (fun s hs => hEq₁ s hs.1) (fun s hs => hEq₂ s hs.1) hInput
 
 end DufetelleMath.MathematicalFinance

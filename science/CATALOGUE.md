@@ -2092,6 +2092,23 @@ after `import DufetelleMath.MathematicalFinance.FibreMomentObstruction`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Adapted Lamperti realization of the variance clock
+
+`dfm.finance.variance-clock-transformed-spot` · Level A · Certified
+
+**Hypotheses.** The nonnegative factor has measurable adapted continuous paths and a uniform mean bound. The common continuous martingale driver has unit bracket. The transformed drift profile is bounded and Lipschitz with a continuous nonnegative derivative.
+
+**Conclusion.** Each deterministic continuous height admits a measurable continuous adapted transformed spot with its finite-energy Itô noise.
+
+**Formal proof.** Construct the progressively measurable square-root-factor integral, solve the dissipative Volterra equation continuously in its two paths, and stop the inputs to prove adaptedness.
+
+**Scope.** The theorem assumes the autonomous factor and driver. Identifying the inverse image with the log-spot stochastic differential equation requires an inverse Itô formula.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_varianceClock_transformed_spot`
+after `import DufetelleMath.MathematicalFinance.VarianceClockTransformedFlow`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockTransformedFlow.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Additive flow in a time-dependent Lamperti coordinate
 
 `dfm.finance.time-dependent-lamperti-flow` · Level A · Certified

@@ -37,10 +37,10 @@ theorem integral_dampedVolterraKernel_eq {A : ℝ → ℝ} (hA : Continuous A) (
 /-- The input path can be merely continuous. Differentiation applies to
 the integrated damping, so the identity also applies to a fixed sample
 path of additive stochastic forcing. -/
-theorem dampedVolterra_response_eq {A J D : ℝ → ℝ} (hA : Continuous A)
+theorem dampedVolterra_response_eq_on {A J D : ℝ → ℝ} (hA : Continuous A)
     (hJ : Continuous J) (hD : Continuous D)
-    (hEquation : ∀ s ≥ 0, D s = J s-(∫ r in (0:ℝ)..s, A r*D r))
-    {t : ℝ} (ht : 0 ≤ t) :
+    {t : ℝ} (ht : 0 ≤ t)
+    (hEquation : ∀ s ∈ Icc 0 t, D s = J s-(∫ r in (0:ℝ)..s, A r*D r)) :
     D t = J t-(∫ s in (0:ℝ)..t, A s*Real.exp (-(∫ r in s..t, A r))*J s) := by
   let P := fun s : ℝ => ∫ r in (0:ℝ)..s, A r
   let E := fun s : ℝ => ∫ r in (0:ℝ)..s, A r*D r
@@ -56,7 +56,7 @@ theorem dampedVolterra_response_eq {A J D : ℝ → ℝ} (hA : Continuous A)
   have hd (s : ℝ) (hs : s ∈ Ioo 0 t) :
       HasDerivAt (fun v => Real.exp (P v)*E v) (Real.exp (P s)*A s*J s) s := by
     convert ((hP s).exp.mul (hE s)) using 1
-    have hLocal : D s = J s-E s := hEquation s hs.1.le
+    have hLocal : D s = J s-E s := hEquation s ⟨hs.1.le,hs.2.le⟩
     rw [hLocal]
     ring
   have hFTC := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le ht
@@ -77,14 +77,22 @@ theorem dampedVolterra_response_eq {A J D : ℝ → ℝ} (hA : Continuous A)
   simp_rw [hKernel]
   rw [intervalIntegral.integral_const_mul,hFTC,← mul_assoc,inv_mul_cancel₀
     (Real.exp_pos _).ne',one_mul]
-  exact hEquation t ht
+  exact hEquation t ⟨ht,le_rfl⟩
+
+theorem dampedVolterra_response_eq {A J D : ℝ → ℝ} (hA : Continuous A)
+    (hJ : Continuous J) (hD : Continuous D)
+    (hEquation : ∀ s ≥ 0, D s = J s-(∫ r in (0:ℝ)..s, A r*D r))
+    {t : ℝ} (ht : 0 ≤ t) :
+    D t = J t-(∫ s in (0:ℝ)..t, A s*Real.exp (-(∫ r in s..t, A r))*J s) :=
+  dampedVolterra_response_eq_on hA hJ hD ht (fun s hs => hEquation s hs.1)
 
 /-- The response preserves the pathwise (2\sup |J|) estimate uniformly
 in nonnegative damping, including trajectories that visit zero. -/
-theorem abs_dampedVolterra_response_le {A J D : ℝ → ℝ} (hA : Continuous A)
+theorem abs_dampedVolterra_response_le_on {A J D : ℝ → ℝ} (hA : Continuous A)
     (hJ : Continuous J) (hD : Continuous D)
-    (hEquation : ∀ s ≥ 0, D s = J s-(∫ r in (0:ℝ)..s, A r*D r))
-    {t B : ℝ} (ht : 0 ≤ t) (hDamp : ∀ s ∈ Icc 0 t, 0 ≤ A s)
+    {t B : ℝ} (ht : 0 ≤ t)
+    (hEquation : ∀ s ∈ Icc 0 t, D s = J s-(∫ r in (0:ℝ)..s, A r*D r))
+    (hDamp : ∀ s ∈ Icc 0 t, 0 ≤ A s)
     (hJBound : ∀ s ∈ Icc 0 t, |J s| ≤ B) :
     |D t| ≤ 2*B := by
   let kernel := fun s => A s*Real.exp (-(∫ r in s..t, A r))
@@ -116,7 +124,15 @@ theorem abs_dampedVolterra_response_le {A J D : ℝ → ℝ} (hA : Continuous A)
     _ = (∫ s in (0:ℝ)..t, kernel s)*B := intervalIntegral.integral_mul_const B kernel
     _ ≤ 1*B := mul_le_mul_of_nonneg_right hMass hB
     _ = B := one_mul B
-  rw [dampedVolterra_response_eq hA hJ hD hEquation ht]
+  rw [dampedVolterra_response_eq_on hA hJ hD ht hEquation]
   exact (abs_sub _ _).trans (by linarith only [hJBound t ⟨ht,le_rfl⟩,hInt])
+
+theorem abs_dampedVolterra_response_le {A J D : ℝ → ℝ} (hA : Continuous A)
+    (hJ : Continuous J) (hD : Continuous D)
+    (hEquation : ∀ s ≥ 0, D s = J s-(∫ r in (0:ℝ)..s, A r*D r))
+    {t B : ℝ} (ht : 0 ≤ t) (hDamp : ∀ s ∈ Icc 0 t, 0 ≤ A s)
+    (hJBound : ∀ s ∈ Icc 0 t, |J s| ≤ B) :
+    |D t| ≤ 2*B :=
+  abs_dampedVolterra_response_le_on hA hJ hD ht (fun s hs => hEquation s hs.1) hDamp hJBound
 
 end DufetelleMath.Analysis
