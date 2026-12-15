@@ -2075,6 +2075,23 @@ after `import DufetelleMath.MathematicalFinance.FibreMomentObstruction`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Affine Riccati propagation with a terminal variance load
+
+`dfm.finance.affine-riccati-cell` · Level A · Certified
+
+**Hypotheses.** The nonzero discriminant satisfies the quadratic relation and the normalized denominator belongs to the slit plane.
+
+**Conclusion.** The cell load and logarithmic immigration term have the exact time derivatives of the affine Riccati system.
+
+**Formal proof.** Differentiate the homogeneous numerator and denominator, then use the quotient and logarithm differentiation rules.
+
+**Scope.** The complex logarithm uses the stated branch. The identification with a stochastic characteristic function requires the law and moment hypotheses.
+
+Lean declaration `DufetelleMath.MathematicalFinance.hasDerivAt_affineCell_time`
+after `import DufetelleMath.MathematicalFinance.AffineRiccatiCell`. [Lean source](../DufetelleMath/MathematicalFinance/AffineRiccatiCell.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic periodic recalibration with perturbations on the short cylinder
 
 `dfm.pde.periodic-lsv-intrinsic-short-time-branch` · Level A · Certified

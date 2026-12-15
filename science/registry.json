@@ -3,6 +3,26 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.affine-riccati-cell",
+      "title": "Affine Riccati propagation with a terminal variance load",
+      "domain": "mathematical-finance",
+      "name": "DufetelleMath.MathematicalFinance.hasDerivAt_affineCell_time",
+      "import_module": "DufetelleMath.MathematicalFinance.AffineRiccatiCell",
+      "keywords": [
+        "Riccati equation",
+        "affine transform",
+        "terminal variance load"
+      ],
+      "hypotheses": "The nonzero discriminant satisfies the quadratic relation and the normalized denominator belongs to the slit plane.",
+      "conclusion": "The cell load and logarithmic immigration term have the exact time derivatives of the affine Riccati system.",
+      "proof": "Differentiate the homogeneous numerator and denominator, then use the quotient and logarithm differentiation rules.",
+      "limits": "The complex logarithm uses the stated branch. The identification with a stochastic characteristic function requires the law and moment hypotheses.",
+      "tier": "A",
+      "status": "certified",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.weighted-variance-curve-payoff",
       "title": "European payoff for a weighted variance clock",
       "domain": "mathematical-finance",
