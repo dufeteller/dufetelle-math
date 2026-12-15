@@ -52,6 +52,7 @@ import Foundations.Analysis.RadialCalibrationCapacity
 import Foundations.Analysis.CompensatedPriceEnclosure
 import Foundations.Analysis.PositiveQuadratureError
 import Foundations.Analysis.DirectionalPriceEnclosure
+import Foundations.Analysis.CalendarVarianceJets
 
 /-!
 # Analysis

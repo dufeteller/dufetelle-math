@@ -258,5 +258,9 @@ import DufetelleMath.MathematicalFinance.ConditionalGaussianMixedScore
 import DufetelleMath.MathematicalFinance.CalendarInverseOccupation
 import DufetelleMath.MathematicalFinance.DisplacedPayoffLaplace
 import DufetelleMath.MathematicalFinance.ModelRiskLowerBound
+import DufetelleMath.MathematicalFinance.GaussianWindowSplice
+import DufetelleMath.MathematicalFinance.WindowGaussianRankBound
+import DufetelleMath.MathematicalFinance.TerminalSmileMultiplier
+import DufetelleMath.MathematicalFinance.LampertiDensityBudget
 
 /-! Calibration, local stochastic volatility and strong realization. -/

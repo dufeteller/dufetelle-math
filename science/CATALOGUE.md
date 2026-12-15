@@ -22,6 +22,21 @@ index also covers structural and technical declarations.
 
 ## Analysis
 
+### Triangular recurrence for calendar variance jets
+
+`dfm.analysis.calendar-variance-jet-quotient` · Level A · Certified
+
+**Hypotheses.** The first fibre moment has nonzero constant coefficient and the formal variance matches the target multiplied by the zeroth moment.
+
+**Conclusion.** The normalized coefficient at order n is uniquely determined by the stated binomial recurrence.
+
+**Formal proof.** Write the coefficient of the product in derivative coordinates and split off the highest-order variance coefficient.
+
+**Scope.** The recurrence identifies formal series coefficients. Physical realization of the jets requires regularity of the diffusion.
+
+Lean declaration `DufetelleMath.Analysis.factorialJet_marketVariance_recursion`
+after `import Foundations.Analysis.CalendarVarianceJets`. [Lean source](../Foundations/Analysis/CalendarVarianceJets.lean)
+
 ### Signed Hessian interval for revaluation
 
 `dfm.analysis.signed-hessian-price-enclosure` · Level A · Certified
@@ -2019,6 +2034,36 @@ This result was already indexed in release 1.0.0.
 
 
 ## Mathematical finance
+
+### Order-two terminal smile multiplier
+
+`dfm.finance.terminal-smile-frequency-bounds` · Level A · Certified
+
+**Hypotheses.** The constant volatility is nonzero and the activation date is positive and precedes maturity.
+
+**Conclusion.** The full-window bridge multiplier is comparable to the reciprocal of one plus the square of frequency.
+
+**Formal proof.** Compare the time-dependent bridge variance to two constant-rate exponential profiles and integrate their explicit bounds.
+
+**Scope.** Identification of this multiplier with the price derivative and its action on Sobolev spaces are separate obligations.
+
+Lean declaration `DufetelleMath.MathematicalFinance.terminalSmileMultiplier_frequency_bounds`
+after `import DufetelleMath.MathematicalFinance.TerminalSmileMultiplier`. [Lean source](../DufetelleMath/MathematicalFinance/TerminalSmileMultiplier.lean)
+
+### Gaussian splice preserving a translated observation
+
+`dfm.finance.gaussian-window-splice` · Level A · Certified
+
+**Hypotheses.** The reserved variance is positive and the payoff is measurable.
+
+**Conclusion.** The exponential density tilt gives the expectation at the exactly translated observation.
+
+**Formal proof.** Complete the square in the Gaussian density and use its law under a shift.
+
+**Scope.** The law of the free interval and its independence assumptions are modeling inputs.
+
+Lean declaration `DufetelleMath.MathematicalFinance.gaussianWindowSplice_integral_eq`
+after `import DufetelleMath.MathematicalFinance.GaussianWindowSplice`. [Lean source](../DufetelleMath/MathematicalFinance/GaussianWindowSplice.lean)
 
 ### Model-risk lower bound from paired market witnesses
 

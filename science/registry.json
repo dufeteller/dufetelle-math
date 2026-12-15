@@ -3,6 +3,66 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.gaussian-window-splice",
+      "title": "Gaussian splice preserving a translated observation",
+      "domain": "mathematical-finance",
+      "name": "DufetelleMath.MathematicalFinance.gaussianWindowSplice_integral_eq",
+      "import_module": "DufetelleMath.MathematicalFinance.GaussianWindowSplice",
+      "keywords": [
+        "Gaussian translation",
+        "change of measure",
+        "conditional payoff"
+      ],
+      "hypotheses": "The reserved variance is positive and the payoff is measurable.",
+      "conclusion": "The exponential density tilt gives the expectation at the exactly translated observation.",
+      "proof": "Complete the square in the Gaussian density and use its law under a shift.",
+      "limits": "The law of the free interval and its independence assumptions are modeling inputs.",
+      "tier": "A",
+      "status": "certified",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.terminal-smile-frequency-bounds",
+      "title": "Order-two terminal smile multiplier",
+      "domain": "mathematical-finance",
+      "name": "DufetelleMath.MathematicalFinance.terminalSmileMultiplier_frequency_bounds",
+      "import_module": "DufetelleMath.MathematicalFinance.TerminalSmileMultiplier",
+      "keywords": [
+        "terminal smile",
+        "Fourier multiplier",
+        "Gaussian bridge"
+      ],
+      "hypotheses": "The constant volatility is nonzero and the activation date is positive and precedes maturity.",
+      "conclusion": "The full-window bridge multiplier is comparable to the reciprocal of one plus the square of frequency.",
+      "proof": "Compare the time-dependent bridge variance to two constant-rate exponential profiles and integrate their explicit bounds.",
+      "limits": "Identification of this multiplier with the price derivative and its action on Sobolev spaces are separate obligations.",
+      "tier": "A",
+      "status": "certified",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.calendar-variance-jet-quotient",
+      "title": "Triangular recurrence for calendar variance jets",
+      "domain": "analysis",
+      "name": "DufetelleMath.Analysis.factorialJet_marketVariance_recursion",
+      "import_module": "Foundations.Analysis.CalendarVarianceJets",
+      "keywords": [
+        "formal power series",
+        "temporal derivatives",
+        "relative variance"
+      ],
+      "hypotheses": "The first fibre moment has nonzero constant coefficient and the formal variance matches the target multiplied by the zeroth moment.",
+      "conclusion": "The normalized coefficient at order n is uniquely determined by the stated binomial recurrence.",
+      "proof": "Write the coefficient of the product in derivative coordinates and split off the highest-order variance coefficient.",
+      "limits": "The recurrence identifies formal series coefficients. Physical realization of the jets requires regularity of the diffusion.",
+      "tier": "A",
+      "status": "certified",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.displaced-damped-transform",
       "title": "Damped transform of a displaced put",
       "domain": "mathematical-finance",
