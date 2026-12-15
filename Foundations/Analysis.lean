@@ -37,6 +37,9 @@ import Foundations.Analysis.HardyTimeAverage
 import Foundations.Analysis.HardyThresholdObstruction
 import Foundations.Analysis.MixedSchurComplement
 import Foundations.Analysis.LipschitzInverseDerivative
+import Foundations.Analysis.FourierIncrementTail
+import Foundations.Analysis.ChebyshevLobattoAliasing
+import Foundations.Analysis.ContractiveIterationPrecision
 
 /-!
 # Analysis

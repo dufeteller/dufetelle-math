@@ -277,6 +277,23 @@ after `import Foundations.Analysis.BoundedVolterraOperator`. [Lean source](../Fo
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Geometric Fourier tail in two independent increment frequencies
+
+`dfm.analysis.two-fixing-increment-fourier-tail` · Level A · Certified
+
+**Hypotheses.** The nonnegative envelope of the two-cell coefficients is a product of two symmetric geometric profiles.
+
+**Conclusion.** The tail outside the increment-frequency square of radius N is bounded by 8 C² times (1+q) q^(N+1) divided by (1-q)².
+
+**Formal proof.** Sum both signed one-dimensional tails exactly and bound the complement of the square by the sum of its two strips.
+
+**Scope.** The cutoff uses frequencies (n+m,m). A companion result bounds a square in fixing coordinates at twice the radius.
+
+Lean declaration `DufetelleMath.Analysis.tsum_twoFixing_increment_geometric_tail`
+after `import Foundations.Analysis.FourierIncrementTail`. [Lean source](../Foundations/Analysis/FourierIncrementTail.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Global value and rate bounds for Bochner time interpolation
 
 `dfm.analysis.uniform-bochner-time-interpolation-error` · Level A · Certified
@@ -1988,6 +2005,23 @@ after `import DufetelleMath.MathematicalFinance.RationalTwoTimeMarket`. [Lean so
 
 [Compiled application](../Examples/CertifiedTwoFixingPrice.lean)
 
+### Closed half-plane and energy bound for the Heston characteristic Riccati equation
+
+`dfm.finance.heston-characteristic-riccati-energy` · Level A · Certified
+
+**Hypotheses.** A continuous complex solution satisfies the Heston characteristic Riccati equation on a compact real time interval, with nonnegative mean reversion, correlation in the allowed band, and initial exponent in the closed left half-plane.
+
+**Conclusion.** The real part remains nonpositive and the squared norm has an explicit exponential bound in terms of the initial exponent and the constant term of the Riccati field.
+
+**Formal proof.** Complete the square in the real component and use integrating factors in the real and squared-norm equations.
+
+**Scope.** The estimate holds on the supplied solution interval. The pricing representation uses additional stochastic arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.hestonCharacteristicRiccati_normSq_le`
+after `import DufetelleMath.MathematicalFinance.HestonAffineCharacteristic`. [Lean source](../DufetelleMath/MathematicalFinance/HestonAffineCharacteristic.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Common quote boxes defeat adaptive marking policies
 
 `dfm.finance.adaptive-quote-lower-bound` · Level A · Certified
@@ -2221,6 +2255,23 @@ Lean declaration `LSV.Heston.heston_calibrated_weak_existence`
 after `import LSV.MainTheorems.HestonCalibratedWeakExistence`. [Lean source](../LSV/MainTheorems/HestonCalibratedWeakExistence.lean)
 
 [Related Lean applications](../Examples/Heston.lean)
+
+### Integrated modulus of the complex volatility Gaussian kernel
+
+`dfm.finance.complex-volatility-gaussian-envelope` · Level A · Certified
+
+**Hypotheses.** The volatility multiplier stays in a disk of radius less than one half about one. The integrated variance and the conditional Gaussian variance coefficient are positive.
+
+**Conclusion.** The integrated modulus is bounded by an explicit disk prefactor times the exponential of a sum of the squared score divided by integrated variance and a multiple of integrated variance.
+
+**Formal proof.** Complete the square in the real part of the Gaussian exponent, integrate the real Gaussian, then bound the multiplier and the imaginary mean on the disk.
+
+**Scope.** The estimate is applied before averaging over the factor.
+
+Lean declaration `DufetelleMath.MathematicalFinance.integral_norm_complexVolatilityGaussianKernel_le`
+after `import DufetelleMath.MathematicalFinance.ComplexVolatilityGaussian`. [Lean source](../DufetelleMath/MathematicalFinance/ComplexVolatilityGaussian.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
 
 ### Local variance risk density on the smooth periodic core
 

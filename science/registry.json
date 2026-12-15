@@ -3,6 +3,69 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.heston-characteristic-riccati-energy",
+      "title": "Closed half-plane and energy bound for the Heston characteristic Riccati equation",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.hestonCharacteristicRiccati_normSq_le",
+      "import_module": "DufetelleMath.MathematicalFinance.HestonAffineCharacteristic",
+      "keywords": [
+        "Heston",
+        "characteristic transform",
+        "Riccati equation",
+        "energy bound"
+      ],
+      "status": "certified",
+      "hypotheses": "A continuous complex solution satisfies the Heston characteristic Riccati equation on a compact real time interval, with nonnegative mean reversion, correlation in the allowed band, and initial exponent in the closed left half-plane.",
+      "conclusion": "The real part remains nonpositive and the squared norm has an explicit exponential bound in terms of the initial exponent and the constant term of the Riccati field.",
+      "proof": "Complete the square in the real component and use integrating factors in the real and squared-norm equations.",
+      "limits": "The estimate holds on the supplied solution interval. The pricing representation uses additional stochastic arguments.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.complex-volatility-gaussian-envelope",
+      "title": "Integrated modulus of the complex volatility Gaussian kernel",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.integral_norm_complexVolatilityGaussianKernel_le",
+      "import_module": "DufetelleMath.MathematicalFinance.ComplexVolatilityGaussian",
+      "keywords": [
+        "Heston",
+        "Gaussian kernel",
+        "complex volatility",
+        "holomorphic interpolation"
+      ],
+      "status": "certified",
+      "hypotheses": "The volatility multiplier stays in a disk of radius less than one half about one. The integrated variance and the conditional Gaussian variance coefficient are positive.",
+      "conclusion": "The integrated modulus is bounded by an explicit disk prefactor times the exponential of a sum of the squared score divided by integrated variance and a multiple of integrated variance.",
+      "proof": "Complete the square in the real part of the Gaussian exponent, integrate the real Gaussian, then bound the multiplier and the imaginary mean on the disk.",
+      "limits": "The estimate is applied before averaging over the factor.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.two-fixing-increment-fourier-tail",
+      "title": "Geometric Fourier tail in two independent increment frequencies",
+      "domain": "analysis",
+      "tier": "A",
+      "name": "DufetelleMath.Analysis.tsum_twoFixing_increment_geometric_tail",
+      "import_module": "Foundations.Analysis.FourierIncrementTail",
+      "keywords": [
+        "Fourier truncation",
+        "geometric tail",
+        "two fixings",
+        "increment frequencies"
+      ],
+      "status": "certified",
+      "hypotheses": "The nonnegative envelope of the two-cell coefficients is a product of two symmetric geometric profiles.",
+      "conclusion": "The tail outside the increment-frequency square of radius N is bounded by 8 C² times (1+q) q^(N+1) divided by (1-q)².",
+      "proof": "Sum both signed one-dimensional tails exactly and bound the complement of the square by the sum of its two strips.",
+      "limits": "The cutoff uses frequencies (n+m,m). A companion result bounds a square in fixing coordinates at twice the radius.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.analysis.discrete-gronwall",
       "title": "Finite discrete Gronwall inequality",
       "domain": "analysis",

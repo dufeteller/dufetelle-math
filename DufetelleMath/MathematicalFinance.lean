@@ -234,5 +234,7 @@ import DufetelleMath.MathematicalFinance.ButterflyMultipleBreakpoints
 import DufetelleMath.MathematicalFinance.ButterflySplineExtrema
 import DufetelleMath.MathematicalFinance.TwoFixingHedgeCertificate
 import DufetelleMath.MathematicalFinance.TwoFixingWitnessPrice
+import DufetelleMath.MathematicalFinance.HestonAffineCharacteristic
+import DufetelleMath.MathematicalFinance.ComplexVolatilityGaussian
 
 /-! Calibration, local stochastic volatility and strong realization. -/
