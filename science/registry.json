@@ -3,6 +3,26 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.analysis.positive-calendar-variance-realization",
+      "title": "Positive realization of finite calendar variance jets",
+      "domain": "analysis",
+      "name": "DufetelleMath.Analysis.iteratedDeriv_positiveCalendarVarianceExtension_of_logJet",
+      "import_module": "Foundations.Analysis.CalendarVarianceRealization",
+      "keywords": [
+        "finite jet",
+        "Taylor polynomial",
+        "positive extension"
+      ],
+      "hypotheses": "The formal variance has positive constant coefficient, the cutoff is one at the chosen strike, and the derivative order is within the prescribed degree.",
+      "conclusion": "The exponential extension has exactly the given variance derivatives at the activation date.",
+      "proof": "Use the formal logarithmic derivative and compare the binomial recurrences of the target series and the exponential profile.",
+      "limits": "This result treats prescribed formal jets. Identifying them with derivatives of the physical moment law requires separate regularity and realization results.",
+      "tier": "A",
+      "status": "certified",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.heston-fibre-weak-hierarchy",
       "title": "Weak evolution of Heston fibre moments",
       "domain": "mathematical-finance",

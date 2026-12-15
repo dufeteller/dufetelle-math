@@ -53,6 +53,7 @@ import Foundations.Analysis.CompensatedPriceEnclosure
 import Foundations.Analysis.PositiveQuadratureError
 import Foundations.Analysis.DirectionalPriceEnclosure
 import Foundations.Analysis.CalendarVarianceJets
+import Foundations.Analysis.CalendarVarianceRealization
 import Foundations.Analysis.MomentPicardBudget
 import Foundations.Analysis.MarketBranchGluing
 import Foundations.Analysis.DenseResidualSearch

@@ -430,6 +430,23 @@ after `import Foundations.Analysis.CompensatedPriceEnclosure`. [Lean source](../
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Positive realization of finite calendar variance jets
+
+`dfm.analysis.positive-calendar-variance-realization` · Level A · Certified
+
+**Hypotheses.** The formal variance has positive constant coefficient, the cutoff is one at the chosen strike, and the derivative order is within the prescribed degree.
+
+**Conclusion.** The exponential extension has exactly the given variance derivatives at the activation date.
+
+**Formal proof.** Use the formal logarithmic derivative and compare the binomial recurrences of the target series and the exponential profile.
+
+**Scope.** This result treats prescribed formal jets. Identifying them with derivatives of the physical moment law requires separate regularity and realization results.
+
+Lean declaration `DufetelleMath.Analysis.iteratedDeriv_positiveCalendarVarianceExtension_of_logJet`
+after `import Foundations.Analysis.CalendarVarianceRealization`. [Lean source](../Foundations/Analysis/CalendarVarianceRealization.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Preconditioned calibration and dual price remainder with a general modulus
 
 `dfm.analysis.preconditioned-dual-modulus` · Level A · Certified
