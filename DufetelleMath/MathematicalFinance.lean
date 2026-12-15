@@ -252,5 +252,9 @@ import DufetelleMath.MathematicalFinance.WeightedMarketSpeed
 import DufetelleMath.MathematicalFinance.CIRSingularScale
 import DufetelleMath.MathematicalFinance.LampertiWindow
 import DufetelleMath.MathematicalFinance.DisplacedPutDerivatives
+import DufetelleMath.MathematicalFinance.DisplacedQuoteRectangle
+import DufetelleMath.MathematicalFinance.ConditionalBlackVariance
+import DufetelleMath.MathematicalFinance.ConditionalGaussianMixedScore
+import DufetelleMath.MathematicalFinance.CalendarInverseOccupation
 
 /-! Calibration, local stochastic volatility and strong realization. -/

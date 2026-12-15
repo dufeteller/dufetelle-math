@@ -3,6 +3,66 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.analysis.compensated-price-enclosure",
+      "title": "Off-center compensated price enclosure",
+      "domain": "analysis",
+      "name": "DufetelleMath.Analysis.abs_compensated_revaluation_sub_le",
+      "import_module": "Foundations.Analysis.CompensatedPriceEnclosure",
+      "keywords": [
+        "price enclosure",
+        "adjoint",
+        "quote residual"
+      ],
+      "hypotheses": "The candidate and calibrated parameter lie in the same ball. The compensated derivative grows at most linearly with distance from the calibrated reference.",
+      "conclusion": "The absolute price error after residual compensation is at most H times the root distance budget times the sum of the reference distance and half the root distance budget.",
+      "proof": "Integrate the derivative of the compensated price on the segment from candidate to root and bound its distance from the reference.",
+      "limits": "The root distance is an input, available for example from a certified contraction residual.",
+      "tier": "A",
+      "status": "certified",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.displaced-quote-rectangle",
+      "title": "Extremal coupon prices on a displaced quote rectangle",
+      "domain": "mathematical-finance",
+      "name": "DufetelleMath.MathematicalFinance.displaced_coupon_range_of_rectangle",
+      "import_module": "DufetelleMath.MathematicalFinance.DisplacedQuoteRectangle",
+      "keywords": [
+        "displaced diffusion",
+        "quote rectangle",
+        "monotonicity"
+      ],
+      "hypotheses": "A differentiable calibrated price has negative sensitivity to the first quote and positive sensitivity to the second at every point of the rectangle.",
+      "conclusion": "Its minimum occurs at the high first and low second quote, and its maximum at the opposite corner.",
+      "proof": "Restrict the derivative to each coordinate segment, apply the mean value theorem and combine the two monotonicity bounds.",
+      "limits": "The differentiable branch and derivative signs are inputs throughout the complete rectangle.",
+      "tier": "A",
+      "status": "certified",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.conditional-variance-quote-rank",
+      "title": "Positive rank determinant for a conditional variance market",
+      "domain": "mathematical-finance",
+      "name": "DufetelleMath.MathematicalFinance.conditionalVarianceQuoteCurve_jacobian_rank",
+      "import_module": "DufetelleMath.MathematicalFinance.ConditionalBlackVariance",
+      "keywords": [
+        "conditional Black put",
+        "variance correction",
+        "causal market rank"
+      ],
+      "hypotheses": "Each cell occupation and conditional forward are positive and integrable. Total variance dominates a positive multiple of the current occupation and the conditional market has a Fréchet derivative.",
+      "conclusion": "Its Jacobian has zero entries above the diagonal, strictly positive entries on the diagonal and a strictly positive determinant.",
+      "proof": "Differentiate a conditional Black put along a single cell, use an integrable root-occupation bound and evaluate the triangular determinant.",
+      "limits": "The result applies to independent variance corrections. Identification with stochastic prices requires the conditional law.",
+      "tier": "A",
+      "status": "certified",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.analysis.radial-market-capacity",
       "title": "Radial capacity for preconditioned calibration",
       "domain": "analysis",

@@ -49,6 +49,7 @@ import Foundations.Analysis.PreconditionedDualModulus
 import Foundations.Analysis.InitialVolterraWeight
 import Foundations.Analysis.ProjectedContraction
 import Foundations.Analysis.RadialCalibrationCapacity
+import Foundations.Analysis.CompensatedPriceEnclosure
 
 /-!
 # Analysis

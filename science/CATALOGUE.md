@@ -22,6 +22,21 @@ index also covers structural and technical declarations.
 
 ## Analysis
 
+### Off-center compensated price enclosure
+
+`dfm.analysis.compensated-price-enclosure` · Level A · Certified
+
+**Hypotheses.** The candidate and calibrated parameter lie in the same ball. The compensated derivative grows at most linearly with distance from the calibrated reference.
+
+**Conclusion.** The absolute price error after residual compensation is at most H times the root distance budget times the sum of the reference distance and half the root distance budget.
+
+**Formal proof.** Integrate the derivative of the compensated price on the segment from candidate to root and bound its distance from the reference.
+
+**Scope.** The root distance is an input, available for example from a certified contraction residual.
+
+Lean declaration `DufetelleMath.Analysis.abs_compensated_revaluation_sub_le`
+after `import Foundations.Analysis.CompensatedPriceEnclosure`. [Lean source](../Foundations/Analysis/CompensatedPriceEnclosure.lean)
+
 ### An explicit L² stability obstruction for the half-Hardy operator
 
 `dfm.analysis.half-hardy-l2-obstruction` · Level A · Certified
@@ -1989,6 +2004,36 @@ This result was already indexed in release 1.0.0.
 
 
 ## Mathematical finance
+
+### Positive rank determinant for a conditional variance market
+
+`dfm.finance.conditional-variance-quote-rank` · Level A · Certified
+
+**Hypotheses.** Each cell occupation and conditional forward are positive and integrable. Total variance dominates a positive multiple of the current occupation and the conditional market has a Fréchet derivative.
+
+**Conclusion.** Its Jacobian has zero entries above the diagonal, strictly positive entries on the diagonal and a strictly positive determinant.
+
+**Formal proof.** Differentiate a conditional Black put along a single cell, use an integrable root-occupation bound and evaluate the triangular determinant.
+
+**Scope.** The result applies to independent variance corrections. Identification with stochastic prices requires the conditional law.
+
+Lean declaration `DufetelleMath.MathematicalFinance.conditionalVarianceQuoteCurve_jacobian_rank`
+after `import DufetelleMath.MathematicalFinance.ConditionalBlackVariance`. [Lean source](../DufetelleMath/MathematicalFinance/ConditionalBlackVariance.lean)
+
+### Extremal coupon prices on a displaced quote rectangle
+
+`dfm.finance.displaced-quote-rectangle` · Level A · Certified
+
+**Hypotheses.** A differentiable calibrated price has negative sensitivity to the first quote and positive sensitivity to the second at every point of the rectangle.
+
+**Conclusion.** Its minimum occurs at the high first and low second quote, and its maximum at the opposite corner.
+
+**Formal proof.** Restrict the derivative to each coordinate segment, apply the mean value theorem and combine the two monotonicity bounds.
+
+**Scope.** The differentiable branch and derivative signs are inputs throughout the complete rectangle.
+
+Lean declaration `DufetelleMath.MathematicalFinance.displaced_coupon_range_of_rectangle`
+after `import DufetelleMath.MathematicalFinance.DisplacedQuoteRectangle`. [Lean source](../DufetelleMath/MathematicalFinance/DisplacedQuoteRectangle.lean)
 
 ### A fibre law with all power moments and no essential bound on the conditional cost
 
