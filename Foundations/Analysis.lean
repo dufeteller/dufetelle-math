@@ -41,6 +41,8 @@ import Foundations.Analysis.FourierIncrementTail
 import Foundations.Analysis.ChebyshevLobattoAliasing
 import Foundations.Analysis.ContractiveIterationPrecision
 import Foundations.Analysis.BanachExponentialTail
+import Foundations.Analysis.GalerkinStrongConvergence
+import Foundations.Analysis.WeightedCausalAverages
 
 /-!
 # Analysis

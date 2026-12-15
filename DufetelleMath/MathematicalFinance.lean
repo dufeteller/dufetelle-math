@@ -238,5 +238,7 @@ import DufetelleMath.MathematicalFinance.HestonAffineCharacteristic
 import DufetelleMath.MathematicalFinance.ComplexVolatilityGaussian
 import DufetelleMath.MathematicalFinance.LogSpotOccupationPotential
 import DufetelleMath.MathematicalFinance.FixingMalliavinWeights
+import DufetelleMath.MathematicalFinance.MarketCellMeasure
+import DufetelleMath.MathematicalFinance.StrikeDensificationObstruction
 
 /-! Calibration, local stochastic volatility and strong realization. -/

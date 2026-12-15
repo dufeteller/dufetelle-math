@@ -311,6 +311,23 @@ after `import Foundations.Analysis.TimeMeshInterpolation`. [Lean source](../Foun
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Hardy average in the singular price-measure pivot
+
+`dfm.analysis.weighted-hardy-price-pivot` · Level A · Certified
+
+**Hypotheses.** The input is a nonnegative measurable function on a positive time interval.
+
+**Conclusion.** The squared Hardy-average norm with weight t^(-1/2) is bounded by 16/9 times the squared input norm.
+
+**Formal proof.** Use Cauchy–Schwarz with power weights and then Tonelli with the explicit tail primitive.
+
+**Scope.** The estimate applies on every finite interval beginning at zero.
+
+Lean declaration `DufetelleMath.Analysis.weighted_hardy_sq_le`
+after `import Foundations.Analysis.WeightedCausalAverages`. [Lean source](../Foundations/Analysis/WeightedCausalAverages.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Hölder bound for the differential of a conditional implicit branch
 
 `dfm.analysis.implicit-holder-differential` · Level A · Certified
@@ -461,6 +478,23 @@ after `import Foundations.Analysis.HardyTimeAverage`. [Lean source](../Foundatio
 
 Lean declaration `DufetelleMath.Analysis.norm_exp_sub_partial_sum_le`
 after `import Foundations.Analysis.BanachExponentialTail`. [Lean source](../Foundations/Analysis/BanachExponentialTail.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Strong convergence of stable projected equations
+
+`dfm.analysis.galerkin-strong-stability` · Level A · Certified
+
+**Hypotheses.** The projections are contractive and converge strongly on the exact solution, and a uniform stability bound holds on their ranges.
+
+**Conclusion.** Solutions of projected equations converge strongly to the exact solution.
+
+**Formal proof.** Subtract the projected equations and use the stability estimate on the difference with the projected exact solution.
+
+**Scope.** For adjoints, the same estimate acts on orthogonal compressions. The stability bound must be checked for the operator under consideration.
+
+Lean declaration `DufetelleMath.Analysis.tendsto_galerkin_of_uniform_inverse`
+after `import Foundations.Analysis.GalerkinStrongConvergence`. [Lean source](../Foundations/Analysis/GalerkinStrongConvergence.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
@@ -2102,6 +2136,23 @@ after `import DufetelleMath.MathematicalFinance.SmileGaussianMinorant`. [Lean so
 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_periodicPhysicalSource_continuous_reference`
 after `import DufetelleMath.MathematicalFinance.PeriodicContinuousReferenceSource`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicContinuousReferenceSource.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Convexity bound for independent neighboring strike shocks
+
+`dfm.finance.strike-densification-radius` · Level A · Certified
+
+**Hypotheses.** Three strikes have equal positive spacing and the central premium increment is positive. All sufficiently small positive relative shocks at the middle strike are feasible as put prices of probability laws.
+
+**Conclusion.** The radius is at most M times the squared strike spacing divided by twice the central premium increment, when the reference butterfly is bounded by the density ceiling M times the squared spacing.
+
+**Formal proof.** Use nonnegativity of the normalized butterfly under each candidate law and the exact reduction in the reference butterfly.
+
+**Scope.** The result concerns independent strike shocks with fixed outer strikes. It applies to arbitrary feasible final laws.
+
+Lean declaration `DufetelleMath.MathematicalFinance.strikeDensification_radius_le_of_market_feasible`
+after `import DufetelleMath.MathematicalFinance.StrikeDensificationObstruction`. [Lean source](../DufetelleMath/MathematicalFinance/StrikeDensificationObstruction.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

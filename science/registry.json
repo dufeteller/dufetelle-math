@@ -3,6 +3,66 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.analysis.weighted-hardy-price-pivot",
+      "title": "Hardy average in the singular price-measure pivot",
+      "domain": "analysis",
+      "tier": "A",
+      "name": "DufetelleMath.Analysis.weighted_hardy_sq_le",
+      "import_module": "Foundations.Analysis.WeightedCausalAverages",
+      "keywords": [
+        "Hardy operator",
+        "Hilbert pivot",
+        "singular weight"
+      ],
+      "status": "certified",
+      "hypotheses": "The input is a nonnegative measurable function on a positive time interval.",
+      "conclusion": "The squared Hardy-average norm with weight t^(-1/2) is bounded by 16/9 times the squared input norm.",
+      "proof": "Use Cauchy–Schwarz with power weights and then Tonelli with the explicit tail primitive.",
+      "limits": "The estimate applies on every finite interval beginning at zero.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.galerkin-strong-stability",
+      "title": "Strong convergence of stable projected equations",
+      "domain": "analysis",
+      "tier": "A",
+      "name": "DufetelleMath.Analysis.tendsto_galerkin_of_uniform_inverse",
+      "import_module": "Foundations.Analysis.GalerkinStrongConvergence",
+      "keywords": [
+        "Galerkin projection",
+        "strong convergence",
+        "adjoint stability"
+      ],
+      "status": "certified",
+      "hypotheses": "The projections are contractive and converge strongly on the exact solution, and a uniform stability bound holds on their ranges.",
+      "conclusion": "Solutions of projected equations converge strongly to the exact solution.",
+      "proof": "Subtract the projected equations and use the stability estimate on the difference with the projected exact solution.",
+      "limits": "For adjoints, the same estimate acts on orthogonal compressions. The stability bound must be checked for the operator under consideration.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.strike-densification-radius",
+      "title": "Convexity bound for independent neighboring strike shocks",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.strikeDensification_radius_le_of_market_feasible",
+      "import_module": "DufetelleMath.MathematicalFinance.StrikeDensificationObstruction",
+      "keywords": [
+        "put butterfly",
+        "strike spacing",
+        "calibration radius"
+      ],
+      "status": "certified",
+      "hypotheses": "Three strikes have equal positive spacing and the central premium increment is positive. All sufficiently small positive relative shocks at the middle strike are feasible as put prices of probability laws.",
+      "conclusion": "The radius is at most M times the squared strike spacing divided by twice the central premium increment, when the reference butterfly is bounded by the density ceiling M times the squared spacing.",
+      "proof": "Use nonnegativity of the normalized butterfly under each candidate law and the exact reduction in the reference butterfly.",
+      "limits": "The result concerns independent strike shocks with fixed outer strikes. It applies to arbitrary feasible final laws.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.analysis.banach-exponential-small-norm-tail",
       "title": "Small-norm tail for the Banach-algebra exponential",
       "domain": "analysis",
