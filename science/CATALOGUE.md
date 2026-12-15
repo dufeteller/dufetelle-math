@@ -2570,7 +2570,7 @@ after `import DufetelleMath.MathematicalFinance.ObservedShockCertificate`. [Lean
 
 **Hypotheses.** The factor is nonnegative, adapted and continuous, with a positive lower mean bound, an upper square-moment bound, and continuity in L1. The unit-clock driver and dissipative transformed coefficients satisfy the stated hypotheses, and the target and observation weight are bounded above and below by positive constants.
 
-**Conclusion.** There is an adapted family of transformed paths with actual Itô forcing and a unique positive continuous height that matches the target weighted variance for that family after applying the inverse coordinate.
+**Conclusion.** There is an adapted family of transformed paths with actual Itô forcing and a unique positive continuous height that matches the target weighted variance for that family after applying the inverse coordinate. The physical-profile corollary constructs the inverse and transformed drift from the spatial leverage.
 
 **Formal proof.** Stop the common-driver noise, apply the dissipative path bound and the factor square budget, and transfer the resulting causal estimate to the occupation moment and weighted fixed point.
 

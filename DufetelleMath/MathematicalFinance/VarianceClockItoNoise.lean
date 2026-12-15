@@ -209,4 +209,57 @@ theorem varianceClock_Ito_noise_difference_maximal
     (fun n => n+1) (d.scalarNormalizationGrid_monotone hT) (d.scalarNormalizationGrid_end hT)
     (d.scalarNormalizationGrid_approximates hT) hEnd
 
+/-- The quadratic compensator of the transformed noise is the
+actual occupation clock with density equal to the factor times
+the square of the deterministic height. -/
+theorem varianceClock_Ito_noise_square_compensator
+    {d : OriginalLSVCoefficientValues} (hT : 0 < d.T)
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (ℱ : Filtration (Icc (0 : ℝ) d.T) (inferInstance : MeasurableSpace Ω))
+    (W : Icc (0 : ℝ) d.T → Ω → ℝ) (hW : Martingale W ℱ μ)
+    (hWsq : Martingale (fun t ω => (W t ω)^2-t.1) ℱ μ)
+    (hW₂ : ∀ t, MemLp (W t) 2 μ)
+    (u : C(Icc (0 : ℝ) d.T, ℝ)) (V : Ω → C(Icc (0 : ℝ) d.T, ℝ))
+    (hV₀ : ∀ ω t, 0 ≤ V ω t)
+    (J : Ω → C(Icc (0 : ℝ) d.T, ℝ))
+    (hJM : Martingale (fun t ω => J ω t) (relativeCompletedFiltration μ ℱ) μ)
+    (hJ : d.IsFiniteEnergyItoIntegral hT.le μ (relativeCompletedFiltration μ ℱ) W
+      (d.progressiveRealExtension hT.le (fun t ω => u t*Real.sqrt (V ω t))) (fun t ω => J ω t)) :
+    let A := fun (t : Icc (0 : ℝ) d.T) ω => ∫ s in (0 : ℝ)..(t : ℝ),
+      (u (scalarTimeClamp d.T hT.le s))^2*V ω (scalarTimeClamp d.T hT.le s)
+    StronglyAdapted (relativeCompletedFiltration μ ℱ) A ∧
+      Martingale (fun t ω => (J ω t)^2-A t ω) (relativeCompletedFiltration μ ℱ) μ ∧
+      ∀ ω, Continuous (fun t => A t ω) ∧ Monotone (fun t => A t ω) := by
+  intro A
+  let F := d.progressiveRealExtension hT.le (fun t ω => u t*Real.sqrt (V ω t))
+  have hDensity (s : ℝ) (ω : Ω) : (F s ω)^2 =
+      (u (scalarTimeClamp d.T hT.le s))^2*V ω (scalarTimeClamp d.T hT.le s) := by
+    simp only [F,OriginalLSVCoefficientValues.progressiveRealExtension,mul_pow,Real.sq_sqrt (hV₀ ω _)]
+  have hA : (fun (t : Icc (0 : ℝ) d.T) ω => ∫ s in Ioc (0 : ℝ) t.1, (F s ω)^2) = A := by
+    funext t ω
+    simp only [A,hDensity,intervalIntegral.integral_of_le t.2.1]
+  obtain ⟨hAdapt,hMart,_⟩ := hJ.actual_square_compensator (hT := hT) hJM.stronglyAdapted
+    (martingale_relativeCompleted μ ℱ W hW) (martingale_relativeCompleted μ ℱ _ hWsq) hW₂
+  rw [relativeCompletedFiltration_idempotent, hA] at hAdapt
+  have hTerm : (fun (t : Icc (0 : ℝ) d.T) ω => (J ω t)^2-
+      ∫ s in Ioc (0 : ℝ) t.1, (F s ω)^2) = fun t ω => (J ω t)^2-A t ω := by
+    funext t ω
+    rw [← congrFun (congrFun hA t) ω]
+  rw [relativeCompletedFiltration_idempotent, hTerm] at hMart
+  refine ⟨hAdapt,hMart,fun ω => ?_⟩
+  let f := fun s => (u (scalarTimeClamp d.T hT.le s))^2*V ω (scalarTimeClamp d.T hT.le s)
+  have hf : Continuous f :=
+    (u.continuous.comp (scalarTimeClamp _ _).continuous |>.pow 2).mul
+      ((V ω).continuous.comp (scalarTimeClamp _ _).continuous)
+  have hf₀ (s : ℝ) : 0 ≤ f s := mul_nonneg (sq_nonneg _) (hV₀ ω _)
+  constructor
+  · exact (intervalIntegral.continuous_primitive (fun a b => hf.intervalIntegrable a b) 0).comp
+      continuous_subtype_val
+  · intro s t hst
+    have hAdd := intervalIntegral.integral_add_adjacent_intervals
+      (μ := volume) (hf.intervalIntegrable 0 s.1) (hf.intervalIntegrable s.1 t.1)
+    have hPos := intervalIntegral.integral_nonneg_of_forall (μ := volume) hst hf₀
+    change (∫ r in (0 : ℝ)..s.1, f r) ≤ ∫ r in (0 : ℝ)..t.1, f r
+    linarith only [hAdd,hPos]
+
 end DufetelleMath.MathematicalFinance

@@ -1,3 +1,4 @@
+import DufetelleMath.MathematicalFinance.VarianceClockLamperti
 import DufetelleMath.MathematicalFinance.VarianceClockPhysicalCoupling
 import DufetelleMath.MathematicalFinance.VarianceClockOccupation
 
@@ -107,5 +108,63 @@ theorem existsUnique_varianceClock_calibration_from_driver
   dsimp only [K]
   gcongr
   exact t.2.2
+
+/-- The bounded positive spatial profile in Theorem 50.1 supplies the
+inverse coordinate and dissipative drift of the common-driver
+calibration. The resulting height calibrates the inverse images
+of the actual transformed Itô paths. -/
+theorem existsUnique_varianceClock_calibration_of_profile
+    (d : OriginalLSVCoefficientValues) (hT : 0 < d.T)
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (ℱ : Filtration (Icc (0 : ℝ) d.T) (inferInstance : MeasurableSpace Ω))
+    (W : Icc (0 : ℝ) d.T → Ω → ℝ) (hW : Martingale W ℱ μ)
+    (hWsq : Martingale (fun t ω => (W t ω)^2-t.1) ℱ μ)
+    (hW₂ : ∀ t, MemLp (W t) 2 μ) (hWc : ∀ ω, Continuous (W · ω))
+    (g : C(Icc (0 : ℝ) d.T, ℝ)) (V : Ω → C(Icc (0 : ℝ) d.T, ℝ))
+    (hVm : Measurable V) (hVa : StronglyAdapted ℱ (fun t ω => V ω t))
+    (hV₀ : ∀ ω t, 0 ≤ V ω t) (hV : ∀ t, Integrable (fun ω => V ω t) μ)
+    {gmin gmax mmin mmax wmin wmax v₂ Lw : ℝ}
+    (hg₀ : 0 < gmin) (hm₀ : 0 < mmin) (hw₀ : 0 < wmin) (hLw : 0 ≤ Lw)
+    (hg : ∀ t, g t ∈ Icc gmin gmax)
+    (hMean : ∀ t, (∫ ω, V ω t ∂μ) ∈ Icc mmin mmax)
+    (hV₂ : ∀ t, MemLp (fun ω => V ω t) 2 μ ∧ Real.sqrt (∫ ω, (V ω t)^2 ∂μ) ≤ v₂)
+    (hDV : ∀ t, Tendsto (fun s => ∫ ω, |V ω s-V ω t| ∂μ) (𝓝 t) (𝓝 0))
+    (x₀ : Ω → ℝ) (hx₀ : StronglyMeasurable[ℱ ⟨0,le_rfl,hT.le⟩] x₀)
+    {h h' h'' : ℝ → ℝ} (hD : ∀ x, HasDerivAt h (h' x) x)
+    (hD' : ∀ x, HasDerivAt h' (h'' x) x) (hC'' : Continuous h'') (hp : ∀ x, 0 < h x)
+    (hSign : ∀ x, 0 ≤ h' x+h'' x) {upper L B : ℝ} (hUpper : ∀ x, h x ≤ upper)
+    (hL : ∀ x, |h' x+h'' x| ≤ L) (hB : ∀ x, |h x+h' x| ≤ B)
+    (w : ℝ → ℝ) (hw : Continuous w) (hWgt : ∀ z, w z ∈ Icc wmin wmax)
+    (hWLip : ∀ x y, |w x-w y| ≤ Lw*|x-y|) :
+    let P := C(Icc (0 : ℝ) d.T, ℝ)
+    let ℱc := relativeCompletedFiltration μ ℱ
+    ∃ (F : ℝ ≃o ℝ) (J Z : P → Ω → P),
+      (F : ℝ → ℝ) = lampertiWindowCoordinate (fun z => (h z)^2-1) ∧
+      (∀ u, Measurable (J u) ∧ Martingale (fun t ω => J u ω t) ℱc μ ∧
+        d.IsFiniteEnergyItoIntegral hT.le μ ℱc W
+          (d.progressiveRealExtension hT.le (fun t ω => u t*Real.sqrt (V ω t))) (fun t ω => J u ω t) ∧
+        Measurable (Z u) ∧ StronglyAdapted ℱc (fun t ω => Z u ω t) ∧
+        ∀ ω t, Z u ω t = F (x₀ ω)+J u ω t-∫ s in (0 : ℝ)..(t : ℝ),
+          let r := scalarTimeClamp d.T hT.le s
+          let x := F.symm (Z u ω r)
+          (u r)^2*V ω r*((h x+h' x)/2)) ∧
+      ∃! u : P, (∀ t, 0 < u t) ∧
+        ∀ t, (u t)^2 * varianceClockOccupation μ (fun ω => V ω t)
+          (fun ω => F.symm (Z u ω t)) w = g t := by
+  intro P ℱc
+  have hc : Continuous h := continuous_iff_continuousAt.mpr (fun x => (hD x).continuousAt)
+  obtain ⟨F,hF,hLip⟩ := exists_varianceClockLamperti_orderIso hc hp hUpper
+  obtain ⟨hDa,hCa',hSign',hLipa,hBound⟩ :=
+    varianceClockLamperti_drift_profile hD hD' hC'' hp F hF hSign hUpper hL hB
+  have hU : 0 ≤ upper := (hp 0).le.trans (hUpper 0)
+  have hL₀ : 0 ≤ L := (abs_nonneg _).trans (hL 0)
+  have hB₀ : 0 ≤ B := (abs_nonneg _).trans (hB 0)
+  let G : C(ℝ,ℝ) := ⟨F.symm,F.symm.continuous⟩
+  have hz₀ := F.continuous.comp_stronglyMeasurable hx₀
+  obtain ⟨J,Z,hZ,hCal⟩ := existsUnique_varianceClock_calibration_from_driver
+    d hT μ ℱ W hW hWsq hW₂ hWc g V hVm hVa hV₀ hV hg₀ hm₀ hw₀ hLw hg hMean hV₂ hDV
+    (fun ω => F (x₀ ω)) hz₀ hDa hCa' hSign' (by positivity) (by positivity) hLipa hBound
+    G hU hLip w hw hWgt hWLip
+  exact ⟨F,J,Z,hF,hZ,hCal⟩
 
 end DufetelleMath.MathematicalFinance

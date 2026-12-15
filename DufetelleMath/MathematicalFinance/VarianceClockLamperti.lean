@@ -3,8 +3,8 @@ import Mathlib.Topology.Order.IntermediateValue
 
 /-! Global Lamperti coordinate for a bounded positive spatial profile. -/
 
-open Function Set
-open scoped Interval
+open Function Set Filter
+open scoped Interval Topology
 
 set_option autoImplicit false
 
@@ -96,5 +96,81 @@ theorem varianceClockLamperti_drift_monotone (F : ℝ ≃o ℝ) {h h' h'' : ℝ 
     monotone_of_hasDerivAt_nonneg (fun x => ((hD x).add (hD' x)).div_const 2)
       (fun x => div_nonneg (hSign x) (by norm_num))
   exact hM.comp F.symm.monotone
+
+/-- The global inverse Lamperti coordinate has first derivative
+equal to the physical profile at the inverse image. -/
+theorem hasDerivAt_varianceClockLamperti_inverse {h : ℝ → ℝ} (hc : Continuous h)
+    (hp : ∀ x, 0 < h x) (F : ℝ ≃o ℝ)
+    (hF : (F : ℝ → ℝ) = lampertiWindowCoordinate (fun z => (h z)^2-1)) (z : ℝ) :
+    HasDerivAt F.symm (h (F.symm z)) z := by
+  have hDF : HasDerivAt (F : ℝ → ℝ) (h (F.symm z))⁻¹ (F.symm z) := by
+    rw [hF]
+    exact hasDerivAt_varianceClockLamperti hc hp (F.symm z)
+  simpa only [inv_inv] using hDF.of_local_left_inverse F.symm.continuous.continuousAt
+    (inv_ne_zero (hp _).ne') (Eventually.of_forall F.apply_symm_apply)
+
+/-- The second inverse-coordinate derivative is the product of
+the physical profile and its derivative at the inverse image. -/
+theorem hasDerivAt_deriv_varianceClockLamperti_inverse {h h' : ℝ → ℝ}
+    (hD : ∀ x, HasDerivAt h (h' x) x) (hp : ∀ x, 0 < h x) (F : ℝ ≃o ℝ)
+    (hF : (F : ℝ → ℝ) = lampertiWindowCoordinate (fun z => (h z)^2-1)) (z : ℝ) :
+    HasDerivAt (deriv (F.symm : ℝ → ℝ)) (h' (F.symm z)*h (F.symm z)) z := by
+  have hC : Continuous h := continuous_iff_continuousAt.mpr (fun x => (hD x).continuousAt)
+  have hInv (y : ℝ) := hasDerivAt_varianceClockLamperti_inverse hC hp F hF y
+  rw [show deriv (F.symm : ℝ → ℝ) = fun y => h (F.symm y) from funext (fun y => (hInv y).deriv)]
+  exact (hD (F.symm z)).comp z (hInv z)
+
+/-- In the inverse Itô formula, the two drift terms cancel the
+physical first-profile derivative and leave the log-spot drift. -/
+theorem varianceClockLamperti_inverse_drift {h h' : ℝ → ℝ}
+    (hD : ∀ x, HasDerivAt h (h' x) x) (hp : ∀ x, 0 < h x) (F : ℝ ≃o ℝ)
+    (hF : (F : ℝ → ℝ) = lampertiWindowCoordinate (fun z => (h z)^2-1)) (z Y : ℝ) :
+    let G : ℝ → ℝ := F.symm
+    (-Y)*((h (G z)+h' (G z))/2)*deriv G z + Y*deriv (deriv G) z/2 = (-Y)*(h (G z))^2/2 := by
+  have hC : Continuous h := continuous_iff_continuousAt.mpr (fun x => (hD x).continuousAt)
+  dsimp only
+  rw [(hasDerivAt_varianceClockLamperti_inverse hC hp F hF z).deriv,
+    (hasDerivAt_deriv_varianceClockLamperti_inverse hD hp F hF z).deriv]
+  ring
+
+/-- A smooth bounded physical profile with the dissipativity sign
+gives the exact continuous, nonnegative derivative of the transformed
+drift and uniform bounds for that drift. -/
+theorem varianceClockLamperti_drift_profile {h h' h'' : ℝ → ℝ}
+    (hD : ∀ x, HasDerivAt h (h' x) x) (hD' : ∀ x, HasDerivAt h' (h'' x) x)
+    (hC'' : Continuous h'') (hp : ∀ x, 0 < h x) (F : ℝ ≃o ℝ)
+    (hF : (F : ℝ → ℝ) = lampertiWindowCoordinate (fun z => (h z)^2-1))
+    (hSign : ∀ x, 0 ≤ h' x+h'' x)
+    {upper L B : ℝ} (hUpper : ∀ x, h x ≤ upper)
+    (hL : ∀ x, |h' x+h'' x| ≤ L) (hB : ∀ x, |h x+h' x| ≤ B) :
+    let a := fun z => (h (F.symm z)+h' (F.symm z))/2
+    let a' := fun z => ((h' (F.symm z)+h'' (F.symm z))/2)*h (F.symm z)
+    (∀ z, HasDerivAt a (a' z) z) ∧ Continuous a' ∧ (∀ z, 0 ≤ a' z) ∧
+      (∀ x y, |a x-a y| ≤ (L*upper/2)*|x-y|) ∧ (∀ z, |a z| ≤ B/2) := by
+  intro a a'
+  have hC : Continuous h := continuous_iff_continuousAt.mpr (fun x => (hD x).continuousAt)
+  have hC' : Continuous h' := continuous_iff_continuousAt.mpr (fun x => (hD' x).continuousAt)
+  have hDer (z : ℝ) : HasDerivAt a (a' z) z :=
+    (((hD _).add (hD' _)).div_const 2).comp z
+      (hasDerivAt_varianceClockLamperti_inverse hC hp F hF z)
+  have ha₀ (z : ℝ) : 0 ≤ a' z := mul_nonneg (div_nonneg (hSign _) (by norm_num)) (hp _).le
+  have hDerBound (z : ℝ) : |a' z| ≤ L*upper/2 := by
+    dsimp only [a']
+    rw [abs_mul,abs_of_pos (hp _),abs_div,abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+    have hProd := mul_le_mul (hL (F.symm z)) (hUpper (F.symm z)) (hp _).le
+      ((abs_nonneg (h' 0+h'' 0)).trans (hL 0))
+    rw [div_mul_eq_mul_div]
+    exact div_le_div_of_nonneg_right hProd (by norm_num)
+  refine ⟨hDer, (((hC'.add hC'').div_const 2).mul hC).comp F.symm.continuous, ha₀, ?_, ?_⟩
+  · intro x y
+    have h := (convex_univ : Convex ℝ (univ : Set ℝ)).norm_image_sub_le_of_norm_deriv_le
+      (fun z _ => (hDer z).differentiableAt)
+      (fun z _ => by rw [(hDer z).deriv,Real.norm_eq_abs]; exact hDerBound z)
+      (mem_univ y) (mem_univ x)
+    simpa only [Real.norm_eq_abs] using h
+  · intro z
+    dsimp only [a]
+    rw [abs_div,abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+    exact div_le_div_of_nonneg_right (hB _) (by norm_num)
 
 end DufetelleMath.MathematicalFinance
