@@ -21,6 +21,7 @@ import Foundations.Probability.LikelihoodVariations
 import Foundations.Probability.FactorialMomentExponential
 import Foundations.Probability.FourierPeriodizationBudget
 import Foundations.Probability.InverseOccupationInterpolation
+import Foundations.Probability.ReservedNoiseKinkBound
 
 /-!
 # Probability

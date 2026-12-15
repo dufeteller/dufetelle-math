@@ -3,6 +3,67 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.analysis.radial-market-capacity",
+      "title": "Radial capacity for preconditioned calibration",
+      "domain": "analysis",
+      "tier": "A",
+      "name": "DufetelleMath.Analysis.exists_calibration_of_radial_quadratic_capacity",
+      "import_module": "Foundations.Analysis.RadialCalibrationCapacity",
+      "keywords": [
+        "calibration",
+        "contraction",
+        "quadratic capacity",
+        "dual residual"
+      ],
+      "status": "certified",
+      "hypotheses": "A preconditioned market has a centered linear derivative budget with contraction factor below one. The preconditioned quote change fits in the integrated radial capacity.",
+      "conclusion": "The calibrated root is unique throughout the original ball. The smaller quadratic root bounds its norm. A candidate in the original ball has a residual enclosure, and a centered dual derivative budget bounds the price error.",
+      "proof": "Integrate the centered derivative on every radius and apply the contraction theorem on the smaller ball. Integrate the compensated derivative at the calibrated parameter.",
+      "limits": "The analytic budgets are inputs. Physical claims about available capacity require separate bounds for their specific market.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.probability.reserved-gaussian-crossing-budget",
+      "title": "Crossing budget with reserved conditional Gaussian noise",
+      "domain": "probability",
+      "tier": "A",
+      "name": "DufetelleMath.Probability.reservedGaussianNoise_crossing_lintegral_le",
+      "import_module": "Foundations.Probability.ReservedNoiseKinkBound",
+      "keywords": [
+        "conditional density",
+        "Gaussian",
+        "payoff crossing"
+      ],
+      "status": "certified",
+      "hypotheses": "Conditioning data fix the Gaussian density, band radius and nonnegative weight. The crossing event is contained in the band.",
+      "conclusion": "The weighted crossing integral is bounded by the expectation of the band width times the Gaussian density ceiling and the weight.",
+      "proof": "Bound the density by its Gaussian maximum and integrate the band length before the outer expectation.",
+      "limits": "The conditional Gaussian law and the pathwise band containment must be established for the model.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.displaced-put-price-derivative",
+      "title": "Displacement derivative of an expected put",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.hasDerivAt_integral_displaced_put",
+      "import_module": "DufetelleMath.MathematicalFinance.DisplacedPutDerivatives",
+      "keywords": [
+        "displaced diffusion",
+        "put price",
+        "differentiation under the integral"
+      ],
+      "status": "certified",
+      "hypotheses": "The underlying is integrable under a finite measure. The displacement is less than one and the transformed strike has zero atom.",
+      "conclusion": "The derivative of the displaced put is the expectation of the centered underlying on the strict exercise event.",
+      "proof": "Use the integrable pointwise Lipschitz bound when differentiating the positive part under the integral.",
+      "limits": "A log-density input is needed to interpret the second-price derivative as an explicit density value.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.analysis.initial-volterra-exponential-weight",
       "title": "Initial-time Volterra damping with a zero trace",
       "domain": "analysis",

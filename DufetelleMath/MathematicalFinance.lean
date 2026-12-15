@@ -250,5 +250,7 @@ import DufetelleMath.MathematicalFinance.SpotSmileProfileBounds
 import DufetelleMath.MathematicalFinance.DeterministicForwardStartRisk
 import DufetelleMath.MathematicalFinance.WeightedMarketSpeed
 import DufetelleMath.MathematicalFinance.CIRSingularScale
+import DufetelleMath.MathematicalFinance.LampertiWindow
+import DufetelleMath.MathematicalFinance.DisplacedPutDerivatives
 
 /-! Calibration, local stochastic volatility and strong realization. -/

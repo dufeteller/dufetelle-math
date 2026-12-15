@@ -430,6 +430,23 @@ after `import Foundations.Analysis.ProjectiveComplexification`. [Lean source](..
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Radial capacity for preconditioned calibration
+
+`dfm.analysis.radial-market-capacity` · Level A · Certified
+
+**Hypotheses.** A preconditioned market has a centered linear derivative budget with contraction factor below one. The preconditioned quote change fits in the integrated radial capacity.
+
+**Conclusion.** The calibrated root is unique throughout the original ball. The smaller quadratic root bounds its norm. A candidate in the original ball has a residual enclosure, and a centered dual derivative budget bounds the price error.
+
+**Formal proof.** Integrate the centered derivative on every radius and apply the contraction theorem on the smaller ball. Integrate the compensated derivative at the calibrated parameter.
+
+**Scope.** The analytic budgets are inputs. Physical claims about available capacity require separate bounds for their specific market.
+
+Lean declaration `DufetelleMath.Analysis.exists_calibration_of_radial_quadratic_capacity`
+after `import Foundations.Analysis.RadialCalibrationCapacity`. [Lean source](../Foundations/Analysis/RadialCalibrationCapacity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Schur inversion and adjoint of a mixed curve and strike market
 
 `dfm.analysis.mixed-market-schur-inverse` · Level A · Certified
@@ -741,6 +758,23 @@ This result was already indexed in release 1.0.0.
 
 
 ## Probability
+
+### Crossing budget with reserved conditional Gaussian noise
+
+`dfm.probability.reserved-gaussian-crossing-budget` · Level A · Certified
+
+**Hypotheses.** Conditioning data fix the Gaussian density, band radius and nonnegative weight. The crossing event is contained in the band.
+
+**Conclusion.** The weighted crossing integral is bounded by the expectation of the band width times the Gaussian density ceiling and the weight.
+
+**Formal proof.** Bound the density by its Gaussian maximum and integrate the band length before the outer expectation.
+
+**Scope.** The conditional Gaussian law and the pathwise band containment must be established for the model.
+
+Lean declaration `DufetelleMath.Probability.reservedGaussianNoise_crossing_lintegral_le`
+after `import Foundations.Probability.ReservedNoiseKinkBound`. [Lean source](../Foundations/Probability/ReservedNoiseKinkBound.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
 
 ### Inverse occupation moments above the critical exponent
 
@@ -2272,6 +2306,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearSourceDerivativ
 
 Lean declaration `DufetelleMath.MathematicalFinance.smileLocalTilt_variations`
 after `import DufetelleMath.MathematicalFinance.SmileLocalTilt`. [Lean source](../DufetelleMath/MathematicalFinance/SmileLocalTilt.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Displacement derivative of an expected put
+
+`dfm.finance.displaced-put-price-derivative` · Level A · Certified
+
+**Hypotheses.** The underlying is integrable under a finite measure. The displacement is less than one and the transformed strike has zero atom.
+
+**Conclusion.** The derivative of the displaced put is the expectation of the centered underlying on the strict exercise event.
+
+**Formal proof.** Use the integrable pointwise Lipschitz bound when differentiating the positive part under the integral.
+
+**Scope.** A log-density input is needed to interpret the second-price derivative as an explicit density value.
+
+Lean declaration `DufetelleMath.MathematicalFinance.hasDerivAt_integral_displaced_put`
+after `import DufetelleMath.MathematicalFinance.DisplacedPutDerivatives`. [Lean source](../DufetelleMath/MathematicalFinance/DisplacedPutDerivatives.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
