@@ -144,6 +144,7 @@ extérieure au cube contractant. [Script](../scripts/replay_v13_piecewise_spx.py
 ```sh
 python3 scripts/replay_v13_piecewise_spx.py OptionQuotes_Sample.zip --report quatre-cibles.json
 python3 scripts/replay_v13_piecewise_spx.py OptionQuotes_Sample.zip --six-targets --report six-cibles.json
+python3 scripts/replay_v13_piecewise_spx.py OptionQuotes_Sample.zip --time 10:30 --check-second-contour --report quatre-cibles-deux-droites.json
 ```
 
 Les huit ajustements indépendants à quatre cibles couvrent les sept
@@ -161,8 +162,14 @@ du nominal par point d’indice, au-dessus de la borne publiée de 305,79.
 Les décimaux libres sont des propositions indépendantes choisies en
 visant le coupon imprimé et, pour la paire à quatre cibles, une
 séparation des risques. Arb certifie ensuite la racine de marché,
-les intervalles du prix et du risque pour ces choix. Les niveaux
-de risque de l’auteur, le contrôle au second contour, les traces de
+les intervalles du prix et du risque pour ces choix. Pour le premier
+témoin à quatre cibles de 10 h 30, la droite d’amortissement `1/16`
+retrouve les quatre milieux exacts dans le cube déjà certifié sur la
+droite `1/8`. Les deux droites donnent des encadrements qui se
+recoupent pour le coupon et le risque du put 3 900. Au second contour,
+le coupon vaut `0,4131354109999899125772 ± 2,38 × 10⁻¹³` et le risque
+normalisé avant actualisation vaut `−143,3632197456099675037 ± 0,00460`.
+Les niveaux et les contrôles numériques d’origine, les traces de
 chronométrage et les recherches à six cibles aux cinq autres heures
 restent à comparer aux données et aux multiplicateurs de l’archive.
 

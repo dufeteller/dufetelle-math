@@ -77,10 +77,10 @@ def propagate(pars, durations, z, reset, analytic):
     return (amplitude+Y0*v).exp()
 
 
-def tail(pars, durations, strike, cut):
+def tail(pars, durations, strike, cut, damping):
     reset = strike is None
     inv = arb(arb(1)/(2*cut),arb(1)/(2*cut))
-    t = I-ETA*inv
+    t = I-damping*inv
     v, C, decay = acb(0), arb(1), arb(0)
     for i in reversed(range(4 if reset else 0,8)):
         c, h, nu = pars[i], durations[i], NU[i]
@@ -106,7 +106,7 @@ def tail(pars, durations, strike, cut):
         if not v.real < 0:
             raise ArithmeticError('uncertified reset terminal load')
     else:
-        C *= (strike-D)*(ETA*((strike-D)/(1-D)).log()).exp()
+        C *= (strike-D)*(damping*((strike-D)/(1-D)).log()).exp()
         decay -= Y0*v.real.upper()
     decay = decay.lower()
     if not decay > 0:
@@ -122,7 +122,7 @@ def nodes(order):
     return tuple(arb.legendre_p_root(order,k,weight=True) for k in range(order))
 
 
-def oracle_many(pars,durations,strikes,component=None,tol='1e-17'):
+def oracle_many(pars, durations, strikes, component=None, tol='1e-17', damping=ETA):
     reset = strikes == (None,)
     if component is not None and durations[component].is_zero():
         return [arb(0) for _ in strikes]
@@ -132,7 +132,7 @@ def oracle_many(pars,durations,strikes,component=None,tol='1e-17'):
         parameter_domain = [acb(p+arb(0,HALO),arb(0,HALO)) for p in pars]
     for cut in (512,1024,2048,4096,8192):
         try:
-            errors = [tail(parameter_domain,durations,K,cut)/(HALO if component is not None else 1)
+            errors = [tail(parameter_domain,durations,K,cut,damping)/(HALO if component is not None else 1)
                       for K in strikes]
         except (ArithmeticError,ValueError):
             continue
@@ -170,7 +170,7 @@ def oracle_many(pars,durations,strikes,component=None,tol='1e-17'):
         a,b = queue.pop()
         mid,width=(a+b)/2,(b-a)/2
         box = acb(arb(mid,2*width),arb(0,2*width))
-        z_box = -ETA+I*box
+        z_box = -damping+I*box
         envelope = phi(z_box,True)
         if envelope.is_finite():
             error = max(abs(envelope*payoff).upper() for payoff in payoffs(z_box))
@@ -180,7 +180,7 @@ def oracle_many(pars,durations,strikes,component=None,tol='1e-17'):
         if error.is_finite() and error < arb(tol)*(b-a)/cut:
             values = [arb(0)]*len(strikes)
             for y,w in nodes(order):
-                z = -ETA+I*(mid+width*y)
+                z = -damping+I*(mid+width*y)
                 factor = phi(z,False)
                 if not factor.is_finite():
                     raise ArithmeticError(f'Nonfinite Fourier node on {a,b}')
@@ -198,8 +198,8 @@ def oracle_many(pars,durations,strikes,component=None,tol='1e-17'):
     return [result+arb(0,error) for result,error in zip(results,errors,strict=True)]
 
 
-def oracle(pars,durations,strike=None,component=None,tol='1e-17'):
-    return oracle_many(pars,durations,(strike,),component,tol)[0]
+def oracle(pars, durations, strike=None, component=None, tol='1e-17', damping=ETA):
+    return oracle_many(pars, durations, (strike,), component, tol, damping)[0]
 
 
 @dataclass(frozen=True)
@@ -327,19 +327,49 @@ def verify(raw, clock, seed, shown, precision, active):
               'active_cells': [i+1 for i in active], 'root_radius': str(error),
               'root_enclosure': [str(c) for c in enclosed], 'quotes': quotes}
     if clock == '10:30' and len(active) == 4:
-        # Keep the derivatives in the coordinate basis. Integrating with
-        # interval-valued directions loses the cancellation in the Fourier integral.
-        gradient = arb_mat(4, 1, [
-            oracle(enclosed, durations, component=index, tol='1e-8')
-            for index in active
-        ])
-        risk = (J.transpose().inv() * gradient)[0, 0]
+        risk = quote_risk_3900(enclosed, durations, active, J)
         if not (risk < 0 if shown == '0.4131354110' else risk > 0):
             raise ArithmeticError(f'Could not certify the sign of the 3900 risk: {risk}')
         report['risk_3900'] = risk.str(20, more=True)
         converted = risk * 10000 * exact(market.discount/market.intercept)
         report['risk_3900_bp_per_index_point'] = converted.str(20, more=True)
     print(clock, coupon, 'certified puts', len(quotes), 'root radius', error, flush=True)
+    return report
+
+
+def quote_risk_3900(enclosure, durations, active, jacobian, damping=ETA):
+    # Keep the derivatives in the coordinate basis to preserve the
+    # cancellation inside each Fourier integral.
+    gradient = arb_mat(len(active), 1, [
+        oracle(enclosure, durations, component=index, tol='1e-8', damping=damping)
+        for index in active
+    ])
+    return (jacobian.transpose().inv() * gradient)[0, 0]
+
+
+def verify_second_contour(raw, baseline):
+    damping = arb(1)/16
+    market = february_market(raw, baseline['time_et'])
+    durations = market.durations
+    enclosure = [arb(value) for value in baseline['root_enclosure']]
+    strikes = tuple(market.strikes[k] for k in FEBRUARY_STRIKES)
+    prices = oracle_many(enclosure, durations, strikes, tol='1e-9', damping=damping)
+    if not all(price.overlaps(target) for price, target in zip(prices, market.targets, strict=True)):
+        raise ArithmeticError('Second contour did not recover the four exact put midpoints')
+    coupon = oracle(enclosure, durations, tol='1e-11', damping=damping)
+    if not coupon.overlaps(arb(baseline['coupon'])):
+        raise ArithmeticError('Second contour did not overlap the coupon enclosure')
+
+    columns = [oracle_many(enclosure, durations, strikes, component=index, tol='1e-7', damping=damping)
+               for index in FEBRUARY_ACTIVE]
+    jacobian = arb_mat(list(map(list, zip(*columns, strict=True))))
+    risk = quote_risk_3900(enclosure, durations, FEBRUARY_ACTIVE, jacobian, damping)
+    if not risk.overlaps(arb(baseline['risk_3900'])):
+        raise ArithmeticError('Second contour did not overlap the 3900 risk enclosure')
+    report = {'damping': '1/16', 'coupon': coupon.str(22, more=True),
+              'midpoints': [price.str(22, more=True) for price in prices],
+              'risk_3900': risk.str(22, more=True)}
+    print('Second contour', report, flush=True)
     return report
 
 
@@ -368,8 +398,12 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--earlier-quotes', action='store_true', help='only verify the two earlier contract midpoints')
     mode.add_argument('--six-targets', action='store_true', help='verify the three witnesses across three expirations')
+    mode.add_argument('--check-second-contour', action='store_true',
+                      help='repeat the first 10:30 four-target witness on the second Fourier contour')
     parser.add_argument('--report', type=Path, help='write the enclosures as JSON')
     args = parser.parse_args()
+    if args.check_second_contour and args.time not in (None, '10:30'):
+        parser.error('the second contour uses the first 10:30 four-target witness')
     raw = read_public_csv(args.archive)
     report = {'early_expirations': earlier_quotes(raw)}
     if not args.earlier_quotes:
@@ -380,6 +414,8 @@ def main():
         witnesses = [verify(raw, *case) for case in selected]
         report['witnesses'] = witnesses
         report.update(certify_opening_gaps(witnesses, args.six_targets))
+        if args.check_second_contour:
+            report['second_contour'] = verify_second_contour(raw, witnesses[0])
     else:
         for row in report['early_expirations']:
             print(row['expiry'], row['strike'], row['midpoint'], flush=True)
