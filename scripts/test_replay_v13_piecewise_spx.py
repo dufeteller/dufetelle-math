@@ -7,6 +7,7 @@ from replay_v13_piecewise_spx import (
     EARLIER_PUTS,
     arb,
     cell_durations,
+    certify_opening_gaps,
     certify_root,
     exact,
     oracle_many,
@@ -52,6 +53,21 @@ class PiecewiseSPXTests(unittest.TestCase):
         groups = (((), (arb(1),), (arb(2),)),)
         with self.assertRaisesRegex(ArithmeticError, 'Failed contraction'):
             certify_root([arb(1)] * 8, (0,), groups)
+
+    def test_opening_pair_checks_both_separations(self):
+        pair = [
+            {'time_et': '10:30', 'coupon': '0.4131354110',
+             'risk_3900_bp_per_index_point': '-322.6'},
+            {'time_et': '10:30', 'coupon': '0.4175086116',
+             'risk_3900_bp_per_index_point': '322.6'},
+        ]
+        result = certify_opening_gaps(pair, six_targets=False)
+        self.assertTrue(arb(result['coupon_half_gap_bp_lower']) > exact('21.86'))
+        self.assertTrue(arb(result['risk_3900_half_gap_bp_per_index_point_lower']) > exact('320'))
+        pair[0]['risk_3900_bp_per_index_point'] = '-200'
+        with self.assertRaisesRegex(ArithmeticError, 'Insufficient quote risk separation'):
+            certify_opening_gaps(pair, six_targets=False)
+
 
 
 if __name__ == '__main__':

@@ -343,6 +343,24 @@ def verify(raw, clock, seed, shown, precision, active):
     return report
 
 
+def certify_opening_gaps(witnesses, six_targets):
+    opening = [witness for witness in witnesses if witness['time_et'] == '10:30']
+    if len(opening) != 2:
+        return {}
+    first, second = (arb(witness['coupon']) for witness in opening)
+    coupon_gap = (5000*(second-first)).lower()
+    if not coupon_gap > exact('13.36' if six_targets else '21.86'):
+        raise ArithmeticError(f'Insufficient coupon separation: {coupon_gap}')
+    report = {'coupon_half_gap_bp_lower': str(coupon_gap)}
+    if not six_targets:
+        first, second = (arb(witness['risk_3900_bp_per_index_point']) for witness in opening)
+        risk_gap = ((second-first)/2).lower()
+        if not risk_gap > exact('305.79'):
+            raise ArithmeticError(f'Insufficient quote risk separation: {risk_gap}')
+        report['risk_3900_half_gap_bp_per_index_point_lower'] = str(risk_gap)
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive', type=Path, help='public Option Quotes sample from Cboe DataShop')
@@ -361,14 +379,7 @@ def main():
             parser.error('no proposed witness at the selected time')
         witnesses = [verify(raw, *case) for case in selected]
         report['witnesses'] = witnesses
-        opening = [witness for witness in witnesses if witness['time_et'] == '10:30']
-        if len(opening) == 2:
-            first, second = (arb(witness['coupon']) for witness in opening)
-            bound = (5000*(second-first)).lower()
-            threshold = exact('13.36' if args.six_targets else '21.86')
-            if not bound > threshold:
-                raise ArithmeticError(f'Insufficient coupon separation: {bound}')
-            report['coupon_half_gap_bp_lower'] = str(bound)
+        report.update(certify_opening_gaps(witnesses, args.six_targets))
     else:
         for row in report['early_expirations']:
             print(row['expiry'], row['strike'], row['midpoint'], flush=True)
@@ -377,18 +388,19 @@ def main():
 
 
 # These floating-point proposals were fitted independently to the four public
-# midpoints and the displayed coupon. Only the interval test certifies a witness.
+# midpoints and the displayed coupon. The opening pair was also selected
+# to separate quote risks. Only the interval test certifies a witness.
 WITNESSES = (
     (
         '10:30',
-        ('1.2062239494383022', '1.3711745793617862', '0.5833345859715067', '1.1183764100739089',
-         '0.7283176574604611', '1.2140717584391132', '0.9966236878686935', '0.9178409194266024'),
+        ('1.2926983654485822', '1.3678662067168479', '0.634296315350955', '1.0612065072082817',
+         '0.6048786833780926', '1.2491358289802705', '1.0636309322175956', '0.8573755764897131'),
         '0.4131354110', '5e-11', FEBRUARY_ACTIVE,
     ),
     (
         '10:30',
-        ('1.0297419197484816', '1.1344848688840155', '1.0784575230864302', '0.9163291937202092',
-         '1.2913492333707377', '0.6897119603374026', '0.9380114096007404', '1.0414583095543481'),
+        ('1.1021118506355558', '1.0424496491420099', '1.1925575667072172', '0.9631807381787145',
+         '1.2592926785053962', '0.6460598053625434', '0.8803743737727163', '1.0558598373793444'),
         '0.4175086116', '5e-11', FEBRUARY_ACTIVE,
     ),
     (

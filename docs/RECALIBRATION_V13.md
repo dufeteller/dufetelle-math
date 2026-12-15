@@ -154,11 +154,14 @@ contractant, retrouve l’arrondi du coupon annoncé et passe les 21
 fourchettes de février. Pour la paire de 10 h 30, la borne de
 demi-écart dépasse 21,86 points de base du nominal avant actualisation
 à quatre cibles et 13,36 points de base à six cibles. Les deux choix à
-quatre cibles donnent des signes opposés au risque du put 3 900.
+quatre cibles donnent des signes opposés au risque du put 3 900. Le
+demi-écart certifié du risque actualisé dépasse 320,85 points de base
+du nominal par point d’indice, au-dessus de la borne publiée de 305,79.
 
 Les décimaux libres sont des propositions indépendantes choisies en
-visant le coupon imprimé. Arb certifie ensuite la racine de marché,
-les intervalles du prix et les signes pour ces choix. Les niveaux
+visant le coupon imprimé et, pour la paire à quatre cibles, une
+séparation des risques. Arb certifie ensuite la racine de marché,
+les intervalles du prix et du risque pour ces choix. Les niveaux
 de risque de l’auteur, le contrôle au second contour, les traces de
 chronométrage et les recherches à six cibles aux cinq autres heures
 restent à comparer aux données et aux multiplicateurs de l’archive.
