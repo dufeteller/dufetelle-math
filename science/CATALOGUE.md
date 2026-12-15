@@ -3372,6 +3372,23 @@ after `import DufetelleMath.MathematicalFinance.ActiveQuoteReconstruction`. [Lea
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Weak evolution of Heston fibre moments
+
+`dfm.finance.heston-fibre-weak-hierarchy` · Level A · Certified
+
+**Hypotheses.** A canonical law satisfies the compact-test martingale problem, the Heston coefficient identities and the stated uniform leverage and factor supremum moment bounds.
+
+**Conclusion.** The factor-weighted log-strike marginals satisfy the four terms of the time-integrated weak hierarchy, including degree zero at the boundary.
+
+**Formal proof.** Differentiate the polynomial factor test, remove the spatial stops by dominated convergence, then project each generator term onto its weighted marginal.
+
+**Scope.** The result uses measures on log-strikes and assumes the selected joint law. The calendar jet construction also needs regularity of the densities.
+
+Lean declaration `DufetelleMath.MathematicalFinance.hestonFibrePower_weak_evolution`
+after `import DufetelleMath.MathematicalFinance.HestonFibreHierarchy`. [Lean source](../DufetelleMath/MathematicalFinance/HestonFibreHierarchy.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Worst compatible price diameter and minimax marking
 
 `dfm.finance.minimax-marking` · Level A · Certified
