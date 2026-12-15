@@ -236,5 +236,7 @@ import DufetelleMath.MathematicalFinance.TwoFixingHedgeCertificate
 import DufetelleMath.MathematicalFinance.TwoFixingWitnessPrice
 import DufetelleMath.MathematicalFinance.HestonAffineCharacteristic
 import DufetelleMath.MathematicalFinance.ComplexVolatilityGaussian
+import DufetelleMath.MathematicalFinance.LogSpotOccupationPotential
+import DufetelleMath.MathematicalFinance.FixingMalliavinWeights
 
 /-! Calibration, local stochastic volatility and strong realization. -/

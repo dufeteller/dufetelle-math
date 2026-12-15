@@ -40,6 +40,7 @@ import Foundations.Analysis.LipschitzInverseDerivative
 import Foundations.Analysis.FourierIncrementTail
 import Foundations.Analysis.ChebyshevLobattoAliasing
 import Foundations.Analysis.ContractiveIterationPrecision
+import Foundations.Analysis.BanachExponentialTail
 
 /-!
 # Analysis

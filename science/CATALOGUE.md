@@ -447,6 +447,23 @@ after `import Foundations.Analysis.HardyTimeAverage`. [Lean source](../Foundatio
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Small-norm tail for the Banach-algebra exponential
+
+`dfm.analysis.banach-exponential-small-norm-tail` · Level A · Certified
+
+**Hypotheses.** The algebra is complete with a norm-one identity, and the argument has norm at most one half.
+
+**Conclusion.** After k terms, the norm of the tail is at most twice the first omitted factorial majorant.
+
+**Formal proof.** Move to the shifted summable series and majorize its terms by a geometric series.
+
+**Scope.** The initial error is at the scaled argument. A separate bound propagates it through squaring.
+
+Lean declaration `DufetelleMath.Analysis.norm_exp_sub_partial_sum_le`
+after `import Foundations.Analysis.BanachExponentialTail`. [Lean source](../Foundations/Analysis/BanachExponentialTail.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Third derivative bound for a preconditioned analytic residual branch
 
 `dfm.analysis.preconditioned-analytic-branch-third-bound` · Level A · Certified
@@ -2273,6 +2290,23 @@ after `import DufetelleMath.MathematicalFinance.ComplexVolatilityGaussian`. [Lea
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Inverse covariance bound for a fixing cell
+
+`dfm.finance.fixing-malliavin-cell-covariance` · Level A · Certified
+
+**Hypotheses.** The cell has positive integrated variance, a positive leverage floor, a uniform correlation band strictly inside one in magnitude, and a positive, bounded flow Jacobian.
+
+**Conclusion.** The cell covariance is positive and its reciprocal is bounded by the squared Jacobian bound divided by the product of the integrated variance, the leverage floor and the independent variance fraction.
+
+**Formal proof.** Compare the covariance integrand pointwise and take reciprocals after integration.
+
+**Scope.** The estimate uses the supplied pathwise bounds and integrability of the cell covariance.
+
+Lean declaration `DufetelleMath.MathematicalFinance.fixingCellMalliavinVariance_reciprocal_le`
+after `import DufetelleMath.MathematicalFinance.FixingMalliavinWeights`. [Lean source](../DufetelleMath/MathematicalFinance/FixingMalliavinWeights.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Local variance risk density on the smooth periodic core
 
 `dfm.pde.periodic-lsv-local-variance-risk-density` · Level A · Certified
@@ -2440,6 +2474,23 @@ after `import DufetelleMath.MathematicalFinance.ButterflyColumns`. [Lean source]
 
 Lean declaration `DufetelleMath.MathematicalFinance.hasDerivAt_dupireVarianceFromJets`
 after `import DufetelleMath.MathematicalFinance.ActiveQuoteReconstruction`. [Lean source](../DufetelleMath/MathematicalFinance/ActiveQuoteReconstruction.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Poisson potential for the log-spot variance clock
+
+`dfm.finance.log-spot-occupation-potential` · Level A · Certified
+
+**Hypotheses.** The spatial occupation weight is continuous with compact support.
+
+**Conclusion.** The log-spot generator applied to the potential is minus the spatial weight times the instantaneous clock speed.
+
+**Formal proof.** Differentiate the lower integral and the exponential upper tail. The boundary terms cancel in the first derivative.
+
+**Scope.** This is a deterministic generator identity. A separate estimate bounds the potential for nonnegative weights.
+
+Lean declaration `DufetelleMath.MathematicalFinance.logSpotOccupationPotential_generator`
+after `import DufetelleMath.MathematicalFinance.LogSpotOccupationPotential`. [Lean source](../DufetelleMath/MathematicalFinance/LogSpotOccupationPotential.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

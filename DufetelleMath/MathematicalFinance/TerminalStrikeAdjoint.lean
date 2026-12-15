@@ -167,6 +167,29 @@ theorem terminalStrikeAdjoint_digital_ne_zero_of_strike_slope
   rw [h.deriv,hz,zero_mul,add_zero,zero_mul,add_zero,neg_mul]
   exact ⟨rfl,neg_ne_zero.mpr (mul_ne_zero hd₀ hM.ne')⟩
 
+private theorem terminalStrikeAdjoint_pairings_of_profile (K : Finset ℝ) (k : ℝ)
+    (M A : ℝ → ℝ) (hM : ContDiff ℝ 2 M) (hA : ContDiff ℝ 2 A) (hMk : 0 < M k)
+    {h : ℝ → ℝ} (hh : HasCompactSupport h) (hC : ContDiff ℝ (⊤ : ℕ∞) h)
+    (hK : ∀ j ∈ K, h j = 0) (hk₀ : h k = 0) (hk' : HasDerivAt h 1 k) :
+    (∀ j ∈ K, terminalStrikeAdjoint
+      (fun x => putPayoff (Real.exp j) (Real.exp x)) (fun x => h x*A x) = 0) ∧
+    terminalStrikeAdjoint ((Ioi k).indicator (fun _ : ℝ => (1:ℝ))) (fun x => h x*M x) = -M k := by
+  have hc : ContDiff ℝ (2:WithTop ℕ∞) h := hC.of_le (WithTop.coe_le_coe.mpr (show (2:ℕ∞) ≤ ⊤ from le_top))
+  have hOrder : (1:WithTop ℕ∞) ≤ 2 := by norm_num
+  have hOne {g : ℝ → ℝ} (hg : ContDiff ℝ 2 g) : ContDiff ℝ 1 (deriv g) := by
+    apply ContDiff.deriv'
+    simpa only [one_add_one_eq_two] using hg
+  have hCM := hc.mul hM
+  have hCA := hc.mul hA
+  constructor
+  · intro j hj
+    rw [terminalStrikeAdjoint_put _ (Real.exp_pos j) (hCA.of_le hOrder) (hOne hCA)
+      hh.mul_right,Real.log_exp,hK j hj,zero_mul,mul_zero]
+  · have hMd : DifferentiableAt ℝ M k := hM.differentiable (by norm_num) k
+    have h := (terminalStrikeAdjoint_digital_ne_zero_of_strike_slope hk₀ hk' one_ne_zero hMk
+      hMd hh.mul_right (hCM.of_le hOrder) (hOne hCM)).1
+    simpa only [neg_mul,one_mul] using h
+
 /-- The terminal-window adjoint separates a digital from all the
 specified puts, even if its own strike is among the quotes. -/
 theorem exists_terminal_direction_separates_digital_from_puts
@@ -177,21 +200,23 @@ theorem exists_terminal_direction_separates_digital_from_puts
         (fun x => putPayoff (Real.exp j) (Real.exp x)) (fun x => h x*A x) = 0) ∧
       terminalStrikeAdjoint ((Ioi k).indicator (fun _ : ℝ => (1:ℝ))) (fun x => h x*M x) = -M k := by
   obtain ⟨h,hh,hC,hK,h₀,hk₀,hk'⟩ := exists_terminal_digital_direction K hk
-  have hc : ContDiff ℝ (2:WithTop ℕ∞) h := hC.of_le (WithTop.coe_le_coe.mpr (show (2:ℕ∞) ≤ ⊤ from le_top))
-  have hOrder : (1:WithTop ℕ∞) ≤ 2 := by norm_num
-  have hOne {g : ℝ → ℝ} (hg : ContDiff ℝ 2 g) : ContDiff ℝ 1 (deriv g) := by
-    apply ContDiff.deriv'
-    simpa only [one_add_one_eq_two] using hg
-  have hCM := hc.mul hM
-  have hCA := hc.mul hA
-  refine ⟨h,hh,h₀,?_,?_⟩
-  · intro j hj
-    rw [terminalStrikeAdjoint_put _ (Real.exp_pos j) (hCA.of_le hOrder) (hOne hCA)
-      hh.mul_right,Real.log_exp,hK j hj,zero_mul,mul_zero]
-  · have hMd : DifferentiableAt ℝ M k := hM.differentiable (by norm_num) k
-    have h := (terminalStrikeAdjoint_digital_ne_zero_of_strike_slope hk₀ hk' one_ne_zero hMk
-      hMd hh.mul_right (hCM.of_le hOrder) (hOne hCM)).1
-    simpa only [neg_mul,one_mul] using h
+  exact ⟨h,hh,h₀,terminalStrikeAdjoint_pairings_of_profile K k M A hM hA hMk hh hC hK hk₀ hk'⟩
+
+/-- A physical variance direction separates the digital even if its
+threshold is at the ATM coordinate. -/
+theorem exists_terminal_direction_separates_digital_from_puts_at_any_strike
+    (K : Finset ℝ) (x₀ k : ℝ) (M A : ℝ → ℝ)
+    (hM : ContDiff ℝ 2 M) (hA : ContDiff ℝ 2 A) (hMk : 0 < M k) :
+    ∃ h : ℝ → ℝ, HasCompactSupport h ∧ h x₀ = 0 ∧
+      (∀ j ∈ K, terminalStrikeAdjoint
+        (fun x => putPayoff (Real.exp j) (Real.exp x)) (fun x => h x*A x) = 0) ∧
+      terminalStrikeAdjoint ((Ioi k).indicator (fun _ : ℝ => (1:ℝ))) (fun x => h x*M x) = -M k := by
+  classical
+  obtain ⟨h,hh,hC,hK,_,hk₀,hk'⟩ := exists_terminal_digital_direction
+    (insert x₀ K) (x₀ := k+1) (k := k) (by linarith)
+  refine ⟨h,hh,hK _ (Finset.mem_insert_self _ _),?_⟩
+  exact terminalStrikeAdjoint_pairings_of_profile K k M A hM hA hMk hh hC
+    (fun j hj => hK j (Finset.mem_insert_of_mem hj)) hk₀ hk'
 
 /-- Rescaling a terminal window to the unit time interval
 preserves the weighted average, with the exact factor δ⁻¹. -/
