@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independently certify the seven V13 §42.2 coupon prices with Arb ball arithmetic."""
+"""Independently enclose V13 §42 coupon prices with Arb ball arithmetic."""
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor
@@ -207,6 +207,46 @@ def synthetic_grid(destination):
     print(f'Enclosed {len(results)} synthetic scenarios.')
 
 
+def certify_quote_corner(work):
+    endpoints, changes = work
+    price, gamma, error = certify(propose_synthetic_root(changes), changes)
+    bounds = midpoint_fraction(price.lower()), midpoint_fraction(price.upper())
+    return endpoints, bounds, str(price), str(gamma), str(error)
+
+
+def quote_corners(reports, destination):
+    baseline = [sum(band)/2 for band in reports[0]['interpolated_put_bands']]
+    labels = ('bid', 'ask')
+    results = []
+    with ProcessPoolExecutor(max_workers=2) as workers:
+        for report in reports:
+            bands = report['interpolated_put_bands']
+            work = [
+                ((i, j), (10000*(bands[0][i]-baseline[0]), 10000*(bands[1][j]-baseline[1])))
+                for i, j in product(range(2), repeat=2)
+            ]
+            corners = {endpoints: (bounds, price, gamma, error)
+                       for endpoints, bounds, price, gamma, error in workers.map(certify_quote_corner, work)}
+            low, high = corners[1, 0][0], corners[0, 1][0]
+            if not all(low[1] < corners[k][0][0] and corners[k][0][1] < high[0]
+                       for k in ((0, 0), (1, 1))):
+                raise ArithmeticError(f"Unverified corner ordering at {report['time_et']}")
+            if report['time_et'] == '10:30' and not (low[0] > Fraction('0.48833860')
+                                                      and high[1] < Fraction('0.49241810')):
+                raise ArithmeticError('The 10:30 extremal corners exceed the published enclosure')
+            results.append({
+                'time_et': report['time_et'],
+                'corners': [
+                    {'endpoints': [labels[i] for i in k], 'shock_bp': list(map(str, changes)),
+                     'price_enclosure': corners[k][1], 'contraction_bound': corners[k][2],
+                     'root_radius': corners[k][3]}
+                    for k, changes in work
+                ],
+            })
+            print(report['time_et'], corners[1, 0][1], corners[0, 1][1], flush=True)
+    destination.write_text(json.dumps(results, indent=2)+'\n', encoding='utf-8')
+
+
 def high_precision_check():
     global cutoff
     cutoff = 1024
@@ -225,7 +265,10 @@ def main():
     inputs.add_argument('archive', nargs='?', type=Path, help='public Option Quotes ZIP from Cboe DataShop')
     inputs.add_argument('--synthetic-grid', type=Path, help='write the verified V13 §42.1 scenarios as JSON')
     inputs.add_argument('--high-precision', action='store_true', help='check the V13 ±1 bp stress at tolerance 1e-19')
+    parser.add_argument('--quote-corners', type=Path, help='write the 28 certified corner prices from the Cboe archive')
     args = parser.parse_args()
+    if args.quote_corners is not None and args.archive is None:
+        parser.error('--quote-corners requires the Cboe archive')
     if args.high_precision:
         high_precision_check()
         return
@@ -233,6 +276,9 @@ def main():
         synthetic_grid(args.synthetic_grid)
         return
     reports = replay(read_public_csv(args.archive))
+    if args.quote_corners is not None:
+        quote_corners(reports, args.quote_corners)
+        return
     seeds = [
         ('0.99767604510', '0.24811334153'), ('1.00413146790', '0.25082016441'),
         ('1.01345480012', '0.25950730012'), ('1.02719689639', '0.27376409838'),

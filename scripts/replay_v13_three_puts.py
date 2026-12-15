@@ -146,6 +146,45 @@ def root_price(pars, box, radius, horizon, strike=None, reset=None):
     return point+arb(0,error)
 
 
+def coupon_quote_risk(box, strikes, horizon, reset):
+    jac = arb_mat([[oracle(box, horizon, k, derivative=j, tol='1e-13')
+                    for j in range(3)] for k in strikes])
+    grad = arb_mat(3, 1, [oracle(box, horizon, reset=reset, derivative=j, tol='1e-13')
+                          for j in range(3)])
+    adjoint = jac.transpose().inv()*grad
+    return [adjoint[j, 0] for j in range(3)]
+
+
+def check_second_contour(archive, report):
+    global DAMPING
+    sample = replay(read_public_csv(archive))[0]
+    _, reset, horizon = map(exact, sample['act365f'])
+    strikes = [exact(k) for k, _, _ in sample['normalized_fit_puts']]
+    target = [exact((bid+ask)/2) for _, bid, ask in sample['normalized_fit_puts']]
+    seed = ('1.13812', '0.23534', '-0.72212')
+    labels = ('put_low', 'put_atm', 'put_high', 'coupon', 'risk_low', 'risk_atm', 'risk_high')
+    results = []
+    previous_damping = DAMPING
+    try:
+        for damping in ('1/4', '1/8'):
+            DAMPING = exact(damping)
+            pars, box, _, radius = fit(seed, strikes, target, horizon, high_precision=True)
+            values = [root_price(pars, box, radius, horizon, strike=k) for k in strikes]
+            values.append(root_price(pars, box, radius, horizon, reset=reset))
+            values.extend(coupon_quote_risk(box, strikes, horizon, reset))
+            results.append(values)
+    finally:
+        DAMPING = previous_damping
+    for label, first, second in zip(labels, *results, strict=True):
+        if not first.overlaps(second):
+            raise ArithmeticError(f'Contour enclosures disagree for {label}: {first} and {second}')
+        print(label, first, second, flush=True)
+    if report is not None:
+        data = {label: {'damping_1/4': str(first), 'damping_1/8': str(second)}
+                for label, first, second in zip(labels, *results, strict=True)}
+        report.write_text(json.dumps(data, indent=2)+'\n', encoding='utf-8')
+
+
 def run(archive, report):
     reports = replay(read_public_csv(archive))
     seeds=[('1.13812','0.23534','-0.72212'),('1.18840','0.26237','-0.72485'),
@@ -200,16 +239,12 @@ def run(archive, report):
         if sample['time_et'] == '10:30':
             # Tightening the root enclosure reduces the dependency loss in the adjoint.
             _, risk_box, _, _ = fit(c, strikes, target, horizon, high_precision=True)
-            jac = arb_mat([[oracle(risk_box, horizon, k, derivative=j, tol='1e-13')
-                            for j in range(3)] for k in strikes])
-            grad = arb_mat(3, 1, [oracle(risk_box, horizon, reset=reset_a, derivative=j, tol='1e-13')
-                                  for j in range(3)])
-            adjoint = jac.transpose().inv()*grad
-            row['coupon_quote_risk'] = [str(adjoint[j, 0]) for j in range(3)]
+            adjoint = coupon_quote_risk(risk_box, strikes, horizon, reset_a)
+            row['coupon_quote_risk'] = list(map(str, adjoint))
             expected_risk = ('-2.29094', '-4.35315', '11.82280')
             row['coupon_quote_risk_rounding_verified'] = [
-                abs(adjoint[j, 0]-exact(shown)) < exact('0.000005')
-                for j, shown in enumerate(expected_risk)
+                abs(value-exact(shown)) < exact('0.000005')
+                for value, shown in zip(adjoint, expected_risk, strict=True)
             ]
             if not all(row['coupon_quote_risk_rounding_verified']):
                 raise ArithmeticError('The quote-risk enclosure does not verify the published rounding')
@@ -226,8 +261,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive', type=Path, help='public Option Quotes ZIP from Cboe DataShop')
     parser.add_argument('--report', type=Path, help='write all prices and classifications as JSON')
+    parser.add_argument('--check-second-contour', action='store_true',
+                        help='compare the 10:30 prices and risks on both damping lines')
     args = parser.parse_args()
-    run(args.archive, args.report)
+    if args.check_second_contour:
+        check_second_contour(args.archive, args.report)
+    else:
+        run(args.archive, args.report)
 
 
 if __name__ == '__main__':

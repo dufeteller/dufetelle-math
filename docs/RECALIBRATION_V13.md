@@ -87,6 +87,18 @@ sections 40 et 41. [Script](../scripts/replay_v13_displaced_coupon.py)
 python3 scripts/replay_v13_displaced_coupon.py OptionQuotes_Sample.zip
 ```
 
+Pour le §42.3, le même oracle encadre les 28 prix aux coins des sept
+rectangles. À 10 h 30, les coins ask–bid et bid–ask donnent respectivement
+`0,48833862072772` et `0,49241808521042`, avec des rayons inférieurs à
+`6,1 × 10⁻¹⁵`. Les deux intervalles sont inclus dans la fourchette de
+coupon publiée `[0,48833860, 0,49241810]`. La couverture de l’intérieur
+et les raccords à la branche centrale demandent encore les certificats
+de cellules et d’arêtes. [Script](../scripts/replay_v13_displaced_coupon.py)
+
+```sh
+python3 scripts/replay_v13_displaced_coupon.py OptionQuotes_Sample.zip --quote-corners coins.json
+```
+
 Le même oracle enclôt les 121 chocs indépendants du §42.1 et les deux
 chocs parallèles extrêmes de `−20` et `+20` points de base. Le manuscrit
 ne détaille pas les six autres chocs parallèles. Le contrôle à haute
@@ -107,12 +119,16 @@ publiés. Il vérifie les trois risques de prime du coupon A à 10 h 30.
 Les 126 puts de contrôle donnent 55 prix dans leur fourchette, dont 34
 des 70 prix hors grille de parité. L’écart maximal est borné par
 `0,784800` point d’indice. Les rayons de racine du rejeu indépendant
-sont inférieurs à `6,15 × 10⁻¹¹`. Les journaux de la quadrature d’origine
-et la seconde inversion sur une autre droite d’amortissement restent
-indisponibles. [Script](../scripts/replay_v13_three_puts.py)
+sont inférieurs à `6,15 × 10⁻¹¹`. Au premier relevé, les encadrements
+Arb sur les deux droites d’amortissement `1/4` et `1/8` se recoupent
+pour les trois puts, le coupon A et ses trois risques. La quadrature
+indépendante emploie les intégrales certifiées d’Arb. Le rejeu de
+la règle d’ordre 42 demande les journaux de la quadrature d’origine.
+[Script](../scripts/replay_v13_three_puts.py)
 
 ```sh
 python3 scripts/replay_v13_three_puts.py OptionQuotes_Sample.zip --report trois-puts.json
+python3 scripts/replay_v13_three_puts.py OptionQuotes_Sample.zip --check-second-contour --report deux-droites.json
 ```
 
 ## Résultats compilés
