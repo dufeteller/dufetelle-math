@@ -3,6 +3,66 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.weighted-variance-curve-payoff",
+      "title": "European payoff for a weighted variance clock",
+      "domain": "mathematical-finance",
+      "name": "DufetelleMath.MathematicalFinance.weightedVarianceCurvePayoff_generator",
+      "import_module": "DufetelleMath.MathematicalFinance.LogSpotOccupationPotential",
+      "keywords": [
+        "weighted variance",
+        "generator",
+        "European payoff"
+      ],
+      "hypotheses": "The weight is continuous and uniformly bounded.",
+      "conclusion": "The log-forward generator applied to the normalized payoff equals the physical variance rate times the weight.",
+      "proof": "Differentiate the exponentially weighted upper tail and its normalized primitive.",
+      "limits": "The generator identity can be integrated along a model once the corresponding Itô hypotheses hold.",
+      "tier": "A",
+      "status": "certified",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.finite-moment-picard-budget",
+      "title": "Finite ordered-integral budget for moment propagation",
+      "domain": "analysis",
+      "name": "DufetelleMath.Analysis.norm_moment_sub_picard_le",
+      "import_module": "Foundations.Analysis.MomentPicardBudget",
+      "keywords": [
+        "Volterra equation",
+        "moments",
+        "Picard remainder"
+      ],
+      "hypotheses": "The exact moment vector satisfies its Volterra equation and has a uniform rowwise budget. The operator coefficients are continuous and bounded on the unit time interval.",
+      "conclusion": "Every finite Picard iterate has a componentwise error of order t to the power of the iteration depth with the stated recursive row budget.",
+      "proof": "Use the Volterra equation and integrate the current rowwise bound in time.",
+      "limits": "The actual moment bounds are inputs. A convergent infinite series of moments is unnecessary.",
+      "tier": "A",
+      "status": "certified",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.affine-fibre-moment-recurrence",
+      "title": "Factorial recurrence for marked affine fibre moments",
+      "domain": "mathematical-finance",
+      "name": "DufetelleMath.MathematicalFinance.factorialJet_affineFibreMomentSeries_succ",
+      "import_module": "DufetelleMath.MathematicalFinance.AffineFibreMomentJets",
+      "keywords": [
+        "affine transform",
+        "factorial moments",
+        "formal power series"
+      ],
+      "hypotheses": "The formal transform is the exponential of the affine logarithmic increment times its base Fourier coefficient.",
+      "conclusion": "All successive factorial coefficients satisfy the binomial recurrence from the marked affine transform.",
+      "proof": "Differentiate the formal exponential and apply Leibniz to the resulting product.",
+      "limits": "The identification with the transform of a diffusion is a separate analytic step.",
+      "tier": "A",
+      "status": "certified",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.gaussian-window-splice",
       "title": "Gaussian splice preserving a translated observation",
       "domain": "mathematical-finance",

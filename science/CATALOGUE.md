@@ -22,6 +22,21 @@ index also covers structural and technical declarations.
 
 ## Analysis
 
+### Finite ordered-integral budget for moment propagation
+
+`dfm.analysis.finite-moment-picard-budget` · Level A · Certified
+
+**Hypotheses.** The exact moment vector satisfies its Volterra equation and has a uniform rowwise budget. The operator coefficients are continuous and bounded on the unit time interval.
+
+**Conclusion.** Every finite Picard iterate has a componentwise error of order t to the power of the iteration depth with the stated recursive row budget.
+
+**Formal proof.** Use the Volterra equation and integrate the current rowwise bound in time.
+
+**Scope.** The actual moment bounds are inputs. A convergent infinite series of moments is unnecessary.
+
+Lean declaration `DufetelleMath.Analysis.norm_moment_sub_picard_le`
+after `import Foundations.Analysis.MomentPicardBudget`. [Lean source](../Foundations/Analysis/MomentPicardBudget.lean)
+
 ### Triangular recurrence for calendar variance jets
 
 `dfm.analysis.calendar-variance-jet-quotient` · Level A · Certified
@@ -2034,6 +2049,36 @@ This result was already indexed in release 1.0.0.
 
 
 ## Mathematical finance
+
+### Factorial recurrence for marked affine fibre moments
+
+`dfm.finance.affine-fibre-moment-recurrence` · Level A · Certified
+
+**Hypotheses.** The formal transform is the exponential of the affine logarithmic increment times its base Fourier coefficient.
+
+**Conclusion.** All successive factorial coefficients satisfy the binomial recurrence from the marked affine transform.
+
+**Formal proof.** Differentiate the formal exponential and apply Leibniz to the resulting product.
+
+**Scope.** The identification with the transform of a diffusion is a separate analytic step.
+
+Lean declaration `DufetelleMath.MathematicalFinance.factorialJet_affineFibreMomentSeries_succ`
+after `import DufetelleMath.MathematicalFinance.AffineFibreMomentJets`. [Lean source](../DufetelleMath/MathematicalFinance/AffineFibreMomentJets.lean)
+
+### European payoff for a weighted variance clock
+
+`dfm.finance.weighted-variance-curve-payoff` · Level A · Certified
+
+**Hypotheses.** The weight is continuous and uniformly bounded.
+
+**Conclusion.** The log-forward generator applied to the normalized payoff equals the physical variance rate times the weight.
+
+**Formal proof.** Differentiate the exponentially weighted upper tail and its normalized primitive.
+
+**Scope.** The generator identity can be integrated along a model once the corresponding Itô hypotheses hold.
+
+Lean declaration `DufetelleMath.MathematicalFinance.weightedVarianceCurvePayoff_generator`
+after `import DufetelleMath.MathematicalFinance.LogSpotOccupationPotential`. [Lean source](../DufetelleMath/MathematicalFinance/LogSpotOccupationPotential.lean)
 
 ### Order-two terminal smile multiplier
 

@@ -262,5 +262,9 @@ import DufetelleMath.MathematicalFinance.GaussianWindowSplice
 import DufetelleMath.MathematicalFinance.WindowGaussianRankBound
 import DufetelleMath.MathematicalFinance.TerminalSmileMultiplier
 import DufetelleMath.MathematicalFinance.LampertiDensityBudget
+import DufetelleMath.MathematicalFinance.FlatCalendarAsymptotic
+import DufetelleMath.MathematicalFinance.AffineFibreMomentJets
+import DufetelleMath.MathematicalFinance.WeightedVarianceClock
+import DufetelleMath.MathematicalFinance.TwoCurveFourierMarket
 
 /-! Calibration, local stochastic volatility and strong realization. -/
