@@ -2564,6 +2564,23 @@ after `import DufetelleMath.MathematicalFinance.ObservedShockCertificate`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Exact variance-clock calibration from a common driver
+
+`dfm.finance.variance-clock-calibration-from-driver` · Level A · Certified
+
+**Hypotheses.** The factor is nonnegative, adapted and continuous, with a positive lower mean bound, an upper square-moment bound, and continuity in L1. The unit-clock driver and dissipative transformed coefficients satisfy the stated hypotheses, and the target and observation weight are bounded above and below by positive constants.
+
+**Conclusion.** There is an adapted family of transformed paths with actual Itô forcing and a unique positive continuous height that matches the target weighted variance for that family after applying the inverse coordinate.
+
+**Formal proof.** Stop the common-driver noise, apply the dissipative path bound and the factor square budget, and transfer the resulting causal estimate to the occupation moment and weighted fixed point.
+
+**Scope.** The result calibrates the inverse images of the transformed solutions. The original log-spot stochastic differential equation and differentiability of the calibrated height require separate proofs.
+
+Lean declaration `DufetelleMath.MathematicalFinance.existsUnique_varianceClock_calibration_from_driver`
+after `import DufetelleMath.MathematicalFinance.VarianceClockCalibratedLamperti`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockCalibratedLamperti.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Extremal coupon prices on a displaced quote rectangle
 
 `dfm.finance.displaced-quote-rectangle` · Level A · Certified

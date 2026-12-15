@@ -82,14 +82,14 @@ theorem abs_varianceClock_driftInput_le {u v V a Z : ℝ → ℝ} {upper bound t
 /-- Deterministic causal estimate for two Lamperti equations from
 (50.1), before bounding the martingale supremum and the integrated
 factor square in probability. -/
-theorem abs_varianceClock_coupling_le {u v V a a' X Z J₁ J₂ : ℝ → ℝ}
+theorem abs_varianceClock_coupling_le_on {u v V a a' X Z J₁ J₂ : ℝ → ℝ}
     (hu : Continuous u) (hv : Continuous v) (hV : Continuous V)
     (hDa : ∀ z, HasDerivAt a (a' z) z) (hCa' : Continuous a')
     (hX : Continuous X) (hZ : Continuous Z) (hJ₁ : Continuous J₁) (hJ₂ : Continuous J₂)
     (hNonneg : ∀ z, 0 ≤ a' z) (hV₀ : ∀ s, 0 ≤ V s)
-    (hEq₁ : ∀ s ≥ 0, X s = J₁ s-(∫ r in (0 : ℝ)..s, ((u r)^2*V r)*a (X r)))
-    (hEq₂ : ∀ s ≥ 0, Z s = J₂ s-(∫ r in (0 : ℝ)..s, ((v r)^2*V r)*a (Z r)))
     {t upper bound B : ℝ} (ht : 0 ≤ t)
+    (hEq₁ : ∀ s ∈ Icc 0 t, X s = J₁ s-(∫ r in (0 : ℝ)..s, ((u r)^2*V r)*a (X r)))
+    (hEq₂ : ∀ s ∈ Icc 0 t, Z s = J₂ s-(∫ r in (0 : ℝ)..s, ((v r)^2*V r)*a (Z r)))
     (hRange : ∀ s ∈ Icc 0 t, 0 ≤ u s ∧ u s ≤ upper ∧ 0 ≤ v s ∧ v s ≤ upper)
     (hBound : ∀ z, |a z| ≤ bound) (hInput : ∀ s ∈ Icc 0 t, |J₁ s-J₂ s| ≤ B) :
     ∀ time ∈ Icc 0 t, |X time-Z time| ≤ 2*(B + 2*upper*bound*
@@ -99,9 +99,11 @@ theorem abs_varianceClock_coupling_le {u v V a a' X Z J₁ J₂ : ℝ → ℝ}
   have hCa : Continuous a := continuous_iff_continuousAt.mpr (fun z => (hDa z).continuousAt)
   have hU₀ : 0 ≤ upper := (hRange 0 ⟨le_rfl,ht⟩).1.trans (hRange 0 ⟨le_rfl,ht⟩).2.1
   have hA₀ : 0 ≤ bound := (abs_nonneg (a 0)).trans (hBound 0)
-  apply abs_sub_lampertiPaths_le hDa hCa' hX hZ
+  apply abs_sub_lampertiPaths_le_on hDa hCa' hX hZ
     ((hu.pow 2).mul hV) ((hv.pow 2).mul hV) hJ₁ hJ₂ hNonneg
-    (fun r => mul_nonneg (sq_nonneg _) (hV₀ r)) hEq₁ hEq₂ htime.1
+    (fun r => mul_nonneg (sq_nonneg _) (hV₀ r)) htime.1
+    (fun s hs => hEq₁ s ⟨hs.1,hs.2.trans htime.2⟩)
+    (fun s hs => hEq₂ s ⟨hs.1,hs.2.trans htime.2⟩)
   intro s hsLocal
   have hs : s ∈ Icc (0 : ℝ) t := ⟨hsLocal.1, hsLocal.2.trans htime.2⟩
   have hRangeₛ (r : ℝ) (hr : r ∈ Icc 0 s) := hRange r ⟨hr.1, hr.2.trans hs.2⟩
@@ -130,6 +132,22 @@ theorem abs_varianceClock_coupling_le {u v V a a' X Z J₁ J₂ : ℝ → ℝ}
       gcongr
       · exact hNS (hu.sub hv)
       · exact hNS hV
+
+theorem abs_varianceClock_coupling_le {u v V a a' X Z J₁ J₂ : ℝ → ℝ}
+    (hu : Continuous u) (hv : Continuous v) (hV : Continuous V)
+    (hDa : ∀ z, HasDerivAt a (a' z) z) (hCa' : Continuous a')
+    (hX : Continuous X) (hZ : Continuous Z) (hJ₁ : Continuous J₁) (hJ₂ : Continuous J₂)
+    (hNonneg : ∀ z, 0 ≤ a' z) (hV₀ : ∀ s, 0 ≤ V s)
+    (hEq₁ : ∀ s ≥ 0, X s = J₁ s-(∫ r in (0 : ℝ)..s, ((u r)^2*V r)*a (X r)))
+    (hEq₂ : ∀ s ≥ 0, Z s = J₂ s-(∫ r in (0 : ℝ)..s, ((v r)^2*V r)*a (Z r)))
+    {t upper bound B : ℝ} (ht : 0 ≤ t)
+    (hRange : ∀ s ∈ Icc 0 t, 0 ≤ u s ∧ u s ≤ upper ∧ 0 ≤ v s ∧ v s ≤ upper)
+    (hBound : ∀ z, |a z| ≤ bound) (hInput : ∀ s ∈ Icc 0 t, |J₁ s-J₂ s| ≤ B) :
+    ∀ time ∈ Icc 0 t, |X time-Z time| ≤ 2*(B + 2*upper*bound*
+      Real.sqrt (∫ r in (0 : ℝ)..t, (u r-v r)^2) *
+      Real.sqrt (∫ r in (0 : ℝ)..t, (V r)^2)) :=
+  abs_varianceClock_coupling_le_on hu hv hV hDa hCa' hX hZ hJ₁ hJ₂ hNonneg hV₀ ht
+    (fun s hs => hEq₁ s hs.1) (fun s hs => hEq₂ s hs.1) hRange hBound hInput
 
 private theorem lpNorm_two_eq_sqrt_integral_sq {Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} {f : Ω → ℝ} (h : AEStronglyMeasurable f μ) :
