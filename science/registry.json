@@ -3,6 +3,66 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.affine-factor-insertion",
+      "title": "Derivative of a factor-state insertion in the affine transform",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.hasDerivAt_affine_factor_insertion",
+      "import_module": "DufetelleMath.MathematicalFinance.MarkedAffineTransform",
+      "keywords": [
+        "affine transform",
+        "Heston",
+        "marked characteristic function"
+      ],
+      "status": "certified",
+      "hypotheses": "The left transfer determinant is one, the transformed denominator stays nonzero at the expansion point, and the amplitude power is an integer.",
+      "conclusion": "The factor insertion derivative has the prescribed quotient term and the denominator-amplitude term.",
+      "proof": "Differentiate the scalar quotient and the integer power, then simplify using the determinant identity.",
+      "limits": "The statement concerns the transfer formula and its derivative before identifying it with the expectation.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.put-slope-kink-crossing-budget",
+      "title": "Probability budget for crossing the put kink",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.measure_putKinkCrossing_le",
+      "import_module": "DufetelleMath.MathematicalFinance.PutLogSlopeStability",
+      "keywords": [
+        "put slope",
+        "kink",
+        "fourth moment"
+      ],
+      "status": "certified",
+      "hypotheses": "A probability measure supplies a band estimate at the strike and a fourth-moment estimate for the return perturbation.",
+      "conclusion": "The crossing event is bounded by the sum of the band budget and the inverse fourth-power remainder.",
+      "proof": "Contain the crossing in the band or a sufficiently large return displacement and apply Markov's inequality.",
+      "limits": "This result uses the supplied band and moment budgets. The payoff comparison requires the corresponding differentiability estimates.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.preconditioned-dual-modulus",
+      "title": "Preconditioned calibration and dual price remainder with a general modulus",
+      "domain": "analysis",
+      "tier": "A",
+      "name": "DufetelleMath.Analysis.exists_preconditioned_shock_with_dual_modulus",
+      "import_module": "Foundations.Analysis.PreconditionedDualModulus",
+      "keywords": [
+        "calibration residual",
+        "dual defect",
+        "contraction"
+      ],
+      "status": "certified",
+      "hypotheses": "The preconditioned Jacobian is uniformly contractive on a ball and the price-minus-dual derivative admits a monotone centered bound.",
+      "conclusion": "The calibration has a unique root in the ball, with the explicit residual radius and a price remainder bounded by the modulus times that radius.",
+      "proof": "Use the preconditioned residual theorem and the mean-value estimate for the signed dual defect on the enclosing ball.",
+      "limits": "The contractive region and the modulus must be supplied for the market under consideration.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.cir-short-maturity-fourier-damping",
       "title": "Short-maturity CIR damping at high Fourier frequencies",
       "domain": "mathematical-finance",

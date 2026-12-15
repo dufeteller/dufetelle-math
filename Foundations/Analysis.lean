@@ -44,6 +44,8 @@ import Foundations.Analysis.BanachExponentialTail
 import Foundations.Analysis.GalerkinStrongConvergence
 import Foundations.Analysis.WeightedCausalAverages
 import Foundations.Analysis.RichardsonPowerSeries
+import Foundations.Analysis.KinkCrossingBalance
+import Foundations.Analysis.PreconditionedDualModulus
 
 /-!
 # Analysis

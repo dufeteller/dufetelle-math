@@ -379,6 +379,23 @@ after `import Foundations.Analysis.PreconditionedSourceBranch`. [Lean source](..
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Preconditioned calibration and dual price remainder with a general modulus
+
+`dfm.analysis.preconditioned-dual-modulus` · Level A · Certified
+
+**Hypotheses.** The preconditioned Jacobian is uniformly contractive on a ball and the price-minus-dual derivative admits a monotone centered bound.
+
+**Conclusion.** The calibration has a unique root in the ball, with the explicit residual radius and a price remainder bounded by the modulus times that radius.
+
+**Formal proof.** Use the preconditioned residual theorem and the mean-value estimate for the signed dual defect on the enclosing ball.
+
+**Scope.** The contractive region and the modulus must be supplied for the market under consideration.
+
+Lean declaration `DufetelleMath.Analysis.exists_preconditioned_shock_with_dual_modulus`
+after `import Foundations.Analysis.PreconditionedDualModulus`. [Lean source](../Foundations/Analysis/PreconditionedDualModulus.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Projective complexification preserves the norm of bounded linear maps
 
 `dfm.analysis.projective-complexification-operator-norm` · Level A · Certified
@@ -2173,6 +2190,23 @@ after `import DufetelleMath.MathematicalFinance.StrikeDensificationObstruction`.
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Derivative of a factor-state insertion in the affine transform
+
+`dfm.finance.affine-factor-insertion` · Level A · Certified
+
+**Hypotheses.** The left transfer determinant is one, the transformed denominator stays nonzero at the expansion point, and the amplitude power is an integer.
+
+**Conclusion.** The factor insertion derivative has the prescribed quotient term and the denominator-amplitude term.
+
+**Formal proof.** Differentiate the scalar quotient and the integer power, then simplify using the determinant identity.
+
+**Scope.** The statement concerns the transfer formula and its derivative before identifying it with the expectation.
+
+Lean declaration `DufetelleMath.MathematicalFinance.hasDerivAt_affine_factor_insertion`
+after `import DufetelleMath.MathematicalFinance.MarkedAffineTransform`. [Lean source](../DufetelleMath/MathematicalFinance/MarkedAffineTransform.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Direct data differential of the recalculated periodic LSV source
 
 `dfm.pde.periodic-lsv-direct-data-source-derivative` · Level A · Certified
@@ -2610,6 +2644,23 @@ after `import DufetelleMath.MathematicalFinance.AutocallUnspannedRisk`. [Lean so
 
 Lean declaration `DufetelleMath.MathematicalFinance.hasFDerivAt_pricePayoff_eq_zero_of_fixed_marginal`
 after `import DufetelleMath.MathematicalFinance.ScalarRiskOrderedRemainder`. [Lean source](../DufetelleMath/MathematicalFinance/ScalarRiskOrderedRemainder.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Probability budget for crossing the put kink
+
+`dfm.finance.put-slope-kink-crossing-budget` · Level A · Certified
+
+**Hypotheses.** A probability measure supplies a band estimate at the strike and a fourth-moment estimate for the return perturbation.
+
+**Conclusion.** The crossing event is bounded by the sum of the band budget and the inverse fourth-power remainder.
+
+**Formal proof.** Contain the crossing in the band or a sufficiently large return displacement and apply Markov's inequality.
+
+**Scope.** This result uses the supplied band and moment budgets. The payoff comparison requires the corresponding differentiability estimates.
+
+Lean declaration `DufetelleMath.MathematicalFinance.measure_putKinkCrossing_le`
+after `import DufetelleMath.MathematicalFinance.PutLogSlopeStability`. [Lean source](../DufetelleMath/MathematicalFinance/PutLogSlopeStability.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

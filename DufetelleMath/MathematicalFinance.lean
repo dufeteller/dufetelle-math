@@ -243,5 +243,10 @@ import DufetelleMath.MathematicalFinance.StrikeDensificationObstruction
 import DufetelleMath.MathematicalFinance.CIRHighFrequencyBound
 import DufetelleMath.MathematicalFinance.CumulativePriceAdjoint
 import DufetelleMath.MathematicalFinance.ComplexVarianceAggregation
+import DufetelleMath.MathematicalFinance.MarkedAffineTransform
+import DufetelleMath.MathematicalFinance.PutSlopeFourier
+import DufetelleMath.MathematicalFinance.PutLogSlopeStability
+import DufetelleMath.MathematicalFinance.SpotSmileProfileBounds
+import DufetelleMath.MathematicalFinance.DeterministicForwardStartRisk
 
 /-! Calibration, local stochastic volatility and strong realization. -/
