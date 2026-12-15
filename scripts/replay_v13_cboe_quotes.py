@@ -215,23 +215,28 @@ end DufetelleMath.Examples.V13CboeQuoteInputs''')
     return '\n\n'.join(terms) + '\n'
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('archive', type=Path, help='public Option Quotes ZIP from Cboe DataShop')
-    parser.add_argument('--lean', type=Path, help='write the Lean certificate')
-    args = parser.parse_args()
-    with ZipFile(args.archive) as outer:
+def read_public_csv(archive):
+    with ZipFile(archive) as outer:
         inner_bytes = outer.read(f'OptionQuotes_Sample/{STEM}.zip')
     with ZipFile(io.BytesIO(inner_bytes)) as inner:
         raw = inner.read(f'{STEM}/{STEM}.csv')
     digest = hashlib.sha256(raw).hexdigest()
     if digest != CSV_SHA256:
         raise ValueError(f'Unexpected source CSV SHA-256 {digest}')
+    return raw
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('archive', type=Path, help='public Option Quotes ZIP from Cboe DataShop')
+    parser.add_argument('--lean', type=Path, help='write the Lean certificate')
+    args = parser.parse_args()
+    raw = read_public_csv(args.archive)
     reports = replay(raw)
     if args.lean:
         args.lean.write_text(generate_lean(reports), encoding='utf-8')
     else:
-        print(json.dumps({'csv_sha256': digest, 'snapshots': reports}, indent=2, default=str))
+        print(json.dumps({'csv_sha256': CSV_SHA256, 'snapshots': reports}, indent=2, default=str))
 
 
 if __name__ == '__main__':

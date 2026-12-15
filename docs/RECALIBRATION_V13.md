@@ -66,10 +66,27 @@ les encadrements des strikes interpolés, la normalisation des puts listés
 et l’arrondi de 13 des 14 déplacements de prime publiés. Au relevé de
 12 h 30, la colonne du put à 110 % du forward donne `+0,566074` point de
 base avec le fichier public. Le tableau du §42.2 imprime `−0,566`.
-L’origine de cet écart dans le calcul publié reste à établir avec ses
-entrées archivées et ses traces. Les sept prix de coupon, les certificats
-de continuation et de couverture, les 126 prix théoriques et leurs
-contrôles restent à rejouer. [Script](../scripts/replay_v13_cboe_quotes.py) · [Certificat Lean](../Examples/V13CboeQuoteInputs.lean)
+Le rejeu indépendant des prix par intégration affine encadre les sept
+coupons aux arrondis publiés. À 12 h 30, il donne un intervalle de centre
+`0,490813662756` et de rayon inférieur à `3,3 × 10⁻¹³` avec le choc Cboe.
+Le choc imprimé donne un intervalle de centre `0,490311881275`.
+Les journaux d’origine restent nécessaires pour identifier la cause de
+l’écart dans le tableau. Les certificats de continuation et de couverture,
+les 126 prix théoriques du §44 et leurs contrôles restent à rejouer. [Script](../scripts/replay_v13_cboe_quotes.py) · [Certificat Lean](../Examples/V13CboeQuoteInputs.lean)
+
+Le rejeu du coupon déplacé utilise Python et `python-flint 0.9.0`. L’intégration complexe à 100 bits
+utilise une coupure de 512. Elle vérifie les branches de racine puis borne
+la queue du prix et de sa dérivée sur des domaines complexes autour des
+candidats. Des carrés réels de rayon `2 × 10⁻⁹` certifient les racines,
+avec un facteur de contraction inférieur à `0,00038` et un rayon résiduel
+inférieur à `1,51 × 10⁻¹¹` pour chacun des sept milieux. Le rayon de chaque
+prix est inférieur à `7 × 10⁻¹³` dans l’affichage Arb. Le test utilise
+les formules affines du manuscrit et la correction contractante des
+sections 40 et 41. [Script](../scripts/replay_v13_displaced_coupon.py)
+
+```sh
+python3 scripts/replay_v13_displaced_coupon.py OptionQuotes_Sample.zip
+```
 
 ## Résultats compilés
 
