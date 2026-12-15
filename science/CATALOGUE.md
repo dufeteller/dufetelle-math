@@ -22,66 +22,6 @@ index also covers structural and technical declarations.
 
 ## Analysis
 
-### Finite ordered-integral budget for moment propagation
-
-`dfm.analysis.finite-moment-picard-budget` · Level A · Certified
-
-**Hypotheses.** The exact moment vector satisfies its Volterra equation and has a uniform rowwise budget. The operator coefficients are continuous and bounded on the unit time interval.
-
-**Conclusion.** Every finite Picard iterate has a componentwise error of order t to the power of the iteration depth with the stated recursive row budget.
-
-**Formal proof.** Use the Volterra equation and integrate the current rowwise bound in time.
-
-**Scope.** The actual moment bounds are inputs. A convergent infinite series of moments is unnecessary.
-
-Lean declaration `DufetelleMath.Analysis.norm_moment_sub_picard_le`
-after `import Foundations.Analysis.MomentPicardBudget`. [Lean source](../Foundations/Analysis/MomentPicardBudget.lean)
-
-### Triangular recurrence for calendar variance jets
-
-`dfm.analysis.calendar-variance-jet-quotient` · Level A · Certified
-
-**Hypotheses.** The first fibre moment has nonzero constant coefficient and the formal variance matches the target multiplied by the zeroth moment.
-
-**Conclusion.** The normalized coefficient at order n is uniquely determined by the stated binomial recurrence.
-
-**Formal proof.** Write the coefficient of the product in derivative coordinates and split off the highest-order variance coefficient.
-
-**Scope.** The recurrence identifies formal series coefficients. Physical realization of the jets requires regularity of the diffusion.
-
-Lean declaration `DufetelleMath.Analysis.factorialJet_marketVariance_recursion`
-after `import Foundations.Analysis.CalendarVarianceJets`. [Lean source](../Foundations/Analysis/CalendarVarianceJets.lean)
-
-### Signed Hessian interval for revaluation
-
-`dfm.analysis.signed-hessian-price-enclosure` · Level A · Certified
-
-**Hypotheses.** The price has two derivatives on the segment. Each product of a Hessian entry with its two direction components lies in a specified signed interval.
-
-**Conclusion.** The revaluation is in the Minkowski sum of its linear term and one half of the summed signed intervals.
-
-**Formal proof.** Integrate the exact Taylor remainder against the nonnegative triangular weight and sum entrywise lower and upper bounds.
-
-**Scope.** The bounds on the Hessian products and the derivative along the segment are inputs.
-
-Lean declaration `DufetelleMath.Analysis.revaluation_mem_interval_of_hessian_cells`
-after `import Foundations.Analysis.DirectionalPriceEnclosure`. [Lean source](../Foundations/Analysis/DirectionalPriceEnclosure.lean)
-
-### Off-center compensated price enclosure
-
-`dfm.analysis.compensated-price-enclosure` · Level A · Certified
-
-**Hypotheses.** The candidate and calibrated parameter lie in the same ball. The compensated derivative grows at most linearly with distance from the calibrated reference.
-
-**Conclusion.** The absolute price error after residual compensation is at most H times the root distance budget times the sum of the reference distance and half the root distance budget.
-
-**Formal proof.** Integrate the derivative of the compensated price on the segment from candidate to root and bound its distance from the reference.
-
-**Scope.** The root distance is an input, available for example from a certified contraction residual.
-
-Lean declaration `DufetelleMath.Analysis.abs_compensated_revaluation_sub_le`
-after `import Foundations.Analysis.CompensatedPriceEnclosure`. [Lean source](../Foundations/Analysis/CompensatedPriceEnclosure.lean)
-
 ### An explicit L² stability obstruction for the half-Hardy operator
 
 `dfm.analysis.half-hardy-l2-obstruction` · Level A · Certified
@@ -337,6 +277,23 @@ after `import Foundations.Analysis.BoundedVolterraOperator`. [Lean source](../Fo
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Finite ordered-integral budget for moment propagation
+
+`dfm.analysis.finite-moment-picard-budget` · Level A · Certified
+
+**Hypotheses.** The exact moment vector satisfies its Volterra equation and has a uniform rowwise budget. The operator coefficients are continuous and bounded on the unit time interval.
+
+**Conclusion.** Every finite Picard iterate has a componentwise error of order t to the power of the iteration depth with the stated recursive row budget.
+
+**Formal proof.** Use the Volterra equation and integrate the current rowwise bound in time.
+
+**Scope.** The actual moment bounds are inputs. A convergent infinite series of moments is unnecessary.
+
+Lean declaration `DufetelleMath.Analysis.norm_moment_sub_picard_le`
+after `import Foundations.Analysis.MomentPicardBudget`. [Lean source](../Foundations/Analysis/MomentPicardBudget.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Fourth-order bias for a Richardson centered difference
 
 `dfm.analysis.richardson-centered-analytic-bias` · Level A · Certified
@@ -453,6 +410,23 @@ after `import Foundations.Analysis.InitialVolterraWeight`. [Lean source](../Foun
 
 Lean declaration `DufetelleMath.Analysis.centeredSourceBranch_mixed_variation_eq`
 after `import Foundations.Analysis.PreconditionedSourceBranch`. [Lean source](../Foundations/Analysis/PreconditionedSourceBranch.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Off-center compensated price enclosure
+
+`dfm.analysis.compensated-price-enclosure` · Level A · Certified
+
+**Hypotheses.** The candidate and calibrated parameter lie in the same ball. The compensated derivative grows at most linearly with distance from the calibrated reference.
+
+**Conclusion.** The absolute price error after residual compensation is at most H times the root distance budget times the sum of the reference distance and half the root distance budget.
+
+**Formal proof.** Integrate the derivative of the compensated price on the segment from candidate to root and bound its distance from the reference.
+
+**Scope.** The root distance is an input, available for example from a certified contraction residual.
+
+Lean declaration `DufetelleMath.Analysis.abs_compensated_revaluation_sub_le`
+after `import Foundations.Analysis.CompensatedPriceEnclosure`. [Lean source](../Foundations/Analysis/CompensatedPriceEnclosure.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
@@ -592,6 +566,23 @@ after `import Foundations.Analysis.HardyTimeAverage`. [Lean source](../Foundatio
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Signed Hessian interval for revaluation
+
+`dfm.analysis.signed-hessian-price-enclosure` · Level A · Certified
+
+**Hypotheses.** The price has two derivatives on the segment. Each product of a Hessian entry with its two direction components lies in a specified signed interval.
+
+**Conclusion.** The revaluation is in the Minkowski sum of its linear term and one half of the summed signed intervals.
+
+**Formal proof.** Integrate the exact Taylor remainder against the nonnegative triangular weight and sum entrywise lower and upper bounds.
+
+**Scope.** The bounds on the Hessian products and the derivative along the segment are inputs.
+
+Lean declaration `DufetelleMath.Analysis.revaluation_mem_interval_of_hessian_cells`
+after `import Foundations.Analysis.DirectionalPriceEnclosure`. [Lean source](../Foundations/Analysis/DirectionalPriceEnclosure.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Small-norm tail for the Banach-algebra exponential
 
 `dfm.analysis.banach-exponential-small-norm-tail` · Level A · Certified
@@ -640,6 +631,23 @@ after `import Foundations.Analysis.GalerkinStrongConvergence`. [Lean source](../
 
 Lean declaration `DufetelleMath.Analysis.norm_iteratedFDeriv_three_preconditioned_branch_le`
 after `import Foundations.Analysis.PreconditionedResidualRadii`. [Lean source](../Foundations/Analysis/PreconditionedResidualRadii.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Triangular recurrence for calendar variance jets
+
+`dfm.analysis.calendar-variance-jet-quotient` · Level A · Certified
+
+**Hypotheses.** The first fibre moment has nonzero constant coefficient and the formal variance matches the target multiplied by the zeroth moment.
+
+**Conclusion.** The normalized coefficient at order n is uniquely determined by the stated binomial recurrence.
+
+**Formal proof.** Write the coefficient of the product in derivative coordinates and split off the highest-order variance coefficient.
+
+**Scope.** The recurrence identifies formal series coefficients. Physical realization of the jets requires regularity of the diffusion.
+
+Lean declaration `DufetelleMath.Analysis.factorialJet_marketVariance_recursion`
+after `import Foundations.Analysis.CalendarVarianceJets`. [Lean source](../Foundations/Analysis/CalendarVarianceJets.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
@@ -2050,126 +2058,6 @@ This result was already indexed in release 1.0.0.
 
 ## Mathematical finance
 
-### Factorial recurrence for marked affine fibre moments
-
-`dfm.finance.affine-fibre-moment-recurrence` · Level A · Certified
-
-**Hypotheses.** The formal transform is the exponential of the affine logarithmic increment times its base Fourier coefficient.
-
-**Conclusion.** All successive factorial coefficients satisfy the binomial recurrence from the marked affine transform.
-
-**Formal proof.** Differentiate the formal exponential and apply Leibniz to the resulting product.
-
-**Scope.** The identification with the transform of a diffusion is a separate analytic step.
-
-Lean declaration `DufetelleMath.MathematicalFinance.factorialJet_affineFibreMomentSeries_succ`
-after `import DufetelleMath.MathematicalFinance.AffineFibreMomentJets`. [Lean source](../DufetelleMath/MathematicalFinance/AffineFibreMomentJets.lean)
-
-### European payoff for a weighted variance clock
-
-`dfm.finance.weighted-variance-curve-payoff` · Level A · Certified
-
-**Hypotheses.** The weight is continuous and uniformly bounded.
-
-**Conclusion.** The log-forward generator applied to the normalized payoff equals the physical variance rate times the weight.
-
-**Formal proof.** Differentiate the exponentially weighted upper tail and its normalized primitive.
-
-**Scope.** The generator identity can be integrated along a model once the corresponding Itô hypotheses hold.
-
-Lean declaration `DufetelleMath.MathematicalFinance.weightedVarianceCurvePayoff_generator`
-after `import DufetelleMath.MathematicalFinance.LogSpotOccupationPotential`. [Lean source](../DufetelleMath/MathematicalFinance/LogSpotOccupationPotential.lean)
-
-### Order-two terminal smile multiplier
-
-`dfm.finance.terminal-smile-frequency-bounds` · Level A · Certified
-
-**Hypotheses.** The constant volatility is nonzero and the activation date is positive and precedes maturity.
-
-**Conclusion.** The full-window bridge multiplier is comparable to the reciprocal of one plus the square of frequency.
-
-**Formal proof.** Compare the time-dependent bridge variance to two constant-rate exponential profiles and integrate their explicit bounds.
-
-**Scope.** Identification of this multiplier with the price derivative and its action on Sobolev spaces are separate obligations.
-
-Lean declaration `DufetelleMath.MathematicalFinance.terminalSmileMultiplier_frequency_bounds`
-after `import DufetelleMath.MathematicalFinance.TerminalSmileMultiplier`. [Lean source](../DufetelleMath/MathematicalFinance/TerminalSmileMultiplier.lean)
-
-### Gaussian splice preserving a translated observation
-
-`dfm.finance.gaussian-window-splice` · Level A · Certified
-
-**Hypotheses.** The reserved variance is positive and the payoff is measurable.
-
-**Conclusion.** The exponential density tilt gives the expectation at the exactly translated observation.
-
-**Formal proof.** Complete the square in the Gaussian density and use its law under a shift.
-
-**Scope.** The law of the free interval and its independence assumptions are modeling inputs.
-
-Lean declaration `DufetelleMath.MathematicalFinance.gaussianWindowSplice_integral_eq`
-after `import DufetelleMath.MathematicalFinance.GaussianWindowSplice`. [Lean source](../DufetelleMath/MathematicalFinance/GaussianWindowSplice.lean)
-
-### Model-risk lower bound from paired market witnesses
-
-`dfm.finance.model-risk-half-gap` · Level A · Certified
-
-**Hypotheses.** Two witnesses share the observed quotes, and their values have an upper and lower bound, respectively.
-
-**Conclusion.** At least one witness incurs absolute error at least half the gap between those bounds under any estimator based on the quotes.
-
-**Formal proof.** Add the two absolute errors and bound their sum below by the value gap.
-
-**Scope.** The theorem applies to any real-valued output, including a specified risk component. It requires the two witness bounds.
-
-Lean declaration `DufetelleMath.MathematicalFinance.modelRisk_market_estimator_lower_bound`
-after `import DufetelleMath.MathematicalFinance.ModelRiskLowerBound`. [Lean source](../DufetelleMath/MathematicalFinance/ModelRiskLowerBound.lean)
-
-### Damped transform of a displaced put
-
-`dfm.finance.displaced-damped-transform` · Level A · Certified
-
-**Hypotheses.** The complex argument has strictly negative real part, and the shifted payoff is supported below its log-strike.
-
-**Conclusion.** The payoff integral equals its scale times the damped exponential at the strike divided by the product of the two explicit linear factors.
-
-**Formal proof.** Split the payoff into two integrable complex exponentials and apply the improper integral formula.
-
-**Scope.** Identification of the corresponding expectation requires the characteristic transform and an inversion theorem.
-
-Lean declaration `DufetelleMath.MathematicalFinance.displacedPut_laplaceTransform`
-after `import DufetelleMath.MathematicalFinance.DisplacedPayoffLaplace`. [Lean source](../DufetelleMath/MathematicalFinance/DisplacedPayoffLaplace.lean)
-
-### Positive rank determinant for a conditional variance market
-
-`dfm.finance.conditional-variance-quote-rank` · Level A · Certified
-
-**Hypotheses.** Each cell occupation and conditional forward are positive and integrable. Total variance dominates a positive multiple of the current occupation and the conditional market has a Fréchet derivative.
-
-**Conclusion.** Its Jacobian has zero entries above the diagonal, strictly positive entries on the diagonal and a strictly positive determinant.
-
-**Formal proof.** Differentiate a conditional Black put along a single cell, use an integrable root-occupation bound and evaluate the triangular determinant.
-
-**Scope.** The result applies to independent variance corrections. Identification with stochastic prices requires the conditional law.
-
-Lean declaration `DufetelleMath.MathematicalFinance.conditionalVarianceQuoteCurve_jacobian_rank`
-after `import DufetelleMath.MathematicalFinance.ConditionalBlackVariance`. [Lean source](../DufetelleMath/MathematicalFinance/ConditionalBlackVariance.lean)
-
-### Extremal coupon prices on a displaced quote rectangle
-
-`dfm.finance.displaced-quote-rectangle` · Level A · Certified
-
-**Hypotheses.** A differentiable calibrated price has negative sensitivity to the first quote and positive sensitivity to the second at every point of the rectangle.
-
-**Conclusion.** Its minimum occurs at the high first and low second quote, and its maximum at the opposite corner.
-
-**Formal proof.** Restrict the derivative to each coordinate segment, apply the mean value theorem and combine the two monotonicity bounds.
-
-**Scope.** The differentiable branch and derivative signs are inputs throughout the complete rectangle.
-
-Lean declaration `DufetelleMath.MathematicalFinance.displaced_coupon_range_of_rectangle`
-after `import DufetelleMath.MathematicalFinance.DisplacedQuoteRectangle`. [Lean source](../DufetelleMath/MathematicalFinance/DisplacedQuoteRectangle.lean)
-
 ### A fibre law with all power moments and no essential bound on the conditional cost
 
 `dfm.finance.fibre-moments-essential-obstruction` · Level A · Certified
@@ -2438,6 +2326,23 @@ after `import DufetelleMath.MathematicalFinance.StrikeDensificationObstruction`.
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Damped transform of a displaced put
+
+`dfm.finance.displaced-damped-transform` · Level A · Certified
+
+**Hypotheses.** The complex argument has strictly negative real part, and the shifted payoff is supported below its log-strike.
+
+**Conclusion.** The payoff integral equals its scale times the damped exponential at the strike divided by the product of the two explicit linear factors.
+
+**Formal proof.** Split the payoff into two integrable complex exponentials and apply the improper integral formula.
+
+**Scope.** Identification of the corresponding expectation requires the characteristic transform and an inversion theorem.
+
+Lean declaration `DufetelleMath.MathematicalFinance.displacedPut_laplaceTransform`
+after `import DufetelleMath.MathematicalFinance.DisplacedPayoffLaplace`. [Lean source](../DufetelleMath/MathematicalFinance/DisplacedPayoffLaplace.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Derivative of a factor-state insertion in the affine transform
 
 `dfm.finance.affine-factor-insertion` · Level A · Certified
@@ -2523,6 +2428,23 @@ after `import DufetelleMath.MathematicalFinance.FixedStrikeSmileRank`. [Lean sou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### European payoff for a weighted variance clock
+
+`dfm.finance.weighted-variance-curve-payoff` · Level A · Certified
+
+**Hypotheses.** The weight is continuous and uniformly bounded.
+
+**Conclusion.** The log-forward generator applied to the normalized payoff equals the physical variance rate times the weight.
+
+**Formal proof.** Differentiate the exponentially weighted upper tail and its normalized primitive.
+
+**Scope.** The generator identity can be integrated along a model once the corresponding Itô hypotheses hold.
+
+Lean declaration `DufetelleMath.MathematicalFinance.weightedVarianceCurvePayoff_generator`
+after `import DufetelleMath.MathematicalFinance.LogSpotOccupationPotential`. [Lean source](../DufetelleMath/MathematicalFinance/LogSpotOccupationPotential.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Exact first and second terminal price remainders on the periodic branch
 
 `dfm.pde.periodic-lsv-terminal-payoff-taylor-bounds` · Level A · Certified
@@ -2574,6 +2496,40 @@ after `import DufetelleMath.MathematicalFinance.ObservedShockCertificate`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Extremal coupon prices on a displaced quote rectangle
+
+`dfm.finance.displaced-quote-rectangle` · Level A · Certified
+
+**Hypotheses.** A differentiable calibrated price has negative sensitivity to the first quote and positive sensitivity to the second at every point of the rectangle.
+
+**Conclusion.** Its minimum occurs at the high first and low second quote, and its maximum at the opposite corner.
+
+**Formal proof.** Restrict the derivative to each coordinate segment, apply the mean value theorem and combine the two monotonicity bounds.
+
+**Scope.** The differentiable branch and derivative signs are inputs throughout the complete rectangle.
+
+Lean declaration `DufetelleMath.MathematicalFinance.displaced_coupon_range_of_rectangle`
+after `import DufetelleMath.MathematicalFinance.DisplacedQuoteRectangle`. [Lean source](../DufetelleMath/MathematicalFinance/DisplacedQuoteRectangle.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Factorial recurrence for marked affine fibre moments
+
+`dfm.finance.affine-fibre-moment-recurrence` · Level A · Certified
+
+**Hypotheses.** The formal transform is the exponential of the affine logarithmic increment times its base Fourier coefficient.
+
+**Conclusion.** All successive factorial coefficients satisfy the binomial recurrence from the marked affine transform.
+
+**Formal proof.** Differentiate the formal exponential and apply Leibniz to the resulting product.
+
+**Scope.** The identification with the transform of a diffusion is a separate analytic step.
+
+Lean declaration `DufetelleMath.MathematicalFinance.factorialJet_affineFibreMomentSeries_succ`
+after `import DufetelleMath.MathematicalFinance.AffineFibreMomentJets`. [Lean source](../DufetelleMath/MathematicalFinance/AffineFibreMomentJets.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Finite compression of two-time martingale laws
 
 `dfm.finance.two-time-martingale-compression` · Level A · Certified
@@ -2620,6 +2576,23 @@ after `import LSV.StrongExistence.FixedMomentLawUniqueness`. [Lean source](../LS
 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_full_rank_puts_on_grid`
 after `import DufetelleMath.MathematicalFinance.SmilePutSelection`. [Lean source](../DufetelleMath/MathematicalFinance/SmilePutSelection.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Gaussian splice preserving a translated observation
+
+`dfm.finance.gaussian-window-splice` · Level A · Certified
+
+**Hypotheses.** The reserved variance is positive and the payoff is measurable.
+
+**Conclusion.** The exponential density tilt gives the expectation at the exactly translated observation.
+
+**Formal proof.** Complete the square in the Gaussian density and use its law under a shift.
+
+**Scope.** The law of the free interval and its independence assumptions are modeling inputs.
+
+Lean declaration `DufetelleMath.MathematicalFinance.gaussianWindowSplice_integral_eq`
+after `import DufetelleMath.MathematicalFinance.GaussianWindowSplice`. [Lean source](../DufetelleMath/MathematicalFinance/GaussianWindowSplice.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
@@ -2759,6 +2732,40 @@ after `import DufetelleMath.MathematicalFinance.DenseRealizedCalendar`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Model-risk lower bound from paired market witnesses
+
+`dfm.finance.model-risk-half-gap` · Level A · Certified
+
+**Hypotheses.** Two witnesses share the observed quotes, and their values have an upper and lower bound, respectively.
+
+**Conclusion.** At least one witness incurs absolute error at least half the gap between those bounds under any estimator based on the quotes.
+
+**Formal proof.** Add the two absolute errors and bound their sum below by the value gap.
+
+**Scope.** The theorem applies to any real-valued output, including a specified risk component. It requires the two witness bounds.
+
+Lean declaration `DufetelleMath.MathematicalFinance.modelRisk_market_estimator_lower_bound`
+after `import DufetelleMath.MathematicalFinance.ModelRiskLowerBound`. [Lean source](../DufetelleMath/MathematicalFinance/ModelRiskLowerBound.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Order-two terminal smile multiplier
+
+`dfm.finance.terminal-smile-frequency-bounds` · Level A · Certified
+
+**Hypotheses.** The constant volatility is nonzero and the activation date is positive and precedes maturity.
+
+**Conclusion.** The full-window bridge multiplier is comparable to the reciprocal of one plus the square of frequency.
+
+**Formal proof.** Compare the time-dependent bridge variance to two constant-rate exponential profiles and integrate their explicit bounds.
+
+**Scope.** Identification of this multiplier with the price derivative and its action on Sobolev spaces are separate obligations.
+
+Lean declaration `DufetelleMath.MathematicalFinance.terminalSmileMultiplier_frequency_bounds`
+after `import DufetelleMath.MathematicalFinance.TerminalSmileMultiplier`. [Lean source](../DufetelleMath/MathematicalFinance/TerminalSmileMultiplier.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Pathwise uniqueness for planar equations with a fixed conditional moment
 
 `dfm.calibration.fixed-moment-pathwise-uniqueness` · Level A · Certified
@@ -2892,6 +2899,23 @@ after `import DufetelleMath.MathematicalFinance.LogSpotOccupationPotential`. [Le
 
 Lean declaration `DufetelleMath.MathematicalFinance.existsUnique_forwardBlackScholesTotalDeviation`
 after `import DufetelleMath.MathematicalFinance.BlackScholesVega`. [Lean source](../DufetelleMath/MathematicalFinance/BlackScholesVega.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Positive rank determinant for a conditional variance market
+
+`dfm.finance.conditional-variance-quote-rank` · Level A · Certified
+
+**Hypotheses.** Each cell occupation and conditional forward are positive and integrable. Total variance dominates a positive multiple of the current occupation and the conditional market has a Fréchet derivative.
+
+**Conclusion.** Its Jacobian has zero entries above the diagonal, strictly positive entries on the diagonal and a strictly positive determinant.
+
+**Formal proof.** Differentiate a conditional Black put along a single cell, use an integrable root-occupation bound and evaluate the triangular determinant.
+
+**Scope.** The result applies to independent variance corrections. Identification with stochastic prices requires the conditional law.
+
+Lean declaration `DufetelleMath.MathematicalFinance.conditionalVarianceQuoteCurve_jacobian_rank`
+after `import DufetelleMath.MathematicalFinance.ConditionalBlackVariance`. [Lean source](../DufetelleMath/MathematicalFinance/ConditionalBlackVariance.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
