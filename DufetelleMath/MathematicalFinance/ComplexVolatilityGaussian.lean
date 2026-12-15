@@ -156,13 +156,12 @@ theorem heston_price_bidisk_moment_budget :
     3*ℓ*ρ^2 < 1/8 ∧ 3*ℓ*(1+R)^2 < 2-(1/5:ℝ)^2/2 := by
   norm_num
 
-/-- The Hölder estimate built from the manuscript's dyadic score
-constant and the integrated factor moment is strictly below sixteen. -/
-theorem heston_price_bidisk_envelope_lt :
-    let R : ℝ := 4/25
-    let C := (3:ℝ)^(1/4:ℝ)*(1+Real.sqrt 2)/(1-(Real.sqrt 2)⁻¹)
-    (11/10:ℝ)*((1+R)^2/(1-2*R))*C^(2/3:ℝ)*Real.exp ((1/25+2*(1/25:ℝ))/3) < 16 := by
-  intro R C
+/-- Dyadic score moment budget for the Gaussian concentration estimate
+of the published Heston examples. -/
+noncomputable def hestonDyadicScoreBound : ℝ :=
+  (3:ℝ)^(1/4:ℝ)*(1+Real.sqrt 2)/(1-(Real.sqrt 2)⁻¹)
+
+theorem hestonDyadicScoreBound_bounds : 0 ≤ hestonDyadicScoreBound ∧ hestonDyadicScoreBound ≤ 12 := by
   have hS := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)
   have hlo : (7/5:ℝ) ≤ Real.sqrt 2 := by
     nlinarith only [hS,Real.sqrt_nonneg (2:ℝ),sq_nonneg (Real.sqrt 2-7/5)]
@@ -177,13 +176,26 @@ theorem heston_price_bidisk_envelope_lt :
     rw [← Real.rpow_natCast,← Real.rpow_mul (by norm_num)]
     norm_num
   have hD : 0 < 1-(Real.sqrt 2)⁻¹ := by linarith only [hi]
-  have hC : 0 ≤ C := by dsimp only [C]; positivity
-  have hC' : C ≤ 12 := by
+  have hC : 0 ≤ hestonDyadicScoreBound := by unfold hestonDyadicScoreBound; positivity
+  have hC' : hestonDyadicScoreBound ≤ 12 := by
     change (3:ℝ)^(1/4:ℝ)*(1+Real.sqrt 2)/(1-(Real.sqrt 2)⁻¹) ≤ 12
     rw [div_le_iff₀ hD]
     have hm := mul_le_mul hQuarter (add_le_add_right hhi 1)
       (by positivity : 0 ≤ 1+Real.sqrt 2) (by norm_num : (0:ℝ) ≤ 4/3)
     linarith only [hm,hi]
+  exact ⟨hC,hC'⟩
+
+/-- The Hölder estimate built from the manuscript's dyadic score
+constant and the integrated factor moment is strictly below sixteen. -/
+theorem heston_price_bidisk_envelope_lt :
+    let R : ℝ := 4/25
+    let C := (3:ℝ)^(1/4:ℝ)*(1+Real.sqrt 2)/(1-(Real.sqrt 2)⁻¹)
+    (11/10:ℝ)*((1+R)^2/(1-2*R))*C^(2/3:ℝ)*Real.exp ((1/25+2*(1/25:ℝ))/3) < 16 := by
+  intro R C
+  have hC := hestonDyadicScoreBound_bounds.1
+  have hC' := hestonDyadicScoreBound_bounds.2
+  change 0 ≤ C at hC
+  change C ≤ 12 at hC'
   have hCpow : C^(2/3:ℝ) ≤ 21/4 := by
     refine (Real.rpow_le_rpow hC hC' (by norm_num)).trans ?_
     have h₀ : (0:ℝ) ≤ (12:ℝ)^(2/3:ℝ) := by positivity
@@ -196,6 +208,32 @@ theorem heston_price_bidisk_envelope_lt :
   have hProd := mul_le_mul hCpow hExp (Real.exp_nonneg _) (by norm_num : (0:ℝ) ≤ 21/4)
   change (11/10:ℝ)*((1+4/25)^2/(1-2*(4/25)))*C^(2/3:ℝ)*
     Real.exp ((1/25+2*(1/25:ℝ))/3) < 16
+  linarith only [hProd]
+
+/-- Two Hölder factors suffice for a payoff on one increment, even
+when the volatility multiplier has many calendar cells. -/
+theorem heston_single_increment_envelope_lt :
+    let R : ℝ := 4/25
+    (1+R)/Real.sqrt (1-2*R)*Real.sqrt hestonDyadicScoreBound*
+      Real.exp ((1/25+2*(1/25:ℝ))/2) < 8 := by
+  intro R
+  have hB : (1+R)/Real.sqrt (1-2*R) ≤ 3/2 := by
+    change (1+4/25)/Real.sqrt (1-2*(4/25:ℝ)) ≤ 3/2
+    have hS : 0 < Real.sqrt (1-2*(4/25:ℝ)) := Real.sqrt_pos.mpr (by norm_num)
+    have hSq := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 1-2*(4/25))
+    rw [div_le_iff₀ hS]
+    apply nonneg_le_nonneg_of_sq_le_sq (by positivity)
+    nlinarith only [hSq]
+  have hC : Real.sqrt hestonDyadicScoreBound ≤ 7/2 := by
+    refine (Real.sqrt_le_sqrt hestonDyadicScoreBound_bounds.2).trans ?_
+    have hSq := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 12)
+    apply nonneg_le_nonneg_of_sq_le_sq (by norm_num)
+    nlinarith only [hSq]
+  have hE : Real.exp ((1/25+2*(1/25:ℝ))/2) ≤ 50/47 := by
+    convert Real.exp_bound_div_one_sub_of_interval
+      (x := (3/50:ℝ)) (by norm_num) (by norm_num) using 1 <;> norm_num
+  have hProd := mul_le_mul (mul_le_mul hB hC (Real.sqrt_nonneg _) (by norm_num : (0:ℝ) ≤ 3/2))
+    hE (Real.exp_nonneg _) (by norm_num : (0:ℝ) ≤ 3/2*(7/2))
   linarith only [hProd]
 
 end DufetelleMath.MathematicalFinance

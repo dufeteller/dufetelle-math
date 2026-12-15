@@ -277,6 +277,23 @@ after `import Foundations.Analysis.BoundedVolterraOperator`. [Lean source](../Fo
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Fourth-order bias for a Richardson centered difference
+
+`dfm.analysis.richardson-centered-analytic-bias` · Level A · Certified
+
+**Hypotheses.** A complex function is represented by a convergent power series with the supplied Cauchy coefficient budget. Both centered steps lie inside the series disk.
+
+**Conclusion.** The Richardson combination cancels the leading bias and satisfies the explicit fourth-order geometric tail bound.
+
+**Formal proof.** Pair even and odd series indices, separate the linear and cubic terms, and sum the remaining geometric envelopes.
+
+**Scope.** The result concerns the analytic bias. Point-evaluation and arithmetic errors are additional numerical budgets.
+
+Lean declaration `DufetelleMath.Analysis.norm_richardson_centered_powerSeries_le`
+after `import Foundations.Analysis.RichardsonPowerSeries`. [Lean source](../Foundations/Analysis/RichardsonPowerSeries.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Geometric Fourier tail in two independent increment frequencies
 
 `dfm.analysis.two-fixing-increment-fourier-tail` · Level A · Certified
@@ -2728,6 +2745,23 @@ after `import DufetelleMath.MathematicalFinance.MixedStrikeDensity`. [Lean sourc
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Short-maturity CIR damping at high Fourier frequencies
+
+`dfm.finance.cir-short-maturity-fourier-damping` · Level A · Certified
+
+**Hypotheses.** The independent noise variance is positive, and the scaled frequency dominates mean reversion and the inverse half-life threshold.
+
+**Conclusion.** The CIR Riccati coefficient of the integrated variance is at least the published linear function of absolute Fourier frequency.
+
+**Formal proof.** Bound the numerator at one half-life and compare the denominator with twice the characteristic rate.
+
+**Scope.** The result bounds the coefficient in the affine transform. Application to a random law uses that transform representation.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirIntegratedRiccati_fourier_lower`
+after `import DufetelleMath.MathematicalFinance.CIRHighFrequencyBound`. [Lean source](../DufetelleMath/MathematicalFinance/CIRHighFrequencyBound.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Short-time analytic periodic recalibration from a smooth initial density
 
 `dfm.pde.periodic-lsv-analytic-initial-primitive-branch` · Level A · Certified
@@ -2844,6 +2878,23 @@ after `import DufetelleMath.MathematicalFinance.TerminalStrikeAdjoint`. [Lean so
 
 Lean declaration `DufetelleMath.MathematicalFinance.periodicPhysicalNonlinearSource_initialRestriction`
 after `import DufetelleMath.MathematicalFinance.PeriodicTimeAlgebraInitialRestriction`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicTimeAlgebraInitialRestriction.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Transfer of curve risk to successive premium increments
+
+`dfm.finance.cumulative-premium-increment-adjoint` · Level A · Certified
+
+**Hypotheses.** The cumulative quote Jacobian is obtained by the prefix sums of the increment Jacobian, and a cumulative adjoint solves the gradient equation.
+
+**Conclusion.** The suffix sums of the cumulative weights solve the corresponding adjoint system for the premium increments.
+
+**Formal proof.** Reverse the order of the finite sums in the cumulative pairing.
+
+**Scope.** The formula concerns absolute increments. Relative risks then multiply by the reference cell premium.
+
+Lean declaration `DufetelleMath.MathematicalFinance.incrementPremiumRisk_solves`
+after `import DufetelleMath.MathematicalFinance.CumulativePriceAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/CumulativePriceAdjoint.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
