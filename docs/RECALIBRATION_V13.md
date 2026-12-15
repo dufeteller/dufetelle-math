@@ -131,6 +131,22 @@ python3 scripts/replay_v13_three_puts.py OptionQuotes_Sample.zip --report trois-
 python3 scripts/replay_v13_three_puts.py OptionQuotes_Sample.zip --check-second-contour --report deux-droites.json
 ```
 
+Le §49.1 donne les paramètres synthétiques nécessaires pour rejouer
+les jets du carré du levier. Le rejeu Arb contrôle les branches affines,
+borne la queue de Fourier et calcule les moments de fibre de degrés
+zéro à trois. Au centre, les trois jets retrouvent les arrondis
+`1,5620843`, `1,0477227` et `63,4177601`. À `x = 0,10`, le jet d’ordre deux
+est encadré autour de `−530,649794615466494`. Les 25 centres et 22 566
+sous-intervalles du rejeu couvrent toute la bande `[-0,12, 0,12]` et
+vérifient les cinq bornes publiées pour `q₀`, `q₁`, `v₀`, `v₁` et `v₂`.
+L’enveloppe globale de densité est inférieure à `4,004`. Le découpage
+et la quadrature d’origine restent à comparer à leurs traces.
+[Script](../scripts/replay_v13_surface_jets.py)
+
+```sh
+python3 scripts/replay_v13_surface_jets.py --strike-band --report jets.json
+```
+
 ## Résultats compilés
 
 | Source V13 | Déclaration ou module | Garantie |
@@ -242,6 +258,7 @@ python3 scripts/replay_v13_three_puts.py OptionQuotes_Sample.zip --check-second-
 | Proposition 48.5, primitive de la perturbation plate | [Asymptotique calendaire](../DufetelleMath/MathematicalFinance/FlatCalendarAsymptotic.lean) | Pour la perturbation nulle avant activation et égale à `exp(−1/h²)` ensuite, l’Hôpital donne le rapport limite un entre son intégrale et `h³ exp(−1/h²)/2`. Reste la séparation des prix des deux lois dans la dynamique physique. |
 | Théorème 48.6, supports séparés | [Factorisation des flux](../DufetelleMath/MathematicalFinance/BasketFluxFactorization.lean) | Lorsque le profil d’un panier vaut un sur son support et que les autres profils y sont nuls, le flux se factorise exactement par le carré du multiplicateur correspondant. Les contraintes de boîte sur les contrôles et sur le quotient cible sont préservées. La réalisation des courbes, le contact sur tous les strikes et les hypothèses de la loi restent à résoudre. |
 | §49.1, moments de fibre affine | [Séries des moments marqués](../DufetelleMath/MathematicalFinance/AffineFibreMomentJets.lean) | Le logarithme formel a les deux termes factoriels d’immigration et de variance initiale publiés. La dérivation de l’exponentielle et la règle binomiale donnent la récurrence de tous les moments marqués. Restent l’identification à la transformée stochastique, les queues de Fourier et les séries spatiales de l’expérience. |
+| §48.7, inégalité (48.9) | [Interpolation de strikes](../DufetelleMath/MathematicalFinance/BasketStrikeInterpolation.lean) | La moyenne pondérée sélectionne un point dans chaque support. Deux points de chaque côté suffisent pour borner l’erreur entre les paniers. La corde donne le terme supérieur `B Δ²/8`. Le prolongement de la sécante du côté le plus proche donne le budget absolu `E(1 + Δ/dmin) + 3 B Δ²/8` sous la borne de courbure de la cible. |
 | Théorème 50.1, payoff et horloge globale | [Potentiel de log-spot](../DufetelleMath/MathematicalFinance/LogSpotOccupationPotential.lean) · [Bornes d’horloge](../DufetelleMath/MathematicalFinance/WeightedVarianceClock.lean) · [Courbe calibrée](../DufetelleMath/MathematicalFinance/CausalVarianceCurve.lean) | Le payoff européen a une croissance au plus linéaire et le générateur vaut la vitesse pondérée. Si l’application des moments est continue en temps, uniformément minorée et vérifie le budget causal, la carte racine admet une unique calibration positive sur l’horizon entier. La contraction conjugue le point fixe par la pondération exponentielle et le résidu donne une borne d’erreur. L’horloge réservée donne les deux bornes de (50.2) sous les budgets déterministes de l’intégrale. Restent le raccord à la loi, le contrôle de la variation stochastique, le caractère `C¹,¹` et l’adjoint. |
 | Théorème 50.1, coordonnée et dissipation | [Lamperti global](../DufetelleMath/MathematicalFinance/VarianceClockLamperti.lean) · [Réponse dissipative](../Foundations/Analysis/DampedVolterraResponse.lean) | La coordonnée du levier strictement positif et borné est un isomorphisme croissant de la droite. Son inverse est lipschitzien avec la constante `sup h`. Le générateur transformé donne la dérive prescrite, et `h′ + h′′ ≥ 0` rend le coefficient dissipatif croissant. Pour une trajectoire d’entrée continue et un coefficient dissipatif continu, la formule de variation des constantes donne directement `sup |D| ≤ 2 sup |J|`. |
 | Théorème 51.1 et §52.1, deux courbes trigonométriques | [Rang et coupon](../DufetelleMath/MathematicalFinance/TwoCurveFourierMarket.lean) | La carte réelle-linéaire de deux primes admet l’inverse explicite lorsque la moyenne du facteur dépasse le module de l’harmonique doublée. Lean vérifie son minorant en norme, les trois termes harmoniques du coupon et sa constante de Lipschitz. La borne d’énergie, la loi et la calibration sur la courbe entière restent à assembler. |
