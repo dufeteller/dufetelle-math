@@ -277,6 +277,7 @@ import DufetelleMath.MathematicalFinance.CertifiedSkeletonBounds
 import DufetelleMath.MathematicalFinance.CausalVarianceCurve
 import DufetelleMath.MathematicalFinance.VarianceClockLamperti
 import DufetelleMath.MathematicalFinance.LampertiIntegralFlow
+import DufetelleMath.MathematicalFinance.LampertiFlowVariation
 import DufetelleMath.MathematicalFinance.TimeDependentLamperti
 
 /-! Calibration, local stochastic volatility and strong realization. -/

@@ -1,5 +1,6 @@
 import DufetelleMath.MathematicalFinance.VarianceClockLamperti
 import DufetelleMath.MathematicalFinance.LampertiIntegralFlow
+import Mathlib.Analysis.Calculus.Deriv.Inverse
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
@@ -244,5 +245,44 @@ theorem existsUnique_timeLampertiFlow {ℓ ℓt ℓx ℓxx : ℝ → ℝ → ℝ
       _ = _ := by ring
   exact ⟨F, hF, hX, fun input =>
     existsUnique_continuous_lampertiIntegralFlow hT (by positivity) input drift hCont hDrift⟩
+
+/-- The inverse coordinate has derivative equal to the leverage,
+evaluated at the physical position. -/
+theorem hasDerivAt_timeLampertiCoordinate_inverse {ℓ : ℝ → ℝ → ℝ}
+    (hℓ : Continuous (Function.uncurry ℓ)) (hPos : ∀ t z, 0 < ℓ t z)
+    {t : ℝ} (F : ℝ ≃o ℝ) (hF : (F : ℝ → ℝ) = timeLampertiCoordinate ℓ t) (z : ℝ) :
+    HasDerivAt F.symm (ℓ t (F.symm z)) z := by
+  have hSlice : Continuous (ℓ t) := hℓ.comp (continuous_const.prodMk continuous_id)
+  have hDF : HasDerivAt (F : ℝ → ℝ) (ℓ t (F.symm z))⁻¹ (F.symm z) := by
+    rw [hF, timeLampertiCoordinate_eq_window ℓ hPos t]
+    exact hasDerivAt_varianceClockLamperti hSlice (hPos t) (F.symm z)
+  simpa only [inv_inv] using hDF.of_local_left_inverse F.symm.continuous.continuousAt
+    (inv_ne_zero (hPos _ _).ne') (Eventually.of_forall F.apply_symm_apply)
+
+/-- The spatial derivative of the additive drift is the physical
+derivative times the first derivative of the inverse coordinate. -/
+theorem hasDerivAt_timeLampertiDrift {ℓ ℓt ℓx ℓxx : ℝ → ℝ → ℝ} {Y : ℝ → ℝ}
+    (hℓ : Continuous (Function.uncurry ℓ)) (hℓt : Continuous (Function.uncurry ℓt))
+    (hPos : ∀ t z, 0 < ℓ t z)
+    (hDx : ∀ t x, HasDerivAt (ℓ t) (ℓx t x) x)
+    (hDxx : ∀ t x, HasDerivAt (ℓx t) (ℓxx t x) x)
+    (F : ℝ → (ℝ ≃o ℝ)) (hF : ∀ t, (F t : ℝ → ℝ) = timeLampertiCoordinate ℓ t)
+    (t z : ℝ) :
+    let x := (F t).symm z
+    HasDerivAt (timeLampertiDrift ℓ ℓt ℓx Y (fun r u => (F r).symm u) t)
+      (ℓ t x * (-(ℓt t x) / (ℓ t x)^2 - Y t * (ℓx t x + ℓxx t x) / 2)) z := by
+  intro x
+  have hX := hasDerivAt_timeLampertiCoordinate_inverse hℓ hPos (F t) (hF t) z
+  let g := fun u => -(ℓt t u) / (ℓ t u)^2
+  have hG : Continuous g := (hℓt.neg.div (hℓ.pow 2)
+    (fun p => pow_ne_zero _ (hPos p.1 p.2).ne')).comp (continuous_const.prodMk continuous_id)
+  have hV : HasDerivAt (timeLampertiVelocity ℓ ℓt t) (g x) x :=
+    intervalIntegral.integral_hasDerivAt_right (hG.intervalIntegrable _ _)
+      hG.aestronglyMeasurable.stronglyMeasurableAtFilter hG.continuousAt
+  have hProfile := (((hDx t x).add (hDxx t x)).const_mul (Y t)).div_const 2
+  have h := (hV.sub hProfile).comp z hX
+  convert h using 1
+  · rfl
+  · exact mul_comm _ _
 
 end DufetelleMath.MathematicalFinance

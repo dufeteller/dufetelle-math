@@ -132,6 +132,35 @@ theorem existsUnique_continuous_lampertiIntegralFlow {T L : ℝ} (hT : 0 ≤ T) 
   have he := congrArg (varianceCurveExpScale ((L*Real.sqrt T)^2+1)) hEq
   simpa only [varianceCurveExpScale_cancel] using he
 
+/-- Integrating the spatial derivative between two continuous paths
+gives the exact divided difference, including at coincident points. -/
+theorem exists_lampertiPath_dividedDifference {b bx : ℝ → ℝ → ℝ} {X Z : ℝ → ℝ}
+    (hBx : Continuous (Function.uncurry bx)) (hD : ∀ r x, HasDerivAt (b r) (bx r x) x)
+    (hX : Continuous X) (hZ : Continuous Z) :
+    ∃ A : ℝ → ℝ, Continuous A ∧
+      (∀ r, A r = ∫ θ in (0 : ℝ)..1, bx r (Z r + θ * (X r - Z r))) ∧
+      ∀ r, b r (X r) - b r (Z r) = A r * (X r - Z r) := by
+  let f := fun r θ => bx r (Z r + θ * (X r - Z r))
+  let A := fun r => ∫ θ in (0 : ℝ)..1, f r θ
+  have hF : Continuous (Function.uncurry f) :=
+    hBx.comp (continuous_fst.prodMk ((hZ.comp continuous_fst).add
+      (continuous_snd.mul ((hX.sub hZ).comp continuous_fst))))
+  have hA : Continuous A :=
+    intervalIntegral.continuous_parametric_intervalIntegral_of_continuous' hF 0 1
+  have hFactor (r : ℝ) : b r (X r) - b r (Z r) = A r * (X r - Z r) := by
+    have hDerivative (θ : ℝ) : HasDerivAt (fun q => b r (Z r + q * (X r - Z r)))
+        (f r θ * (X r - Z r)) θ := by
+      have hId : HasDerivAt (fun z : ℝ => z) 1 θ := hasDerivAt_id _
+      have hAff := (hId.mul_const (X r - Z r)).const_add (Z r)
+      convert (hD r (Z r + θ * (X r - Z r))).comp θ hAff using 1 <;>
+        first | rfl | simp [f]
+    have hCf : Continuous (fun θ => f r θ * (X r - Z r)) :=
+      (hF.comp (continuous_const.prodMk continuous_id)).mul continuous_const
+    have hFTC := intervalIntegral.integral_eq_sub_of_hasDerivAt (fun θ _ => hDerivative θ)
+      (hCf.intervalIntegrable 0 1)
+    rwa [intervalIntegral.integral_mul_const, one_mul, zero_mul, add_zero, add_sub_cancel, eq_comm] at hFTC
+  exact ⟨A, hA, fun _ => rfl, hFactor⟩
+
 /-- The divided difference along two continuous paths is a continuous
 nonnegative coefficient when the drift profile is monotone. -/
 theorem exists_lampertiPath_damping {a a' X Z c : ℝ → ℝ}
@@ -140,29 +169,14 @@ theorem exists_lampertiPath_damping {a a' X Z c : ℝ → ℝ}
     (hNonneg : ∀ z, 0 ≤ a' z) (hc₀ : ∀ s, 0 ≤ c s) :
     ∃ A : ℝ → ℝ, Continuous A ∧ (∀ s, 0 ≤ A s) ∧
       ∀ s, c s*(a (X s)-a (Z s)) = A s*(X s-Z s) := by
-  let f := fun s θ => a' (Z s+θ*(X s-Z s))
-  have hC : Continuous (Function.uncurry f) := by
-    apply hCa'.comp
-    exact (hZ.comp continuous_fst).add
-      (continuous_snd.mul ((hX.sub hZ).comp continuous_fst))
-  let A := fun s => c s*(∫ θ in (0:ℝ)..1, f s θ)
-  have hIntC : Continuous (fun s => ∫ θ in (0:ℝ)..1, f s θ) :=
-    intervalIntegral.continuous_parametric_intervalIntegral_of_continuous' hC 0 1
-  refine ⟨A,hc.mul hIntC,fun s => mul_nonneg (hc₀ s) ?_,fun s => ?_⟩
-  · exact intervalIntegral.integral_nonneg_of_forall zero_le_one fun θ => hNonneg _
-  · have hD (θ : ℝ) : HasDerivAt (fun v => a (Z s+v*(X s-Z s)))
-        (f s θ*(X s-Z s)) θ := by
-      have hId : HasDerivAt (fun z : ℝ => z) 1 θ := hasDerivAt_id _
-      have hAff := (hId.mul_const (X s-Z s)).const_add (Z s)
-      convert (hDa (Z s+θ*(X s-Z s))).comp θ hAff using 1 <;>
-        first | rfl | simp [f]
-    have hCf : Continuous (fun θ => f s θ*(X s-Z s)) :=
-      (hC.comp (continuous_const.prodMk continuous_id)).mul continuous_const
-    have hFTC := intervalIntegral.integral_eq_sub_of_hasDerivAt (fun θ _ => hD θ)
-      (hCf.intervalIntegrable 0 1)
-    rw [intervalIntegral.integral_mul_const,one_mul,zero_mul,add_zero,add_sub_cancel] at hFTC
-    rw [← hFTC]
-    exact (mul_assoc ..).symm
+  have hDerivative : Continuous (Function.uncurry (fun (_ : ℝ) z => a' z)) :=
+    hCa'.comp continuous_snd
+  obtain ⟨A, hA, hForm, hFactor⟩ := exists_lampertiPath_dividedDifference hDerivative
+    (fun (_ : ℝ) z => hDa z) hX hZ
+  refine ⟨fun s => c s * A s, hc.mul hA, fun s => mul_nonneg (hc₀ s) ?_, fun s => ?_⟩
+  · rw [hForm]
+    exact intervalIntegral.integral_nonneg_of_forall zero_le_one (fun θ => hNonneg _)
+  · rw [hFactor, mul_assoc]
 
 /-- With different nonnegative time weights, the coefficient of one
 path damps their difference. The time weight error goes into the
