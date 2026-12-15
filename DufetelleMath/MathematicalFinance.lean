@@ -268,5 +268,7 @@ import DufetelleMath.MathematicalFinance.WeightedVarianceClock
 import DufetelleMath.MathematicalFinance.TwoCurveFourierMarket
 import DufetelleMath.MathematicalFinance.BasketFluxFactorization
 import DufetelleMath.MathematicalFinance.CertifiedSkeletonBounds
+import DufetelleMath.MathematicalFinance.CausalVarianceCurve
+import DufetelleMath.MathematicalFinance.VarianceClockLamperti
 
 /-! Calibration, local stochastic volatility and strong realization. -/
