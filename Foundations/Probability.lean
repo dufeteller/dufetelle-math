@@ -22,6 +22,7 @@ import Foundations.Probability.FactorialMomentExponential
 import Foundations.Probability.FourierPeriodizationBudget
 import Foundations.Probability.InverseOccupationInterpolation
 import Foundations.Probability.ReservedNoiseKinkBound
+import Foundations.Probability.PoissonMixtureTail
 
 /-!
 # Probability

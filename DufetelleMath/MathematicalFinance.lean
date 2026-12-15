@@ -266,5 +266,7 @@ import DufetelleMath.MathematicalFinance.FlatCalendarAsymptotic
 import DufetelleMath.MathematicalFinance.AffineFibreMomentJets
 import DufetelleMath.MathematicalFinance.WeightedVarianceClock
 import DufetelleMath.MathematicalFinance.TwoCurveFourierMarket
+import DufetelleMath.MathematicalFinance.BasketFluxFactorization
+import DufetelleMath.MathematicalFinance.CertifiedSkeletonBounds
 
 /-! Calibration, local stochastic volatility and strong realization. -/
