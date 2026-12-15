@@ -28,13 +28,13 @@ def exact(value):
     return arb(q.numerator)/q.denominator
 
 
-def affine_log_and_load(z, analytic):
+def affine_log_and_load(z, analytic, duration=horizon):
     q = rho*xi*z-kappa
     delta = (q*q-xi*xi*z*(z-1)).sqrt(analytic=analytic)
-    decay = (-horizon*delta).exp()
+    decay = (-duration*delta).exp()
     divided = (1-decay)/delta
     denominator = 1+decay-q*divided
-    a = -nu*((q+delta)*horizon/2+(denominator/2).log(analytic=analytic))
+    a = -nu*((q+delta)*duration/2+(denominator/2).log(analytic=analytic))
     b = z*(z-1)*divided/denominator
     return a+Y0*b, decay, divided, denominator
 
@@ -196,14 +196,13 @@ def derivative_majorant(j, degree, panels):
     return (total+tail(j, degree)).upper()
 
 
-def enclose_fibre_cell(coeffs, delta, majorant):
+def enclose_fibre_cell(coeffs, delta, majorant, order=SPATIAL_ORDER):
     def derivative_taylor(k):
         center = sum(coeffs[j]*comb(j, k)*delta**(j-k) for j in range(k, TAYLOR_ORDER+1))
         missing_power = TAYLOR_ORDER+1-k
         error = majorant*abs(delta).upper()**missing_power/(factorial(missing_power)*factorial(k))
         return center+arb(0, error.upper())
-    return arb_series([derivative_taylor(k) for k in range(SPATIAL_ORDER+1)],
-                      prec=SPATIAL_ORDER+1)
+    return arb_series([derivative_taylor(k) for k in range(order+1)], prec=order+1)
 
 
 def band_piece(index_and_majorants):
