@@ -2409,6 +2409,23 @@ after `import DufetelleMath.MathematicalFinance.BlackScholesVega`. [Lean source]
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Prescribed note risk across local calibration sections
+
+`dfm.finance.unspanned-note-risk-from-augmented-inverse` · Level A · Certified
+
+**Hypotheses.** The augmented market, including the note price, has a right inverse on an open neighborhood of the reference quote vector and note price.
+
+**Conclusion.** Each continuous linear functional on market quotes is the exact local note-price derivative of a section through the same reference model. With quotes fixed, the augmented inverse also gives two calibrated models with distinct note prices.
+
+**Formal proof.** Prescribe the note coordinate by an affine function of the quotes and compose with the augmented inverse. Use the openness of the range for a pure change in the note coordinate.
+
+**Scope.** An augmented right inverse for the actual stochastic market is an input. Companion theorems quantify the Schur elimination error given its block bounds.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_calibration_section_with_prescribed_note_risk`
+after `import DufetelleMath.MathematicalFinance.AutocallUnspannedRisk`. [Lean source](../DufetelleMath/MathematicalFinance/AutocallUnspannedRisk.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Price-only payoffs have zero sensitivity at fixed price marginal
 
 `dfm.numerics.scalar-payoff-fixed-marginal` · Level A · Certified
@@ -2642,6 +2659,23 @@ Lean declaration `DufetelleMath.MathematicalFinance.calibrated_strong_log_realiz
 after `import LSV.StrongExistence.CalibratedLogRealization`. [Lean source](../LSV/StrongExistence/CalibratedLogRealization.lean)
 
 [Related Lean applications](../AI/Domains/MathematicalFinance.md)
+
+### Terminal strike adjoint separates a digital from finite put quotes
+
+`dfm.finance.terminal-adjoint-separates-digital-from-puts` · Level A · Certified
+
+**Hypotheses.** The log-strike of the digital differs from the ATM center. The two density profiles have two continuous derivatives, and the marked density at the digital strike is positive.
+
+**Conclusion.** A compact smooth direction vanishes at all quoted strikes and at the ATM center. The terminal adjoint on all specified puts is zero while its digital value is the negative of the marked density at the digital strike.
+
+**Formal proof.** Integrate by parts for the digital and for each put. The digital uses the slope and value of the density-weighted direction, while the put uses its value only. A compact bump multiplied by distance from the digital strike realizes the required unit slope.
+
+**Scope.** The calculation concerns the terminal-window limit. Identification with the actual derivative of a stochastic payoff at finite window width requires the uniform marked remainder estimate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_terminal_direction_separates_digital_from_puts`
+after `import DufetelleMath.MathematicalFinance.TerminalStrikeAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/TerminalStrikeAdjoint.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
 
 ### Time locality of the exact periodic recalibration source
 

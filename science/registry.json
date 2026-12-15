@@ -4643,6 +4643,53 @@
       "guide": "docs/RECALIBRATION_V13.md"
     },
     {
+      "id": "dfm.finance.terminal-adjoint-separates-digital-from-puts",
+      "title": "Terminal strike adjoint separates a digital from finite put quotes",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.exists_terminal_direction_separates_digital_from_puts",
+      "import_module": "DufetelleMath.MathematicalFinance.TerminalStrikeAdjoint",
+      "keywords": [
+        "terminal strike",
+        "digital coupon",
+        "put quotes",
+        "distributional adjoint"
+      ],
+      "status": "certified",
+      "hypotheses": "The log-strike of the digital differs from the ATM center. The two density profiles have two continuous derivatives, and the marked density at the digital strike is positive.",
+      "conclusion": "A compact smooth direction vanishes at all quoted strikes and at the ATM center. The terminal adjoint on all specified puts is zero while its digital value is the negative of the marked density at the digital strike.",
+      "proof": "Integrate by parts for the digital and for each put. The digital uses the slope and value of the density-weighted direction, while the put uses its value only. A compact bump multiplied by distance from the digital strike realizes the required unit slope.",
+      "limits": "The calculation concerns the terminal-window limit. Identification with the actual derivative of a stochastic payoff at finite window width requires the uniform marked remainder estimate.",
+      "related": [
+        "dfm.finance.mixed-market-shifted-density"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.unspanned-note-risk-from-augmented-inverse",
+      "title": "Prescribed note risk across local calibration sections",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.exists_calibration_section_with_prescribed_note_risk",
+      "import_module": "DufetelleMath.MathematicalFinance.AutocallUnspannedRisk",
+      "keywords": [
+        "autocall",
+        "calibration section",
+        "quote sensitivity",
+        "price nonidentification"
+      ],
+      "status": "certified",
+      "hypotheses": "The augmented market, including the note price, has a right inverse on an open neighborhood of the reference quote vector and note price.",
+      "conclusion": "Each continuous linear functional on market quotes is the exact local note-price derivative of a section through the same reference model. With quotes fixed, the augmented inverse also gives two calibrated models with distinct note prices.",
+      "proof": "Prescribe the note coordinate by an affine function of the quotes and compose with the augmented inverse. Use the openness of the range for a pure change in the note coordinate.",
+      "limits": "An augmented right inverse for the actual stochastic market is an input. Companion theorems quantify the Schur elimination error given its block bounds.",
+      "related": [
+        "dfm.analysis.mixed-market-schur-inverse",
+        "dfm.finance.terminal-adjoint-separates-digital-from-puts"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.volterra-payoff-l2-adjoint",
       "title": "Backward L\u00b2 adjoint for a calibrated payoff with an L\u00b2-bounded leverage derivative",
       "domain": "finance",
