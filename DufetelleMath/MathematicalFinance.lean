@@ -268,6 +268,7 @@ import DufetelleMath.MathematicalFinance.AffineRiccatiCell
 import DufetelleMath.MathematicalFinance.ShortResetQuadratic
 import DufetelleMath.MathematicalFinance.ShortResetFourthMoment
 import DufetelleMath.MathematicalFinance.WeightedVarianceClock
+import DufetelleMath.MathematicalFinance.VarianceClockOccupation
 import DufetelleMath.MathematicalFinance.TwoCurveFourierMarket
 import DufetelleMath.MathematicalFinance.FourierMomentGenerator
 import DufetelleMath.MathematicalFinance.BasketFluxFactorization
@@ -275,5 +276,7 @@ import DufetelleMath.MathematicalFinance.BasketStrikeInterpolation
 import DufetelleMath.MathematicalFinance.CertifiedSkeletonBounds
 import DufetelleMath.MathematicalFinance.CausalVarianceCurve
 import DufetelleMath.MathematicalFinance.VarianceClockLamperti
+import DufetelleMath.MathematicalFinance.LampertiIntegralFlow
+import DufetelleMath.MathematicalFinance.TimeDependentLamperti
 
 /-! Calibration, local stochastic volatility and strong realization. -/

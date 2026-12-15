@@ -3,6 +3,26 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.time-dependent-lamperti-flow",
+      "title": "Additive flow in a time-dependent Lamperti coordinate",
+      "domain": "mathematical-finance",
+      "name": "DufetelleMath.MathematicalFinance.existsUnique_timeLampertiFlow",
+      "import_module": "DufetelleMath.MathematicalFinance.TimeDependentLamperti",
+      "keywords": [
+        "Lamperti coordinate",
+        "additive flow",
+        "time-dependent leverage"
+      ],
+      "hypotheses": "Leverage is positive and bounded. The profile derivatives and factor are continuous and the spatial drift satisfies the stated uniform derivative bounds.",
+      "conclusion": "The global inverse coordinate is jointly continuous and each continuous additive input has a unique transformed path on the finite time band.",
+      "proof": "Use the inverse Lipschitz estimate, integrate the velocity bound and apply the weighted causal contraction.",
+      "limits": "The result takes the factor and additive path as inputs. The stochastic identification requires separately applying Itô and constructing the driving integral.",
+      "tier": "A",
+      "status": "certified",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.affine-riccati-cell",
       "title": "Affine Riccati propagation with a terminal variance load",
       "domain": "mathematical-finance",

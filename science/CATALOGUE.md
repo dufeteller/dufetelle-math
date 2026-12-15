@@ -2075,6 +2075,23 @@ after `import DufetelleMath.MathematicalFinance.FibreMomentObstruction`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Additive flow in a time-dependent Lamperti coordinate
+
+`dfm.finance.time-dependent-lamperti-flow` · Level A · Certified
+
+**Hypotheses.** Leverage is positive and bounded. The profile derivatives and factor are continuous and the spatial drift satisfies the stated uniform derivative bounds.
+
+**Conclusion.** The global inverse coordinate is jointly continuous and each continuous additive input has a unique transformed path on the finite time band.
+
+**Formal proof.** Use the inverse Lipschitz estimate, integrate the velocity bound and apply the weighted causal contraction.
+
+**Scope.** The result takes the factor and additive path as inputs. The stochastic identification requires separately applying Itô and constructing the driving integral.
+
+Lean declaration `DufetelleMath.MathematicalFinance.existsUnique_timeLampertiFlow`
+after `import DufetelleMath.MathematicalFinance.TimeDependentLamperti`. [Lean source](../DufetelleMath/MathematicalFinance/TimeDependentLamperti.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Affine Riccati propagation with a terminal variance load
 
 `dfm.finance.affine-riccati-cell` · Level A · Certified
