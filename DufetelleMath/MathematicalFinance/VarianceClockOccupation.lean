@@ -1,9 +1,10 @@
+import DufetelleMath.MathematicalFinance.CausalVarianceCurve
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 /-! Occupation moments for the finite-contrast variance clock. -/
 
 open MeasureTheory Filter Set
-open scoped Topology ENNReal
+open scoped Topology ENNReal Interval
 
 set_option autoImplicit false
 
@@ -138,5 +139,68 @@ theorem abs_varianceClockOccupation_sub_le {Ω : Type*} [MeasurableSpace Ω] {μ
       exact mul_le_mul_of_nonneg_left (hLip (X ω) (Z ω)) (abs_nonneg _)
     _ = L * (∫ ω, |V ω| * |X ω - Z ω| ∂μ) := integral_const_mul L _
     _ ≤ _ := by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left hHolder hL
+
+/-- A family of continuous spot paths with the causal quadratic
+coupling budget admits one positive calibrated height on the entire
+horizon. Continuity and the positive occupation floor follow from
+the factor and profile hypotheses. -/
+theorem existsUnique_varianceClock_calibration_of_coupling
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {T : ℝ} (hT : 0 ≤ T)
+    (g : C(Icc (0 : ℝ) T, ℝ))
+    (V : Icc (0 : ℝ) T → Ω → ℝ)
+    (X : C(Icc (0 : ℝ) T, ℝ) → Icc (0 : ℝ) T → Ω → ℝ) (w : ℝ → ℝ)
+    {gmin gmax mmin mmax wmin wmax v₂ L K : ℝ}
+    (hg₀ : 0 < gmin) (hm₀ : 0 < mmin) (hw₀ : 0 < wmin)
+    (hL : 0 ≤ L) (hK : 0 ≤ K)
+    (hg : ∀ t, g t ∈ Icc gmin gmax)
+    (hV : ∀ t, Integrable (V t) μ)
+    (hV₀ : ∀ t, ∀ᵐ ω ∂μ, 0 ≤ V t ω)
+    (hMean : ∀ t, (∫ ω, V t ω ∂μ) ∈ Icc mmin mmax)
+    (hV₂ : ∀ t, MemLp (V t) 2 μ ∧ Real.sqrt (∫ ω, (V t ω)^2 ∂μ) ≤ v₂)
+    (hDV : ∀ t, Tendsto (fun s => ∫ ω, |V s ω - V t ω| ∂μ) (𝓝 t) (𝓝 0))
+    (hX : ∀ u t, AEMeasurable (X u t) μ)
+    (hXC : ∀ u, ∀ᵐ ω ∂μ, Continuous (fun t => X u t ω))
+    (hw : Continuous w) (hW : ∀ z, w z ∈ Icc wmin wmax)
+    (hLip : ∀ x z, |w x - w z| ≤ L*|x-z|)
+    (hCoupling : ∀ u v : C(Icc (0 : ℝ) T, ℝ),
+      (∀ t, u t ∈ Icc (Real.sqrt (gmin/(wmax*mmax))) (Real.sqrt (gmax/(wmin*mmin)))) →
+      (∀ t, v t ∈ Icc (Real.sqrt (gmin/(wmax*mmax))) (Real.sqrt (gmax/(wmin*mmin)))) →
+      ∀ t : Icc (0 : ℝ) T,
+        MemLp (fun ω => X u t ω-X v t ω) 2 μ ∧
+        Real.sqrt (∫ ω, (X u t ω-X v t ω)^2 ∂μ) ≤ K*
+          Real.sqrt (∫ s in (0 : ℝ)..(t : ℝ), (u (projIcc 0 T hT s)-v (projIcc 0 T hT s))^2)) :
+    ∃! u : C(Icc (0 : ℝ) T, ℝ), (∀ t, 0 < u t) ∧
+      ∀ t, (u t)^2 * varianceClockOccupation μ (V t) (X u t) w = g t := by
+  let start : Icc (0 : ℝ) T := ⟨0,le_rfl,hT⟩
+  have hmLe : mmin ≤ mmax := (hMean start).1.trans (hMean start).2
+  have hwLe : wmin ≤ wmax := (hW 0).1.trans (hW 0).2
+  have hWM : 0 ≤ wmax := hw₀.le.trans hwLe
+  have hVM : 0 ≤ v₂ := (Real.sqrt_nonneg _).trans (hV₂ start).2
+  have hAbs (x : ℝ) : |w x| ≤ wmax := by
+    rw [abs_of_nonneg (hw₀.le.trans (hW x).1)]
+    exact (hW x).2
+  let M (u : C(Icc (0 : ℝ) T, ℝ)) : C(Icc (0 : ℝ) T, ℝ) :=
+    ⟨fun t => varianceClockOccupation μ (V t) (X u t) w,
+      continuous_varianceClockOccupation hV hDV (hX u) (hXC u) hw hAbs⟩
+  have hM (u : C(Icc (0 : ℝ) T, ℝ)) (t : Icc (0 : ℝ) T) : M u t ∈
+      Icc (wmin*mmin) (wmax*mmax) := by
+    have hBand := varianceClockOccupation_mem_Icc hw₀.le (hV t) (hV₀ t) (hX u t) hw.measurable hW
+    exact ⟨(mul_le_mul_of_nonneg_left (hMean t).1 hw₀.le).trans hBand.1,
+      hBand.2.trans (mul_le_mul_of_nonneg_left (hMean t).2 hWM)⟩
+  have hCausal (u v : C(Icc (0 : ℝ) T, ℝ))
+      (hu : ∀ t, u t ∈ Icc (Real.sqrt (gmin/(wmax*mmax))) (Real.sqrt (gmax/(wmin*mmin))))
+      (hv : ∀ t, v t ∈ Icc (Real.sqrt (gmin/(wmax*mmax))) (Real.sqrt (gmax/(wmin*mmin))))
+      (t : Icc (0 : ℝ) T) :
+      |M u t - M v t| ≤ (L*v₂*K) *
+        Real.sqrt (∫ s in (0 : ℝ)..(t : ℝ), (u (projIcc 0 T hT s)-v (projIcc 0 T hT s))^2) := by
+    obtain ⟨hD, hD₂⟩ := hCoupling u v hu hv t
+    have hOcc := abs_varianceClockOccupation_sub_le (hV t) (hV₂ t).1 (hX u t) (hX v t)
+      hD hw.measurable hAbs hLip
+    apply hOcc.trans
+    rw [mul_assoc (L*v₂) K]
+    apply mul_le_mul
+      (mul_le_mul_of_nonneg_left (hV₂ t).2 hL) hD₂ (Real.sqrt_nonneg _) (by positivity)
+  exact existsUnique_weightedVarianceCurve_calibration hT g M hg₀ (mul_pos hw₀ hm₀)
+    (mul_le_mul hwLe hmLe hm₀.le hWM) (by positivity) hg (fun u _ t => hM u t) hCausal
 
 end DufetelleMath.MathematicalFinance
