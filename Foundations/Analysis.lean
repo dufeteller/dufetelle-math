@@ -57,6 +57,7 @@ import Foundations.Analysis.MomentPicardBudget
 import Foundations.Analysis.MarketBranchGluing
 import Foundations.Analysis.DenseResidualSearch
 import Foundations.Analysis.RationalMomentPicard
+import Foundations.Analysis.BernsteinResidualBudget
 import Foundations.Analysis.TimeGridResidual
 import Foundations.Analysis.DampedVolterraResponse
 

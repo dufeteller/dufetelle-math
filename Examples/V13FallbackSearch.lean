@@ -1,5 +1,6 @@
 import Foundations.Analysis.DenseResidualSearch
 import Foundations.Analysis.RationalMomentPicard
+import Foundations.Analysis.BernsteinResidualBudget
 
 /-! Kernel-checked examples of exact finite computations in §52. -/
 
@@ -24,6 +25,18 @@ theorem rejects_equality : finiteResidualSearch sampleUpper (1/8) 2 = false := b
 
 theorem primitive_of_affine : evalRationalCoefficients
     (primitiveCoefficients (Fin.cases (2:ℚ) (fun _ : Fin 1 => 3))) 1 = 7/2 := by
+  decide +kernel
+
+/-- The polynomial `z - z²` has Bernstein coefficients `0, 1/2, 0`. -/
+def concaveQuadratic (i : Fin 3) : ℚ :=
+  if i = 0 then 0 else if i = 1 then 1 else -1
+
+theorem bernstein_accepts_exact_coefficient_bound :
+    checkRationalBernsteinBound 2 concaveQuadratic (1/2) = true := by
+  decide +kernel
+
+theorem bernstein_rejects_smaller_coefficient_bound :
+    checkRationalBernsteinBound 2 concaveQuadratic (1/4) = false := by
   decide +kernel
 
 end DufetelleMath.Examples.V13FallbackSearch
