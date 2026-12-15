@@ -2,8 +2,12 @@
 """Independently certify the seven V13 §42.2 coupon prices with Arb ball arithmetic."""
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction
+from itertools import product
+import json
 from pathlib import Path
+
 from flint import acb, acb_series, arb, ctx
 
 from replay_v13_cboe_quotes import read_public_csv, replay
@@ -73,7 +77,10 @@ def real_contour_value(c,d,K=None,derivative=None,tol='1e-18'):
             return total/(2*arb.pi())
         except ValueError:
             return acb('nan')
-    result = acb.integral(integrand,0,cutoff,abs_tol=arb(tol),rel_tol=arb(tol)).real
+    width = 32 if arb(tol) < arb('1e-22') else cutoff
+    result = sum(acb.integral(integrand, left, min(left+width, cutoff),
+                              abs_tol=arb(tol), rel_tol=arb(tol))
+                 for left in range(0, cutoff, width)).real
     if not result.is_finite():
         raise ArithmeticError('non-finite finite-frequency enclosure')
     return result
@@ -122,14 +129,14 @@ def oracle(c,d,K=None,derivative=None,tol='1e-18'):
 
 # The exact dyadic preconditioner is chosen from the interval Jacobian at each
 # rational candidate. The test validates it before using the residual.
-def certify(guesses, changes):
+def certify(guesses, changes, point_tolerance='1e-18'):
     c, d = map(exact, guesses)
     radius = exact('0.000000002')
     box_c, box_d = c + arb(0, radius), d + arb(0, radius)
     strikes = [exact('0.9'), exact('1.1')]
     target = [exact(base) + exact(move)/10000
               for base, move in zip(('0.02142', '0.12141'), changes, strict=True)]
-    residual = [oracle(c, d, strike) - price
+    residual = [oracle(c, d, strike, tol=point_tolerance) - price
                 for strike, price in zip(strikes, target, strict=True)]
     jacobian = [
         [oracle(box_c, box_d, strike, derivative=coordinate, tol='1e-7')
@@ -151,14 +158,80 @@ def certify(guesses, changes):
         raise ArithmeticError(f'Failed contraction at {guesses}: {gamma=}, {center=}')
     error = (center/(1-gamma)).upper()
     coupon_slope = oracle(box_c, box_d, derivative='c', tol='1e-7')
-    price = oracle(c, d) + arb(0, (abs(coupon_slope)*error).upper())
+    price = oracle(c, d, tol=point_tolerance) + arb(0, (abs(coupon_slope)*error).upper())
     return price, gamma, error
+
+
+def midpoint_fraction(value):
+    mantissa, exponent = value.mid().man_exp()
+    return Fraction(int(mantissa))*Fraction(2)**int(exponent)
+
+
+def propose_synthetic_root(changes, point_tolerance='1e-15', residual_tolerance='1e-14'):
+    strikes = list(map(exact, ('0.9', '1.1')))
+    prices = [exact(base)+exact(move)/10000
+              for base, move in zip(('0.02142', '0.12141'), changes, strict=True)]
+    c, d = map(exact, ('0.99767604510', '0.24811334153'))
+    for _ in range(16):
+        r0, r1 = [oracle(c, d, strike, tol=point_tolerance)-price
+                  for strike, price in zip(strikes, prices, strict=True)]
+        if abs(r0) < exact(residual_tolerance) and abs(r1) < exact(residual_tolerance):
+            break
+        a, b = [oracle(c, d, strikes[0], derivative=k, tol='1e-10').mid() for k in ('c', 'd')]
+        e, f = [oracle(c, d, strikes[1], derivative=k, tol='1e-10').mid() for k in ('c', 'd')]
+        determinant = a*f-b*e
+        c = (c-(f*r0-b*r1)/determinant).mid()
+        d = (d-(a*r1-e*r0)/determinant).mid()
+    return midpoint_fraction(c), midpoint_fraction(d)
+
+
+def certify_synthetic_scenario(shocks):
+    price, gamma, radius = certify(propose_synthetic_root(shocks), shocks)
+    if not price.rad() < exact('0.0000001'):
+        raise ArithmeticError(f'Price enclosure exceeds the published tolerance for {shocks}')
+    return {
+        'shock_bp': list(map(str, shocks)),
+        'price_enclosure': str(price),
+        'contraction_bound': str(gamma),
+        'root_radius': str(radius),
+    }
+
+
+def synthetic_grid(destination):
+    independent = tuple(Fraction(i, 5) for i in range(-5, 6))
+    scenarios = list(product(independent, repeat=2))
+    scenarios += [(Fraction(-20), Fraction(-20)), (Fraction(20), Fraction(20))]
+    with ProcessPoolExecutor(max_workers=2) as workers:
+        results = list(workers.map(certify_synthetic_scenario, scenarios))
+    destination.write_text(json.dumps(results, indent=2)+'\n', encoding='utf-8')
+    print(f'Enclosed {len(results)} synthetic scenarios.')
+
+
+def high_precision_check():
+    global cutoff
+    cutoff = 1024
+    ctx.prec = 180
+    changes = (Fraction(1), Fraction(-1))
+    root = propose_synthetic_root(changes, point_tolerance='1e-35', residual_tolerance='1e-29')
+    price, gamma, radius = certify(root, changes, point_tolerance='1e-35')
+    if not price.rad() < exact('1e-19'):
+        raise ArithmeticError('High-precision price enclosure exceeds the published tolerance')
+    print('Shock (+1, -1) bp:', price, 'contraction bound', gamma, 'root radius', radius)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('archive', type=Path, help='public Option Quotes ZIP from Cboe DataShop')
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument('archive', nargs='?', type=Path, help='public Option Quotes ZIP from Cboe DataShop')
+    inputs.add_argument('--synthetic-grid', type=Path, help='write the verified V13 §42.1 scenarios as JSON')
+    inputs.add_argument('--high-precision', action='store_true', help='check the V13 ±1 bp stress at tolerance 1e-19')
     args = parser.parse_args()
+    if args.high_precision:
+        high_precision_check()
+        return
+    if args.synthetic_grid is not None:
+        synthetic_grid(args.synthetic_grid)
+        return
     reports = replay(read_public_csv(args.archive))
     seeds = [
         ('0.99767604510', '0.24811334153'), ('1.00413146790', '0.25082016441'),

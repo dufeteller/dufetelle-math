@@ -88,6 +88,20 @@ sections 40 et 41. [Script](../scripts/replay_v13_displaced_coupon.py)
 python3 scripts/replay_v13_displaced_coupon.py OptionQuotes_Sample.zip
 ```
 
+Le même oracle enclôt les 121 chocs indépendants du §42.1 et les deux
+chocs parallèles extrêmes de `−20` et `+20` points de base. Le manuscrit
+ne détaille pas les six autres chocs parallèles. Le contrôle à haute
+précision du choc `(+1, −1)` point de base donne
+`0,4894960298772170505929495661` avec un rayon affiché inférieur à
+`6,4 × 10⁻²⁹`. La coupure passe à 1 024 et la précision à 180 bits.
+Les décisions et les temps du moteur d’origine restent tributaires de
+ses traces. [Script](../scripts/replay_v13_displaced_coupon.py)
+
+```sh
+python3 scripts/replay_v13_displaced_coupon.py --synthetic-grid enclosures.json
+python3 scripts/replay_v13_displaced_coupon.py --high-precision
+```
+
 ## Résultats compilés
 
 | Source V13 | Déclaration ou module | Garantie |
