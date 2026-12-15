@@ -46,6 +46,8 @@ import Foundations.Analysis.WeightedCausalAverages
 import Foundations.Analysis.RichardsonPowerSeries
 import Foundations.Analysis.KinkCrossingBalance
 import Foundations.Analysis.PreconditionedDualModulus
+import Foundations.Analysis.InitialVolterraWeight
+import Foundations.Analysis.ProjectedContraction
 
 /-!
 # Analysis

@@ -248,5 +248,7 @@ import DufetelleMath.MathematicalFinance.PutSlopeFourier
 import DufetelleMath.MathematicalFinance.PutLogSlopeStability
 import DufetelleMath.MathematicalFinance.SpotSmileProfileBounds
 import DufetelleMath.MathematicalFinance.DeterministicForwardStartRisk
+import DufetelleMath.MathematicalFinance.WeightedMarketSpeed
+import DufetelleMath.MathematicalFinance.CIRSingularScale
 
 /-! Calibration, local stochastic volatility and strong realization. -/

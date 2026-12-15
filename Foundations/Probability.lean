@@ -20,6 +20,7 @@ import Foundations.Probability.ConditionalPinsker
 import Foundations.Probability.LikelihoodVariations
 import Foundations.Probability.FactorialMomentExponential
 import Foundations.Probability.FourierPeriodizationBudget
+import Foundations.Probability.InverseOccupationInterpolation
 
 /-!
 # Probability

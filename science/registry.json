@@ -3,6 +3,67 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.analysis.initial-volterra-exponential-weight",
+      "title": "Initial-time Volterra damping with a zero trace",
+      "domain": "analysis",
+      "tier": "A",
+      "name": "DufetelleMath.Analysis.exists_initialVolterraWeight_of_locally_bounded",
+      "import_module": "Foundations.Analysis.InitialVolterraWeight",
+      "keywords": [
+        "Volterra operator",
+        "weighted market",
+        "initial trace"
+      ],
+      "status": "certified",
+      "hypotheses": "The memory constants have an upper bound on every interval separated from zero.",
+      "conclusion": "An antitone damping rate defines a positive monotone weight, continuous away from zero and tending to zero at the initial point.",
+      "proof": "Take a nested supremum envelope with a reciprocal-time floor, then integrate the damping and exponentiate.",
+      "limits": "The result constructs the deterministic weight. The physical conditional density estimates supply the input envelope.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.probability.inverse-occupation-moment-interpolation",
+      "title": "Inverse occupation moments above the critical exponent",
+      "domain": "probability",
+      "tier": "A",
+      "name": "DufetelleMath.Probability.exists_inverseOccupation_power_with_moment",
+      "import_module": "Foundations.Probability.InverseOccupationInterpolation",
+      "keywords": [
+        "occupation moment",
+        "inverse variance",
+        "Hölder interpolation"
+      ],
+      "status": "certified",
+      "hypotheses": "The nonnegative factor integrand is jointly measurable, its first-power occupation has all finite moments, and an occupation of order p greater than one has a first moment.",
+      "conclusion": "For each finite probabilistic moment order there is a power strictly between one and p whose occupation has that moment.",
+      "proof": "Apply Hölder to the time integral, then Cauchy–Schwarz in probability with a mixing exponent chosen for the available first moment.",
+      "limits": "The statement uses supplied moment budgets rather than a particular diffusion construction.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.singular-cir-scale-speed-boundary",
+      "title": "Integrable lower scale-speed test for the singular CIR drift",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "DufetelleMath.MathematicalFinance.singularCIRScale_boundary_integrable",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRSingularScale",
+      "keywords": [
+        "CIR",
+        "singular drift",
+        "Feller scale",
+        "lower boundary"
+      ],
+      "status": "certified",
+      "hypotheses": "The negative singular drift contributes a strictly positive scale damping parameter and positive power.",
+      "conclusion": "The nonconstant part of the lower Feller scale-speed test is integrable over every finite nonnegative level interval.",
+      "proof": "Differentiate the rescaled density, identify the exact scale ratio by L’Hôpital, and extend the integrand continuously by zero.",
+      "limits": "This result certifies the test integrand. A diffusion accessibility theorem supplies the stochastic boundary conclusion.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.affine-factor-insertion",
       "title": "Derivative of a factor-state insertion in the affine transform",
       "domain": "mathematical-finance",

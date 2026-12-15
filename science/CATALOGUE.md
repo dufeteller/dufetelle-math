@@ -362,6 +362,23 @@ after `import Foundations.Analysis.ImplicitHolderTransfer`. [Lean source](../Fou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Initial-time Volterra damping with a zero trace
+
+`dfm.analysis.initial-volterra-exponential-weight` · Level A · Certified
+
+**Hypotheses.** The memory constants have an upper bound on every interval separated from zero.
+
+**Conclusion.** An antitone damping rate defines a positive monotone weight, continuous away from zero and tending to zero at the initial point.
+
+**Formal proof.** Take a nested supremum envelope with a reciprocal-time floor, then integrate the damping and exponentiate.
+
+**Scope.** The result constructs the deterministic weight. The physical conditional density estimates supply the input envelope.
+
+Lean declaration `DufetelleMath.Analysis.exists_initialVolterraWeight_of_locally_bounded`
+after `import Foundations.Analysis.InitialVolterraWeight`. [Lean source](../Foundations/Analysis/InitialVolterraWeight.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Mixed variation equation of an analytic centered source branch
 
 `dfm.analysis.centered-source-mixed-variation-equation` · Level A · Certified
@@ -724,6 +741,23 @@ This result was already indexed in release 1.0.0.
 
 
 ## Probability
+
+### Inverse occupation moments above the critical exponent
+
+`dfm.probability.inverse-occupation-moment-interpolation` · Level A · Certified
+
+**Hypotheses.** The nonnegative factor integrand is jointly measurable, its first-power occupation has all finite moments, and an occupation of order p greater than one has a first moment.
+
+**Conclusion.** For each finite probabilistic moment order there is a power strictly between one and p whose occupation has that moment.
+
+**Formal proof.** Apply Hölder to the time integral, then Cauchy–Schwarz in probability with a mixing exponent chosen for the available first moment.
+
+**Scope.** The statement uses supplied moment budgets rather than a particular diffusion construction.
+
+Lean declaration `DufetelleMath.Probability.exists_inverseOccupation_power_with_moment`
+after `import Foundations.Probability.InverseOccupationInterpolation`. [Lean source](../Foundations/Probability/InverseOccupationInterpolation.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
 
 ### Martingale criterion by a Lyapunov bound under stopped densities
 
@@ -2374,6 +2408,23 @@ Lean declaration `LSV.Heston.heston_calibrated_weak_existence`
 after `import LSV.MainTheorems.HestonCalibratedWeakExistence`. [Lean source](../LSV/MainTheorems/HestonCalibratedWeakExistence.lean)
 
 [Related Lean applications](../Examples/Heston.lean)
+
+### Integrable lower scale-speed test for the singular CIR drift
+
+`dfm.finance.singular-cir-scale-speed-boundary` · Level A · Certified
+
+**Hypotheses.** The negative singular drift contributes a strictly positive scale damping parameter and positive power.
+
+**Conclusion.** The nonconstant part of the lower Feller scale-speed test is integrable over every finite nonnegative level interval.
+
+**Formal proof.** Differentiate the rescaled density, identify the exact scale ratio by L’Hôpital, and extend the integrand continuously by zero.
+
+**Scope.** This result certifies the test integrand. A diffusion accessibility theorem supplies the stochastic boundary conclusion.
+
+Lean declaration `DufetelleMath.MathematicalFinance.singularCIRScale_boundary_integrable`
+after `import DufetelleMath.MathematicalFinance.CIRSingularScale`. [Lean source](../DufetelleMath/MathematicalFinance/CIRSingularScale.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
 
 ### Integrated modulus of the complex volatility Gaussian kernel
 
