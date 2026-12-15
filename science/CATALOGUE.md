@@ -22,6 +22,21 @@ index also covers structural and technical declarations.
 
 ## Analysis
 
+### Signed Hessian interval for revaluation
+
+`dfm.analysis.signed-hessian-price-enclosure` · Level A · Certified
+
+**Hypotheses.** The price has two derivatives on the segment. Each product of a Hessian entry with its two direction components lies in a specified signed interval.
+
+**Conclusion.** The revaluation is in the Minkowski sum of its linear term and one half of the summed signed intervals.
+
+**Formal proof.** Integrate the exact Taylor remainder against the nonnegative triangular weight and sum entrywise lower and upper bounds.
+
+**Scope.** The bounds on the Hessian products and the derivative along the segment are inputs.
+
+Lean declaration `DufetelleMath.Analysis.revaluation_mem_interval_of_hessian_cells`
+after `import Foundations.Analysis.DirectionalPriceEnclosure`. [Lean source](../Foundations/Analysis/DirectionalPriceEnclosure.lean)
+
 ### Off-center compensated price enclosure
 
 `dfm.analysis.compensated-price-enclosure` · Level A · Certified
@@ -2004,6 +2019,36 @@ This result was already indexed in release 1.0.0.
 
 
 ## Mathematical finance
+
+### Model-risk lower bound from paired market witnesses
+
+`dfm.finance.model-risk-half-gap` · Level A · Certified
+
+**Hypotheses.** Two witnesses share the observed quotes, and their values have an upper and lower bound, respectively.
+
+**Conclusion.** At least one witness incurs absolute error at least half the gap between those bounds under any estimator based on the quotes.
+
+**Formal proof.** Add the two absolute errors and bound their sum below by the value gap.
+
+**Scope.** The theorem applies to any real-valued output, including a specified risk component. It requires the two witness bounds.
+
+Lean declaration `DufetelleMath.MathematicalFinance.modelRisk_market_estimator_lower_bound`
+after `import DufetelleMath.MathematicalFinance.ModelRiskLowerBound`. [Lean source](../DufetelleMath/MathematicalFinance/ModelRiskLowerBound.lean)
+
+### Damped transform of a displaced put
+
+`dfm.finance.displaced-damped-transform` · Level A · Certified
+
+**Hypotheses.** The complex argument has strictly negative real part, and the shifted payoff is supported below its log-strike.
+
+**Conclusion.** The payoff integral equals its scale times the damped exponential at the strike divided by the product of the two explicit linear factors.
+
+**Formal proof.** Split the payoff into two integrable complex exponentials and apply the improper integral formula.
+
+**Scope.** Identification of the corresponding expectation requires the characteristic transform and an inversion theorem.
+
+Lean declaration `DufetelleMath.MathematicalFinance.displacedPut_laplaceTransform`
+after `import DufetelleMath.MathematicalFinance.DisplacedPayoffLaplace`. [Lean source](../DufetelleMath/MathematicalFinance/DisplacedPayoffLaplace.lean)
 
 ### Positive rank determinant for a conditional variance market
 

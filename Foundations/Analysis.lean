@@ -50,6 +50,8 @@ import Foundations.Analysis.InitialVolterraWeight
 import Foundations.Analysis.ProjectedContraction
 import Foundations.Analysis.RadialCalibrationCapacity
 import Foundations.Analysis.CompensatedPriceEnclosure
+import Foundations.Analysis.PositiveQuadratureError
+import Foundations.Analysis.DirectionalPriceEnclosure
 
 /-!
 # Analysis

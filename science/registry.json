@@ -3,6 +3,66 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.displaced-damped-transform",
+      "title": "Damped transform of a displaced put",
+      "domain": "mathematical-finance",
+      "name": "DufetelleMath.MathematicalFinance.displacedPut_laplaceTransform",
+      "import_module": "DufetelleMath.MathematicalFinance.DisplacedPayoffLaplace",
+      "keywords": [
+        "Laplace transform",
+        "displaced put",
+        "affine pricing"
+      ],
+      "hypotheses": "The complex argument has strictly negative real part, and the shifted payoff is supported below its log-strike.",
+      "conclusion": "The payoff integral equals its scale times the damped exponential at the strike divided by the product of the two explicit linear factors.",
+      "proof": "Split the payoff into two integrable complex exponentials and apply the improper integral formula.",
+      "limits": "Identification of the corresponding expectation requires the characteristic transform and an inversion theorem.",
+      "tier": "A",
+      "status": "certified",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.signed-hessian-price-enclosure",
+      "title": "Signed Hessian interval for revaluation",
+      "domain": "analysis",
+      "name": "DufetelleMath.Analysis.revaluation_mem_interval_of_hessian_cells",
+      "import_module": "Foundations.Analysis.DirectionalPriceEnclosure",
+      "keywords": [
+        "Taylor remainder",
+        "Hessian",
+        "market shocks"
+      ],
+      "hypotheses": "The price has two derivatives on the segment. Each product of a Hessian entry with its two direction components lies in a specified signed interval.",
+      "conclusion": "The revaluation is in the Minkowski sum of its linear term and one half of the summed signed intervals.",
+      "proof": "Integrate the exact Taylor remainder against the nonnegative triangular weight and sum entrywise lower and upper bounds.",
+      "limits": "The bounds on the Hessian products and the derivative along the segment are inputs.",
+      "tier": "A",
+      "status": "certified",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.model-risk-half-gap",
+      "title": "Model-risk lower bound from paired market witnesses",
+      "domain": "mathematical-finance",
+      "name": "DufetelleMath.MathematicalFinance.modelRisk_market_estimator_lower_bound",
+      "import_module": "DufetelleMath.MathematicalFinance.ModelRiskLowerBound",
+      "keywords": [
+        "model risk",
+        "calibrated witnesses",
+        "minimax error"
+      ],
+      "hypotheses": "Two witnesses share the observed quotes, and their values have an upper and lower bound, respectively.",
+      "conclusion": "At least one witness incurs absolute error at least half the gap between those bounds under any estimator based on the quotes.",
+      "proof": "Add the two absolute errors and bound their sum below by the value gap.",
+      "limits": "The theorem applies to any real-valued output, including a specified risk component. It requires the two witness bounds.",
+      "tier": "A",
+      "status": "certified",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.analysis.compensated-price-enclosure",
       "title": "Off-center compensated price enclosure",
       "domain": "analysis",

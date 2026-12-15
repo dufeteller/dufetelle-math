@@ -256,5 +256,7 @@ import DufetelleMath.MathematicalFinance.DisplacedQuoteRectangle
 import DufetelleMath.MathematicalFinance.ConditionalBlackVariance
 import DufetelleMath.MathematicalFinance.ConditionalGaussianMixedScore
 import DufetelleMath.MathematicalFinance.CalendarInverseOccupation
+import DufetelleMath.MathematicalFinance.DisplacedPayoffLaplace
+import DufetelleMath.MathematicalFinance.ModelRiskLowerBound
 
 /-! Calibration, local stochastic volatility and strong realization. -/
