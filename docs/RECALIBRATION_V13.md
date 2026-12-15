@@ -44,10 +44,32 @@ Le rejeu des §§40–42 demande les intervalles des quatre lignes physiques
 du jacobien et du gradient du put sur ratio, les traces des six chocs du
 §40, les coefficients et intervalles nodaux de la table déplacée, puis
 les traces des 129 chocs et des résolutions aux précisions annoncées.
-Le rejeu des sept évaluations SPX du §42 demande le fichier horaire Cboe
-Option Quotes avec calculs et intérêt ouvert du 21 septembre 2023, les
-cotations du SPX d’échéance 16 février 2024, l’empreinte d’origine et les
-certificats de continuation et de couverture des fourchettes.
+Le fichier horaire avec calculs et intérêt ouvert est disponible dans
+l’échantillon public Cboe. Le fichier
+`UnderlyingOptionsIntervals_3600sec_calcs_oi_2023-09-21.csv`
+utilisé ici a pour SHA-256
+`3d49bf4f9551c0f3ac84d546acc56c5b94d4bb768540c6fb36b5c194ca125eb3`.
+Le script sélectionne SPX ordinaire, échéance du 16 février 2024, filtre
+les bids et asks et leurs tailles, et reconstruit les sept régressions
+sur neuf strikes en fractions exactes. Il fournit les fourchettes
+interpolées du §42, les 21 entrées normalisées des trois puts du §44,
+les 126 fourchettes de contrôle et les fractions de temps ACT/365F.
+[Page de l’échantillon Cboe](https://datashop.cboe.com/option-quote-intervals)
+
+```sh
+python3 scripts/replay_v13_cboe_quotes.py OptionQuotes_Sample.zip
+python3 scripts/replay_v13_cboe_quotes.py OptionQuotes_Sample.zip --lean Examples/V13CboeQuoteInputs.lean
+```
+
+Lean vérifie les deux équations normales et les 63 contraintes de parité,
+les encadrements des strikes interpolés, la normalisation des puts listés
+et l’arrondi de 13 des 14 déplacements de prime publiés. Au relevé de
+12 h 30, la colonne du put à 110 % du forward donne `+0,566074` point de
+base avec le fichier public. Le tableau du §42.2 imprime `−0,566`.
+L’origine de cet écart dans le calcul publié reste à établir avec ses
+entrées archivées et ses traces. Les sept prix de coupon, les certificats
+de continuation et de couverture, les 126 prix théoriques et leurs
+contrôles restent à rejouer. [Script](../scripts/replay_v13_cboe_quotes.py) · [Certificat Lean](../Examples/V13CboeQuoteInputs.lean)
 
 ## Résultats compilés
 
