@@ -131,6 +131,38 @@ python3 scripts/replay_v13_three_puts.py OptionQuotes_Sample.zip --report trois-
 python3 scripts/replay_v13_three_puts.py OptionQuotes_Sample.zip --check-second-contour --report deux-droites.json
 ```
 
+Pour le §47.3, les six cibles reprennent aussi le put SPX de strike
+4 400 du 20 octobre et celui de strike 4 000 du 15 décembre. Les primes
+de 10 h 30 valent exactement 78,40 et 32,50 points d’indice. Chaque
+échéance conserve sa régression de parité sur neuf strikes et sa
+normalisation propres. Le rejeu fixe la corrélation à `−0,78`, utilise
+les quatre blocs imprimés et coupe les cellules à l’échéance de chaque
+contrat. Le calcul utilise Python et `python-flint 0.9.0`. Les tests
+contrôlent notamment le rejet d’un multiplicateur négatif et d’une cible
+extérieure au cube contractant. [Script](../scripts/replay_v13_piecewise_spx.py) · [Tests](../scripts/test_replay_v13_piecewise_spx.py)
+
+```sh
+python3 scripts/replay_v13_piecewise_spx.py OptionQuotes_Sample.zip --report quatre-cibles.json
+python3 scripts/replay_v13_piecewise_spx.py OptionQuotes_Sample.zip --six-targets --report six-cibles.json
+```
+
+Les huit ajustements indépendants à quatre cibles couvrent les sept
+relevés et les deux choix à 10 h 30. Les trois ajustements indépendants
+à six cibles comprennent deux choix à 10 h 30 et un à 11 h 30. Chaque
+ajustement réalise exactement les milieux visés dans un cube
+contractant, retrouve l’arrondi du coupon annoncé et passe les 21
+fourchettes de février. Pour la paire de 10 h 30, la borne de
+demi-écart dépasse 21,86 points de base du nominal avant actualisation
+à quatre cibles et 13,36 points de base à six cibles. Les deux choix à
+quatre cibles donnent des signes opposés au risque du put 3 900.
+
+Les décimaux libres sont des propositions indépendantes choisies en
+visant le coupon imprimé. Arb certifie ensuite la racine de marché,
+les intervalles du prix et les signes pour ces choix. Les niveaux
+de risque de l’auteur, le contrôle au second contour, les traces de
+chronométrage et les recherches à six cibles aux cinq autres heures
+restent à comparer aux données et aux multiplicateurs de l’archive.
+
 Le §49.1 donne les paramètres synthétiques nécessaires pour rejouer
 les jets du carré du levier. Le rejeu Arb contrôle les branches affines,
 borne la queue de Fourier et calcule les moments de fibre de degrés

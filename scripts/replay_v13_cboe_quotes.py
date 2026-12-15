@@ -24,10 +24,10 @@ CONTROL_STRIKES = tuple(k for k in range(3900, 4901, 50) if k not in FIT_STRIKES
 Q = Fraction
 
 
-def quote_rows(raw):
+def quote_rows(raw, expiration='2/16/2024'):
     found = {time: {} for time in TIMES}
     for row in csv.DictReader(io.StringIO(raw.decode('utf-8'))):
-        if (row['underlying_symbol'], row['root'], row['expiration']) != ('^SPX', 'SPX', '2/16/2024'):
+        if (row['underlying_symbol'], row['root'], row['expiration']) != ('^SPX', 'SPX', expiration):
             continue
         date, time = row['quote_datetime'].split()
         if date != '9/21/2023' or time not in found:
