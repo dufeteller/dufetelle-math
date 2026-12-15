@@ -71,8 +71,7 @@ coupons aux arrondis publiés. À 12 h 30, il donne un intervalle de centre
 `0,490813662756` et de rayon inférieur à `3,3 × 10⁻¹³` avec le choc Cboe.
 Le choc imprimé donne un intervalle de centre `0,490311881275`.
 Les journaux d’origine restent nécessaires pour identifier la cause de
-l’écart dans le tableau. Les certificats de continuation et de couverture,
-les 126 prix théoriques du §44 et leurs contrôles restent à rejouer. [Script](../scripts/replay_v13_cboe_quotes.py) · [Certificat Lean](../Examples/V13CboeQuoteInputs.lean)
+l’écart dans le tableau. Les certificats de continuation et de couverture du §42 restent à rejouer. [Script](../scripts/replay_v13_cboe_quotes.py) · [Certificat Lean](../Examples/V13CboeQuoteInputs.lean)
 
 Le rejeu du coupon déplacé utilise Python et `python-flint 0.9.0`. L’intégration complexe à 100 bits
 utilise une coupure de 512. Elle vérifie les branches de racine puis borne
@@ -100,6 +99,20 @@ ses traces. [Script](../scripts/replay_v13_displaced_coupon.py)
 ```sh
 python3 scripts/replay_v13_displaced_coupon.py --synthetic-grid enclosures.json
 python3 scripts/replay_v13_displaced_coupon.py --high-precision
+```
+
+Pour le §44, le rejeu indépendant des sept calibrations à trois puts
+encadre les coupons A et les portefeuilles calendaires à leurs arrondis
+publiés. Il vérifie les trois risques de prime du coupon A à 10 h 30.
+Les 126 puts de contrôle donnent 55 prix dans leur fourchette, dont 34
+des 70 prix hors grille de parité. L’écart maximal est borné par
+`0,784800` point d’indice. Les rayons de racine du rejeu indépendant
+sont inférieurs à `6,15 × 10⁻¹¹`. Les journaux de la quadrature d’origine
+et la seconde inversion sur une autre droite d’amortissement restent
+indisponibles. [Script](../scripts/replay_v13_three_puts.py)
+
+```sh
+python3 scripts/replay_v13_three_puts.py OptionQuotes_Sample.zip --report trois-puts.json
 ```
 
 ## Résultats compilés
