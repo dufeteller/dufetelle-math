@@ -7865,6 +7865,53 @@
         "dfm.finance.cir-fixed-pivot-conjugation"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.bernstein-ellipse-lobatto-error",
+      "title": "Lobatto interpolation error for analytic Bernstein ellipse profiles",
+      "domain": "analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.ellipseLobattoInterpolant_nodes_and_error",
+      "import_module": "Foundations.Analysis.ChebyshevBernsteinEllipse",
+      "keywords": [
+        "Bernstein ellipse",
+        "Chebyshev coefficients",
+        "Lobatto interpolation",
+        "operator norm"
+      ],
+      "status": "certified",
+      "hypotheses": "A complex Banach-valued profile is holomorphic on a neighborhood of the ellipse image and bounded by H on the outer circle of radius β greater than one.",
+      "conclusion": "The degree-p Chebyshev polynomial with aliased coefficients interpolates every Lobatto node and has uniform error at most 4 H (β⁻¹)^(p+1)/(1-β⁻¹).",
+      "proof": "Deform each Laurent coefficient contour to radius β, reconstruct the profile by its even Fourier series, and group the folded modes to bound the discarded tail.",
+      "limits": "The profile bound and holomorphy conditions are inputs. Price oracle, numerical coefficient errors and campaign data require independent verification.",
+      "related": [
+        "dfm.analysis.complex-residual-tube"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.complex-residual-tube",
+      "title": "Complex residual tube root and price error",
+      "domain": "analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.exists_root_and_price_bound_of_complexBall_tube",
+      "import_module": "Foundations.Analysis.ComplexResidualTube",
+      "keywords": [
+        "complex Cauchy estimate",
+        "residual",
+        "contraction",
+        "calibration",
+        "price error"
+      ],
+      "status": "certified",
+      "hypotheses": "The market and price maps are bounded analytic maps on a complex ball. The preconditioned center defect plus the Cauchy tube bound is contractive and the modified residual fits in the smaller ball.",
+      "conclusion": "The perturbed market target has a unique solution in the ball. The preconditioned residual bounds the parameter error and the remaining complex radius controls the price error.",
+      "proof": "Use a second-derivative Cauchy estimate on the tube and apply the preconditioned residual theorem. Use a first-derivative Cauchy estimate for the price.",
+      "limits": "The result uses the given complex bounds and preconditioner. A separate symmetry statement identifies roots on a real slice.",
+      "related": [
+        "dfm.analysis.bernstein-ellipse-lobatto-error"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

@@ -16,6 +16,7 @@ import Foundations.Analysis.IntegratedDissipativeEnergy
 import Foundations.Analysis.DissipativeEnergyBudget
 import Foundations.Analysis.BanachBinomial
 import Foundations.Analysis.ComplexCauchyBounds
+import Foundations.Analysis.ComplexResidualTube
 import Foundations.Analysis.ProjectiveComplexification
 import Foundations.Analysis.ComplexifiedBinomial
 import Foundations.Analysis.BochnerTameProduct

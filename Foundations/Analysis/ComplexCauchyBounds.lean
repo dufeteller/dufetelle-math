@@ -90,6 +90,27 @@ theorem norm_iteratedFDeriv_le_of_complexBall {f : E → F} {R M : ℝ}
       (by linarith [mul_lt_mul_of_pos_left ht.2 hn'])
   exact hb.trans_eq (by dsimp [r]; rw [div_eq_mul_inv, ← inv_pow, inv_div, mul_comm])
 
+/-- Cauchy's norm bound at an interior point uses its full remaining
+radius. -/
+theorem norm_iteratedFDeriv_le_of_complexBall_remaining {f : E → F} {R M : ℝ}
+    (hf : AnalyticOnNhd ℂ f (ball 0 R)) (hM : ∀ z ∈ ball 0 R, ‖f z‖ ≤ M)
+    {n : ℕ} (hn : 0 < n) {x : E} (hx : ‖x‖ < R) :
+    ‖iteratedFDeriv ℂ n f x‖ ≤ (n / (R-‖x‖))^n * M := by
+  have hM₀ := (norm_nonneg (f x)).trans (hM x (mem_ball_zero_iff.mpr hx))
+  have hn' : 0 < (n : ℝ) := by exact_mod_cast hn
+  let r := (R-‖x‖)/n
+  have hr : 0 < r := div_pos (sub_pos.mpr hx) hn'
+  have hrn : (n : ℝ)*r = R-‖x‖ := by dsimp [r]; field_simp
+  have := right_nhdsWithin_Ioo_neBot hr
+  have hc : ContinuousAt (fun t : ℝ => M/t^n) r :=
+    continuousAt_const.div (continuousAt_id.pow _) (pow_ne_zero _ hr.ne')
+  have hb : ‖iteratedFDeriv ℂ n f x‖ ≤ M/r^n := by
+    apply ge_of_tendsto (hc.continuousWithinAt (s := Ioo 0 r))
+    filter_upwards [self_mem_nhdsWithin] with s hs
+    exact norm_iteratedFDeriv_le_of_complexBall_slack hf hM hM₀ n hs.1
+      (by linarith [mul_lt_mul_of_pos_left hs.2 hn'])
+  exact hb.trans_eq (by dsimp [r]; rw [div_eq_mul_inv, ← inv_pow, inv_div, mul_comm])
+
 section RealRestriction
 
 variable {X Y E' F' : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]

@@ -821,6 +821,23 @@ after `import Foundations.Analysis.FourierMarkedPayoff`. [Lean source](../Founda
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Complex residual tube root and price error
+
+`dfm.analysis.complex-residual-tube` · Level B · Certified
+
+**Hypotheses.** The market and price maps are bounded analytic maps on a complex ball. The preconditioned center defect plus the Cauchy tube bound is contractive and the modified residual fits in the smaller ball.
+
+**Conclusion.** The perturbed market target has a unique solution in the ball. The preconditioned residual bounds the parameter error and the remaining complex radius controls the price error.
+
+**Formal proof.** Use a second-derivative Cauchy estimate on the tube and apply the preconditioned residual theorem. Use a first-derivative Cauchy estimate for the price.
+
+**Scope.** The result uses the given complex bounds and preconditioner. A separate symmetry statement identifies roots on a real slice.
+
+Lean declaration `DufetelleMath.Analysis.exists_root_and_price_bound_of_complexBall_tube`
+after `import Foundations.Analysis.ComplexResidualTube`. [Lean source](../Foundations/Analysis/ComplexResidualTube.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Explicit dissipative bounds for an energy given by a time primitive
 
 `dfm.analysis.dissipative-energy-integral-budget` · Level B · Certified
@@ -871,6 +888,23 @@ This result was already indexed in release 1.0.0.
 
 Lean declaration `DufetelleMath.Analysis.exists_expTilt_galerkin_energy_curve`
 after `import Foundations.Analysis.MovingMassGalerkin`. [Lean source](../Foundations/Analysis/MovingMassGalerkin.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Lobatto interpolation error for analytic Bernstein ellipse profiles
+
+`dfm.analysis.bernstein-ellipse-lobatto-error` · Level B · Certified
+
+**Hypotheses.** A complex Banach-valued profile is holomorphic on a neighborhood of the ellipse image and bounded by H on the outer circle of radius β greater than one.
+
+**Conclusion.** The degree-p Chebyshev polynomial with aliased coefficients interpolates every Lobatto node and has uniform error at most 4 H (β⁻¹)^(p+1)/(1-β⁻¹).
+
+**Formal proof.** Deform each Laurent coefficient contour to radius β, reconstruct the profile by its even Fourier series, and group the folded modes to bound the discarded tail.
+
+**Scope.** The profile bound and holomorphy conditions are inputs. Price oracle, numerical coefficient errors and campaign data require independent verification.
+
+Lean declaration `DufetelleMath.Analysis.ellipseLobattoInterpolant_nodes_and_error`
+after `import Foundations.Analysis.ChebyshevBernsteinEllipse`. [Lean source](../Foundations/Analysis/ChebyshevBernsteinEllipse.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

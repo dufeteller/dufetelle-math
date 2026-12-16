@@ -40,6 +40,7 @@ import Foundations.Analysis.MixedSchurComplement
 import Foundations.Analysis.LipschitzInverseDerivative
 import Foundations.Analysis.FourierIncrementTail
 import Foundations.Analysis.ChebyshevLobattoAliasing
+import Foundations.Analysis.ChebyshevBernsteinEllipse
 import Foundations.Analysis.ContractiveIterationPrecision
 import Foundations.Analysis.BanachExponentialTail
 import Foundations.Analysis.GalerkinStrongConvergence
