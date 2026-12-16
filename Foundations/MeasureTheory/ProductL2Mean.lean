@@ -141,4 +141,94 @@ theorem productL2TensorRight_ae {η : Y → ℝ} (hη : MemLp η 2 τ) (f : Lp �
 
 end Tensor
 
+section FactorPairing
+
+variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
+  (μ : Measure X) [SFinite μ] {γ : Measure Y} [SFinite γ]
+  {ψ : Y → ℝ}
+
+private theorem ae_productL2FactorPairing_integrable_and_sq_le
+    (hψ : MemLp ψ 2 γ) {f : X × Y → ℝ} (hf : MemLp f 2 (μ.prod γ)) :
+    ∀ᵐ x ∂μ, Integrable (fun y => ψ y * f (x,y)) γ ∧
+      (∫ y, ψ y * f (x,y) ∂γ)^2 ≤ (∫ y, (ψ y)^2 ∂γ)*(∫ y, (f (x,y))^2 ∂γ) := by
+  filter_upwards [hf.aestronglyMeasurable.prodMk_left, hf.integrable_sq.prod_right_ae] with x hx hi
+  have h := integrable_weighted_pairing_and_integral_sq_le γ
+    (fun _ => 1) (fun y => f (x,y)) ψ aestronglyMeasurable_const hx hψ.aestronglyMeasurable
+    (ae_of_all _ fun _ => zero_le_one)
+    (by simpa only [one_mul] using hi)
+    (by simpa only [one_mul] using hψ.integrable_sq)
+  simpa only [one_mul, mul_one, mul_comm] using h
+
+private theorem memLp_productL2FactorPairing (hψ : MemLp ψ 2 γ)
+    {f : X × Y → ℝ} (hf : MemLp f 2 (μ.prod γ)) :
+    MemLp (fun x => ∫ y, ψ y * f (x,y) ∂γ) 2 μ ∧
+      (∫ x, (∫ y, ψ y * f (x,y) ∂γ)^2 ∂μ) ≤
+        (∫ y, (ψ y)^2 ∂γ) * ∫ z, (f z)^2 ∂μ.prod γ := by
+  let F (x : X) := ∫ y, ψ y * f (x,y) ∂γ
+  let G (x : X) := ∫ y, (f (x,y))^2 ∂γ
+  let K := ∫ y, (ψ y)^2 ∂γ
+  have hF : AEStronglyMeasurable F μ :=
+    (hψ.aestronglyMeasurable.comp_snd.mul hf.aestronglyMeasurable).integral_prod_right'
+  have hG : Integrable G μ := hf.integrable_sq.integral_prod_left
+  have hle : ∀ᵐ x ∂μ, (F x)^2 ≤ K*G x :=
+    (ae_productL2FactorPairing_integrable_and_sq_le μ hψ hf).mono fun _ hx => hx.2
+  have hiF : Integrable (fun x => (F x)^2) μ :=
+    (hG.const_mul K).mono' (hF.pow 2) (hle.mono fun x hx => by
+      rwa [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)])
+  refine ⟨(memLp_two_iff_integrable_sq hF).mpr hiF, ?_⟩
+  rw [integral_prod _ hf.integrable_sq, ← integral_const_mul]
+  exact integral_mono_ae hiF (hG.const_mul K) hle
+
+/-- Pairing the factor of an (L^2) product state with a fixed (L^2)
+profile defines a bounded operator into the price pivot. -/
+noncomputable def productL2FactorPairing (hψ : MemLp ψ 2 γ) :
+    Lp ℝ 2 (μ.prod γ) →L[ℝ] Lp ℝ 2 μ := by
+  let F (f : Lp ℝ 2 (μ.prod γ)) (x : X) := ∫ y, ψ y * f (x,y) ∂γ
+  have hF (f : Lp ℝ 2 (μ.prod γ)) : MemLp (F f) 2 μ :=
+    (memLp_productL2FactorPairing μ hψ (Lp.memLp f)).1
+  let L : Lp ℝ 2 (μ.prod γ) →ₗ[ℝ] Lp ℝ 2 μ :=
+    { toFun f := (hF f).toLp (F f)
+      map_add' f g := by
+        rw [← MemLp.toLp_add (hF f) (hF g)]
+        apply MemLp.toLp_congr
+        filter_upwards [Measure.ae_ae_eq_curry_of_prod (Lp.coeFn_add f g),
+          ae_productL2FactorPairing_integrable_and_sq_le μ hψ (Lp.memLp f),
+          ae_productL2FactorPairing_integrable_and_sq_le μ hψ (Lp.memLp g)] with x hx hf hg
+        change (∫ y, ψ y * (f+g) (x,y) ∂γ) =
+          (∫ y, ψ y * f (x,y) ∂γ) + (∫ y, ψ y * g (x,y) ∂γ)
+        have he : (fun y => ψ y * (f+g) (x,y)) =ᵐ[γ]
+            fun y => ψ y * f (x,y) + ψ y * g (x,y) :=
+          hx.mono fun y hy => by
+            change (f+g) (x,y) = (f (x,y)+g (x,y)) at hy
+            change ψ y * (f+g) (x,y) = ψ y * f (x,y) + ψ y * g (x,y)
+            rw [hy, mul_add]
+        rw [integral_congr_ae he, integral_add hf.1 hg.1]
+      map_smul' c f := by
+        change _ = c • _
+        rw [← MemLp.toLp_const_smul c (hF f)]
+        apply MemLp.toLp_congr
+        filter_upwards [Measure.ae_ae_eq_curry_of_prod (Lp.coeFn_smul c f)] with x hx
+        change (∫ y, ψ y * (c • f) (x,y) ∂γ) = c • (∫ y, ψ y * f (x,y) ∂γ)
+        have he : (fun y => ψ y * (c • f) (x,y)) =ᵐ[γ] fun y => c • (ψ y * f (x,y)) :=
+          hx.mono fun y hy => by
+            change (c • f) (x,y) = c • f (x,y) at hy
+            change ψ y * (c • f) (x,y) = c • (ψ y * f (x,y))
+            rw [hy, mul_smul_comm]
+        rw [integral_congr_ae he, integral_smul] }
+  let K := ∫ y, (ψ y)^2 ∂γ
+  have hK : 0 ≤ K := integral_nonneg fun _ => sq_nonneg _
+  refine L.mkContinuous (Real.sqrt K) (fun f => ?_)
+  apply le_of_sq_le_sq _ (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _))
+  rw [mul_pow, Real.sq_sqrt hK, ← integral_square_eq_norm_sq, ← integral_square_eq_norm_sq]
+  have h := (memLp_productL2FactorPairing μ hψ (Lp.memLp f)).2
+  refine (integral_congr_ae ?_).trans_le h
+  exact ((hF f).coeFn_toLp).mono fun x hx => congrArg (fun t : ℝ => t^2) hx
+
+/-- The bounded operator agrees almost everywhere with the fibre integral. -/
+theorem productL2FactorPairing_ae (hψ : MemLp ψ 2 γ) (f : Lp ℝ 2 (μ.prod γ)) :
+    productL2FactorPairing μ hψ f =ᵐ[μ] fun x => ∫ y, ψ y * f (x,y) ∂γ :=
+  ((memLp_productL2FactorPairing μ hψ (Lp.memLp f)).1).coeFn_toLp
+
+end FactorPairing
+
 end DufetelleMath.MeasureTheory

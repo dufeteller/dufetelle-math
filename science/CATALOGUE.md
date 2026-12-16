@@ -5070,6 +5070,23 @@ after `import DufetelleMath.MathematicalFinance.CIRWeightedHardy`. [Lean source]
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Weak derivative of the normalized CIR factor moment
+
+`dfm.finance.cir-closed-factor-moment-weak-derivative` · Level B · Certified
+
+**Hypotheses.** The gamma shape exceeds one and the rate is positive. The state belongs to the closed energy graph at either weight.
+
+**Conclusion.** The normalized gamma moment of the price derivative is the distributional price derivative of the normalized moment of the density.
+
+**Formal proof.** Pair the density and horizontal energy coordinates against square-integrable gamma profiles. The moment derivative commutes on compact smooth tests. Remove the positive price weight on each test and extend the pairing by density.
+
+**Scope.** The statement concerns the stationary spatial graph. Time regularity and the full coupled evolution require additional estimates.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirClosedEnergyFactorMoment_price_weak`
+after `import DufetelleMath.MathematicalFinance.CIRPhysicalFluxMaps`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalFluxMaps.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Weak evolution of exp–OU fibre moments
 
 `dfm.finance.expou-fibre-moment-evolution` · Level B · Certified

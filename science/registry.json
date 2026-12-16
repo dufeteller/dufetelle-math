@@ -8058,6 +8058,30 @@
         "dfm.finance.cir-physical-centered-galerkin-spans"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-closed-factor-moment-weak-derivative",
+      "title": "Weak derivative of the normalized CIR factor moment",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirClosedEnergyFactorMoment_price_weak",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPhysicalFluxMaps",
+      "keywords": [
+        "CIR factor",
+        "gamma moment",
+        "weak derivative",
+        "horizontal flux"
+      ],
+      "status": "certified",
+      "hypotheses": "The gamma shape exceeds one and the rate is positive. The state belongs to the closed energy graph at either weight.",
+      "conclusion": "The normalized gamma moment of the price derivative is the distributional price derivative of the normalized moment of the density.",
+      "proof": "Pair the density and horizontal energy coordinates against square-integrable gamma profiles. The moment derivative commutes on compact smooth tests. Remove the positive price weight on each test and extend the pairing by density.",
+      "limits": "The statement concerns the stationary spatial graph. Time regularity and the full coupled evolution require additional estimates.",
+      "related": [
+        "dfm.finance.cir-closed-weighted-energy-graph",
+        "dfm.finance.cir-closed-energy-hardy"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
