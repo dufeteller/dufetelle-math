@@ -55,6 +55,7 @@ import Foundations.Analysis.DirectionalPriceEnclosure
 import Foundations.Analysis.CalendarVarianceJets
 import Foundations.Analysis.CalendarVarianceRealization
 import Foundations.Analysis.ParametricBorelExtension
+import Foundations.Analysis.OscillatoryStrikeFlux
 import Foundations.Analysis.MomentPicardBudget
 import Foundations.Analysis.MarketBranchGluing
 import Foundations.Analysis.DenseResidualSearch

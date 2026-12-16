@@ -736,6 +736,23 @@ after `import Foundations.Analysis.BochnerDualRepresentation`. [Lean source](../
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Vanishing strike fluxes with nonvanishing density responses
+
+`dfm.analysis.oscillatory-strike-flux-obstruction` · Level A · Certified
+
+**Hypotheses.** The reference flux and density are nonnegative and have a positive common lower bound on the compact support of a smooth profile equal to one near the central strike.
+
+**Conclusion.** At one fixed amplitude, the perturbed profiles stay nonnegative, the flux difference is of order inverse frequency squared, and the density response has zero mass and a fixed nonzero value at the centre.
+
+**Formal proof.** Differentiate the oscillatory flux twice, use the plateau at the centre, and integrate its compactly supported derivatives. The uniform derivative bounds give a single admissible amplitude.
+
+**Scope.** The statement concerns profiles coupled by the log-strike flux equation. It does not construct a stochastic model from the perturbed profiles.
+
+Lean declaration `DufetelleMath.Analysis.exists_positive_oscillatoryStrikeFlux_perturbations`
+after `import Foundations.Analysis.OscillatoryStrikeFlux`. [Lean source](../Foundations/Analysis/OscillatoryStrikeFlux.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Weighted Fourier derivative estimate from translation differences
 
 `dfm.analysis.fourier-derivative-difference-quotient-bound` · Level A · Certified
