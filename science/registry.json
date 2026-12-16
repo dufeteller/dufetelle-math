@@ -3,6 +3,27 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.probability.gamma-factor-hardy-core",
+      "title": "Exact gamma Hardy constants on the interior test core",
+      "domain": "probability",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.Probability.gammaPDFReal_hardy_interior_core",
+      "import_module": "Foundations.Probability.GammaHardy",
+      "keywords": [
+        "CIR stationary factor",
+        "gamma measure",
+        "Hardy inequality",
+        "weighted energy"
+      ],
+      "hypotheses": "The gamma shape is greater than one, the rate is positive, and the smooth test has compact support in the strictly positive half-line.",
+      "conclusion": "The integrals weighted by the factor and its inverse are controlled by the mass and gradient energy with the explicit gamma Hardy constants.",
+      "proof": "Integrate the two gamma current identities by parts against the squared test. Apply Young inequalities with the rate and the shape minus one as the two positive divisors.",
+      "limits": "The stated result is for the compactly supported test core. The noncompact linearized CIR operator also needs the graph closure, coefficient commutators and inversion.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.fixed-correlation-reserve-lower-bound",
       "title": "Explicit Gaussian reserve lower bound at fixed correlation",
       "domain": "mathematical-finance",

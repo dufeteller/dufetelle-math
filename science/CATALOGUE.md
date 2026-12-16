@@ -929,6 +929,23 @@ after `import Foundations.Probability.ReservedNoiseKinkBound`. [Lean source](../
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Exact gamma Hardy constants on the interior test core
+
+`dfm.probability.gamma-factor-hardy-core` · Level A · Certified
+
+**Hypotheses.** The gamma shape is greater than one, the rate is positive, and the smooth test has compact support in the strictly positive half-line.
+
+**Conclusion.** The integrals weighted by the factor and its inverse are controlled by the mass and gradient energy with the explicit gamma Hardy constants.
+
+**Formal proof.** Integrate the two gamma current identities by parts against the squared test. Apply Young inequalities with the rate and the shape minus one as the two positive divisors.
+
+**Scope.** The stated result is for the compactly supported test core. The noncompact linearized CIR operator also needs the graph closure, coefficient commutators and inversion.
+
+Lean declaration `DufetelleMath.Probability.gammaPDFReal_hardy_interior_core`
+after `import Foundations.Probability.GammaHardy`. [Lean source](../Foundations/Probability/GammaHardy.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Independent Gaussian reserve from a terminal projection
 
 `dfm.probability.gaussian-terminal-projection` · Level A · Certified

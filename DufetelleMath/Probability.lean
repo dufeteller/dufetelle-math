@@ -8,6 +8,7 @@ import Foundations.Probability.FiniteRealLaw
 import Foundations.Probability.MarkovMarkedPayoff
 import Foundations.Probability.CenteredFourthExpansion
 import Foundations.Probability.GammaPowerMoments
+import Foundations.Probability.GammaHardy
 import Foundations.Probability.MartingaleIncrementSecondMoment
 import Foundations.Probability.PositiveFactorProjection
 
