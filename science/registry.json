@@ -8653,6 +8653,30 @@
         "dfm.finance.cir-bochner-price-derivative-closure"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-bochner-physical-flux-price-increment",
+      "title": "Bochner price increments of the normalized physical CIR flux source",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.norm_cirBochnerPhysicalFluxSource_priceShift_sub_le",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPhysicalBochnerFluxIncrement",
+      "keywords": [
+        "CIR evolution",
+        "flux source",
+        "price shift",
+        "Bochner space"
+      ],
+      "status": "certified",
+      "hypotheses": "The time paths of the two scores are continuous and uniformly bounded, with essential first-order price increment bounds. The normalized flux pair is square-integrable in time and the price shift has magnitude at most one.",
+      "conclusion": "The physical dual source increment is bounded by the normalized flux pair increment times the shifted source operator bound, plus a first-order term depending on the score defects and the original normalized flux pair.",
+      "proof": "Transpose the weighted price translation through the corrected flux tests, transport the two score changes as bounded multiplication operators, and apply the Bochner source operator difference estimate.",
+      "limits": "The flux pair increment remains an explicit data term in the bound.",
+      "related": [
+        "dfm.finance.cir-physical-spatial-price-commutator",
+        "dfm.finance.cir-weighted-price-shift-adjoint"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

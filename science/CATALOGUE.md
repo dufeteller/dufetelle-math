@@ -4900,6 +4900,23 @@ after `import Examples.ArchivedSPXDual.ExactFebruaryPrice`. [Lean source](../Exa
 
 [Compiled application](../Examples/ArchivedSPXDual/February0939.lean)
 
+### Bochner price increments of the normalized physical CIR flux source
+
+`dfm.finance.cir-bochner-physical-flux-price-increment` · Level B · Certified
+
+**Hypotheses.** The time paths of the two scores are continuous and uniformly bounded, with essential first-order price increment bounds. The normalized flux pair is square-integrable in time and the price shift has magnitude at most one.
+
+**Conclusion.** The physical dual source increment is bounded by the normalized flux pair increment times the shifted source operator bound, plus a first-order term depending on the score defects and the original normalized flux pair.
+
+**Formal proof.** Transpose the weighted price translation through the corrected flux tests, transport the two score changes as bounded multiplication operators, and apply the Bochner source operator difference estimate.
+
+**Scope.** The flux pair increment remains an explicit data term in the bound.
+
+Lean declaration `DufetelleMath.MathematicalFinance.norm_cirBochnerPhysicalFluxSource_priceShift_sub_le`
+after `import DufetelleMath.MathematicalFinance.CIRPhysicalBochnerFluxIncrement`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalBochnerFluxIncrement.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### CIR evolution inverse for continuous physical coefficient families
 
 `dfm.finance.cir-continuous-coefficient-evolution-inverse` · Level B · Certified
