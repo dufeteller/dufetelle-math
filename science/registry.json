@@ -3,6 +3,27 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.fixed-correlation-reserve-lower-bound",
+      "title": "Explicit Gaussian reserve lower bound at fixed correlation",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.fixedCorrelation_truncated_reserve_positive",
+      "import_module": "DufetelleMath.MathematicalFinance.FixedCorrelationReserveKernel",
+      "keywords": [
+        "fixed correlation",
+        "Gaussian reserve",
+        "lower probability bound",
+        "positive put sensitivity"
+      ],
+      "hypotheses": "The normalized occupation has a positive lower first moment and a finite upper second moment. The reserve is positive with finite direct and inverse first moments, and its centre has finite first absolute moment.",
+      "conclusion": "The occupation-weighted Gaussian strike density has the explicit strictly positive lower bound obtained by discarding three tail events.",
+      "proof": "Obtain a lower probability bound for the occupation event by Cauchy–Schwarz. Markov inequalities bound the discarded tails. Lower-bound the Gaussian density on the remaining event and integrate.",
+      "limits": "The inputs are the normalized occupation, reserve and centre. Connecting them to the stochastic law and the actual price derivative requires the conditioning and differentiability of the physical model.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.analysis.oscillatory-strike-flux-obstruction",
       "title": "Vanishing strike fluxes with nonvanishing density responses",
       "domain": "analysis",

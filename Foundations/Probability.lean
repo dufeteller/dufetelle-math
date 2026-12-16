@@ -22,6 +22,7 @@ import Foundations.Probability.FactorialMomentExponential
 import Foundations.Probability.OccupationFactorialBudget
 import Foundations.Probability.OccupationKacRecursion
 import Foundations.Probability.OccupationClosedInterval
+import Foundations.Probability.PaleyZygmund
 import Foundations.Probability.FourierPeriodizationBudget
 import Foundations.Probability.InverseOccupationInterpolation
 import Foundations.Probability.ReservedNoiseKinkBound

@@ -2955,6 +2955,23 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockCalibratedLamperti`
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Explicit Gaussian reserve lower bound at fixed correlation
+
+`dfm.finance.fixed-correlation-reserve-lower-bound` · Level A · Certified
+
+**Hypotheses.** The normalized occupation has a positive lower first moment and a finite upper second moment. The reserve is positive with finite direct and inverse first moments, and its centre has finite first absolute moment.
+
+**Conclusion.** The occupation-weighted Gaussian strike density has the explicit strictly positive lower bound obtained by discarding three tail events.
+
+**Formal proof.** Obtain a lower probability bound for the occupation event by Cauchy–Schwarz. Markov inequalities bound the discarded tails. Lower-bound the Gaussian density on the remaining event and integrate.
+
+**Scope.** The inputs are the normalized occupation, reserve and centre. Connecting them to the stochastic law and the actual price derivative requires the conditioning and differentiability of the physical model.
+
+Lean declaration `DufetelleMath.MathematicalFinance.fixedCorrelation_truncated_reserve_positive`
+after `import DufetelleMath.MathematicalFinance.FixedCorrelationReserveKernel`. [Lean source](../DufetelleMath/MathematicalFinance/FixedCorrelationReserveKernel.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Extremal coupon prices on a displaced quote rectangle
 
 `dfm.finance.displaced-quote-rectangle` · Level A · Certified

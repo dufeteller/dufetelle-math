@@ -23,7 +23,8 @@ minus one half, for a compactly supported weight. -/
 noncomputable def logSpotOccupationPotential (w : ℝ → ℝ) (x : ℝ) : ℝ :=
   2*((∫ y in Iic x, w y)+logSpotOccupationUpperTail w x)
 
-private theorem hasDerivAt_integral_Iic (w : ℝ → ℝ) (hc : Continuous w)
+/-- The lower cumulative integral of a continuous integrable function has derivative equal to that function. -/
+theorem hasDerivAt_integral_Iic_of_continuous_integrable (w : ℝ → ℝ) (hc : Continuous w)
     (hi : Integrable w) (x : ℝ) :
     HasDerivAt (fun z => ∫ y in Iic z, w y) (w x) x := by
   have he (z : ℝ) : (∫ y in Iic z, w y) = (∫ y in Iic (0:ℝ), w y)+(∫ y in (0:ℝ)..z, w y) := by
@@ -61,7 +62,7 @@ theorem hasDerivAt_logSpotOccupationUpperTail (w : ℝ → ℝ) (hc : Continuous
 theorem hasDerivAt_logSpotOccupationPotential (w : ℝ → ℝ) (hc : Continuous w)
     (hs : HasCompactSupport w) (x : ℝ) :
     HasDerivAt (logSpotOccupationPotential w) (2*logSpotOccupationUpperTail w x) x := by
-  have h := ((hasDerivAt_integral_Iic w hc (hc.integrable_of_hasCompactSupport hs) x).add
+  have h := ((hasDerivAt_integral_Iic_of_continuous_integrable w hc (hc.integrable_of_hasCompactSupport hs) x).add
     (hasDerivAt_logSpotOccupationUpperTail w hc hs x)).const_mul 2
   convert h using 1
   · funext y
