@@ -2783,6 +2783,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicTangentSpatialAdjoint`. 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Locally Lipschitz derivative of the dissipative Lamperti flow
+
+`dfm.finance.dissipative-lamperti-flow-derivative` · Level A · Certified
+
+**Hypotheses.** The deterministic flow has nonnegative continuous weights. The bounded dissipative profile and its continuous derivative satisfy uniform Lipschitz and derivative bounds.
+
+**Conclusion.** The flow has a Fréchet derivative within the nonnegative weights. Its operator norm varies Lipschitz continuously on sets with a bounded base weight.
+
+**Formal proof.** Solve the linearized Volterra equation, estimate the first-order remainder by Taylor and dissipative comparison, and compare the two linear response equations.
+
+**Scope.** The result concerns the deterministic solution map in the additive input and time weight. The stochastic calibration requires separate estimates for the moments of these inputs.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_dissipativeLamperti_lipschitz_frechetVariation`
+after `import DufetelleMath.MathematicalFinance.DissipativeLampertiFlowDerivative`. [Lean source](../DufetelleMath/MathematicalFinance/DissipativeLampertiFlowDerivative.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Mass conservation for the centered periodic LSV equation
 
 `dfm.pde.periodic-lsv-mass-conservation` · Level A · Certified

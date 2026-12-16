@@ -3,6 +3,28 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.dissipative-lamperti-flow-derivative",
+      "title": "Locally Lipschitz derivative of the dissipative Lamperti flow",
+      "domain": "mathematical-finance",
+      "name": "DufetelleMath.MathematicalFinance.exists_dissipativeLamperti_lipschitz_frechetVariation",
+      "import_module": "DufetelleMath.MathematicalFinance.DissipativeLampertiFlowDerivative",
+      "keywords": [
+        "Lamperti flow",
+        "Fréchet derivative",
+        "quadratic remainder"
+      ],
+      "hypotheses": "The deterministic flow has nonnegative continuous weights. The bounded dissipative profile and its continuous derivative satisfy uniform Lipschitz and derivative bounds.",
+      "conclusion": "The flow has a Fréchet derivative within the nonnegative weights. Its operator norm varies Lipschitz continuously on sets with a bounded base weight.",
+      "proof": "Solve the linearized Volterra equation, estimate the first-order remainder by Taylor and dissipative comparison, and compare the two linear response equations.",
+      "limits": "The result concerns the deterministic solution map in the additive input and time weight. The stochastic calibration requires separate estimates for the moments of these inputs.",
+      "tier": "A",
+      "status": "certified",
+      "related": [
+        "dfm.finance.variance-clock-calibrated-log-spot"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.variance-clock-calibrated-log-spot",
       "title": "Exact variance-clock calibration for the physical log-spot",
       "domain": "mathematical-finance",
