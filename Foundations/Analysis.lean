@@ -1,4 +1,5 @@
 import Foundations.Analysis.BVEndpointTraces
+import Foundations.Analysis.SingularBoundaryTrace
 import Foundations.Analysis.BVEntropyEnergyEntry
 import Foundations.Analysis.CompactFiniteApproximation
 import Foundations.Analysis.InverseSquareRootSections

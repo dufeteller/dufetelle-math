@@ -1,3 +1,5 @@
+import Mathlib.MeasureTheory.Function.AEEqOfIntegral
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 import Mathlib.Tactic
@@ -106,5 +108,54 @@ theorem tiltedDensity_projection_coercivity
   rw [sq_abs,mul_pow,Real.sq_sqrt (integral_nonneg fun _ => sq_nonneg _),
     Real.sq_sqrt (integral_nonneg fun _ => sq_nonneg _),hIntJ,hIntE] at hSq
   exact ⟨hSq,by linarith only [hE',hSq]⟩
+
+/-- A tilted residual that annihilates all centered indicator tests and
+has zero reference mean vanishes. The centered identities first identify
+it as a scalar times the inverse tilt. -/
+theorem ae_eq_zero_of_tilted_centered_tests
+    {Y : Type*} [MeasurableSpace Y] (μ : Measure Y) [IsProbabilityMeasure μ]
+    (factor : Y → ℝ) {tilt : ℝ}
+    (residual : Y → ℝ) (hres : Integrable residual μ)
+    (hweighted : Integrable (fun y => Real.exp (tilt * factor y) * residual y) μ)
+    (hmean : ∫ y, residual y ∂μ = 0)
+    (hcenter : ∀ s : Set Y, MeasurableSet s →
+      (∫ y, (s.indicator (fun _ => (1 : ℝ)) y - (μ s).toReal) *
+        (Real.exp (tilt * factor y) * residual y) ∂μ) = 0) :
+    residual =ᵐ[μ] 0 := by
+  let w (y : Y) := Real.exp (tilt * factor y) * residual y
+  let c := ∫ y, w y ∂μ
+  have hwEq : w =ᵐ[μ] fun _ => c := by
+    refine Integrable.ae_eq_of_forall_setIntegral_eq w _ hweighted (integrable_const c) ?_
+    intro s hs _
+    have he := hcenter s hs
+    change (∫ y, (s.indicator (fun _ => (1 : ℝ)) y - (μ s).toReal) * w y ∂μ) = 0 at he
+    have hpoint (y : Y) : (s.indicator (fun _ => (1 : ℝ)) y - (μ s).toReal) * w y =
+        s.indicator w y - (μ s).toReal * w y := by
+      rw [sub_mul]
+      congr 1
+      by_cases hy : y ∈ s <;> simp [hy]
+    simp_rw [hpoint] at he
+    rw [integral_sub (hweighted.indicator hs) (hweighted.const_mul _),
+      integral_indicator hs, integral_const_mul] at he
+    rw [setIntegral_const, smul_eq_mul, measureReal_def]
+    exact sub_eq_zero.mp he
+  have hrEq : residual =ᵐ[μ] fun y => c * Real.exp (-(tilt * factor y)) := by
+    filter_upwards [hwEq] with y hy
+    change Real.exp (tilt * factor y) * residual y = c at hy
+    rw [← hy, mul_comm (Real.exp _), mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one]
+  have hc : c = 0 := by
+    by_contra hc'
+    have he : Integrable (fun y => Real.exp (-(tilt * factor y))) μ := by
+      have h := (hres.congr hrEq).const_mul c⁻¹
+      convert h using 1
+      funext y
+      rw [← mul_assoc, inv_mul_cancel₀ hc', one_mul]
+    have hpos : 0 < ∫ y, Real.exp (-(tilt * factor y)) ∂μ :=
+      integral_exp_pos he
+    have hEq := integral_congr_ae hrEq
+    rw [hmean, integral_const_mul] at hEq
+    exact (mul_ne_zero hc' hpos.ne') hEq.symm
+  change residual =ᵐ[μ] (fun _ => 0)
+  simpa only [hc, zero_mul] using hrEq
 
 end DufetelleMath.MeasureTheory

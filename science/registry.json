@@ -7744,6 +7744,29 @@
         "dfm.finance.cir-tilted-horizontal-coercivity"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-diffusion-flux-zero-trace",
+      "title": "Zero boundary trace of the CIR diffusion flux",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.tendsto_zero_cir_diffusion_flux_of_energy",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRStationaryCenteredEnergy",
+      "keywords": [
+        "CIR factor",
+        "gamma density",
+        "vanishing boundary trace",
+        "weighted energy"
+      ],
+      "status": "certified",
+      "hypotheses": "The gamma shape and rate are positive. The state is differentiable in the interior and has finite local gamma mass and weighted gradient energies.",
+      "conclusion": "The gamma diffusion flux has a zero right-hand trace at the factor boundary.",
+      "proof": "The mass and gradient energies imply integrability of the flux derivative and of the flux divided by the factor. The flux therefore has a finite trace, and a nonzero trace would dominate a nonintegrable inverse-factor profile.",
+      "limits": "The state must have the supplied interior derivative. Passage to the full closed weak domain requires its integral flux representation.",
+      "related": [
+        "dfm.finance.cir-tilted-horizontal-coercivity"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

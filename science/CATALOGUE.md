@@ -4883,6 +4883,23 @@ after `import DufetelleMath.MathematicalFinance.ExpOUFibreHierarchy`. [Lean sour
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Zero boundary trace of the CIR diffusion flux
+
+`dfm.finance.cir-diffusion-flux-zero-trace` · Level B · Certified
+
+**Hypotheses.** The gamma shape and rate are positive. The state is differentiable in the interior and has finite local gamma mass and weighted gradient energies.
+
+**Conclusion.** The gamma diffusion flux has a zero right-hand trace at the factor boundary.
+
+**Formal proof.** The mass and gradient energies imply integrability of the flux derivative and of the flux divided by the factor. The flux therefore has a finite trace, and a nonzero trace would dominate a nonintegrable inverse-factor profile.
+
+**Scope.** The state must have the supplied interior derivative. Passage to the full closed weak domain requires its integral flux representation.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tendsto_zero_cir_diffusion_flux_of_energy`
+after `import DufetelleMath.MathematicalFinance.CIRStationaryCenteredEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryCenteredEnergy.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ## Open questions
 
 ### Unrestricted nonlinear uniqueness on the whole state space
