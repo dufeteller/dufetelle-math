@@ -377,7 +377,8 @@ theorem uniform_timeJet_contact
   rw [hT,sub_zero,sub_zero,← div_mul_eq_mul_div₀] at h
   exact h
 
-private theorem flat_expNegInvGlue (k : ℕ) (x : ℝ) (hx : x ≤ 0) :
+/-- The smooth one-sided exponential has every derivative zero on the nonpositive half-line. -/
+theorem iteratedDeriv_expNegInvGlue_eq_zero_of_nonpos (k : ℕ) (x : ℝ) (hx : x ≤ 0) :
     iteratedDeriv k expNegInvGlue x = 0 := by
   induction k generalizing x with
   | zero => simpa using expNegInvGlue.zero_of_nonpos hx
@@ -439,7 +440,7 @@ theorem exists_distinct_flat_timeJet_perturbation
       filter_upwards [hNear] with t ht
       change φ x * (expNegInvGlue t * η t) = _
       rw [show η t = 1 from ht,mul_one]
-    rw [hEq.iteratedDeriv_eq k,iteratedDeriv_const_mul_field,flat_expNegInvGlue k 0 le_rfl,
+    rw [hEq.iteratedDeriv_eq k,iteratedDeriv_const_mul_field,iteratedDeriv_expNegInvGlue_eq_zero_of_nonpos k 0 le_rfl,
       mul_zero,add_zero]
   · intro ε hε
     let t := min (ε/2) (1/4:ℝ)

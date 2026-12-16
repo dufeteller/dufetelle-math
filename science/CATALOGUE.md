@@ -2345,6 +2345,23 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockCausalL2Inverse`. [
 Lean declaration `DufetelleMath.MathematicalFinance.OneFixingMarket.exact_grid_butterfly_extrema`
 after `import DufetelleMath.MathematicalFinance.ButterflyPricing`. [Lean source](../DufetelleMath/MathematicalFinance/ButterflyPricing.lean)
 
+### Calendar primitive of a flux asymptotic at the flat profile scale
+
+`dfm.finance.flat-calendar-flux-price-separation` · Level A · Certified
+
+**Hypotheses.** The flux is locally interval integrable to the right of the activation date and its ratio to the flat exponential profile tends to a finite coefficient.
+
+**Conclusion.** The integral has the same coefficient at the scale h cubed times the flat profile over two. A positive coefficient forces a strictly positive primitive for all sufficiently small positive times.
+
+**Formal proof.** Sandwich the flux integral between constant multiples of the flat-profile integral. Apply the explicit asymptotic for that integral.
+
+**Scope.** The theorem takes the flux ratio as input. Proving that ratio for the physical diffusion requires the stochastic coupling and the weighted flux identity.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tendsto_flatCalendarFlux_integral_ratio`
+after `import DufetelleMath.MathematicalFinance.FlatCalendarAsymptotic`. [Lean source](../DufetelleMath/MathematicalFinance/FlatCalendarAsymptotic.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Calibrated strong realization for the positive-factor profile
 
 `dfm.calibration.positive-strong-realization` · Level A · Certified

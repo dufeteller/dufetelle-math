@@ -3,6 +3,27 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.flat-calendar-flux-price-separation",
+      "title": "Calendar primitive of a flux asymptotic at the flat profile scale",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.tendsto_flatCalendarFlux_integral_ratio",
+      "import_module": "DufetelleMath.MathematicalFinance.FlatCalendarAsymptotic",
+      "keywords": [
+        "flat perturbation",
+        "calendar flux",
+        "integral asymptotic",
+        "put price separation"
+      ],
+      "hypotheses": "The flux is locally interval integrable to the right of the activation date and its ratio to the flat exponential profile tends to a finite coefficient.",
+      "conclusion": "The integral has the same coefficient at the scale h cubed times the flat profile over two. A positive coefficient forces a strictly positive primitive for all sufficiently small positive times.",
+      "proof": "Sandwich the flux integral between constant multiples of the flat-profile integral. Apply the explicit asymptotic for that integral.",
+      "limits": "The theorem takes the flux ratio as input. Proving that ratio for the physical diffusion requires the stochastic coupling and the weighted flux identity.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.terminal-smile-closed-interval-occupation",
       "title": "Conditional factorial occupation budget on a closed terminal-smile interval",
       "domain": "mathematical-finance",
