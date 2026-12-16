@@ -3,6 +3,8 @@ import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.Normed.Module.WeakDual
 import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import Mathlib.Topology.Metrizable.Basic
 import Mathlib.Tactic
 
 /-! Consistency and weak limits for projected primal and dual equations. -/
@@ -180,5 +182,87 @@ theorem exists_weak_solution_of_galerkin_tests
   exact tendsto_nhds_unique (hlim (test i)) (tendsto_const_nhds.congr' heq.symm)
 
 end WeakLimit
+
+section CenteredTestCore
+open TopologicalSpace
+
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+/-- Subtraction of a bounded right inverse applied to the mean maps
+any dense test core to a dense set in the zero-mean subspace. -/
+theorem closure_image_sub_rightInverse_eq_ker (mean : E →L[ℝ] F) (lift : F →L[ℝ] E)
+    (hr : Function.RightInverse lift mean) {test : Set E} (hd : Dense test) :
+    closure ((fun u => u-lift (mean u)) '' test) = (mean.ker : Set E) := by
+  let P : E →L[ℝ] E := ContinuousLinearMap.id ℝ E-lift.comp mean
+  have hP (u : E) : mean (P u) = 0 := by
+    change mean (u-lift (mean u)) = _
+    rw [map_sub, hr _, sub_self]
+  have hp (u : E) (hu : u ∈ mean.ker) : P u = u := by
+    change u - lift (mean u) = u
+    rw [show mean u = 0 from hu, map_zero, sub_zero]
+  change closure (P '' test) = _
+  apply Subset.antisymm
+  · exact closure_minimal (by rintro _ ⟨z, _, rfl⟩; exact hP z) mean.isClosed_ker
+  · intro z hz
+    exact image_closure_subset_closure_image P.continuous ⟨z, hd z, hp z hz⟩
+
+/-- In a separable test space, finite spans of a sequence of corrected
+core functions form increasing Galerkin spaces dense in the centered graph. -/
+theorem exists_centered_galerkin_test_spans [TopologicalSpace.SeparableSpace E]
+    (mean : E →L[ℝ] F) (lift : F →L[ℝ] E) (hr : Function.RightInverse lift mean)
+    {test : Set E} (hd : Dense test) :
+    ∃ u : ℕ → E, (∀ n, u n ∈ test) ∧
+      let V (n : ℕ) := Submodule.span ℝ ((fun j : Fin n => u j - lift (mean (u j))) '' univ)
+      Monotone V ∧ (∀ n, FiniteDimensional ℝ (V n)) ∧
+        (∀ n, V n ≤ mean.ker) ∧ closure (⋃ n, (V n : Set E)) = (mean.ker : Set E) := by
+  let : Nonempty test := hd.nonempty.to_subtype
+  obtain ⟨w, hw⟩ := exists_dense_seq test
+  let u (n : ℕ) : E := w n
+  have hD : DenseRange u := hd.denseRange_val.comp hw continuous_subtype_val
+  refine ⟨u, fun n => (w n).property, ?_⟩
+  dsimp only
+  let P (z : E) := z-lift (mean z)
+  let V (n : ℕ) := Submodule.span ℝ ((fun j : Fin n => P (u j)) '' univ)
+  have hKer (n : ℕ) : V n ≤ mean.ker := by
+    apply Submodule.span_le.mpr
+    rintro _ ⟨j, -, rfl⟩
+    change mean (u j - lift (mean (u j))) = 0
+    rw [map_sub, hr _, sub_self]
+  refine ⟨?_, ?_, hKer, ?_⟩
+  · intro a b hab
+    apply Submodule.span_mono
+    rintro _ ⟨j, -, rfl⟩
+    exact ⟨Fin.castLE hab j, mem_univ _, rfl⟩
+  · intro n
+    exact FiniteDimensional.span_of_finite ℝ ((toFinite (univ : Set (Fin n))).image _)
+  · apply Subset.antisymm
+    · exact closure_minimal (iUnion_subset fun n => hKer n) mean.isClosed_ker
+    · rw [← closure_image_sub_rightInverse_eq_ker mean lift hr hD]
+      apply closure_mono
+      rintro _ ⟨_, ⟨n, rfl⟩, rfl⟩
+      apply mem_iUnion.mpr
+      exact ⟨n+1, Submodule.subset_span ⟨⟨n, Nat.lt_succ_self n⟩, mem_univ _, rfl⟩⟩
+
+/-- Continuous variational equations pass from increasing Galerkin
+subspaces to the closure of their union in the test norm. -/
+theorem exists_weak_solution_on_galerkin_test_closure
+    {Z : Type*} [NormedAddCommGroup Z] [InnerProductSpace ℝ Z] [CompleteSpace Z]
+    [TopologicalSpace.SeparableSpace Z] (u : ℕ → Z) {R : ℝ} (hR : ∀ n, ‖u n‖ ≤ R)
+    (V : ℕ → Submodule ℝ E) (hV : Monotone V)
+    (B : Z →L[ℝ] E →L[ℝ] ℝ) (right : E →L[ℝ] ℝ)
+    (heq : ∀ n, ∀ v ∈ V n, B (u n) v = right v) :
+    ∃ x : Z, ‖x‖ ≤ R ∧ ∀ v ∈ closure (⋃ n, (V n : Set E)), B x v = right v := by
+  let test (v : E) : Z →L[ℝ] ℝ := (ContinuousLinearMap.apply ℝ ℝ v).comp B
+  let U : Set E := ⋃ n, (V n : Set E)
+  have he (v : U) : ∀ᶠ n in atTop, test v (u n) = right v := by
+    obtain ⟨N, hN⟩ := mem_iUnion.mp v.property
+    exact eventually_atTop.mpr ⟨N, fun n hn => heq n v (hV hn hN)⟩
+  obtain ⟨x, hx, hAll⟩ := exists_weak_solution_of_galerkin_tests u hR
+    (fun v : U => test v) (fun v : U => right v) he
+  refine ⟨x, hx, fun v hv => ?_⟩
+  exact (closure_minimal (fun z hz => hAll ⟨z, hz⟩) (isClosed_eq (B x).continuous right.continuous)) hv
+
+end CenteredTestCore
 
 end DufetelleMath.Analysis

@@ -838,6 +838,23 @@ after `import Foundations.Analysis.ComplexResidualTube`. [Lean source](../Founda
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Dense centered Galerkin test spans from a split mean
+
+`dfm.analysis.centered-galerkin-test-core` · Level B · Certified
+
+**Hypotheses.** A dense test set lies in a separable real normed space. The mean has a continuous linear right inverse.
+
+**Conclusion.** Corrected tests selected from the dense set generate increasing finite-dimensional subspaces whose union is dense in the kernel of the mean.
+
+**Formal proof.** Project by subtracting the right inverse applied to the mean. Continuity transfers density to the kernel. Take finite initial spans of a dense test sequence.
+
+**Scope.** The physical graph and boundedness of the physical section are separate inputs.
+
+Lean declaration `DufetelleMath.Analysis.exists_centered_galerkin_test_spans`
+after `import Foundations.Analysis.GalerkinStrongConvergence`. [Lean source](../Foundations/Analysis/GalerkinStrongConvergence.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Explicit dissipative bounds for an energy given by a time primitive
 
 `dfm.analysis.dissipative-energy-integral-budget` · Level B · Certified
