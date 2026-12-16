@@ -7615,6 +7615,48 @@
       "limits": "Classical density regularity, physical calendar jets and quantitative stochastic variations require further arguments.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.continuous-basket-flux-correction",
+      "title": "Contractive correction of continuous basket fluxes",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.existsUnique_basketFluxCorrection",
+      "import_module": "DufetelleMath.MathematicalFinance.BasketFluxPicard",
+      "keywords": [
+        "basket quotes",
+        "continuous curves",
+        "fixed point",
+        "residual certificate"
+      ],
+      "status": "certified",
+      "hypotheses": "The basket moments are uniformly bounded below on the control ball. The reference flux is close enough to the target and the moment and base flux responses have the stated Lipschitz budgets.",
+      "conclusion": "The unique correction in the closed ball matches each target flux. Its distance from a trial control is bounded by the trial flux residual divided by the moment lower bound times the contractivity gap.",
+      "proof": "Divide the target minus the reference contribution by the basket moment. The quotient preserves the ball and is a contraction for the supremum norm on finite families of continuous curves.",
+      "limits": "The stochastic law supplying the reference contribution and basket moment must satisfy the stated uniform budgets.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.occupation-stochastic-exponential-moments",
+      "title": "Stochastic-exponential moments from factorial occupation",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.Probability.integral_stochasticExponential_le_of_factorial_occupation",
+      "import_module": "Foundations.Probability.OccupationStochasticExponential",
+      "keywords": [
+        "occupation budget",
+        "stochastic exponential",
+        "inverse moments",
+        "localization"
+      ],
+      "status": "certified",
+      "hypotheses": "A single nonnegative occupation controls the magnitude of the drift and the quadratic variation, and has a factorial moment bound. The stated doubled exponential has expectation at most one and the occupation test fits within the geometric radius.",
+      "conclusion": "Positive and inverse moments of the multiplier are integrable with the explicit reciprocal square-root bound.",
+      "proof": "Use the factorial budget to sum the exponential series. Factor the stochastic exponential and apply Cauchy–Schwarz using its doubled normalization.",
+      "limits": "Derivation of the stopped variation equation and the normalization for a given stochastic model is a separate obligation.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

@@ -4696,6 +4696,23 @@ after `import Examples.ArchivedSPXDual.ExactFebruaryPrice`. [Lean source](../Exa
 
 [Compiled application](../Examples/ArchivedSPXDual/February0939.lean)
 
+### Contractive correction of continuous basket fluxes
+
+`dfm.finance.continuous-basket-flux-correction` · Level B · Certified
+
+**Hypotheses.** The basket moments are uniformly bounded below on the control ball. The reference flux is close enough to the target and the moment and base flux responses have the stated Lipschitz budgets.
+
+**Conclusion.** The unique correction in the closed ball matches each target flux. Its distance from a trial control is bounded by the trial flux residual divided by the moment lower bound times the contractivity gap.
+
+**Formal proof.** Divide the target minus the reference contribution by the basket moment. The quotient preserves the ball and is a contraction for the supremum norm on finite families of continuous curves.
+
+**Scope.** The stochastic law supplying the reference contribution and basket moment must satisfy the stated uniform budgets.
+
+Lean declaration `DufetelleMath.MathematicalFinance.existsUnique_basketFluxCorrection`
+after `import DufetelleMath.MathematicalFinance.BasketFluxPicard`. [Lean source](../DufetelleMath/MathematicalFinance/BasketFluxPicard.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Exact market verification for a finite path list
 
 `dfm.finance.sparse-two-fixing-market-witness` · Level B · Certified
@@ -4746,6 +4763,23 @@ Lean declaration `DufetelleMath.MathematicalFinance.MarketInformation.oneFixing_
 after `import DufetelleMath.MathematicalFinance.MarketWitnessReuse`. [Lean source](../DufetelleMath/MathematicalFinance/MarketWitnessReuse.lean)
 
 [Compiled application](../Examples/OneFixingCertificates.lean)
+
+### Stochastic-exponential moments from factorial occupation
+
+`dfm.finance.occupation-stochastic-exponential-moments` · Level B · Certified
+
+**Hypotheses.** A single nonnegative occupation controls the magnitude of the drift and the quadratic variation, and has a factorial moment bound. The stated doubled exponential has expectation at most one and the occupation test fits within the geometric radius.
+
+**Conclusion.** Positive and inverse moments of the multiplier are integrable with the explicit reciprocal square-root bound.
+
+**Formal proof.** Use the factorial budget to sum the exponential series. Factor the stochastic exponential and apply Cauchy–Schwarz using its doubled normalization.
+
+**Scope.** Derivation of the stopped variation equation and the normalization for a given stochastic model is a separate obligation.
+
+Lean declaration `DufetelleMath.Probability.integral_stochasticExponential_le_of_factorial_occupation`
+after `import Foundations.Probability.OccupationStochasticExponential`. [Lean source](../Foundations/Probability/OccupationStochasticExponential.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
 
 ### The Gaussian trace of a deterministic early market
 

@@ -11,5 +11,6 @@ import Foundations.Probability.GammaPowerMoments
 import Foundations.Probability.GammaHardy
 import Foundations.Probability.MartingaleIncrementSecondMoment
 import Foundations.Probability.PositiveFactorProjection
+import Foundations.Probability.OccupationStochasticExponential
 
 /-! Probability laws, couplings, martingales and continuous paths. -/
