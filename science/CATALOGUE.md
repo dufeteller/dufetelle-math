@@ -2564,6 +2564,23 @@ after `import DufetelleMath.MathematicalFinance.ObservedShockCertificate`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Exact variance-clock calibration for the physical log-spot
+
+`dfm.finance.variance-clock-calibrated-log-spot` · Level A · Certified
+
+**Hypotheses.** The bounded positive spatial profile has two continuous derivatives and the dissipative sign, the observation weight and target have positive bounds, and the autonomous factor has the stated continuity and second-moment budgets. The initial log-spot is essentially bounded and adapted to the starting filtration.
+
+**Conclusion.** A common driver yields a family of actual log-spot Itô solutions and a unique positive continuous height that realizes the prescribed weighted variance curve in that family.
+
+**Formal proof.** Apply inverse Itô on planar compact stops, identify the finite-energy noise and cancel the profile derivative in the drift. The causal occupation fixed point then calibrates the resulting physical family.
+
+**Scope.** The result concerns the family constructed on the given factor and driver. Differentiability, price-adjoint estimates and uniqueness across arbitrary weak laws require separate arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.existsUnique_varianceClock_calibration_for_logSpot`
+after `import DufetelleMath.MathematicalFinance.VarianceClockCalibratedLamperti`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockCalibratedLamperti.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Exact variance-clock calibration from a common driver
 
 `dfm.finance.variance-clock-calibration-from-driver` · Level A · Certified

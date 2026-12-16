@@ -3,6 +3,28 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.variance-clock-calibrated-log-spot",
+      "title": "Exact variance-clock calibration for the physical log-spot",
+      "domain": "mathematical-finance",
+      "name": "DufetelleMath.MathematicalFinance.existsUnique_varianceClock_calibration_for_logSpot",
+      "import_module": "DufetelleMath.MathematicalFinance.VarianceClockCalibratedLamperti",
+      "keywords": [
+        "variance clock",
+        "log-spot equation",
+        "exact calibration"
+      ],
+      "hypotheses": "The bounded positive spatial profile has two continuous derivatives and the dissipative sign, the observation weight and target have positive bounds, and the autonomous factor has the stated continuity and second-moment budgets. The initial log-spot is essentially bounded and adapted to the starting filtration.",
+      "conclusion": "A common driver yields a family of actual log-spot Itô solutions and a unique positive continuous height that realizes the prescribed weighted variance curve in that family.",
+      "proof": "Apply inverse Itô on planar compact stops, identify the finite-energy noise and cancel the profile derivative in the drift. The causal occupation fixed point then calibrates the resulting physical family.",
+      "limits": "The result concerns the family constructed on the given factor and driver. Differentiability, price-adjoint estimates and uniqueness across arbitrary weak laws require separate arguments.",
+      "tier": "A",
+      "status": "certified",
+      "related": [
+        "dfm.finance.variance-clock-calibration-from-driver"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.variance-clock-calibration-from-driver",
       "title": "Exact variance-clock calibration from a common driver",
       "domain": "mathematical-finance",

@@ -1,3 +1,4 @@
+import DufetelleMath.MathematicalFinance.VarianceClockPhysicalIto
 import DufetelleMath.MathematicalFinance.VarianceClockLamperti
 import DufetelleMath.MathematicalFinance.VarianceClockPhysicalCoupling
 import DufetelleMath.MathematicalFinance.VarianceClockOccupation
@@ -166,5 +167,72 @@ theorem existsUnique_varianceClock_calibration_of_profile
     (fun ω => F (x₀ ω)) hz₀ hDa hCa' hSign' (by positivity) (by positivity) hLipa hBound
     G hU hLip w hw hWgt hWLip
   exact ⟨F,J,Z,hF,hZ,hCal⟩
+
+/-- The common-driver calibration gives a physical log-spot family,
+with a genuine Itô certificate at each height and a unique positive
+continuous height matching the target occupied variance. -/
+theorem existsUnique_varianceClock_calibration_for_logSpot
+    (d : OriginalLSVCoefficientValues) (hT : 0 < d.T)
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (ℱ : Filtration (Icc (0 : ℝ) d.T) (inferInstance : MeasurableSpace Ω))
+    (W : Icc (0 : ℝ) d.T → Ω → ℝ) (hW : Martingale W ℱ μ)
+    (hWsq : Martingale (fun t ω => (W t ω)^2-t.1) ℱ μ)
+    (hW₂ : ∀ t, MemLp (W t) 2 μ) (hWc : ∀ ω, Continuous (W · ω))
+    (g : C(Icc (0 : ℝ) d.T, ℝ)) (V : Ω → C(Icc (0 : ℝ) d.T, ℝ))
+    (hVm : Measurable V) (hVa : StronglyAdapted ℱ (fun t ω => V ω t))
+    (hV₀ : ∀ ω t, 0 ≤ V ω t) (hV : ∀ t, Integrable (fun ω => V ω t) μ)
+    {gmin gmax mmin mmax wmin wmax v₂ Lw : ℝ}
+    (hg₀ : 0 < gmin) (hm₀ : 0 < mmin) (hw₀ : 0 < wmin) (hLw : 0 ≤ Lw)
+    (hg : ∀ t, g t ∈ Icc gmin gmax)
+    (hMean : ∀ t, (∫ ω, V ω t ∂μ) ∈ Icc mmin mmax)
+    (hV₂ : ∀ t, MemLp (fun ω => V ω t) 2 μ ∧ Real.sqrt (∫ ω, (V ω t)^2 ∂μ) ≤ v₂)
+    (hDV : ∀ t, Tendsto (fun s => ∫ ω, |V ω s-V ω t| ∂μ) (𝓝 t) (𝓝 0))
+    (x₀ : Ω → ℝ) (hx₀ : StronglyMeasurable[ℱ ⟨0,le_rfl,hT.le⟩] x₀)
+    {R₀ : ℝ} (hxBound : ∀ᵐ ω ∂μ, |x₀ ω| ≤ R₀)
+    {h h' h'' : ℝ → ℝ} (hD : ∀ x, HasDerivAt h (h' x) x)
+    (hD' : ∀ x, HasDerivAt h' (h'' x) x) (hC'' : Continuous h'') (hp : ∀ x, 0 < h x)
+    (hSign : ∀ x, 0 ≤ h' x+h'' x) {upper L B : ℝ} (hUpper : ∀ x, h x ≤ upper)
+    (hL : ∀ x, |h' x+h'' x| ≤ L) (hB : ∀ x, |h x+h' x| ≤ B)
+    (w : ℝ → ℝ) (hw : Continuous w) (hWgt : ∀ z, w z ∈ Icc wmin wmax)
+    (hWLip : ∀ x y, |w x-w y| ≤ Lw*|x-y|) :
+    let P := C(Icc (0 : ℝ) d.T, ℝ)
+    let ℱc := relativeCompletedFiltration μ ℱ
+    ∃ X N : P → Ω → P,
+      (∀ u, Measurable (X u) ∧ StronglyAdapted ℱc (fun t ω => X u ω t) ∧
+        Measurable (N u) ∧ Martingale (fun t ω => N u ω t) ℱc μ ∧
+        d.IsFiniteEnergyItoIntegral hT.le μ ℱc W
+          (d.progressiveRealExtension hT.le (fun t ω => h (X u ω t)*(u t*Real.sqrt (V ω t))))
+          (fun t ω => N u ω t) ∧
+        ∀ᵐ ω ∂μ, ∀ t, X u ω t = x₀ ω+N u ω t-∫ s in (0 : ℝ)..(t : ℝ),
+          let r := scalarTimeClamp d.T hT.le s
+          (u r*h (X u ω r))^2*V ω r/2) ∧
+      ∃! u : P, (∀ t, 0 < u t) ∧
+        ∀ t, (u t)^2 * varianceClockOccupation μ (fun ω => V ω t) (fun ω => X u ω t) w = g t := by
+  classical
+  intro P ℱc
+  obtain ⟨F,J,Z,hF,hZ,hCal⟩ := existsUnique_varianceClock_calibration_of_profile
+    d hT μ ℱ W hW hWsq hW₂ hWc g V hVm hVa hV₀ hV hg₀ hm₀ hw₀ hLw hg hMean hV₂ hDV
+    x₀ hx₀ hD hD' hC'' hp hSign hUpper hL hB w hw hWgt hWLip
+  let G : C(ℝ,ℝ) := ⟨F.symm,F.symm.continuous⟩
+  let X := fun (u : P) ω => G.comp (Z u ω)
+  obtain ⟨R,hR⟩ := (isCompact_Icc.image F.continuous : IsCompact (F '' Icc (-R₀) R₀)).isBounded.exists_norm_le
+  have hF₀ : ∀ᵐ ω ∂μ, |F (x₀ ω)| ≤ R :=
+    hxBound.mono (fun ω h => by simpa only [Real.norm_eq_abs] using hR _ ⟨x₀ ω,abs_le.mp h,rfl⟩)
+  have hVa' : StronglyAdapted ℱc (fun t ω => V ω t) :=
+    fun t => (hVa t).mono (le_relativeCompletedFiltration μ ℱ t)
+  have ha (x : ℝ) : |(h x+h' x)/2| ≤ B/2 := by
+    rw [abs_div,abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+    exact div_le_div_of_nonneg_right (hB x) (by norm_num)
+  have hN (u : P) := varianceClock_inverse_solves_logSpot d hT μ ℱc
+    (relativeCompletedFiltration_idempotent μ ℱ) W (martingale_relativeCompleted μ ℱ W hW)
+    (martingale_relativeCompleted μ ℱ _ hWsq) hW₂ hWc u V (Z u) (J u) hVa' (hZ u).2.2.2.2.1
+    hV₀ (hZ u).2.1 (hZ u).2.2.1 hD hD' hC'' hp hUpper ha F hF x₀ hF₀
+    (ae_of_all _ (hZ u).2.2.2.2.2)
+  choose N hNm hNM hNI hEq using hN
+  refine ⟨X,N,fun u => ⟨?_,?_,hNm u,hNM u,hNI u,hEq u⟩,hCal⟩
+  · apply ContinuousMap.measurable_iff_eval.mpr
+    intro t
+    exact G.continuous.measurable.comp ((ContinuousMap.measurable_eval t).comp (hZ u).2.2.2.1)
+  · exact fun t => G.continuous.comp_stronglyMeasurable ((hZ u).2.2.2.2.1 t)
 
 end DufetelleMath.MathematicalFinance
