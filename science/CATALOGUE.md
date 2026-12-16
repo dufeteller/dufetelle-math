@@ -4798,6 +4798,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingGammaEnergy`. [Lean sou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Exact conjugation of the moving CIR pivot equation
+
+`dfm.finance.cir-fixed-pivot-conjugation` · Level B · Certified
+
+**Hypotheses.** The reference factor is in the positive gamma interior and the normalized balance holds at the point with the indicated time and spatial derivatives.
+
+**Conclusion.** Multiplication by the half-tilt exponential gives the fixed-pivot balance with the positive factor potential at half the tilt speed and the exact vertical flux correction.
+
+**Formal proof.** Differentiate the conjugating multiplier in time and in the factor coordinate and apply the product rule to both fluxes.
+
+**Scope.** The pointwise balance and the two energy estimates apply on their indicated domains. The closed weak graph and the construction of the physical branch remain separate obligations.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingPivot_conjugate_normalized_equation`
+after `import DufetelleMath.MathematicalFinance.CIRFixedPivotConjugation`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFixedPivotConjugation.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Exact market verification for a finite path list
 
 `dfm.finance.sparse-two-fixing-market-witness` · Level B · Certified

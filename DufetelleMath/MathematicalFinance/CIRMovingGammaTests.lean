@@ -1,3 +1,4 @@
+import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import DufetelleMath.MathematicalFinance.TiltedGammaMoments
 import Foundations.Analysis.MovingMassGalerkin
 import Foundations.Probability.GammaPowerMoments
@@ -153,5 +154,94 @@ theorem exists_cirCenteredTensor_mass
       (price i) (price j) (fiber i) (fiber j) (hp i j) (hfiber i) (hfiber j) (hbound i) (hbound j) 0
   · simpa only [pow_one] using integrable_cirCenteredTensor_pair μ hν hr hu
       (price i) (price j) (fiber i) (fiber j) (hp i j) (hfiber i) (hfiber j) (hbound i) (hbound j) 1
+
+/-- The raw tilted gamma moment is its gamma moment at the lowered
+rate, multiplied by the normalization of the exponential tilt. -/
+theorem integral_gammaMeasure_expTilt_pow {ν rate tilt : ℝ}
+    (hν : 0 < ν) (hr : 0 < rate) (ht : tilt < rate) (n : ℕ) :
+    (∫ y, Real.exp (tilt*y)*y^n ∂gammaMeasure ν rate) =
+      (rate/(rate-tilt))^ν * (Real.Gamma (ν+n)/(Real.Gamma ν*(rate-tilt)^n)) := by
+  have hMeas : Measurable (fun y => ENNReal.ofReal (Real.exp (tilt*y))) := by fun_prop
+  have hEq := integral_withDensity_eq_integral_toReal_smul (μ := gammaMeasure ν rate) hMeas
+    (Eventually.of_forall (fun _ => ENNReal.ofReal_lt_top)) (fun y : ℝ => y^n)
+  simp only [ENNReal.toReal_ofReal (Real.exp_nonneg _), smul_eq_mul] at hEq
+  rw [← hEq, gammaMeasure_withDensity_expTilt hr ht, integral_smul_measure,
+    ENNReal.toReal_ofReal (by positivity)]
+  congr 1
+  simpa only [Real.rpow_natCast] using DufetelleMath.Probability.integral_gammaMeasure_rpow
+    (a := ν) (r := rate-tilt) (t := (n : ℝ)) hν (sub_pos.mpr ht) (by positivity)
+
+/-- A polynomial envelope on a CIR source yields a squared moving-pivot
+budget proportional to the duration. The spatial and gamma moments are
+separated, with the latter computed at the largest permitted tilt. -/
+theorem integral_gammaTilt_shortSource_sq_le
+    {X : Type*} [MeasurableSpace X] (μ : Measure X) [SFinite μ]
+    {ν rate upper T C : ℝ} (hν : 0 < ν) (hr : 0 < rate) (hu : upper < rate)
+    (hT : 0 ≤ T) (n : ℕ)
+    (tilt : ℝ → ℝ) (profile : X → ℝ) (source : ℝ × (X × ℝ) → ℝ)
+    (hTiltMeas : Measurable tilt) (hSourceMeas : Measurable source)
+    (hTilt : ∀ t ∈ Ioc 0 T, tilt t ≤ upper)
+    (hProfile : Integrable (fun x => (profile x)^2) μ)
+    (hSource : ∀ t ∈ Ioc 0 T, ∀ x y, 0 < y →
+      |source (t,x,y)| ≤ C * |profile x| * y^n) :
+    let joint := (volume.restrict (Ioc 0 T)).prod (μ.prod (gammaMeasure ν rate))
+    Integrable (fun z => Real.exp (tilt z.1*z.2.2)*(source z)^2) joint ∧
+    (∫ z, Real.exp (tilt z.1*z.2.2)*(source z)^2 ∂joint) ≤
+      T*C^2 * (∫ x, (profile x)^2 ∂μ) *
+        ((rate/(rate-upper))^ν * (Real.Gamma (ν+2*n)/(Real.Gamma ν*(rate-upper)^(2*n)))) := by
+  intro joint
+  let γ := gammaMeasure ν rate
+  let time := volume.restrict (Ioc 0 T)
+  let : IsProbabilityMeasure γ := isProbabilityMeasure_gammaMeasure hν hr
+  let : NullSingletonClass γ := by dsimp only [γ, gammaMeasure]; infer_instance
+  have hypos : ∀ᵐ y ∂γ, 0 < y := by
+    filter_upwards [ae_nonneg_gammaMeasure ν rate, γ.ae_ne (0 : ℝ)] with y hy hne
+    exact lt_of_le_of_ne hy hne.symm
+  have hyProd : ∀ᵐ z : X × ℝ ∂μ.prod γ, 0 < z.2 := by
+    rw [Measure.ae_prod_iff_ae_ae (measurableSet_lt measurable_const measurable_snd)]
+    exact Eventually.of_forall (fun _ => hypos)
+  have hjoint : ∀ᵐ z : ℝ × (X × ℝ) ∂joint, z.1 ∈ Ioc 0 T ∧ 0 < z.2.2 := by
+    change ∀ᵐ z : ℝ × (X × ℝ) ∂time.prod (μ.prod γ), _
+    have hm : MeasurableSet {z : ℝ × (X × ℝ) | z.1 ∈ Ioc 0 T ∧ 0 < z.2.2} :=
+      (measurable_fst measurableSet_Ioc).inter
+        (measurableSet_lt measurable_const (measurable_snd.comp measurable_snd))
+    rw [Measure.ae_prod_iff_ae_ae hm]
+    filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
+    exact hyProd.mono (fun _ hy => ⟨ht,hy⟩)
+  let moment (y : ℝ) := Real.exp (upper*y)*y^(2*n)
+  have hMoment : Integrable moment γ := integrable_gammaMeasure_expTilt_pow hν hr hu (2*n)
+  have hBound : Integrable (fun z : ℝ × (X × ℝ) => C^2*((profile z.2.1)^2*moment z.2.2)) joint :=
+    (integrable_const (μ := time) (C^2)).mul_prod (hProfile.mul_prod hMoment)
+  let energy (z : ℝ × (X × ℝ)) := Real.exp (tilt z.1*z.2.2)*(source z)^2
+  have hEnergy₀ (z : ℝ × (X × ℝ)) : 0 ≤ energy z :=
+    mul_nonneg (Real.exp_nonneg _) (sq_nonneg _)
+  have hdom : ∀ᵐ z ∂joint, energy z ≤ C^2*((profile z.2.1)^2*moment z.2.2) := by
+    filter_upwards [hjoint] with z hz
+    have hs := hSource z.1 hz.1 z.2.1 z.2.2 hz.2
+    have hsq := pow_le_pow_left₀ (abs_nonneg _) hs 2
+    rw [sq_abs, mul_pow, mul_pow, sq_abs, ← pow_mul] at hsq
+    have hexp := Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right (hTilt z.1 hz.1) hz.2.le)
+    change _ ≤ C^2*((profile z.2.1)^2*(Real.exp (upper*z.2.2)*z.2.2^(2*n)))
+    exact (mul_le_mul hexp hsq (sq_nonneg _) (Real.exp_nonneg _)).trans_eq
+      (by rw [Nat.mul_comm n 2]; ring)
+  have iEnergy : Integrable energy joint :=
+    hBound.mono' (by fun_prop) (hdom.mono (fun z hz => by rwa [Real.norm_eq_abs, abs_of_nonneg (hEnergy₀ z)]))
+  refine ⟨iEnergy, ?_⟩
+  have h := integral_mono_ae iEnergy hBound hdom
+  have hProd :
+      (∫ z : ℝ × (X × ℝ), C^2*((profile z.2.1)^2*moment z.2.2) ∂joint) =
+        (∫ _ : ℝ, C^2 ∂time) * (∫ x, (profile x)^2 ∂μ) * ∫ y, moment y ∂γ := by
+    change (∫ z : ℝ × (X × ℝ), C^2*((profile z.2.1)^2*moment z.2.2) ∂time.prod (μ.prod γ)) = _
+    rw [integral_prod_mul (fun _ : ℝ => C^2) (fun z : X × ℝ => (profile z.1)^2 * moment z.2),
+      integral_prod_mul (fun x => (profile x)^2) moment, mul_assoc]
+  have hTime : (∫ _ : ℝ, C^2 ∂time) = T*C^2 := by
+    rw [integral_const, smul_eq_mul, measureReal_def]
+    have hLength : time univ = ENNReal.ofReal T := by
+      simp [time, Measure.restrict_apply, Real.volume_Ioc]
+    rw [hLength, ENNReal.toReal_ofReal hT]
+  have hValue : (∫ y, moment y ∂γ) =
+      (rate/(rate-upper))^ν * (Real.Gamma (ν+2*n)/(Real.Gamma ν*(rate-upper)^(2*n))) := by
+    simpa only [Nat.cast_mul, Nat.cast_ofNat] using integral_gammaMeasure_expTilt_pow hν hr hu (2*n)
+  rwa [hProd, hTime, hValue] at h
 
 end DufetelleMath.MathematicalFinance

@@ -7815,6 +7815,31 @@
         "dfm.analysis.moving-mass-galerkin-energy"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-fixed-pivot-conjugation",
+      "title": "Exact conjugation of the moving CIR pivot equation",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingPivot_conjugate_normalized_equation",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRFixedPivotConjugation",
+      "keywords": [
+        "CIR factor",
+        "moving gamma pivot",
+        "fixed pivot",
+        "normalized flux",
+        "conjugation"
+      ],
+      "status": "certified",
+      "hypotheses": "The reference factor is in the positive gamma interior and the normalized balance holds at the point with the indicated time and spatial derivatives.",
+      "conclusion": "Multiplication by the half-tilt exponential gives the fixed-pivot balance with the positive factor potential at half the tilt speed and the exact vertical flux correction.",
+      "proof": "Differentiate the conjugating multiplier in time and in the factor coordinate and apply the product rule to both fluxes.",
+      "limits": "The pointwise balance and the two energy estimates apply on their indicated domains. The closed weak graph and the construction of the physical branch remain separate obligations.",
+      "related": [
+        "dfm.finance.cir-moving-principal-coercivity",
+        "dfm.analysis.moving-mass-galerkin-energy"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
