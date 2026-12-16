@@ -857,6 +857,23 @@ This result was already indexed in release 1.0.0.
 
 [Compiled application](../Examples/DisciplinaryAnalysis.lean)
 
+### Galerkin energy with exponentially tilted mass
+
+`dfm.analysis.moving-mass-galerkin-energy` · Level B · Certified
+
+**Hypotheses.** The finite test family is independent modulo the reference measure. A common exponential envelope controls the mass entries and their first factor moments. The stiffness matrix is continuous in time and the source is integrable.
+
+**Conclusion.** The Galerkin curve attains the initial trace and satisfies the almost-everywhere energy balance with the factor-weighted mass term at exactly half the tilt speed.
+
+**Formal proof.** Prove positivity of the mass matrix from its weighted squared norm and invert it on the full interval. Solve the resulting integral equation by the factorial Volterra estimate and differentiate the finite quadratic form.
+
+**Scope.** Passing to the closed physical energy domain requires uniform current estimates and approximation by the chosen test spaces.
+
+Lean declaration `DufetelleMath.Analysis.exists_expTilt_galerkin_energy_curve`
+after `import Foundations.Analysis.MovingMassGalerkin`. [Lean source](../Foundations/Analysis/MovingMassGalerkin.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Mixed Sobolev closure for interval sections
 
 `dfm.analysis.mixed-sobolev-closure` · Level B · Certified

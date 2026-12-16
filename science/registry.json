@@ -7720,6 +7720,30 @@
       "limits": "Applications supply the invariant ball, derivative budgets and appropriate state and source spaces.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.moving-mass-galerkin-energy",
+      "title": "Galerkin energy with exponentially tilted mass",
+      "domain": "analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.exists_expTilt_galerkin_energy_curve",
+      "import_module": "Foundations.Analysis.MovingMassGalerkin",
+      "keywords": [
+        "Galerkin",
+        "moving mass matrix",
+        "exponential tilt",
+        "energy identity",
+        "integrable forcing"
+      ],
+      "status": "certified",
+      "hypotheses": "The finite test family is independent modulo the reference measure. A common exponential envelope controls the mass entries and their first factor moments. The stiffness matrix is continuous in time and the source is integrable.",
+      "conclusion": "The Galerkin curve attains the initial trace and satisfies the almost-everywhere energy balance with the factor-weighted mass term at exactly half the tilt speed.",
+      "proof": "Prove positivity of the mass matrix from its weighted squared norm and invert it on the full interval. Solve the resulting integral equation by the factorial Volterra estimate and differentiate the finite quadratic form.",
+      "limits": "Passing to the closed physical energy domain requires uniform current estimates and approximation by the chosen test spaces.",
+      "related": [
+        "dfm.finance.cir-tilted-horizontal-coercivity"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

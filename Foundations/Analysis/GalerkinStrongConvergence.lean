@@ -1,12 +1,14 @@
 import Mathlib.Analysis.Normed.Operator.NormedSpace
 import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Analysis.Normed.Module.WeakDual
 import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Tactic
 
-/-! A consistency estimate for projected primal and dual equations. -/
+/-! Consistency and weak limits for projected primal and dual equations. -/
 
-open Filter
-open scoped Topology
+open Filter InnerProductSpace Metric Set
+open scoped Topology RealInnerProductSpace
 
 set_option autoImplicit false
 
@@ -126,5 +128,57 @@ theorem tendsto_payoff_of_converging_directions
     simpa only [mul_zero] using hDiff.const_mul C
   have hZ := (tendsto_zero_iff_norm_tendsto_zero).2 hNorm
   simpa only [map_sub,sub_add_cancel,zero_add] using hZ.add hPoint
+
+section WeakLimit
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+  [TopologicalSpace.SeparableSpace H]
+
+/-- A bounded sequence in a separable real Hilbert space has a weakly
+convergent subsequence with the same bound. -/
+theorem exists_subseq_weak_of_norm_le (u : ℕ → H) {R : ℝ} (hR : ∀ n, ‖u n‖ ≤ R) :
+    ∃ x : H, ‖x‖ ≤ R ∧ ∃ φ : ℕ → ℕ, StrictMono φ ∧
+      ∀ f : H →L[ℝ] ℝ, Tendsto (fun n => f (u (φ n))) atTop (𝓝 (f x)) := by
+  let w (n : ℕ) : WeakDual ℝ H := StrongDual.toWeakDual (toDual ℝ H (u n))
+  let s : Set (WeakDual ℝ H) := WeakDual.toStrongDual ⁻¹' closedBall (0 : StrongDual ℝ H) R
+  have hs : IsSeqCompact s := WeakDual.isSeqCompact_closedBall (𝕜 := ℝ) (E := H) 0 R
+  have hmem (n : ℕ) : w n ∈ s := by
+    change dist (WeakDual.toStrongDual (StrongDual.toWeakDual (toDual ℝ H (u n)))) 0 ≤ R
+    rw [StrongDual.toStrongDual_toWeakDual, dist_zero_right, (toDual ℝ H).norm_map]
+    exact hR n
+  obtain ⟨v, hv, φ, hφ, hlim⟩ := hs.subseq_of_frequently_in
+    (Frequently.of_forall hmem)
+  let x := (toDual ℝ H).symm (WeakDual.toStrongDual v)
+  refine ⟨x, ?_, φ, hφ, fun f => ?_⟩
+  · rw [(toDual ℝ H).symm.norm_map]
+    exact (mem_closedBall_zero_iff.mp hv)
+  · let y := (toDual ℝ H).symm f
+    have h := (WeakDual.eval_continuous y).continuousAt.tendsto.comp hlim
+    have hreal (z : H) : ⟪z, y⟫_ℝ = f z := by
+      rw [real_inner_comm]
+      exact toDual_symm_apply
+    have hfx : v y = f x := calc
+      v y = ⟪x, y⟫_ℝ := by
+        change WeakDual.toStrongDual v y = ⟪(toDual ℝ H).symm (WeakDual.toStrongDual v), y⟫_ℝ
+        exact toDual_symm_apply.symm
+      _ = f x := hreal x
+    change Tendsto (fun n => StrongDual.toWeakDual (toDual ℝ H (u (φ n))) y)
+      atTop (𝓝 (v y)) at h
+    simpa only [StrongDual.toWeakDual_apply, toDual_apply_apply, hreal, hfx] using h
+
+/-- If each test equation holds at every sufficiently fine Galerkin
+level, a bounded sequence yields a solution of all test equations. -/
+theorem exists_weak_solution_of_galerkin_tests
+    {ι : Type*} (u : ℕ → H) {R : ℝ} (hR : ∀ n, ‖u n‖ ≤ R)
+    (test : ι → H →L[ℝ] ℝ) (right : ι → ℝ)
+    (hEquation : ∀ i, ∀ᶠ n in atTop, test i (u n) = right i) :
+    ∃ x : H, ‖x‖ ≤ R ∧ ∀ i, test i x = right i := by
+  obtain ⟨x, hx, φ, hφ, hlim⟩ := exists_subseq_weak_of_norm_le u hR
+  refine ⟨x, hx, fun i => ?_⟩
+  have heq : (fun n => test i (u (φ n))) =ᶠ[atTop] (fun _ => right i) :=
+    hφ.tendsto_atTop.eventually (hEquation i)
+  exact tendsto_nhds_unique (hlim (test i)) (tendsto_const_nhds.congr' heq.symm)
+
+end WeakLimit
 
 end DufetelleMath.Analysis
