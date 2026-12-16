@@ -38,6 +38,8 @@ import Foundations.Analysis.EvolutionGraphCommutator
 import Foundations.Analysis.EvolutionSpatialDifferenceBound
 import Foundations.Analysis.ZeroTraceSpatialDerivative
 import Foundations.Analysis.ZeroTraceSpatialDerivativeLoadLimit
+import Foundations.Analysis.HigherTranslationDerivatives
+import Foundations.Analysis.BochnerTranslationDerivative
 import Foundations.Analysis.EvolutionHeavyLift
 import Foundations.Analysis.BochnerWeakDerivativeExtraction
 import Foundations.Analysis.ZeroTraceGraphTransport

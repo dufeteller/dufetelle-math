@@ -8725,6 +8725,30 @@
         "dfm.finance.cir-weighted-price-shift-adjoint"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-bochner-flux-price-derivative",
+      "title": "Strong price derivative of weakly differentiable CIR flux data",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.hasDerivAt_cirBochnerFluxPriceOrbit_of_weakDerivative",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRBochnerFluxPriceDerivative",
+      "keywords": [
+        "CIR evolution",
+        "normalized flux pair",
+        "Bochner space",
+        "weak price derivative"
+      ],
+      "status": "certified",
+      "hypotheses": "The positive CIR parameters give gamma shape above one. The normalized flux pair and its weak price derivative are both square-integrable in the selected time and factor weight.",
+      "conclusion": "The price translation of the normalized flux pair has the specified strong derivative in the Bochner norm at zero.",
+      "proof": "Compact interior tests identify the pointwise translation generator by the fundamental theorem of calculus. The translation norm controls the squared difference quotient on a neighborhood, so dominated convergence lifts the derivative to the Bochner space.",
+      "limits": "The statement uses the fixed stationary factor weights and a pointwise weak derivative identity for almost every time.",
+      "related": [
+        "dfm.finance.cir-bochner-physical-flux-price-increment",
+        "dfm.finance.cir-centered-zero-trace-price-derivative"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

@@ -5393,6 +5393,23 @@ after `import Foundations.Probability.OccupationStochasticExponential`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Strong price derivative of weakly differentiable CIR flux data
+
+`dfm.finance.cir-bochner-flux-price-derivative` · Level B · Certified
+
+**Hypotheses.** The positive CIR parameters give gamma shape above one. The normalized flux pair and its weak price derivative are both square-integrable in the selected time and factor weight.
+
+**Conclusion.** The price translation of the normalized flux pair has the specified strong derivative in the Bochner norm at zero.
+
+**Formal proof.** Compact interior tests identify the pointwise translation generator by the fundamental theorem of calculus. The translation norm controls the squared difference quotient on a neighborhood, so dominated convergence lifts the derivative to the Bochner space.
+
+**Scope.** The statement uses the fixed stationary factor weights and a pointwise weak derivative identity for almost every time.
+
+Lean declaration `DufetelleMath.MathematicalFinance.hasDerivAt_cirBochnerFluxPriceOrbit_of_weakDerivative`
+after `import DufetelleMath.MathematicalFinance.CIRBochnerFluxPriceDerivative`. [Lean source](../DufetelleMath/MathematicalFinance/CIRBochnerFluxPriceDerivative.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### The Gaussian trace of a deterministic early market
 
 `dfm.finance.gaussian-point-start-trace` · Level B · Certified
