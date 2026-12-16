@@ -2817,6 +2817,23 @@ after `import DufetelleMath.MathematicalFinance.FixingMalliavinWeights`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Local C¹,¹ calibration for a variance clock on a common stochastic driver
+
+`dfm.finance.variance-clock-driver-calibration-local-c11` · Level A · Certified
+
+**Hypotheses.** The unit-clock driver and the continuous autonomous factor satisfy the stated measurability, continuity and moment budgets. The transformed drift and observation weight satisfy the stated derivative bounds, and the target curve is strictly positive.
+
+**Conclusion.** The common driver constructs a continuous adapted Lamperti family. In a neighborhood of every strictly positive target, the unique positive height calibrates the occupation curve and depends on the target with a locally Lipschitz Fréchet derivative.
+
+**Formal proof.** Construct the family with finite-energy Itô forcing. Combine the causal second-moment coupling and uniform fourth-moment occupation remainder, then apply the positive root and weighted fixed-point differentiation results.
+
+**Scope.** The profiles in this theorem are expressed in Lamperti coordinates. The derivative of a payoff price and its adjoint are separate results.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_varianceClock_calibration_localC11_from_driver`
+after `import DufetelleMath.MathematicalFinance.VarianceClockCommonDriverCalibrationC11`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockCommonDriverCalibrationC11.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Local variance risk density on the smooth periodic core
 
 `dfm.pde.periodic-lsv-local-variance-risk-density` · Level A · Certified

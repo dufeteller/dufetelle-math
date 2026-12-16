@@ -3,6 +3,30 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.variance-clock-driver-calibration-local-c11",
+      "title": "Local C¹,¹ calibration for a variance clock on a common stochastic driver",
+      "domain": "mathematical-finance",
+      "name": "DufetelleMath.MathematicalFinance.exists_varianceClock_calibration_localC11_from_driver",
+      "import_module": "DufetelleMath.MathematicalFinance.VarianceClockCommonDriverCalibrationC11",
+      "keywords": [
+        "variance clock",
+        "exact calibration",
+        "autonomous factor",
+        "Lamperti flow"
+      ],
+      "hypotheses": "The unit-clock driver and the continuous autonomous factor satisfy the stated measurability, continuity and moment budgets. The transformed drift and observation weight satisfy the stated derivative bounds, and the target curve is strictly positive.",
+      "conclusion": "The common driver constructs a continuous adapted Lamperti family. In a neighborhood of every strictly positive target, the unique positive height calibrates the occupation curve and depends on the target with a locally Lipschitz Fréchet derivative.",
+      "proof": "Construct the family with finite-energy Itô forcing. Combine the causal second-moment coupling and uniform fourth-moment occupation remainder, then apply the positive root and weighted fixed-point differentiation results.",
+      "limits": "The profiles in this theorem are expressed in Lamperti coordinates. The derivative of a payoff price and its adjoint are separate results.",
+      "tier": "A",
+      "status": "certified",
+      "related": [
+        "dfm.finance.variance-clock-calibration-local-c11",
+        "dfm.finance.variance-clock-occupation-frechet-derivative"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.variance-clock-calibration-local-c11",
       "title": "Locally Lipschitz derivative of the exact variance-clock calibration",
       "domain": "mathematical-finance",
