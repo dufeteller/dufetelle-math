@@ -4307,6 +4307,23 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockOccupationFrechet`.
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform comparison of integer price bands with exponential windows
+
+`dfm.finance.noncompact-price-window-comparison` · Level A · Certified
+
+**Hypotheses.** The price coordinate is measurable and the underlying integrand is nonnegative on a measured space.
+
+**Conclusion.** Uniform integral bounds over bands imply uniform windowed bounds with a finite comparison constant. Each band integral is controlled by its own windowed integral.
+
+**Formal proof.** Use the floor partition, a lower bound on one band, and a summable geometric upper bound on every band after translating the integer index.
+
+**Scope.** This comparison concerns order zero; higher Sobolev comparisons and parabolic estimates require further steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.noncompactPriceWindowSq_uniform_integral_comparison`
+after `import DufetelleMath.MathematicalFinance.NoncompactUniformLocalWindow`. [Lean source](../DufetelleMath/MathematicalFinance/NoncompactUniformLocalWindow.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform small-cell inverse moments of normalized CIR occupation
 
 `dfm.finance.short-time-integrated-cir-inverse-budget` · Level A · Certified

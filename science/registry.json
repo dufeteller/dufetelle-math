@@ -3,6 +3,28 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.noncompact-price-window-comparison",
+      "title": "Uniform comparison of integer price bands with exponential windows",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.noncompactPriceWindowSq_uniform_integral_comparison",
+      "import_module": "DufetelleMath.MathematicalFinance.NoncompactUniformLocalWindow",
+      "keywords": [
+        "uniformly local norms",
+        "exponential windows",
+        "noncompact price bands"
+      ],
+      "hypotheses": "The price coordinate is measurable and the underlying integrand is nonnegative on a measured space.",
+      "conclusion": "Uniform integral bounds over bands imply uniform windowed bounds with a finite comparison constant. Each band integral is controlled by its own windowed integral.",
+      "proof": "Use the floor partition, a lower bound on one band, and a summable geometric upper bound on every band after translating the integer index.",
+      "limits": "This comparison concerns order zero; higher Sobolev comparisons and parabolic estimates require further steps.",
+      "related": [
+        "dfm.finance.noncompact-localized-variance-chart"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.noncompact-localized-variance-chart",
       "title": "Exact localized conditional variance chart on a noncompact fibre",
       "domain": "mathematical-finance",
