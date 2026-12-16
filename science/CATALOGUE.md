@@ -855,6 +855,23 @@ after `import Foundations.Analysis.ComplexResidualTube`. [Lean source](../Founda
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Continuous Hilbert pivot representative of a zero-trace Bochner graph
+
+`dfm.analysis.zero-trace-continuous-hilbert-pivot` · Level B · Certified
+
+**Hypotheses.** The state and its pivot-mass derivative are square integrable on a finite interval. Their Bochner primitive relation has zero initial trace.
+
+**Conclusion.** The state admits a continuous representative in the pivot with zero initial value. Its squared pivot norm at every time is at most twice the product of the two time L2 norms.
+
+**Formal proof.** Extend the fields by zero, average their backward translates in Bochner L2, and use the exact energy identity for the regularized primitives to obtain a uniform limit.
+
+**Scope.** The result uses a fixed Hilbert pivot and zero initial data.
+
+Lean declaration `DufetelleMath.Analysis.exists_continuousPivotTrace_of_zeroTraceTimeGraph`
+after `import Foundations.Analysis.ZeroTracePivotContinuity`. [Lean source](../Foundations/Analysis/ZeroTracePivotContinuity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Dense centered Galerkin test spans from a split mean
 
 `dfm.analysis.centered-galerkin-test-core` · Level B · Certified

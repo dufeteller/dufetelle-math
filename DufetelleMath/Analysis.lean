@@ -30,6 +30,7 @@ import Foundations.Analysis.TimeEnergyOperator
 import Foundations.Analysis.FixedPivotGalerkinExistence
 import Foundations.Analysis.FixedPivotEmbedding
 import Foundations.Analysis.EvolutionDenseTestTransfer
+import Foundations.Analysis.ZeroTracePivotContinuity
 import Foundations.Analysis.ZeroTraceGraphTransport
 import Foundations.Analysis.TimeEnergyRegularity
 import Foundations.Analysis.BoundedZeroTrace
