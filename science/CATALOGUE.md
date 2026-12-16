@@ -2851,6 +2851,23 @@ after `import DufetelleMath.MathematicalFinance.DissipativeLampertiFlowDerivativ
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Locally Lipschitz derivative of the exact variance-clock calibration
+
+`dfm.finance.variance-clock-calibration-local-c11` · Level A · Certified
+
+**Hypotheses.** The target and occupied moment have positive bounds. The occupied moment satisfies a causal square-integral estimate and a uniform quadratic expansion with respect to height on an admissible band.
+
+**Conclusion.** The unique positive calibrated height is Fréchet differentiable on a target ball. Its derivative is Lipschitz on the concentric quarter ball in the uniform norm.
+
+**Formal proof.** Use the exact square-root increment, conjugate by the exponential norm and bound the feedback derivative by the causal contraction coefficient. The fixed-point inverse transfers the uniform quadratic remainder to the calibrated height.
+
+**Scope.** The occupation assumptions are inputs to this calibration theorem. The law and price adjoint require separate model estimates.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_weightedVarianceCurve_calibration_localC11`
+after `import DufetelleMath.MathematicalFinance.VarianceClockCausalCalibrationC11`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockCausalCalibrationC11.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Mass conservation for the centered periodic LSV equation
 
 `dfm.pde.periodic-lsv-mass-conservation` · Level A · Certified

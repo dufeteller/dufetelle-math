@@ -63,6 +63,7 @@ import Foundations.Analysis.TimeGridResidual
 import Foundations.Analysis.DampedVolterraResponse
 import Foundations.Analysis.ContractiveFixedPointDerivative
 import Foundations.Analysis.ContinuousCurveDifferentiation
+import Foundations.Analysis.ContractiveFixedPointC11
 
 /-!
 # Analysis

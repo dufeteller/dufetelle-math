@@ -3,6 +3,30 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.variance-clock-calibration-local-c11",
+      "title": "Locally Lipschitz derivative of the exact variance-clock calibration",
+      "domain": "mathematical-finance",
+      "name": "DufetelleMath.MathematicalFinance.exists_weightedVarianceCurve_calibration_localC11",
+      "import_module": "DufetelleMath.MathematicalFinance.VarianceClockCausalCalibrationC11",
+      "keywords": [
+        "exact calibration",
+        "variance clock",
+        "causal contraction",
+        "Lipschitz derivative"
+      ],
+      "hypotheses": "The target and occupied moment have positive bounds. The occupied moment satisfies a causal square-integral estimate and a uniform quadratic expansion with respect to height on an admissible band.",
+      "conclusion": "The unique positive calibrated height is Fréchet differentiable on a target ball. Its derivative is Lipschitz on the concentric quarter ball in the uniform norm.",
+      "proof": "Use the exact square-root increment, conjugate by the exponential norm and bound the feedback derivative by the causal contraction coefficient. The fixed-point inverse transfers the uniform quadratic remainder to the calibrated height.",
+      "limits": "The occupation assumptions are inputs to this calibration theorem. The law and price adjoint require separate model estimates.",
+      "tier": "A",
+      "status": "certified",
+      "related": [
+        "dfm.finance.variance-clock-occupation-frechet-derivative",
+        "dfm.analysis.contractive-fixed-point-derivative"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.variance-clock-occupation-frechet-derivative",
       "title": "Uniform Fréchet derivative of the variance-clock occupation curve",
       "domain": "mathematical-finance",
