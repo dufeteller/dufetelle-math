@@ -4781,6 +4781,23 @@ after `import DufetelleMath.MathematicalFinance.BasketFluxPicard`. [Lean source]
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Correlated principal coercivity for the moving CIR gamma pivot
+
+`dfm.finance.cir-moving-principal-coercivity` · Level B · Certified
+
+**Hypotheses.** The reference shape exceeds one, the tilt is in the prescribed quarter-rate range, the correlation has a uniform absolute bound, and the horizontal test has mean zero under the original gamma law.
+
+**Conclusion.** The correlated principal quadratic form controls the horizontal and vertical energies in the moving pivot, with the correlation margin and the explicit horizontal likelihood-ratio loss.
+
+**Formal proof.** Express the mixed term as the product of the two principal gradients. Apply the pointwise quadratic bound and the horizontal comparison between original and tilted centering.
+
+**Scope.** The theorem applies to the principal coupled block. The physical inverse also uses lower-order current bounds and the closed spatial domain.
+
+Lean declaration `DufetelleMath.MathematicalFinance.gammaTilt_principal_coercivity`
+after `import DufetelleMath.MathematicalFinance.CIRMovingGammaEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingGammaEnergy.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Exact market verification for a finite path list
 
 `dfm.finance.sparse-two-fixing-market-witness` · Level B · Certified

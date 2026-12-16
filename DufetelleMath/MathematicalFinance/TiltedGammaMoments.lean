@@ -1,3 +1,4 @@
+import Foundations.MeasureTheory.CenteredDensityEnergy
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Probability.Distributions.Gamma
@@ -303,48 +304,6 @@ theorem exists_gammaTilt_referenceMeanError_uniform_le
   rw [(gammaTilt_referenceMeanError hν hr hR hS).2]
   exact (le_abs_self _).trans (h α hα)
 
-private theorem integral_weighted_pairing_sq_le
-    {Y : Type*} [MeasurableSpace Y] (μ : Measure Y) (W f g : Y → ℝ)
-    (hW : AEStronglyMeasurable W μ) (hf : AEStronglyMeasurable f μ)
-    (hg : AEStronglyMeasurable g μ) (hW₀ : ∀ᵐ y ∂μ, 0 ≤ W y)
-    (hF : Integrable (fun y => W y*(f y)^2) μ)
-    (hG : Integrable (fun y => W y*(g y)^2) μ) :
-    (∫ y, W y*f y*g y ∂μ)^2 ≤
-      (∫ y, W y*(f y)^2 ∂μ)*(∫ y, W y*(g y)^2 ∂μ) := by
-  let a := fun y => Real.sqrt (W y)*f y
-  let b := fun y => Real.sqrt (W y)*g y
-  have hW' := Real.continuous_sqrt.comp_aestronglyMeasurable hW
-  have haa : AEStronglyMeasurable a μ := hW'.mul hf
-  have hba : AEStronglyMeasurable b μ := hW'.mul hg
-  have haeq : (fun y => (a y)^2) =ᵐ[μ] fun y => W y*(f y)^2 :=
-    hW₀.mono fun y hy => by change (Real.sqrt (W y)*f y)^2 = _; rw [mul_pow,Real.sq_sqrt hy]
-  have hbeq : (fun y => (b y)^2) =ᵐ[μ] fun y => W y*(g y)^2 :=
-    hW₀.mono fun y hy => by change (Real.sqrt (W y)*g y)^2 = _; rw [mul_pow,Real.sq_sqrt hy]
-  have ha := (memLp_two_iff_integrable_sq haa).mpr (hF.congr haeq.symm)
-  have hb := (memLp_two_iff_integrable_sq hba).mpr (hG.congr hbeq.symm)
-  have ha' : MemLp (fun y => |a y|) 2 μ := MemLp.ae_eq (ae_of_all _ fun _ => rfl) ha.abs
-  have hb' : MemLp (fun y => |b y|) 2 μ := MemLp.ae_eq (ae_of_all _ fun _ => rfl) hb.abs
-  have hCS : (∫ y, |a y| * |b y| ∂μ) ≤
-      Real.sqrt (∫ y, (a y)^2 ∂μ)*Real.sqrt (∫ y, (b y)^2 ∂μ) := by
-    simpa only [Real.rpow_two,sq_abs,← Real.sqrt_eq_rpow] using
-      integral_mul_le_Lp_mul_Lq_of_nonneg (μ := μ) Real.HolderConjugate.two_two
-        (ae_of_all μ fun y => abs_nonneg (a y)) (ae_of_all μ fun y => abs_nonneg (b y))
-        (by simpa using ha') (by simpa using hb')
-  have hAbseq : (fun y => W y*f y*g y) =ᵐ[μ] fun y => a y*b y := hW₀.mono fun y hy => by
-    change W y*f y*g y = (Real.sqrt (W y)*f y)*(Real.sqrt (W y)*g y)
-    rw [show (Real.sqrt (W y)*f y)*(Real.sqrt (W y)*g y) =
-      (Real.sqrt (W y))^2*f y*g y by ring,Real.sq_sqrt hy]
-  have hAbs : |∫ y, W y*f y*g y ∂μ| ≤
-      Real.sqrt (∫ y, (a y)^2 ∂μ)*Real.sqrt (∫ y, (b y)^2 ∂μ) := calc
-    _ = |∫ y, a y*b y ∂μ| := by rw [integral_congr_ae hAbseq]
-    _ ≤ ∫ y, |a y*b y| ∂μ := abs_integral_le_integral_abs
-    _ ≤ _ := by simp_rw [abs_mul]; exact hCS
-  have hs := pow_le_pow_left₀ (abs_nonneg _) hAbs 2
-  rw [sq_abs,mul_pow,Real.sq_sqrt (integral_nonneg fun _ => sq_nonneg _),
-    Real.sq_sqrt (integral_nonneg fun _ => sq_nonneg _),
-    integral_congr_ae haeq,integral_congr_ae hbeq] at hs
-  exact hs
-
 /-- The original and tilted weighted means differ by at most an
 arbitrarily small multiple of the same tilted horizontal norm,
 uniformly over tilts in a sufficiently short fixed range. -/
@@ -386,8 +345,8 @@ theorem exists_gammaTilt_mean_switch_budget
     (gammaTilt_referenceMeanError hν hr hR hS).1
   have hSmall' : (∫ y, W y*(χ y)^2 ∂S) ≤ ε :=
     (gammaTilt_referenceMeanError hν hr hR hS).2.trans_le ((le_abs_self _).trans (hSmall α hα))
-  have hPair := integral_weighted_pairing_sq_le S W f χ hWmeas.aestronglyMeasurable hf
-    hχmeas.aestronglyMeasurable hW₀ hF hG
+  have hPair := (DufetelleMath.MeasureTheory.integrable_weighted_pairing_and_integral_sq_le
+    S W f χ hWmeas.aestronglyMeasurable hf hχmeas.aestronglyMeasurable hW₀ hF hG).2
   have heq : (fun y => W y*f y*χ y) =ᵐ[S] fun y => m y*π y*f y-K y*f y := by
     filter_upwards [hSupp] with y hy
     have he : m y*P y = rate/(rate-α)*K y :=

@@ -7790,6 +7790,31 @@
         "dfm.finance.cir-diffusion-flux-zero-trace"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-principal-coercivity",
+      "title": "Correlated principal coercivity for the moving CIR gamma pivot",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.gammaTilt_principal_coercivity",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingGammaEnergy",
+      "keywords": [
+        "CIR factor",
+        "correlation",
+        "gamma tilt",
+        "principal form",
+        "coercivity"
+      ],
+      "status": "certified",
+      "hypotheses": "The reference shape exceeds one, the tilt is in the prescribed quarter-rate range, the correlation has a uniform absolute bound, and the horizontal test has mean zero under the original gamma law.",
+      "conclusion": "The correlated principal quadratic form controls the horizontal and vertical energies in the moving pivot, with the correlation margin and the explicit horizontal likelihood-ratio loss.",
+      "proof": "Express the mixed term as the product of the two principal gradients. Apply the pointwise quadratic bound and the horizontal comparison between original and tilted centering.",
+      "limits": "The theorem applies to the principal coupled block. The physical inverse also uses lower-order current bounds and the closed spatial domain.",
+      "related": [
+        "dfm.finance.cir-tilted-horizontal-coercivity",
+        "dfm.analysis.moving-mass-galerkin-energy"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

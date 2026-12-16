@@ -1,3 +1,4 @@
+import Foundations.MeasureTheory.CenteredDensityEnergy
 import DufetelleMath.MathematicalFinance.CIRMovingGammaTests
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Foundations.Analysis.SingularBoundaryTrace
@@ -347,5 +348,38 @@ theorem integral_gammaMeasure_rankOneKernel_moments {ν rate : ℝ} (hν : 1 < �
   refine ⟨iK.congr hK.symm, (integral_congr_ae hK).trans hIntK,
     (iK.add (iW.const_mul _)).congr hW.symm, ?_⟩
   rw [integral_congr_ae hW, integral_add iK (iW.const_mul _), integral_const_mul, hIntK, hIntW]
+
+/-- The factor mean and its complementary projection are bounded in the
+horizontal energy. The common factor is the exact inverse CIR moment. -/
+theorem gammaMeasure_mean_and_centered_horizontal_energy
+    {ν rate : ℝ} (hν : 1 < ν) (hr : 0 < rate) {f : ℝ → ℝ}
+    (hf : AEStronglyMeasurable f (gammaMeasure ν rate))
+    (hF : Integrable (fun y => (rate * y / ν) * (f y)^2) (gammaMeasure ν rate)) :
+    let μ := gammaMeasure ν rate
+    let m (y : ℝ) := rate * y / ν
+    let avg := ∫ y, f y ∂μ
+    Integrable f μ ∧ avg^2 ≤ (ν/(ν-1)) * (∫ y, m y * (f y)^2 ∂μ) ∧
+      Integrable (fun y => m y * (f y - avg)^2) μ ∧
+      (∫ y, m y * (f y - avg)^2 ∂μ) ≤ (ν/(ν-1)) * (∫ y, m y * (f y)^2 ∂μ) := by
+  intro μ m avg
+  have hν₀ : 0 < ν := by linarith
+  let : IsProbabilityMeasure μ := isProbabilityMeasure_gammaMeasure hν₀ hr
+  let : NullSingletonClass μ := by dsimp only [μ, gammaMeasure]; infer_instance
+  have hmpos : ∀ᵐ y ∂μ, 0 < m y := by
+    filter_upwards [ae_nonneg_gammaMeasure ν rate, μ.ae_ne (0 : ℝ)] with y hy hne
+    exact div_pos (mul_pos hr (lt_of_le_of_ne hy hne.symm)) hν₀
+  obtain ⟨hm, _, hInv⟩ := DufetelleMath.Probability.gammaMeasure_normalizedFactor_moments hν hr
+  change (∫ y, m y ∂μ) = 1 at hm
+  change (∫ y, (m y)⁻¹ ∂μ) = ν / (ν - 1) at hInv
+  have im : Integrable m μ := by
+    by_contra hi
+    rw [integral_undef hi] at hm
+    norm_num at hm
+  have iInv : Integrable (fun y => (m y)⁻¹) μ := by
+    by_contra hi
+    rw [integral_undef hi] at hInv
+    exact (div_pos hν₀ (sub_pos.mpr hν)).ne' hInv.symm
+  have h := MeasureTheory.weighted_referenceMean_and_projection_sq_le μ im hm hmpos hf hF iInv
+  simpa only [hInv] using h
 
 end DufetelleMath.MathematicalFinance

@@ -293,4 +293,126 @@ theorem gammaMovingTilt_integrated_energy_bound
   rw [one_mul,hDint] at h
   linarith only [h]
 
+private theorem cirCoupledQuadratic_lower {r ρ X Y : ℝ} (hr : |ρ| ≤ r) :
+    (1-r)/2 * (X^2+Y^2) ≤ X^2/2 + ρ*X*Y + Y^2/2 := by
+  have hr₀ := (abs_nonneg ρ).trans hr
+  have hxy : |X*Y| ≤ (X^2+Y^2)/2 := by
+    rw [abs_mul]
+    nlinarith only [sq_nonneg (|X|-|Y|), sq_abs X, sq_abs Y]
+  have hAbs : |ρ*X*Y| ≤ r*((X^2+Y^2)/2) := by
+    rw [mul_assoc, abs_mul]
+    exact mul_le_mul hr hxy (abs_nonneg _) hr₀
+  have hNeg := (neg_le_neg hAbs).trans (neg_abs_le _)
+  linarith only [hNeg]
+
+/-- The principal correlated form on the moving gamma pivot retains the
+margin `1-r` after controlling the centered horizontal energy by the
+explicit gamma likelihood ratio. -/
+theorem gammaTilt_principal_coercivity
+    {ν rate α a ξ ρ r : ℝ} (hν : 1 < ν) (hrate : 0 < rate) (hα : 0 ≤ α) (hA : α ≤ rate/4)
+    (ha : 0 ≤ a) (hρ : |ρ| ≤ r) (hr : r ≤ 1)
+    (f g : ℝ → ℝ) (mean : ℝ)
+    (hf : AEStronglyMeasurable f (volume.restrict (Ioi (0 : ℝ))))
+    (hg : AEStronglyMeasurable g (volume.restrict (Ioi (0 : ℝ))))
+    (hfπ : IntegrableOn (fun y => gammaPDFReal ν rate y*f y) (Ioi (0 : ℝ)))
+    (hCenter : (∫ y in Ioi (0 : ℝ), gammaPDFReal ν rate y*f y) = 0)
+    (hfK : IntegrableOn (fun y => gammaPDFReal (ν+1) (rate-α) y*f y) (Ioi (0 : ℝ)))
+    (hMean : (∫ y in Ioi (0 : ℝ), gammaPDFReal (ν+1) (rate-α) y*f y) = mean)
+    (hf₂ : IntegrableOn (fun y => gammaPDFReal (ν+1) (rate-α) y*(f y)^2) (Ioi (0 : ℝ)))
+    (hg₂ : IntegrableOn (fun y => gammaPDFReal ν (rate-α) y*(y*(g y)^2)) (Ioi (0 : ℝ))) :
+    let density := gammaPDFReal ν (rate-α)
+    let m (y : ℝ) := rate*y/ν
+    let J := ν/(ν-1)*(4/3:ℝ)^(ν+1)
+    (1-r)/2 * (a/J*(∫ y in Ioi (0 : ℝ), m y*density y*(f y)^2) +
+      ξ^2*(∫ y in Ioi (0 : ℝ), density y*(y*(g y)^2))) ≤
+    ∫ y in Ioi (0 : ℝ), density y *
+      (a/2*m y*(f y-mean)^2 +
+        ρ*ξ*Real.sqrt (a*rate/ν)*y*(f y-mean)*g y + ξ^2/2*y*(g y)^2) := by
+  intro density m J
+  let S := volume.restrict (Ioi (0 : ℝ))
+  let K := gammaPDFReal (ν+1) (rate-α)
+  let X y := Real.sqrt (a*m y)*(f y-mean)
+  let Y y := ξ*Real.sqrt y*g y
+  have hR : 0 < rate-α := by linarith
+  have hν₀ : 0 < ν := by linarith
+  have hJ : 0 < J := by dsimp only [J]; positivity
+  have hnonneg (y : ℝ) : 0 ≤ density y := gammaPDFReal_nonneg hν₀ hR y
+  have hsupp : ∀ᵐ y ∂S, 0 < y := self_mem_ae_restrict (μ := volume) (s := Ioi (0 : ℝ)) measurableSet_Ioi
+  have hKInt : Integrable K S := by
+    have hK₁ : (∫ y, K y ∂S) = 1 := integral_gammaPDFReal_positive_eq_one (by positivity) hR
+    by_contra hn
+    rw [integral_undef hn] at hK₁
+    norm_num at hK₁
+  have hKf : Integrable (fun y => K y*(f y-mean)^2) S := by
+    have hE (y : ℝ) : K y*(f y-mean)^2 = K y*(f y)^2 - 2*mean*(K y*f y) + mean^2*K y := by ring
+    exact ((hf₂.sub (hfK.const_mul (2*mean))).add (hKInt.const_mul (mean^2))).congr
+      (Eventually.of_forall (fun y => (hE y).symm))
+  have hX (y : ℝ) (hy : 0 < y) : density y*(X y)^2 = a*(m y*density y*(f y-mean)^2) := by
+    have hm : 0 ≤ m y := div_nonneg (mul_nonneg hrate.le hy.le) hν₀.le
+    dsimp only [X]
+    rw [mul_pow, Real.sq_sqrt (mul_nonneg ha hm)]
+    ring
+  have hY (y : ℝ) (hy : 0 < y) : density y*(Y y)^2 = ξ^2*(density y*(y*(g y)^2)) := by
+    dsimp only [Y]
+    rw [mul_pow, mul_pow, Real.sq_sqrt hy.le]
+    ring
+  have hXY (y : ℝ) (hy : 0 < y) :
+      ρ*X y*Y y = ρ*ξ*Real.sqrt (a*rate/ν)*y*(f y-mean)*g y := by
+    dsimp only [X,Y]
+    rw [show a*m y = (a*rate/ν)*y by dsimp only [m]; ring,
+      Real.sqrt_mul (by positivity : 0 ≤ a*rate/ν)]
+    calc
+      _ = ρ*ξ*Real.sqrt (a*rate/ν)*(Real.sqrt y)^2*(f y-mean)*g y := by ring
+      _ = _ := by rw [Real.sq_sqrt hy.le]
+  have hEnergy : Integrable (fun y => m y*density y*(f y-mean)^2) S := by
+    refine (hKf.const_mul (rate/(rate-α))).congr (hsupp.mono (fun y hy => ?_))
+    change (rate/(rate-α))*(K y*(f y-mean)^2) = m y*density y*(f y-mean)^2
+    rw [show m y*density y = (rate/(rate-α))*K y from
+      gammaPDFReal_tilted_normalizedFactor hν₀ hrate hR hy, mul_assoc]
+  have iX : Integrable (fun y => density y*(X y)^2) S :=
+    (hEnergy.const_mul a).congr (hsupp.mono (fun y hy => (hX y hy).symm))
+  have iY : Integrable (fun y => density y*(Y y)^2) S :=
+    (hg₂.const_mul (ξ^2)).congr (hsupp.mono (fun y hy => (hY y hy).symm))
+  have hmMeas : Measurable m := by unfold m; fun_prop
+  have hXMeas : AEStronglyMeasurable X S :=
+    ((by fun_prop : Measurable (fun y => Real.sqrt (a*m y))).aestronglyMeasurable).mul
+      (hf.sub aestronglyMeasurable_const)
+  have hYMeas : AEStronglyMeasurable Y S :=
+    ((Real.continuous_sqrt.measurable.const_mul ξ).aestronglyMeasurable).mul hg
+  have iCross := (DufetelleMath.MeasureTheory.integrable_weighted_pairing_and_integral_sq_le S density X Y
+    (measurable_gammaPDFReal _ _).aestronglyMeasurable hXMeas hYMeas
+    (Eventually.of_forall hnonneg) iX iY).1
+  let Q y := density y*( (X y)^2/2 + ρ*X y*Y y + (Y y)^2/2)
+  have iQ : Integrable Q S := by
+    refine (((iX.const_mul (1/2)).add (iCross.const_mul ρ)).add (iY.const_mul (1/2))).congr
+      (Eventually.of_forall (fun y => ?_))
+    simp only [Pi.add_apply, Q]
+    ring
+  let C := (1-r)/2
+  have hQ : (∫ y, C*(density y*(X y)^2+density y*(Y y)^2) ∂S) ≤ ∫ y, Q y ∂S := by
+    refine integral_mono_ae ((iX.add iY).const_mul C) iQ (Eventually.of_forall (fun y => ?_))
+    have hp := mul_le_mul_of_nonneg_left
+      (cirCoupledQuadratic_lower (X := X y) (Y := Y y) hρ) (hnonneg y)
+    convert hp using 1
+    simp only [C]
+    ring
+  have hPrincipal : (fun y => Q y) =ᵐ[S]
+      fun y => density y*(a/2*m y*(f y-mean)^2 +
+        ρ*ξ*Real.sqrt (a*rate/ν)*y*(f y-mean)*g y + ξ^2/2*y*(g y)^2) := by
+    filter_upwards [hsupp] with y hy
+    have hm : 0 ≤ m y := div_nonneg (mul_nonneg hrate.le hy.le) hν₀.le
+    dsimp only [Q]
+    rw [hXY y hy]
+    dsimp only [X,Y]
+    rw [mul_pow, Real.sq_sqrt (mul_nonneg ha hm), mul_pow, mul_pow, Real.sq_sqrt hy.le]
+    ring
+  rw [integral_const_mul, integral_add iX iY, integral_congr_ae (hsupp.mono hX), integral_const_mul,
+    integral_congr_ae (hsupp.mono hY), integral_const_mul, integral_congr_ae hPrincipal] at hQ
+  have HX : (∫ y, m y*density y*(f y)^2 ∂S) ≤ J*(∫ y, m y*density y*(f y-mean)^2 ∂S) :=
+    gammaTilt_horizontal_centered_energy_le hν hrate hα hA f mean hf hfπ hCenter hfK hMean hf₂
+  have HX' : a/J*(∫ y, m y*density y*(f y)^2 ∂S) ≤ a*(∫ y, m y*density y*(f y-mean)^2 ∂S) := by
+    exact (mul_le_mul_of_nonneg_left HX (div_nonneg ha hJ.le)).trans_eq (by field_simp [hJ.ne'])
+  have hC : 0 ≤ C := div_nonneg (sub_nonneg.mpr hr) (by norm_num)
+  exact (mul_le_mul_of_nonneg_left (add_le_add HX' le_rfl) hC).trans hQ
+
 end DufetelleMath.MathematicalFinance
