@@ -3,6 +3,27 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.terminal-smile-fourier-chart-equivalence",
+      "title": "Continuous equivalence in the weighted terminal smile Fourier charts",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.exists_terminalSmileMultiplier_fourier_chart_equiv",
+      "import_module": "DufetelleMath.MathematicalFinance.TerminalSmileFourierChart",
+      "keywords": [
+        "terminal smile",
+        "Fourier multiplier",
+        "weighted Sobolev energy",
+        "Black–Scholes"
+      ],
+      "hypotheses": "The reference volatility is nonzero and the window starts at positive time strictly before the fixing. The response uses the terminal constant-variance Fourier multiplier.",
+      "conclusion": "Multiplication by the frequency weight times the terminal multiplier is a continuous linear equivalence on the L² charts, with explicit bounds in both directions.",
+      "proof": "The multiplier has two-sided inverse-quadratic frequency bounds. Both the weighted multiplier and its reciprocal act by bounded multiplication in L² and are inverse almost everywhere.",
+      "limits": "The equivalence concerns the normalized terminal response on weighted Fourier charts. Identifying the multiplier with the first variation of the actual put premium uses a separate Duhamel formula.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.actual-variance-clock-fixing-borel-price",
       "title": "Uniform Borel price remainder for actual variance-clock fixings",
       "domain": "mathematical-finance",

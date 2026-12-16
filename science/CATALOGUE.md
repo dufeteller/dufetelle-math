@@ -2530,6 +2530,23 @@ after `import DufetelleMath.MathematicalFinance.SmileGaussianMinorant`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Continuous equivalence in the weighted terminal smile Fourier charts
+
+`dfm.finance.terminal-smile-fourier-chart-equivalence` · Level A · Certified
+
+**Hypotheses.** The reference volatility is nonzero and the window starts at positive time strictly before the fixing. The response uses the terminal constant-variance Fourier multiplier.
+
+**Conclusion.** Multiplication by the frequency weight times the terminal multiplier is a continuous linear equivalence on the L² charts, with explicit bounds in both directions.
+
+**Formal proof.** The multiplier has two-sided inverse-quadratic frequency bounds. Both the weighted multiplier and its reciprocal act by bounded multiplication in L² and are inverse almost everywhere.
+
+**Scope.** The equivalence concerns the normalized terminal response on weighted Fourier charts. Identifying the multiplier with the first variation of the actual put premium uses a separate Duhamel formula.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_terminalSmileMultiplier_fourier_chart_equiv`
+after `import DufetelleMath.MathematicalFinance.TerminalSmileFourierChart`. [Lean source](../DufetelleMath/MathematicalFinance/TerminalSmileFourierChart.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Continuous strong source at a smooth periodic reference
 
 `dfm.pde.periodic-lsv-continuous-reference-source` · Level A · Certified
