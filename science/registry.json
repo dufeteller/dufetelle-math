@@ -8557,6 +8557,30 @@
         "dfm.finance.cir-continuous-coefficient-evolution-inverse"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-centered-evolution-full-light-extension",
+      "title": "Extension of the centered CIR evolution to the full light equation",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirPhysicalLightCenteredEvolution_extendsToFull",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPhysicalCenteredFullEvolution",
+      "keywords": [
+        "CIR factor",
+        "gamma marginal",
+        "centered evolution",
+        "dual source"
+      ],
+      "status": "certified",
+      "hypotheses": "The physical light form has bounded measurable time dependence, and each coefficient representative depends only on price. The state solves the centered zero-trace equation.",
+      "conclusion": "Embedding the centered state and lifting its dual derivative gives the full light linearized equation with source evaluated on the centered part of each test.",
+      "proof": "Decompose each test into its centered part and its factor-constant lift. The constant part is orthogonal to the centered mass and annihilated by the physical form, so the graph map intertwines the evolution operators.",
+      "limits": "The test projection uses the original gamma measure and the light fixed pivot.",
+      "related": [
+        "dfm.finance.cir-centered-form-constant-test",
+        "dfm.finance.cir-continuous-coefficient-evolution-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

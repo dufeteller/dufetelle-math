@@ -33,6 +33,7 @@ import Foundations.Analysis.EvolutionDenseTestTransfer
 import Foundations.Analysis.ZeroTracePivotContinuity
 import Foundations.Analysis.ZeroTracePivotTraceMap
 import Foundations.Analysis.EvolutionCommutingGraphMap
+import Foundations.Analysis.EvolutionHeavyLift
 import Foundations.Analysis.ZeroTraceGraphTransport
 import Foundations.Analysis.TimeEnergyRegularity
 import Foundations.Analysis.BoundedZeroTrace

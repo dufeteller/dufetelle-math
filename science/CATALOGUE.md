@@ -5087,6 +5087,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCenteredFluxBounds`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Extension of the centered CIR evolution to the full light equation
+
+`dfm.finance.cir-centered-evolution-full-light-extension` · Level B · Certified
+
+**Hypotheses.** The physical light form has bounded measurable time dependence, and each coefficient representative depends only on price. The state solves the centered zero-trace equation.
+
+**Conclusion.** Embedding the centered state and lifting its dual derivative gives the full light linearized equation with source evaluated on the centered part of each test.
+
+**Formal proof.** Decompose each test into its centered part and its factor-constant lift. The constant part is orthogonal to the centered mass and annihilated by the physical form, so the graph map intertwines the evolution operators.
+
+**Scope.** The test projection uses the original gamma measure and the light fixed pivot.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPhysicalLightCenteredEvolution_extendsToFull`
+after `import DufetelleMath.MathematicalFinance.CIRPhysicalCenteredFullEvolution`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalCenteredFullEvolution.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Fixed-pivot inverse on the full physical CIR graph
 
 `dfm.finance.cir-full-fixed-pivot-inverse` · Level B · Certified
