@@ -3,6 +3,30 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.variance-clock-occupation-frechet-derivative",
+      "title": "Uniform Fréchet derivative of the variance-clock occupation curve",
+      "domain": "mathematical-finance",
+      "name": "DufetelleMath.MathematicalFinance.exists_varianceClockOccupation_hasFDerivAt",
+      "import_module": "DufetelleMath.MathematicalFinance.VarianceClockOccupationFrechet",
+      "keywords": [
+        "occupied moment",
+        "Fréchet derivative",
+        "uniform curve norm",
+        "Lamperti flow"
+      ],
+      "hypotheses": "A bounded local height band gives actual common-driver Itô paths for a nonnegative autonomous factor with bounded fixed-time second and fourth moments. The dissipative profile and the observed weight have the stated Lipschitz, derivative and Taylor bounds.",
+      "conclusion": "The occupation curve has a bounded Fréchet derivative given by the expectation of the linearized path against the factor and profile derivative. Its uniform remainder is quadratic in the height increment.",
+      "proof": "Use the coupled fourth-moment bound to make the fixed-date occupation Taylor estimates uniform. Almost-sure linearity passes through the expectation, and uniform convergence of continuous difference quotients gives a continuous linear response curve.",
+      "limits": "This result concerns the occupation map at a fixed height. Further differentiation of the positive root update and the calibrated fixed-point branch uses this map.",
+      "tier": "A",
+      "status": "certified",
+      "related": [
+        "dfm.finance.variance-clock-occupation-linearization",
+        "dfm.finance.variance-clock-ito-fourth-moment"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.variance-clock-occupation-linearization",
       "title": "First-order expected occupation remainder on the variance clock",
       "domain": "mathematical-finance",

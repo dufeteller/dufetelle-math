@@ -24,6 +24,7 @@ import Foundations.MeasureTheory.IntervalAverageDifferentiation
 import Foundations.MeasureTheory.ProductAlmostEverywhere
 import Foundations.MeasureTheory.SpaceTimeL2Translations
 import Foundations.MeasureTheory.WeightedQuadraticResidual
+import Foundations.MeasureTheory.ExpectedLinearResponse
 
 /-!
 # Measure theory

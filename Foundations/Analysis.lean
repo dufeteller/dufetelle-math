@@ -62,6 +62,7 @@ import Foundations.Analysis.BernsteinResidualBudget
 import Foundations.Analysis.TimeGridResidual
 import Foundations.Analysis.DampedVolterraResponse
 import Foundations.Analysis.ContractiveFixedPointDerivative
+import Foundations.Analysis.ContinuousCurveDifferentiation
 
 /-!
 # Analysis

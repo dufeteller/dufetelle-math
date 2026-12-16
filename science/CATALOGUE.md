@@ -3474,6 +3474,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicShortTimeSourceLocality`
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform Fréchet derivative of the variance-clock occupation curve
+
+`dfm.finance.variance-clock-occupation-frechet-derivative` · Level A · Certified
+
+**Hypotheses.** A bounded local height band gives actual common-driver Itô paths for a nonnegative autonomous factor with bounded fixed-time second and fourth moments. The dissipative profile and the observed weight have the stated Lipschitz, derivative and Taylor bounds.
+
+**Conclusion.** The occupation curve has a bounded Fréchet derivative given by the expectation of the linearized path against the factor and profile derivative. Its uniform remainder is quadratic in the height increment.
+
+**Formal proof.** Use the coupled fourth-moment bound to make the fixed-date occupation Taylor estimates uniform. Almost-sure linearity passes through the expectation, and uniform convergence of continuous difference quotients gives a continuous linear response curve.
+
+**Scope.** This result concerns the occupation map at a fixed height. Further differentiation of the positive root update and the calibrated fixed-point branch uses this map.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_varianceClockOccupation_hasFDerivAt`
+after `import DufetelleMath.MathematicalFinance.VarianceClockOccupationFrechet`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockOccupationFrechet.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform small-cell inverse moments of normalized CIR occupation
 
 `dfm.finance.short-time-integrated-cir-inverse-budget` · Level A · Certified
