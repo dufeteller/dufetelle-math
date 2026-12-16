@@ -4256,6 +4256,23 @@ after `import DufetelleMath.MathematicalFinance.ShortTimeIntegratedCIR`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform terminal-window limits for the normalized smile response
+
+`dfm.finance.terminal-smile-uniform-window-limit` · Level A · Certified
+
+**Hypotheses.** The variance slices converge in Lᵖ, the conditional Gaussian parameters converge almost everywhere, and the positive variance reserve has the conjugate moment. The normalized first variation has the indicated uniform window estimate, and the finite-shock Taylor error is negligible at the window scale.
+
+**Conclusion.** Both the normalized tangent and the normalized finite price difference converge uniformly over the strike and profile indices to the same variance-weighted terminal density response.
+
+**Formal proof.** Average the variance difference using Jensen and Fubini. Use compact uniform convergence of Gaussian densities, dominated convergence, and Hölder to identify the leading term. The scaled Taylor bound controls the finite-shock error.
+
+**Scope.** The uniform leading-order estimate and the finite-shock Taylor bound are inputs from the stochastic window representation.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tendstoUniformly_terminalSmile_terminal_window_price`
+after `import DufetelleMath.MathematicalFinance.TerminalSmileWindowLimit`. [Lean source](../DufetelleMath/MathematicalFinance/TerminalSmileWindowLimit.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Unique quote reconstruction certified by the active KKT equations
 
 `dfm.numerics.active-quote-reconstruction` · Level A · Certified

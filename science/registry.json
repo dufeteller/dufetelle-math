@@ -3,6 +3,29 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.terminal-smile-uniform-window-limit",
+      "title": "Uniform terminal-window limits for the normalized smile response",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.tendstoUniformly_terminalSmile_terminal_window_price",
+      "import_module": "DufetelleMath.MathematicalFinance.TerminalSmileWindowLimit",
+      "keywords": [
+        "terminal variance",
+        "conditional Gaussian density",
+        "strike uniformity",
+        "finite shock"
+      ],
+      "hypotheses": "The variance slices converge in Lᵖ, the conditional Gaussian parameters converge almost everywhere, and the positive variance reserve has the conjugate moment. The normalized first variation has the indicated uniform window estimate, and the finite-shock Taylor error is negligible at the window scale.",
+      "conclusion": "Both the normalized tangent and the normalized finite price difference converge uniformly over the strike and profile indices to the same variance-weighted terminal density response.",
+      "proof": "Average the variance difference using Jensen and Fubini. Use compact uniform convergence of Gaussian densities, dominated convergence, and Hölder to identify the leading term. The scaled Taylor bound controls the finite-shock error.",
+      "limits": "The uniform leading-order estimate and the finite-shock Taylor bound are inputs from the stochastic window representation.",
+      "related": [
+        "dfm.finance.terminal-smile-fourier-chart-equivalence"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.actual-variance-clock-calibrated-borel-grid-adjoint",
       "title": "Recalibrated adjoint of the actual variance-clock Borel grid price",
       "domain": "mathematical-finance",
