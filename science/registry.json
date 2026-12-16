@@ -3,6 +3,30 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.actual-variance-clock-fixing-borel-price",
+      "title": "Uniform Borel price remainder for actual variance-clock fixings",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.abs_actual_varianceClock_fixing_price_taylor",
+      "import_module": "DufetelleMath.MathematicalFinance.ActualVarianceClockFixingPrice",
+      "keywords": [
+        "physical fixings",
+        "common Gaussian reserve",
+        "Borel payoff",
+        "quadratic directional remainder"
+      ],
+      "hypotheses": "The basis and reference Itô integrals are certified, each clock is positive, and the factor occupations and inverse reserve clocks have the stated moments. The total centered additive shocks satisfy the calendar L⁴ bound.",
+      "conclusion": "A bounded Borel payoff of the factor and the physical fixings has an integrated Gaussian score on each height line. The remainder is uniformly quadratic in the calendar L² direction size.",
+      "proof": "Use the actual cell paths with one normalized reserve vector. Recover the actual centered shock by restoring the reserve loading and derive each terminal jet envelope from its physical cell equation. Integrate the conditional cell density derivatives and transport the result to the actual fixing law.",
+      "limits": "The model-specific moment and Itô certificates are inputs. The equality of the first variation with a continuous linear form across directions is a separate step for the calibrated adjoint.",
+      "related": [
+        "dfm.finance.gaussian-grid-terminal-jet-price",
+        "dfm.finance.physical-variance-clock-smooth-fixing-line"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.gaussian-grid-terminal-jet-price",
       "title": "Borel fixing price remainder from terminal jet envelopes",
       "domain": "mathematical-finance",

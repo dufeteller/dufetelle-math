@@ -14,13 +14,13 @@ namespace DufetelleMath.MathematicalFinance
 
 open DufetelleMath.Probability DufetelleMath.Analysis
 
-/-- Uniform envelopes on the sampling space give uniform Borel price
-bounds for Gaussian fixing transports over a family of control lines. -/
-theorem abs_smooth_gaussian_fixing_price_taylor_on_segment_of_uniform_pulled_scores
+/-- Uniform Borel price bounds allow a different measurable
+background for each control line, independent of the same reserves. -/
+theorem abs_smooth_gaussian_fixing_price_taylor_on_segment_with_background_family
     {Ω E K : Type*} [MeasurableSpace Ω] [MeasurableSpace E]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (n : ℕ)
-    (ξ : Ω → E) (Z : Ω → Fin n → ℝ)
-    (hξ : Measurable ξ) (hZ : Measurable Z) (hInd : IndepFun ξ Z μ)
+    (ξ : K → Ω → E) (Z : Ω → Fin n → ℝ)
+    (hξ : ∀ k, Measurable (ξ k)) (hZ : Measurable Z) (hInd : ∀ k, IndepFun (ξ k) Z μ)
     (hLaw : μ.map Z = Measure.pi (fun _ => gaussianReal 0 1))
     (F : K → ℝ → E → (j : ℕ) → (Fin j → ℝ) → ℝ ≃o ℝ)
     (J : K → ℝ → E → (j : ℕ) → (Fin j → ℝ) → ℝ → ℝ)
@@ -42,7 +42,7 @@ theorem abs_smooth_gaussian_fixing_price_taylor_on_segment_of_uniform_pulled_sco
     (h₄ : ∀ x : K × ↥(Icc (0 : ℝ) 1), lpNorm (d₄ x) 4 μ ≤ C₄*κ x.1)
     {payoff : E × (Fin n → ℝ) → ℝ} (hPay : Measurable payoff) {B : ℝ}
     (hB₀ : 0 ≤ B) (hB : ∀ x, |payoff x| ≤ B) :
-    let Y := fun k t w => (ξ w,gaussianTerminalFixings (F k t (ξ w)) n (Z w))
+    let Y := fun k t w => (ξ k w,gaussianTerminalFixings (F k t (ξ k w)) n (Z w))
     let cell := fun k (i : Fin n) t (x : E × (Fin n → ℝ)) =>
       density k t x.1 i.val (fun j => x.2 ⟨j.val,j.isLt.trans i.isLt⟩,x.2 i)
     let t₀ : Icc (0 : ℝ) 1 := ⟨0,le_rfl,by norm_num⟩
@@ -58,9 +58,9 @@ theorem abs_smooth_gaussian_fixing_price_taylor_on_segment_of_uniform_pulled_sco
   obtain ⟨P₁,hP₁,P₂,hP₂,hBudget⟩ := gaussian_grid_score_uniform_L1_bounds d₂ d₄ S Q
     hS₂ hS₄ hQ hd₂ hd₄ (κ ∘ Prod.fst) hC₂ h₂ h₄
   refine ⟨P₁,hP₁,P₂,hP₂,fun k => ?_⟩
-  let ν := (μ.map ξ).prod (volume : Measure (Fin n → ℝ))
+  let ν := (μ.map (ξ k)).prod (volume : Measure (Fin n → ℝ))
   let p := fun t x => ∏ i,cell k i t x
-  have hD := smooth_gaussian_fixing_grid_density μ n ξ Z hξ hZ hInd hLaw (F k) (J k)
+  have hD := smooth_gaussian_fixing_grid_density μ n (ξ k) Z (hξ k) hZ (hInd k) hLaw (F k) (J k)
     (hF k) (hJ k) (hm k) (hC k) (density k) (hDensity k)
   change Measurable (Function.uncurry p) ∧ (∀ t x, 0 < p t x) ∧
     (∀ x, ContDiff ℝ 2 (fun t => p t x)) ∧ (∀ t, Measurable (Y k t)) ∧
@@ -129,6 +129,50 @@ theorem abs_smooth_gaussian_fixing_price_taylor_on_segment_of_uniform_pulled_sco
   have he := integral_congr_ae ((hSums t₀).mono (fun w hw => congrArg (fun z => payoff (Y k 0 w)*z) hw.1))
   rw [← he] at h
   simpa only [Ssum,mul_assoc] using h
+
+/-- Uniform envelopes on the sampling space give uniform Borel price
+bounds for Gaussian fixing transports over a family of control lines. -/
+theorem abs_smooth_gaussian_fixing_price_taylor_on_segment_of_uniform_pulled_scores
+    {Ω E K : Type*} [MeasurableSpace Ω] [MeasurableSpace E]
+    (μ : Measure Ω) [IsProbabilityMeasure μ] (n : ℕ)
+    (ξ : Ω → E) (Z : Ω → Fin n → ℝ)
+    (hξ : Measurable ξ) (hZ : Measurable Z) (hInd : IndepFun ξ Z μ)
+    (hLaw : μ.map Z = Measure.pi (fun _ => gaussianReal 0 1))
+    (F : K → ℝ → E → (j : ℕ) → (Fin j → ℝ) → ℝ ≃o ℝ)
+    (J : K → ℝ → E → (j : ℕ) → (Fin j → ℝ) → ℝ → ℝ)
+    (hF : ∀ k t e j x z, HasDerivAt (F k t e j x) (J k t e j x z) z)
+    (hJ : ∀ k t e j x z, 0 < J k t e j x z)
+    (hm : ∀ k j, Measurable (fun z : (ℝ × E × (Fin j → ℝ)) × ℝ =>
+      F k z.1.1 z.1.2.1 j z.1.2.2 z.2))
+    (hC : ∀ k e j x, ContDiff ℝ 3 (fun z : ℝ × ℝ => F k z.1 e j x z.2))
+    (density : K → ℝ → E → (j : ℕ) → (Fin j → ℝ) × ℝ → ℝ)
+    (hDensity : ∀ k t e j x y, density k t e j (x,y) =
+      gaussianTransportDensity ((F k t e j x).symm y) (J k t e j x ((F k t e j x).symm y)))
+    (d₂ d₄ : K × ↥(Icc (0 : ℝ) 1) → Ω → ℝ) (S Q : Fin n → K × ↥(Icc (0 : ℝ) 1) → Ω → ℝ)
+    (hS₂ : ∀ i, UniformFiniteMomentEnvelope μ d₂ (S i))
+    (hS₄ : ∀ i, UniformFiniteMomentEnvelope μ d₄ (S i))
+    (hQ : ∀ i, UniformFiniteMomentEnvelope μ (d₄*d₄) (Q i))
+    (hd₂ : ∀ k, MemLp (d₂ k) 2 μ) (hd₄ : ∀ k, MemLp (d₄ k) 4 μ)
+    (κ : K → ℝ) {C₂ C₄ : ℝ} (hC₂ : 0 ≤ C₂)
+    (h₂ : ∀ x : K × ↥(Icc (0 : ℝ) 1), lpNorm (d₂ x) 2 μ ≤ C₂*κ x.1)
+    (h₄ : ∀ x : K × ↥(Icc (0 : ℝ) 1), lpNorm (d₄ x) 4 μ ≤ C₄*κ x.1)
+    {payoff : E × (Fin n → ℝ) → ℝ} (hPay : Measurable payoff) {B : ℝ}
+    (hB₀ : 0 ≤ B) (hB : ∀ x, |payoff x| ≤ B) :
+    let Y := fun k t w => (ξ w,gaussianTerminalFixings (F k t (ξ w)) n (Z w))
+    let cell := fun k (i : Fin n) t (x : E × (Fin n → ℝ)) =>
+      density k t x.1 i.val (fun j => x.2 ⟨j.val,j.isLt.trans i.isLt⟩,x.2 i)
+    let t₀ : Icc (0 : ℝ) 1 := ⟨0,le_rfl,by norm_num⟩
+    (∀ k (t : Icc (0 : ℝ) 1), ∀ᵐ w ∂μ, ∀ i,
+      let p := fun v => cell k i v (Y k t w)
+      S i (k,t) w = deriv p t/p t ∧ Q i (k,t) w = deriv (deriv p) t/p t) →
+    ∃ P₁ ≥ 0, ∃ P₂ ≥ 0, ∀ k,
+      Integrable (fun w => ∑ i,S i (k,t₀) w) μ ∧
+      (∫ w,|∑ i,S i (k,t₀) w| ∂μ) ≤ P₁*κ k ∧
+      |(∫ w,payoff (Y k 1 w) ∂μ)-(∫ w,payoff (Y k 0 w) ∂μ)-
+        (∫ w,payoff (Y k 0 w)*(∑ i,S i (k,t₀) w) ∂μ)| ≤ B*P₂*(κ k)^2/2 := by
+  exact abs_smooth_gaussian_fixing_price_taylor_on_segment_with_background_family
+    μ n (fun _ => ξ) Z (fun _ => hξ) hZ (fun _ => hInd) hLaw F J hF hJ hm hC density hDensity
+    d₂ d₄ S Q hS₂ hS₄ hQ hd₂ hd₄ κ hC₂ h₂ h₄ hPay hB₀ hB
 
 /-- Uniform envelopes on the sampling space give uniform Borel price
 bounds for Gaussian fixing transports over a family of control lines. -/

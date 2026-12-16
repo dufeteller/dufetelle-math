@@ -17,11 +17,11 @@ open DufetelleMath.Probability
 
 /-- Uniform envelopes for the actual terminal jets of conditional
 Gaussian cells certify the Borel price remainder on the fixing grid. -/
-theorem abs_smooth_gaussian_fixing_price_taylor_of_terminal_jet_envelopes
+theorem abs_smooth_gaussian_fixing_price_taylor_of_terminal_jet_envelopes_with_background_family
     {Ω E K : Type*} [MeasurableSpace Ω] [MeasurableSpace E]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (n : ℕ)
-    (ξ : Ω → E) (Z : Ω → Fin n → ℝ)
-    (hξ : Measurable ξ) (hZ : Measurable Z) (hInd : IndepFun ξ Z μ)
+    (ξ : K → Ω → E) (Z : Ω → Fin n → ℝ)
+    (hξ : ∀ k, Measurable (ξ k)) (hZ : Measurable Z) (hInd : ∀ k, IndepFun (ξ k) Z μ)
     (hLaw : μ.map Z = Measure.pi (fun _ => gaussianReal 0 1))
     (F : K → ℝ → E → (j : ℕ) → (Fin j → ℝ) → ℝ ≃o ℝ)
     (J : K → ℝ → E → (j : ℕ) → (Fin j → ℝ) → ℝ → ℝ)
@@ -36,11 +36,11 @@ theorem abs_smooth_gaussian_fixing_price_taylor_of_terminal_jet_envelopes
     {payoff : E × (Fin n → ℝ) → ℝ} (hPay : Measurable payoff) {B : ℝ}
     (hB₀ : 0 ≤ B) (hB : ∀ x, |payoff x| ≤ B) :
     let T := ↥(Icc (0 : ℝ) 1)
-    let Y := fun k t w => (ξ w,gaussianTerminalFixings (F k t (ξ w)) n (Z w))
+    let Y := fun k t w => (ξ k w,gaussianTerminalFixings (F k t (ξ k w)) n (Z w))
     let f := fun (i : Fin n) (k : K × T) w (z : ℝ × ℝ) =>
-      F k.1 z.1 (ξ w) i.val (fun j => (Y k.1 k.2.val w).2 ⟨j.val,j.isLt.trans i.isLt⟩) z.2
+      F k.1 z.1 (ξ k.1 w) i.val (fun j => (Y k.1 k.2.val w).2 ⟨j.val,j.isLt.trans i.isLt⟩) z.2
     let jac := fun (i : Fin n) (k : K × T) w (z : ℝ × ℝ) =>
-      J k.1 z.1 (ξ w) i.val (fun j => (Y k.1 k.2.val w).2 ⟨j.val,j.isLt.trans i.isLt⟩) z.2
+      J k.1 z.1 (ξ k.1 w) i.val (fun j => (Y k.1 k.2.val w).2 ⟨j.val,j.isLt.trans i.isLt⟩) z.2
     let dh := fun (H : ℝ × ℝ → ℝ) p => fderiv ℝ H p ((1 : ℝ),0)
     let dg := fun (H : ℝ × ℝ → ℝ) p => fderiv ℝ H p ((0 : ℝ),1)
     let pt := fun (i : Fin n) (k : K × T) w => (k.2.val,Z w i)
@@ -91,30 +91,146 @@ theorem abs_smooth_gaussian_fixing_price_taylor_of_terminal_jet_envelopes
     refine le_trans ?_ (hSize k)
     rw [← toReal_eLpNorm,← toReal_eLpNorm]
     exact ENNReal.toReal_mono (hd k).eLpNorm_ne_top (eLpNorm_le_eLpNorm_of_exponent_le (by norm_num))
-  have h := abs_smooth_gaussian_fixing_price_taylor_on_segment_of_uniform_pulled_scores
+  have h := abs_smooth_gaussian_fixing_price_taylor_on_segment_with_background_family
     μ n ξ Z hξ hZ hInd hLaw F J hF hJ hm hC density (fun _ _ _ _ _ _ => rfl) d d s r
     (fun i => (hScore i).1) (fun i => (hScore i).1) (fun i => (hScore i).2)
     hd₂ hd κ hC₀ hSize₂ hSize hPay hB₀ hB (by
       intro k θ
       refine ae_of_all _ (fun w i => ?_)
       let seen := fun j : Fin i.val => (Y k θ.val w).2 ⟨j.val,j.isLt.trans i.isLt⟩
-      let CellF := fun v => F k v (ξ w) i.val seen
-      let CellJ := fun v => J k v (ξ w) i.val seen
+      let CellF := fun v => F k v (ξ k w) i.val seen
+      let CellJ := fun v => J k v (ξ k w) i.val seen
       let z := Z w i
       have h := smooth_gaussian_density_relative_derivs_at_forward CellF CellJ
-        (hC k (ξ w) i.val seen) (fun v => hF k v (ξ w) i.val seen) (fun v => hJ k v (ξ w) i.val seen) θ.val z
+        (hC k (ξ k w) i.val seen) (fun v => hF k v (ξ k w) i.val seen) (fun v => hJ k v (ξ k w) i.val seen) θ.val z
       have hFix : (Y k θ.val w).2 i = CellF θ.val z :=
-        gaussianTerminalFixings_apply_eq (F k θ.val (ξ w)) n (Z w) i
-      let ρ := fun v => density k v (ξ w) i.val (seen,(Y k θ.val w).2 i)
+        gaussianTerminalFixings_apply_eq (F k θ.val (ξ k w)) n (Z w) i
+      let ρ := fun v => density k v (ξ k w) i.val (seen,(Y k θ.val w).2 i)
       change s i (k,θ) w = deriv ρ θ.val/ρ θ.val ∧ r i (k,θ) w = deriv (deriv ρ) θ.val/ρ θ.val
       have he : ρ = fun v => gaussianTransportDensity ((CellF v).symm (CellF θ.val z))
           (CellJ v ((CellF v).symm (CellF θ.val z))) := by
         funext v
         dsimp only [ρ,density,CellF,CellJ]
-        rw [show (Y k θ.val w).2 i = F k θ.val (ξ w) i.val seen z from hFix]
+        rw [show (Y k θ.val w).2 i = F k θ.val (ξ k w) i.val seen z from hFix]
       rw [he]
       exact ⟨h.1.symm,h.2.symm⟩)
   exact h
+
+/-- Uniform envelopes for the actual terminal jets of conditional
+Gaussian cells certify the Borel price remainder on the fixing grid. -/
+theorem abs_smooth_gaussian_fixing_price_taylor_of_terminal_jet_envelopes
+    {Ω E K : Type*} [MeasurableSpace Ω] [MeasurableSpace E]
+    (μ : Measure Ω) [IsProbabilityMeasure μ] (n : ℕ)
+    (ξ : Ω → E) (Z : Ω → Fin n → ℝ)
+    (hξ : Measurable ξ) (hZ : Measurable Z) (hInd : IndepFun ξ Z μ)
+    (hLaw : μ.map Z = Measure.pi (fun _ => gaussianReal 0 1))
+    (F : K → ℝ → E → (j : ℕ) → (Fin j → ℝ) → ℝ ≃o ℝ)
+    (J : K → ℝ → E → (j : ℕ) → (Fin j → ℝ) → ℝ → ℝ)
+    (hF : ∀ k t e j x z, HasDerivAt (F k t e j x) (J k t e j x z) z)
+    (hJ : ∀ k t e j x z, 0 < J k t e j x z)
+    (hm : ∀ k j, Measurable (fun z : (ℝ × E × (Fin j → ℝ)) × ℝ =>
+      F k z.1.1 z.1.2.1 j z.1.2.2 z.2))
+    (hC : ∀ k e j x, ContDiff ℝ 3 (fun z : ℝ × ℝ => F k z.1 e j x z.2))
+    (d : K × ↥(Icc (0 : ℝ) 1) → Ω → ℝ)
+    (hd : ∀ k, MemLp (d k) 4 μ) (κ : K → ℝ) {C : ℝ} (hC₀ : 0 ≤ C)
+    (hSize : ∀ (k : K × ↥(Icc (0 : ℝ) 1)), lpNorm (d k) 4 μ ≤ C*κ k.1)
+    {payoff : E × (Fin n → ℝ) → ℝ} (hPay : Measurable payoff) {B : ℝ}
+    (hB₀ : 0 ≤ B) (hB : ∀ x, |payoff x| ≤ B) :
+    let T := ↥(Icc (0 : ℝ) 1)
+    let Y := fun k t w => (ξ w,gaussianTerminalFixings (F k t (ξ w)) n (Z w))
+    let f := fun (i : Fin n) (k : K × T) w (z : ℝ × ℝ) =>
+      F k.1 z.1 (ξ w) i.val (fun j => (Y k.1 k.2.val w).2 ⟨j.val,j.isLt.trans i.isLt⟩) z.2
+    let jac := fun (i : Fin n) (k : K × T) w (z : ℝ × ℝ) =>
+      J k.1 z.1 (ξ w) i.val (fun j => (Y k.1 k.2.val w).2 ⟨j.val,j.isLt.trans i.isLt⟩) z.2
+    let dh := fun (H : ℝ × ℝ → ℝ) p => fderiv ℝ H p ((1 : ℝ),0)
+    let dg := fun (H : ℝ × ℝ → ℝ) p => fderiv ℝ H p ((0 : ℝ),1)
+    let pt := fun (i : Fin n) (k : K × T) w => (k.2.val,Z w i)
+    let i₀ := fun i k w => (jac i k w (pt i k w))⁻¹
+    let j₁ := fun i k w => dg (jac i k w) (pt i k w)
+    let j₂ := fun i k w => dg (dg (jac i k w)) (pt i k w)
+    let P := fun i k w => dh (f i k w) (pt i k w)
+    let P₁ := fun i k w => dh (jac i k w) (pt i k w)
+    let P₂ := fun i k w => dh (dg (jac i k w)) (pt i k w)
+    let Q := fun i k w => dh (dh (f i k w)) (pt i k w)
+    let R := fun i k w => dh (dh (jac i k w)) (pt i k w)
+    (∀ i, UniformFiniteMomentEnvelope μ 1 (i₀ i) ∧ UniformFiniteMomentEnvelope μ 1 (j₁ i) ∧
+      UniformFiniteMomentEnvelope μ 1 (j₂ i) ∧ UniformFiniteMomentEnvelope μ d (P i) ∧
+      UniformFiniteMomentEnvelope μ d (P₁ i) ∧ UniformFiniteMomentEnvelope μ d (P₂ i) ∧
+      UniformFiniteMomentEnvelope μ (d*d) (Q i) ∧ UniformFiniteMomentEnvelope μ (d*d) (R i)) →
+    let t₀ : T := ⟨0,le_rfl,by norm_num⟩
+    let weights := fun k w => ∑ i,gaussianIntegrationByPartsWeight (Z w i) (P i (k,t₀) w*i₀ i (k,t₀) w)
+      (P₁ i (k,t₀) w*i₀ i (k,t₀) w-P i (k,t₀) w*j₁ i (k,t₀) w*(i₀ i (k,t₀) w)^2)
+    ∃ L ≥ 0, ∃ M ≥ 0, ∀ k,
+      Integrable (weights k) μ ∧ (∫ w,|weights k w| ∂μ) ≤ L*κ k ∧
+      |(∫ w,payoff (Y k 1 w) ∂μ)-(∫ w,payoff (Y k 0 w) ∂μ)-
+        (∫ w,payoff (Y k 0 w)*weights k w ∂μ)| ≤ B*M*(κ k)^2/2 := by
+  exact abs_smooth_gaussian_fixing_price_taylor_of_terminal_jet_envelopes_with_background_family
+    μ n (fun _ => ξ) Z (fun _ => hξ) hZ (fun _ => hInd) hLaw F J hF hJ hm hC d hd κ hC₀
+    hSize hPay hB₀ hB
+
+/-- Each conditional cell can use its own nonnegative size. The sum of
+its L⁴ budgets controls the grid remainder. -/
+theorem abs_smooth_gaussian_fixing_price_taylor_of_cell_terminal_jet_envelopes_with_background_family
+    {Ω E K : Type*} [MeasurableSpace Ω] [MeasurableSpace E]
+    (μ : Measure Ω) [IsProbabilityMeasure μ] (n : ℕ)
+    (ξ : K → Ω → E) (Z : Ω → Fin n → ℝ)
+    (hξ : ∀ k, Measurable (ξ k)) (hZ : Measurable Z) (hInd : ∀ k, IndepFun (ξ k) Z μ)
+    (hLaw : μ.map Z = Measure.pi (fun _ => gaussianReal 0 1))
+    (F : K → ℝ → E → (j : ℕ) → (Fin j → ℝ) → ℝ ≃o ℝ)
+    (J : K → ℝ → E → (j : ℕ) → (Fin j → ℝ) → ℝ → ℝ)
+    (hF : ∀ k t e j x z, HasDerivAt (F k t e j x) (J k t e j x z) z)
+    (hJ : ∀ k t e j x z, 0 < J k t e j x z)
+    (hm : ∀ k j, Measurable (fun z : (ℝ × E × (Fin j → ℝ)) × ℝ =>
+      F k z.1.1 z.1.2.1 j z.1.2.2 z.2))
+    (hC : ∀ k e j x, ContDiff ℝ 3 (fun z : ℝ × ℝ => F k z.1 e j x z.2))
+    (d : Fin n → K × ↥(Icc (0 : ℝ) 1) → Ω → ℝ)
+    (hd₀ : ∀ i k, ∀ᵐ w ∂μ, 0 ≤ d i k w)
+    (hd : ∀ i k, MemLp (d i k) 4 μ) (κ : K → ℝ) (C : Fin n → ℝ) (hC₀ : ∀ i, 0 ≤ C i)
+    (hSize : ∀ i (k : K × ↥(Icc (0 : ℝ) 1)), lpNorm (d i k) 4 μ ≤ C i*κ k.1)
+    {payoff : E × (Fin n → ℝ) → ℝ} (hPay : Measurable payoff) {B : ℝ}
+    (hB₀ : 0 ≤ B) (hB : ∀ x, |payoff x| ≤ B) :
+    let T := ↥(Icc (0 : ℝ) 1)
+    let Y := fun k t w => (ξ k w,gaussianTerminalFixings (F k t (ξ k w)) n (Z w))
+    let f := fun (i : Fin n) (k : K × T) w (z : ℝ × ℝ) =>
+      F k.1 z.1 (ξ k.1 w) i.val (fun j => (Y k.1 k.2.val w).2 ⟨j.val,j.isLt.trans i.isLt⟩) z.2
+    let jac := fun (i : Fin n) (k : K × T) w (z : ℝ × ℝ) =>
+      J k.1 z.1 (ξ k.1 w) i.val (fun j => (Y k.1 k.2.val w).2 ⟨j.val,j.isLt.trans i.isLt⟩) z.2
+    let dh := fun (H : ℝ × ℝ → ℝ) p => fderiv ℝ H p ((1 : ℝ),0)
+    let dg := fun (H : ℝ × ℝ → ℝ) p => fderiv ℝ H p ((0 : ℝ),1)
+    let pt := fun (i : Fin n) (k : K × T) w => (k.2.val,Z w i)
+    let i₀ := fun i k w => (jac i k w (pt i k w))⁻¹
+    let j₁ := fun i k w => dg (jac i k w) (pt i k w)
+    let j₂ := fun i k w => dg (dg (jac i k w)) (pt i k w)
+    let P := fun i k w => dh (f i k w) (pt i k w)
+    let P₁ := fun i k w => dh (jac i k w) (pt i k w)
+    let P₂ := fun i k w => dh (dg (jac i k w)) (pt i k w)
+    let Q := fun i k w => dh (dh (f i k w)) (pt i k w)
+    let R := fun i k w => dh (dh (jac i k w)) (pt i k w)
+    (∀ i, UniformFiniteMomentEnvelope μ 1 (i₀ i) ∧ UniformFiniteMomentEnvelope μ 1 (j₁ i) ∧
+      UniformFiniteMomentEnvelope μ 1 (j₂ i) ∧ UniformFiniteMomentEnvelope μ (d i) (P i) ∧
+      UniformFiniteMomentEnvelope μ (d i) (P₁ i) ∧ UniformFiniteMomentEnvelope μ (d i) (P₂ i) ∧
+      UniformFiniteMomentEnvelope μ (d i*d i) (Q i) ∧ UniformFiniteMomentEnvelope μ (d i*d i) (R i)) →
+    let t₀ : T := ⟨0,le_rfl,by norm_num⟩
+    let weights := fun k w => ∑ i,gaussianIntegrationByPartsWeight (Z w i) (P i (k,t₀) w*i₀ i (k,t₀) w)
+      (P₁ i (k,t₀) w*i₀ i (k,t₀) w-P i (k,t₀) w*j₁ i (k,t₀) w*(i₀ i (k,t₀) w)^2)
+    ∃ L ≥ 0, ∃ M ≥ 0, ∀ k,
+      Integrable (weights k) μ ∧ (∫ w,|weights k w| ∂μ) ≤ L*κ k ∧
+      |(∫ w,payoff (Y k 1 w) ∂μ)-(∫ w,payoff (Y k 0 w) ∂μ)-
+        (∫ w,payoff (Y k 0 w)*weights k w ∂μ)| ≤ B*M*(κ k)^2/2 := by
+  intro T Y f jac dh dg pt i₀ j₁ j₂ P P₁ P₂ Q R hEnv t₀ weights
+  obtain ⟨hCell,hSum⟩ := finite_cell_envelope_sum d hd₀ hd C (fun k => κ k.1) hSize
+  let total := ∑ i,d i
+  have hSq (i : Fin n) (k : K × T) : ∀ᵐ w ∂μ, |(d i*d i) k w| ≤ |(total*total) k w| := by
+    filter_upwards [hCell i k] with w hw
+    change |d i k w*d i k w| ≤ |total k w*total k w|
+    rw [abs_mul,abs_mul]
+    exact mul_le_mul hw hw (abs_nonneg _) (abs_nonneg _)
+  exact abs_smooth_gaussian_fixing_price_taylor_of_terminal_jet_envelopes_with_background_family
+    μ n ξ Z hξ hZ hInd hLaw F J hF hJ hm hC total (fun k => (hSum k).1) κ
+    (Finset.sum_nonneg (fun i _ => hC₀ i)) (fun k => (hSum k).2) hPay hB₀ hB (fun i => by
+      obtain ⟨hi,hj₁,hj₂,hP,hP₁,hP₂,hQ,hR⟩ := hEnv i
+      exact ⟨hi,hj₁,hj₂,hP.mono_size (hCell i),hP₁.mono_size (hCell i),
+        hP₂.mono_size (hCell i),hQ.mono_size (hSq i),hR.mono_size (hSq i)⟩)
 
 /-- Each conditional cell can use its own nonnegative size. The sum of
 its L⁴ budgets controls the grid remainder. -/
@@ -165,20 +281,9 @@ theorem abs_smooth_gaussian_fixing_price_taylor_of_cell_terminal_jet_envelopes
       Integrable (weights k) μ ∧ (∫ w,|weights k w| ∂μ) ≤ L*κ k ∧
       |(∫ w,payoff (Y k 1 w) ∂μ)-(∫ w,payoff (Y k 0 w) ∂μ)-
         (∫ w,payoff (Y k 0 w)*weights k w ∂μ)| ≤ B*M*(κ k)^2/2 := by
-  intro T Y f jac dh dg pt i₀ j₁ j₂ P P₁ P₂ Q R hEnv t₀ weights
-  obtain ⟨hCell,hSum⟩ := finite_cell_envelope_sum d hd₀ hd C (fun k => κ k.1) hSize
-  let total := ∑ i,d i
-  have hSq (i : Fin n) (k : K × T) : ∀ᵐ w ∂μ, |(d i*d i) k w| ≤ |(total*total) k w| := by
-    filter_upwards [hCell i k] with w hw
-    change |d i k w*d i k w| ≤ |total k w*total k w|
-    rw [abs_mul,abs_mul]
-    exact mul_le_mul hw hw (abs_nonneg _) (abs_nonneg _)
-  exact abs_smooth_gaussian_fixing_price_taylor_of_terminal_jet_envelopes
-    μ n ξ Z hξ hZ hInd hLaw F J hF hJ hm hC total (fun k => (hSum k).1) κ
-    (Finset.sum_nonneg (fun i _ => hC₀ i)) (fun k => (hSum k).2) hPay hB₀ hB (fun i => by
-      obtain ⟨hi,hj₁,hj₂,hP,hP₁,hP₂,hQ,hR⟩ := hEnv i
-      exact ⟨hi,hj₁,hj₂,hP.mono_size (hCell i),hP₁.mono_size (hCell i),
-        hP₂.mono_size (hCell i),hQ.mono_size (hSq i),hR.mono_size (hSq i)⟩)
+  exact abs_smooth_gaussian_fixing_price_taylor_of_cell_terminal_jet_envelopes_with_background_family
+    μ n (fun _ => ξ) Z (fun _ => hξ) hZ (fun _ => hInd) hLaw F J hF hJ hm hC d hd₀ hd κ C hC₀
+    hSize hPay hB₀ hB
 
 /-- The derivatives used in the Gaussian terminal scores are jointly
 measurable even when the entering states have only a measurable structure. -/

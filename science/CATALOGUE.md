@@ -4137,6 +4137,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicShortTimeSourceLocality`
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform Borel price remainder for actual variance-clock fixings
+
+`dfm.finance.actual-variance-clock-fixing-borel-price` · Level A · Certified
+
+**Hypotheses.** The basis and reference Itô integrals are certified, each clock is positive, and the factor occupations and inverse reserve clocks have the stated moments. The total centered additive shocks satisfy the calendar L⁴ bound.
+
+**Conclusion.** A bounded Borel payoff of the factor and the physical fixings has an integrated Gaussian score on each height line. The remainder is uniformly quadratic in the calendar L² direction size.
+
+**Formal proof.** Use the actual cell paths with one normalized reserve vector. Recover the actual centered shock by restoring the reserve loading and derive each terminal jet envelope from its physical cell equation. Integrate the conditional cell density derivatives and transport the result to the actual fixing law.
+
+**Scope.** The model-specific moment and Itô certificates are inputs. The equality of the first variation with a continuous linear form across directions is a separate step for the calibrated adjoint.
+
+Lean declaration `DufetelleMath.MathematicalFinance.abs_actual_varianceClock_fixing_price_taylor`
+after `import DufetelleMath.MathematicalFinance.ActualVarianceClockFixingPrice`. [Lean source](../DufetelleMath/MathematicalFinance/ActualVarianceClockFixingPrice.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform Borel price remainder for smooth Gaussian fixing families
 
 `dfm.finance.uniform-gaussian-fixing-borel-price` · Level A · Certified
