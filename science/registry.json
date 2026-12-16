@@ -8034,6 +8034,30 @@
         "dfm.finance.cir-closed-weighted-energy-graph"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-closed-energy-hardy",
+      "title": "Vertical Hardy bounds in the closed CIR energy graph",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirClosedEnergyGraph_hardy_multiplier",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRWeightedHardy",
+      "keywords": [
+        "CIR factor",
+        "Hardy inequality",
+        "weighted Sobolev graph",
+        "degenerate diffusion"
+      ],
+      "status": "certified",
+      "hypotheses": "The gamma shape exceeds one and the rate is positive. Either stationary pivot weight is allowed at any real price-band center.",
+      "conclusion": "Multiplication of the state by the square root of the factor or its inverse maps the energy graph continuously to its square-integrable pivot, with explicit separate mass and vertical-energy costs.",
+      "proof": "Apply the one-dimensional gamma bounds on each price slice of the compact core. Approximate in the closed graph and pass to the weighted square integral via convergence in measure and Fatou’s lemma.",
+      "limits": "The estimate is spatial. It supplies the factor weights in lower-order flux estimates.",
+      "related": [
+        "dfm.finance.cir-closed-weighted-energy-graph",
+        "dfm.finance.cir-physical-centered-galerkin-spans"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

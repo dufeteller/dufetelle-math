@@ -5053,6 +5053,23 @@ after `import DufetelleMath.MathematicalFinance.PointStartGaussianTrace`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Vertical Hardy bounds in the closed CIR energy graph
+
+`dfm.finance.cir-closed-energy-hardy` · Level B · Certified
+
+**Hypotheses.** The gamma shape exceeds one and the rate is positive. Either stationary pivot weight is allowed at any real price-band center.
+
+**Conclusion.** Multiplication of the state by the square root of the factor or its inverse maps the energy graph continuously to its square-integrable pivot, with explicit separate mass and vertical-energy costs.
+
+**Formal proof.** Apply the one-dimensional gamma bounds on each price slice of the compact core. Approximate in the closed graph and pass to the weighted square integral via convergence in measure and Fatou’s lemma.
+
+**Scope.** The estimate is spatial. It supplies the factor weights in lower-order flux estimates.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirClosedEnergyGraph_hardy_multiplier`
+after `import DufetelleMath.MathematicalFinance.CIRWeightedHardy`. [Lean source](../DufetelleMath/MathematicalFinance/CIRWeightedHardy.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Weak evolution of exp–OU fibre moments
 
 `dfm.finance.expou-fibre-moment-evolution` · Level B · Certified
