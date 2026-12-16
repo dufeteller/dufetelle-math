@@ -1,4 +1,5 @@
 import Mathlib.Analysis.Analytic.Binomial
+import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.Normed.Algebra.Spectrum
 import Mathlib.Analysis.Normed.Ring.Units
@@ -192,6 +193,24 @@ theorem binomialSeries_neg_half_mul_half (x : E) (hx : ‖x‖ < 1) :
   rw [tsum_eq_sum z, Finset.sum_range_succ, Finset.sum_range_zero]
   simp [binomialCoeff]
 
+
+/-- The constant coefficient and first derivative of the binomial sum
+at zero are the unit and multiplication by the exponent. -/
+theorem banachBinomialSeries_zero_and_hasFDerivAt (a : ℝ) (ha : |a| ≤ 1) :
+    (banachBinomialSeries 𝕂 E a).sum 0 = 1 ∧
+      HasFDerivAt (banachBinomialSeries 𝕂 E a).sum
+        ((algebraMap ℝ 𝕂 a) • ContinuousLinearMap.id 𝕂 E) 0 := by
+  have h := binomialSeries_hasFPowerSeriesOnBall_of_abs_le_one 𝕂 E a ha
+  constructor
+  · have h0 := (h.coeff_zero (fun _ => (0 : E))).symm
+    rw [banachBinomialSeries_eq_binomialSeries, binomialSeries_apply] at h0
+    rw [banachBinomialSeries_eq_binomialSeries]
+    simpa using h0
+  · have h' := h.hasFPowerSeriesAt.hasFDerivAt
+    convert h' using 1
+    ext v
+    rw [banachBinomialSeries_eq_binomialSeries]
+    simp [binomialSeries_apply]
 
 end Series
 

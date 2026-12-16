@@ -7840,6 +7840,31 @@
         "dfm.analysis.moving-mass-galerkin-energy"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-relative-flux-variation",
+      "title": "Analytic relative CIR flux profiles and their first variations",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.BanachLSV.cirRelativeFluxProfiles_analytic_and_deriv",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRRelativeFluxProfiles",
+      "keywords": [
+        "CIR factor",
+        "relative calibration",
+        "Banach algebra",
+        "analytic flux",
+        "first variation"
+      ],
+      "status": "certified",
+      "hypotheses": "The density, local variance, marginal density and marginal moment increments are continuous linear maps into a commutative real or complex Banach algebra.",
+      "conclusion": "The normalized horizontal and covariance profiles are analytic at the reference. Their first variations add the full quotient correction and half of it, respectively, to the relative density increment.",
+      "proof": "Evaluate the first binomial coefficients and differentiate the inverse identity and the normalized products.",
+      "limits": "The Banach algebra calculation leaves multiplication estimates in the closed physical energy graphs and construction of the calibrated branch open.",
+      "related": [
+        "dfm.finance.cir-moving-principal-coercivity",
+        "dfm.finance.cir-fixed-pivot-conjugation"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

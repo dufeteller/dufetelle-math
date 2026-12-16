@@ -4730,6 +4730,23 @@ after `import DufetelleMath.MathematicalFinance.WeightedBorelMarkedPrice`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analytic relative CIR flux profiles and their first variations
+
+`dfm.finance.cir-relative-flux-variation` · Level B · Certified
+
+**Hypotheses.** The density, local variance, marginal density and marginal moment increments are continuous linear maps into a commutative real or complex Banach algebra.
+
+**Conclusion.** The normalized horizontal and covariance profiles are analytic at the reference. Their first variations add the full quotient correction and half of it, respectively, to the relative density increment.
+
+**Formal proof.** Evaluate the first binomial coefficients and differentiate the inverse identity and the normalized products.
+
+**Scope.** The Banach algebra calculation leaves multiplication estimates in the closed physical energy graphs and construction of the calibrated branch open.
+
+Lean declaration `DufetelleMath.MathematicalFinance.BanachLSV.cirRelativeFluxProfiles_analytic_and_deriv`
+after `import DufetelleMath.MathematicalFinance.CIRRelativeFluxProfiles`. [Lean source](../DufetelleMath/MathematicalFinance/CIRRelativeFluxProfiles.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Attained continuous price bound for the archived SPX autocall
 
 `dfm.finance.archived-spx-february-optimum` · Level B · Certified
