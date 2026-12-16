@@ -8581,6 +8581,30 @@
         "dfm.finance.cir-continuous-coefficient-evolution-inverse"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-bochner-price-derivative-closure",
+      "title": "Weak price derivative from bounded differences in the Bochner CIR graph",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirBochnerPriceDerivative_of_differenceBound",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRBochnerPriceDerivative",
+      "keywords": [
+        "CIR energy",
+        "Bochner space",
+        "price difference quotient",
+        "weak derivative"
+      ],
+      "status": "certified",
+      "hypotheses": "The time-square-integrable state belongs to the closed stationary CIR energy graph. Its forward horizontal difference quotients are uniformly bounded in that Bochner graph near zero.",
+      "conclusion": "A state of the same norm bound exists in the Bochner graph and realizes the weak price derivative against every compact interior test as an identity of time classes.",
+      "proof": "Move the price translation to the divided test, take the pointwise test limit by dominated convergence, and use weak compactness in the Bochner Hilbert space.",
+      "limits": "The uniform bound on the difference quotients is a hypothesis.",
+      "related": [
+        "dfm.finance.cir-centered-graph-price-translation",
+        "dfm.finance.cir-continuous-coefficient-evolution-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

@@ -5427,6 +5427,23 @@ after `import DufetelleMath.MathematicalFinance.ExpOUFibreHierarchy`. [Lean sour
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Weak price derivative from bounded differences in the Bochner CIR graph
+
+`dfm.finance.cir-bochner-price-derivative-closure` · Level B · Certified
+
+**Hypotheses.** The time-square-integrable state belongs to the closed stationary CIR energy graph. Its forward horizontal difference quotients are uniformly bounded in that Bochner graph near zero.
+
+**Conclusion.** A state of the same norm bound exists in the Bochner graph and realizes the weak price derivative against every compact interior test as an identity of time classes.
+
+**Formal proof.** Move the price translation to the divided test, take the pointwise test limit by dominated convergence, and use weak compactness in the Bochner Hilbert space.
+
+**Scope.** The uniform bound on the difference quotients is a hypothesis.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirBochnerPriceDerivative_of_differenceBound`
+after `import DufetelleMath.MathematicalFinance.CIRBochnerPriceDerivative`. [Lean source](../DufetelleMath/MathematicalFinance/CIRBochnerPriceDerivative.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Weak-test transfer from the heavy CIR weight to the light weight
 
 `dfm.finance.cir-heavy-to-light-weak-test` · Level B · Certified
