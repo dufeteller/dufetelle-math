@@ -4273,6 +4273,23 @@ after `import DufetelleMath.MathematicalFinance.TerminalSmileWindowLimit`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform test-weight coercivity for finite-contrast product fibres
+
+`dfm.finance.finite-contrast-product-fibre-coercivity` · Level A · Certified
+
+**Hypotheses.** The variance ratio is bounded above and positively below, the two fibre densities have unit mass, and the vector correlation has norm below one. The horizontal gradient has zero fibre mass.
+
+**Conclusion.** One positive mixture weight suffices for every fibre in the band. The integrated centred energy controls both gradient squares after subtraction of the true horizontal projection defect.
+
+**Formal proof.** Estimate the projection defect in the inverse test-density norm. Use the centred Fisher inequality and the vector correlation bound, then absorb the defect with one common mixture parameter.
+
+**Scope.** The lower-order flux terms, localized strong estimates and inversion on the noncompact parabolic graph are additional steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_finiteContrast_uniform_test_fibre_coercivity`
+after `import DufetelleMath.MathematicalFinance.FiniteContrastFibreEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/FiniteContrastFibreEnergy.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Unique quote reconstruction certified by the active KKT equations
 
 `dfm.numerics.active-quote-reconstruction` · Level A · Certified

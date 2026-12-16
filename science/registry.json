@@ -3,6 +3,27 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.finite-contrast-product-fibre-coercivity",
+      "title": "Uniform test-weight coercivity for finite-contrast product fibres",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.exists_finiteContrast_uniform_test_fibre_coercivity",
+      "import_module": "DufetelleMath.MathematicalFinance.FiniteContrastFibreEnergy",
+      "keywords": [
+        "finite contrast",
+        "centred Fisher energy",
+        "test density",
+        "vector correlation"
+      ],
+      "hypotheses": "The variance ratio is bounded above and positively below, the two fibre densities have unit mass, and the vector correlation has norm below one. The horizontal gradient has zero fibre mass.",
+      "conclusion": "One positive mixture weight suffices for every fibre in the band. The integrated centred energy controls both gradient squares after subtraction of the true horizontal projection defect.",
+      "proof": "Estimate the projection defect in the inverse test-density norm. Use the centred Fisher inequality and the vector correlation bound, then absorb the defect with one common mixture parameter.",
+      "limits": "The lower-order flux terms, localized strong estimates and inversion on the noncompact parabolic graph are additional steps.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.terminal-smile-uniform-window-limit",
       "title": "Uniform terminal-window limits for the normalized smile response",
       "domain": "mathematical-finance",
