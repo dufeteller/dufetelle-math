@@ -1,4 +1,5 @@
 import DufetelleMath.MathematicalFinance.VarianceClockItoNoise
+import Foundations.Probability.PositiveOccupationAverage
 import LSV.StrongExistence.ScalarMartingaleFourthClockBudget
 import LSV.FiniteEnergyItoTransformData
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
@@ -240,5 +241,40 @@ theorem varianceClock_Ito_noise_difference_recentered_L4
   rw [intervalIntegral.integral_of_le hT.le]
   change MemLp D 4 μ ∧ lpNorm D 4 μ ≤ 2*Real.sqrt (Real.sqrt (576*v₂^2))*Real.sqrt E
   exact ⟨hDLp,hDSize.trans ((mul_le_mul_of_nonneg_left hLp (by norm_num)).trans_eq (by ring))⟩
+
+/-- Weighted occupation on any fixing cell is controlled by the
+calendar energy of the shock and the uniform second moment of the factor. -/
+theorem varianceClock_quadratic_occupation_cell_second_moment
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {c d : ℝ} (hcd : c ≤ d) (k : ℝ → ℝ) (hk : Continuous k)
+    (V : ℝ → Ω → ℝ) (hV : Measurable (Function.uncurry V)) (hV₀ : ∀ t w, 0 ≤ V t w)
+    {m v : ℝ} (hMean : ∀ t ∈ Ioc c d, Integrable (V t) μ ∧ (∫ w,V t w ∂μ) ≤ m)
+    (hSlice : ∀ t ∈ Ioc c d, Integrable (fun w => (V t w)^2) μ ∧ (∫ w,(V t w)^2 ∂μ) ≤ v^2) :
+    let κ := Real.sqrt (∫ r in c..d,(k r)^2)
+    let A := fun w => ∫ r in c..d,(k r)^2*V r w
+    MemLp A 2 μ ∧ (∫ w,(A w)^2 ∂μ) ≤ v^2*κ^4 := by
+  intro κ A
+  let ν := volume.restrict (Ioc c d)
+  let w := fun r => (k r)^2
+  have hWeight : Integrable w ν := (hk.pow 2).integrableOn_Ioc
+  have hA : Measurable A := by
+    simp_rw [A,intervalIntegral.integral_of_le hcd]
+    have hm : Measurable (fun z : ℝ × Ω => (k z.1)^2*V z.1 z.2) :=
+      ((hk.measurable.comp measurable_fst).pow_const 2).mul hV
+    exact (hm.comp measurable_swap).stronglyMeasurable.integral_prod_right'.measurable
+  have hI : ∀ᵐ t ∂ν, Integrable (V t) μ ∧ (∫ x,V t x ∂μ) ≤ m :=
+    (ae_restrict_mem measurableSet_Ioc).mono hMean
+  have hM : ∀ᵐ t ∂ν, Integrable (fun x => (V t x)^(2 : ℝ)) μ ∧
+      (∫ x,(V t x)^(2 : ℝ) ∂μ) ≤ v^2 :=
+    (ae_restrict_mem measurableSet_Ioc).mono (fun t ht => by simpa only [Real.rpow_two] using hSlice t ht)
+  have h := DufetelleMath.Probability.integral_rpow_weighted_occupation_le μ ν w (hk.pow 2).measurable
+    hWeight (fun _ => sq_nonneg _) V hV hV₀ (by norm_num : (1 : ℝ) ≤ 2) hI hM
+  have hE : 0 ≤ ∫ r in c..d,(k r)^2 := intervalIntegral.integral_nonneg_of_forall hcd (fun _ => sq_nonneg _)
+  have hκ : κ^4 = (∫ r in c..d,(k r)^2)^2 := by
+    rw [show (4 : ℕ) = 2*2 by decide,pow_mul,Real.sq_sqrt hE]
+  have h' : Integrable (fun x => (A x)^2) μ ∧ (∫ x,(A x)^2 ∂μ) ≤ (∫ r in c..d,(k r)^2)^2*v^2 := by
+    simpa only [A,w,ν,Real.rpow_two,intervalIntegral.integral_of_le hcd] using h
+  exact ⟨(memLp_two_iff_integrable_sq hA.aestronglyMeasurable).mpr h'.1,
+    h'.2.trans_eq (by rw [hκ,mul_comm])⟩
 
 end DufetelleMath.MathematicalFinance

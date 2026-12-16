@@ -138,6 +138,14 @@ theorem integral_abs_le_mul_fourth (hf : UniformFiniteMomentEnvelope μ (d*e) f)
   simpa only [smul_eq_mul,Pi.mul_apply] using
     (eLpNorm_smul_le_mul_eLpNorm (r := 2) (hd k).aestronglyMeasurable (he k).aestronglyMeasurable)
 
+/-- Restricting or reindexing the deterministic parameter family
+preserves the same common coefficient. -/
+theorem comp_index {Ω A B : Type*} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+    {d f : A → Ω → ℝ} (h : UniformFiniteMomentEnvelope μ d f) (e : B → A) :
+    UniformFiniteMomentEnvelope μ (d ∘ e) (f ∘ e) := by
+  obtain ⟨c,hc,hf⟩ := h
+  exact ⟨c,hc,fun k => hf (e k)⟩
+
 end UniformFiniteMomentEnvelope
 
 end DufetelleMath.Probability

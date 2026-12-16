@@ -2430,6 +2430,23 @@ after `import DufetelleMath.MathematicalFinance.FactorVarianceClockCellReserves`
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Common moment envelopes for the physical height score jets
+
+`dfm.finance.physical-height-jet-envelope-transfer` · Level A · Certified
+
+**Hypotheses.** The physical terminal jets come from affine reference Lamperti paths. Clock, reciprocal clock, and factor occupations have the indicated moments, with a common deterministic bound on the base height.
+
+**Conclusion.** One random coefficient for each jet controls the entire family, with linear or quadratic dependence on the common directional size.
+
+**Formal proof.** The dissipative bounds on the affine paths hold at their terminal values. The resulting occupation polynomials have all finite moments independently of the direction.
+
+**Scope.** The reference cells and their occupation and noise budgets are inputs. The calibrated Borel adjoint also uses linearity of the integrated first score.
+
+Lean declaration `DufetelleMath.MathematicalFinance.varianceClock_affine_reference_uniform_height_jet_envelopes`
+after `import DufetelleMath.MathematicalFinance.VarianceClockPhysicalScoreEnvelopes`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockPhysicalScoreEnvelopes.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Common quote boxes defeat adaptive marking policies
 
 `dfm.finance.adaptive-quote-lower-bound` · Level A · Certified

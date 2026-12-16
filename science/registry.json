@@ -3,6 +3,30 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.physical-height-jet-envelope-transfer",
+      "title": "Common moment envelopes for the physical height score jets",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.varianceClock_affine_reference_uniform_height_jet_envelopes",
+      "import_module": "DufetelleMath.MathematicalFinance.VarianceClockPhysicalScoreEnvelopes",
+      "keywords": [
+        "height variation",
+        "physical factor law",
+        "moment envelope",
+        "Gaussian reserve"
+      ],
+      "hypotheses": "The physical terminal jets come from affine reference Lamperti paths. Clock, reciprocal clock, and factor occupations have the indicated moments, with a common deterministic bound on the base height.",
+      "conclusion": "One random coefficient for each jet controls the entire family, with linear or quadratic dependence on the common directional size.",
+      "proof": "The dissipative bounds on the affine paths hold at their terminal values. The resulting occupation polynomials have all finite moments independently of the direction.",
+      "limits": "The reference cells and their occupation and noise budgets are inputs. The calibrated Borel adjoint also uses linearity of the integrated first score.",
+      "related": [
+        "dfm.finance.physical-variance-clock-smooth-fixing-line",
+        "dfm.finance.uniform-gaussian-fixing-borel-price"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.physical-variance-clock-smooth-fixing-line",
       "title": "Smooth conditional transports on a physical variance-clock height line",
       "domain": "mathematical-finance",
