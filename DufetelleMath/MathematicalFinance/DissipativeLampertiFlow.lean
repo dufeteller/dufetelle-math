@@ -180,4 +180,34 @@ theorem exists_adapted_dissipativeLampertiFlow {Ω : Type*} [MeasurableSpace Ω]
   have hSameFun : (fun ω => flow (stopInput ω) t) = fun ω => Z ω t := funext hSame
   exact (hSameFun ▸ hStoppedValue).stronglyMeasurable
 
+/-- The dissipative Lamperti path with given input and weight is unique. -/
+theorem eq_dissipative_lamperti_paths
+    {T : ℝ} (hT : 0 ≤ T) (input w X Y : C(Icc (0 : ℝ) T,ℝ))
+    {a a' : ℝ → ℝ} (hDa : ∀ z, HasDerivAt a (a' z) z) (ha' : Continuous a')
+    (hSign : ∀ z, 0 ≤ a' z) (hw : ∀ t, 0 ≤ w t)
+    (hX : ∀ t, X t = input t-∫ s in (0 : ℝ)..t.val,w (projIcc 0 T hT s)*a (X (projIcc 0 T hT s)))
+    (hY : ∀ t, Y t = input t-∫ s in (0 : ℝ)..t.val,w (projIcc 0 T hT s)*a (Y (projIcc 0 T hT s))) :
+    X = Y := by
+  ext t
+  let cl := projIcc (0 : ℝ) T hT
+  let c := fun s => w (cl s)
+  let p := fun s => input (cl s)
+  have hc : Continuous c := w.continuous.comp continuous_projIcc
+  have hp : Continuous p := input.continuous.comp continuous_projIcc
+  have hEq (V : C(Icc (0 : ℝ) T,ℝ))
+      (hV : ∀ t, V t = input t-∫ s in (0 : ℝ)..t.val,w (cl s)*a (V (cl s)))
+      (s : ℝ) (hs : s ∈ Icc 0 t.val) :
+      V (cl s) = p s-∫ r in (0:ℝ)..s,c r*a (V (cl r)) := by
+    have hz : (cl s).val = s :=
+      congrArg Subtype.val (projIcc_of_mem hT ⟨hs.1,hs.2.trans t.2.2⟩)
+    simpa only [hz] using hV (cl s)
+  have h := abs_sub_lampertiPaths_le_on hDa ha'
+    (X.continuous.comp continuous_projIcc) (Y.continuous.comp continuous_projIcc)
+    hc hc hp hp hSign (fun s => hw (cl s)) t.2.1 (hEq X hX) (hEq Y hY)
+    (B := 0) (fun s _ => by simp only [sub_self,zero_mul,intervalIntegral.integral_zero,abs_zero,le_refl])
+  have hcl : cl t.val = t := projIcc_val hT t
+  change |X (cl t.val)-Y (cl t.val)| ≤ 2*0 at h
+  rw [hcl,mul_zero,abs_le] at h
+  linarith only [h.1,h.2]
+
 end DufetelleMath.MathematicalFinance

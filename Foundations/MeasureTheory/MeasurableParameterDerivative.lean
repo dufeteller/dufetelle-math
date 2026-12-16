@@ -3,6 +3,9 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Calculus.Deriv.Mul
+
 /-! Measurability of derivatives in a scalar coordinate with measurable parameters. -/
 
 open Filter MeasureTheory
@@ -32,5 +35,28 @@ theorem measurable_parameter_derivative
   intro z
   have hz := (hJ z.1 z.2).tendsto_slope_zero.comp hb
   simpa only [Q,Function.uncurry,Function.comp_def,div_eq_mul_inv,smul_eq_mul,mul_comm] using hz
+
+/-- The derivative in a fixed direction of a jointly measurable,
+pointwise differentiable family is jointly measurable. -/
+theorem measurable_parameter_fderiv_apply
+    {E X : Type*} [MeasurableSpace E] [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [MeasurableSpace X] [BorelSpace X] [SecondCountableTopology X]
+    (F : E → X → ℝ) (hm : Measurable (Function.uncurry F))
+    (hD : ∀ e, Differentiable ℝ (F e)) (v : X) :
+    Measurable (fun z : E × X => fderiv ℝ (F z.1) z.2 v) := by
+  let map : (E × X) × ℝ → E × X := fun z => (z.1.1,z.1.2+z.2 • v)
+  have hMap : Measurable map := (measurable_fst.comp measurable_fst).prodMk
+    ((measurable_snd.comp measurable_fst).add (measurable_snd.smul measurable_const))
+  let line := fun (z : E × X) (t : ℝ) => F z.1 (z.2+t • v)
+  let jet := fun (z : E × X) (t : ℝ) => fderiv ℝ (F z.1) (z.2+t • v) v
+  have hDiff (z : E × X) (t : ℝ) : HasDerivAt (line z) (jet z t) t := by
+    have he : HasDerivAt (fun s : ℝ => z.2+s • v) v t := by
+      change HasDerivAt ((fun _ : ℝ => z.2)+fun s => s • v) v t
+      simpa only [id_eq,one_smul,zero_add] using
+        (hasDerivAt_const t z.2).add ((hasDerivAt_id t).smul_const v)
+    exact ((hD z.1 (z.2+t • v)).hasFDerivAt.comp_hasDerivAt t he)
+  have hMeas := measurable_parameter_derivative line jet (hm.comp hMap) hDiff
+  have hAt := hMeas.comp (measurable_id.prodMk (measurable_const : Measurable (fun _ : E × X => (0 : ℝ))))
+  simpa only [Function.comp_def,Function.uncurry,jet,id_eq,zero_smul,add_zero] using hAt
 
 end DufetelleMath.MeasureTheory

@@ -143,10 +143,9 @@ theorem exists_factor_varianceClock_cell_gaussian_reserves
     rw [hOff,zero_div,zero_mul]
   · exact fun hk => (hk (mem_univ _)).elim
 
-/-- A countable family of actual variance-clock noises has common cell
-reserves. The whole vector of reserves is independent of the factor
-and all residual paths, and the loading is linear in the height. -/
-theorem exists_actual_varianceClock_cell_noise_family_decomposition
+/-- Cellwise reserve decomposition with nonnegative factor clock density
+and positive accumulated clock on each cell. -/
+theorem exists_actual_varianceClock_cell_noise_family_decomposition_of_positive_clock
     (d : OriginalLSVCoefficientValues) (hT : 0 < d.T)
     {A Ω E K : Type*} [MeasurableSpace A] [MeasurableSpace Ω] [Countable E] [Fintype K]
     (ν : Measure A) [IsProbabilityMeasure ν] (μ : Measure Ω) [IsProbabilityMeasure μ]
@@ -154,9 +153,9 @@ theorem exists_actual_varianceClock_cell_noise_family_decomposition
     (W : Icc (0 : ℝ) d.T → Ω → ℝ)
     (hW : Martingale W ℱ μ) (hQ : Martingale (fun t ω => (W t ω)^2-t.val) ℱ μ)
     (hWg : IsGaussianProcess W μ) (hWc : ∀ ω, Continuous (W · ω))
-    (a b : K → Icc (0 : ℝ) d.T) (hab : ∀ k, a k < b k)
+    (a b : K → Icc (0 : ℝ) d.T)
     (hCells : ∀ j k, j ≠ k → Disjoint (Ioc (a j) (b j)) (Ioc (a k) (b k)))
-    (q : A → C(Icc (0 : ℝ) d.T,ℝ)) (hqm : Measurable q) (hq : ∀ x t, 0 < q x t)
+    (q : A → C(Icc (0 : ℝ) d.T,ℝ)) (hqm : Measurable q) (hq : ∀ x t, 0 ≤ q x t)
     (u : E → C(Icc (0 : ℝ) d.T,ℝ)) (N : E → A × Ω → C(Icc (0 : ℝ) d.T,ℝ)) :
     let I := Icc (0 : ℝ) d.T
     let cl := scalarTimeClamp d.T hT.le
@@ -170,6 +169,7 @@ theorem exists_actual_varianceClock_cell_noise_family_decomposition
     let tT : I := ⟨d.T,hT.le,le_rfl⟩
     let loading := fun e k (t : I) x =>
       (∫ s in Ioc (a k).val (min t.val (b k).val),u e (cl s)*q x (cl s))/Real.sqrt (clock x k)
+    (∀ x k, 0 < clock x k) →
     (∀ e, d.IsFiniteEnergyItoIntegral hT.le (ν.prod μ) 𝒢 Wp
       (fun s z => f e (cl s) z.1) (fun t z => N e z t)) →
     (∀ e, Martingale (fun t z => N e z t) 𝒢 (ν.prod μ)) →
@@ -184,7 +184,7 @@ theorem exists_actual_varianceClock_cell_noise_family_decomposition
       IndepFun Z (fun z => (z.1,R z)) (ν.prod μ) ∧
       ∀ᵐ z ∂ν.prod μ, ∀ e k t, t ∈ Icc (a k) (b k) →
         N e z t-N e z (a k) = R z (e,k) t + Z z k*loading e k t z.1 := by
-  intro I cl 𝒢 Wp f V U F clock tT loading hN hNM J hJm hJc hJ hJM
+  intro I cl 𝒢 Wp f V U F clock tT loading hMass hN hNM J hJm hJc hJ hJM
   have hWp : Martingale Wp 𝒢 (ν.prod μ) := martingale_revealedFactorFiltration ν μ ℱ hW
   have hQp : Martingale (fun t z => (Wp t z)^2-t.val) 𝒢 (ν.prod μ) :=
     martingale_revealedFactorFiltration ν μ ℱ hQ
@@ -192,15 +192,9 @@ theorem exists_actual_varianceClock_cell_noise_family_decomposition
     ((hWg.hasGaussianLaw_eval t).memLp_two).comp_measurePreserving measurePreserving_snd
   have hmEval : Measurable (fun z : I × A => q z.2 z.1) :=
     continuous_eval.measurable.comp ((hqm.comp measurable_snd).prodMk measurable_fst)
-  have hMass (x : A) (k : K) : 0 < clock x k := by
-    have hk : (a k).val < (b k).val := hab k
-    have hCont : Continuous (fun s => q x (cl s)) := (q x).continuous.comp cl.continuous
-    have h := intervalIntegral.intervalIntegral_pos_of_pos (hCont.intervalIntegrable (μ := volume) _ _)
-      (fun s => hq x (cl s)) hk
-    rwa [intervalIntegral.integral_of_le hk.le] at h
   obtain ⟨Z,R,hmZ,hmR,hZ,hLaw,hInd,hRep⟩ := exists_factor_varianceClock_cell_gaussian_reserves
     d hT ν μ ℱ W hW hQ hWg hWc a b hCells (fun t x => q x t) hmEval
-    (fun x => ‖q x‖) (fun t x => ⟨(hq x t).le,(le_abs_self _).trans ((q x).norm_coe_le_norm t)⟩)
+    (fun x => ‖q x‖) (fun t x => ⟨hq x t,(le_abs_self _).trans ((q x).norm_coe_le_norm t)⟩)
     (fun e t _ => u e t) (fun e => (u e).continuous.measurable.comp measurable_fst)
     (fun e _ => ‖u e‖) (fun _ _ => norm_nonneg _) (fun e t _ => (u e).norm_coe_le_norm t)
     J hJm hJc hJ (ae_of_all _ hMass)
@@ -287,6 +281,57 @@ theorem exists_actual_varianceClock_cell_noise_family_decomposition
   filter_upwards [hi,hr] with z hIz hRz
   intro e k t ht
   rw [hIz e k t ht,hRz e k t ht,mul_comm]
+
+/-- A countable family of actual variance-clock noises has common cell
+reserves. The whole vector of reserves is independent of the factor
+and all residual paths, and the loading is linear in the height. -/
+theorem exists_actual_varianceClock_cell_noise_family_decomposition
+    (d : OriginalLSVCoefficientValues) (hT : 0 < d.T)
+    {A Ω E K : Type*} [MeasurableSpace A] [MeasurableSpace Ω] [Countable E] [Fintype K]
+    (ν : Measure A) [IsProbabilityMeasure ν] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (ℱ : Filtration (Icc (0 : ℝ) d.T) (inferInstance : MeasurableSpace Ω))
+    (W : Icc (0 : ℝ) d.T → Ω → ℝ)
+    (hW : Martingale W ℱ μ) (hQ : Martingale (fun t ω => (W t ω)^2-t.val) ℱ μ)
+    (hWg : IsGaussianProcess W μ) (hWc : ∀ ω, Continuous (W · ω))
+    (a b : K → Icc (0 : ℝ) d.T) (hab : ∀ k, a k < b k)
+    (hCells : ∀ j k, j ≠ k → Disjoint (Ioc (a j) (b j)) (Ioc (a k) (b k)))
+    (q : A → C(Icc (0 : ℝ) d.T,ℝ)) (hqm : Measurable q) (hq : ∀ x t, 0 < q x t)
+    (u : E → C(Icc (0 : ℝ) d.T,ℝ)) (N : E → A × Ω → C(Icc (0 : ℝ) d.T,ℝ)) :
+    let I := Icc (0 : ℝ) d.T
+    let cl := scalarTimeClamp d.T hT.le
+    let 𝒢 := revealedFactorFiltration (A := A) ℱ
+    let Wp := fun t (z : A × Ω) => W t z.2
+    let f := fun e t (x : A) => u e t*Real.sqrt (q x t)
+    let V := fun k t x => (Ioc (a k) (b k)).indicator (fun s => Real.sqrt (q x s)) t
+    let U := fun e k t x => (Ioc (a k) (b k)).indicator (fun s => f e s x) t
+    let F : (E × K ⊕ K) → I → A → ℝ := Sum.elim (fun i => U i.1 i.2) V
+    let clock := fun x k => ∫ s in Ioc (a k).val (b k).val,q x (cl s)
+    let tT : I := ⟨d.T,hT.le,le_rfl⟩
+    let loading := fun e k (t : I) x =>
+      (∫ s in Ioc (a k).val (min t.val (b k).val),u e (cl s)*q x (cl s))/Real.sqrt (clock x k)
+    (∀ e, d.IsFiniteEnergyItoIntegral hT.le (ν.prod μ) 𝒢 Wp
+      (fun s z => f e (cl s) z.1) (fun t z => N e z t)) →
+    (∀ e, Martingale (fun t z => N e z t) 𝒢 (ν.prod μ)) →
+    ∀ J : (E × K ⊕ K) → I → A × Ω → ℝ,
+    (∀ i t, Measurable (J i t)) → (∀ i, ∀ᵐ z ∂ν.prod μ, Continuous (J i · z)) →
+    (∀ i, d.IsFiniteEnergyItoIntegral hT.le (ν.prod μ) 𝒢 Wp
+      (fun s z => F i (cl s) z.1) (J i)) →
+    (∀ i, Martingale (J i) 𝒢 (ν.prod μ)) →
+    ∃ (Z : A × Ω → K → ℝ) (R : A × Ω → E × K → C(I,ℝ)), Measurable Z ∧ Measurable R ∧
+      (∀ z k, Z z k = J (.inr k) tT z/Real.sqrt (clock z.1 k)) ∧
+      (ν.prod μ).map Z = Measure.pi (fun _ => gaussianReal 0 1) ∧
+      IndepFun Z (fun z => (z.1,R z)) (ν.prod μ) ∧
+      ∀ᵐ z ∂ν.prod μ, ∀ e k t, t ∈ Icc (a k) (b k) →
+        N e z t-N e z (a k) = R z (e,k) t + Z z k*loading e k t z.1 := by
+  intro I cl 𝒢 Wp f V U F clock tT loading
+  have hMass (x : A) (k : K) : 0 < clock x k := by
+    have hk : (a k).val < (b k).val := hab k
+    have hCont : Continuous (fun s => q x (cl s)) := (q x).continuous.comp cl.continuous
+    have h := intervalIntegral.intervalIntegral_pos_of_pos (hCont.intervalIntegrable (μ := volume) _ _)
+      (fun s => hq x (cl s)) hk
+    rwa [intervalIntegral.integral_of_le hk.le] at h
+  exact exists_actual_varianceClock_cell_noise_family_decomposition_of_positive_clock
+    d hT ν μ ℱ W hW hQ hWg hWc a b hCells q hqm (fun x t => (hq x t).le) u N hMass
 
 /-- The independent-driver increments of the actual variance-clock noise
 are a continuous residual plus a single standard Gaussian reserve on

@@ -3867,6 +3867,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicUnforcedReference`. [Lea
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Smooth conditional transports on a physical variance-clock height line
+
+`dfm.finance.physical-variance-clock-smooth-fixing-line` · Level A · Certified
+
+**Hypotheses.** Two actual basis Itô integrals and their cell integrals have the stated certificates. The independent clock density is nonnegative with positive accumulated clock in every cell. A positive affine height segment drives the physical Lamperti paths.
+
+**Conclusion.** The physical fixation vectors on the segment have one measurable background and one independent standard Gaussian reserve vector. Their terminal maps are jointly C³ along the control line and each reserve, with positive Jacobian.
+
+**Formal proof.** Linearity of the two basis noises preserves the reserve decomposition. The positive band permits a smooth extension near the ends. Restrict the global equation to the fixing cells and identify the terminal maps by pathwise uniqueness.
+
+**Scope.** The representation uses supplied finite-energy Itô certificates. The uniform moment bounds for the pulled physical scores and the recalibrated adjoint require the remaining stochastic estimates.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_actual_varianceClock_smooth_fixing_line`
+after `import DufetelleMath.MathematicalFinance.ActualVarianceClockFixingLine`. [Lean source](../DufetelleMath/MathematicalFinance/ActualVarianceClockFixingLine.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Smooth path price derivative on the common variance-clock driver
 
 `dfm.finance.variance-clock-smooth-path-price-derivative` · Level A · Certified
