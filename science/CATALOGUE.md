@@ -5019,6 +5019,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLinearizedSpatialForm`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Principal CIR coercivity with the physical price test
+
+`dfm.finance.cir-principal-physical-test-garding-budget` · Level B · Certified
+
+**Hypotheses.** The gamma shape exceeds one. The stationary energy state is light and centered. Correlation is bounded in magnitude and its price transport coefficient has bounded first derivative.
+
+**Conclusion.** The principal current paired with the actual weighted price and vertical derivatives retains the centered coercivity margin minus an explicit first-moment mass cost.
+
+**Formal proof.** Split the price gradient into its centered part and its first-moment lift. Orthogonality removes the crossed diffusion term. Stationary gamma integration by parts turns the crossed covariance into a price transport of the first moment.
+
+**Scope.** Additional flux-score and reaction terms enter the complete evolution energy estimate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirClosedPrincipalTransport_garding`
+after `import DufetelleMath.MathematicalFinance.CIRStationaryEnergyBudgets`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryEnergyBudgets.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Quantitative inverse of a compensated multi-strike put market
 
 `dfm.finance.point-start-put-ribbon-inverse` · Level B · Certified

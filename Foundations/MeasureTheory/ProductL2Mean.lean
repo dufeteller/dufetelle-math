@@ -231,4 +231,23 @@ theorem productL2FactorPairing_ae (hψ : MemLp ψ 2 γ) (f : Lp ℝ 2 (μ.prod �
 
 end FactorPairing
 
+section OperatorNorms
+
+variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
+  (μ : Measure X) [SFinite μ] {γ : Measure Y} [SFinite γ]
+
+/-- The fibre pairing has operator norm at most the factor profile's square norm root. -/
+theorem norm_productL2FactorPairing_le {ψ : Y → ℝ} (hψ : MemLp ψ 2 γ) :
+    ‖productL2FactorPairing μ hψ‖ ≤ Real.sqrt (∫ y, (ψ y)^2 ∂γ) := by
+  unfold productL2FactorPairing
+  exact LinearMap.mkContinuous_norm_le _ (Real.sqrt_nonneg _) _
+
+/-- The norm of the tensor lift is controlled by the norm of its factor profile. -/
+theorem norm_productL2TensorRight_le {ψ : Y → ℝ} (hψ : MemLp ψ 2 γ) :
+    ‖productL2TensorRight μ hψ‖ ≤ ‖hψ.toLp ψ‖ := by
+  unfold productL2TensorRight
+  exact LinearMap.mkContinuous_norm_le _ (norm_nonneg _) _
+
+end OperatorNorms
+
 end DufetelleMath.MeasureTheory

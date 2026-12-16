@@ -8154,6 +8154,30 @@
         "dfm.finance.cir-linearized-spatial-energy-form"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-principal-physical-test-garding-budget",
+      "title": "Principal CIR coercivity with the physical price test",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirClosedPrincipalTransport_garding",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRStationaryEnergyBudgets",
+      "keywords": [
+        "CIR factor",
+        "Gårding inequality",
+        "zero marginal",
+        "rank-one transport"
+      ],
+      "status": "certified",
+      "hypotheses": "The gamma shape exceeds one. The stationary energy state is light and centered. Correlation is bounded in magnitude and its price transport coefficient has bounded first derivative.",
+      "conclusion": "The principal current paired with the actual weighted price and vertical derivatives retains the centered coercivity margin minus an explicit first-moment mass cost.",
+      "proof": "Split the price gradient into its centered part and its first-moment lift. Orthogonality removes the crossed diffusion term. Stationary gamma integration by parts turns the crossed covariance into a price transport of the first moment.",
+      "limits": "Additional flux-score and reaction terms enter the complete evolution energy estimate.",
+      "related": [
+        "dfm.finance.cir-closed-centered-principal-coercivity",
+        "dfm.finance.cir-closed-affine-transport-bound"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
