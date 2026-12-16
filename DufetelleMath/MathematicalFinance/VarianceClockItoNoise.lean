@@ -262,4 +262,79 @@ theorem varianceClock_Ito_noise_square_compensator
     change (∫ r in (0 : ℝ)..s.1, f r) ≤ ∫ r in (0 : ℝ)..t.1, f r
     linarith only [hAdd,hPos]
 
+/-- Recentring a continuous path at a cell start costs at most twice
+the uniform norm of the original path. -/
+theorem norm_varianceClock_recentered_path_le
+    {I : Type*} [TopologicalSpace I] [CompactSpace I] (F : C(I,ℝ)) (a : I) :
+    ‖F-ContinuousMap.const I (F a)‖ ≤ 2*‖F‖ := by
+  apply (ContinuousMap.norm_le _ (by positivity)).mpr
+  intro s
+  change |F s-F a| ≤ _
+  exact (abs_sub _ _).trans ((add_le_add (F.norm_coe_le_norm s) (F.norm_coe_le_norm a)).trans_eq (by ring))
+
+/-- The actual driver contribution to a height shock on any fixing cell
+is bounded in L² by the L² calendar size of that shock. -/
+theorem varianceClock_Ito_noise_difference_recentered_L2
+    {d : OriginalLSVCoefficientValues} (hT : 0 < d.T)
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (ℱ : Filtration (Icc (0 : ℝ) d.T) (inferInstance : MeasurableSpace Ω))
+    (W : Icc (0 : ℝ) d.T → Ω → ℝ) (hW : Martingale W ℱ μ)
+    (hWsq : Martingale (fun t z => (W t z)^2-t.val) ℱ μ) (hW₂ : ∀ t, MemLp (W t) 2 μ)
+    (u v : C(Icc (0 : ℝ) d.T,ℝ)) (V : Icc (0 : ℝ) d.T → Ω → ℝ)
+    (hVprog : IsStronglyProgressive ℱ V)
+    (hV₀ : ∀ t, ∀ᵐ z ∂μ, 0 ≤ V t z) (hV : ∀ t, Integrable (V t) μ)
+    {m : ℝ} (hMean : ∀ t, (∫ z,V t z ∂μ) ≤ m)
+    (J K : Ω → C(Icc (0 : ℝ) d.T,ℝ)) (hJm : Measurable J) (hKm : Measurable K)
+    (hJM : Martingale (fun t z => J z t) ℱ μ) (hKM : Martingale (fun t z => K z t) ℱ μ)
+    (hJ : d.IsFiniteEnergyItoIntegral hT.le μ ℱ W
+      (d.progressiveRealExtension hT.le (fun t z => u t*Real.sqrt (V t z))) (fun t z => J z t))
+    (hK : d.IsFiniteEnergyItoIntegral hT.le μ ℱ W
+      (d.progressiveRealExtension hT.le (fun t z => v t*Real.sqrt (V t z))) (fun t z => K z t))
+    (a : Icc (0 : ℝ) d.T) :
+    let I := Icc (0 : ℝ) d.T
+    let cl := scalarTimeClamp d.T hT.le
+    let D := fun z => ‖(J z-K z)-ContinuousMap.const I (J z a-K z a)‖
+    MemLp D 2 μ ∧ lpNorm D 2 μ ≤ 4*Real.sqrt m*
+      Real.sqrt (∫ s in (0 : ℝ)..d.T,(u (cl s)-v (cl s))^2) := by
+  intro I cl D
+  let tT : I := ⟨d.T,hT.le,le_rfl⟩
+  let F := fun z => J z-K z
+  have hTstop (z : Ω) : scalarStoppedPath tT (F z) = F z := by
+    ext s
+    exact congrArg (F z) (min_eq_left s.2.2)
+  obtain ⟨hMax,hB⟩ := varianceClock_Ito_noise_difference_maximal hT μ ℱ W hW hWsq hW₂
+    u v V hVprog hV₀ hV hMean J K hJm hKm hJM hKM hJ hK tT
+  change _ ∧ lpNorm D 2 μ ≤ _
+  change MemLp (fun z => ‖scalarStoppedPath tT (F z)‖) 2 μ at hMax
+  simp_rw [hTstop] at hMax
+  have hMaxBound : lpNorm (fun z => ‖F z‖) 2 μ ≤
+      2*Real.sqrt (m*(∫ s in (0 : ℝ)..d.T,(u (cl s)-v (cl s))^2)) := by
+    rw [intervalIntegral.integral_of_le hT.le]
+    change lpNorm (fun z => ‖scalarStoppedPath tT (F z)‖) 2 μ ≤ _ at hB
+    simpa only [hTstop] using hB
+  have hmF : Measurable F := hJm.sub hKm
+  have hEval (s : I) : Measurable (fun z => F z s) :=
+    (ContinuousMap.measurable_eval s).comp hmF
+  have hmD : Measurable D := by
+    have hm : Measurable (fun z => F z-ContinuousMap.const I (F z a)) :=
+      ContinuousMap.measurable_iff_eval.mpr (fun s => (hEval s).sub (hEval a))
+    exact hm.norm
+  have hDom (z : Ω) : ‖D z‖ ≤ 2*‖F z‖ := by
+    change ‖‖F z-ContinuousMap.const I (F z a)‖‖ ≤ 2*‖F z‖
+    rw [Real.norm_of_nonneg (norm_nonneg _)]
+    exact norm_varianceClock_recentered_path_le (F z) a
+  have hG : MemLp (fun z => (2 : ℝ)*‖F z‖) 2 μ := hMax.const_mul 2
+  have h2 : lpNorm (fun z => (2 : ℝ)*‖F z‖) 2 μ = 2*lpNorm (fun z => ‖F z‖) 2 μ := by
+    change lpNorm ((2 : ℝ) • fun z => ‖F z‖) 2 μ = _
+    rw [lpNorm_const_smul]
+    norm_num [Real.norm_eq_abs]
+  have hm : 0 ≤ m := (integral_nonneg_of_ae (hV₀ tT)).trans (hMean tT)
+  refine ⟨hG.mono' hmD.aestronglyMeasurable (ae_of_all _ hDom),?_⟩
+  calc
+    _ ≤ lpNorm (fun z => (2 : ℝ)*‖F z‖) 2 μ := lpNorm_mono_real hG hDom
+    _ = 2*lpNorm (fun z => ‖F z‖) 2 μ := h2
+    _ ≤ _ := (mul_le_mul_of_nonneg_left hMaxBound (by norm_num)).trans_eq (by
+      rw [Real.sqrt_mul hm]
+      ring)
+
 end DufetelleMath.MathematicalFinance

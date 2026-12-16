@@ -2717,6 +2717,23 @@ after `import DufetelleMath.MathematicalFinance.CheckedCalibratedTreePrice`. [Le
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Exact second density score of a smooth Gaussian terminal transport
+
+`dfm.finance.smooth-gaussian-second-density-score` · Level A · Certified
+
+**Hypotheses.** A family of increasing terminal bijections is jointly C³ in a scalar control and the Gaussian coordinate, and its Gaussian Jacobian is strictly positive.
+
+**Conclusion.** Differentiating the first density derivative on the scalar control line gives the density times the mixed flux score evaluated with the direction repeated.
+
+**Formal proof.** Differentiate the terminal inverse identity and the first transport flux. Schwarz symmetry identifies the mixed partials of the terminal map and Jacobian.
+
+**Scope.** The identity is pointwise on a control line. Integrated score bounds also require stochastic bounds for the transport derivatives.
+
+Lean declaration `DufetelleMath.MathematicalFinance.hasDerivAt_smooth_gaussian_second_score`
+after `import DufetelleMath.MathematicalFinance.GaussianTerminalSmoothScores`. [Lean source](../DufetelleMath/MathematicalFinance/GaussianTerminalSmoothScores.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Exact variance-clock calibration for the physical log-spot
 
 `dfm.finance.variance-clock-calibrated-log-spot` · Level A · Certified

@@ -169,4 +169,42 @@ theorem abs_varianceClock_reserved_height_mixed_response_le
       have H := add_le_add (add_le_add h₁ h₂) (mul_le_mul_of_nonneg_left h₃ (by positivity : 0 ≤ U^2*K*R*S))
       exact H.trans_eq (by ring)
 
+/-- A common envelope for the height response and its Gaussian
+derivative. Its direction-dependent size is the additive noise bound
+plus the calendar L² norm of the direction. -/
+theorem abs_varianceClock_height_jet_le_of_directional_budget
+    {T U B L K C S N : ℝ} (hT : 0 ≤ T) (hU : 0 ≤ U) (hB : 0 ≤ B)
+    (hL : 0 ≤ L) (hK : 0 ≤ K) (hC : 0 ≤ C) (hS : 0 ≤ S) (hN : 0 ≤ N)
+    (k q V P Y : ℝ → ℝ) (hV : ∀ s, 0 ≤ V s) :
+    let κ := Real.sqrt (∫ r in (0 : ℝ)..T,(k r)^2)
+    let Q₂ := Real.sqrt (∫ r in (0 : ℝ)..T,(q r)^2)
+    let V₂ := Real.sqrt (∫ r in (0 : ℝ)..T,(V r)^2)
+    let V₁ := ∫ r in (0 : ℝ)..T,V r
+    let R := 2*(N+2*U*B*(κ*V₂))
+    (∀ s ∈ Icc 0 T, |P s| ≤ R) →
+    (∀ s ∈ Icc 0 T, |Y s| ≤ (C*Q₂+2*U*L*S*V₂)*κ+U^2*K*R*S*V₁) →
+    let d := N+κ
+    let Pbudget := 2+4*U*B*V₂
+    let Ybudget := C*Q₂+2*U*L*S*V₂+U^2*K*Pbudget*S*V₁
+    ∀ s ∈ Icc 0 T, |P s| ≤ Pbudget*d ∧ |Y s| ≤ Ybudget*d := by
+  intro κ Q₂ V₂ V₁ R hPB hYB d Pbudget Ybudget s hs
+  have hκ : 0 ≤ κ := Real.sqrt_nonneg _
+  have hQ₂ : 0 ≤ Q₂ := Real.sqrt_nonneg _
+  have hV₂ : 0 ≤ V₂ := Real.sqrt_nonneg _
+  have hV₁ : 0 ≤ V₁ := intervalIntegral.integral_nonneg_of_forall hT hV
+  have hNd : N ≤ d := le_add_of_nonneg_right hκ
+  have hκd : κ ≤ d := le_add_of_nonneg_left hN
+  have hPR : R ≤ Pbudget*d := by
+    dsimp only [R,Pbudget]
+    have he : 2*U*B*(κ*V₂) ≤ (2*U*B*V₂)*d := by
+      rw [show 2*U*B*(κ*V₂) = (2*U*B*V₂)*κ by ring]
+      exact mul_le_mul_of_nonneg_left hκd (by positivity)
+    linarith only [he,hNd]
+  refine ⟨(hPB s hs).trans hPR,(hYB s hs).trans ?_⟩
+  have hFirst := mul_le_mul_of_nonneg_left hκd (show 0 ≤ C*Q₂+2*U*L*S*V₂ by positivity)
+  have hSecond : U^2*K*R*S*V₁ ≤ (U^2*K*Pbudget*S*V₁)*d := by
+    rw [show U^2*K*R*S*V₁ = (U^2*K*S*V₁)*R by ring]
+    exact (mul_le_mul_of_nonneg_left hPR (by positivity)).trans_eq (by ring)
+  exact (add_le_add hFirst hSecond).trans_eq (by dsimp only [Ybudget]; ring)
+
 end DufetelleMath.MathematicalFinance

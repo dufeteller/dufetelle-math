@@ -5,7 +5,7 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 /-! Directional integrability bounds for nonlinear Gaussian scores. -/
 
 open Filter MeasureTheory ProbabilityTheory
-open scoped ENNReal
+open scoped ENNReal BigOperators
 
 set_option autoImplicit false
 
@@ -136,5 +136,49 @@ theorem abs_integral_mixed_score_le_of_fourth_envelopes
     simpa only [smul_eq_mul] using
       (eLpNorm_smul_le_mul_eLpNorm (r := 2) hd.aestronglyMeasurable he.aestronglyMeasurable)
   exact ⟨c,hc,hI,hB.trans (mul_le_mul_of_nonneg_left hLP lpNorm_nonneg)⟩
+
+/-- A grid inherits the directional envelope of the first scores and
+the quadratic envelope of the second scores, including their cross terms. -/
+theorem gaussian_grid_relative_score_envelopes
+    {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] {μ : Measure Ω} [IsFiniteMeasure μ]
+    (d : Ω → ℝ) (S Q : ι → Ω → ℝ)
+    (hS : ∀ i, FiniteMomentEnvelope μ d (S i))
+    (hQ : ∀ i, FiniteMomentEnvelope μ (d*d) (Q i)) :
+    let Ssum := ∑ i,S i
+    FiniteMomentEnvelope μ d Ssum ∧
+      FiniteMomentEnvelope μ (d*d) (Ssum*Ssum+∑ i,(Q i-S i*S i)) := by
+  intro Ssum
+  have hSD : FiniteMomentEnvelope μ d Ssum :=
+    FiniteMomentEnvelope.finset_sum Finset.univ d S (fun i _ => hS i)
+  have hCorr := FiniteMomentEnvelope.finset_sum Finset.univ (d*d) (fun i => Q i-S i*S i)
+    (fun i _ => (hQ i).sub ((hS i).mul (hS i)))
+  exact ⟨hSD,(hSD.mul hSD).add hCorr⟩
+
+/-- A fixed physical law and common coefficient budgets give a uniform
+first-score gain over all directions with a supplied L² envelope size. -/
+theorem gaussian_first_score_uniform_L1_gain
+    {Ω E : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (g i j₁ b b₁ : Ω → ℝ) (P P₁ d : E → Ω → ℝ)
+    (hg : HasLaw g (gaussianReal 0 1) μ) (hi : HasAllFiniteMoments μ i)
+    (hj₁ : HasAllFiniteMoments μ j₁) (hb : HasAllFiniteMoments μ b) (hb₁ : HasAllFiniteMoments μ b₁)
+    (hd : ∀ k, MemLp (d k) 2 μ) (hP : ∀ k, AEStronglyMeasurable (P k) μ)
+    (hP₁ : ∀ k, AEStronglyMeasurable (P₁ k) μ)
+    (hB : ∀ k, ∀ᵐ z ∂μ, |P k z| ≤ |b z| * |d k z| ∧ |P₁ k z| ≤ |b₁ z| * |d k z|)
+    (size : E → ℝ) {M : ℝ} (hM : 0 ≤ M) (hSize : ∀ k, lpNorm (d k) 2 μ ≤ M*size k) :
+    let S := fun k z => gaussianIntegrationByPartsWeight (g z) (i z*P k z)
+      (i z*P₁ k z-P k z*j₁ z*(i z)^2)
+    ∃ B ≥ 0, ∀ k, Integrable (S k) μ ∧ (∫ z,|S k z| ∂μ) ≤ B*size k := by
+  intro S
+  let C := fun z => |g z| * |i z| * |b z|+|i z| * |b₁ z|+|b z| * |j₁ z| * |i z|^2
+  refine ⟨Real.sqrt (∫ z,(C z)^2 ∂μ)*M,mul_nonneg (Real.sqrt_nonneg _) hM,fun k => ?_⟩
+  obtain ⟨_,hI,hBnd⟩ := gaussian_first_score_L1_of_directional_gain μ g i j₁ (P k) (P₁ k)
+    b b₁ (d k) hg hi hj₁ hb hb₁ (hd k) (hP k) (hP₁ k) (hB k)
+  have hE : lpNorm (d k) 2 μ = Real.sqrt (∫ z,(d k z)^2 ∂μ) := by
+    rw [lpNorm_eq_integral_norm_rpow_toReal (by norm_num) (by norm_num) (hd k).aestronglyMeasurable]
+    simp only [ENNReal.toReal_ofNat,Real.rpow_two,Real.norm_eq_abs,sq_abs]
+    rw [Real.sqrt_eq_rpow,one_div]
+  refine ⟨hI,hBnd.trans ?_⟩
+  rw [← hE]
+  exact (mul_le_mul_of_nonneg_left (hSize k) (Real.sqrt_nonneg _)).trans_eq (by ring)
 
 end DufetelleMath.MathematicalFinance

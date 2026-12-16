@@ -4,7 +4,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 /-! Integrable random coefficients multiplying directional bounds. -/
 
 open Filter MeasureTheory
-open scoped ENNReal
+open scoped ENNReal BigOperators
 
 set_option autoImplicit false
 
@@ -85,6 +85,19 @@ theorem integral_abs_le (hf : FiniteMomentEnvelope μ d f) (hd : MemLp d 2 μ) :
     (ae_of_all μ fun z => abs_nonneg (c z)) (ae_of_all μ fun z => abs_nonneg (d z))
     (by rw [ENNReal.ofReal_ofNat]; exact hc₂.abs) (by rw [ENNReal.ofReal_ofNat]; exact hd.abs)
   simpa only [Real.rpow_two,sq_abs,← Real.sqrt_eq_rpow] using hCS
+
+/-- A finite sum preserves the common directional envelope. -/
+theorem finset_sum {ι : Type*} (s : Finset ι) (d : Ω → ℝ) (f : ι → Ω → ℝ)
+    (h : ∀ i ∈ s, FiniteMomentEnvelope μ d (f i)) :
+    FiniteMomentEnvelope μ d (∑ i ∈ s,f i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+    rw [Finset.sum_empty]
+    exact ⟨aestronglyMeasurable_const,0,fun _ _ => by simp,ae_of_all _ (fun _ => by simp)⟩
+  | insert i s hi ih =>
+    rw [Finset.sum_insert hi]
+    exact (h i (Finset.mem_insert_self _ _)).add (ih (fun j hj => h j (Finset.mem_insert_of_mem hj)))
 
 end FiniteMomentEnvelope
 

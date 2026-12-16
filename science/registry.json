@@ -3,6 +3,30 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.smooth-gaussian-second-density-score",
+      "title": "Exact second density score of a smooth Gaussian terminal transport",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.hasDerivAt_smooth_gaussian_second_score",
+      "import_module": "DufetelleMath.MathematicalFinance.GaussianTerminalSmoothScores",
+      "keywords": [
+        "Gaussian terminal transport",
+        "density derivative",
+        "relative score",
+        "control line"
+      ],
+      "hypotheses": "A family of increasing terminal bijections is jointly C³ in a scalar control and the Gaussian coordinate, and its Gaussian Jacobian is strictly positive.",
+      "conclusion": "Differentiating the first density derivative on the scalar control line gives the density times the mixed flux score evaluated with the direction repeated.",
+      "proof": "Differentiate the terminal inverse identity and the first transport flux. Schwarz symmetry identifies the mixed partials of the terminal map and Jacobian.",
+      "limits": "The identity is pointwise on a control line. Integrated score bounds also require stochastic bounds for the transport derivatives.",
+      "related": [
+        "dfm.finance.variance-clock-spatial-jet-bounds",
+        "dfm.finance.nonlinear-gaussian-score-directional-gain"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.variance-clock-spatial-jet-bounds",
       "title": "Polynomial pathwise bounds for the spatial jets of the reserved Lamperti flow",
       "domain": "mathematical-finance",
