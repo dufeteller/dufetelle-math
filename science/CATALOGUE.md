@@ -3767,6 +3767,23 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockPriceScoreAdjoint`.
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Recalibrated adjoint of the actual variance-clock Borel grid price
+
+`dfm.finance.actual-variance-clock-calibrated-borel-grid-adjoint` · Level A · Certified
+
+**Hypotheses.** The admissible heights are represented by certified affine physical lines with a common base. The actual noise has the stated L⁴ budget and respects linear combinations on the admissible ball. The factor, reserve and calibration meet the stated moment and differentiability conditions.
+
+**Conclusion.** The price of the actual fixings has a height derivative and a recalibrated derivative. The latter is represented by the unique solution of the backward calendar L² equation and gives a quadratic local remainder.
+
+**Formal proof.** Use common Gaussian reserves to establish the actual Borel price remainder and score linearity. Transfer the admissible score to an L² height sensitivity and apply the causal backward adjoint.
+
+**Scope.** The theorem takes the physical path and Itô certificates, moment bounds, linear noise relations, and calibration witnesses as inputs.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_actual_varianceClock_calibrated_Borel_grid_price_L2_adjoint`
+after `import DufetelleMath.MathematicalFinance.ActualVarianceClockCalibratedBorelAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/ActualVarianceClockCalibratedBorelAdjoint.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Recalibrated price adjoint with quadratic uniform remainder
 
 `dfm.finance.variance-clock-calibrated-price-l2-adjoint` · Level A · Certified

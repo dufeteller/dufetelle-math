@@ -3,6 +3,30 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.actual-variance-clock-calibrated-borel-grid-adjoint",
+      "title": "Recalibrated adjoint of the actual variance-clock Borel grid price",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.exists_actual_varianceClock_calibrated_Borel_grid_price_L2_adjoint",
+      "import_module": "DufetelleMath.MathematicalFinance.ActualVarianceClockCalibratedBorelAdjoint",
+      "keywords": [
+        "actual fixings",
+        "Borel payoff",
+        "recalibration",
+        "backward calendar L² adjoint"
+      ],
+      "hypotheses": "The admissible heights are represented by certified affine physical lines with a common base. The actual noise has the stated L⁴ budget and respects linear combinations on the admissible ball. The factor, reserve and calibration meet the stated moment and differentiability conditions.",
+      "conclusion": "The price of the actual fixings has a height derivative and a recalibrated derivative. The latter is represented by the unique solution of the backward calendar L² equation and gives a quadratic local remainder.",
+      "proof": "Use common Gaussian reserves to establish the actual Borel price remainder and score linearity. Transfer the admissible score to an L² height sensitivity and apply the causal backward adjoint.",
+      "limits": "The theorem takes the physical path and Itô certificates, moment bounds, linear noise relations, and calibration witnesses as inputs.",
+      "related": [
+        "dfm.finance.admissible-borel-price-calibrated-adjoint",
+        "dfm.finance.actual-variance-clock-fixing-borel-price"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.admissible-borel-price-calibrated-adjoint",
       "title": "Recalibrated L² adjoint from admissible Borel price scores",
       "domain": "mathematical-finance",
