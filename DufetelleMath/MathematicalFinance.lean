@@ -309,5 +309,8 @@ import DufetelleMath.MathematicalFinance.VarianceClockPhysicalGridPriceAdjoint
 import DufetelleMath.MathematicalFinance.NonlinearGaussianTransportScores
 import DufetelleMath.MathematicalFinance.GaussianTerminalParameterInverse
 import DufetelleMath.MathematicalFinance.GaussianTransportMixedDerivative
+import DufetelleMath.MathematicalFinance.GaussianTransportScoreL1
+import DufetelleMath.MathematicalFinance.VarianceClockReservedGaussianBound
+import DufetelleMath.MathematicalFinance.VarianceClockReservedGaussianFlow
 
 /-! Calibration, local stochastic volatility and strong realization. -/

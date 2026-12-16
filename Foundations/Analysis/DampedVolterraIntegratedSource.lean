@@ -1,0 +1,53 @@
+import Foundations.Analysis.DampedVolterraResponse
+
+/-! Variation of constants with a cumulative source. -/
+
+open Filter MeasureTheory Set
+open scoped Interval Topology
+
+set_option autoImplicit false
+
+namespace DufetelleMath.Analysis
+
+/-- For a cumulative source the dissipative response is the integral of
+the source density against the exponential damping kernel. -/
+theorem dampedVolterra_response_eq_integrated_source
+    {A b D : ℝ → ℝ} (hA : Continuous A) (hb : Continuous b) (hD : Continuous D)
+    {t : ℝ} (ht : 0 ≤ t)
+    (hEquation : ∀ s ∈ Icc 0 t,
+      D s = (∫ r in (0 : ℝ)..s,b r)-(∫ r in (0 : ℝ)..s,A r*D r)) :
+    D t = ∫ s in (0 : ℝ)..t,Real.exp (-(∫ r in s..t,A r))*b s := by
+  let P := fun s : ℝ => ∫ r in (0 : ℝ)..s,A r
+  have hP (s : ℝ) : HasDerivAt P (A s) s :=
+    intervalIntegral.integral_hasDerivAt_right (hA.intervalIntegrable _ _)
+      hA.aestronglyMeasurable.stronglyMeasurableAtFilter hA.continuousAt
+  have hAD := hA.mul hD
+  have hD' (s : ℝ) (hs : s ∈ Ioo 0 t) : HasDerivAt D (b s-A s*D s) s := by
+    have h₁ := intervalIntegral.integral_hasDerivAt_right (hb.intervalIntegrable 0 s)
+      hb.aestronglyMeasurable.stronglyMeasurableAtFilter hb.continuousAt
+    have h₂ := intervalIntegral.integral_hasDerivAt_right (hAD.intervalIntegrable 0 s)
+      hAD.aestronglyMeasurable.stronglyMeasurableAtFilter hAD.continuousAt
+    have hLocal : D =ᶠ[𝓝 s] fun y => (∫ r in (0 : ℝ)..y,b r)-(∫ r in (0 : ℝ)..y,A r*D r) := by
+      filter_upwards [isOpen_Ioo.mem_nhds hs] with y hy
+      exact hEquation y (Ioo_subset_Icc_self hy)
+    exact (h₁.sub h₂).congr_of_eventuallyEq hLocal
+  have hDeriv (s : ℝ) (hs : s ∈ Ioo 0 t) :
+      HasDerivAt (fun x => Real.exp (P x)*D x) (Real.exp (P s)*b s) s := by
+    have h := (hP s).exp.mul (hD' s hs)
+    convert h using 1
+    ring
+  have hPC : Continuous P := continuous_iff_continuousAt.mpr (fun s => (hP s).continuousAt)
+  have hFTC := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le ht
+    (hPC.rexp.mul hD).continuousOn hDeriv ((hPC.rexp.mul hb).intervalIntegrable 0 t)
+  change (∫ s in (0 : ℝ)..t,Real.exp (P s)*b s) = Real.exp (P t)*D t-Real.exp (P 0)*D 0 at hFTC
+  have hD₀ : D 0 = 0 := by simpa only [intervalIntegral.integral_same,sub_zero] using hEquation 0 ⟨le_rfl,ht⟩
+  rw [hD₀,mul_zero,sub_zero] at hFTC
+  have hE (s : ℝ) : Real.exp (-(∫ r in s..t,A r)) = (Real.exp (P t))⁻¹*Real.exp (P s) := by
+    have he := intervalIntegral.integral_add_adjacent_intervals (μ := volume)
+      (hA.intervalIntegrable 0 s) (hA.intervalIntegrable s t)
+    change P s+(∫ r in s..t,A r) = P t at he
+    rw [show -(∫ r in s..t,A r) = P s-P t by linarith only [he],Real.exp_sub,div_eq_mul_inv,mul_comm]
+  simp_rw [hE,mul_assoc,intervalIntegral.integral_const_mul,hFTC,← mul_assoc,
+    inv_mul_cancel₀ (Real.exp_pos (P t)).ne',one_mul]
+
+end DufetelleMath.Analysis

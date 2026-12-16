@@ -65,6 +65,7 @@ import Foundations.Analysis.ContractiveFixedPointDerivative
 import Foundations.Analysis.ContinuousCurveDifferentiation
 import Foundations.Analysis.ContractiveFixedPointC11
 import Foundations.Analysis.LocalDerivativeQuadraticRemainder
+import Foundations.Analysis.DampedVolterraIntegratedSource
 
 /-!
 # Analysis

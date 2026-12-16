@@ -3,6 +3,28 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.variance-clock-reserved-gaussian-terminal-flow",
+      "title": "Polynomial Jacobian bound for the reserved Gaussian terminal flow",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.exists_varianceClock_reservedGaussian_terminal_flow",
+      "import_module": "DufetelleMath.MathematicalFinance.VarianceClockReservedGaussianFlow",
+      "keywords": [
+        "reserved Gaussian direction",
+        "clock substitution",
+        "terminal change of variables"
+      ],
+      "hypotheses": "The drift is dissipative, the height stays in a positive band, and the damping is dominated pointwise by a constant times the nonnegative speed of an independent clock with positive total mass.",
+      "conclusion": "The terminal map in the reserved Gaussian coordinate is an order isomorphism with the polynomial lower and square-root upper Jacobian bounds. Its inverse has the reciprocal derivative.",
+      "proof": "Differentiate the dissipative flow in the cumulative Gaussian direction. Write its response by variation of constants and compare the damping integrals after clock substitution.",
+      "limits": "The theorem concerns one deterministic conditional cell and a supplied Gaussian direction.",
+      "related": [
+        "dfm.finance.nonlinear-gaussian-terminal-first-score"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.nonlinear-gaussian-terminal-first-score",
       "title": "First density score at a fixed terminal Gaussian image",
       "domain": "mathematical-finance",

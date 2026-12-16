@@ -3208,6 +3208,23 @@ after `import DufetelleMath.MathematicalFinance.LogSpotOccupationPotential`. [Le
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Polynomial Jacobian bound for the reserved Gaussian terminal flow
+
+`dfm.finance.variance-clock-reserved-gaussian-terminal-flow` · Level A · Certified
+
+**Hypotheses.** The drift is dissipative, the height stays in a positive band, and the damping is dominated pointwise by a constant times the nonnegative speed of an independent clock with positive total mass.
+
+**Conclusion.** The terminal map in the reserved Gaussian coordinate is an order isomorphism with the polynomial lower and square-root upper Jacobian bounds. Its inverse has the reciprocal derivative.
+
+**Formal proof.** Differentiate the dissipative flow in the cumulative Gaussian direction. Write its response by variation of constants and compare the damping integrals after clock substitution.
+
+**Scope.** The theorem concerns one deterministic conditional cell and a supplied Gaussian direction.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_varianceClock_reservedGaussian_terminal_flow`
+after `import DufetelleMath.MathematicalFinance.VarianceClockReservedGaussianFlow`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockReservedGaussianFlow.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Positive Black–Scholes implied volatility coordinate for puts
 
 `dfm.finance.black-scholes-put-implied-coordinate` · Level A · Certified
