@@ -3835,6 +3835,23 @@ after `import LSV.Calibration.ConditionalSobolev.Regularity`. [Lean source](../L
 
 [Related Lean applications](../AI/Domains/MathematicalFinance.md)
 
+### Relative derivative bounds for finite-contrast test weights
+
+`dfm.finance.finite-contrast-polynomial-test-weight` · Level A · Certified
+
+**Hypotheses.** The reference density is nonnegative. Its derivatives of the specified order have a polynomial-Gaussian envelope with bounded centres and precision bounded away from zero. The mixing proportion is positive and at most one.
+
+**Conclusion.** The mixed density is positive and the derivatives of the specified order are uniformly bounded relative to it. The normalized polynomial component has this property at every spatial order.
+
+**Formal proof.** Normalize the quadratic factor at the differentiation point to bound the iterated derivatives of its power. Bound uniformly the Gaussian envelope divided by the polynomial density, and use the positive lower bound supplied by the mixture component.
+
+**Scope.** The localized flux commutators and a noncompact parabolic inverse require further arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.finiteContrast_mixedTestDensity_relative_iteratedFDeriv`
+after `import DufetelleMath.MathematicalFinance.FiniteContrastPolynomialTestDensity`. [Lean source](../DufetelleMath/MathematicalFinance/FiniteContrastPolynomialTestDensity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Restriction of intrinsic periodic state and coefficient increments
 
 `dfm.pde.periodic-lsv-native-initial-increments` · Level A · Certified
