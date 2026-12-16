@@ -273,4 +273,83 @@ theorem cirAffineHorizontalFlux_ae {ν rate : ℝ} (hν : 1 < ν) (hr : 0 < rate
   field_simp [hk.ne', hne]
   linear_combination (b z * cirClosedEnergyGraph_component ν rate _ 0 u z) * hsq
 
+/-- A smooth factor pairing and its matched horizontal energy pairing
+commute with the ordinary weak price derivative on the physical graph. -/
+theorem cirClosedEnergyFactorPairing_price_weak {ν rate : ℝ} (hν : 1 < ν) (hr : 0 < rate)
+    (j : ℝ) (heavy : Bool) [IsLocallyFiniteMeasure (cirEnergyMeasure ν rate j heavy)]
+    (u : cirClosedEnergyGraph ν rate (cirEnergyMeasure ν rate j heavy))
+    {ψ ψx : ℝ → ℝ} (hψ : ContDiff ℝ ∞ ψ)
+    (iψ : MemLp ψ 2 (gammaMeasure ν rate)) (iψx : MemLp ψx 2 (gammaMeasure ν rate))
+    (hψx : ∀ᵐ y ∂gammaMeasure ν rate, ψx y * Real.sqrt (rate*y/ν) = ψ y)
+    {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ) (hC : HasCompactSupport φ) :
+    let M := cirClosedEnergyFactorMoment hν hr j heavy iψ 0
+    let X := cirClosedEnergyFactorMoment hν hr j heavy iψx 1
+    (∫ x, X u x * φ x) = -(∫ x, M u x * deriv φ x) := by
+  intro M X
+  let γ := gammaMeasure ν rate
+  let w := volume.withDensity (ENNReal.ofReal ∘ cirPriceBandWeight j)
+  let μ := cirEnergyMeasure ν rate j heavy
+  let jet := cirInteriorTestOnGraph ν rate μ
+  let : IsProbabilityMeasure γ := isProbabilityMeasure_gammaMeasure (by linarith) hr
+  obtain ⟨L, hL⟩ := exists_cirPriceDistributionPairing j hφ.continuous hC
+  have hcD : Continuous (deriv φ) := ((contDiff_infty_iff_deriv.mp hφ).2).continuous
+  obtain ⟨R, hR⟩ := exists_cirPriceDistributionPairing j hcD hC.deriv
+  have hPass : L (X u) = -R (M u) := by
+    refine (denseRange_cirInteriorTestOnGraph ν rate μ).induction_on u
+      (isClosed_eq (L.continuous.comp X.continuous) ((R.continuous.comp M.continuous).neg)) ?_
+    intro v
+    change L (X (jet v)) = -R (M (jet v))
+    rw [hL, hR]
+    let : IsLocallyFiniteMeasure w := cirMoment_price_locallyFinite j
+    have hJet (i : Fin 3) := Measure.ae_ae_of_ae_prod
+      ((Measure.absolutelyContinuous_of_le (cirLightMeasure_le hν hr j heavy)).ae_eq
+        (cirClosedEnergyGraph_component_on_test ν rate μ i v))
+    let F (z : ℝ × ℝ) := ψ z.2*v.val z
+    let f (x : ℝ) := ∫ y, F (x,y) ∂γ
+    have hv : ContDiff ℝ ∞ v.val ∧ HasCompactSupport v.val ∧
+        tsupport v.val ⊆ {z : ℝ × ℝ | 0 < z.2} := v.prop
+    have hF : ContDiff ℝ ∞ F := (hψ.comp contDiff_snd).mul hv.1
+    have hFC : HasCompactSupport F := hv.2.1.mul_left
+    obtain ⟨hf, hfC, hD⟩ := DufetelleMath.Analysis.smooth_compactSupport_marginal_projection γ hF hFC
+    have hD' (x : ℝ) : deriv f x = ∫ y, ψ y * fderiv ℝ v.val (x,y) (1,0) ∂γ := by
+      rw [hD]
+      apply integral_congr_ae
+      exact ae_of_all _ fun y => by
+        have h₁ := ((hψ.differentiable (by simp) y).hasFDerivAt).comp (x,y)
+          (hasFDerivAt_snd (𝕜 := ℝ) (p := (x,y)))
+        have h₂ := (hv.1.differentiable (by simp) (x,y)).hasFDerivAt
+        change fderiv ℝ F (x,y) (1,0) = _
+        rw [show fderiv ℝ F (x,y) = _ from (h₁.fun_mul h₂).fderiv]
+        simp
+    have hK : M (jet v) =ᵐ[w] f := by
+      refine (cirClosedEnergyFactorMoment_ae hν hr j heavy iψ 0 (jet v)).trans ?_
+      filter_upwards [hJet 0] with x hx
+      exact integral_congr_ae (hx.mono fun y hy => congrArg (ψ y * ·) hy)
+    have hKx : X (jet v) =ᵐ[w] deriv f := by
+      refine (cirClosedEnergyFactorMoment_ae hν hr j heavy iψx 1 (jet v)).trans ?_
+      filter_upwards [hJet 1] with x hx
+      rw [hD']
+      apply integral_congr_ae
+      filter_upwards [hx, hψx] with y hy hw
+      change cirClosedEnergyGraph_component ν rate μ 1 (jet v) (x,y) =
+        Real.sqrt (rate*y/ν) * fderiv ℝ v.val (x,y) (1,0) at hy
+      change ψx y * cirClosedEnergyGraph_component ν rate μ 1 (jet v) (x,y) =
+        ψ y * fderiv ℝ v.val (x,y) (1,0)
+      rw [hy, ← mul_assoc, hw]
+    rw [integral_congr_ae (hKx.mono fun _ hx => congrArg (· * _) hx),
+      integral_congr_ae (hK.mono fun _ hx => congrArg (· * _) hx),
+      integral_cirPriceBand_div_weight, integral_cirPriceBand_div_weight]
+    have i₁ : Integrable (fun x => deriv f x * φ x) volume :=
+      (((contDiff_infty_iff_deriv.mp hf).2.continuous).mul hφ.continuous)
+        |>.integrable_of_hasCompactSupport hC.mul_left
+    have i₂ : Integrable (fun x => f x * deriv φ x) volume :=
+      (hf.continuous.mul hcD).integrable_of_hasCompactSupport hfC.mul_right
+    have i₃ : Integrable (fun x => f x * φ x) volume :=
+      (hf.continuous.mul hφ.continuous).integrable_of_hasCompactSupport hC.mul_left
+    have hIBP := integral_mul_deriv_eq_deriv_mul_of_integrable
+      (fun x _ => (hf.differentiable (by simp) x).hasDerivAt)
+      (fun x _ => (hφ.differentiable (by simp) x).hasDerivAt) i₂ i₁ i₃
+    linarith only [hIBP]
+  rwa [hL, hR, integral_cirPriceBand_div_weight, integral_cirPriceBand_div_weight] at hPass
+
 end DufetelleMath.MathematicalFinance

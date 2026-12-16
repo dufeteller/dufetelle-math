@@ -8106,6 +8106,30 @@
         "dfm.finance.cir-closed-energy-hardy"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-closed-centered-principal-coercivity",
+      "title": "Centered principal coercivity of the closed CIR energy graph",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirClosedCenteredPrincipal_coercivity",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRClosedPrincipalEnergy",
+      "keywords": [
+        "CIR factor",
+        "zero marginal",
+        "correlation margin",
+        "coercivity"
+      ],
+      "status": "certified",
+      "hypotheses": "The gamma shape exceeds one. The state has zero original gamma marginal in the light stationary energy graph. The absolute correlation is bounded by r ≤ 1.",
+      "conclusion": "The centered coupled principal energy controls the full horizontal and vertical energies with margin (1−r)/2 and the exact horizontal factor (ν−1)/ν.",
+      "proof": "The inverse square-root pairing with the price jet is the weak derivative of the marginal and vanishes. Apply the gamma centered energy inequality on almost every fibre and integrate the correlation quadratic estimate.",
+      "limits": "The estimate treats the light stationary principal form. Lower-order currents, time evolution, and changes of pivot need their separate budgets.",
+      "related": [
+        "dfm.finance.cir-closed-factor-moment-weak-derivative",
+        "dfm.finance.cir-linearized-spatial-energy-form"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

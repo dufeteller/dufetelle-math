@@ -4849,6 +4849,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingGammaEnergy`. [Lean sou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Centered principal coercivity of the closed CIR energy graph
+
+`dfm.finance.cir-closed-centered-principal-coercivity` · Level B · Certified
+
+**Hypotheses.** The gamma shape exceeds one. The state has zero original gamma marginal in the light stationary energy graph. The absolute correlation is bounded by r ≤ 1.
+
+**Conclusion.** The centered coupled principal energy controls the full horizontal and vertical energies with margin (1−r)/2 and the exact horizontal factor (ν−1)/ν.
+
+**Formal proof.** The inverse square-root pairing with the price jet is the weak derivative of the marginal and vanishes. Apply the gamma centered energy inequality on almost every fibre and integrate the correlation quadratic estimate.
+
+**Scope.** The estimate treats the light stationary principal form. Lower-order currents, time evolution, and changes of pivot need their separate budgets.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirClosedCenteredPrincipal_coercivity`
+after `import DufetelleMath.MathematicalFinance.CIRClosedPrincipalEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/CIRClosedPrincipalEnergy.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Compact Galerkin spans of the physical zero-marginal CIR graph
 
 `dfm.finance.cir-physical-centered-galerkin-spans` · Level B · Certified
