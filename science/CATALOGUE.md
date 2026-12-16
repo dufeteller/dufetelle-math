@@ -878,6 +878,23 @@ after `import Foundations.Probability.ReservedNoiseKinkBound`. [Lean source](../
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Independent Gaussian reserve from a terminal projection
+
+`dfm.probability.gaussian-terminal-projection` · Level A · Certified
+
+**Hypotheses.** The process is jointly Gaussian and its reserved coordinate is centered with strictly positive variance.
+
+**Conclusion.** The normalized coordinate is standard normal and independent of the entire process after subtracting its covariance projection.
+
+**Formal proof.** Subtract the exact covariance multiple in each finite projection and apply Gaussian independence at zero cross-covariance.
+
+**Scope.** The underlying family is assumed jointly Gaussian.
+
+Lean declaration `DufetelleMath.Probability.gaussian_terminal_projection_independent`
+after `import Foundations.Probability.GaussianTerminalProjection`. [Lean source](../Foundations/Probability/GaussianTerminalProjection.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Inverse occupation moments above the critical exponent
 
 `dfm.probability.inverse-occupation-moment-interpolation` · Level A · Certified
@@ -3594,6 +3611,23 @@ Lean declaration `DufetelleMath.MathematicalFinance.calibrated_strong_log_realiz
 after `import LSV.StrongExistence.CalibratedLogRealization`. [Lean source](../LSV/StrongExistence/CalibratedLogRealization.lean)
 
 [Related Lean applications](../AI/Domains/MathematicalFinance.md)
+
+### Taylor remainder for bounded Borel prices under a Gaussian terminal transport
+
+`dfm.finance.gaussian-transport-borel-price-taylor` · Level A · Certified
+
+**Hypotheses.** Each terminal map is a differentiable order isomorphism with positive derivative. The density and its first variation are absolutely continuous along the parameter segment, with the stated integrated score budgets.
+
+**Conclusion.** The price difference minus the first density variation against the payoff is bounded by half the uniform second variation budget times the payoff bound.
+
+**Formal proof.** Change variables in the Gaussian price, integrate the second density variation along the segment and use Fubini and the payoff bound.
+
+**Scope.** The theorem treats a scalar terminal transport and assumes the variation budgets.
+
+Lean declaration `DufetelleMath.MathematicalFinance.abs_gaussianTransport_borel_payoff_taylor_remainder_le`
+after `import DufetelleMath.MathematicalFinance.GaussianTransportBorelRemainder`. [Lean source](../DufetelleMath/MathematicalFinance/GaussianTransportBorelRemainder.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
 
 ### Terminal strike adjoint separates a digital from finite put quotes
 

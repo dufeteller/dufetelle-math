@@ -3,6 +3,50 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.probability.gaussian-terminal-projection",
+      "title": "Independent Gaussian reserve from a terminal projection",
+      "domain": "probability",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.Probability.gaussian_terminal_projection_independent",
+      "import_module": "Foundations.Probability.GaussianTerminalProjection",
+      "keywords": [
+        "Gaussian process",
+        "orthogonal regression",
+        "independence"
+      ],
+      "hypotheses": "The process is jointly Gaussian and its reserved coordinate is centered with strictly positive variance.",
+      "conclusion": "The normalized coordinate is standard normal and independent of the entire process after subtracting its covariance projection.",
+      "proof": "Subtract the exact covariance multiple in each finite projection and apply Gaussian independence at zero cross-covariance.",
+      "limits": "The underlying family is assumed jointly Gaussian.",
+      "related": [
+        "dfm.finance.variance-clock-reserved-gaussian-terminal-flow"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.gaussian-transport-borel-price-taylor",
+      "title": "Taylor remainder for bounded Borel prices under a Gaussian terminal transport",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.abs_gaussianTransport_borel_payoff_taylor_remainder_le",
+      "import_module": "DufetelleMath.MathematicalFinance.GaussianTransportBorelRemainder",
+      "keywords": [
+        "bounded Borel payoff",
+        "Taylor remainder",
+        "relative density score"
+      ],
+      "hypotheses": "Each terminal map is a differentiable order isomorphism with positive derivative. The density and its first variation are absolutely continuous along the parameter segment, with the stated integrated score budgets.",
+      "conclusion": "The price difference minus the first density variation against the payoff is bounded by half the uniform second variation budget times the payoff bound.",
+      "proof": "Change variables in the Gaussian price, integrate the second density variation along the segment and use Fubini and the payoff bound.",
+      "limits": "The theorem treats a scalar terminal transport and assumes the variation budgets.",
+      "related": [
+        "dfm.finance.nonlinear-gaussian-terminal-first-score"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.variance-clock-reserved-gaussian-terminal-flow",
       "title": "Polynomial Jacobian bound for the reserved Gaussian terminal flow",
       "domain": "mathematical-finance",

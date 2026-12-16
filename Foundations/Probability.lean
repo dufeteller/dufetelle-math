@@ -23,6 +23,8 @@ import Foundations.Probability.FourierPeriodizationBudget
 import Foundations.Probability.InverseOccupationInterpolation
 import Foundations.Probability.ReservedNoiseKinkBound
 import Foundations.Probability.PoissonMixtureTail
+import Foundations.Probability.GaussianTerminalProjection
+import Foundations.Probability.GaussianLawConvergence
 
 /-!
 # Probability
