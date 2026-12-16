@@ -3,6 +3,52 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.lamperti-fixing-path-conditional-density",
+      "title": "Conditional fixing density identified by the Lamperti cell equations",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.exists_lamperti_fixings_conditional_density",
+      "import_module": "DufetelleMath.MathematicalFinance.LampertiFixingsConditionalDensity",
+      "keywords": [
+        "Lamperti fixing path",
+        "conditional density",
+        "dissipative uniqueness"
+      ],
+      "hypotheses": "Measurable cell data satisfy the dissipative variance-clock bounds. The reserve vector is independent of the background, and the actual cell paths solve the frozen integral equations.",
+      "conclusion": "The actual fixing law with its background has the product of the measurable Lamperti terminal transition densities.",
+      "proof": "Use dissipative uniqueness to identify each cell path with its terminal transport, then identify the full fixing recursion and apply the conditional product-density theorem.",
+      "limits": "The integral equations of the individual physical cells are supplied as hypotheses.",
+      "related": [
+        "dfm.finance.measurable-variance-clock-terminal-flow",
+        "dfm.finance.gaussian-terminal-fixing-grid-density"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.nonlinear-gaussian-score-finite-moments",
+      "title": "Finite moments of the first and mixed nonlinear Gaussian density scores",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.gaussian_transport_relative_scores_all_finite_moments",
+      "import_module": "DufetelleMath.MathematicalFinance.GaussianTransportScoreMoments",
+      "keywords": [
+        "Gaussian density scores",
+        "mixed derivative",
+        "finite moments"
+      ],
+      "hypotheses": "The reserved coordinate has standard Gaussian law, and the stated terminal jets and reciprocal Jacobian have all finite moments.",
+      "conclusion": "The two first relative scores and the mixed relative score have all finite moments under the physical law of the reserve and the background.",
+      "proof": "Use Hölder closure of finite moments under products to control each exact polynomial in the jets, reciprocal Jacobian and Gaussian coordinate.",
+      "limits": "The moment bounds of the terminal jets are inputs.",
+      "related": [
+        "dfm.finance.exp-ou-terminal-jacobian-inverse-moments",
+        "dfm.finance.nonlinear-gaussian-terminal-first-score"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.factor-ito-conditional-gaussian-reserves",
       "title": "Independent conditional Gaussian reserves of actual factor-dependent Itô integrals",
       "domain": "mathematical-finance",

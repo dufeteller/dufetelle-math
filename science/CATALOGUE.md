@@ -2394,6 +2394,23 @@ after `import DufetelleMath.MathematicalFinance.HestonAffineCharacteristic`. [Le
 Lean declaration `DufetelleMath.MathematicalFinance.QuotePolicy.not_guarantees_of_common_box`
 after `import DufetelleMath.MathematicalFinance.AdaptiveQuoteLowerBound`. [Lean source](../DufetelleMath/MathematicalFinance/AdaptiveQuoteLowerBound.lean)
 
+### Conditional fixing density identified by the Lamperti cell equations
+
+`dfm.finance.lamperti-fixing-path-conditional-density` · Level A · Certified
+
+**Hypotheses.** Measurable cell data satisfy the dissipative variance-clock bounds. The reserve vector is independent of the background, and the actual cell paths solve the frozen integral equations.
+
+**Conclusion.** The actual fixing law with its background has the product of the measurable Lamperti terminal transition densities.
+
+**Formal proof.** Use dissipative uniqueness to identify each cell path with its terminal transport, then identify the full fixing recursion and apply the conditional product-density theorem.
+
+**Scope.** The integral equations of the individual physical cells are supplied as hypotheses.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_lamperti_fixings_conditional_density`
+after `import DufetelleMath.MathematicalFinance.LampertiFixingsConditionalDensity`. [Lean source](../DufetelleMath/MathematicalFinance/LampertiFixingsConditionalDensity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Constant-factor ATM reference trace and its exact leading variation
 
 `dfm.finance.atm-flat-trace-relative-variation` · Level A · Certified
@@ -2714,6 +2731,23 @@ after `import DufetelleMath.MathematicalFinance.AffineFibreMomentJets`. [Lean so
 
 Lean declaration `DufetelleMath.MathematicalFinance.TwoTimeCellMoments.compress_partition_laws`
 after `import DufetelleMath.MathematicalFinance.TwoTimeCellLaws`. [Lean source](../DufetelleMath/MathematicalFinance/TwoTimeCellLaws.lean)
+
+### Finite moments of the first and mixed nonlinear Gaussian density scores
+
+`dfm.finance.nonlinear-gaussian-score-finite-moments` · Level A · Certified
+
+**Hypotheses.** The reserved coordinate has standard Gaussian law, and the stated terminal jets and reciprocal Jacobian have all finite moments.
+
+**Conclusion.** The two first relative scores and the mixed relative score have all finite moments under the physical law of the reserve and the background.
+
+**Formal proof.** Use Hölder closure of finite moments under products to control each exact polynomial in the jets, reciprocal Jacobian and Gaussian coordinate.
+
+**Scope.** The moment bounds of the terminal jets are inputs.
+
+Lean declaration `DufetelleMath.MathematicalFinance.gaussian_transport_relative_scores_all_finite_moments`
+after `import DufetelleMath.MathematicalFinance.GaussianTransportScoreMoments`. [Lean source](../DufetelleMath/MathematicalFinance/GaussianTransportScoreMoments.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
 
 ### Finite moments of the reciprocal terminal Jacobian for exp-OU clock cells
 

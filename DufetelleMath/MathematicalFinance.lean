@@ -327,5 +327,8 @@ import DufetelleMath.MathematicalFinance.FrozenFactorItoProbabilityLimit
 import DufetelleMath.MathematicalFinance.FrozenFactorItoFiberLaw
 import DufetelleMath.MathematicalFinance.FactorItoConditionalReserves
 import DufetelleMath.MathematicalFinance.VarianceClockConditionalTerminalFlow
+import DufetelleMath.MathematicalFinance.GaussianFixingsRecursiveIdentification
+import DufetelleMath.MathematicalFinance.LampertiFixingsConditionalDensity
+import DufetelleMath.MathematicalFinance.GaussianTransportScoreMoments
 
 /-! Calibration, local stochastic volatility and strong realization. -/
