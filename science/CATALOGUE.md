@@ -821,6 +821,23 @@ after `import Foundations.Analysis.FourierMarkedPayoff`. [Lean source](../Founda
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Bounded fixed-pivot inverse by Galerkin approximation
+
+`dfm.analysis.fixed-pivot-galerkin-inverse` · Level B · Certified
+
+**Hypotheses.** The trial space is a separable real Hilbert space. The fixed pivot form is positive definite and symmetric. The continuous family of spatial forms is bounded and satisfies a uniform Gårding estimate.
+
+**Conclusion.** The zero-trace evolution operator is a continuous linear equivalence onto the square-integrable dual source space. Its inverse controls the state and the weak time derivative.
+
+**Formal proof.** Solve on finite-dimensional trial spaces by an invertible pivot mass. The uniform energy estimate permits a weak Galerkin limit tested in time against dense spatial tests. The graph bound gives uniqueness and controls the inverse.
+
+**Scope.** The inverse uses a fixed pivot and assumes the Gårding estimate.
+
+Lean declaration `DufetelleMath.Analysis.exists_zeroTraceEvolutionEquiv_of_continuous_garding`
+after `import Foundations.Analysis.FixedPivotGalerkinExistence`. [Lean source](../Foundations/Analysis/FixedPivotGalerkinExistence.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Complex residual tube root and price error
 
 `dfm.analysis.complex-residual-tube` · Level B · Certified

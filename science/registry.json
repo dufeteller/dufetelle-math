@@ -8202,6 +8202,30 @@
         "dfm.finance.cir-physical-centered-galerkin-spans"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.fixed-pivot-galerkin-inverse",
+      "title": "Bounded fixed-pivot inverse by Galerkin approximation",
+      "domain": "analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.exists_zeroTraceEvolutionEquiv_of_continuous_garding",
+      "import_module": "Foundations.Analysis.FixedPivotGalerkinExistence",
+      "keywords": [
+        "Galerkin existence",
+        "zero trace",
+        "Hilbert space",
+        "Gårding inequality"
+      ],
+      "status": "certified",
+      "hypotheses": "The trial space is a separable real Hilbert space. The fixed pivot form is positive definite and symmetric. The continuous family of spatial forms is bounded and satisfies a uniform Gårding estimate.",
+      "conclusion": "The zero-trace evolution operator is a continuous linear equivalence onto the square-integrable dual source space. Its inverse controls the state and the weak time derivative.",
+      "proof": "Solve on finite-dimensional trial spaces by an invertible pivot mass. The uniform energy estimate permits a weak Galerkin limit tested in time against dense spatial tests. The graph bound gives uniqueness and controls the inverse.",
+      "limits": "The inverse uses a fixed pivot and assumes the Gårding estimate.",
+      "related": [
+        "dfm.finance.cir-centered-zero-trace-energy-bound",
+        "dfm.finance.cir-physical-centered-galerkin-spans"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
