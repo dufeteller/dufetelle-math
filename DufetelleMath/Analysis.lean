@@ -36,6 +36,7 @@ import Foundations.Analysis.ZeroTracePivotTraceMap
 import Foundations.Analysis.EvolutionCommutingGraphMap
 import Foundations.Analysis.EvolutionGraphCommutator
 import Foundations.Analysis.EvolutionSpatialDifferenceBound
+import Foundations.Analysis.ZeroTraceSpatialDerivative
 import Foundations.Analysis.EvolutionHeavyLift
 import Foundations.Analysis.BochnerWeakDerivativeExtraction
 import Foundations.Analysis.ZeroTraceGraphTransport

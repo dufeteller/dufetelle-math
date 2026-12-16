@@ -1025,6 +1025,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicUnitSobolevProduct`. [Le
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Weak spatial derivative in the zero-trace Bochner evolution graph
+
+`dfm.analysis.zero-trace-spatial-derivative` · Level B · Certified
+
+**Hypotheses.** The spatial maps commute through the mass pairing. In the Hilbert-valued time graph, spatial differences obey a first-order norm bound and converge on scalar test coordinates.
+
+**Conclusion.** The spatial test limits are realized by an element of the same zero-trace time graph with norm bounded by the difference quotient constant.
+
+**Formal proof.** Transport the dual derivative by Riesz representation, obtain a subsequence weak in both Bochner coordinates, and pass to the zero-trace primitive identity and the scalar test limits.
+
+**Scope.** The difference quotient bound is required in the entire time graph.
+
+Lean declaration `Foundations.Analysis.exists_zeroTraceTimeGraph_spatialDerivative_of_differenceBound`
+after `import Foundations.Analysis.ZeroTraceSpatialDerivative`. [Lean source](../Foundations/Analysis/ZeroTraceSpatialDerivative.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 
 ## Measure theory
 

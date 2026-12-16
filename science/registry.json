@@ -8677,6 +8677,30 @@
         "dfm.finance.cir-weighted-price-shift-adjoint"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.zero-trace-spatial-derivative",
+      "title": "Weak spatial derivative in the zero-trace Bochner evolution graph",
+      "domain": "analysis",
+      "tier": "B",
+      "name": "Foundations.Analysis.exists_zeroTraceTimeGraph_spatialDerivative_of_differenceBound",
+      "import_module": "Foundations.Analysis.ZeroTraceSpatialDerivative",
+      "keywords": [
+        "Bochner graph",
+        "spatial difference quotient",
+        "zero initial trace",
+        "weak compactness"
+      ],
+      "status": "certified",
+      "hypotheses": "The spatial maps commute through the mass pairing. In the Hilbert-valued time graph, spatial differences obey a first-order norm bound and converge on scalar test coordinates.",
+      "conclusion": "The spatial test limits are realized by an element of the same zero-trace time graph with norm bounded by the difference quotient constant.",
+      "proof": "Transport the dual derivative by Riesz representation, obtain a subsequence weak in both Bochner coordinates, and pass to the zero-trace primitive identity and the scalar test limits.",
+      "limits": "The difference quotient bound is required in the entire time graph.",
+      "related": [
+        "dfm.finance.cir-bochner-price-derivative-closure",
+        "dfm.finance.cir-physical-spatial-price-commutator"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
