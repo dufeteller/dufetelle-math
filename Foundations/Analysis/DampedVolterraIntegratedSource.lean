@@ -3,7 +3,7 @@ import Foundations.Analysis.DampedVolterraResponse
 /-! Variation of constants with a cumulative source. -/
 
 open Filter MeasureTheory Set
-open scoped Interval Topology
+open scoped BigOperators Interval Topology
 
 set_option autoImplicit false
 
@@ -71,5 +71,36 @@ theorem abs_dampedVolterra_response_le_integral_abs_source
     (fun r hr => hA₀ r ⟨hs.1.trans hr.1,hr.2⟩)
   rw [abs_mul,abs_of_nonneg (Real.exp_nonneg _)]
   exact mul_le_of_le_one_left (abs_nonneg _) (Real.exp_le_one_iff.mpr (neg_nonpos.mpr hPos))
+
+/-- A finite sum of weighted source bounds yields a finite sum of
+occupation budgets for the dissipative response. -/
+theorem abs_dampedVolterra_response_le_weighted_source
+    {A b D : ℝ → ℝ} (hA : Continuous A) (hb : Continuous b) (hD : Continuous D)
+    {T : ℝ} (hA₀ : ∀ s ∈ Icc 0 T, 0 ≤ A s)
+    (hEq : ∀ s ∈ Icc 0 T,
+      D s = (∫ r in (0 : ℝ)..s,b r)-(∫ r in (0 : ℝ)..s,A r*D r))
+    {ι : Type*} [Fintype ι] (w : ι → ℝ → ℝ) (c B : ι → ℝ)
+    (hw : ∀ i, Continuous (w i)) (hc : ∀ i, 0 ≤ c i)
+    (hB : ∀ i, (∫ r in (0 : ℝ)..T,|w i r|) ≤ B i)
+    (hSource : ∀ s ∈ Icc 0 T, |b s| ≤ ∑ i,c i*|w i s|) :
+    ∀ s ∈ Icc 0 T, |D s| ≤ ∑ i,c i*B i := by
+  intro s hs
+  have hC : Continuous (fun r => ∑ i,c i*|w i r|) :=
+    continuous_finsetSum _ (fun i _ => continuous_const.mul (hw i).abs)
+  calc
+    _ ≤ ∫ r in (0 : ℝ)..s,|b r| := abs_dampedVolterra_response_le_integral_abs_source hA hb hD hs.1
+      (fun r hr => hA₀ r ⟨hr.1,hr.2.trans hs.2⟩) (fun r hr => hEq r ⟨hr.1,hr.2.trans hs.2⟩)
+    _ ≤ ∫ r in (0 : ℝ)..s,∑ i,c i*|w i r| := intervalIntegral.integral_mono_on hs.1
+      (hb.abs.intervalIntegrable 0 s) (hC.intervalIntegrable 0 s)
+      (fun r hr => hSource r ⟨hr.1,hr.2.trans hs.2⟩)
+    _ = ∑ i,c i*(∫ r in (0 : ℝ)..s,|w i r|) := by
+      rw [intervalIntegral.integral_finsetSum (f := fun i r => c i*|w i r|)
+        (fun i _ => (continuous_const.mul (hw i).abs).intervalIntegrable 0 s)]
+      simp only [intervalIntegral.integral_const_mul]
+    _ ≤ _ := Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (by
+      have hh := intervalIntegral.integral_add_adjacent_intervals (μ := volume)
+        ((hw i).abs.intervalIntegrable 0 s) ((hw i).abs.intervalIntegrable s T)
+      have h₀ := intervalIntegral.integral_nonneg_of_forall (μ := volume) hs.2 (fun r => abs_nonneg (w i r))
+      linarith only [hh,h₀,hB i]) (hc i)
 
 end DufetelleMath.Analysis

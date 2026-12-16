@@ -3021,6 +3021,23 @@ after `import LSV.MainTheorems.HestonCalibratedWeakExistence`. [Lean source](../
 
 [Related Lean applications](../Examples/Heston.lean)
 
+### Higher height and reserve variations of the variance-clock flow
+
+`dfm.finance.variance-clock-higher-height-jets` · Level A · Certified
+
+**Hypotheses.** A jointly C³ Lamperti path solves the reserved variance-clock integral equation with an affine height perturbation and affine residual input.
+
+**Conclusion.** The second height variation and the two third-order mixed variations satisfy linear Volterra equations with the original damping and explicit sources.
+
+**Formal proof.** Differentiate the height and reserve equations along the two scalar coordinates. The weight derivatives are 2ukV and 2k²V. The additive and reserve loadings have zero second height derivative.
+
+**Scope.** The equations hold pathwise. The integrated second-score estimate requires joint moment bounds for the sources under the physical law of the fixing grid.
+
+Lean declaration `DufetelleMath.MathematicalFinance.varianceClock_affine_higher_height_jet_equations`
+after `import DufetelleMath.MathematicalFinance.VarianceClockHigherHeightJets`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockHigherHeightJets.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Independent Gaussian reserves and exact loadings on deterministic variance-clock cells
 
 `dfm.finance.variance-clock-cell-gaussian-reserves` · Level A · Certified

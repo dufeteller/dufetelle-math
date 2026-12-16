@@ -1,10 +1,11 @@
 import DufetelleMath.MathematicalFinance.VarianceClockItoNoise
 import LSV.StrongExistence.ScalarMartingaleFourthClockBudget
 import LSV.FiniteEnergyItoTransformData
+import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 
 /-! Fourth moments of the Itô noise on a common-factor variance clock. -/
 
-open LSV MeasureTheory ProbabilityTheory Set
+open Filter LSV MeasureTheory ProbabilityTheory Set
 open scoped ENNReal
 
 set_option autoImplicit false
@@ -151,5 +152,38 @@ theorem varianceClock_Ito_noise_difference_fourth_maximal
   have hE : (∫ ω,(∫ r in Ioc (0 : ℝ) d.T,(U ω (cl r))^2)^2 ∂μ) ≤ v₂^2*E^2 := by
     simpa only [hU₂,E,tT,cl,ContinuousMap.sub_apply] using hB
   exact (mul_le_mul_of_nonneg_left hE (by norm_num)).trans_eq (by ring)
+
+/-- The square root of the quadratic occupation costs the calendar L²
+size of the direction in the physical L⁴ norm. -/
+theorem varianceClock_sqrt_quadraticOccupation_L4
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {A : Ω → ℝ}
+    {v κ : ℝ} (hv : 0 ≤ v) (hκ : 0 ≤ κ) (hA₀ : ∀ᵐ ω ∂μ, 0 ≤ A ω)
+    (hA : MemLp A 2 μ) (hB : (∫ ω,(A ω)^2 ∂μ) ≤ v^2*κ^4) :
+    let Q := fun ω => Real.sqrt (A ω)
+    MemLp Q 4 μ ∧ lpNorm Q 4 μ ≤ Real.sqrt v*κ := by
+  intro Q
+  have hM : AEStronglyMeasurable Q μ :=
+    Real.continuous_sqrt.comp_aestronglyMeasurable hA.aestronglyMeasurable
+  have hEq : (fun ω => ‖Q ω‖^4) =ᵐ[μ] fun ω => (A ω)^2 := by
+    filter_upwards [hA₀] with ω h
+    rw [Real.norm_of_nonneg (Real.sqrt_nonneg _),show (4 : ℕ) = 2*2 by decide,pow_mul]
+    exact congrArg (fun a : ℝ => a^2) (Real.sq_sqrt h)
+  have hI : Integrable (fun ω => ‖Q ω‖^4) μ :=
+    ((memLp_two_iff_integrable_sq hA.aestronglyMeasurable).mp hA).congr hEq.symm
+  have hQ : MemLp Q 4 μ := (integrable_norm_rpow_iff hM (by norm_num) (by norm_num)).mp (by
+    rw [show (4 : ℝ≥0∞).toReal = (4 : ℕ) by norm_num]
+    simpa only [Real.rpow_natCast] using hI)
+  refine ⟨hQ,?_⟩
+  rw [lpNorm_eq_integral_norm_rpow_toReal (by norm_num) (by norm_num) hM]
+  simp only [ENNReal.toReal_ofNat,Real.rpow_ofNat]
+  rw [integral_congr_ae hEq]
+  have hProd : 0 ≤ Real.sqrt v*κ := mul_nonneg (Real.sqrt_nonneg _) hκ
+  have hPower : v^2*κ^4 = (Real.sqrt v*κ)^4 := by
+    rw [mul_pow,show (Real.sqrt v)^4 = v^2 by
+      rw [show (4 : ℕ) = 2*2 by decide,pow_mul,Real.sq_sqrt hv] ]
+  rw [hPower] at hB
+  refine (Real.rpow_le_rpow (integral_nonneg (fun _ => sq_nonneg _)) hB (by norm_num)).trans_eq ?_
+  rw [← Real.rpow_natCast,← Real.rpow_mul hProd]
+  norm_num
 
 end DufetelleMath.MathematicalFinance

@@ -3,6 +3,30 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.variance-clock-higher-height-jets",
+      "title": "Higher height and reserve variations of the variance-clock flow",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.varianceClock_affine_higher_height_jet_equations",
+      "import_module": "DufetelleMath.MathematicalFinance.VarianceClockHigherHeightJets",
+      "keywords": [
+        "Lamperti flow",
+        "Gaussian reserve",
+        "control variations",
+        "weighted occupation"
+      ],
+      "hypotheses": "A jointly C³ Lamperti path solves the reserved variance-clock integral equation with an affine height perturbation and affine residual input.",
+      "conclusion": "The second height variation and the two third-order mixed variations satisfy linear Volterra equations with the original damping and explicit sources.",
+      "proof": "Differentiate the height and reserve equations along the two scalar coordinates. The weight derivatives are 2ukV and 2k²V. The additive and reserve loadings have zero second height derivative.",
+      "limits": "The equations hold pathwise. The integrated second-score estimate requires joint moment bounds for the sources under the physical law of the fixing grid.",
+      "related": [
+        "dfm.finance.variance-clock-spatial-jet-bounds",
+        "dfm.finance.smooth-gaussian-second-density-score"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.calibrated-tree-posterior-price",
       "title": "A posteriori price certificate for a marked calibrated tree",
       "domain": "mathematical-finance",
