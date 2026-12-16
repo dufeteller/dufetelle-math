@@ -330,5 +330,9 @@ import DufetelleMath.MathematicalFinance.VarianceClockConditionalTerminalFlow
 import DufetelleMath.MathematicalFinance.GaussianFixingsRecursiveIdentification
 import DufetelleMath.MathematicalFinance.LampertiFixingsConditionalDensity
 import DufetelleMath.MathematicalFinance.GaussianTransportScoreMoments
+import DufetelleMath.MathematicalFinance.FiniteEnergyItoCellIncrements
+import DufetelleMath.MathematicalFinance.FactorVarianceClockCellReserves
+import DufetelleMath.MathematicalFinance.GlobalLampertiFixingsDensity
+import DufetelleMath.MathematicalFinance.FactorLampertiFixingsDensity
 
 /-! Calibration, local stochastic volatility and strong realization. -/

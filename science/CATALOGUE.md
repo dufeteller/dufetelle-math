@@ -3463,6 +3463,23 @@ after `import DufetelleMath.MathematicalFinance.PutLogSlopeStability`. [Lean sou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Product density of actual Lamperti fixings on an independent factor and driver space
+
+`dfm.finance.factor-lamperti-fixings-density` · Level A · Certified
+
+**Hypotheses.** The global Lamperti equation holds on a factor-driver product. The factor provides the initial condition, the correlated noise and the continuous variance clock. The independent noise and its supported cell integrals have finite-energy Itô certificates and the drift satisfies the dissipative clock bounds.
+
+**Conclusion.** The joint law of the background and the successive actual Lamperti fixings has the product of their Gaussian terminal transition densities.
+
+**Formal proof.** Identify the supported integrals with global increments, freeze the factor and use independent cell reserves. Translate the global equation to each cell and use dissipative uniqueness to identify the transitions.
+
+**Scope.** The finite-energy integrals on the fixing cells are inputs. The theorem fixes the height and does not give bounds for the price derivative.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_factor_lamperti_fixings_density`
+after `import DufetelleMath.MathematicalFinance.FactorLampertiFixingsDensity`. [Lean source](../DufetelleMath/MathematicalFinance/FactorLampertiFixingsDensity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Product density of nonlinear Gaussian fixing transitions with a measurable background
 
 `dfm.finance.gaussian-terminal-fixing-grid-density` · Level A · Certified

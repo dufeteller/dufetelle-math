@@ -32,6 +32,7 @@ import Foundations.MeasureTheory.ExpectedPathPriceDerivative
 import Foundations.MeasureTheory.ProductFiberDensity
 import Foundations.MeasureTheory.ProductFiberConvergence
 import Foundations.MeasureTheory.MeasurablePrefixIntegral
+import Foundations.MeasureTheory.ContinuousFiberAgreement
 
 /-!
 # Measure theory

@@ -3,6 +3,29 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.factor-lamperti-fixings-density",
+      "title": "Product density of actual Lamperti fixings on an independent factor and driver space",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.exists_factor_lamperti_fixings_density",
+      "import_module": "DufetelleMath.MathematicalFinance.FactorLampertiFixingsDensity",
+      "keywords": [
+        "Lamperti flow",
+        "actual Itô increments",
+        "conditional fixing density"
+      ],
+      "hypotheses": "The global Lamperti equation holds on a factor-driver product. The factor provides the initial condition, the correlated noise and the continuous variance clock. The independent noise and its supported cell integrals have finite-energy Itô certificates and the drift satisfies the dissipative clock bounds.",
+      "conclusion": "The joint law of the background and the successive actual Lamperti fixings has the product of their Gaussian terminal transition densities.",
+      "proof": "Identify the supported integrals with global increments, freeze the factor and use independent cell reserves. Translate the global equation to each cell and use dissipative uniqueness to identify the transitions.",
+      "limits": "The finite-energy integrals on the fixing cells are inputs. The theorem fixes the height and does not give bounds for the price derivative.",
+      "related": [
+        "dfm.finance.lamperti-fixing-path-conditional-density",
+        "dfm.finance.factor-ito-conditional-gaussian-reserves"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.lamperti-fixing-path-conditional-density",
       "title": "Conditional fixing density identified by the Lamperti cell equations",
       "domain": "mathematical-finance",
