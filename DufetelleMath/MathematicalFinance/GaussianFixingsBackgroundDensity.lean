@@ -12,6 +12,30 @@ set_option maxHeartbeats 1700000
 
 namespace DufetelleMath.MathematicalFinance
 
+/-- The recursion of actual fixings is jointly measurable in the
+background and reserve vector. -/
+theorem measurable_gaussianTerminalFixings_background
+    {E : Type*} [MeasurableSpace E] (n : ℕ)
+    (F : E → (k : ℕ) → (Fin k → ℝ) → ℝ ≃o ℝ)
+    (hm : ∀ k, Measurable (fun z : E × ((Fin k → ℝ) × ℝ) => F z.1 k z.2.1 z.2.2)) :
+    Measurable (fun x : E × (Fin n → ℝ) => gaussianTerminalFixings (F x.1) n x.2) := by
+  let S := fun (k : ℕ) (x : E × (Fin (k+1) → ℝ)) => (x.1,fun i : Fin k => x.2 i.castSucc)
+  have hS (k : ℕ) : Measurable (S k) :=
+    measurable_fst.prodMk (Measurable.of_eval (fun i => (measurable_pi_apply i.castSucc).comp measurable_snd))
+  have hLast (k : ℕ) : Measurable (fun x : E × (Fin (k+1) → ℝ) => x.2 (Fin.last k)) :=
+    (measurable_pi_apply _).comp measurable_snd
+  have hFix (k : ℕ) : Measurable (fun x : E × (Fin k → ℝ) => gaussianTerminalFixings (F x.1) k x.2) := by
+    induction k with
+    | zero => exact measurable_snd
+    | succ k hk =>
+      have hP := (hk.comp (hS k)).prodMk (hLast k)
+      have hI := (hm k).comp (measurable_fst.prodMk hP)
+      refine Measurable.of_eval (Fin.lastCases ?_ (fun i => ?_))
+      · simpa only [gaussianTerminalFixings,Fin.snoc_last,S,Function.comp_def] using hI
+      · simpa only [gaussianTerminalFixings,Fin.snoc_castSucc,S,Function.comp_def] using
+          (measurable_pi_apply i).comp (hk.comp (hS k))
+  exact hFix n
+
 /-- A measurable background and the independent Gaussian vector can be
 retained as joint data. Conditional on the background, the fixing law
 has the product density of its monotone terminal transitions. -/
@@ -38,16 +62,7 @@ theorem map_gaussian_fixings_with_background
     measurable_fst.prodMk (Measurable.of_eval (fun i => (measurable_pi_apply i.castSucc).comp measurable_snd))
   have hLast (k : ℕ) : Measurable (fun x : E × (Fin (k+1) → ℝ) => x.2 (Fin.last k)) :=
     (measurable_pi_apply _).comp measurable_snd
-  have hFix (k : ℕ) : Measurable (fun x : E × (Fin k → ℝ) => gaussianTerminalFixings (F x.1) k x.2) := by
-    induction k with
-    | zero => exact measurable_snd
-    | succ k hk =>
-      have hP := (hk.comp (hS k)).prodMk (hLast k)
-      have hI := (hm k).comp (measurable_fst.prodMk hP)
-      refine Measurable.of_eval (Fin.lastCases ?_ (fun i => ?_))
-      · simpa only [gaussianTerminalFixings,Fin.snoc_last,S,Function.comp_def] using hI
-      · simpa only [gaussianTerminalFixings,Fin.snoc_castSucc,S,Function.comp_def] using
-          (measurable_pi_apply i).comp (hk.comp (hS k))
+  have hFix (k : ℕ) := measurable_gaussianTerminalFixings_background k F hm
   have hD (k : ℕ) : Measurable (fun x : E × (Fin k → ℝ) => gaussianTerminalFixingsDensity (p x.1) k x.2) := by
     induction k with
     | zero => exact measurable_const

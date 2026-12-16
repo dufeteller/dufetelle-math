@@ -2228,6 +2228,23 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockBackwardAdjoint`. [
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Bounded Borel price Taylor estimate from physical Gaussian fixing scores
+
+`dfm.finance.smooth-gaussian-fixing-price-taylor` · Level A · Certified
+
+**Hypotheses.** Independent Gaussian reserves drive jointly measurable transition maps with positive Gaussian Jacobian and three derivatives in the shock and reserve. The first relative score is integrable at the reference and the second scores have a uniform L¹ bound under the physical fixing laws.
+
+**Conclusion.** The Borel price has the relative-score first term and a remainder bounded by half the second-score L¹ budget times the payoff bound.
+
+**Formal proof.** An implicit inverse gives two continuous derivatives of each Gaussian density. Combine the transitions into the fixing density, identify its derivatives measurably, and apply the scalar integrated Taylor estimate after changing measure.
+
+**Scope.** Uniform score budgets and the identification of the driving family are inputs.
+
+Lean declaration `DufetelleMath.MathematicalFinance.abs_smooth_gaussian_fixing_price_taylor`
+after `import DufetelleMath.MathematicalFinance.SmoothGaussianFixingPrice`. [Lean source](../DufetelleMath/MathematicalFinance/SmoothGaussianFixingPrice.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Bounded L² inverse of normalized variance-clock feedback
 
 `dfm.finance.variance-clock-normalized-l2-inverse` · Level A · Certified

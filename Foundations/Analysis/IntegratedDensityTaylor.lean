@@ -1,10 +1,12 @@
 import Foundations.Analysis.IntegratedTaylorRemainder
+import Foundations.MeasureTheory.MeasurableParameterDerivative
+import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
 /-! Integrated Taylor estimates for bounded payoffs under density variations. -/
 
 open Filter MeasureTheory Set
-open scoped ENNReal
+open scoped ENNReal ContDiff
 
 set_option autoImplicit false
 set_option maxHeartbeats 1700000
@@ -108,5 +110,77 @@ theorem abs_borel_expectation_taylor_remainder_of_density
     exact one_ne_zero h
   rw [hId,hId]
   exact abs_integral_mul_taylor_remainder_le μ p d e hPint hPay hB₀ hB hDeriv hAC hD₀ hEM hBound
+
+/-- Smooth density families admit the bounded Borel Taylor estimate
+using relative score budgets integrated under their physical laws. -/
+theorem abs_borel_price_taylor_of_physical_density_scores
+    {X : Type*} [MeasurableSpace X] (ν : Measure X) [SFinite ν]
+    (law : ℝ → Measure X) [∀ t, IsProbabilityMeasure (law t)]
+    (p : ℝ → X → ℝ) (hm : Measurable (Function.uncurry p))
+    (hp : ∀ t x, 0 < p t x) (hC : ∀ x, ContDiff ℝ 2 (fun t => p t x))
+    (hLaw : ∀ t, law t = ν.withDensity (fun x => ENNReal.ofReal (p t x)))
+    {payoff : X → ℝ} (hPay : Measurable payoff) {B M : ℝ} (hB₀ : 0 ≤ B) (hB : ∀ x, |payoff x| ≤ B) :
+    let S := fun t x => deriv (fun s => p s x) t/p t x
+    let Q := fun t x => deriv (fun s => deriv (fun v => p v x) s) t/p t x
+    Integrable (S 0) (law 0) →
+    (∀ᵐ t ∂volume.restrict (Ioc (0 : ℝ) 1),
+      Integrable (Q t) (law t) ∧ (∫ x,|Q t x| ∂law t) ≤ M) →
+    |(∫ x,payoff x ∂law 1)-(∫ x,payoff x ∂law 0)-(∫ x,payoff x*S 0 x ∂law 0)| ≤ B*M/2 := by
+  intro S Q hS hQ
+  let d := fun t x => deriv (fun s => p s x) t
+  let e := fun t x => deriv (fun s => d s x) t
+  have hd (x : X) : ContDiff ℝ 1 (fun s => d s x) :=
+    (show ContDiff ℝ (1+1) (fun s => p s x) from hC x).deriv'
+  have hP' (x : X) (t : ℝ) : HasDerivAt (fun s => p s x) (d t x) t :=
+    ((hC x).differentiable (by norm_num) t).hasDerivAt
+  have hD' (x : X) (t : ℝ) : HasDerivAt (fun s => d s x) (e t x) t :=
+    ((hd x).differentiable (by norm_num) t).hasDerivAt
+  have hdm : Measurable (Function.uncurry d) :=
+    (DufetelleMath.MeasureTheory.measurable_parameter_derivative (fun x t => p t x) (fun x t => d t x)
+      (hm.comp measurable_swap) hP').comp measurable_swap
+  have hem : Measurable (Function.uncurry e) :=
+    (DufetelleMath.MeasureTheory.measurable_parameter_derivative (fun x t => d t x) (fun x t => e t x)
+      (hdm.comp measurable_swap) hD').comp measurable_swap
+  have hpm (t : ℝ) : Measurable (p t) := hm.comp (measurable_const.prodMk measurable_id)
+  have hpReal (t : ℝ) (x : X) : (ENNReal.ofReal (p t x)).toReal = p t x :=
+    ENNReal.toReal_ofReal (hp t x).le
+  have hmul (t : ℝ) (f : X → ℝ) :
+      Integrable f (law t) → Integrable (fun x => p t x*f x) ν := by
+    rw [hLaw t,integrable_withDensity_iff_integrable_smul' (hpm t).ennreal_ofReal (ae_of_all _ (fun _ => ENNReal.ofReal_lt_top))]
+    intro h
+    simpa only [hpReal,smul_eq_mul] using h
+  have hint (t : ℝ) (f : X → ℝ) :
+      (∫ x,f x ∂law t) = ∫ x,p t x*f x ∂ν := by
+    rw [hLaw t,integral_withDensity_eq_integral_toReal_smul ((hpm t).ennreal_ofReal)
+      (ae_of_all _ (fun _ => ENNReal.ofReal_lt_top))]
+    simp only [hpReal,smul_eq_mul]
+  have hdEq (x : X) : p 0 x*S 0 x = d 0 x := by
+    dsimp only [S,d]
+    field_simp [(hp 0 x).ne']
+  have heEq (t : ℝ) (x : X) : p t x*Q t x = e t x := by
+    dsimp only [Q,e,d]
+    field_simp [(hp t x).ne']
+  have hdI : Integrable (d 0) ν := by simpa only [hdEq] using hmul 0 (S 0) hS
+  have heI : ∀ᵐ t ∂volume.restrict (Ioc (0 : ℝ) 1),
+      Integrable (e t) ν ∧ (∫ x,|e t x| ∂ν) ≤ M := by
+    filter_upwards [hQ] with t ht
+    refine ⟨by simpa only [heEq] using hmul t (Q t) ht.1,?_⟩
+    have hNorm (x : X) : p t x*|Q t x| = |e t x| := by
+      rw [← abs_of_nonneg (hp t x).le,← abs_mul,heEq]
+    rw [hint t (fun x => |Q t x|)] at ht
+    simpa only [hNorm] using ht.2
+  have hAC : ∀ᵐ x ∂ν, AbsolutelyContinuousOnInterval (fun t => p t x) 0 1 ∧
+      AbsolutelyContinuousOnInterval (fun t => d t x) 0 1 :=
+    ae_of_all _ (fun x => ⟨((hC x).of_le (by norm_num : (1 : ℕ∞ω) ≤ 2)).contDiffOn.absolutelyContinuousOnInterval,
+      (hd x).contDiffOn.absolutelyContinuousOnInterval⟩)
+  have h := abs_borel_expectation_taylor_remainder_of_density ν law p d e hpm
+    (fun t x => (hp t x).le) hLaw hPay hB₀ hB (fun t _ x => ⟨hP' x t,hD' x t⟩) hAC hdI hem heI
+  have hSource : (∫ x,payoff x*S 0 x ∂law 0) = ∫ x,payoff x*d 0 x ∂ν := by
+    rw [hint]
+    exact integral_congr_ae (ae_of_all _ (fun x => by
+      change p 0 x*(payoff x*S 0 x) = payoff x*d 0 x
+      rw [show p 0 x*(payoff x*S 0 x) = payoff x*(p 0 x*S 0 x) by ring,hdEq]))
+  rw [hSource]
+  exact h
 
 end DufetelleMath.Analysis

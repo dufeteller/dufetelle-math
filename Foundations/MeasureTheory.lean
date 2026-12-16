@@ -33,6 +33,7 @@ import Foundations.MeasureTheory.ProductFiberDensity
 import Foundations.MeasureTheory.ProductFiberConvergence
 import Foundations.MeasureTheory.MeasurablePrefixIntegral
 import Foundations.MeasureTheory.ContinuousFiberAgreement
+import Foundations.MeasureTheory.MeasurableParameterDerivative
 
 /-!
 # Measure theory

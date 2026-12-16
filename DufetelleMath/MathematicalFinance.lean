@@ -338,5 +338,7 @@ import DufetelleMath.MathematicalFinance.DissipativeLampertiSmoothFlow
 import DufetelleMath.MathematicalFinance.VarianceClockReservedGaussianSmooth
 import DufetelleMath.MathematicalFinance.LampertiDirectionalBudgets
 import DufetelleMath.MathematicalFinance.GaussianTransportDirectionalScores
+import DufetelleMath.MathematicalFinance.GaussianTerminalSmoothInverse
+import DufetelleMath.MathematicalFinance.SmoothGaussianFixingPrice
 
 /-! Calibration, local stochastic volatility and strong realization. -/

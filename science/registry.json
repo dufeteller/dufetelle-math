@@ -3,6 +3,30 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.smooth-gaussian-fixing-price-taylor",
+      "title": "Bounded Borel price Taylor estimate from physical Gaussian fixing scores",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.abs_smooth_gaussian_fixing_price_taylor",
+      "import_module": "DufetelleMath.MathematicalFinance.SmoothGaussianFixingPrice",
+      "keywords": [
+        "smooth terminal density",
+        "fixing grid",
+        "relative score",
+        "Borel payoff"
+      ],
+      "hypotheses": "Independent Gaussian reserves drive jointly measurable transition maps with positive Gaussian Jacobian and three derivatives in the shock and reserve. The first relative score is integrable at the reference and the second scores have a uniform L¹ bound under the physical fixing laws.",
+      "conclusion": "The Borel price has the relative-score first term and a remainder bounded by half the second-score L¹ budget times the payoff bound.",
+      "proof": "An implicit inverse gives two continuous derivatives of each Gaussian density. Combine the transitions into the fixing density, identify its derivatives measurably, and apply the scalar integrated Taylor estimate after changing measure.",
+      "limits": "Uniform score budgets and the identification of the driving family are inputs.",
+      "related": [
+        "dfm.finance.factor-lamperti-fixings-density",
+        "dfm.finance.nonlinear-gaussian-score-directional-gain"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.nonlinear-gaussian-score-directional-gain",
       "title": "Directional moment envelopes for nonlinear Gaussian density scores",
       "domain": "mathematical-finance",
