@@ -3,6 +3,29 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.variance-clock-reserved-flow-smoothness",
+      "title": "Joint smoothness of the reserved Gaussian variance-clock flow",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.exists_contDiff_varianceClock_reserved_flow",
+      "import_module": "DufetelleMath.MathematicalFinance.VarianceClockReservedGaussianSmooth",
+      "keywords": [
+        "Lamperti flow",
+        "mixed derivatives",
+        "implicit differentiation"
+      ],
+      "hypotheses": "The scalar drift is dissipative, bounded, Lipschitz and of finite differentiability order. The height and the residual additive path are smooth at the same order, and the variance factor is a nonnegative continuous path.",
+      "conclusion": "The Lamperti equation with the variance-clock loading has that differentiability order jointly in the control parameters and Gaussian coordinate.",
+      "proof": "Lift the drift composition to continuous paths. The path linearization is the identity plus a bounded Volterra operator with a continuous inverse by linear Volterra uniqueness and existence. Apply the Banach implicit-function theorem to the continuous solution.",
+      "limits": "The theorem is pathwise. Probabilistic moment bounds and price differentiation require further estimates.",
+      "related": [
+        "dfm.finance.factor-lamperti-fixings-density",
+        "dfm.finance.measurable-variance-clock-terminal-flow"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.factor-lamperti-fixings-density",
       "title": "Product density of actual Lamperti fixings on an independent factor and driver space",
       "domain": "mathematical-finance",

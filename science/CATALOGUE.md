@@ -3004,6 +3004,23 @@ after `import DufetelleMath.MathematicalFinance.FixingMalliavinWeights`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Joint smoothness of the reserved Gaussian variance-clock flow
+
+`dfm.finance.variance-clock-reserved-flow-smoothness` · Level A · Certified
+
+**Hypotheses.** The scalar drift is dissipative, bounded, Lipschitz and of finite differentiability order. The height and the residual additive path are smooth at the same order, and the variance factor is a nonnegative continuous path.
+
+**Conclusion.** The Lamperti equation with the variance-clock loading has that differentiability order jointly in the control parameters and Gaussian coordinate.
+
+**Formal proof.** Lift the drift composition to continuous paths. The path linearization is the identity plus a bounded Volterra operator with a continuous inverse by linear Volterra uniqueness and existence. Apply the Banach implicit-function theorem to the continuous solution.
+
+**Scope.** The theorem is pathwise. Probabilistic moment bounds and price differentiation require further estimates.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_contDiff_varianceClock_reserved_flow`
+after `import DufetelleMath.MathematicalFinance.VarianceClockReservedGaussianSmooth`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockReservedGaussianSmooth.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Jointly measurable Lamperti terminal transports and conditional densities
 
 `dfm.finance.measurable-variance-clock-terminal-flow` · Level A · Certified

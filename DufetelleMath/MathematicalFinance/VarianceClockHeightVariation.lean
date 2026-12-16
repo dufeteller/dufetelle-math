@@ -13,7 +13,7 @@ namespace DufetelleMath.MathematicalFinance
 
 /-- The primitive anchored at zero is a bounded linear map on the
 space of continuous paths over a nonnegative time band. -/
-private noncomputable def timePrimitiveContinuousMap {T : ℝ} (hT : 0 ≤ T) :
+noncomputable def timePrimitiveContinuousMap {T : ℝ} (hT : 0 ≤ T) :
     C(Icc (0 : ℝ) T, ℝ) →L[ℝ] C(Icc (0 : ℝ) T, ℝ) := by
   let i := projIcc 0 T hT
   let integral (f : C(Icc (0 : ℝ) T, ℝ)) : C(Icc (0 : ℝ) T, ℝ) :=
@@ -40,7 +40,8 @@ private noncomputable def timePrimitiveContinuousMap {T : ℝ} (hT : 0 ≤ T) :
   rw [sub_zero,abs_of_nonneg t.2.1] at h
   exact h.trans (mul_le_mul_of_nonneg_left t.2.2 (norm_nonneg f)) |>.trans_eq (mul_comm _ _)
 
-private theorem timePrimitiveContinuousMap_apply {T : ℝ} (hT : 0 ≤ T)
+/-- Evaluate the continuous-path primitive by the interval integral. -/
+theorem timePrimitiveContinuousMap_apply {T : ℝ} (hT : 0 ≤ T)
     (f : C(Icc (0 : ℝ) T, ℝ)) (t : Icc (0 : ℝ) T) :
     timePrimitiveContinuousMap hT f t = ∫ r in (0 : ℝ)..(t : ℝ), f (projIcc 0 T hT r) := rfl
 
