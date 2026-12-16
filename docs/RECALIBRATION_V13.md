@@ -169,6 +169,10 @@ droite `1/8`. Les deux droites donnent des encadrements qui se
 recoupent pour le coupon et le risque du put 3 900. Au second contour,
 le coupon vaut `0,4131354109999899125772 ± 2,38 × 10⁻¹³` et le risque
 normalisé avant actualisation vaut `−143,3632197456099675037 ± 0,00460`.
+Le rejeu complet `--time 10:30 --check-second-contour` a recalculé les
+deux racines à quatre cibles et leurs 42 contrôles de fourchette avant
+le second contour. Le rapport JSON a pour SHA-256
+`523e2a6d71fdbeac6858958e2d75679606732fe5a5e1206187313c26c60de3c4`.
 Les niveaux et les contrôles numériques d’origine, les traces de
 chronométrage et les recherches à six cibles aux cinq autres heures
 restent à comparer aux données et aux multiplicateurs de l’archive.
