@@ -325,5 +325,7 @@ import DufetelleMath.MathematicalFinance.GaussianGridBorelPrice
 import DufetelleMath.MathematicalFinance.VarianceClockJacobianMoments
 import DufetelleMath.MathematicalFinance.FrozenFactorItoProbabilityLimit
 import DufetelleMath.MathematicalFinance.FrozenFactorItoFiberLaw
+import DufetelleMath.MathematicalFinance.FactorItoConditionalReserves
+import DufetelleMath.MathematicalFinance.VarianceClockConditionalTerminalFlow
 
 /-! Calibration, local stochastic volatility and strong realization. -/

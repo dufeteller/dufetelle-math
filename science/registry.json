@@ -3,6 +3,52 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.factor-ito-conditional-gaussian-reserves",
+      "title": "Independent conditional Gaussian reserves of actual factor-dependent Itô integrals",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.exists_factor_Ito_orthogonal_reserves",
+      "import_module": "DufetelleMath.MathematicalFinance.FactorItoConditionalReserves",
+      "keywords": [
+        "conditional reserves",
+        "factor-driver product",
+        "continuous Itô residuals"
+      ],
+      "hypotheses": "The factor and Gaussian driver live on a product space. The actual continuous Itô integrals have finite energy and form a countable family with fiberwise bounded coefficients. The reserved coefficients are orthogonal on each factor fiber and have positive energy almost surely.",
+      "conclusion": "The reserve vector has the product standard Gaussian law and is independent of the factor and all continuous residual paths jointly. The loading on each reserve is computed by the integrated product of the frozen coefficients.",
+      "proof": "Identify the integrals on almost every factor fiber, project the joint Gaussian family, reconstruct measurable residual paths and lift the constant Gaussian reserve law and fiber independence to the product.",
+      "limits": "The theorem concerns a supplied actual Itô family on the independent product representation.",
+      "related": [
+        "dfm.finance.frozen-factor-finite-energy-ito-laws",
+        "dfm.finance.variance-clock-cell-gaussian-reserves"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.measurable-variance-clock-terminal-flow",
+      "title": "Jointly measurable Lamperti terminal transports and conditional densities",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.exists_measurable_varianceClock_reserved_terminal_family",
+      "import_module": "DufetelleMath.MathematicalFinance.VarianceClockConditionalTerminalFlow",
+      "keywords": [
+        "Lamperti flow",
+        "conditional terminal density",
+        "measurable inverse"
+      ],
+      "hypotheses": "The continuous cell data are measurable in the background and satisfy the dissipative clock, height and mass bounds.",
+      "conclusion": "The terminal transports, Jacobians, inverses and transition densities are jointly measurable. The terminals retain the polynomial lower Jacobian bound.",
+      "proof": "Identify the reserved parametrizations with the continuous solution operator using dissipative uniqueness. Use monotonicity for inverse preimages and measurable limits of difference quotients for the Jacobian.",
+      "limits": "The data describe cells of a fixed deterministic duration after conditioning.",
+      "related": [
+        "dfm.finance.variance-clock-reserved-gaussian-terminal-flow",
+        "dfm.finance.gaussian-terminal-fixing-grid-density"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.frozen-factor-finite-energy-ito-laws",
       "title": "Frozen Gaussian laws of finite-energy factor-dependent Itô paths",
       "domain": "mathematical-finance",

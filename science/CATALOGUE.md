@@ -2902,6 +2902,23 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockCellGaussianReserve
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Independent conditional Gaussian reserves of actual factor-dependent Itô integrals
+
+`dfm.finance.factor-ito-conditional-gaussian-reserves` · Level A · Certified
+
+**Hypotheses.** The factor and Gaussian driver live on a product space. The actual continuous Itô integrals have finite energy and form a countable family with fiberwise bounded coefficients. The reserved coefficients are orthogonal on each factor fiber and have positive energy almost surely.
+
+**Conclusion.** The reserve vector has the product standard Gaussian law and is independent of the factor and all continuous residual paths jointly. The loading on each reserve is computed by the integrated product of the frozen coefficients.
+
+**Formal proof.** Identify the integrals on almost every factor fiber, project the joint Gaussian family, reconstruct measurable residual paths and lift the constant Gaussian reserve law and fiber independence to the product.
+
+**Scope.** The theorem concerns a supplied actual Itô family on the independent product representation.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_factor_Ito_orthogonal_reserves`
+after `import DufetelleMath.MathematicalFinance.FactorItoConditionalReserves`. [Lean source](../DufetelleMath/MathematicalFinance/FactorItoConditionalReserves.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Integrable lower scale-speed test for the singular CIR drift
 
 `dfm.finance.singular-cir-scale-speed-boundary` · Level A · Certified
@@ -2950,6 +2967,23 @@ after `import DufetelleMath.MathematicalFinance.ComplexVolatilityGaussian`. [Lea
 
 Lean declaration `DufetelleMath.MathematicalFinance.fixingCellMalliavinVariance_reciprocal_le`
 after `import DufetelleMath.MathematicalFinance.FixingMalliavinWeights`. [Lean source](../DufetelleMath/MathematicalFinance/FixingMalliavinWeights.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Jointly measurable Lamperti terminal transports and conditional densities
+
+`dfm.finance.measurable-variance-clock-terminal-flow` · Level A · Certified
+
+**Hypotheses.** The continuous cell data are measurable in the background and satisfy the dissipative clock, height and mass bounds.
+
+**Conclusion.** The terminal transports, Jacobians, inverses and transition densities are jointly measurable. The terminals retain the polynomial lower Jacobian bound.
+
+**Formal proof.** Identify the reserved parametrizations with the continuous solution operator using dissipative uniqueness. Use monotonicity for inverse preimages and measurable limits of difference quotients for the Jacobian.
+
+**Scope.** The data describe cells of a fixed deterministic duration after conditioning.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_measurable_varianceClock_reserved_terminal_family`
+after `import DufetelleMath.MathematicalFinance.VarianceClockConditionalTerminalFlow`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockConditionalTerminalFlow.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
