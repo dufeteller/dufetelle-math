@@ -4764,6 +4764,23 @@ after `import DufetelleMath.MathematicalFinance.HestonFibreHierarchy`. [Lean sou
 Lean declaration `DufetelleMath.MathematicalFinance.MarketInformation.midpoint_minimax`
 after `import DufetelleMath.MathematicalFinance.MarketInformation`. [Lean source](../DufetelleMath/MathematicalFinance/MarketInformation.lean)
 
+### Affine horizontal transport bound in the closed physical CIR graph
+
+`dfm.finance.cir-closed-affine-transport-bound` · Level B · Certified
+
+**Hypotheses.** The gamma shape exceeds one and the rate is positive. The affine current has bounded price coefficients and first price derivatives.
+
+**Conclusion.** The diagonal price pairing with the physical affine current is bounded by explicit mass and first-factor-moment costs at both weights.
+
+**Formal proof.** Integrate by parts on each price slice using the bounded band-weight score. Pass to the closed graph via the Hardy multipliers and the bounded current.
+
+**Scope.** The estimate pays for the affine transport term. The full Gårding bound combines it with the remaining score and rank-one contributions.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirLocalizedAffineTransport_bound`
+after `import DufetelleMath.MathematicalFinance.CIRClosedTransportEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/CIRClosedTransportEnergy.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### An explicit Feller budget for perturbed CIR factors
 
 `dfm.finance.perturbed-cir-feller-budget` · Level B · Certified

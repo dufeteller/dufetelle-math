@@ -8130,6 +8130,30 @@
         "dfm.finance.cir-linearized-spatial-energy-form"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-closed-affine-transport-bound",
+      "title": "Affine horizontal transport bound in the closed physical CIR graph",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirLocalizedAffineTransport_bound",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRClosedTransportEnergy",
+      "keywords": [
+        "CIR factor",
+        "stationary gamma",
+        "price transport",
+        "energy balance"
+      ],
+      "status": "certified",
+      "hypotheses": "The gamma shape exceeds one and the rate is positive. The affine current has bounded price coefficients and first price derivatives.",
+      "conclusion": "The diagonal price pairing with the physical affine current is bounded by explicit mass and first-factor-moment costs at both weights.",
+      "proof": "Integrate by parts on each price slice using the bounded band-weight score. Pass to the closed graph via the Hardy multipliers and the bounded current.",
+      "limits": "The estimate pays for the affine transport term. The full Gårding bound combines it with the remaining score and rank-one contributions.",
+      "related": [
+        "dfm.finance.cir-closed-centered-principal-coercivity",
+        "dfm.finance.cir-linearized-spatial-energy-form"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
