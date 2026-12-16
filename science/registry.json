@@ -8533,6 +8533,30 @@
         "dfm.finance.cir-stationary-local-garding"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-centered-form-constant-test",
+      "title": "Vanishing of the centered light CIR form on factor-constant tests",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirLinearizedSpatialForm_light_constantTest_zero",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRCenteredFormConstantTest",
+      "keywords": [
+        "CIR factor",
+        "gamma marginal",
+        "constant lift",
+        "closed energy graph"
+      ],
+      "status": "certified",
+      "hypotheses": "The stationary gamma shape exceeds one and the rate is positive. The state lies in the closed light graph with zero original gamma marginal. The bounded coefficients depend on price alone.",
+      "conclusion": "The physical linearized spatial form of the centered state pairs to zero with each factor-constant test lift in the closed graph.",
+      "proof": "Lift the original gamma mean by taking the energy limit of compact factor cutoffs. Use the zero gamma mean of the physical horizontal current and the state to integrate the horizontal and reaction terms against the lifted test.",
+      "limits": "The form pairing in this statement uses the light weight with zero factor score.",
+      "related": [
+        "dfm.finance.cir-heavy-restricted-evolution",
+        "dfm.finance.cir-continuous-coefficient-evolution-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

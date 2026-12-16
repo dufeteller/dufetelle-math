@@ -5342,6 +5342,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPriceShiftMoments`. [Lean sou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Vanishing of the centered light CIR form on factor-constant tests
+
+`dfm.finance.cir-centered-form-constant-test` · Level B · Certified
+
+**Hypotheses.** The stationary gamma shape exceeds one and the rate is positive. The state lies in the closed light graph with zero original gamma marginal. The bounded coefficients depend on price alone.
+
+**Conclusion.** The physical linearized spatial form of the centered state pairs to zero with each factor-constant test lift in the closed graph.
+
+**Formal proof.** Lift the original gamma mean by taking the energy limit of compact factor cutoffs. Use the zero gamma mean of the physical horizontal current and the state to integrate the horizontal and reaction terms against the lifted test.
+
+**Scope.** The form pairing in this statement uses the light weight with zero factor score.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirLinearizedSpatialForm_light_constantTest_zero`
+after `import DufetelleMath.MathematicalFinance.CIRCenteredFormConstantTest`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCenteredFormConstantTest.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Vertical Hardy bounds in the closed CIR energy graph
 
 `dfm.finance.cir-closed-energy-hardy` · Level B · Certified
