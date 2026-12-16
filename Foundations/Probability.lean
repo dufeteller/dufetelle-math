@@ -30,6 +30,7 @@ import Foundations.Probability.GaussianOrthogonalReserves
 import Foundations.Probability.PositiveOccupationAverage
 import Foundations.Probability.IndependentProductFactor
 import Foundations.Probability.FiniteMomentsAlgebra
+import Foundations.Probability.FiniteMomentEnvelope
 
 /-!
 # Probability

@@ -25,7 +25,8 @@ private theorem continuous_memLp_two_restrict_Ioc {f : ℝ → ℝ} (hf : Contin
   exact (ae_restrict_iff' measurableSet_Ioc).mpr
     (ae_of_all _ (fun r hr => hMax ⟨hr.1.le, hr.2⟩))
 
-private theorem integral_clock_mul_abs_le {f V : ℝ → ℝ} (hf : Continuous f) (hV : Continuous V)
+/-- Calendar Cauchy--Schwarz on the prefix of two continuous paths. -/
+theorem integral_clock_mul_abs_le {f V : ℝ → ℝ} (hf : Continuous f) (hV : Continuous V)
     {t : ℝ} (ht : 0 ≤ t) :
     (∫ s in (0 : ℝ)..t, |f s| * |V s|) ≤
       Real.sqrt (∫ s in (0 : ℝ)..t, (f s)^2) *

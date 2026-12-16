@@ -182,4 +182,38 @@ theorem damped_path_derivative_eq
   congr 1
   exact intervalIntegral.integral_congr (fun r _ => by ring)
 
+/-- Differentiate a Lamperti first response in a second parameter.
+The mixed response has the same damping as the first response. -/
+theorem lamperti_mixed_path_derivative_eq
+    {T : ℝ} (hT : 0 ≤ T) {a a' a'' : ℝ → ℝ}
+    (ha : Continuous a) (ha' : Continuous a') (ha'' : Continuous a'')
+    (hDa : ∀ z, HasDerivAt a (a' z) z) (hDa' : ∀ z, HasDerivAt a' (a'' z) z) {p : ℝ}
+    {J₁ w w₁ X Y : ℝ → C(Icc (0 : ℝ) T,ℝ)} {J₁' w' w₁' X' Y' : C(Icc (0 : ℝ) T,ℝ)}
+    (hJ₁ : HasDerivAt J₁ J₁' p) (hw : HasDerivAt w w' p) (hw₁ : HasDerivAt w₁ w₁' p)
+    (hX : HasDerivAt X X' p) (hY : HasDerivAt Y Y' p) :
+    let cl := projIcc 0 T hT
+    (∀ᶠ v in 𝓝 p, ∀ t : Icc (0 : ℝ) T, Y v t = J₁ v t-
+      ∫ r in (0 : ℝ)..t.val,
+        let s := cl r
+        w v s*a' (X v s)*Y v s+w₁ v s*a (X v s)) →
+    ∀ t : Icc (0 : ℝ) T, Y' t = J₁' t-
+      ∫ r in (0 : ℝ)..t.val,
+        let s := cl r
+        w p s*a' (X p s)*Y' s+
+        (w' s*a' (X p s)+w p s*a'' (X p s)*X' s)*Y p s+
+        w₁' s*a (X p s)+w₁ p s*a' (X p s)*X' s := by
+  intro cl hEq t
+  have hA := hw.mul ((hasFDerivAt_scalarPathComposition ha' ha'' hDa' (X p)).comp_hasDerivAt p hX)
+  have hb := hw₁.mul ((hasFDerivAt_scalarPathComposition ha ha' hDa (X p)).comp_hasDerivAt p hX)
+  have he := damped_path_derivative_eq hT hJ₁ hA hb hY hEq t
+  rw [he]
+  congr 1
+  apply intervalIntegral.integral_congr
+  intro r _
+  let s := cl r
+  change w p s*a' (X p s)*Y' s+
+    (w' s*a' (X p s)+w p s*(a'' (X p s)*X' s))*Y p s+
+      (w₁' s*a (X p s)+w₁ p s*(a' (X p s)*X' s)) = _
+  ring
+
 end DufetelleMath.MathematicalFinance

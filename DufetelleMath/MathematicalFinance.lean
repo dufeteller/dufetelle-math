@@ -336,5 +336,7 @@ import DufetelleMath.MathematicalFinance.GlobalLampertiFixingsDensity
 import DufetelleMath.MathematicalFinance.FactorLampertiFixingsDensity
 import DufetelleMath.MathematicalFinance.DissipativeLampertiSmoothFlow
 import DufetelleMath.MathematicalFinance.VarianceClockReservedGaussianSmooth
+import DufetelleMath.MathematicalFinance.LampertiDirectionalBudgets
+import DufetelleMath.MathematicalFinance.GaussianTransportDirectionalScores
 
 /-! Calibration, local stochastic volatility and strong realization. -/

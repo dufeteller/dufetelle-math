@@ -199,4 +199,17 @@ theorem contDiff_varianceClockLamperti_inverse {h h' h'' : ℝ → ℝ}
   exact contDiff_one_iff_deriv.mpr ⟨fun z => (h3 z).differentiableAt, by
     rwa [show deriv (deriv (deriv (F.symm : ℝ → ℝ))) = g from funext (fun z => (h3 z).deriv)]⟩
 
+/-- Four derivatives of the physical profile give the three derivatives
+of the transformed drift used by the mixed Gaussian density score. -/
+theorem contDiff_varianceClockLamperti_drift_C3
+    {h : ℝ → ℝ} (hh : ContDiff ℝ 4 h) (hp : ∀ x, 0 < h x) (F : ℝ ≃o ℝ)
+    (hF : (F : ℝ → ℝ) = lampertiWindowCoordinate (fun z => (h z)^2-1)) :
+    ContDiff ℝ 3 (fun z => (h (F.symm z)+deriv h (F.symm z))/2) := by
+  have h₁ : ContDiff ℝ 3 (deriv h) := (show ContDiff ℝ (3+1) h from hh).deriv'
+  have h₂ : ContDiff ℝ 2 (deriv (deriv h)) := (show ContDiff ℝ (2+1) (deriv h) from h₁).deriv'
+  have hD (x : ℝ) := ((hh.differentiable (by norm_num)) x).hasDerivAt
+  have hD' (x : ℝ) := ((h₁.differentiable (by norm_num)) x).hasDerivAt
+  have hInv := contDiff_varianceClockLamperti_inverse hD hD' h₂.continuous hp F hF
+  exact ((((hh.of_le (by norm_num : (3 : ℕ∞ω) ≤ 4)).add h₁).div_const 2).comp hInv)
+
 end DufetelleMath.MathematicalFinance

@@ -3,6 +3,29 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.nonlinear-gaussian-score-directional-gain",
+      "title": "Directional moment envelopes for nonlinear Gaussian density scores",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.gaussian_mixed_score_directional_envelope",
+      "import_module": "DufetelleMath.MathematicalFinance.GaussianTransportDirectionalScores",
+      "keywords": [
+        "density score",
+        "directional envelope",
+        "Hölder bound"
+      ],
+      "hypotheses": "The Gaussian coordinate and the Jacobian coefficients have all the stated finite moments. First terminal jets have the envelope of their direction and mixed jets have the product envelope.",
+      "conclusion": "The first scores have the respective directional envelopes and the mixed score has their product envelope. A square-integrable first-score envelope or two fourth-moment directional envelopes give the stated L¹ estimates.",
+      "proof": "Propagate the envelopes through the exact Gaussian score polynomials, then use Cauchy–Schwarz and Hölder under the physical law without assuming independence between the coefficients and the envelopes.",
+      "limits": "The stochastic envelope bounds for the terminal jets are hypotheses.",
+      "related": [
+        "dfm.finance.nonlinear-gaussian-score-finite-moments",
+        "dfm.finance.variance-clock-reserved-flow-smoothness"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.variance-clock-reserved-flow-smoothness",
       "title": "Joint smoothness of the reserved Gaussian variance-clock flow",
       "domain": "mathematical-finance",

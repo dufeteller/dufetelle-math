@@ -2547,6 +2547,23 @@ after `import DufetelleMath.MathematicalFinance.SmileLocalTilt`. [Lean source](.
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Directional moment envelopes for nonlinear Gaussian density scores
+
+`dfm.finance.nonlinear-gaussian-score-directional-gain` · Level A · Certified
+
+**Hypotheses.** The Gaussian coordinate and the Jacobian coefficients have all the stated finite moments. First terminal jets have the envelope of their direction and mixed jets have the product envelope.
+
+**Conclusion.** The first scores have the respective directional envelopes and the mixed score has their product envelope. A square-integrable first-score envelope or two fourth-moment directional envelopes give the stated L¹ estimates.
+
+**Formal proof.** Propagate the envelopes through the exact Gaussian score polynomials, then use Cauchy–Schwarz and Hölder under the physical law without assuming independence between the coefficients and the envelopes.
+
+**Scope.** The stochastic envelope bounds for the terminal jets are hypotheses.
+
+Lean declaration `DufetelleMath.MathematicalFinance.gaussian_mixed_score_directional_envelope`
+after `import DufetelleMath.MathematicalFinance.GaussianTransportDirectionalScores`. [Lean source](../DufetelleMath/MathematicalFinance/GaussianTransportDirectionalScores.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Displacement derivative of an expected put
 
 `dfm.finance.displaced-put-price-derivative` · Level A · Certified
