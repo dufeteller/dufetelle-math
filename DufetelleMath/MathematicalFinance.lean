@@ -314,5 +314,7 @@ import DufetelleMath.MathematicalFinance.VarianceClockReservedGaussianBound
 import DufetelleMath.MathematicalFinance.VarianceClockReservedGaussianFlow
 import DufetelleMath.MathematicalFinance.RelativeProductScores
 import DufetelleMath.MathematicalFinance.GaussianTransportBorelRemainder
+import DufetelleMath.MathematicalFinance.DeterministicItoGaussianProcess
+import DufetelleMath.MathematicalFinance.DeterministicItoGaussianReserve
 
 /-! Calibration, local stochastic volatility and strong realization. -/

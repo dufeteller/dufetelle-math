@@ -3,6 +3,29 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.deterministic-ito-gaussian-terminal-reserve",
+      "title": "Gaussian reserve and continuous residual of deterministic Itô integrals",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.exists_deterministic_Ito_terminal_reserve",
+      "import_module": "DufetelleMath.MathematicalFinance.DeterministicItoGaussianReserve",
+      "keywords": [
+        "deterministic Itô integrands",
+        "Gaussian projection",
+        "continuous residual paths"
+      ],
+      "hypotheses": "The driver is a continuous Gaussian martingale with unit square compensator. The integrands are bounded and measurable, and the reserved terminal integrand has strictly positive energy.",
+      "conclusion": "The actual finite-energy Itô integrals admit a standard Gaussian terminal reserve independent of all continuous residual paths. The loading at each date is their integrated integrand product divided by the terminal standard deviation.",
+      "proof": "Construct jointly Gaussian elementary sums and pass to their quadratic-mean limits. Use the martingale property and Itô isometry for cross-covariances, then decode the projected coordinate family into continuous paths.",
+      "limits": "The integrands are deterministic. The result can be used on a fixed factor path after an identification of the conditional law.",
+      "related": [
+        "dfm.probability.gaussian-terminal-projection",
+        "dfm.finance.variance-clock-reserved-gaussian-terminal-flow"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.probability.gaussian-terminal-projection",
       "title": "Independent Gaussian reserve from a terminal projection",
       "domain": "probability",

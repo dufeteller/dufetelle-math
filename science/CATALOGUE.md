@@ -2800,6 +2800,23 @@ after `import DufetelleMath.MathematicalFinance.SmilePutSelection`. [Lean source
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Gaussian reserve and continuous residual of deterministic Itô integrals
+
+`dfm.finance.deterministic-ito-gaussian-terminal-reserve` · Level A · Certified
+
+**Hypotheses.** The driver is a continuous Gaussian martingale with unit square compensator. The integrands are bounded and measurable, and the reserved terminal integrand has strictly positive energy.
+
+**Conclusion.** The actual finite-energy Itô integrals admit a standard Gaussian terminal reserve independent of all continuous residual paths. The loading at each date is their integrated integrand product divided by the terminal standard deviation.
+
+**Formal proof.** Construct jointly Gaussian elementary sums and pass to their quadratic-mean limits. Use the martingale property and Itô isometry for cross-covariances, then decode the projected coordinate family into continuous paths.
+
+**Scope.** The integrands are deterministic. The result can be used on a fixed factor path after an identification of the conditional law.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_deterministic_Ito_terminal_reserve`
+after `import DufetelleMath.MathematicalFinance.DeterministicItoGaussianReserve`. [Lean source](../DufetelleMath/MathematicalFinance/DeterministicItoGaussianReserve.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Gaussian splice preserving a translated observation
 
 `dfm.finance.gaussian-window-splice` · Level A · Certified
