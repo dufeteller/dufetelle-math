@@ -3,6 +3,29 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.variance-clock-cell-gaussian-reserves",
+      "title": "Independent Gaussian reserves and exact loadings on deterministic variance-clock cells",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.exists_varianceClock_cell_gaussian_reserves",
+      "import_module": "DufetelleMath.MathematicalFinance.VarianceClockCellGaussianReserves",
+      "keywords": [
+        "Gaussian reserves",
+        "disjoint clock cells",
+        "deterministic Itô integrands"
+      ],
+      "hypotheses": "The driver is a continuous Gaussian martingale with unit square compensator. The disjoint clock cells have positive clock mass, and their measurable clock rate and heights are bounded.",
+      "conclusion": "The reserves have the product standard Gaussian law and are independent of all continuous residual paths. Each cell noise loads only on its own reserve, with the exact cumulative height-weighted clock coefficient.",
+      "proof": "Orthogonalize the actual deterministic Itô family against its reserve coordinates. Disjoint supports annul every off-cell covariance, and the bilinear Itô isometry gives the on-cell clock loading.",
+      "limits": "The clock and heights in this theorem are deterministic. The identification of the conditional variance-clock path law is a separate step.",
+      "related": [
+        "dfm.finance.deterministic-ito-gaussian-terminal-reserve",
+        "dfm.finance.variance-clock-reserved-gaussian-terminal-flow"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.deterministic-ito-gaussian-terminal-reserve",
       "title": "Gaussian reserve and continuous residual of deterministic Itô integrals",
       "domain": "mathematical-finance",

@@ -2851,6 +2851,23 @@ after `import LSV.MainTheorems.HestonCalibratedWeakExistence`. [Lean source](../
 
 [Related Lean applications](../Examples/Heston.lean)
 
+### Independent Gaussian reserves and exact loadings on deterministic variance-clock cells
+
+`dfm.finance.variance-clock-cell-gaussian-reserves` · Level A · Certified
+
+**Hypotheses.** The driver is a continuous Gaussian martingale with unit square compensator. The disjoint clock cells have positive clock mass, and their measurable clock rate and heights are bounded.
+
+**Conclusion.** The reserves have the product standard Gaussian law and are independent of all continuous residual paths. Each cell noise loads only on its own reserve, with the exact cumulative height-weighted clock coefficient.
+
+**Formal proof.** Orthogonalize the actual deterministic Itô family against its reserve coordinates. Disjoint supports annul every off-cell covariance, and the bilinear Itô isometry gives the on-cell clock loading.
+
+**Scope.** The clock and heights in this theorem are deterministic. The identification of the conditional variance-clock path law is a separate step.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_varianceClock_cell_gaussian_reserves`
+after `import DufetelleMath.MathematicalFinance.VarianceClockCellGaussianReserves`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockCellGaussianReserves.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Integrable lower scale-speed test for the singular CIR drift
 
 `dfm.finance.singular-cir-scale-speed-boundary` · Level A · Certified

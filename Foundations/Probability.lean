@@ -26,6 +26,7 @@ import Foundations.Probability.PoissonMixtureTail
 import Foundations.Probability.GaussianTerminalProjection
 import Foundations.Probability.GaussianLawConvergence
 import Foundations.Probability.GaussianProcessL2Convergence
+import Foundations.Probability.GaussianOrthogonalReserves
 
 /-!
 # Probability
