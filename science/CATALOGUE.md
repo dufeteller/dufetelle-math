@@ -3650,6 +3650,23 @@ after `import DufetelleMath.MathematicalFinance.ConditionalBlackVariance`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Positive two-fixing covariance under Gaussian disintegration
+
+`dfm.finance.two-fixing-gaussian-conditional-law` · Level A · Certified
+
+**Hypotheses.** The observation and two marks are jointly Gaussian. The observation variance and the Schur-complement bridge variance and cross covariance are positive. The payoff factors are bounded and strictly increasing.
+
+**Conclusion.** The covariance of the two payoff factors under the conditional mark law is strictly positive almost everywhere in the observation.
+
+**Formal proof.** Orthogonalize the Gaussian marks to obtain independent bridge and residual coordinates. Identify the conditional law with the affine transformation of their product law, and apply the monotone Gaussian regression covariance bound.
+
+**Scope.** The Brownian covariance calculation and differentiation of the marked pricing law are separate steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.twoFixing_gaussian_condDistrib_covariance_pos`
+after `import DufetelleMath.MathematicalFinance.TwoFixingGaussianConditionalLaw`. [Lean source](../DufetelleMath/MathematicalFinance/TwoFixingGaussianConditionalLaw.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Prescribed note risk across local calibration sections
 
 `dfm.finance.unspanned-note-risk-from-augmented-inverse` · Level A · Certified
