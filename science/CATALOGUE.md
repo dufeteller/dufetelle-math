@@ -5223,6 +5223,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLinearizedSpatialForm`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Price shift adjoint for the stationary CIR energy graph
+
+`dfm.finance.cir-weighted-price-shift-adjoint` · Level B · Certified
+
+**Hypotheses.** The gamma shape exceeds one, the rate is positive, and the stationary pivot uses either the light or the heavy energy weight.
+
+**Conclusion.** The pivot mass composed with price translation equals the dual shift composed with the pivot mass. The dual shift precomposes tests with opposite translation and multiplication by the exact density ratio.
+
+**Formal proof.** Translate in planar Lebesgue measure and transfer the density ratio to the test. A bounded price product rule and the vertical Hardy inequality ensure the shifted test remains in the closed energy graph.
+
+**Scope.** The energy weight is stationary in the factor variable.
+
+Lean declaration `DufetelleMath.MathematicalFinance.hilbertPivotMass_comp_cirPriceShift`
+after `import DufetelleMath.MathematicalFinance.CIRPriceAdjointGraph`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPriceAdjointGraph.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Principal CIR coercivity with the physical price test
 
 `dfm.finance.cir-principal-physical-test-garding-budget` · Level B · Certified
