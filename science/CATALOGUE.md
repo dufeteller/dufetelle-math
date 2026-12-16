@@ -2396,6 +2396,23 @@ after `import DufetelleMath.MathematicalFinance.HestonAffineCharacteristic`. [Le
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Common cellwise Gaussian reserves for actual variance-clock noise families
+
+`dfm.finance.common-variance-clock-cell-reserves` · Level A · Certified
+
+**Hypotheses.** A countable height family and independent driver on a factor product have finite-energy Itô certificates for the full noises and their restrictions to disjoint deterministic cells. The factor provides a positive continuous clock.
+
+**Conclusion.** The normalized cellwise reserves form an independent standard Gaussian vector independent of the factor and the whole family of continuous residual paths. The reserve loading for each increment is its weighted clock prefix.
+
+**Formal proof.** Identify supported Itô integrals with full increments, then assemble the orthogonal reserve decompositions of the frozen Gaussian laws simultaneously for the countable family.
+
+**Scope.** Full and cell-supported Itô certificates are hypotheses. The associated linear-combination theorem uses a finite basis of noises.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_actual_varianceClock_cell_noise_family_decomposition`
+after `import DufetelleMath.MathematicalFinance.FactorVarianceClockCellReserves`. [Lean source](../DufetelleMath/MathematicalFinance/FactorVarianceClockCellReserves.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Common quote boxes defeat adaptive marking policies
 
 `dfm.finance.adaptive-quote-lower-bound` · Level A · Certified
