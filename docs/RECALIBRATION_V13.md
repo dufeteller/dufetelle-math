@@ -1930,6 +1930,21 @@ opérateurs gelés sur la branche non compacte, leur appariement à la loi
 de la diffusion et la source directe dans les coordonnées conjuguées.
 [Majoration de Cauchy](../Foundations/Analysis/ComplexPriceCauchy.lean) · [Superposition des prix marqués](../Foundations/Analysis/FourierMarkedPayoff.lean) · [Certificat par résidu](../Foundations/Analysis/TerminalTraceTransposition.lean)
 
+Pour le corollaire 17.3, les traces conjuguées admettent les marques
+boréliennes bornées et leur norme d’opérateur est au plus le majorant
+uniforme de la marque. La masse est l’appariement L² avec le poids
+inverse. Une indicatrice conserve précisément la masse de l’événement
+prescrit, tandis que la norme d’un changement d’état fini est contrôlée
+par les sommes des bornes sur ses lignes. Pour la carte relative, la
+borne du score logarithmique de la marginale compare le supremum de Q
+sur chaque bande unitaire à la masse de la bande. La somme fournit
+l’injection L² globale de chaque composante de la trace locale. Sous
+appariement des propagateurs et des tests à la loi de Markov, le prix
+du produit de coupons boréliens est analytique. La construction des
+propagateurs faibles non compacts et la vérification de cet appariement
+pour la diffusion restent ouvertes.
+[Marques boréliennes sur la trace](../Foundations/Analysis/WeightedBorelMarks.lean) · [Borne par bandes](../DufetelleMath/MathematicalFinance/PriceBandWeightEmbedding.lean) · [Prix sous la loi jointe](../DufetelleMath/MathematicalFinance/WeightedBorelMarkedPrice.lean)
+
 ## Risque des paiements sur le prix au §7
 
 Pour deux lois dont la marginale du prix est la même, l’espérance

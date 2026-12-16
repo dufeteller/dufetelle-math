@@ -7525,6 +7525,30 @@
         "dfm.finance.marked-path-price-analyticity"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.weighted-borel-marked-price",
+      "title": "Analytic bounded Borel coupon prices on weighted traces",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.analyticOnNhd_weighted_borelPathExpectation",
+      "import_module": "DufetelleMath.MathematicalFinance.WeightedBorelMarkedPrice",
+      "keywords": [
+        "digital coupon",
+        "weighted trace",
+        "bounded Borel payoff",
+        "Markov pairing"
+      ],
+      "status": "certified",
+      "hypotheses": "The inverse trace weight is square integrable. The bounded measurable coupon marks are fixed. The initial trace is analytic and the analytic forward propagators pair with the given Markov kernels against bounded measurable tests.",
+      "conclusion": "The actual expectation of the product of observed coupons is analytic in the market data.",
+      "proof": "Bound measurable multipliers on the weighted L² trace, pair terminal mass with the inverse weight, and identify the propagated state with the Markov recursion.",
+      "limits": "A specified calibrated diffusion must supply the weighted weak propagators and their pairing with its transition kernels.",
+      "related": [
+        "dfm.finance.marked-path-price-analyticity",
+        "dfm.analysis.analytic-fourier-marked-prices"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

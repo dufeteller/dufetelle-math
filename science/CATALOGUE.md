@@ -4662,6 +4662,23 @@ after `import DufetelleMath.MathematicalFinance.HestonFibreHierarchy`. [Lean sou
 Lean declaration `DufetelleMath.MathematicalFinance.MarketInformation.midpoint_minimax`
 after `import DufetelleMath.MathematicalFinance.MarketInformation`. [Lean source](../DufetelleMath/MathematicalFinance/MarketInformation.lean)
 
+### Analytic bounded Borel coupon prices on weighted traces
+
+`dfm.finance.weighted-borel-marked-price` · Level B · Certified
+
+**Hypotheses.** The inverse trace weight is square integrable. The bounded measurable coupon marks are fixed. The initial trace is analytic and the analytic forward propagators pair with the given Markov kernels against bounded measurable tests.
+
+**Conclusion.** The actual expectation of the product of observed coupons is analytic in the market data.
+
+**Formal proof.** Bound measurable multipliers on the weighted L² trace, pair terminal mass with the inverse weight, and identify the propagated state with the Markov recursion.
+
+**Scope.** A specified calibrated diffusion must supply the weighted weak propagators and their pairing with its transition kernels.
+
+Lean declaration `DufetelleMath.MathematicalFinance.analyticOnNhd_weighted_borelPathExpectation`
+after `import DufetelleMath.MathematicalFinance.WeightedBorelMarkedPrice`. [Lean source](../DufetelleMath/MathematicalFinance/WeightedBorelMarkedPrice.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Attained continuous price bound for the archived SPX autocall
 
 `dfm.finance.archived-spx-february-optimum` · Level B · Certified
