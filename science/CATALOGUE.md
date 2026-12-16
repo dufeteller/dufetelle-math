@@ -4190,6 +4190,23 @@ after `import DufetelleMath.MathematicalFinance.TerminalStrikeAdjoint`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### The CIR generator of an isotropic OU squared-radius lift
+
+`dfm.finance.cir-ou-radial-generator` · Level A · Certified
+
+**Hypotheses.** There are finitely many scalar OU coordinates with common mean reversion and volatility, and the stated CIR drift relation holds. The scalar test has two derivatives.
+
+**Conclusion.** On a scalar test composed with the squared radius, the OU generator is exactly the CIR generator with the stated mean reversion and quadratic coefficient.
+
+**Formal proof.** Differentiate the squared radius in each coordinate, apply the chain rule twice, and sum the OU coordinate generators.
+
+**Scope.** This is a generator identity. Pathwise Brownian reconstruction, boundary nonattainment and the recalibrated branch require additional arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirRadialSquare_OU_generator`
+after `import DufetelleMath.MathematicalFinance.CIRRadialLift`. [Lean source](../DufetelleMath/MathematicalFinance/CIRRadialLift.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Time locality of the exact periodic recalibration source
 
 `dfm.pde.periodic-lsv-physical-source-initial-restriction` · Level A · Certified

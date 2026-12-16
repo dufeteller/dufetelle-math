@@ -3,6 +3,27 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.cir-ou-radial-generator",
+      "title": "The CIR generator of an isotropic OU squared-radius lift",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.cirRadialSquare_OU_generator",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRRadialLift",
+      "keywords": [
+        "CIR",
+        "Ornstein–Uhlenbeck",
+        "squared radius",
+        "generator"
+      ],
+      "hypotheses": "There are finitely many scalar OU coordinates with common mean reversion and volatility, and the stated CIR drift relation holds. The scalar test has two derivatives.",
+      "conclusion": "On a scalar test composed with the squared radius, the OU generator is exactly the CIR generator with the stated mean reversion and quadratic coefficient.",
+      "proof": "Differentiate the squared radius in each coordinate, apply the chain rule twice, and sum the OU coordinate generators.",
+      "limits": "This is a generator identity. Pathwise Brownian reconstruction, boundary nonattainment and the recalibrated branch require additional arguments.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.negative-power-boundary-inverse-moments",
       "title": "Uniform inverse moments from affine Laplace comparison",
       "domain": "mathematical-finance",
