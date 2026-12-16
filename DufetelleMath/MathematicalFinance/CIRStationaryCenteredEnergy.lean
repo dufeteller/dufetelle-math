@@ -1,3 +1,5 @@
+import DufetelleMath.MathematicalFinance.CIRMovingGammaTests
+import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Foundations.Analysis.SingularBoundaryTrace
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Foundations.Probability.GammaHardy
@@ -6,12 +8,10 @@ import LSV.CenteredRawFisherCoercivity
 /-! The centered price dissipation at the stationary CIR factor. -/
 
 open Filter MeasureTheory ProbabilityTheory Set
-open scoped ENNReal
+open scoped ContDiff ENNReal Topology
 
 set_option autoImplicit false
 set_option maxHeartbeats 1300000
-
-open scoped ENNReal Topology
 
 namespace DufetelleMath.MathematicalFinance
 open DufetelleMath.Probability
@@ -163,5 +163,189 @@ theorem tendsto_zero_cir_diffusion_flux_of_energy
     dsimp [flux]
     field_simp [hy.1.ne']
   exact Analysis.tendsto_zero_of_integrable_flux_div hT hI hbalance hquot
+
+/-- Horizontal current after removing the scalar marginal, with the
+stationary gamma covariance drift and the two first-moment corrections. -/
+noncomputable def cirCenteredHorizontalFlux (ν rate a c D k kx : ℝ) (u uy ux : ℝ → ℝ) (y : ℝ) : ℝ :=
+  let m := rate * y / ν
+  let b := c * (ν - rate * y)
+  a * m * (ux y - kx) / 2 + c * y * uy y +
+    (D * m + b) * u y - (D * m + b / 2) * k
+
+/-- The centered horizontal flux has exactly zero gamma mean. The
+covariance current cancels by integration by parts and both price terms
+use the normalized first moment of the factor. -/
+theorem integral_cirCenteredHorizontalFlux_eq_zero
+    {ν rate : ℝ} (hν : 1 < ν) (hr : 0 < rate) (a c D : ℝ)
+    (u ux : ℝ → ℝ) (hu : ContDiff ℝ ∞ u) (hS : HasCompactSupport u) (hPos : tsupport u ⊆ Ioi 0)
+    (hux : Integrable (fun y => (rate * y / ν) * ux y) (gammaMeasure ν rate)) :
+    let k := ∫ y, (rate * y / ν) * u y ∂gammaMeasure ν rate
+    let kx := ∫ y, (rate * y / ν) * ux y ∂gammaMeasure ν rate
+    (∫ y, cirCenteredHorizontalFlux ν rate a c D k kx u (deriv u) ux y ∂gammaMeasure ν rate) = 0 := by
+  intro k kx
+  let μ := gammaMeasure ν rate
+  have hν₀ : 0 < ν := by linarith
+  let : IsProbabilityMeasure μ := isProbabilityMeasure_gammaMeasure hν₀ hr
+  let m (y : ℝ) := rate * y / ν
+  let v (y : ℝ) := ν - rate * y
+  let Y (y : ℝ) := y * deriv u y
+  have hm : (∫ y, m y ∂μ) = 1 := (DufetelleMath.Probability.gammaMeasure_normalizedFactor_moments hν hr).1
+  have im : Integrable m μ := by
+    by_contra hn
+    have hm' : (∫ y, m y ∂μ) = 1 := hm
+    rw [integral_undef hn] at hm'
+    norm_num at hm'
+  have hmC : Continuous m := by unfold m; fun_prop
+  have hvC : Continuous v := by unfold v; fun_prop
+  have huM : Integrable (fun y => m y * u y) μ :=
+    (hmC.mul hu.continuous).integrable_of_hasCompactSupport hS.mul_left
+  have huV : Integrable (fun y => v y * u y) μ :=
+    (hvC.mul hu.continuous).integrable_of_hasCompactSupport hS.mul_left
+  have hY : Integrable Y μ :=
+    (continuous_id.mul ((contDiff_infty_iff_deriv.mp hu).2.continuous)).integrable_of_hasCompactSupport
+      hS.deriv.mul_left
+  have hv : v = fun y => ν * (1 - m y) := by
+    funext y
+    dsimp [v, m]
+    field_simp [hν₀.ne']
+  have iV : Integrable v μ := by
+    rw [hv]
+    exact ((integrable_const _).sub im).const_mul ν
+  have meanV : ∫ y, v y ∂μ = 0 := by
+    rw [hv, integral_const_mul, integral_sub (integrable_const _) im, integral_const,
+      probReal_univ, smul_eq_mul, one_mul, hm, sub_self, mul_zero]
+  have changeMeasure (g : ℝ → ℝ) :
+      (∫ y, g y ∂μ) = ∫ y, gammaPDFReal ν rate y * g y := by
+    change (∫ y, g y ∂volume.withDensity (fun y => ENNReal.ofReal (gammaPDFReal ν rate y))) = _
+    rw [integral_withDensity_eq_integral_toReal_smul (measurable_gammaPDFReal ν rate).ennreal_ofReal
+      (Eventually.of_forall (fun _ => ENNReal.ofReal_lt_top)) g]
+    simp only [ENNReal.toReal_ofReal (gammaPDFReal_nonneg hν₀ hr _), smul_eq_mul]
+  have current : (∫ y, Y y ∂μ) + (∫ y, v y * u y ∂μ) = 0 := by
+    rw [changeMeasure Y, changeMeasure (fun y => v y * u y)]
+    have hYπ : (fun y => gammaPDFReal ν rate y * Y y) = fun y => y * gammaPDFReal ν rate y * deriv u y := by
+      funext y; dsimp [Y]; ring
+    have hvπ : (fun y => gammaPDFReal ν rate y * (v y * u y)) =
+        fun y => -((rate*y - ν) * gammaPDFReal ν rate y * u y) := by
+      funext y; dsimp [v]; ring
+    rw [hYπ, hvπ, DufetelleMath.Probability.integral_gammaPDFReal_centered_current_cancel u hu hS hPos,
+      integral_neg, add_neg_cancel]
+  let A y := (a/2) * (m y * ux y - kx * m y)
+  let C y := c * (Y y + v y * u y)
+  let E y := D * (m y * u y - k * m y)
+  let J y := (c * k / 2) * v y
+  have iA : Integrable A μ := (hux.sub (im.const_mul kx)).const_mul (a/2)
+  have iC : Integrable C μ := (hY.add huV).const_mul c
+  have iE : Integrable E μ := (huM.sub (im.const_mul k)).const_mul D
+  have iJ : Integrable J μ := iV.const_mul (c*k/2)
+  have hflux : cirCenteredHorizontalFlux ν rate a c D k kx u (deriv u) ux =
+      fun y => A y + C y + E y - J y := by
+    funext y
+    dsimp [cirCenteredHorizontalFlux, A, C, E, J, m, v, Y]
+    ring
+  change (∫ y, cirCenteredHorizontalFlux ν rate a c D k kx u (deriv u) ux y ∂μ) = _
+  have hSplit : (∫ y, A y + C y + E y - J y ∂μ) =
+      ((∫ y, A y ∂μ) + (∫ y, C y ∂μ) + (∫ y, E y ∂μ)) - ∫ y, J y ∂μ := by
+    have h₁ := integral_sub ((iA.add iC).add iE) iJ
+    have h₂ := integral_add (iA.add iC) iE
+    have h₃ := integral_add iA iC
+    simp only [Pi.add_apply] at h₁ h₂
+    rw [h₁, h₂, h₃]
+  rw [hflux]
+  change (∫ y, A y + C y + E y - J y ∂μ) = _
+  rw [hSplit]
+  have zA : ∫ y, A y ∂μ = 0 := by
+    change (∫ y, (a/2) * (m y * ux y - kx * m y) ∂μ) = _
+    rw [integral_const_mul, integral_sub hux (im.const_mul kx), integral_const_mul, hm, mul_one]
+    change (a/2) * (kx-kx) = 0
+    rw [sub_self, mul_zero]
+  have zC : ∫ y, C y ∂μ = 0 := by
+    change (∫ y, c * (Y y + v y * u y) ∂μ) = _
+    rw [integral_const_mul, integral_add hY huV, current, mul_zero]
+  have zE : ∫ y, E y ∂μ = 0 := by
+    change (∫ y, D * (m y * u y - k * m y) ∂μ) = _
+    rw [integral_const_mul, integral_sub huM (im.const_mul k), integral_const_mul,
+      hm, mul_one]
+    change D * (k - k) = 0
+    rw [sub_self, mul_zero]
+  have zJ : ∫ y, J y ∂μ = 0 := by
+    change (∫ y, (c*k/2) * v y ∂μ) = _
+    rw [integral_const_mul, meanV, mul_zero]
+  rw [zA, zC, zE, zJ]
+  norm_num
+
+/-- Both weighted moments of the rank-one kernel are finite when the
+reference gamma shape exceeds one. -/
+theorem integral_gammaMeasure_rankOneKernel_moments {ν rate : ℝ} (hν : 1 < ν) (hr : 0 < rate) :
+    let m (y : ℝ) := rate * y / ν
+    let kernel (y : ℝ) := (1 + m y)^2 / m y
+    Integrable kernel (gammaMeasure ν rate) ∧
+      (∫ y, kernel y ∂gammaMeasure ν rate) = ν / (ν - 1) + 3 ∧
+      Integrable (fun y => (1+y) * kernel y) (gammaMeasure ν rate) ∧
+      (∫ y, (1+y) * kernel y ∂gammaMeasure ν rate) =
+        ν / (ν - 1) + 3 + (ν/rate) * (4 + 1/ν) := by
+  intro m kernel
+  let μ := gammaMeasure ν rate
+  have hν₀ : 0 < ν := by linarith
+  let : IsProbabilityMeasure μ := isProbabilityMeasure_gammaMeasure hν₀ hr
+  let : NullSingletonClass μ := by unfold μ gammaMeasure; infer_instance
+  have hypos : ∀ᵐ y ∂μ, 0 < y := by
+    filter_upwards [ae_nonneg_gammaMeasure ν rate, μ.ae_ne (0 : ℝ)] with y hy h0
+    exact lt_of_le_of_ne hy h0.symm
+  have hmpos : ∀ᵐ y ∂μ, 0 < m y :=
+    hypos.mono (fun y hy => div_pos (mul_pos hr hy) hν₀)
+  obtain ⟨hm, hm₂, hInv⟩ := DufetelleMath.Probability.gammaMeasure_normalizedFactor_moments hν hr
+  change (∫ y, m y ∂μ) = 1 at hm
+  change (∫ y, (m y)^2 ∂μ) = 1+1/ν at hm₂
+  change (∫ y, (m y)⁻¹ ∂μ) = ν/(ν-1) at hInv
+  have im : Integrable m μ := by
+    by_contra hi
+    rw [integral_undef hi] at hm
+    norm_num at hm
+  have im₂ : Integrable (fun y => (m y)^2) μ := by
+    by_contra hi
+    rw [integral_undef hi] at hm₂
+    have hpos : 0 < (1+1/ν : ℝ) := by positivity
+    exact hpos.ne' hm₂.symm
+  have ii : Integrable (fun y => (m y)⁻¹) μ := by
+    by_contra hi
+    rw [integral_undef hi] at hInv
+    exact (div_pos hν₀ (sub_pos.mpr hν)).ne' hInv.symm
+  let K (y : ℝ) := (m y)⁻¹ + 2 + m y
+  let W (y : ℝ) := 1 + 2*m y + (m y)^2
+  have hK : kernel =ᵐ[μ] K := by
+    filter_upwards [hmpos] with y hy
+    dsimp only [kernel, K]
+    field_simp [hy.ne']
+    ring
+  have hW : (fun y => (1+y)*kernel y) =ᵐ[μ] fun y => K y + (ν/rate) * W y := by
+    filter_upwards [hK, hmpos] with y hk hmy
+    have hy : y = (ν/rate) * m y := by dsimp only [m]; field_simp [hν₀.ne', hr.ne']
+    calc
+      (1+y) * kernel y = (1 + (ν/rate) * m y) * K y := by
+        rw [hk]
+        congr 1
+        exact congrArg (fun z : ℝ => 1+z) hy
+      _ = K y + (ν/rate) * W y := by
+        dsimp only [K, W]
+        field_simp [hmy.ne', hr.ne']
+  have iK : Integrable K μ := (ii.add (integrable_const 2)).add im
+  have iW : Integrable W μ := ((integrable_const 1).add (im.const_mul 2)).add im₂
+  have hIntK : (∫ y, K y ∂μ) = ν/(ν-1) + 3 := by
+    change (∫ y, ((m y)⁻¹ + 2) + m y ∂μ) = _
+    have h := integral_add (ii.add (integrable_const 2)) im
+    simp only [Pi.add_apply] at h
+    rw [h, integral_add ii (integrable_const 2), hm, hInv, integral_const, probReal_univ,
+      smul_eq_mul, one_mul]
+    ring
+  have hIntW : (∫ y, W y ∂μ) = 4 + 1/ν := by
+    change (∫ y, (1+2*m y)+(m y)^2 ∂μ) = _
+    have h := integral_add ((integrable_const 1).add (im.const_mul 2)) im₂
+    simp only [Pi.add_apply] at h
+    rw [h, integral_add (integrable_const 1) (im.const_mul 2), integral_const_mul, hm, hm₂,
+      integral_const, probReal_univ, smul_eq_mul, one_mul]
+    ring
+  refine ⟨iK.congr hK.symm, (integral_congr_ae hK).trans hIntK,
+    (iK.add (iW.const_mul _)).congr hW.symm, ?_⟩
+  rw [integral_congr_ae hW, integral_add iK (iW.const_mul _), integral_const_mul, hIntK, hIntW]
 
 end DufetelleMath.MathematicalFinance

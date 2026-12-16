@@ -7767,6 +7767,29 @@
         "dfm.finance.cir-tilted-horizontal-coercivity"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-factor-cutoff-energy",
+      "title": "Smooth interior approximation in the CIR factor energy",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.tendsto_cirCompactCutoff_tensor_derivative_energy",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRGammaEnergyCutoffs",
+      "keywords": [
+        "CIR factor",
+        "gamma energy",
+        "boundary cutoff",
+        "interior approximation"
+      ],
+      "status": "certified",
+      "hypotheses": "The gamma shape exceeds one and its rate is positive. The cutoff uses a positive lower length scale and its reciprocal upper scale.",
+      "conclusion": "The vertical derivative energy of a lifted price test tends to zero as the factor cutoffs are removed, for both the original and the heavier gamma weight.",
+      "proof": "The lower strip uses the gamma cutoff estimate at order epsilon to the power of the shape minus one. The upper strip is controlled by the reciprocal derivative bound and finite gamma moments. The tensor integral factors into a price integral times the factor energy.",
+      "limits": "The estimate gives the constant-in-factor test directions for the physical domain. General test density and coefficient-dependent energy estimates require additional arguments.",
+      "related": [
+        "dfm.finance.cir-diffusion-flux-zero-trace"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

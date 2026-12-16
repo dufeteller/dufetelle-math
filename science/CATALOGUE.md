@@ -4832,6 +4832,23 @@ after `import DufetelleMath.MathematicalFinance.MarketWitnessReuse`. [Lean sourc
 
 [Compiled application](../Examples/OneFixingCertificates.lean)
 
+### Smooth interior approximation in the CIR factor energy
+
+`dfm.finance.cir-factor-cutoff-energy` · Level B · Certified
+
+**Hypotheses.** The gamma shape exceeds one and its rate is positive. The cutoff uses a positive lower length scale and its reciprocal upper scale.
+
+**Conclusion.** The vertical derivative energy of a lifted price test tends to zero as the factor cutoffs are removed, for both the original and the heavier gamma weight.
+
+**Formal proof.** The lower strip uses the gamma cutoff estimate at order epsilon to the power of the shape minus one. The upper strip is controlled by the reciprocal derivative bound and finite gamma moments. The tensor integral factors into a price integral times the factor energy.
+
+**Scope.** The estimate gives the constant-in-factor test directions for the physical domain. General test density and coefficient-dependent energy estimates require additional arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tendsto_cirCompactCutoff_tensor_derivative_energy`
+after `import DufetelleMath.MathematicalFinance.CIRGammaEnergyCutoffs`. [Lean source](../DufetelleMath/MathematicalFinance/CIRGammaEnergyCutoffs.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Stochastic-exponential moments from factorial occupation
 
 `dfm.finance.occupation-stochastic-exponential-moments` · Level B · Certified
