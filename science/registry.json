@@ -8701,6 +8701,30 @@
         "dfm.finance.cir-physical-spatial-price-commutator"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-centered-zero-trace-price-derivative",
+      "title": "Weak price derivative in the centered CIR zero-trace time graph",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirCenteredZeroTraceTimeGraph_priceDerivative",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRTimeGraphPriceDerivative",
+      "keywords": [
+        "CIR evolution",
+        "centered energy",
+        "price differentiation",
+        "zero trace"
+      ],
+      "status": "certified",
+      "hypotheses": "The stationary CIR shape exceeds one and the centered time graph differences have a uniform first-order norm bound at the specified weight.",
+      "conclusion": "The weak price derivative is an element of the centered zero-trace time graph of at most the same norm bound and satisfies all compact interior distributional price tests.",
+      "proof": "Use the centered graph translation and mass transposition, take a weak subsequence of the differences in both Bochner coordinates, and identify the scalar tests by the transposed compact-test difference limit.",
+      "limits": "Uniform bounds on the entire graph difference are supplied by the caller.",
+      "related": [
+        "dfm.analysis.zero-trace-spatial-derivative",
+        "dfm.finance.cir-weighted-price-shift-adjoint"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

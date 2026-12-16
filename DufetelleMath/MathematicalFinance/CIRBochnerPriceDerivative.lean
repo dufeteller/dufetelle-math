@@ -31,7 +31,8 @@ noncomputable def cirPriceWeakDerivativeTest {ν rate : ℝ} (hν : 0 < ν) (hr 
     (fun z => (-fderiv ℝ v.val z (1,0))/cirEnergyDensity ν rate j heavy z))).comp
     (cirClosedEnergyGraph_component ν rate (cirEnergyMeasure ν rate j heavy) 0)
 
-private theorem cirPriceTest_integral {ν rate : ℝ} (μ : Measure (ℝ × ℝ))
+/-- The scalar test pairing is the physical weighted integral against the state. -/
+theorem cirPriceTest_integral {ν rate : ℝ} (μ : Measure (ℝ × ℝ))
     [IsLocallyFiniteMeasure μ] {f : ℝ × ℝ → ℝ} (hf : MemLp f 2 μ)
     (u : cirClosedEnergyGraph ν rate μ) :
     (innerSL ℝ (hf.toLp f)).comp (cirClosedEnergyGraph_component ν rate μ 0) u =

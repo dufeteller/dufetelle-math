@@ -5512,6 +5512,23 @@ after `import DufetelleMath.MathematicalFinance.CIRBochnerPriceDerivative`. [Lea
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Weak price derivative in the centered CIR zero-trace time graph
+
+`dfm.finance.cir-centered-zero-trace-price-derivative` · Level B · Certified
+
+**Hypotheses.** The stationary CIR shape exceeds one and the centered time graph differences have a uniform first-order norm bound at the specified weight.
+
+**Conclusion.** The weak price derivative is an element of the centered zero-trace time graph of at most the same norm bound and satisfies all compact interior distributional price tests.
+
+**Formal proof.** Use the centered graph translation and mass transposition, take a weak subsequence of the differences in both Bochner coordinates, and identify the scalar tests by the transposed compact-test difference limit.
+
+**Scope.** Uniform bounds on the entire graph difference are supplied by the caller.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCenteredZeroTraceTimeGraph_priceDerivative`
+after `import DufetelleMath.MathematicalFinance.CIRTimeGraphPriceDerivative`. [Lean source](../DufetelleMath/MathematicalFinance/CIRTimeGraphPriceDerivative.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Weak-test transfer from the heavy CIR weight to the light weight
 
 `dfm.finance.cir-heavy-to-light-weak-test` · Level B · Certified
