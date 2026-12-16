@@ -3,6 +3,29 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.exp-ou-terminal-jacobian-inverse-moments",
+      "title": "Finite moments of the reciprocal terminal Jacobian for exp-OU clock cells",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.expOU_terminal_jacobian_inv_memLp",
+      "import_module": "DufetelleMath.MathematicalFinance.VarianceClockJacobianMoments",
+      "keywords": [
+        "exp-OU factor",
+        "inverse Jacobian",
+        "variance-clock moments"
+      ],
+      "hypotheses": "The exp-OU slices have centered Gaussian log laws with uniformly bounded variance. The measurable correlation weight is bounded and bounded away from zero. The terminal Jacobian satisfies the polynomial lower bound on a positive-length cell.",
+      "conclusion": "The reciprocal terminal Jacobian belongs to every finite positive moment space.",
+      "proof": "Use exact Gaussian exponential moments for weighted positive and negative clock-rate moments, pass to the cell mass by Jensen, Hölder and Fubini, then apply the reciprocal polynomial estimate.",
+      "limits": "The lower bound on the actual terminal flow is supplied by its separate reserved-coordinate theorem.",
+      "related": [
+        "dfm.finance.variance-clock-reserved-gaussian-terminal-flow",
+        "dfm.finance.variance-clock-cell-gaussian-reserves"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.gaussian-fixing-grid-borel-price-taylor",
       "title": "Taylor remainder for bounded Borel prices on a nonlinear Gaussian fixing grid",
       "domain": "mathematical-finance",

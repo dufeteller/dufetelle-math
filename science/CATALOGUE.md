@@ -2715,6 +2715,23 @@ after `import DufetelleMath.MathematicalFinance.AffineFibreMomentJets`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.TwoTimeCellMoments.compress_partition_laws`
 after `import DufetelleMath.MathematicalFinance.TwoTimeCellLaws`. [Lean source](../DufetelleMath/MathematicalFinance/TwoTimeCellLaws.lean)
 
+### Finite moments of the reciprocal terminal Jacobian for exp-OU clock cells
+
+`dfm.finance.exp-ou-terminal-jacobian-inverse-moments` · Level A · Certified
+
+**Hypotheses.** The exp-OU slices have centered Gaussian log laws with uniformly bounded variance. The measurable correlation weight is bounded and bounded away from zero. The terminal Jacobian satisfies the polynomial lower bound on a positive-length cell.
+
+**Conclusion.** The reciprocal terminal Jacobian belongs to every finite positive moment space.
+
+**Formal proof.** Use exact Gaussian exponential moments for weighted positive and negative clock-rate moments, pass to the cell mass by Jensen, Hölder and Fubini, then apply the reciprocal polynomial estimate.
+
+**Scope.** The lower bound on the actual terminal flow is supplied by its separate reserved-coordinate theorem.
+
+Lean declaration `DufetelleMath.MathematicalFinance.expOU_terminal_jacobian_inv_memLp`
+after `import DufetelleMath.MathematicalFinance.VarianceClockJacobianMoments`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockJacobianMoments.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### First density score at a fixed terminal Gaussian image
 
 `dfm.finance.nonlinear-gaussian-terminal-first-score` · Level A · Certified
