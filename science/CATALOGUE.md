@@ -4341,6 +4341,23 @@ after `import DufetelleMath.MathematicalFinance.NoncompactUniformLocalWindow`. [
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform inverse moments from affine Laplace comparison
+
+`dfm.finance.negative-power-boundary-inverse-moments` · Level A · Certified
+
+**Hypotheses.** The factor is positive almost surely and obeys the stated affine Laplace upper bound. The starting-point exponential coefficient has a uniform positive lower bound, and the requested moment order is positive and below the shape parameter.
+
+**Conclusion.** All factor variables in the family have a uniformly bounded inverse moment of the requested order.
+
+**Formal proof.** Separate the Laplace parameter at one, dominate the affine tail by a uniform inverse power, and integrate it against the Mellin weight using Tonelli and the Gamma integral.
+
+**Scope.** The affine comparison is an input. The nonlinear market inverse and strong convergence of adjoints in the singular pivot require further steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.negativePower_inverse_moments_of_affine_laplace`
+after `import DufetelleMath.MathematicalFinance.NegativePowerBoundaryMoments`. [Lean source](../DufetelleMath/MathematicalFinance/NegativePowerBoundaryMoments.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform small-cell inverse moments of normalized CIR occupation
 
 `dfm.finance.short-time-integrated-cir-inverse-budget` · Level A · Certified

@@ -3,6 +3,27 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.negative-power-boundary-inverse-moments",
+      "title": "Uniform inverse moments from affine Laplace comparison",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.negativePower_inverse_moments_of_affine_laplace",
+      "import_module": "DufetelleMath.MathematicalFinance.NegativePowerBoundaryMoments",
+      "keywords": [
+        "inverse moments",
+        "affine Laplace comparison",
+        "Mellin transform",
+        "factor boundary"
+      ],
+      "hypotheses": "The factor is positive almost surely and obeys the stated affine Laplace upper bound. The starting-point exponential coefficient has a uniform positive lower bound, and the requested moment order is positive and below the shape parameter.",
+      "conclusion": "All factor variables in the family have a uniformly bounded inverse moment of the requested order.",
+      "proof": "Separate the Laplace parameter at one, dominate the affine tail by a uniform inverse power, and integrate it against the Mellin weight using Tonelli and the Gamma integral.",
+      "limits": "The affine comparison is an input. The nonlinear market inverse and strong convergence of adjoints in the singular pivot require further steps.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.two-fixing-early-correlated-ito",
       "title": "Early-correlated Itô construction for the two-fixing covariance test",
       "domain": "mathematical-finance",
