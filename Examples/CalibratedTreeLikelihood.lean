@@ -1,6 +1,7 @@
 import DufetelleMath.MathematicalFinance.CheckedCalibratedTreePrice
+import DufetelleMath.MathematicalFinance.CalibratedTreeDefect
 
-/-! Exact positive and negative tests of the rational tangent-price gate. -/
+/-! Exact tests for the tangent-price gate and the a posteriori defect budget. -/
 
 open DufetelleMath.MathematicalFinance
 
@@ -10,3 +11,6 @@ open DufetelleMath.MathematicalFinance
 #guard checkedCalibratedTreeBounds (0 : ℚ) [1, 0] == none
 #guard checkedCalibratedTreeBounds (0 : ℚ) [-1] == none
 #guard checkedCalibratedTreeBounds (-1 : ℚ) [] == none
+
+#guard calibratedTreeDefectBudget (2/31 : ℚ) 0 (fun _ => 1/4) (fun _ => 0) 4 == 0
+#guard calibratedTreeDefectBudget (2/31 : ℚ) 0 (fun _ => 1/4) (fun n => if n == 0 then 1/100 else 1/200) 2 == 95/6200

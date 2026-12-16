@@ -2126,6 +2126,23 @@ after `import DufetelleMath.MathematicalFinance.FibreMomentObstruction`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### A posteriori price certificate for a marked calibrated tree
+
+`dfm.finance.calibrated-tree-posterior-price` · Level A · Certified
+
+**Hypotheses.** At each step the marked row errors satisfy the recurrence from the stochastic trial kernel, positive fibre masses, and the measured residual. The terminal award bounds sum to at most one.
+
+**Conclusion.** The terminal price error is at most the bound obtained by propagating the residuals with the exact finite recurrence.
+
+**Formal proof.** The trial kernel contracts signed row errors. Fibrewise cancellation bounds the effect of changing the variance multiplier. Propagation by induction and the terminal payoff bounds give the price estimate.
+
+**Scope.** The certificate uses the measured residuals of an admissible trajectory. A floating-point implementation needs certified bounds for those residuals.
+
+Lean declaration `DufetelleMath.MathematicalFinance.abs_calibratedTree_price_le_defect_budget`
+after `import DufetelleMath.MathematicalFinance.CalibratedTreeDefect`. [Lean source](../DufetelleMath/MathematicalFinance/CalibratedTreeDefect.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Adapted Lamperti realization of the variance clock
 
 `dfm.finance.variance-clock-transformed-spot` · Level A · Certified

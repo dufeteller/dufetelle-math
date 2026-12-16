@@ -344,5 +344,6 @@ import DufetelleMath.MathematicalFinance.GaussianTerminalSmoothScores
 import DufetelleMath.MathematicalFinance.SmoothGaussianFixingPrice
 import DufetelleMath.MathematicalFinance.CalibratedTreeLikelihood
 import DufetelleMath.MathematicalFinance.CheckedCalibratedTreePrice
+import DufetelleMath.MathematicalFinance.CalibratedTreeDefect
 
 /-! Calibration, local stochastic volatility and strong realization. -/

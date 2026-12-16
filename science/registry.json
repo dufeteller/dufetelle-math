@@ -3,6 +3,27 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.calibrated-tree-posterior-price",
+      "title": "A posteriori price certificate for a marked calibrated tree",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.abs_calibratedTree_price_le_defect_budget",
+      "import_module": "DufetelleMath.MathematicalFinance.CalibratedTreeDefect",
+      "keywords": [
+        "calibrated tree",
+        "trial trajectory",
+        "residual",
+        "marked payoff"
+      ],
+      "hypotheses": "At each step the marked row errors satisfy the recurrence from the stochastic trial kernel, positive fibre masses, and the measured residual. The terminal award bounds sum to at most one.",
+      "conclusion": "The terminal price error is at most the bound obtained by propagating the residuals with the exact finite recurrence.",
+      "proof": "The trial kernel contracts signed row errors. Fibrewise cancellation bounds the effect of changing the variance multiplier. Propagation by induction and the terminal payoff bounds give the price estimate.",
+      "limits": "The certificate uses the measured residuals of an admissible trajectory. A floating-point implementation needs certified bounds for those residuals.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.smooth-gaussian-second-density-score",
       "title": "Exact second density score of a smooth Gaussian terminal transport",
       "domain": "mathematical-finance",

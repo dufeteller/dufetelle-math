@@ -878,6 +878,18 @@ de référence vaut environ `0,3837596262976637` et le prix mis à jour
 `1,2727341653 × 10⁻⁷` et la borne vaut `1,1338995727 × 10⁻⁵`.
 La comparaison des fractions est exacte.
 
+Le [certificat a posteriori](../DufetelleMath/MathematicalFinance/CalibratedTreeDefect.lean)
+propage les défauts mesurés en réinjectant les lignes d’essai dans le
+noyau recalibré, marquages compris. La contraction du noyau d’essai et
+l’annulation dans chaque fibre donnent le facteur `1 + 2 aₙ,max d`.
+Lorsque les bornes supérieures des deux paiements pondérés somment à un,
+le budget final borne aussi l’erreur du prix. Avec `--posterior`, le rejeu
+indépendant redistribue `1/10000` de la masse totale vers l’état central
+à chaque pas. L’erreur de prix est voisine de `1,5352402457 × 10⁻⁴`
+et la borne de `6,5492258025 × 10⁻⁴` du nominal. Les comparaisons sont
+rationnelles. Les arrondis sortants du prototype demandent une
+certification supplémentaire.
+
 La régénération des tableaux de §20.2 requiert `recalibration.py` et le
 journal JSON original de `Sources_et_calculs_V13.zip`, avec les
 24 chocs à six composantes, gradients, prix, rayons et mesures de coût

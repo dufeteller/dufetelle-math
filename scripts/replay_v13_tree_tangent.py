@@ -4,6 +4,7 @@ The rational shock below is selected for this replay. All propagation and
 comparisons use Fraction. Only the displayed prices are rounded.
 """
 
+import argparse
 from collections import defaultdict
 from decimal import Decimal, localcontext
 from fractions import Fraction as Q
@@ -71,13 +72,52 @@ def propagate(lines, n, run):
         raise ArithmeticError("The tangent full line changed probability mass")
     return result
 
+def terminal_price(lines, column):
+    weights = (lambda i: Q(i>=1, 2), lambda i: max(Q(0), min(Q(1), Q(i+2,4)))/2)
+    return sum(weights[l-1](i)*v[column] for l in (1,2) for (i,j),v in lines[l].items())
+
 def price(run):
     lines = [{(0,0): (Q(1), Q(0))} for _ in range(3)]
     for n in range(N):
         lines = propagate(lines, n, run)
-    weights = (lambda i: Q(i>=1, 2), lambda i: max(Q(0), min(Q(1), Q(i+2,4)))/2)
-    return tuple(sum(weights[l-1](i)*v[col] for l in (1,2) for (i,j),v in lines[l].items())
-                 for col in (0,1))
+    return tuple(terminal_price(lines, column) for column in (0,1))
+
+def row_distance(first, second):
+    zero = (Q(0), Q(0))
+    return max(sum(abs(left.get(key, zero)[0]-right.get(key, zero)[0])
+                   for key in left.keys() | right.keys())
+               for left, right in zip(first, second, strict=True))
+
+def posterior_replay():
+    exact = [{(0, 0): (Q(1), Q(0))} for _ in range(3)]
+    trial = exact
+    perturbation = Q(1, 10000)
+    bound = Q(0)
+    stages = []
+    for n in range(N):
+        current_error = row_distance(exact, trial)
+        exact = propagate(exact, n, 'updated')
+        step = propagate(trial, n, 'updated')
+        # Scale every row and return the removed total mass to the middle fibre.
+        # This keeps all active fibres positive and preserves mark domination.
+        trial = [{key: ((1-perturbation)*mass, Q(0)) for key, (mass, _) in row.items()}
+                 for row in step]
+        trial[0][0, 0] = (trial[0][0, 0][0]+perturbation, Q(0))
+        residual = row_distance(step, trial)
+        amax = max((1+relative_shock(n, i))/4 for i in range(-n, n+1))
+        amplification = 1+2*amax*Q(2, 31)
+        bound = amplification*bound+residual
+        actual_error = row_distance(exact, trial)
+        if actual_error > amplification*current_error+residual or actual_error > bound:
+            raise ArithmeticError("A marked step exceeded the posterior defect bound")
+        stages.append({'residual': display(residual), 'row_error': display(actual_error),
+                       'bound': display(bound)})
+    price_error = abs(terminal_price(exact, 0)-terminal_price(trial, 0))
+    if not 0 < price_error <= actual_error <= bound:
+        raise ArithmeticError("The posterior check needs a nonzero error within its bound")
+    return {'steps': N, 'trial_mass_perturbation': str(perturbation),
+            'absolute_trial_price_error': display(price_error),
+            'certified_bound': display(bound), 'exact_bound': str(bound), 'budgets': stages}
 
 def budget():
     D, R, d = Q(0), Q(0), Q(2,31)
@@ -97,6 +137,12 @@ def display(value):
         return str(Decimal(value.numerator)/Decimal(value.denominator))
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--posterior', action='store_true',
+                        help='verify the a posteriori residual bound for perturbed trial rows')
+    if parser.parse_args().posterior:
+        print(json.dumps(posterior_replay(), indent=2))
+        return
     reference, tangent = price("reference")
     updated, _ = price("updated")
     remainder_budget, stages = budget()
