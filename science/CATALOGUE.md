@@ -4730,6 +4730,23 @@ after `import DufetelleMath.MathematicalFinance.MarketWitnessReuse`. [Lean sourc
 
 [Compiled application](../Examples/OneFixingCertificates.lean)
 
+### The Gaussian trace of a deterministic early market
+
+`dfm.finance.gaussian-point-start-trace` · Level B · Certified
+
+**Hypotheses.** The deterministic price and factor loadings are bounded and measurable. The correlation is bounded by one, and the unit-clock driver is continuous and Gaussian with the prescribed martingale identities.
+
+**Conclusion.** The effective correlated price–factor trace on the product driver is jointly Gaussian. Its covariance blocks are the integrals of the squared loadings and their product times the correlation.
+
+**Formal proof.** Use deterministic Gaussian Ito integrals for all three loadings, share the correlated driver, and place the remaining factor noise on an independent copy. Apply the Ito covariance identity and sum the factor variances.
+
+**Scope.** The result describes the early deterministic segment. Propagation after the early trace uses the later model's graph and coefficients.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_pointStartItoGaussianTrace`
+after `import DufetelleMath.MathematicalFinance.PointStartGaussianTrace`. [Lean source](../DufetelleMath/MathematicalFinance/PointStartGaussianTrace.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ## Open questions
 
 ### Unrestricted nonlinear uniqueness on the whole state space

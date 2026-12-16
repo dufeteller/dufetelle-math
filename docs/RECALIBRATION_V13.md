@@ -1930,6 +1930,29 @@ opérateurs gelés sur la branche non compacte, leur appariement à la loi
 de la diffusion et la source directe dans les coordonnées conjuguées.
 [Majoration de Cauchy](../Foundations/Analysis/ComplexPriceCauchy.lean) · [Superposition des prix marqués](../Foundations/Analysis/FourierMarkedPayoff.lean) · [Certificat par résidu](../Foundations/Analysis/TerminalTraceTransposition.lean)
 
+Pour le corollaire 17.2, les trois chargements déterministes sont
+intégrés sur le driver du prix et une copie indépendante. La véritable
+loi jointe est gaussienne et ses blocs sont les intégrales de
+`u²`, `η²` et `uηρ`. Sous corrélation intérieure, le complément de
+Schur du facteur est minoré par `(1−ρ_*²)∫η²`. La loi conditionnelle
+et la densité jointe sont identifiées avec la moyenne conditionnelle
+affine. Le prolongement de cette moyenne est lisse et borné à tout ordre
+tout en coïncidant sur un voisinage du compact de prix.
+
+La carte des paramètres analytiques utilise la racine dans L∞ sur
+les courbes de variance déterministes minorées. L’incrément de covariance
+dans la direction `h` est l’intégrale de `ηρ h/(2√a)` sur tout le
+préfixe. Une forme quadratique complexe coercive donne une enveloppe
+gaussienne pour la trace dans L² à poids polynomial, et la formule de
+Cauchy fournit une extension holomorphe le long du disque. Les
+dérivations spatiales produisent des amplitudes polynomiales avec
+au plus un degré supplémentaire par dérivée d’un exposant quadratique.
+La branche implicite abstraite avec trace fournie conserve le
+différentiel de ce préfixe dans la source de l’adjoint du payoff. Restent
+le raccord au graphe de Sobolev non compact et la construction de son
+inverse physique après la trace.
+[Trace gaussienne effective](../DufetelleMath/MathematicalFinance/PointStartGaussianTrace.lean) · [Holomorphie pondérée](../Foundations/Analysis/GaussianTraceHolomorphy.lean) · [Branche à trace fournie](../Foundations/Analysis/AnalyticSuppliedTrace.lean)
+
 Pour le corollaire 17.3, les traces conjuguées admettent les marques
 boréliennes bornées et leur norme d’opérateur est au plus le majorant
 uniforme de la marque. La masse est l’appariement L² avec le poids

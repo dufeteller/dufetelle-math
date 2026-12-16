@@ -7549,6 +7549,30 @@
         "dfm.analysis.analytic-fourier-marked-prices"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.gaussian-point-start-trace",
+      "title": "The Gaussian trace of a deterministic early market",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_pointStartItoGaussianTrace",
+      "import_module": "DufetelleMath.MathematicalFinance.PointStartGaussianTrace",
+      "keywords": [
+        "Gaussian trace",
+        "point start",
+        "deterministic Ito integrals",
+        "covariance"
+      ],
+      "status": "certified",
+      "hypotheses": "The deterministic price and factor loadings are bounded and measurable. The correlation is bounded by one, and the unit-clock driver is continuous and Gaussian with the prescribed martingale identities.",
+      "conclusion": "The effective correlated price–factor trace on the product driver is jointly Gaussian. Its covariance blocks are the integrals of the squared loadings and their product times the correlation.",
+      "proof": "Use deterministic Gaussian Ito integrals for all three loadings, share the correlated driver, and place the remaining factor noise on an independent copy. Apply the Ito covariance identity and sum the factor variances.",
+      "limits": "The result describes the early deterministic segment. Propagation after the early trace uses the later model's graph and coefficients.",
+      "related": [
+        "dfm.finance.marked-path-price-analyticity",
+        "dfm.finance.weighted-borel-marked-price"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

@@ -51,6 +51,8 @@ import Foundations.Analysis.AnalyticMarkedPropagation
 import Foundations.Analysis.ComplexPriceCauchy
 import Foundations.Analysis.FourierMarkedPayoff
 import Foundations.Analysis.WeightedBorelMarks
+import Foundations.Analysis.GaussianTraceHolomorphy
+import Foundations.Analysis.AnalyticSuppliedTrace
 import Foundations.Analysis.FourierDifferenceQuotient
 import Foundations.Analysis.BochnerPrimitive
 import Foundations.Analysis.PeriodicFibreKernel
