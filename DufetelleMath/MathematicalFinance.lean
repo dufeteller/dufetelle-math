@@ -340,5 +340,7 @@ import DufetelleMath.MathematicalFinance.LampertiDirectionalBudgets
 import DufetelleMath.MathematicalFinance.GaussianTransportDirectionalScores
 import DufetelleMath.MathematicalFinance.GaussianTerminalSmoothInverse
 import DufetelleMath.MathematicalFinance.SmoothGaussianFixingPrice
+import DufetelleMath.MathematicalFinance.CalibratedTreeLikelihood
+import DufetelleMath.MathematicalFinance.CheckedCalibratedTreePrice
 
 /-! Calibration, local stochastic volatility and strong realization. -/

@@ -3,6 +3,27 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.checked-calibrated-tree-tangent-price",
+      "title": "Exact rational certificate for the calibrated tree tangent-price error",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.checked_calibratedTree_tangent_price",
+      "import_module": "DufetelleMath.MathematicalFinance.CheckedCalibratedTreePrice",
+      "keywords": [
+        "calibrated tree",
+        "path likelihood",
+        "tangent price",
+        "rational certificate"
+      ],
+      "hypotheses": "Finite reference fibre weights are nonnegative and normalized, the variance multiplier has unit conditional mean and the stated contrast, and the market shocks and transition multipliers satisfy their budgets. The rational recurrence completes.",
+      "conclusion": "The tangent price is the derivative of the exact reweighted price at the reference, and its error is at most the computed terminal remainder budget times the absolute reference payoff.",
+      "proof": "Differentiate the conditional movement ratio. Bound the exact path likelihood and its remainder after each step, then show that a successful rational check supplies precisely the required prefix bounds.",
+      "limits": "Reference fibre weights are inputs. The runtime comparison of the published scenarios depends on their original experiment data.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.smooth-gaussian-fixing-price-taylor",
       "title": "Bounded Borel price Taylor estimate from physical Gaussian fixing scores",
       "domain": "mathematical-finance",

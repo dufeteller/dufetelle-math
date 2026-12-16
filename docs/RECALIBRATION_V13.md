@@ -848,6 +848,38 @@ axiomes standards. La comparaison aux données originales requiert
 [Contre-exemple](../Examples/ArchivedSPXSignalDiameters/DiminishingReturns.lean) ·
 [script de rejeu](../scripts/import_v13_spx_signal_diameters.py).
 
+## Prix tangent certifié de la chaîne du §20.1
+
+[Proposition 20.1](../DufetelleMath/MathematicalFinance/CalibratedTreeLikelihood.lean)
+formalise la variation du rapport de vraisemblance sur une fibre finie.
+La moyenne normalisée de référence et la borne `|1 − m| ≤ d` donnent les
+deux estimations sur la probabilité de déplacement. La récurrence du
+tangent est la dérivée de la récurrence exacte. Les bornes `Dₙ` et `Rₙ`
+se propagent sur les chemins et l’erreur du prix est bornée par
+`Rₙ E₀|Φ|`. Pour le profil imprimé, le contraste `d = 2/31` et la
+borne du multiplicateur de transition sont certifiés.
+
+[Le vérificateur rationnel](../DufetelleMath/MathematicalFinance/CheckedCalibratedTreePrice.lean)
+contrôle les dénominateurs stricts à chaque étape et produit la borne
+utilisée par le théorème de prix. Les poids conditionnels normalisés de
+référence et les budgets des chocs sont des entrées. Les [tests Lean](../Examples/CalibratedTreeLikelihood.lean)
+couvrent les chocs nuls, une récurrence positive, l’égalité au seuil au
+dernier pas, le refus si le pas suivant exige un dénominateur nul et les
+budgets négatifs.
+
+Le [rejeu rationnel à quatre pas](../scripts/replay_v13_tree_tangent.py)
+emploie le modèle, le portefeuille et les dates entières imprimés avec
+un choc choisi pour cette vérification. En unités de nominal, le prix
+de référence vaut environ `0,3837596262976637` et le prix mis à jour
+`0,3838654744810423`. L’erreur du prix tangent vaut environ
+`1,2727341653 × 10⁻⁷` et la borne vaut `1,1338995727 × 10⁻⁵`.
+La comparaison des fractions est exacte.
+
+La régénération des tableaux de §20.2 requiert `recalibration.py` et le
+journal JSON original de `Sources_et_calculs_V13.zip`, avec les
+24 chocs à six composantes, gradients, prix, rayons et mesures de coût
+pour chacune des tailles 8, 12 et 24.
+
 ## Vérification du calcul relatif en fibre
 
 Le reste du flux diagonal est estimé par développement algébrique du

@@ -2683,6 +2683,23 @@ after `import DufetelleMath.MathematicalFinance.ObservedShockCertificate`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Exact rational certificate for the calibrated tree tangent-price error
+
+`dfm.finance.checked-calibrated-tree-tangent-price` · Level A · Certified
+
+**Hypotheses.** Finite reference fibre weights are nonnegative and normalized, the variance multiplier has unit conditional mean and the stated contrast, and the market shocks and transition multipliers satisfy their budgets. The rational recurrence completes.
+
+**Conclusion.** The tangent price is the derivative of the exact reweighted price at the reference, and its error is at most the computed terminal remainder budget times the absolute reference payoff.
+
+**Formal proof.** Differentiate the conditional movement ratio. Bound the exact path likelihood and its remainder after each step, then show that a successful rational check supplies precisely the required prefix bounds.
+
+**Scope.** Reference fibre weights are inputs. The runtime comparison of the published scenarios depends on their original experiment data.
+
+Lean declaration `DufetelleMath.MathematicalFinance.checked_calibratedTree_tangent_price`
+after `import DufetelleMath.MathematicalFinance.CheckedCalibratedTreePrice`. [Lean source](../DufetelleMath/MathematicalFinance/CheckedCalibratedTreePrice.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Exact variance-clock calibration for the physical log-spot
 
 `dfm.finance.variance-clock-calibrated-log-spot` · Level A · Certified
