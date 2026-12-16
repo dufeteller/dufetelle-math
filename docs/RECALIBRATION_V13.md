@@ -864,6 +864,44 @@ cas et l’encadrement après la réponse observée. Les bornes exactes de
 diamètre s’arrondissent à `346,64` points de base avant la demande et
 à `343,86` après observation du put de strike `4350`.
 
+## Rejeu indépendant du raffinement synthétique au §58.5
+
+Les [données de référence](../Examples/V13SyntheticScale/Reference.lean)
+donnent une vraie martingale avec 81 niveaux initiaux et 41 incréments
+indépendants uniformes. Lean vérifie les deux forwards à 4400, les
+milieux exacts des puts, la demi-largeur de 0,25 point d’indice et
+l’inclusion des grilles. La formule de convolution entière à 121
+niveaux réalise les mêmes espérances que la somme sur les 3 321 chemins.
+
+Les [programmes extérieurs](../Examples/V13SyntheticScale/Program.lean)
+comprennent les seuils contractuels et une seule famille d’agrégats
+marginaux pour les deux lois. Les nombres de colonnes et de rangées
+actives sont respectivement 674 et 147, 2 114 et 267, 7 394 et 507, puis
+27 554 et 987. Lean identifie l’inégalité identiquement nulle de la
+cellule initiale non bornée qui est omise par le solveur.
+
+Le [rejeu Python](../scripts/replay_v13_synthetic_scale.py) utilise
+SciPy et python-flint. Il résout chaque taille par simplexe dual et
+par point intérieur, puis vérifie le résidu dual et reconstruit les
+bases primales en rationnels. La comparaison des prix des chemins
+avec l’objectif vérifie les valeurs inclusives aux seuils. Les écarts
+exacts des huit rejeux tiennent dans les intervalles suivants, en
+points de base du nominal.
+
+| Strikes par date | Encadrement |
+| --- | --- |
+| 11 | [71,32773 ; 71,32806] |
+| 21 | [71,32773 ; 71,32806] |
+| 41 | [70,79259 ; 70,79288] |
+| 81 | [70,72163 ; 70,72192] |
+
+La largeur non arrondie est inférieure à 0,00032 point de base
+dans chacun des huit calculs. Les bornes extérieures s’appliquent
+aux vrais modèles à marginales communes via la
+[preuve de compatibilité](../Examples/V13SyntheticScale/Physical.lean).
+Le rejeu utilise SciPy 1.17.0 sur x86-64. Les bases d’origine et les
+mesures de performance faites sur ARM restent à comparer.
+
 ## Vérification du contre-exemple du 25 août 2023
 
 Pour le relevé SPX du 25 août 2023 à 15 h 45, Lean accepte les huit

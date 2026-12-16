@@ -72,6 +72,7 @@ import Examples.ArchivedRFQReplies.Row11
 import Examples.ArchivedSPXParity
 import Examples.V13CboeQuoteInputs
 import Examples.V13FallbackSearch
+import Examples.V13SyntheticScale.Physical
 import Examples.ArchivedSPXRibbons.Checks
 import Examples.ArchivedSPXRibbons.CanonicalFixingLaw
 import Examples.ArchivedSPXRibbons.Lipschitz
