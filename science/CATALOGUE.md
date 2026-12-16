@@ -5036,6 +5036,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCenteredFluxBounds`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Fixed-pivot inverse on the physical centered CIR graph
+
+`dfm.finance.cir-centered-fixed-pivot-inverse` · Level B · Certified
+
+**Hypotheses.** The gamma shape exceeds one and the rate is positive. The continuous centered family of forms is bounded and satisfies a uniform Gårding estimate.
+
+**Conclusion.** The centered zero-trace evolution operator has a bounded inverse on the square-integrable dual sources. The estimate controls the physical state and the weak dual time derivative.
+
+**Formal proof.** The positive pivot form is induced by the injective physical density coordinate. Apply Galerkin existence and uniqueness in the actual separable centered state space.
+
+**Scope.** The inverse assumes the uniform estimate for the supplied family and uses a fixed pivot.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCenteredEvolutionEquiv`
+after `import DufetelleMath.MathematicalFinance.CIRCenteredTimeInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCenteredTimeInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Physical CIR linearized spatial form on the closed energy graph
 
 `dfm.finance.cir-linearized-spatial-energy-form` · Level B · Certified

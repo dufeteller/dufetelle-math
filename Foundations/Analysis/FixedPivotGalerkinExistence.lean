@@ -12,9 +12,13 @@ set_option synthInstance.maxHeartbeats 180000
 
 namespace DufetelleMath.Analysis
 
-variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
+section Restriction
 
-private noncomputable def restrictGalerkinForm {E : Type*}
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+
+/-- Restrict both arguments of a bounded bilinear form along a continuous
+linear map. The restriction is itself continuous in the form norm. -/
+noncomputable def restrictBilinearForm {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] (i : E →L[ℝ] V) :
     (V →L[ℝ] V →L[ℝ] ℝ) →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ := by
   let U := E →L[ℝ] ℝ
@@ -35,6 +39,16 @@ private noncomputable def restrictGalerkinForm {E : Type*}
     (ContinuousLinearMap.flip (𝕜 := ℝ) (𝕜₂ := ℝ) (𝕜₃ := ℝ) (E := V →L[ℝ] U) (F := E →L[ℝ] V)
       (G := E →L[ℝ] U) B) i
   exact B'.comp (ContinuousLinearMap.compL ℝ V (V →L[ℝ] ℝ) U r)
+
+@[simp]
+theorem restrictBilinearForm_apply {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (i : E →L[ℝ] V) (A : V →L[ℝ] V →L[ℝ] ℝ) (u v : E) :
+    restrictBilinearForm i A u v = A (i u) (i v) := rfl
+
+end Restriction
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
+
 omit [CompleteSpace V] in
 /-- A finite-dimensional Galerkin solution stays uniformly bounded in
 the same time-space norm as the full trial space. -/
@@ -57,7 +71,7 @@ private theorem exists_finiteGalerkinState {T : ℝ} (hT : 0 ≤ T)
       inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance (RingHom.id ℝ) inferInstance
   let _ : NormedSpace ℝ (S →L[ℝ] ℝ) := inferInstance
   let r : (V →L[ℝ] ℝ) →L[ℝ] S →L[ℝ] ℝ := (ContinuousLinearMap.compL ℝ S V ℝ).flip i
-  let R := restrictGalerkinForm i
+  let R := restrictBilinearForm i
   let Aₛ : C(Icc (0 : ℝ) T, S →L[ℝ] S →L[ℝ] ℝ) :=
     ⟨fun t => R (A t), R.continuous.comp A.continuous⟩
   have hr (f : V →L[ℝ] ℝ) : ‖r f‖ ≤ ‖f‖ := by

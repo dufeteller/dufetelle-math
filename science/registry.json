@@ -8250,6 +8250,30 @@
         "dfm.finance.cir-centered-zero-trace-energy-bound"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-centered-fixed-pivot-inverse",
+      "title": "Fixed-pivot inverse on the physical centered CIR graph",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirCenteredEvolutionEquiv",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRCenteredTimeInverse",
+      "keywords": [
+        "CIR factor",
+        "Galerkin approximation",
+        "zero trace",
+        "Gårding inequality"
+      ],
+      "status": "certified",
+      "hypotheses": "The gamma shape exceeds one and the rate is positive. The continuous centered family of forms is bounded and satisfies a uniform Gårding estimate.",
+      "conclusion": "The centered zero-trace evolution operator has a bounded inverse on the square-integrable dual sources. The estimate controls the physical state and the weak dual time derivative.",
+      "proof": "The positive pivot form is induced by the injective physical density coordinate. Apply Galerkin existence and uniqueness in the actual separable centered state space.",
+      "limits": "The inverse assumes the uniform estimate for the supplied family and uses a fixed pivot.",
+      "related": [
+        "dfm.finance.cir-centered-zero-trace-energy-bound",
+        "dfm.analysis.fixed-pivot-galerkin-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
