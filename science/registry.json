@@ -8439,6 +8439,29 @@
       "limits": "The result uses a fixed Hilbert pivot and zero initial data.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-centered-graph-price-translation",
+      "title": "Uniform horizontal translations of the centered CIR energy graph",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirCenteredGraph_priceShift_norm_le",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPriceShiftMoments",
+      "keywords": [
+        "CIR factor",
+        "price translation",
+        "gamma marginal",
+        "weighted Sobolev graph"
+      ],
+      "status": "certified",
+      "hypotheses": "The stationary gamma shape exceeds one and the rate is positive. The input jet belongs to the closed energy graph with zero original gamma marginal.",
+      "conclusion": "Translation in price preserves the centered graph and costs at most exp(|h|/2) in its norm at each of the two factor weights.",
+      "proof": "Dominate the translated measure, transport all three jet coordinates by closure from smooth tests, and commute the translation with the original gamma fiber integral.",
+      "limits": "The result concerns spatial translations for the stationary factor weights.",
+      "related": [
+        "dfm.finance.cir-heavy-to-light-weak-test"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

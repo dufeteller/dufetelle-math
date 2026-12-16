@@ -5274,6 +5274,23 @@ after `import DufetelleMath.MathematicalFinance.PointStartGaussianTrace`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform horizontal translations of the centered CIR energy graph
+
+`dfm.finance.cir-centered-graph-price-translation` · Level B · Certified
+
+**Hypotheses.** The stationary gamma shape exceeds one and the rate is positive. The input jet belongs to the closed energy graph with zero original gamma marginal.
+
+**Conclusion.** Translation in price preserves the centered graph and costs at most exp(|h|/2) in its norm at each of the two factor weights.
+
+**Formal proof.** Dominate the translated measure, transport all three jet coordinates by closure from smooth tests, and commute the translation with the original gamma fiber integral.
+
+**Scope.** The result concerns spatial translations for the stationary factor weights.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCenteredGraph_priceShift_norm_le`
+after `import DufetelleMath.MathematicalFinance.CIRPriceShiftMoments`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPriceShiftMoments.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Vertical Hardy bounds in the closed CIR energy graph
 
 `dfm.finance.cir-closed-energy-hardy` · Level B · Certified
