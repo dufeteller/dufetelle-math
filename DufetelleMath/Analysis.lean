@@ -49,6 +49,7 @@ import Foundations.Analysis.LinearLeastSquaresResidual
 import Foundations.Analysis.AnalyticTerminalPayoff
 import Foundations.Analysis.AnalyticMarkedPropagation
 import Foundations.Analysis.ComplexPriceCauchy
+import Foundations.Analysis.NonlinearResidualPayoff
 import Foundations.Analysis.FourierMarkedPayoff
 import Foundations.Analysis.WeightedBorelMarks
 import Foundations.Analysis.GaussianTraceHolomorphy

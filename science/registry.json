@@ -7699,6 +7699,27 @@
       "limits": "Application to the full operator also needs the physical current bounds and the closed energy domain.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.nonlinear-residual-payoff-error",
+      "title": "Adjoint-corrected payoff error for a nonlinear residual",
+      "domain": "analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.exists_corrected_payoff_error",
+      "import_module": "Foundations.Analysis.NonlinearResidualPayoff",
+      "keywords": [
+        "nonlinear residual",
+        "adjoint defect",
+        "contraction mapping",
+        "Taylor remainder"
+      ],
+      "status": "certified",
+      "hypotheses": "A closed ball is invariant under the preconditioned residual iteration, its derivative norm is bounded by a number below one, and the residual has a uniform Hessian bound there.",
+      "conclusion": "There is a unique zero in the ball. The error of the adjoint-corrected payoff at a reconstructed point is bounded by the product of the adjoint defect and the state error budget plus one half of the Hessian budget times the squared state error budget and the adjoint norm.",
+      "proof": "Apply the contraction mapping theorem on the closed ball and pair the residual Taylor identity with the trial adjoint.",
+      "limits": "Applications supply the invariant ball, derivative budgets and appropriate state and source spaces.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

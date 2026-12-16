@@ -770,6 +770,23 @@ after `import Foundations.Analysis.FourierDifferenceQuotient`. [Lean source](../
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Adjoint-corrected payoff error for a nonlinear residual
+
+`dfm.analysis.nonlinear-residual-payoff-error` · Level B · Certified
+
+**Hypotheses.** A closed ball is invariant under the preconditioned residual iteration, its derivative norm is bounded by a number below one, and the residual has a uniform Hessian bound there.
+
+**Conclusion.** There is a unique zero in the ball. The error of the adjoint-corrected payoff at a reconstructed point is bounded by the product of the adjoint defect and the state error budget plus one half of the Hessian budget times the squared state error budget and the adjoint norm.
+
+**Formal proof.** Apply the contraction mapping theorem on the closed ball and pair the residual Taylor identity with the trial adjoint.
+
+**Scope.** Applications supply the invariant ball, derivative budgets and appropriate state and source spaces.
+
+Lean declaration `DufetelleMath.Analysis.exists_corrected_payoff_error`
+after `import Foundations.Analysis.NonlinearResidualPayoff`. [Lean source](../Foundations/Analysis/NonlinearResidualPayoff.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic binomial series in real or complex Banach algebras
 
 `dfm.analysis.banach-binomial-analytic-unit-ball` · Level B · Certified
