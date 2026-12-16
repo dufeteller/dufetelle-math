@@ -176,9 +176,9 @@ private noncomputable def cirHorizontalLpMul {μ : Measure (ℝ × ℝ)} (b : Lp
     Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ :=
   boundedRealLpMultiplier (Lp.aestronglyMeasurable b) (ae_norm_boundedLp b)
 
-/-- The normalized true horizontal linearized current used in the
-stationary fixed-correlation and the variable-price-reference estimates. -/
-noncomputable def cirLinearizedHorizontalFlux {ν rate : ℝ} (hν : 1 < ν) (hr : 0 < rate)
+/-- The local normalized horizontal current with the rank-one moment
+terms moved to the supplied source. -/
+noncomputable def cirLocalHorizontalFlux {ν rate : ℝ} (hν : 1 < ν) (hr : 0 < rate)
     (j : ℝ) (heavy : Bool) [IsLocallyFiniteMeasure (cirEnergyMeasure ν rate j heavy)]
     (a D c : Lp ℝ ⊤ (cirEnergyMeasure ν rate j heavy)) :
     let μ := cirEnergyMeasure ν rate j heavy
@@ -189,14 +189,76 @@ noncomputable def cirLinearizedHorizontalFlux {ν rate : ℝ} (hν : 1 < ν) (hr
   let A : Lp ℝ ⊤ μ := (1/2 : ℝ) • a
   let B : Lp ℝ ⊤ μ := ν • c
   let C : Lp ℝ ⊤ μ := (rate/ν) • D - rate • c
-  let P : Lp ℝ ⊤ μ := (ν/2) • c
-  let Q : Lp ℝ ⊤ μ := D-P
   let T := cirAffineHorizontalFlux hν hr j heavy
     (Lp.aestronglyMeasurable B) (Lp.aestronglyMeasurable C) (ae_norm_boundedLp B) (ae_norm_boundedLp C)
-  let R := cirRankOneHorizontalFlux hν hr j heavy (Lp.aestronglyMeasurable A)
+  (cirHorizontalLpMul A).comp U + (Real.sqrt (rate/ν))⁻¹ • (cirHorizontalLpMul c).comp V + T
+
+/-- The original gamma moment terms of the normalized horizontal
+linearization, to be treated as a known source at the heavy weight. -/
+noncomputable def cirLinearizedRankOneFlux {ν rate : ℝ} (hν : 1 < ν) (hr : 0 < rate)
+    (j : ℝ) (heavy : Bool) [IsLocallyFiniteMeasure (cirEnergyMeasure ν rate j heavy)]
+    (a D c : Lp ℝ ⊤ (cirEnergyMeasure ν rate j heavy)) :
+    let μ := cirEnergyMeasure ν rate j heavy
+    cirClosedEnergyGraph ν rate μ →L[ℝ] Lp ℝ 2 μ :=
+  let μ := cirEnergyMeasure ν rate j heavy
+  let A : Lp ℝ ⊤ μ := (1/2 : ℝ) • a
+  let P : Lp ℝ ⊤ μ := (ν/2) • c
+  let Q : Lp ℝ ⊤ μ := D-P
+  cirRankOneHorizontalFlux hν hr j heavy (Lp.aestronglyMeasurable A)
     (Lp.aestronglyMeasurable P) (Lp.aestronglyMeasurable Q)
     (ae_norm_boundedLp A) (ae_norm_boundedLp P) (ae_norm_boundedLp Q)
-  (cirHorizontalLpMul A).comp U + (Real.sqrt (rate/ν))⁻¹ • (cirHorizontalLpMul c).comp V + T-R
+
+/-- The true normalized horizontal current subtracts the rank-one
+corrections from the local current. -/
+noncomputable def cirLinearizedHorizontalFlux {ν rate : ℝ} (hν : 1 < ν) (hr : 0 < rate)
+    (j : ℝ) (heavy : Bool) [IsLocallyFiniteMeasure (cirEnergyMeasure ν rate j heavy)]
+    (a D c : Lp ℝ ⊤ (cirEnergyMeasure ν rate j heavy)) :
+    let μ := cirEnergyMeasure ν rate j heavy
+    cirClosedEnergyGraph ν rate μ →L[ℝ] Lp ℝ 2 μ :=
+  cirLocalHorizontalFlux hν hr j heavy a D c - cirLinearizedRankOneFlux hν hr j heavy a D c
+
+/-- The local normalized current keeps the price gradient, covariance,
+and affine drift but uses only the jet of the supplied state. -/
+theorem cirLocalHorizontalFlux_ae {ν rate : ℝ} (hν : 1 < ν) (hr : 0 < rate)
+    (j : ℝ) (heavy : Bool) [IsLocallyFiniteMeasure (cirEnergyMeasure ν rate j heavy)]
+    (a D c : Lp ℝ ⊤ (cirEnergyMeasure ν rate j heavy))
+    (u : cirClosedEnergyGraph ν rate (cirEnergyMeasure ν rate j heavy)) :
+    let μ := cirEnergyMeasure ν rate j heavy
+    let m (y : ℝ) := rate*y/ν
+    let U := cirClosedEnergyGraph_component ν rate μ 1 u
+    let V := cirClosedEnergyGraph_component ν rate μ 2 u
+    let S := cirClosedEnergyGraph_component ν rate μ 0 u
+    cirLocalHorizontalFlux hν hr j heavy a D c u =ᵐ[μ] fun z =>
+      a z/2*U z + c z/Real.sqrt (rate/ν)*V z +
+        (D z*m z.2+c z*(ν-rate*z.2))*S z/Real.sqrt (m z.2) := by
+  intro μ m U V S
+  let A : Lp ℝ ⊤ μ := (1/2 : ℝ) • a
+  let B : Lp ℝ ⊤ μ := ν • c
+  let C : Lp ℝ ⊤ μ := (rate/ν) • D - rate • c
+  let T := cirAffineHorizontalFlux hν hr j heavy
+    (Lp.aestronglyMeasurable B) (Lp.aestronglyMeasurable C) (ae_norm_boundedLp B) (ae_norm_boundedLp C) u
+  let F := cirHorizontalLpMul A U
+  let H := cirHorizontalLpMul c V
+  let d := Real.sqrt (rate/ν)
+  change (F+d⁻¹ • H+T : Lp ℝ 2 μ) =ᵐ[μ] _
+  filter_upwards [Lp.coeFn_add (F+d⁻¹ • H) T, Lp.coeFn_add F (d⁻¹ • H), Lp.coeFn_smul d⁻¹ H,
+    boundedRealLpMultiplier_ae (Lp.aestronglyMeasurable A) (ae_norm_boundedLp A) U,
+    boundedRealLpMultiplier_ae (Lp.aestronglyMeasurable c) (ae_norm_boundedLp c) V,
+    cirAffineHorizontalFlux_ae hν hr j heavy (Lp.aestronglyMeasurable B)
+      (Lp.aestronglyMeasurable C) (ae_norm_boundedLp B) (ae_norm_boundedLp C) u,
+    Lp.coeFn_smul (1/2 : ℝ) a, Lp.coeFn_smul ν c,
+    Lp.coeFn_sub ((rate/ν) • D) (rate • c), Lp.coeFn_smul (rate/ν) D, Lp.coeFn_smul rate c]
+    with z h₁ h₂ h₃ hF hH hT hA hB hC hD hc
+  change F z = A z*U z at hF
+  change H z = c z*V z at hH
+  change T z = (B z+C z*z.2)*S z/Real.sqrt (m z.2) at hT
+  change A z = _ at hA
+  change B z = _ at hB
+  change C z = _ at hC
+  rw [h₁, Pi.add_apply, h₂, Pi.add_apply, h₃, Pi.smul_apply, hF, hH, hT,
+    hA, hB, hC, Pi.sub_apply, hD, hc, Pi.smul_apply, Pi.smul_apply, Pi.smul_apply, Pi.smul_apply]
+  simp only [smul_eq_mul, div_eq_mul_inv, m, d]
+  ring
 
 /-- In the closed energy graph the true horizontal current has its local
 diffusion, covariance, affine drift and rank-one corrections, with the
@@ -354,13 +416,11 @@ private noncomputable def cirEnergyFluxReactionForm
     cirClosedEnergyGraph ν rate μ →L[ℝ] cirClosedEnergyGraph ν rate μ →L[ℝ] ℝ :=
   addRealEnergyForms (cirEnergyFluxForm F G X Y) (cirEnergyFluxForm P 0 Q 0)
 
-/-- The spatial variational form of the normalized stationary CIR linearization.
-The price test uses the negative relative log-weight score. The factor
-test uses the relative log-factor-weight derivative. A bounded scalar
-reaction can include the relative time derivative of the reference. -/
-noncomputable def cirLinearizedSpatialForm {ν rate : ℝ} (hν : 1 < ν) (hr : 0 < rate)
+private noncomputable def cirSpatialFormFromHorizontal {ν rate : ℝ} (hν : 1 < ν) (hr : 0 < rate)
     (ξ j : ℝ) (heavy : Bool) [IsLocallyFiniteMeasure (cirEnergyMeasure ν rate j heavy)]
-    (a D c priceScore factorScore reaction : Lp ℝ ⊤ (cirEnergyMeasure ν rate j heavy)) :
+    (F : cirClosedEnergyGraph ν rate (cirEnergyMeasure ν rate j heavy) →L[ℝ]
+      Lp ℝ 2 (cirEnergyMeasure ν rate j heavy))
+    (priceScore factorScore reaction : Lp ℝ ⊤ (cirEnergyMeasure ν rate j heavy)) :
     let V := ↥(cirClosedEnergyGraph ν rate (cirEnergyMeasure ν rate j heavy))
     V →L[ℝ] V →L[ℝ] ℝ :=
   let μ := cirEnergyMeasure ν rate j heavy
@@ -371,22 +431,43 @@ noncomputable def cirLinearizedSpatialForm {ν rate : ℝ} (hν : 1 < ν) (hr : 
   let Y := cirEnergyFluxTestCoordinate hν hr j heavy true
     (Lp.aestronglyMeasurable factorScore) (ae_norm_boundedLp factorScore)
   let M := (cirHorizontalLpMul reaction).comp S
-  cirEnergyFluxReactionForm (ν := ν) (rate := rate) (μ := μ)
-    (cirLinearizedHorizontalFlux hν hr j heavy a D c) G X Y M S
+  cirEnergyFluxReactionForm (ν := ν) (rate := rate) (μ := μ) F G X Y M S
 
-/-- The form pairs the normalized horizontal and vertical currents with
-the corresponding weighted tests and the reaction with the density test. -/
-theorem cirLinearizedSpatialForm_integral {ν rate : ℝ} (hν : 1 < ν) (hr : 0 < rate)
+/-- The spatial variational form of the normalized stationary CIR linearization.
+The price test uses the negative relative log-weight score. The factor
+test uses the relative log-factor-weight derivative. A bounded scalar
+reaction can include the relative time derivative of the reference. -/
+noncomputable def cirLinearizedSpatialForm {ν rate : ℝ} (hν : 1 < ν) (hr : 0 < rate)
     (ξ j : ℝ) (heavy : Bool) [IsLocallyFiniteMeasure (cirEnergyMeasure ν rate j heavy)]
-    (a D c priceScore factorScore reaction : Lp ℝ ⊤ (cirEnergyMeasure ν rate j heavy))
+    (a D c priceScore factorScore reaction : Lp ℝ ⊤ (cirEnergyMeasure ν rate j heavy)) :
+    let V := ↥(cirClosedEnergyGraph ν rate (cirEnergyMeasure ν rate j heavy))
+    V →L[ℝ] V →L[ℝ] ℝ :=
+  cirSpatialFormFromHorizontal hν hr ξ j heavy
+    (cirLinearizedHorizontalFlux hν hr j heavy a D c) priceScore factorScore reaction
+
+/-- The variational form of the local CIR equation, with the moment
+current kept in the source. -/
+noncomputable def cirLocalSpatialForm {ν rate : ℝ} (hν : 1 < ν) (hr : 0 < rate)
+    (ξ j : ℝ) (heavy : Bool) [IsLocallyFiniteMeasure (cirEnergyMeasure ν rate j heavy)]
+    (a D c priceScore factorScore reaction : Lp ℝ ⊤ (cirEnergyMeasure ν rate j heavy)) :
+    let V := ↥(cirClosedEnergyGraph ν rate (cirEnergyMeasure ν rate j heavy))
+    V →L[ℝ] V →L[ℝ] ℝ :=
+  cirSpatialFormFromHorizontal hν hr ξ j heavy
+    (cirLocalHorizontalFlux hν hr j heavy a D c) priceScore factorScore reaction
+
+private theorem cirSpatialFormFromHorizontal_integral {ν rate : ℝ} (hν : 1 < ν) (hr : 0 < rate)
+    (ξ j : ℝ) (heavy : Bool) [IsLocallyFiniteMeasure (cirEnergyMeasure ν rate j heavy)]
+    (F : cirClosedEnergyGraph ν rate (cirEnergyMeasure ν rate j heavy) →L[ℝ]
+      Lp ℝ 2 (cirEnergyMeasure ν rate j heavy))
+    (priceScore factorScore reaction : Lp ℝ ⊤ (cirEnergyMeasure ν rate j heavy))
     (u v : cirClosedEnergyGraph ν rate (cirEnergyMeasure ν rate j heavy)) :
     let μ := cirEnergyMeasure ν rate j heavy
     let m (y : ℝ) := rate*y/ν
     let S := cirClosedEnergyGraph_component ν rate μ 0
     let U := cirClosedEnergyGraph_component ν rate μ 1
     let V := cirClosedEnergyGraph_component ν rate μ 2
-    cirLinearizedSpatialForm hν hr ξ j heavy a D c priceScore factorScore reaction u v =
-      (∫ z, cirLinearizedHorizontalFlux hν hr j heavy a D c u z *
+    cirSpatialFormFromHorizontal hν hr ξ j heavy F priceScore factorScore reaction u v =
+      (∫ z, F u z *
         (U v z + priceScore z * Real.sqrt (m z.2) * S v z) +
         (ξ^2/2 * V u z) * (V v z + factorScore z * Real.sqrt z.2 * S v z) ∂μ) +
       ∫ z, reaction z * S u z * S v z ∂μ := by
@@ -396,7 +477,6 @@ theorem cirLinearizedSpatialForm_integral {ν rate : ℝ} (hν : 1 < ν) (hr : 0
     (Lp.aestronglyMeasurable priceScore) (ae_norm_boundedLp priceScore)
   let Y := cirEnergyFluxTestCoordinate hν hr j heavy true
     (Lp.aestronglyMeasurable factorScore) (ae_norm_boundedLp factorScore)
-  let F := cirLinearizedHorizontalFlux hν hr j heavy a D c
   let M := (cirHorizontalLpMul reaction).comp S
   change cirEnergyFluxForm F G X Y u v + cirEnergyFluxForm M 0 S 0 u v = _
   rw [cirEnergyFluxForm_integral]
@@ -422,5 +502,43 @@ theorem cirLinearizedSpatialForm_integral {ν rate : ℝ} (hν : 1 < ν) (hr : 0
     change M u z = reaction z * S u z at hz
     change ⟪M u z, S v z⟫_ℝ = _
     rw [hz, Real.inner_apply]
+
+/-- The form pairs the normalized horizontal and vertical currents with
+the corresponding weighted tests and the reaction with the density test. -/
+theorem cirLinearizedSpatialForm_integral {ν rate : ℝ} (hν : 1 < ν) (hr : 0 < rate)
+    (ξ j : ℝ) (heavy : Bool) [IsLocallyFiniteMeasure (cirEnergyMeasure ν rate j heavy)]
+    (a D c priceScore factorScore reaction : Lp ℝ ⊤ (cirEnergyMeasure ν rate j heavy))
+    (u v : cirClosedEnergyGraph ν rate (cirEnergyMeasure ν rate j heavy)) :
+    let μ := cirEnergyMeasure ν rate j heavy
+    let m (y : ℝ) := rate*y/ν
+    let S := cirClosedEnergyGraph_component ν rate μ 0
+    let U := cirClosedEnergyGraph_component ν rate μ 1
+    let V := cirClosedEnergyGraph_component ν rate μ 2
+    cirLinearizedSpatialForm hν hr ξ j heavy a D c priceScore factorScore reaction u v =
+      (∫ z, cirLinearizedHorizontalFlux hν hr j heavy a D c u z *
+        (U v z + priceScore z * Real.sqrt (m z.2) * S v z) +
+        (ξ^2/2 * V u z) * (V v z + factorScore z * Real.sqrt z.2 * S v z) ∂μ) +
+      ∫ z, reaction z * S u z * S v z ∂μ :=
+  cirSpatialFormFromHorizontal_integral hν hr ξ j heavy
+    (cirLinearizedHorizontalFlux hν hr j heavy a D c) priceScore factorScore reaction u v
+
+/-- The local form pairs the normalized horizontal and vertical currents with
+the corresponding weighted tests and the reaction with the density test. -/
+theorem cirLocalSpatialForm_integral {ν rate : ℝ} (hν : 1 < ν) (hr : 0 < rate)
+    (ξ j : ℝ) (heavy : Bool) [IsLocallyFiniteMeasure (cirEnergyMeasure ν rate j heavy)]
+    (a D c priceScore factorScore reaction : Lp ℝ ⊤ (cirEnergyMeasure ν rate j heavy))
+    (u v : cirClosedEnergyGraph ν rate (cirEnergyMeasure ν rate j heavy)) :
+    let μ := cirEnergyMeasure ν rate j heavy
+    let m (y : ℝ) := rate*y/ν
+    let S := cirClosedEnergyGraph_component ν rate μ 0
+    let U := cirClosedEnergyGraph_component ν rate μ 1
+    let V := cirClosedEnergyGraph_component ν rate μ 2
+    cirLocalSpatialForm hν hr ξ j heavy a D c priceScore factorScore reaction u v =
+      (∫ z, cirLocalHorizontalFlux hν hr j heavy a D c u z *
+        (U v z + priceScore z * Real.sqrt (m z.2) * S v z) +
+        (ξ^2/2 * V u z) * (V v z + factorScore z * Real.sqrt z.2 * S v z) ∂μ) +
+      ∫ z, reaction z * S u z * S v z ∂μ :=
+  cirSpatialFormFromHorizontal_integral hν hr ξ j heavy
+    (cirLocalHorizontalFlux hν hr j heavy a D c) priceScore factorScore reaction u v
 
 end DufetelleMath.MathematicalFinance

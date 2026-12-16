@@ -51,30 +51,33 @@ theorem cirClosedEnergyGraph_norm_sq_eq_components {ν rate : ℝ}
 
 /-- A stationary tail budget linear in the variance and its square root
 can be absorbed into the vertical energy when the variance is small. -/
-theorem cirStationaryGarding_of_variance_tail_budget {ν rate : ℝ}
-    (hν : 1 < ν) (hr : 0 < rate) (j : ℝ)
-    [IsLocallyFiniteMeasure (cirEnergyMeasure ν rate j false)]
+theorem cirStationaryGarding_of_variance_tail_budget_at_weight {ν rate : ℝ}
+    (hν : 1 < ν) (hr : 0 < rate) (j : ℝ) (heavy : Bool)
+    [IsLocallyFiniteMeasure (cirEnergyMeasure ν rate j heavy)]
     {dx dy C₀ C₁ : ℝ} (hdx : 0 < dx) (hdy : 0 < dy)
     (hC₀ : 0 ≤ C₀) (hC₁ : 0 ≤ C₁) {a : ℝ} (ha : 0 < a)
     (ha₁ : a ≤ 1) (ha₂ : a ≤ (dy/(4*(4/rate^2)*(C₁+1)))^2)
-    (u : cirClosedEnergyGraph ν rate (cirEnergyMeasure ν rate j false)) (energy : ℝ)
-    (hEnergy : let μ := cirEnergyMeasure ν rate j false
+    (u : cirClosedEnergyGraph ν rate (cirEnergyMeasure ν rate j heavy)) (energy : ℝ)
+    (hEnergy : let μ := cirEnergyMeasure ν rate j heavy
       let C := cirClosedEnergyGraph_component ν rate μ
-      let H := cirClosedEnergyGraph_hardyMul hν hr j false false
+      let H := cirClosedEnergyGraph_hardyMul hν hr j heavy false
       a*dx*‖C 1 u‖^2 + dy*‖C 2 u‖^2 - C₀*‖C 0 u‖^2 -
         C₁*(a+Real.sqrt a)*‖H u‖^2 ≤ energy) :
     let κ := min (a*dx) (dy/2)
-    let β := C₀ + C₁*(a+Real.sqrt a)*(2*ν/rate) + κ
+    let β := C₀ + C₁*(a+Real.sqrt a)*(2*(if heavy then ν+1 else ν)/rate) + κ
     0 < κ ∧ 0 ≤ β ∧ κ*‖u‖^2 ≤ energy +
-      β*‖cirClosedEnergyGraph_component ν rate (cirEnergyMeasure ν rate j false) 0 u‖^2 := by
+      β*‖cirClosedEnergyGraph_component ν rate (cirEnergyMeasure ν rate j heavy) 0 u‖^2 := by
   intro κ β
-  let μ := cirEnergyMeasure ν rate j false
+  let μ := cirEnergyMeasure ν rate j heavy
   let C := cirClosedEnergyGraph_component ν rate μ
-  let H := cirClosedEnergyGraph_hardyMul hν hr j false false
+  let H := cirClosedEnergyGraph_hardyMul hν hr j heavy false
   let tail := C₁*(a+Real.sqrt a)
   let v := 4/rate^2
-  let m := 2*ν/rate
+  let m := 2*(if heavy then ν+1 else ν)/rate
   have hν₀ : 0 < ν := by linarith
+  have hm : 0 ≤ m := by
+    dsimp [m]
+    cases heavy <;> simp <;> positivity
   have hv : 0 < v := by positivity
   have ht : 0 ≤ tail := by positivity
   have harg : 0 < dy/(4*v*(C₁+1)) := by positivity
@@ -97,11 +100,11 @@ theorem cirStationaryGarding_of_variance_tail_budget {ν rate : ℝ}
     have he : (∫ z, ⟪H u z, H u z⟫_ℝ ∂μ) =
         ∫ z, (Real.sqrt z.2*C 0 u z)^2 ∂μ := by
       apply integral_congr_ae
-      filter_upwards [cirClosedEnergyGraph_hardyMul_ae hν hr j false false u] with z hz
+      filter_upwards [cirClosedEnergyGraph_hardyMul_ae hν hr j heavy false u] with z hz
       change H u z = Real.sqrt z.2*C 0 u z at hz
       rw [Real.inner_apply, hz, pow_two]
     rw [he]
-    exact (cirClosedEnergyGraph_hardy_multiplier hν hr j false false u).2
+    exact (cirClosedEnergyGraph_hardy_multiplier hν hr j heavy false u).2
   have hLoss := (mul_le_mul_of_nonneg_left htail ht).trans (show
       tail * (m*‖C 0 u‖^2 + v*‖C 2 u‖^2) ≤ tail*m*‖C 0 u‖^2 + dy/2*‖C 2 u‖^2 by
     rw [mul_add, ← mul_assoc, ← mul_assoc]
@@ -118,5 +121,25 @@ theorem cirStationaryGarding_of_variance_tail_budget {ν rate : ℝ}
   have hy := mul_le_mul_of_nonneg_right hκy (sq_nonneg ‖C 2 u‖)
   change κ * _ ≤ energy + (C₀+tail*m+κ)*‖C 0 u‖^2
   linarith only [hEnergy,hLoss,hx,hy]
+
+/-- A stationary tail budget linear in the variance and its square root
+can be absorbed into the vertical energy when the variance is small. -/
+theorem cirStationaryGarding_of_variance_tail_budget {ν rate : ℝ}
+    (hν : 1 < ν) (hr : 0 < rate) (j : ℝ)
+    [IsLocallyFiniteMeasure (cirEnergyMeasure ν rate j false)]
+    {dx dy C₀ C₁ : ℝ} (hdx : 0 < dx) (hdy : 0 < dy)
+    (hC₀ : 0 ≤ C₀) (hC₁ : 0 ≤ C₁) {a : ℝ} (ha : 0 < a)
+    (ha₁ : a ≤ 1) (ha₂ : a ≤ (dy/(4*(4/rate^2)*(C₁+1)))^2)
+    (u : cirClosedEnergyGraph ν rate (cirEnergyMeasure ν rate j false)) (energy : ℝ)
+    (hEnergy : let μ := cirEnergyMeasure ν rate j false
+      let C := cirClosedEnergyGraph_component ν rate μ
+      let H := cirClosedEnergyGraph_hardyMul hν hr j false false
+      a*dx*‖C 1 u‖^2 + dy*‖C 2 u‖^2 - C₀*‖C 0 u‖^2 -
+        C₁*(a+Real.sqrt a)*‖H u‖^2 ≤ energy) :
+    let κ := min (a*dx) (dy/2)
+    let β := C₀ + C₁*(a+Real.sqrt a)*(2*ν/rate) + κ
+    0 < κ ∧ 0 ≤ β ∧ κ*‖u‖^2 ≤ energy +
+      β*‖cirClosedEnergyGraph_component ν rate (cirEnergyMeasure ν rate j false) 0 u‖^2 :=
+  cirStationaryGarding_of_variance_tail_budget_at_weight hν hr j false hdx hdy hC₀ hC₁ ha ha₁ ha₂ u energy hEnergy
 
 end DufetelleMath.MathematicalFinance

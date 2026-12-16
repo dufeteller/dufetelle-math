@@ -5087,6 +5087,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLightHeavyRankForcing`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Local stationary CIR Gårding inequality at both energy weights
+
+`dfm.finance.cir-stationary-local-garding` · Level B · Certified
+
+**Hypotheses.** The stationary gamma shape exceeds one, correlation is bounded strictly below one in absolute value, and the physical coefficients satisfy the uniform relative envelopes.
+
+**Conclusion.** The local CIR form satisfies a Gårding estimate at both energy weights below a positive explicit variance threshold. The result holds on the full weighted energy graph.
+
+**Formal proof.** Use the local covariance margin and affine transport cancellation. Bound the price and factor scores by derivative energy and mass, then absorb the first factor moment by the gamma Hardy bound.
+
+**Scope.** The local form places the rank-one moment current in the source.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirStationaryLocalPhysical_garding`
+after `import DufetelleMath.MathematicalFinance.CIRLocalPhysicalGarding`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLocalPhysicalGarding.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Physical CIR linearized spatial form on the closed energy graph
 
 `dfm.finance.cir-linearized-spatial-energy-form` · Level B · Certified

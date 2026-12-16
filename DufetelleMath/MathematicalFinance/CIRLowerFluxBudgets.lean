@@ -71,28 +71,28 @@ theorem cirRankOneHorizontalFlux_gradient_bound {ν rate : ℝ}
 /-- Testing the principal price and covariance currents against a bounded
 score uses prescribed fractions of the two derivative energies. Its
 remaining cost is proportional to variance and the first factor moment. -/
-theorem cirPrincipalPriceScore_bound {ν rate : ℝ}
-    (hν : 1 < ν) (hr : 0 < rate) (j : ℝ)
-    [IsLocallyFiniteMeasure (cirEnergyMeasure ν rate j false)]
+theorem cirPrincipalPriceScore_bound_of_horizontalNorm {ν rate : ℝ}
+    (hν : 1 < ν) (hr : 0 < rate) (j : ℝ) (heavy : Bool)
+    [IsLocallyFiniteMeasure (cirEnergyMeasure ν rate j heavy)]
     {a ξ r L₀ εx εy : ℝ} (ha : 0 < a) (hr₀ : 0 ≤ r)
     (hεx : 0 < εx) (hεy : 0 < εy)
     (ρ L : ℝ × ℝ → ℝ)
-    (hρ : AEStronglyMeasurable ρ (cirEnergyMeasure ν rate j false))
-    (hL : AEStronglyMeasurable L (cirEnergyMeasure ν rate j false))
-    (hρb : ∀ᵐ z ∂cirEnergyMeasure ν rate j false, |ρ z| ≤ r)
-    (hLb : ∀ᵐ z ∂cirEnergyMeasure ν rate j false, |L z| ≤ L₀)
-    (u : cirClosedEnergyGraph ν rate (cirEnergyMeasure ν rate j false)) :
-    let μ := cirEnergyMeasure ν rate j false
+    (hρ : AEStronglyMeasurable ρ (cirEnergyMeasure ν rate j heavy))
+    (hL : AEStronglyMeasurable L (cirEnergyMeasure ν rate j heavy))
+    (hρb : ∀ᵐ z ∂cirEnergyMeasure ν rate j heavy, |ρ z| ≤ r)
+    (hLb : ∀ᵐ z ∂cirEnergyMeasure ν rate j heavy, |L z| ≤ L₀)
+    (u : cirClosedEnergyGraph ν rate (cirEnergyMeasure ν rate j heavy))
+    (R : Lp ℝ 2 (cirEnergyMeasure ν rate j heavy))
+    (hRx : ‖R‖ ≤ 2*‖cirClosedEnergyGraph_component ν rate (cirEnergyMeasure ν rate j heavy) 1 u‖) :
+    let μ := cirEnergyMeasure ν rate j heavy
     let S := cirClosedEnergyGraph_component ν rate μ 0 u
     let X := cirClosedEnergyGraph_component ν rate μ 1 u
     let Y := cirClosedEnergyGraph_component ν rate μ 2 u
-    let H := cirClosedEnergyGraph_hardyMul hν hr j false false u
-    let kx := cirClosedEnergyFactorMoment hν hr j false (cirGammaFactorMoment_memLp hν hr).2 1 u
-    let R := X-cirRankOneFactorLift hν hr j false false kx
+    let H := cirClosedEnergyGraph_hardyMul hν hr j heavy false u
     |∫ z, (a/2*R z+ρ z*Real.sqrt a*ξ*Y z)*L z*(Real.sqrt (rate*z.2/ν)*S z) ∂μ| ≤
       a*εx*‖X‖^2+εy*‖Y‖^2 +
         a*(L₀^2*(rate/ν)/(4*εx)+r^2*ξ^2*L₀^2*(rate/ν)/(4*εy))*‖H‖^2 := by
-  intro μ S X Y H kx R
+  intro μ S X Y H
   let d := Real.sqrt (rate/ν)
   let b (z : ℝ × ℝ) := a/2*L z*d
   let c (z : ℝ × ℝ) := ρ z*Real.sqrt a*ξ*L z*d
@@ -117,7 +117,7 @@ theorem cirPrincipalPriceScore_bound {ν rate : ℝ}
         hL' (abs_nonneg _) (by positivity)) (Real.sqrt_nonneg _)
   have hF : (fun z => (a/2*R z+ρ z*Real.sqrt a*ξ*Y z)*L z*(Real.sqrt (rate*z.2/ν)*S z))
       =ᵐ[μ] fun z => b z*R z*H z+c z*Y z*H z := by
-    filter_upwards [cirClosedEnergyGraph_hardyMul_ae hν hr j false false u] with z hz
+    filter_upwards [cirClosedEnergyGraph_hardyMul_ae hν hr j heavy false u] with z hz
     change H z = Real.sqrt z.2*S z at hz
     rw [hz, show rate*z.2/ν = (rate/ν)*z.2 by ring,
       Real.sqrt_mul (div_nonneg hr.le (by linarith))]
@@ -129,12 +129,6 @@ theorem cirPrincipalPriceScore_bound {ν rate : ℝ}
   have iY : Integrable (fun z => c z*Y z*H z) μ :=
     (((Lp.memLp Y).integrable_mul (Lp.memLp H)).bdd_mul hc hC).congr
       (ae_of_all _ fun z => (mul_assoc (c z) (Y z) (H z)).symm)
-  have hRx : ‖R‖ ≤ 2*‖X‖ := by
-    refine (norm_sub_le _ _).trans ?_
-    have h := (cirRankOneFactorLift_light_norm_le hν hr j false kx).trans
-      (show (if false then Real.sqrt (ν/(ν-1)) else 1)*‖kx‖ ≤ ‖X‖ from by
-        simpa using (cirClosedEnergyNormalizedMoments_norm_le hν hr j false u).2)
-    linarith only [h]
   have hI (q : Lp ℝ 2 μ) : (∫ z, (q z)^2 ∂μ) = ‖q‖^2 := by
     rw [← real_inner_self_eq_norm_sq, L2.inner_def]
     exact integral_congr_ae (ae_of_all _ fun z => by simp [pow_two])
@@ -159,6 +153,40 @@ theorem cirPrincipalPriceScore_bound {ν rate : ℝ}
   refine (abs_add_le _ _).trans ((add_le_add hx hy).trans ?_)
   rw [hB₂, hC₂]
   nlinarith only [hR₂]
+
+/-- Testing the principal price and covariance currents against a bounded
+score uses prescribed fractions of the two derivative energies. Its
+remaining cost is proportional to variance and the first factor moment. -/
+theorem cirPrincipalPriceScore_bound {ν rate : ℝ}
+    (hν : 1 < ν) (hr : 0 < rate) (j : ℝ)
+    [IsLocallyFiniteMeasure (cirEnergyMeasure ν rate j false)]
+    {a ξ r L₀ εx εy : ℝ} (ha : 0 < a) (hr₀ : 0 ≤ r)
+    (hεx : 0 < εx) (hεy : 0 < εy)
+    (ρ L : ℝ × ℝ → ℝ)
+    (hρ : AEStronglyMeasurable ρ (cirEnergyMeasure ν rate j false))
+    (hL : AEStronglyMeasurable L (cirEnergyMeasure ν rate j false))
+    (hρb : ∀ᵐ z ∂cirEnergyMeasure ν rate j false, |ρ z| ≤ r)
+    (hLb : ∀ᵐ z ∂cirEnergyMeasure ν rate j false, |L z| ≤ L₀)
+    (u : cirClosedEnergyGraph ν rate (cirEnergyMeasure ν rate j false)) :
+    let μ := cirEnergyMeasure ν rate j false
+    let S := cirClosedEnergyGraph_component ν rate μ 0 u
+    let X := cirClosedEnergyGraph_component ν rate μ 1 u
+    let Y := cirClosedEnergyGraph_component ν rate μ 2 u
+    let H := cirClosedEnergyGraph_hardyMul hν hr j false false u
+    let kx := cirClosedEnergyFactorMoment hν hr j false (cirGammaFactorMoment_memLp hν hr).2 1 u
+    let R := X-cirRankOneFactorLift hν hr j false false kx
+    |∫ z, (a/2*R z+ρ z*Real.sqrt a*ξ*Y z)*L z*(Real.sqrt (rate*z.2/ν)*S z) ∂μ| ≤
+      a*εx*‖X‖^2+εy*‖Y‖^2 +
+        a*(L₀^2*(rate/ν)/(4*εx)+r^2*ξ^2*L₀^2*(rate/ν)/(4*εy))*‖H‖^2 := by
+  intro μ S X Y H kx R
+  have hRx : ‖R‖ ≤ 2*‖X‖ := by
+    refine (norm_sub_le _ _).trans ?_
+    have h := (cirRankOneFactorLift_light_norm_le hν hr j false kx).trans
+      (show (if false then Real.sqrt (ν/(ν-1)) else 1)*‖kx‖ ≤ ‖X‖ from by
+        simpa using (cirClosedEnergyNormalizedMoments_norm_le hν hr j false u).2)
+    linarith only [h]
+  exact cirPrincipalPriceScore_bound_of_horizontalNorm hν hr j false ha hr₀ hεx hεy
+    ρ L hρ hL hρb hLb u R hRx
 
 /-- The centered affine rank-one price-score term is a bounded
 multiplication on the first gamma moment. -/
