@@ -2904,6 +2904,23 @@ after `import DufetelleMath.MathematicalFinance.AffineFibreMomentJets`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Failure of bounded inversion for compactly supported spatial smile directions
+
+`dfm.finance.terminal-smile-spatial-inverse-obstruction` · Level A · Certified
+
+**Hypotheses.** The variance is positive and constant, the window begins at positive time and ends strictly before the fixing, and the cutoff is smooth and compactly supported with value one at the interior point.
+
+**Conclusion.** For every proposed inverse bound there is a smooth compactly supported spatial direction with value one at that point whose entire normalized strike response is too small for the bound.
+
+**Formal proof.** Differentiate a compactly supported sinusoidal primitive of order one over frequency. Integrate by parts against the Gaussian bridge kernel, whose spatial derivative has a uniform bound on the early window.
+
+**Scope.** The response is the normalized Gaussian bridge integral. Justifying differentiation of the physical price under coefficient perturbations is a separate step.
+
+Lean declaration `DufetelleMath.MathematicalFinance.terminalSmile_earlySpatial_no_bounded_inverse`
+after `import DufetelleMath.MathematicalFinance.TerminalSmileEarlySpatialObstruction`. [Lean source](../DufetelleMath/MathematicalFinance/TerminalSmileEarlySpatialObstruction.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Finite compression of two-time martingale laws
 
 `dfm.finance.two-time-martingale-compression` · Level A · Certified

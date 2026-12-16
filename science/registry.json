@@ -3,6 +3,27 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.terminal-smile-spatial-inverse-obstruction",
+      "title": "Failure of bounded inversion for compactly supported spatial smile directions",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.terminalSmile_earlySpatial_no_bounded_inverse",
+      "import_module": "DufetelleMath.MathematicalFinance.TerminalSmileEarlySpatialObstruction",
+      "keywords": [
+        "terminal smile",
+        "Gaussian bridge",
+        "compactly supported perturbations",
+        "inverse obstruction"
+      ],
+      "hypotheses": "The variance is positive and constant, the window begins at positive time and ends strictly before the fixing, and the cutoff is smooth and compactly supported with value one at the interior point.",
+      "conclusion": "For every proposed inverse bound there is a smooth compactly supported spatial direction with value one at that point whose entire normalized strike response is too small for the bound.",
+      "proof": "Differentiate a compactly supported sinusoidal primitive of order one over frequency. Integrate by parts against the Gaussian bridge kernel, whose spatial derivative has a uniform bound on the early window.",
+      "limits": "The response is the normalized Gaussian bridge integral. Justifying differentiation of the physical price under coefficient perturbations is a separate step.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.cir-ou-radial-generator",
       "title": "The CIR generator of an isotropic OU squared-radius lift",
       "domain": "mathematical-finance",
