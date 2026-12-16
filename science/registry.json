@@ -3,6 +3,29 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.frozen-factor-finite-energy-ito-laws",
+      "title": "Frozen Gaussian laws of finite-energy factor-dependent Itô paths",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "LSV.OriginalLSVCoefficientValues.exists_finiteEnergy_factor_Ito_frozen_gaussian_versions",
+      "import_module": "DufetelleMath.MathematicalFinance.FrozenFactorItoFiberLaw",
+      "keywords": [
+        "autonomous factor",
+        "finite-energy Itô integral",
+        "conditional Gaussian paths"
+      ],
+      "hypotheses": "The factor and Gaussian unit-clock driver live on a product space. The countable family of integrands is jointly measurable and bounded on each factor fiber. The original finite-energy integrals have almost surely continuous paths.",
+      "conclusion": "For almost every factor fiber, the actual paths equal the corresponding deterministic-integrand Gaussian Itô paths simultaneously at every time.",
+      "proof": "Lift martingale identities to the product filtration, identify bounded predictable averages on each fiber and remove the bounds by square-energy approximation and continuous versions.",
+      "limits": "The theorem concerns the independent-driver integrals on a product representation and a countable family of controls.",
+      "related": [
+        "dfm.finance.variance-clock-cell-gaussian-reserves",
+        "dfm.finance.gaussian-terminal-fixing-grid-density"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.exp-ou-terminal-jacobian-inverse-moments",
       "title": "Finite moments of the reciprocal terminal Jacobian for exp-OU clock cells",
       "domain": "mathematical-finance",

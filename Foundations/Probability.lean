@@ -28,6 +28,7 @@ import Foundations.Probability.GaussianLawConvergence
 import Foundations.Probability.GaussianProcessL2Convergence
 import Foundations.Probability.GaussianOrthogonalReserves
 import Foundations.Probability.PositiveOccupationAverage
+import Foundations.Probability.IndependentProductFactor
 
 /-!
 # Probability

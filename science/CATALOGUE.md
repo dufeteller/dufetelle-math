@@ -2800,6 +2800,23 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockItoFourthNoise`. [L
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Frozen Gaussian laws of finite-energy factor-dependent Itô paths
+
+`dfm.finance.frozen-factor-finite-energy-ito-laws` · Level A · Certified
+
+**Hypotheses.** The factor and Gaussian unit-clock driver live on a product space. The countable family of integrands is jointly measurable and bounded on each factor fiber. The original finite-energy integrals have almost surely continuous paths.
+
+**Conclusion.** For almost every factor fiber, the actual paths equal the corresponding deterministic-integrand Gaussian Itô paths simultaneously at every time.
+
+**Formal proof.** Lift martingale identities to the product filtration, identify bounded predictable averages on each fiber and remove the bounds by square-energy approximation and continuous versions.
+
+**Scope.** The theorem concerns the independent-driver integrals on a product representation and a countable family of controls.
+
+Lean declaration `LSV.OriginalLSVCoefficientValues.exists_finiteEnergy_factor_Ito_frozen_gaussian_versions`
+after `import DufetelleMath.MathematicalFinance.FrozenFactorItoFiberLaw`. [Lean source](../DufetelleMath/MathematicalFinance/FrozenFactorItoFiberLaw.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Full rank for an individual strike selection from finite put strips
 
 `dfm.finance.full-rank-puts-on-finite-grid` · Level A · Certified

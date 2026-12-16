@@ -30,6 +30,7 @@ import Foundations.MeasureTheory.SquareIntegrableKernelTranspose
 import Foundations.MeasureTheory.ExpectedPayoffTaylor
 import Foundations.MeasureTheory.ExpectedPathPriceDerivative
 import Foundations.MeasureTheory.ProductFiberDensity
+import Foundations.MeasureTheory.ProductFiberConvergence
 
 /-!
 # Measure theory
