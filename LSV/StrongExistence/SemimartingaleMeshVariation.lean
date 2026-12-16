@@ -110,7 +110,7 @@ theorem lipschitz_expected_cubic_mesh_tendsto
 
 /-- The expected weighted mixed sums are unchanged in the limit when
 the two Lipschitz finite-variation increments are removed. -/
-theorem semimartingale_mixed_mesh_variation_tendsto
+private theorem semimartingale_mixed_mesh_variation_tendsto_aux
     {Ω : Type*} [MeasurableSpace Ω] {T : ℝ} (μ : Measure Ω) [IsProbabilityMeasure μ]
     (X Y M N : Icc (0 : ℝ) T → Ω → ℝ)
     (hXm : ∀ t, Measurable (X t)) (hYm : ∀ t, Measurable (Y t))
@@ -126,8 +126,10 @@ theorem semimartingale_mixed_mesh_variation_tendsto
     (C : ℝ) (hC : 0 ≤ C) (hW : ∀ᵐ ω ∂μ, ∀ u, |W u ω| ≤ C) :
     let τ := uniformIntervalSubdivision s t hst
     let Δ := fun (Z : Icc (0 : ℝ) T → Ω → ℝ) n k ω => Z (τ n (k+1)) ω-Z (τ n k) ω
-    Tendsto (fun n => ∫ ω, ∑ k ∈ Finset.range (n+1), W (τ n k) ω*
-      (Δ X n k ω*Δ Y n k ω-Δ M n k ω*Δ N n k ω) ∂μ) atTop (𝓝 0) := by
+    (Tendsto (fun n => ∫ ω, ∑ k ∈ Finset.range (n+1), W (τ n k) ω*
+      (Δ X n k ω*Δ Y n k ω-Δ M n k ω*Δ N n k ω) ∂μ) atTop (𝓝 0)) ∧
+    (Tendsto (fun n => ∫ ω, |∑ k ∈ Finset.range (n+1), W (τ n k) ω*
+      (Δ X n k ω*Δ Y n k ω-Δ M n k ω*Δ N n k ω)| ∂μ) atTop (𝓝 0)) := by
   intro τ Δ
   let length := t.val-s.val
   let step := fun n : ℕ => length/(n+1)
@@ -197,19 +199,67 @@ theorem semimartingale_mixed_mesh_variation_tendsto
       _ = _ := by rw [hn]
   have hlim := (continuous_bounded_expected_max_mesh_increment_tendsto μ Y hYm hYc R hR hY s t hst).add
     (continuous_bounded_expected_max_mesh_increment_tendsto μ M hMm hMc R hR hM s t hst)
+  have hAbs : Tendsto (fun n => ∫ ω, |∑ k ∈ Finset.range (n+1), err n k ω| ∂μ) atTop (𝓝 0) := by
+    apply squeeze_zero (fun _ => integral_nonneg (fun _ => abs_nonneg _)) _
+      (by simpa only [add_zero,mul_zero] using hlim.const_mul (C*L*length))
+    intro n
+    calc
+      _ ≤ ∫ ω, C*L*length*(e Y n ω+e M n ω) ∂μ :=
+        integral_mono_ae (integrable_finsetSum _ (fun k _ => hi n k)).abs
+          (((ei Y hYm hY n).add (ei M hMm hM n)).const_mul _) (hbound n)
+      _ = _ := by rw [integral_const_mul,integral_add (ei Y hYm hY n) (ei M hMm hM n)]
+  refine ⟨?_,hAbs⟩
   rw [tendsto_zero_iff_norm_tendsto_zero]
-  apply squeeze_zero (fun _ => norm_nonneg _) _
-    (by simpa only [add_zero,mul_zero] using hlim.const_mul (C*L*length))
+  apply squeeze_zero (fun _ => norm_nonneg _) _ hAbs
   intro n
-  calc
-    ‖∫ ω, ∑ k ∈ Finset.range (n+1), err n k ω ∂μ‖ ≤
-        ∫ ω, |∑ k ∈ Finset.range (n+1), err n k ω| ∂μ := by
-      simpa only [Real.norm_eq_abs] using norm_integral_le_integral_norm
-        (μ := μ) (fun ω => ∑ k ∈ Finset.range (n+1), err n k ω)
-    _ ≤ ∫ ω, C*L*length*(e Y n ω+e M n ω) ∂μ :=
-      integral_mono_ae (integrable_finsetSum _ (fun k _ => hi n k)).abs
-        (((ei Y hYm hY n).add (ei M hMm hM n)).const_mul _) (hbound n)
-    _ = _ := by rw [integral_const_mul,integral_add (ei Y hYm hY n) (ei M hMm hM n)]
+  simpa only [Real.norm_eq_abs] using norm_integral_le_integral_norm
+    (μ := μ) (fun ω => ∑ k ∈ Finset.range (n+1), err n k ω)
+
+/-- The weighted expectation of replacing full increments by their
+martingale increments tends to zero. -/
+theorem semimartingale_mixed_mesh_variation_tendsto
+    {Ω : Type*} [MeasurableSpace Ω] {T : ℝ} (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (X Y M N : Icc (0 : ℝ) T → Ω → ℝ)
+    (hXm : ∀ t, Measurable (X t)) (hYm : ∀ t, Measurable (Y t))
+    (hMm : ∀ t, Measurable (M t)) (hNm : ∀ t, Measurable (N t))
+    (hYc : ∀ᵐ ω ∂μ, Continuous (Y · ω)) (hMc : ∀ᵐ ω ∂μ, Continuous (M · ω))
+    (R L : ℝ) (hR : 0 ≤ R) (hL : 0 ≤ L)
+    (hb : ∀ᵐ ω ∂μ, ∀ t, |X t ω| ≤ R ∧ |Y t ω| ≤ R ∧ |M t ω| ≤ R ∧ |N t ω| ≤ R)
+    (hA : ∀ᵐ ω ∂μ, ∀ u v, u ≤ v →
+      |(X v ω-X u ω)-(M v ω-M u ω)| ≤ L*(v.val-u.val) ∧
+      |(Y v ω-Y u ω)-(N v ω-N u ω)| ≤ L*(v.val-u.val))
+    (s t : Icc (0 : ℝ) T) (hst : s ≤ t)
+    (W : Icc (0 : ℝ) T → Ω → ℝ) (hWm : ∀ t, Measurable (W t))
+    (C : ℝ) (hC : 0 ≤ C) (hW : ∀ᵐ ω ∂μ, ∀ u, |W u ω| ≤ C) :
+    let τ := uniformIntervalSubdivision s t hst
+    let Δ := fun (Z : Icc (0 : ℝ) T → Ω → ℝ) n k ω => Z (τ n (k+1)) ω-Z (τ n k) ω
+    Tendsto (fun n => ∫ ω, ∑ k ∈ Finset.range (n+1), W (τ n k) ω*
+      (Δ X n k ω*Δ Y n k ω-Δ M n k ω*Δ N n k ω) ∂μ) atTop (𝓝 0) :=
+  (semimartingale_mixed_mesh_variation_tendsto_aux μ X Y M N hXm hYm hMm hNm hYc hMc
+    R L hR hL hb hA s t hst W hWm C hC hW).1
+
+/-- The weighted cross variation of the full increments differs from its
+martingale counterpart by a term tending to zero in L¹. -/
+theorem semimartingale_mixed_mesh_variation_L1_tendsto
+    {Ω : Type*} [MeasurableSpace Ω] {T : ℝ} (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (X Y M N : Icc (0 : ℝ) T → Ω → ℝ)
+    (hXm : ∀ t, Measurable (X t)) (hYm : ∀ t, Measurable (Y t))
+    (hMm : ∀ t, Measurable (M t)) (hNm : ∀ t, Measurable (N t))
+    (hYc : ∀ᵐ ω ∂μ, Continuous (Y · ω)) (hMc : ∀ᵐ ω ∂μ, Continuous (M · ω))
+    (R L : ℝ) (hR : 0 ≤ R) (hL : 0 ≤ L)
+    (hb : ∀ᵐ ω ∂μ, ∀ t, |X t ω| ≤ R ∧ |Y t ω| ≤ R ∧ |M t ω| ≤ R ∧ |N t ω| ≤ R)
+    (hA : ∀ᵐ ω ∂μ, ∀ u v, u ≤ v →
+      |(X v ω-X u ω)-(M v ω-M u ω)| ≤ L*(v.val-u.val) ∧
+      |(Y v ω-Y u ω)-(N v ω-N u ω)| ≤ L*(v.val-u.val))
+    (s t : Icc (0 : ℝ) T) (hst : s ≤ t)
+    (W : Icc (0 : ℝ) T → Ω → ℝ) (hWm : ∀ t, Measurable (W t))
+    (C : ℝ) (hC : 0 ≤ C) (hW : ∀ᵐ ω ∂μ, ∀ u, |W u ω| ≤ C) :
+    let τ := uniformIntervalSubdivision s t hst
+    let Δ := fun (Z : Icc (0 : ℝ) T → Ω → ℝ) n k ω => Z (τ n (k+1)) ω-Z (τ n k) ω
+    Tendsto (fun n => ∫ ω, |∑ k ∈ Finset.range (n+1), W (τ n k) ω*
+      (Δ X n k ω*Δ Y n k ω-Δ M n k ω*Δ N n k ω)| ∂μ) atTop (𝓝 0) :=
+  (semimartingale_mixed_mesh_variation_tendsto_aux μ X Y M N hXm hYm hMm hNm hYc hMc
+    R L hR hL hb hA s t hst W hWm C hC hW).2
 
 /-- The expected cubic mesh bound transfers to the sum of the
 absolute increments of two bounded continuous processes. -/

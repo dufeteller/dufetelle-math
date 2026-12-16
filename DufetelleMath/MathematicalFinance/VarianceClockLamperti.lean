@@ -4,7 +4,7 @@ import Mathlib.Topology.Order.IntermediateValue
 /-! Global Lamperti coordinate for a bounded positive spatial profile. -/
 
 open Function Set Filter
-open scoped Interval Topology
+open scoped Interval Topology ContDiff
 
 set_option autoImplicit false
 
@@ -172,5 +172,31 @@ theorem varianceClockLamperti_drift_profile {h h' h'' : ℝ → ℝ}
     dsimp only [a]
     rw [abs_div,abs_of_pos (by norm_num : (0 : ℝ) < 2)]
     exact div_le_div_of_nonneg_right (hB _) (by norm_num)
+
+/-- Two continuous derivatives of the physical profile give three
+continuous derivatives of the inverse Lamperti coordinate. -/
+theorem contDiff_varianceClockLamperti_inverse {h h' h'' : ℝ → ℝ}
+    (hD : ∀ x, HasDerivAt h (h' x) x) (hD' : ∀ x, HasDerivAt h' (h'' x) x)
+    (hC'' : Continuous h'') (hp : ∀ x, 0 < h x) (F : ℝ ≃o ℝ)
+    (hF : (F : ℝ → ℝ) = lampertiWindowCoordinate (fun z => (h z)^2-1)) :
+    ContDiff ℝ 3 (F.symm : ℝ → ℝ) := by
+  have hC : Continuous h := continuous_iff_continuousAt.mpr (fun x => (hD x).continuousAt)
+  have hC' : Continuous h' := continuous_iff_continuousAt.mpr (fun x => (hD' x).continuousAt)
+  have h1 := hasDerivAt_varianceClockLamperti_inverse hC hp F hF
+  have h2 := hasDerivAt_deriv_varianceClockLamperti_inverse hD hp F hF
+  let g := fun z => (h'' (F.symm z)*h (F.symm z)+h' (F.symm z)*h' (F.symm z))*h (F.symm z)
+  have h3 (z : ℝ) : HasDerivAt (deriv (deriv (F.symm : ℝ → ℝ))) (g z) z := by
+    rw [show deriv (deriv (F.symm : ℝ → ℝ)) = fun y => h' (F.symm y)*h (F.symm y) from
+      funext (fun y => (h2 y).deriv)]
+    exact ((hD' _).mul (hD _)).comp z (h1 z)
+  have hg : Continuous g := (((hC''.mul hC).add (hC'.mul hC')).mul hC).comp F.symm.continuous
+  change ContDiff ℝ (2+1) (F.symm : ℝ → ℝ)
+  apply contDiff_succ_iff_deriv.mpr
+  refine ⟨fun z => (h1 z).differentiableAt,by norm_num,?_⟩
+  change ContDiff ℝ (1+1) (deriv (F.symm : ℝ → ℝ))
+  apply contDiff_succ_iff_deriv.mpr
+  refine ⟨fun z => (h2 z).differentiableAt,by norm_num,?_⟩
+  exact contDiff_one_iff_deriv.mpr ⟨fun z => (h3 z).differentiableAt, by
+    rwa [show deriv (deriv (deriv (F.symm : ℝ → ℝ))) = g from funext (fun z => (h3 z).deriv)]⟩
 
 end DufetelleMath.MathematicalFinance

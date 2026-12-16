@@ -15,7 +15,7 @@ namespace LSV
 
 /-- The expected left-endpoint sums of an absolutely continuous clock
 converge to the product integral against its density. -/
-theorem tendsto_expected_clock_density_sums
+private theorem tendsto_clock_density_sums_aux
     {Ω : Type*} [MeasurableSpace Ω] {T : ℝ} (hT : 0 ≤ T) (μ : Measure Ω) [IsProbabilityMeasure μ]
     (s t : Icc (0 : ℝ) T) (hst : s ≤ t)
     (G : Icc (0 : ℝ) T → Ω → ℝ) (q : ℝ → Ω → ℝ)
@@ -26,10 +26,13 @@ theorem tendsto_expected_clock_density_sums
     (hb : ∀ᵐ ω ∂μ, ∀ u, ‖G u ω‖ ≤ R) :
     let τ := uniformIntervalSubdivision s t hst
     let A := fun (t : Icc (0 : ℝ) T) ω => ∫ r in Ioc 0 t.val, q r ω
-    Tendsto (fun n => ∫ ω, ∑ k ∈ Finset.range (n+1), G (τ n k) ω *
+    (Tendsto (fun n => ∫ ω, ∑ k ∈ Finset.range (n+1), G (τ n k) ω *
       (A (τ n (k+1)) ω - A (τ n k) ω) ∂μ) atTop
       (𝓝 (∫ w : Ω × ℝ, G (scalarTimeClamp T hT w.2) w.1 * q w.2 w.1 ∂
-        μ.prod (volume.restrict (Ioc s.val t.val)))) := by
+        μ.prod (volume.restrict (Ioc s.val t.val))))) ∧
+    (Tendsto (fun n => ∫ ω, |(∑ k ∈ Finset.range (n+1), G (τ n k) ω *
+      (A (τ n (k+1)) ω - A (τ n k) ω)) -
+      (∫ r in Ioc s.val t.val, G (scalarTimeClamp T hT r) ω*q r ω)| ∂μ) atTop (𝓝 0)) := by
   intro τ A
   let ν := μ.prod (volume.restrict (Ioc s.val t.val))
   let C := fun n k => Ioc (τ n k).val (τ n (k+1)).val
@@ -119,10 +122,9 @@ theorem tendsto_expected_clock_density_sums
     (fun w => R * ‖Q w‖) (fun n => (hFi n).aestronglyMeasurable) (hWi.norm.const_mul R)
     (fun n => (hFbound n).mono (fun w h => by rw [norm_mul]; exact mul_le_mul_of_nonneg_right h (norm_nonneg _)))
     (hconv.mono (fun w h => h.mul_const (Q w)))
-  have hEq (n : ℕ) : (∫ w, F n w * Q w ∂ν) = ∫ ω, ∑ k ∈ Finset.range (n+1), G (τ n k) ω *
-      (A (τ n (k+1)) ω - A (τ n k) ω) ∂μ := by
-    rw [integral_prod _ (hFi n)]
-    apply integral_congr_ae
+  have hEq_path (n : ℕ) : (fun ω => ∫ r in Ioc s.val t.val, F n (ω,r)*q r ω) =ᵐ[μ]
+      fun ω => ∑ k ∈ Finset.range (n+1), G (τ n k) ω *
+        (A (τ n (k+1)) ω - A (τ n k) ω) := by
     filter_upwards [hqi.prod_right_ae] with ω hi
     change IntegrableOn (q · ω) (Ioc 0 T) at hi
     have hℓ (u : Icc (0 : ℝ) T) : IntervalIntegrable (q · ω) volume 0 u.val :=
@@ -152,6 +154,71 @@ theorem tendsto_expected_clock_density_sums
       ← intervalIntegral.integral_of_le (τ n (k+1)).property.1,
       ← intervalIntegral.integral_of_le (τ n k).property.1]
     exact (intervalIntegral.integral_interval_sub_left (hℓ _) (hℓ _)).symm
-  exact hlim.congr' (Eventually.of_forall hEq)
+  refine ⟨hlim.congr' (Eventually.of_forall (fun n =>
+    (integral_prod _ (hFi n)).trans (integral_congr_ae (hEq_path n)))), ?_⟩
+  let err := fun (n : ℕ) (w : Ω × ℝ) => ‖F n w*Q w-W w*Q w‖
+  have hWm : Measurable W := hGm.comp
+    (((scalarTimeClamp _ _).continuous.measurable.comp measurable_snd).prodMk measurable_fst)
+  have hWb : ∀ᵐ w ∂ν, ‖W w‖ ≤ R := hhb.mono (fun w h => h _)
+  have hWQ : Integrable (fun w => W w*Q w) ν :=
+    hWi.bdd_mul hWm.aestronglyMeasurable hWb
+  have hErr (n : ℕ) : Integrable (err n) ν := ((hFi n).sub hWQ).norm
+  have hErr_b (n : ℕ) : ∀ᵐ w ∂ν, ‖err n w‖ ≤ (R+R)*‖Q w‖ := by
+    filter_upwards [hFbound n,hWb] with w h₁ h₂
+    rw [Real.norm_of_nonneg (norm_nonneg _),← sub_mul,norm_mul]
+    exact mul_le_mul_of_nonneg_right ((norm_sub_le _ _).trans (add_le_add h₁ h₂)) (norm_nonneg _)
+  have hErr_c : ∀ᵐ w ∂ν, Tendsto (fun n => err n w) atTop (𝓝 0) := by
+    filter_upwards [hconv] with w h
+    simpa only [err,sub_self,norm_zero] using ((h.mul_const (Q w)).sub_const (W w*Q w)).norm
+  have hErr_lim : Tendsto (fun n => ∫ w, err n w ∂ν) atTop (𝓝 0) := by
+    simpa only [integral_zero] using
+      tendsto_integral_of_dominated_convergence (μ := ν) (f := fun _ => (0 : ℝ))
+        (fun w => (R+R)*‖Q w‖) (fun n => (hErr n).aestronglyMeasurable)
+        (hWi.norm.const_mul (R+R)) hErr_b hErr_c
+  apply squeeze_zero (fun n => integral_nonneg (fun _ => abs_nonneg _)) ?_ hErr_lim
+  intro n
+  rw [integral_prod _ (hErr n)]
+  apply integral_mono_of_nonneg (ae_of_all _ (fun _ => abs_nonneg _)) (hErr n).integral_prod_left
+  filter_upwards [hEq_path n,(hFi n).prod_right_ae,hWQ.prod_right_ae] with ω hEq hIn₁ hIn₂
+  rw [← hEq,← integral_sub hIn₁ hIn₂]
+  have h := norm_integral_le_integral_norm (μ := volume.restrict (Ioc s.val t.val))
+    (fun r : ℝ => F n (ω,r)*Q (ω,r)-W (ω,r)*Q (ω,r))
+  exact h
+
+/-- Predictable weighted clock sums converge in expectation. -/
+theorem tendsto_expected_clock_density_sums
+    {Ω : Type*} [MeasurableSpace Ω] {T : ℝ} (hT : 0 ≤ T) (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (s t : Icc (0 : ℝ) T) (hst : s ≤ t)
+    (G : Icc (0 : ℝ) T → Ω → ℝ) (q : ℝ → Ω → ℝ)
+    (hGm : Measurable (fun w : Icc (0 : ℝ) T × Ω => G w.1 w.2))
+    (hqm : Measurable (fun w : Ω × ℝ => q w.2 w.1))
+    (hqi : Integrable (fun w : Ω × ℝ => q w.2 w.1) (μ.prod (volume.restrict (Ioc 0 T))))
+    (hc : ∀ᵐ ω ∂μ, Continuous (G · ω)) (R : ℝ)
+    (hb : ∀ᵐ ω ∂μ, ∀ u, ‖G u ω‖ ≤ R) :
+    let τ := uniformIntervalSubdivision s t hst
+    let A := fun (t : Icc (0 : ℝ) T) ω => ∫ r in Ioc 0 t.val, q r ω
+    Tendsto (fun n => ∫ ω, ∑ k ∈ Finset.range (n+1), G (τ n k) ω *
+      (A (τ n (k+1)) ω - A (τ n k) ω) ∂μ) atTop
+      (𝓝 (∫ w : Ω × ℝ, G (scalarTimeClamp T hT w.2) w.1 * q w.2 w.1 ∂
+        μ.prod (volume.restrict (Ioc s.val t.val)))) :=
+  (tendsto_clock_density_sums_aux hT μ s t hst G q hGm hqm hqi hc R hb).1
+
+/-- Predictable weighted clock sums converge in L¹ to the actual
+pathwise weighted integral on the time interval. -/
+theorem tendsto_clock_density_sums_L1
+    {Ω : Type*} [MeasurableSpace Ω] {T : ℝ} (hT : 0 ≤ T) (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (s t : Icc (0 : ℝ) T) (hst : s ≤ t)
+    (G : Icc (0 : ℝ) T → Ω → ℝ) (q : ℝ → Ω → ℝ)
+    (hGm : Measurable (fun w : Icc (0 : ℝ) T × Ω => G w.1 w.2))
+    (hqm : Measurable (fun w : Ω × ℝ => q w.2 w.1))
+    (hqi : Integrable (fun w : Ω × ℝ => q w.2 w.1) (μ.prod (volume.restrict (Ioc 0 T))))
+    (hc : ∀ᵐ ω ∂μ, Continuous (G · ω)) (R : ℝ)
+    (hb : ∀ᵐ ω ∂μ, ∀ u, ‖G u ω‖ ≤ R) :
+    let τ := uniformIntervalSubdivision s t hst
+    let A := fun (t : Icc (0 : ℝ) T) ω => ∫ r in Ioc 0 t.val, q r ω
+    Tendsto (fun n => ∫ ω, |(∑ k ∈ Finset.range (n+1), G (τ n k) ω *
+      (A (τ n (k+1)) ω - A (τ n k) ω)) -
+      (∫ r in Ioc s.val t.val, G (scalarTimeClamp T hT r) ω*q r ω)| ∂μ) atTop (𝓝 0) :=
+  (tendsto_clock_density_sums_aux hT μ s t hst G q hGm hqm hqi hc R hb).2
 
 end LSV
