@@ -5189,6 +5189,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLocalPhysicalGarding`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Operator-norm bound for the physical CIR price commutator
+
+`dfm.finance.cir-physical-spatial-price-commutator` · Level B · Certified
+
+**Hypotheses.** The gamma shape exceeds one. The original horizontal coefficients and transformed price score are bounded, and all six translated coefficient defects have a common essential supremum bound.
+
+**Conclusion.** The commutator norm on the closed physical graph is at most the coefficient defect bound times the spatial form perturbation constant and the exponential translation cost.
+
+**Formal proof.** Translate the currents, gamma moments and test scores, transpose the density ratio, and bound the difference of the resulting spatial forms using the linear coefficient maps.
+
+**Scope.** The local form has a parallel bound with its local current constant. Bounds on the coefficient defects enter as hypotheses.
+
+Lean declaration `DufetelleMath.MathematicalFinance.norm_cirLinearizedSpatialForm_priceCommutator_le`
+after `import DufetelleMath.MathematicalFinance.CIRSpatialPriceCommutator`. [Lean source](../DufetelleMath/MathematicalFinance/CIRSpatialPriceCommutator.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Operator-norm continuity of the CIR spatial form families
 
 `dfm.finance.cir-spatial-form-coefficient-continuity` · Level B · Certified

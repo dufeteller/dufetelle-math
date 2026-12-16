@@ -100,6 +100,12 @@ theorem cirPriceShiftWeight_bounds (j h x : ℝ) :
   · apply (div_le_iff₀ (hP x)).2
     simpa only [sub_eq_add_neg,abs_neg] using cirPriceBandWeight_translate_le j x (-h)
 
+/-- The supremum bound for the localization density ratio. -/
+theorem norm_cirPriceShiftWeight_le (j h x : ℝ) : ‖cirPriceShiftWeight j h x‖ ≤ Real.exp |h| := by
+  have hp : 0 ≤ cirPriceShiftWeight j h x := div_nonneg (Real.exp_nonneg _) (Real.exp_nonneg _)
+  rw [Real.norm_of_nonneg hp]
+  exact (cirPriceShiftWeight_bounds j h x).2
+
 /-- The ratio differs from one by at most the translation length times its exponential bound. -/
 theorem norm_cirPriceShiftWeight_sub_one_le (j h x : ℝ) :
     ‖cirPriceShiftWeight j h x-1‖ ≤ Real.exp |h| * |h| := by

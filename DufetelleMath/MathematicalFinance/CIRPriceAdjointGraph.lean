@@ -14,11 +14,6 @@ namespace DufetelleMath.MathematicalFinance
 
 open DufetelleMath.Analysis
 
-private theorem norm_cirPriceShiftWeight_le (j h x : ℝ) : ‖cirPriceShiftWeight j h x‖ ≤ Real.exp |h| := by
-  have hp : 0 ≤ cirPriceShiftWeight j h x := div_nonneg (Real.exp_nonneg _) (Real.exp_nonneg _)
-  rw [Real.norm_of_nonneg hp]
-  exact (cirPriceShiftWeight_bounds j h x).2
-
 section
 
 variable {ν rate : ℝ} (hν : 1 < ν) (hr : 0 < rate) (j h : ℝ) (heavy : Bool)

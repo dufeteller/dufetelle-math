@@ -8629,6 +8629,30 @@
         "dfm.finance.cir-bochner-price-derivative-closure"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-physical-spatial-price-commutator",
+      "title": "Operator-norm bound for the physical CIR price commutator",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.norm_cirLinearizedSpatialForm_priceCommutator_le",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRSpatialPriceCommutator",
+      "keywords": [
+        "CIR energy",
+        "price translation",
+        "spatial commutator",
+        "gamma rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "The gamma shape exceeds one. The original horizontal coefficients and transformed price score are bounded, and all six translated coefficient defects have a common essential supremum bound.",
+      "conclusion": "The commutator norm on the closed physical graph is at most the coefficient defect bound times the spatial form perturbation constant and the exponential translation cost.",
+      "proof": "Translate the currents, gamma moments and test scores, transpose the density ratio, and bound the difference of the resulting spatial forms using the linear coefficient maps.",
+      "limits": "The local form has a parallel bound with its local current constant. Bounds on the coefficient defects enter as hypotheses.",
+      "related": [
+        "dfm.finance.cir-weighted-price-shift-adjoint",
+        "dfm.finance.cir-bochner-price-derivative-closure"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
