@@ -908,6 +908,23 @@ after `import Foundations.Analysis.MovingMassGalerkin`. [Lean source](../Foundat
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Integrated dissipation for finite Galerkin systems with moving mass
+
+`dfm.analysis.moving-galerkin-integrated-dissipation` · Level B · Certified
+
+**Hypotheses.** The exponential test weights have common moment envelopes, the tests are independent and the selected finite stiffness and source satisfy the stated differential energy budget.
+
+**Conclusion.** The Galerkin solution has the prescribed initial trace, an absolutely continuous energy, and an integrated bound for the energy and dissipation with an integrable source.
+
+**Formal proof.** Use the integral equation for each coefficient, differentiate the moving quadratic form almost everywhere, and integrate the inequality with an exponential factor.
+
+**Scope.** Uniform verification of the physical stiffness and source budgets is needed to pass to the closed infinite-dimensional problem.
+
+Lean declaration `DufetelleMath.Analysis.exists_expTilt_galerkin_energy_bound`
+after `import Foundations.Analysis.MovingMassGalerkin`. [Lean source](../Foundations/Analysis/MovingMassGalerkin.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Lobatto interpolation error for analytic Bernstein ellipse profiles
 
 `dfm.analysis.bernstein-ellipse-lobatto-error` · Level B · Certified

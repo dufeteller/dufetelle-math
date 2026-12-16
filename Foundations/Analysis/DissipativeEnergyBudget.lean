@@ -1,4 +1,5 @@
 import Foundations.Analysis.IntegratedDissipativeEnergy
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.Tactic.Positivity
 
 /-! Explicit bounds for a dissipative energy inequality with source and lower-order terms. -/
@@ -206,5 +207,72 @@ theorem dissipative_energy_bounds_of_integral_budget {T K g P : ℝ} (hT : 0 ≤
     have eq : a * (T * (S*N)) + L*N = L * (1 + T*P*S) * N := by dsimp only [a]; ring
     rw [← eq]
     linarith only [H, hET, bound]
+
+open Filter in
+/-- An almost-everywhere differential inequality for an absolutely
+continuous energy controls both its trace and the full accumulated
+dissipation, with integrable source and dissipation. -/
+theorem dissipative_energy_le_of_ae_hasDerivAt {s T K : ℝ} (hsT : s ≤ T) (hK : 0 ≤ K)
+    (E D F : ℝ → ℝ) (hE : AbsolutelyContinuousOnInterval E s T)
+    (hD : IntervalIntegrable D volume s T) (hF : IntervalIntegrable F volume s T)
+    (hD₀ : ∀ᵐ z, z ∈ Ioo s T → 0 ≤ D z)
+    (hF₀ : ∀ᵐ z, z ∈ Ioo s T → 0 ≤ F z)
+    (hIneq : ∀ᵐ z, z ∈ Ioo s T → ∃ d, HasDerivAt E d z ∧ d+D z ≤ K*E z+F z) :
+    ∀ t ∈ Icc s T,
+      E t+(∫ z in s..t, D z) ≤ Real.exp (K*(t-s))*(E s+∫ z in s..t, F z) := by
+  intro t ht
+  let q (z : ℝ) := Real.exp (-K*(z-s))
+  let W (z : ℝ) := q z * E z
+  have hq : ContDiff ℝ 1 q := by unfold q; fun_prop
+  have hWt : AbsolutelyContinuousOnInterval W s t := by
+    have hE' := hE.mono (by rw [uIcc_of_le ht.1, uIcc_of_le hsT]; exact Icc_subset_Icc_right ht.2)
+    exact hq.contDiffOn.absolutelyContinuousOnInterval.mul hE'
+  have hiD : IntervalIntegrable D volume s t :=
+    hD.mono_set (by rw [uIcc_of_le ht.1, uIcc_of_le hsT]; exact Icc_subset_Icc_right ht.2)
+  have hiF : IntervalIntegrable F volume s t :=
+    hF.mono_set (by rw [uIcc_of_le ht.1, uIcc_of_le hsT]; exact Icc_subset_Icc_right ht.2)
+  have hqD : IntervalIntegrable (fun z => q z*D z) volume s t :=
+    hiD.continuousOn_mul hq.continuous.continuousOn
+  have hqF : IntervalIntegrable (fun z => q z*F z) volume s t :=
+    hiF.continuousOn_mul hq.continuous.continuousOn
+  have hp (z : ℝ) : HasDerivAt q (-K*q z) z := by
+    have h := (((hasDerivAt_id z).sub_const s).const_mul (-K)).exp
+    simpa only [q, id_eq, mul_one, mul_comm] using h
+  have hae (P : ℝ → Prop) (h : ∀ᵐ z, z ∈ Ioo s T → P z) : ∀ᵐ z ∂volume.restrict (Icc s t), P z := by
+    rw [← restrict_Ioo_eq_restrict_Icc]
+    exact (ae_restrict_iff' measurableSet_Ioo).2 (h.mono fun _ hz hzt => hz (Ioo_subset_Ioo_right ht.2 hzt))
+  have hderiv : ∀ᵐ z ∂volume.restrict (Icc s t), deriv W z+q z*D z ≤ q z*F z := by
+    filter_upwards [hae _ hIneq] with z hz
+    obtain ⟨d, hd, hi⟩ := hz
+    unfold W
+    rw [((hp z).fun_mul hd).deriv]
+    have h := mul_le_mul_of_nonneg_left hi (Real.exp_nonneg _ : 0 ≤ q z)
+    linarith only [h, show -K*q z*E z + q z*d + q z*D z = q z*(d+D z) - q z*(K*E z) by ring]
+  have hInt := intervalIntegral.integral_mono_ae_restrict ht.1
+    (hWt.intervalIntegrable_deriv.add hqD) hqF hderiv
+  rw [intervalIntegral.integral_add hWt.intervalIntegrable_deriv hqD, hWt.integral_deriv_eq_sub] at hInt
+  have hL : (∫ z in s..t, q t*D z) ≤ ∫ z in s..t, q z*D z := by
+    apply intervalIntegral.integral_mono_ae_restrict ht.1 (hiD.const_mul _) hqD
+    filter_upwards [hae _ hD₀, ae_restrict_mem measurableSet_Icc] with z hz hzt
+    have hq' : q t ≤ q z := Real.exp_le_exp.mpr
+      (mul_le_mul_of_nonpos_left (sub_le_sub_right hzt.2 s) (neg_nonpos.mpr hK))
+    exact mul_le_mul_of_nonneg_right hq' hz
+  have hR : (∫ z in s..t, q z*F z) ≤ ∫ z in s..t, F z := by
+    apply intervalIntegral.integral_mono_ae_restrict ht.1 hqF hiF
+    filter_upwards [hae _ hF₀, ae_restrict_mem measurableSet_Icc] with z hz hzt
+    have hq' : q z ≤ 1 := Real.exp_le_one_iff.mpr
+      (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hK) (sub_nonneg.mpr hzt.1))
+    exact (mul_le_mul_of_nonneg_right hq' hz).trans_eq (one_mul _)
+  rw [intervalIntegral.integral_const_mul] at hL
+  have hqs : q s = 1 := by simp [q]
+  have hQ : 0 < q t := Real.exp_pos _
+  apply (le_of_mul_le_mul_left _ hQ)
+  have hqt : q t*Real.exp (K*(t-s)) = 1 := by
+    change Real.exp (-K*(t-s))*Real.exp (K*(t-s)) = 1
+    rw [← Real.exp_add, show -K*(t-s)+K*(t-s)=0 by ring, Real.exp_zero]
+  rw [← mul_assoc, hqt, one_mul, mul_add]
+  change q t*E t-q s*E s+(∫ z in s..t, q z*D z) ≤ _ at hInt
+  rw [hqs, one_mul] at hInt
+  linarith only [hInt, hL, hR]
 
 end DufetelleMath.Analysis

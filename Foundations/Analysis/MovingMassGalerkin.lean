@@ -1,4 +1,5 @@
 import Foundations.Analysis.LinearVolterraInitialValue
+import Foundations.Analysis.DissipativeEnergyBudget
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.ParametricIntegral
@@ -367,5 +368,145 @@ theorem exists_expTilt_galerkin_energy_curve [DecidableEq ι]
     hasDerivAt_expTiltMass_entry μ hfactor hbasis hpos (htilt t ht') i j (h₀ i j) (h₁ i j)
 
 end Energy
+
+private theorem absolutelyContinuousOnInterval_finset_sum
+    {ι : Type*} (s : Finset ι) {a b : ℝ} (f : ι → ℝ → ℝ)
+    (h : ∀ i ∈ s, AbsolutelyContinuousOnInterval (f i) a b) :
+    AbsolutelyContinuousOnInterval (fun t => ∑ i ∈ s, f i t) a b := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+    simp only [Finset.sum_empty]
+    exact (contDiffOn_const (n := 1)).absolutelyContinuousOnInterval
+  | @insert i s hi ih =>
+    have h₁ := h i (Finset.mem_insert_self i s)
+    have h₂ := ih (fun j hj => h j (Finset.mem_insert_of_mem hj))
+    simp only [Finset.sum_insert hi]
+    exact h₁.add h₂
+
+/-- The scalar quadratic energy of an absolutely continuous coefficient
+curve and an entrywise absolutely continuous mass matrix is absolutely continuous. -/
+theorem absolutelyContinuousOnInterval_moving_matrix_energy_of_coordinates
+    {ι : Type*} [Fintype ι] {a b : ℝ} (mass : ℝ → Matrix ι ι ℝ) (z : ℝ → ι → ℝ)
+    (hM : ∀ i j, AbsolutelyContinuousOnInterval (fun t => mass t i j) a b)
+    (hzi : ∀ i, AbsolutelyContinuousOnInterval (fun t => z t i) a b) :
+    AbsolutelyContinuousOnInterval (fun t => z t ⬝ᵥ (mass t *ᵥ z t)) a b := by
+  unfold Matrix.mulVec dotProduct
+  exact absolutelyContinuousOnInterval_finset_sum Finset.univ _ fun i _ =>
+    (hzi i).mul (absolutelyContinuousOnInterval_finset_sum Finset.univ _ fun j _ => (hM i j).mul (hzi j))
+
+/-- An integral Galerkin curve with an integrable coordinate source has
+absolutely continuous coefficients and moving-mass energy. -/
+theorem absolutelyContinuousOnInterval_moving_galerkin_integral
+    {ι : Type*} [Fintype ι] {T : ℝ} (hT : 0 ≤ T)
+    (mass : ℝ → Matrix ι ι ℝ) (z : ℝ → ι → ℝ) (rate : ℝ → ι → ℝ)
+    (initial : ι → ℝ) (hRate : IntervalIntegrable rate volume 0 T)
+    (hEq : ∀ t ∈ Icc 0 T, z t = initial + ∫ s in 0..t, rate s)
+    (hMass : ∀ i j, ContDiffOn ℝ 1 (fun t => mass t i j) (Icc 0 T)) :
+    (∀ i, AbsolutelyContinuousOnInterval (fun t => z t i) 0 T) ∧
+      AbsolutelyContinuousOnInterval (fun t => z t ⬝ᵥ (mass t *ᵥ z t)) 0 T := by
+  have hz (i : ι) : AbsolutelyContinuousOnInterval (fun t => z t i) 0 T := by
+    let eval : (ι → ℝ) →L[ℝ] ℝ := ContinuousLinearMap.proj i
+    have hi : IntervalIntegrable (fun t => eval (rate t)) volume 0 T := ⟨eval.integrable_comp hRate.1, eval.integrable_comp hRate.2⟩
+    have hint := hi.absolutelyContinuousOnInterval_intervalIntegral (c := 0) (by simp)
+    have hConst : ContDiffOn ℝ 1 (fun _ : ℝ => initial i) (uIcc (0 : ℝ) T) := contDiffOn_const
+    apply (hConst.absolutelyContinuousOnInterval.add hint).congr
+    rw [uIcc_of_le hT]
+    intro t ht
+    change initial i + (∫ s in 0..t, eval (rate s)) = z t i
+    have hsub : IntervalIntegrable rate volume 0 t := hRate.mono_set
+      (by rw [uIcc_of_le hT, uIcc_of_le ht.1]; exact Icc_subset_Icc_right ht.2)
+    rw [eval.intervalIntegral_comp_comm hsub, hEq t ht]
+    rfl
+  refine ⟨hz, absolutelyContinuousOnInterval_moving_matrix_energy_of_coordinates mass z (fun i j => ?_) hz⟩
+  exact ((uIcc_of_le hT).symm ▸ hMass i j).absolutelyContinuousOnInterval
+
+/-- A Gårding budget for the finite moving-mass Galerkin equations gives
+an energy bound for an integrable source and dissipation. -/
+theorem exists_expTilt_galerkin_energy_bound
+    {ι Ω : Type*} [Fintype ι] [DecidableEq ι] [MeasurableSpace Ω]
+    (μ : Measure Ω) (factor : Ω → ℝ) (basis : ι → Ω → ℝ)
+    (hFactor : AEStronglyMeasurable factor μ) (hBasis : ∀ i, AEStronglyMeasurable (basis i) μ)
+    (hPos : ∀ᵐ ω ∂μ, 0 ≤ factor ω) {a L T K upper : ℝ} (hT : 0 ≤ T) (hK : 0 ≤ K)
+    (hTilt : ∀ t ∈ Icc 0 T, a-L*t < upper)
+    (h₀ : ∀ i j, Integrable (fun ω => Real.exp (upper*factor ω)*(basis i ω*basis j ω)) μ)
+    (h₁ : ∀ i j, Integrable (fun ω => Real.exp (upper*factor ω)*(factor ω*(basis i ω*basis j ω))) μ)
+    (h₂ : ∀ i j, Integrable (fun ω => Real.exp (upper*factor ω)*(factor ω*(factor ω*(basis i ω*basis j ω)))) μ)
+    (hIndependent : ∀ x : ι → ℝ, (fun ω => ∑ i, x i*basis i ω) =ᵐ[μ] 0 → x = 0)
+    (stiffness : C(Icc (0 : ℝ) T, Matrix ι ι ℝ))
+    (source : ℝ → ι → ℝ) (hSource : IntervalIntegrable source volume 0 T) (initial : ι → ℝ)
+    (D : ℝ → (ι → ℝ) → ℝ) (hD : Continuous (Function.uncurry D))
+    (hD₀ : ∀ t v, 0 ≤ D t v) (F : ℝ → ℝ) (hF : IntervalIntegrable F volume 0 T)
+    (hF₀ : ∀ᵐ t, t ∈ Ioo (0 : ℝ) T → 0 ≤ F t)
+    (hBudget : ∀ᵐ t, t ∈ Ioo (0 : ℝ) T → ∀ v : ι → ℝ,
+      let M := expTiltMass μ factor basis a L t
+      let W := weightedMassMatrix μ (fun ω => Real.exp ((a-L*t)*factor ω)*factor ω) basis
+      2*(v ⬝ᵥ source t)-L*(v ⬝ᵥ (W *ᵥ v))-2*(v ⬝ᵥ (stiffness (projIcc 0 T hT t) *ᵥ v))+D t v ≤
+        K*(v ⬝ᵥ (M *ᵥ v))+F t) :
+    ∃ z : C(Icc (0 : ℝ) T, ι → ℝ), z ⟨0, le_rfl, hT⟩ = initial ∧
+      let path t := z (projIcc 0 T hT t)
+      let E t := path t ⬝ᵥ (expTiltMass μ factor basis a L t *ᵥ path t)
+      AbsolutelyContinuousOnInterval E 0 T ∧
+      ∀ t ∈ Icc (0 : ℝ) T, E t + (∫ s in 0..t, D s (path s)) ≤
+        Real.exp (K*t)*(E 0 + ∫ s in 0..t, F s) := by
+  obtain ⟨mass, hMass⟩ := exists_expTiltMass_continuousMap μ factor basis hFactor hBasis hPos
+    hTilt h₀ h₁ hIndependent
+  obtain ⟨z, ⟨hIntegral, hTrace, hODE⟩, _⟩ :=
+    exists_unique_galerkin_mass_curve hT mass stiffness (fun t => (hMass t).2) source hSource initial
+  refine ⟨z, hTrace, ?_⟩
+  dsimp only
+  let path t := z (projIcc 0 T hT t)
+  let Mat t := expTiltMass μ factor basis a L t
+  let rate t := (mass (projIcc 0 T hT t))⁻¹ *ᵥ (source t - stiffness (projIcc 0 T hT t) *ᵥ path t)
+  have hPath : Continuous path := z.continuous.comp continuous_projIcc
+  have hKz : Continuous (fun t => stiffness (projIcc 0 T hT t) *ᵥ path t) :=
+    (stiffness.continuous.comp continuous_projIcc).matrix_mulVec hPath
+  have hInv : Continuous (fun t : Icc (0 : ℝ) T => (mass t)⁻¹) := by
+    apply continuous_iff_continuousAt.mpr
+    intro t
+    have hdet := (Matrix.isUnit_iff_isUnit_det (mass t)).mp (hMass t).2.isUnit
+    have hr : ContinuousAt Ring.inverse (mass t).det := by
+      rw [Ring.inverse_eq_inv']
+      exact continuousAt_inv₀ hdet.ne_zero
+    exact (continuousAt_matrix_inv (mass t) hr).comp mass.continuous.continuousAt
+  let B : C(Icc (0 : ℝ) T, (ι → ℝ) →L[ℝ] (ι → ℝ)) :=
+    ⟨fun t => matrixOperator ((mass t)⁻¹), continuous_matrixOperator.comp hInv⟩
+  have hRate : IntervalIntegrable rate volume 0 T := by
+    have hR := hSource.sub (hKz.intervalIntegrable 0 T)
+    rw [intervalIntegrable_iff] at hR ⊢
+    refine (hR.norm.const_mul ‖B‖).mono' ?_ ?_
+    · exact (continuous_fst.clm_apply continuous_snd).comp_aestronglyMeasurable
+        ((B.continuous.comp continuous_projIcc).aestronglyMeasurable.prodMk hR.1)
+    · exact Eventually.of_forall (fun t =>
+        ((B (projIcc 0 T hT t)).le_opNorm _).trans
+          (mul_le_mul_of_nonneg_right (B.norm_coe_le_norm _) (norm_nonneg _)))
+  have hMat (i j : ι) : ContDiffOn ℝ 1 (fun t => Mat t i j) (Icc 0 T) :=
+    (contDiffOn_expTilt_integral μ hFactor ((hBasis i).mul (hBasis j)) hPos (h₀ i j) (h₁ i j) (h₂ i j)).comp
+      (show ContDiffOn ℝ 1 (fun t => a-L*t) (Icc 0 T) by fun_prop) hTilt
+  have hAC := (absolutelyContinuousOnInterval_moving_galerkin_integral hT Mat path rate initial hRate
+    (fun t ht => by
+      change z (projIcc 0 T hT t) = _
+      rw [projIcc_of_mem hT ht]
+      exact hIntegral ⟨t, ht⟩) hMat).2
+  refine ⟨hAC, ?_⟩
+  have hDifferential : ∀ᵐ t, t ∈ Ioo (0 : ℝ) T → ∃ d,
+      HasDerivAt (fun t => path t ⬝ᵥ (Mat t *ᵥ path t)) d t ∧
+      d+D t (path t) ≤ K*(path t ⬝ᵥ (Mat t *ᵥ path t))+F t := by
+    filter_upwards [hODE, hBudget] with t hDiffe hB hout
+    obtain ⟨dz, hDerivative, hEq⟩ := hDiffe hout
+    have ht' := Ioo_subset_Icc_self hout
+    have hmt : mass (projIcc 0 T hT t) = Mat t := by rw [projIcc_of_mem hT ht']; exact (hMass ⟨t, ht'⟩).1
+    rw [hmt] at hEq
+    let W := weightedMassMatrix μ (fun ω => Real.exp ((a-L*t)*factor ω)*factor ω) basis
+    obtain ⟨d, hd, he⟩ := moving_matrix_energy_balance (M := Mat) (W := W)
+      (fun i j => by simpa only [W, weightedMassMatrix, mul_assoc] using
+        hasDerivAt_expTiltMass_entry μ hFactor hBasis hPos (hTilt t ht') i j (h₀ i j) (h₁ i j))
+      hDerivative (weightedMassMatrix_transpose μ _ _) hEq
+    exact ⟨d, hd, by have hb := hB hout (path t); dsimp only at hb; linarith only [hb, he]⟩
+  intro t ht
+  simpa only [sub_zero] using dissipative_energy_le_of_ae_hasDerivAt hT hK
+    (fun t => path t ⬝ᵥ (Mat t *ᵥ path t)) (fun t => D t (path t)) F hAC
+    ((hD.comp (continuous_id.prodMk hPath)).intervalIntegrable 0 T) hF
+    (Eventually.of_forall (fun t _ => hD₀ t _)) hF₀ hDifferential t ht
 
 end DufetelleMath.Analysis
