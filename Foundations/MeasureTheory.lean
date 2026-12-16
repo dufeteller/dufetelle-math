@@ -25,6 +25,7 @@ import Foundations.MeasureTheory.ProductAlmostEverywhere
 import Foundations.MeasureTheory.SpaceTimeL2Translations
 import Foundations.MeasureTheory.WeightedQuadraticResidual
 import Foundations.MeasureTheory.ExpectedLinearResponse
+import Foundations.MeasureTheory.ContinuousL2Duality
 
 /-!
 # Measure theory

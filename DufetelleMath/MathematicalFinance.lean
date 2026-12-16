@@ -296,5 +296,8 @@ import DufetelleMath.MathematicalFinance.VarianceClockPhysicalCalibrationC11
 import DufetelleMath.MathematicalFinance.VarianceClockWeightedVarianceCalibrationC11
 import DufetelleMath.MathematicalFinance.LampertiFlowVariation
 import DufetelleMath.MathematicalFinance.TimeDependentLamperti
+import DufetelleMath.MathematicalFinance.VarianceClockCausalL2Extension
+import DufetelleMath.MathematicalFinance.VarianceClockCausalKernel
+import DufetelleMath.MathematicalFinance.VarianceClockCausalL2Inverse
 
 /-! Calibration, local stochastic volatility and strong realization. -/

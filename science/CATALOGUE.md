@@ -2194,6 +2194,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicPhysicalReferenceBranch`
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Bounded L² inverse of normalized variance-clock feedback
+
+`dfm.finance.variance-clock-normalized-l2-inverse` · Level A · Certified
+
+**Hypotheses.** The linear feedback satisfies a prefix L² energy bound on continuous curves on a finite horizon.
+
+**Conclusion.** The identity plus the extended feedback is continuously invertible on L². On continuous shocks its inverse agrees with the continuous-curve inverse.
+
+**Formal proof.** Apply the exponential weight to invert the feedback on continuous curves and lift that inverse to L² using the continuous range of the causal part.
+
+**Scope.** The operator is normalized to have identity as its diagonal term.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_varianceClock_causalL2_feedback_inverse`
+after `import DufetelleMath.MathematicalFinance.VarianceClockCausalL2Inverse`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockCausalL2Inverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Butterfly price extrema at exact grid put prices
 
 `dfm.finance.exact-grid-butterfly-extrema` · Level A · Certified
@@ -2814,6 +2831,23 @@ after `import DufetelleMath.MathematicalFinance.ComplexVolatilityGaussian`. [Lea
 
 Lean declaration `DufetelleMath.MathematicalFinance.fixingCellMalliavinVariance_reciprocal_le`
 after `import DufetelleMath.MathematicalFinance.FixingMalliavinWeights`. [Lean source](../DufetelleMath/MathematicalFinance/FixingMalliavinWeights.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Jointly measurable kernel for the variance-clock differential
+
+`dfm.finance.variance-clock-joint-causal-kernel` · Level A · Certified
+
+**Hypotheses.** A differential on continuous curves satisfies a square-root prefix energy bound.
+
+**Conclusion.** A jointly measurable kernel represents every fixing-time evaluation. Its rows have uniform L² norm and vanish after the fixing date.
+
+**Formal proof.** Extend the differential to L². Use Riesz on each prefix and reconstruct a jointly measurable representative of the resulting Hilbert-space field.
+
+**Scope.** The uniform row norm is controlled by the supplied prefix energy constant.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_varianceClock_joint_causal_kernel`
+after `import DufetelleMath.MathematicalFinance.VarianceClockCausalKernel`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockCausalKernel.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
