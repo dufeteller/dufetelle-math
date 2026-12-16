@@ -19,6 +19,8 @@ import Foundations.Probability.InverseMomentAveraging
 import Foundations.Probability.ConditionalPinsker
 import Foundations.Probability.LikelihoodVariations
 import Foundations.Probability.FactorialMomentExponential
+import Foundations.Probability.OccupationFactorialBudget
+import Foundations.Probability.OccupationKacRecursion
 import Foundations.Probability.FourierPeriodizationBudget
 import Foundations.Probability.InverseOccupationInterpolation
 import Foundations.Probability.ReservedNoiseKinkBound

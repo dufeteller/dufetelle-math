@@ -3,6 +3,29 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.terminal-smile-single-inverse-moment-scores",
+      "title": "Terminal smile transport score bounds with one inverse reserve moment",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.terminalSmile_transport_scores_one_inverse_moment",
+      "import_module": "DufetelleMath.MathematicalFinance.TerminalSmileOccupationScores",
+      "keywords": [
+        "terminal smile",
+        "Gaussian transport",
+        "conditional occupation",
+        "inverse reserve moment"
+      ],
+      "hypotheses": "The nonnegative score envelope has uniformly bounded conditional second moment before the active window. The inverse variance and its product with the standardized Gaussian square have bounded first moments. The two scores satisfy their pointwise envelope inequalities.",
+      "conclusion": "The first score has bounded second moment and the mixed second score has bounded first absolute moment, with the explicit constants of the fixing estimate.",
+      "proof": "Use the restricted square-root bound and extend domination on each past event to all nonnegative past-measurable weights. The Gaussian square consumes one inverse variance moment when the two variables are independent.",
+      "limits": "The theorem applies to scores satisfying the envelope and conditioning hypotheses. Differentiability in total variation of the physical law requires construction of the active-window flow and its variations.",
+      "related": [
+        "dfm.finance.terminal-smile-uniform-window-limit"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.terminal-smile-spatial-inverse-obstruction",
       "title": "Failure of bounded inversion for compactly supported spatial smile directions",
       "domain": "mathematical-finance",

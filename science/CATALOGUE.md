@@ -4190,6 +4190,23 @@ after `import DufetelleMath.MathematicalFinance.GaussianTransportBorelRemainder`
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Terminal smile transport score bounds with one inverse reserve moment
+
+`dfm.finance.terminal-smile-single-inverse-moment-scores` · Level A · Certified
+
+**Hypotheses.** The nonnegative score envelope has uniformly bounded conditional second moment before the active window. The inverse variance and its product with the standardized Gaussian square have bounded first moments. The two scores satisfy their pointwise envelope inequalities.
+
+**Conclusion.** The first score has bounded second moment and the mixed second score has bounded first absolute moment, with the explicit constants of the fixing estimate.
+
+**Formal proof.** Use the restricted square-root bound and extend domination on each past event to all nonnegative past-measurable weights. The Gaussian square consumes one inverse variance moment when the two variables are independent.
+
+**Scope.** The theorem applies to scores satisfying the envelope and conditioning hypotheses. Differentiability in total variation of the physical law requires construction of the active-window flow and its variations.
+
+Lean declaration `DufetelleMath.MathematicalFinance.terminalSmile_transport_scores_one_inverse_moment`
+after `import DufetelleMath.MathematicalFinance.TerminalSmileOccupationScores`. [Lean source](../DufetelleMath/MathematicalFinance/TerminalSmileOccupationScores.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Terminal strike adjoint separates a digital from finite put quotes
 
 `dfm.finance.terminal-adjoint-separates-digital-from-puts` · Level A · Certified
