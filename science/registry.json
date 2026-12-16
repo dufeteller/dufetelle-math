@@ -3,6 +3,28 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.analysis.parametric-borel-log-leverage",
+      "title": "Compactly supported all-order time jets for one positive leverage",
+      "domain": "analysis",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.Analysis.exists_smooth_positive_leverage_of_logTimeJets",
+      "import_module": "Foundations.Analysis.ParametricBorelExtension",
+      "keywords": [
+        "Borel extension",
+        "time jets",
+        "spatial parameter",
+        "compact support",
+        "positive leverage"
+      ],
+      "hypotheses": "A sequence of smooth spatial jets vanishes outside one compact set.",
+      "conclusion": "One smooth uniformly positive and bounded leverage has the given time derivatives of the logarithm of its square at the initial slice. It is one off the compact band and all derivatives of its difference from one are bounded.",
+      "proof": "Scale each cutoff monomial in time so that its partial derivatives through half its degree have a geometric bound. Sum in the smooth topology, evaluate the time derivatives at zero, and exponentiate half the extension.",
+      "limits": "The jets are given as data. Their identification with the physical conditional moment dynamics needs the separate all-order stochastic remainder argument.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.terminal-smile-single-inverse-moment-scores",
       "title": "Terminal smile transport score bounds with one inverse reserve moment",
       "domain": "mathematical-finance",

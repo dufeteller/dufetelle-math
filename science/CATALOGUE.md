@@ -158,6 +158,23 @@ after `import Foundations.Analysis.ComplexCauchyBounds`. [Lean source](../Founda
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Compactly supported all-order time jets for one positive leverage
+
+`dfm.analysis.parametric-borel-log-leverage` · Level A · Certified
+
+**Hypotheses.** A sequence of smooth spatial jets vanishes outside one compact set.
+
+**Conclusion.** One smooth uniformly positive and bounded leverage has the given time derivatives of the logarithm of its square at the initial slice. It is one off the compact band and all derivatives of its difference from one are bounded.
+
+**Formal proof.** Scale each cutoff monomial in time so that its partial derivatives through half its degree have a geometric bound. Sum in the smooth topology, evaluate the time derivatives at zero, and exponentiate half the extension.
+
+**Scope.** The jets are given as data. Their identification with the physical conditional moment dynamics needs the separate all-order stochastic remainder argument.
+
+Lean declaration `DufetelleMath.Analysis.exists_smooth_positive_leverage_of_logTimeJets`
+after `import Foundations.Analysis.ParametricBorelExtension`. [Lean source](../Foundations/Analysis/ParametricBorelExtension.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Conjugacy and norm of the change in a transposed terminal trace
 
 `dfm.analysis.terminal-adjoint-operator-perturbation` · Level A · Certified
