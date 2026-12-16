@@ -8462,6 +8462,29 @@
         "dfm.finance.cir-heavy-to-light-weak-test"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-heavy-restricted-evolution",
+      "title": "Restriction of the heavy CIR time evolution through divided tests",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirEvolution_restrict_heavy_of_spatial_tests",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRHeavyLightEvolutionTests",
+      "keywords": [
+        "CIR factor",
+        "Bochner derivative",
+        "weighted evolution",
+        "weak tests"
+      ],
+      "status": "certified",
+      "hypotheses": "The heavy evolution is solved on the closed CIR graph and the spatial forms and sources agree on compact tests after dividing the heavy test by its factor weight.",
+      "conclusion": "The restriction of the heavy state solves the light zero-trace equation with its own dual derivative.",
+      "proof": "Select a countable dense sequence of compact test jets. Use the exact mass pairing and reconstruction of the derivative from the restricted form and source.",
+      "limits": "The form and source pairing identities are hypotheses of the time evolution transfer.",
+      "related": [
+        "dfm.finance.cir-heavy-light-local-form-transfer"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

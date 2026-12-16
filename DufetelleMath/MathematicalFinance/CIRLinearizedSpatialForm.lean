@@ -126,6 +126,42 @@ noncomputable def cirRankOneHorizontalFlux {ν rate : ℝ} (hν : 1 < ν) (hr : 
   (boundedRealLpMultiplier ha hA).comp (t.comp dx) +
     (boundedRealLpMultiplier hb hB).comp (i.comp m) + (boundedRealLpMultiplier hc hC).comp (t.comp m)
 
+/-- The three bounded tensor lifts paired with price moments give the
+pointwise normalized rank-one current. -/
+theorem cirRankOneFluxFromMoments_ae {ν rate : ℝ} (hν : 1 < ν) (hr : 0 < rate)
+    (j : ℝ) (heavy : Bool)
+    {a b c : ℝ × ℝ → ℝ} {A B C : ℝ}
+    (ha : AEStronglyMeasurable a (cirEnergyMeasure ν rate j heavy))
+    (hb : AEStronglyMeasurable b (cirEnergyMeasure ν rate j heavy))
+    (hc : AEStronglyMeasurable c (cirEnergyMeasure ν rate j heavy))
+    (hA : ∀ᵐ z ∂cirEnergyMeasure ν rate j heavy, ‖a z‖ ≤ A)
+    (hB : ∀ᵐ z ∂cirEnergyMeasure ν rate j heavy, ‖b z‖ ≤ B)
+    (hC : ∀ᵐ z ∂cirEnergyMeasure ν rate j heavy, ‖c z‖ ≤ C)
+    (k kx : Lp ℝ 2 (volume.withDensity (ENNReal.ofReal ∘ cirPriceBandWeight j))) :
+    let tx := cirRankOneFactorLift hν hr j heavy false kx
+    let tk := cirRankOneFactorLift hν hr j heavy false k
+    let ik := cirRankOneFactorLift hν hr j heavy true k
+    ((boundedRealLpMultiplier ha hA tx + boundedRealLpMultiplier hb hB ik +
+        boundedRealLpMultiplier hc hC tk : Lp ℝ 2 (cirEnergyMeasure ν rate j heavy))
+      : (ℝ × ℝ) → ℝ) =ᵐ[cirEnergyMeasure ν rate j heavy] fun z =>
+        a z*kx z.1*Real.sqrt (rate*z.2/ν) +
+          b z*k z.1*(Real.sqrt (rate*z.2/ν))⁻¹ + c z*k z.1*Real.sqrt (rate*z.2/ν) := by
+  intro tx tk ik
+  let ax := boundedRealLpMultiplier ha hA tx
+  let bk := boundedRealLpMultiplier hb hB ik
+  let ck := boundedRealLpMultiplier hc hC tk
+  change (ax+bk+ck : Lp ℝ 2 _) =ᵐ[_] _
+  filter_upwards [Lp.coeFn_add (ax+bk) ck, Lp.coeFn_add ax bk,
+    boundedRealLpMultiplier_ae ha hA tx, boundedRealLpMultiplier_ae hb hB ik,
+    boundedRealLpMultiplier_ae hc hC tk, cirRankOneFactorLift_ae hν hr j heavy false kx,
+    cirRankOneFactorLift_ae hν hr j heavy true k, cirRankOneFactorLift_ae hν hr j heavy false k]
+    with z h₀ h₁ hax hbk hck htx hik htk
+  change tx z = kx z.1 * Real.sqrt (rate*z.2/ν) at htx
+  change ik z = k z.1 * (Real.sqrt (rate*z.2/ν))⁻¹ at hik
+  change tk z = k z.1 * Real.sqrt (rate*z.2/ν) at htk
+  rw [h₀, Pi.add_apply, h₁, Pi.add_apply, hax, hbk, hck, htx, hik, htk]
+  ring
+
 /-- The physical rank-one flux evaluates as the sum of the three
 coefficient-weighted moment lifts, at either weight. -/
 theorem cirRankOneHorizontalFlux_ae {ν rate : ℝ} (hν : 1 < ν) (hr : 0 < rate)
@@ -145,23 +181,7 @@ theorem cirRankOneHorizontalFlux_ae {ν rate : ℝ} (hν : 1 < ν) (hr : 0 < rat
         a z*kx z.1*Real.sqrt (rate*z.2/ν) +
           b z*k z.1*(Real.sqrt (rate*z.2/ν))⁻¹ + c z*k z.1*Real.sqrt (rate*z.2/ν) := by
   intro k kx
-  let tx := cirRankOneFactorLift hν hr j heavy false kx
-  let tk := cirRankOneFactorLift hν hr j heavy false k
-  let ik := cirRankOneFactorLift hν hr j heavy true k
-  let ax := boundedRealLpMultiplier ha hA tx
-  let bk := boundedRealLpMultiplier hb hB ik
-  let ck := boundedRealLpMultiplier hc hC tk
-  change (ax+bk+ck : Lp ℝ 2 _) =ᵐ[_] _
-  filter_upwards [Lp.coeFn_add (ax+bk) ck, Lp.coeFn_add ax bk,
-    boundedRealLpMultiplier_ae ha hA tx, boundedRealLpMultiplier_ae hb hB ik,
-    boundedRealLpMultiplier_ae hc hC tk, cirRankOneFactorLift_ae hν hr j heavy false kx,
-    cirRankOneFactorLift_ae hν hr j heavy true k, cirRankOneFactorLift_ae hν hr j heavy false k]
-    with z h₀ h₁ hax hbk hck htx hik htk
-  change tx z = kx z.1 * Real.sqrt (rate*z.2/ν) at htx
-  change ik z = k z.1 * (Real.sqrt (rate*z.2/ν))⁻¹ at hik
-  change tk z = k z.1 * Real.sqrt (rate*z.2/ν) at htk
-  rw [h₀, Pi.add_apply, h₁, Pi.add_apply, hax, hbk, hck, htx, hik, htk]
-  ring
+  exact cirRankOneFluxFromMoments_ae hν hr j heavy ha hb hc hA hB hC k kx
 
 private theorem ae_norm_boundedLp {μ : Measure (ℝ × ℝ)} (b : Lp ℝ ⊤ μ) :
     ∀ᵐ z ∂μ, ‖b z‖ ≤ ‖b‖ := by

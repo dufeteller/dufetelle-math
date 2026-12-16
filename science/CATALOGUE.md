@@ -5206,6 +5206,23 @@ after `import DufetelleMath.MathematicalFinance.PutRibbonCalibration`. [Lean sou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Restriction of the heavy CIR time evolution through divided tests
+
+`dfm.finance.cir-heavy-restricted-evolution` · Level B · Certified
+
+**Hypotheses.** The heavy evolution is solved on the closed CIR graph and the spatial forms and sources agree on compact tests after dividing the heavy test by its factor weight.
+
+**Conclusion.** The restriction of the heavy state solves the light zero-trace equation with its own dual derivative.
+
+**Formal proof.** Select a countable dense sequence of compact test jets. Use the exact mass pairing and reconstruction of the derivative from the restricted form and source.
+
+**Scope.** The form and source pairing identities are hypotheses of the time evolution transfer.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirEvolution_restrict_heavy_of_spatial_tests`
+after `import DufetelleMath.MathematicalFinance.CIRHeavyLightEvolutionTests`. [Lean source](../DufetelleMath/MathematicalFinance/CIRHeavyLightEvolutionTests.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Reuse of one-fixing price witnesses across quote sets
 
 `dfm.finance.one-fixing-witness-reuse` · Level B · Certified
