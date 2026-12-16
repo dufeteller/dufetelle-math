@@ -3463,6 +3463,23 @@ after `import DufetelleMath.MathematicalFinance.GaussianTransportMixedDerivative
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Mixed terminal transport score tested against compact pullbacks
+
+`dfm.finance.terminal-smile-mixed-transport-score` · Level A · Certified
+
+**Hypotheses.** The terminal transport has a smooth reciprocal derivative. The test and weighted variations are smooth, and the test pulled back by the transport has compact support.
+
+**Conclusion.** The pair of first- and second-derivative test integrals equals the integral of the undifferentiated test against the mixed score numerator.
+
+**Formal proof.** Use the reciprocal derivative to differentiate in the terminal coordinate. Apply integration by parts twice to the product of first variations and once to the mixed variation.
+
+**Scope.** This is a weak identity for given transport variations. The active-window flow must be shown to provide those variations and to satisfy the physical occupation envelopes.
+
+Lean declaration `DufetelleMath.MathematicalFinance.terminalSmile_transport_mixed_score_test`
+after `import DufetelleMath.MathematicalFinance.TerminalSmileTransportScores`. [Lean source](../DufetelleMath/MathematicalFinance/TerminalSmileTransportScores.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Model-risk lower bound from paired market witnesses
 
 `dfm.finance.model-risk-half-gap` · Level A · Certified
