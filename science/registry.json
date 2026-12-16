@@ -8274,6 +8274,30 @@
         "dfm.analysis.fixed-pivot-galerkin-inverse"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-light-stationary-physical-garding",
+      "title": "Gårding inequality for the light physical stationary CIR form",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirStationaryLightPhysical_garding",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRStationaryPhysicalGarding",
+      "keywords": [
+        "CIR factor",
+        "Gårding inequality",
+        "stationary gamma",
+        "physical coefficients"
+      ],
+      "status": "certified",
+      "hypotheses": "The stationary gamma shape exceeds one, correlation is uniformly below one in absolute value, and the actual affine, covariance, price-score and reaction coefficients satisfy the given uniform envelopes.",
+      "conclusion": "The true light form controls the horizontal and vertical gradient energies up to mass and first-factor-moment terms. Below the explicit variance threshold it satisfies a uniform Gårding estimate on the closed centered graph.",
+      "proof": "Split the exact physical diagonal form. Apply the principal margin, transport cancellation and the affine, rank-one, score and reaction estimates. Absorb the remaining first factor moment by the gamma Hardy inequality.",
+      "limits": "The result is for the light stationary weight. The time family and heavier regularity require separate estimates.",
+      "related": [
+        "dfm.finance.cir-light-spatial-diagonal-energy",
+        "dfm.finance.cir-centered-fixed-pivot-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

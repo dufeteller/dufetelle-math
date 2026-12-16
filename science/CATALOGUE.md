@@ -5053,6 +5053,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCenteredTimeInverse`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Gårding inequality for the light physical stationary CIR form
+
+`dfm.finance.cir-light-stationary-physical-garding` · Level B · Certified
+
+**Hypotheses.** The stationary gamma shape exceeds one, correlation is uniformly below one in absolute value, and the actual affine, covariance, price-score and reaction coefficients satisfy the given uniform envelopes.
+
+**Conclusion.** The true light form controls the horizontal and vertical gradient energies up to mass and first-factor-moment terms. Below the explicit variance threshold it satisfies a uniform Gårding estimate on the closed centered graph.
+
+**Formal proof.** Split the exact physical diagonal form. Apply the principal margin, transport cancellation and the affine, rank-one, score and reaction estimates. Absorb the remaining first factor moment by the gamma Hardy inequality.
+
+**Scope.** The result is for the light stationary weight. The time family and heavier regularity require separate estimates.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirStationaryLightPhysical_garding`
+after `import DufetelleMath.MathematicalFinance.CIRStationaryPhysicalGarding`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryPhysicalGarding.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Physical CIR linearized spatial form on the closed energy graph
 
 `dfm.finance.cir-linearized-spatial-energy-form` · Level B · Certified
