@@ -3,6 +3,28 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.variance-clock-smooth-path-price-derivative",
+      "title": "Smooth path price derivative on the common variance-clock driver",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.exists_varianceClock_smooth_path_price_hasFDerivAt",
+      "import_module": "DufetelleMath.MathematicalFinance.VarianceClockSmoothPathPrice",
+      "keywords": [
+        "smooth path payoff",
+        "height differential",
+        "square-integrable sensitivity"
+      ],
+      "hypotheses": "Use the dissipative Lamperti family on one autonomous factor and Brownian driver. The factor has bounded fixed-time second and fourth moments. The bounded payoff has a continuous bounded response and a uniform quadratic remainder.",
+      "conclusion": "The height price has a Fréchet differential given by the expected payoff response to the linearized path. The differential is bounded in the calendar L² norm, with quadratic remainder in uniform norm.",
+      "proof": "Apply the total-occupation bound to the pathwise residual and pass it through the smooth payoff. Use the path coupling to control the first and fourth moments of the path increment.",
+      "limits": "The payoff acts on Lamperti paths. Its uniform derivative and remainder bounds are hypotheses.",
+      "related": [
+        "dfm.finance.variance-clock-calibrated-price-l2-adjoint"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.variance-clock-backward-l2-adjoint",
       "title": "Backward L² adjoint for the variance-clock Jacobian",
       "domain": "mathematical-finance",

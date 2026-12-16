@@ -3459,6 +3459,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicUnforcedReference`. [Lea
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Smooth path price derivative on the common variance-clock driver
+
+`dfm.finance.variance-clock-smooth-path-price-derivative` · Level A · Certified
+
+**Hypotheses.** Use the dissipative Lamperti family on one autonomous factor and Brownian driver. The factor has bounded fixed-time second and fourth moments. The bounded payoff has a continuous bounded response and a uniform quadratic remainder.
+
+**Conclusion.** The height price has a Fréchet differential given by the expected payoff response to the linearized path. The differential is bounded in the calendar L² norm, with quadratic remainder in uniform norm.
+
+**Formal proof.** Apply the total-occupation bound to the pathwise residual and pass it through the smooth payoff. Use the path coupling to control the first and fourth moments of the path increment.
+
+**Scope.** The payoff acts on Lamperti paths. Its uniform derivative and remainder bounds are hypotheses.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_varianceClock_smooth_path_price_hasFDerivAt`
+after `import DufetelleMath.MathematicalFinance.VarianceClockSmoothPathPrice`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockSmoothPathPrice.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Spatial adjoint of the periodic calibrated tangent
 
 `dfm.pde.periodic-lsv-spatial-tangent-adjoint` · Level A · Certified

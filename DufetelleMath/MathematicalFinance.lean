@@ -301,5 +301,7 @@ import DufetelleMath.MathematicalFinance.VarianceClockCausalKernel
 import DufetelleMath.MathematicalFinance.VarianceClockCausalL2Inverse
 import DufetelleMath.MathematicalFinance.VarianceClockJacobian
 import DufetelleMath.MathematicalFinance.VarianceClockBackwardAdjoint
+import DufetelleMath.MathematicalFinance.VarianceClockHeightPathRemainder
+import DufetelleMath.MathematicalFinance.VarianceClockSmoothPathPrice
 
 /-! Calibration, local stochastic volatility and strong realization. -/
