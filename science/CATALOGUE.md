@@ -3476,6 +3476,23 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockSmoothPathPrice`. [
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Smooth physical grid-price adjoint of weighted realized variance
+
+`dfm.finance.variance-clock-physical-grid-price-l2-adjoint` · Level A · Certified
+
+**Hypotheses.** Use the positive spatial leverage and weight with the given derivative bounds, dissipativity, autonomous factor budgets and essentially bounded initial log spot. The bounded grid payoff has a bounded continuous differential and a uniform quadratic remainder.
+
+**Conclusion.** The actual physical log-spot family realizes the weighted target curve. The finite-grid price has the unique backward L² sensitivity in the target direction, with a quadratic local remainder in uniform norm.
+
+**Formal proof.** Transport the grid through the inverse Lamperti map. Apply the common-driver payoff variation and the backward adjoint to the same calibrated family, then identify the physical Itô equation.
+
+**Scope.** The payoff coordinates are physical log-spot fixings. The initial log spot is essentially bounded.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_weightedRealizedVariance_calibrated_grid_price_L2_adjoint`
+after `import DufetelleMath.MathematicalFinance.VarianceClockPhysicalGridPriceAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockPhysicalGridPriceAdjoint.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Spatial adjoint of the periodic calibrated tangent
 
 `dfm.pde.periodic-lsv-spatial-tangent-adjoint` · Level A · Certified
