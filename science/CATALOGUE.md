@@ -5189,6 +5189,23 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryCenteredEnergy`. [L
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Zero-trace evolution bound for the physical centered CIR graph
+
+`dfm.finance.cir-centered-zero-trace-energy-bound` · Level B · Certified
+
+**Hypotheses.** The gamma shape exceeds one. The spatial state is in the physical zero-marginal graph. A measurable uniformly bounded family of spatial forms satisfies a uniform Gårding inequality.
+
+**Conclusion.** The square-integrable spatial state and its dual time derivative are controlled by the square-integrable dual source in the physical zero-trace graph.
+
+**Formal proof.** Embed the centered graph in its dual through the actual density pivot. Use weighted backward averages in the primitive graph for the value estimate and the evolution equation for the derivative.
+
+**Scope.** The estimate assumes the Gårding bound. Existence for arbitrary sources additionally requires surjectivity of the weak evolution operator.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCenteredEvolutionOperator_graph_le`
+after `import DufetelleMath.MathematicalFinance.CIRCenteredTimeEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCenteredTimeEnergy.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ## Open questions
 
 ### Unrestricted nonlinear uniqueness on the whole state space
