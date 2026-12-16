@@ -904,6 +904,20 @@ aux vrais modèles à marginales communes via la
 Le rejeu utilise SciPy 1.17.0 sur x86-64. Les bases d’origine et les
 mesures de performance faites sur ARM restent à comparer.
 
+Les [quatre clients Lean](../Examples/V13SyntheticScale/Certificates.lean)
+vérifient les paires de martingales, l’égalité de leurs marginales,
+l’admissibilité de leurs cotations et leurs écarts de prix. Les trois
+premières tailles ont chacune un certificat dual propre.
+À 81 strikes, le [certificat par raffinement](../Examples/V13SyntheticScale/Strikes81.lean)
+applique le dual de la grille de 41 à la restriction de chaque modèle.
+Il donne un encadrement de moins de 0,072 point de base avec le témoin
+construit sur la grille de 81. Le rejeu rationnel Python donne aussi
+la borne duale directe à cette taille. Le [générateur Lean](../scripts/render_v13_synthetic_scale_certificates.py)
+reproduit les cinq clients à partir des JSON exacts du rejeu.
+Le contrôle Lean complet se lance avec
+`lake build +Examples.V13SyntheticScale.Certificates`.
+
+
 ## Vérification du contre-exemple du 25 août 2023
 
 Pour le relevé SPX du 25 août 2023 à 15 h 45, Lean accepte les huit
