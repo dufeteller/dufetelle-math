@@ -306,5 +306,8 @@ import DufetelleMath.MathematicalFinance.VarianceClockSmoothPathPrice
 import DufetelleMath.MathematicalFinance.VarianceClockGridPayoff
 import DufetelleMath.MathematicalFinance.VarianceClockCalibratedSmoothPathPrice
 import DufetelleMath.MathematicalFinance.VarianceClockPhysicalGridPriceAdjoint
+import DufetelleMath.MathematicalFinance.NonlinearGaussianTransportScores
+import DufetelleMath.MathematicalFinance.GaussianTerminalParameterInverse
+import DufetelleMath.MathematicalFinance.GaussianTransportMixedDerivative
 
 /-! Calibration, local stochastic volatility and strong realization. -/

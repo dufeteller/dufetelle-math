@@ -2698,6 +2698,23 @@ after `import DufetelleMath.MathematicalFinance.AffineFibreMomentJets`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.TwoTimeCellMoments.compress_partition_laws`
 after `import DufetelleMath.MathematicalFinance.TwoTimeCellLaws`. [Lean source](../DufetelleMath/MathematicalFinance/TwoTimeCellLaws.lean)
 
+### First density score at a fixed terminal Gaussian image
+
+`dfm.finance.nonlinear-gaussian-terminal-first-score` · Level A · Certified
+
+**Hypotheses.** Each terminal map is an increasing order isomorphism with uniformly positive derivative. The terminal map and its Jacobian have the specified joint derivatives.
+
+**Conclusion.** At a fixed terminal value, the derivative of the transported density is that density times the Gaussian integration-by-parts weight of the terminal direction divided by the Jacobian.
+
+**Formal proof.** Differentiate the triangular inverse at fixed terminal value and then differentiate the density obtained by one-dimensional change of variables.
+
+**Scope.** Terminal differentiability is supplied pointwise in the shock and Gaussian coordinates.
+
+Lean declaration `DufetelleMath.MathematicalFinance.hasDerivAt_gaussianTerminal_density_height`
+after `import DufetelleMath.MathematicalFinance.GaussianTerminalParameterInverse`. [Lean source](../DufetelleMath/MathematicalFinance/GaussianTerminalParameterInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### First-order expected occupation remainder on the variance clock
 
 `dfm.finance.variance-clock-occupation-linearization` · Level A · Certified
@@ -3018,6 +3035,23 @@ after `import DufetelleMath.MathematicalFinance.ButterflyMultipleBreakpoints`. [
 
 Lean declaration `DufetelleMath.MathematicalFinance.norm_dense_realizedCalendar_risk_of_ball`
 after `import DufetelleMath.MathematicalFinance.DenseRealizedCalendar`. [Lean source](../DufetelleMath/MathematicalFinance/DenseRealizedCalendar.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Mixed relative density derivative for Gaussian terminal transport
+
+`dfm.finance.nonlinear-gaussian-terminal-mixed-score` · Level A · Certified
+
+**Hypotheses.** The terminal Jacobian is positive and the fixed-terminal inverse and variation fields obey the specified directional derivative identities.
+
+**Conclusion.** The mixed relative density derivative is the Gaussian integration-by-parts weight of the mixed terminal flux divided by the terminal Jacobian.
+
+**Formal proof.** Differentiate the first score multiplied by terminal density. Combine the resulting terms into the derivative of the flux containing the mixed response and the Gaussian weight of the product of first responses.
+
+**Scope.** The result is pointwise at a fixed terminal value.
+
+Lean declaration `DufetelleMath.MathematicalFinance.hasDerivAt_gaussianTransportDensity_mixed_score`
+after `import DufetelleMath.MathematicalFinance.GaussianTransportMixedDerivative`. [Lean source](../DufetelleMath/MathematicalFinance/GaussianTransportMixedDerivative.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
