@@ -1,11 +1,12 @@
 import DufetelleMath.MathematicalFinance.DissipativeLampertiSmoothFlow
 import DufetelleMath.MathematicalFinance.VarianceClockReservedGaussianSmooth
 import DufetelleMath.MathematicalFinance.NonlinearGaussianTransportScores
+import DufetelleMath.MathematicalFinance.VarianceClockTerminalJetTransfer
 
 /-! Linear height responses and first Gaussian scores on a fixed base path. -/
 
-open MeasureTheory Set
-open scoped ContDiff Interval
+open Filter MeasureTheory Set
+open scoped BigOperators ContDiff Interval Topology
 
 set_option autoImplicit false
 set_option maxHeartbeats 1550000
@@ -175,5 +176,180 @@ theorem exists_linear_varianceClock_affine_first_score
   rw [← hP',← hY']
   unfold gaussianIntegrationByPartsWeight
   ring
+
+/-- The first terminal density score is a fixed continuous linear
+function of the cell's height and residual noise directions when the
+base height, state and reserve are fixed. Smooth extensions that agree
+with the affine control locally give the same score. -/
+theorem exists_linear_varianceClock_terminal_first_score
+    {T : ℝ} (hT : 0 ≤ T) (u q V input : C(Icc (0 : ℝ) T,ℝ))
+    (X₀ : ℝ → C(Icc (0 : ℝ) T,ℝ)) {a : ℝ → ℝ} (ha : ContDiff ℝ 3 a)
+    (hSign : ∀ x, 0 ≤ deriv a x) (hV : ∀ t, 0 ≤ V t)
+    {L B : ℝ} (hL : 0 ≤ L) (hB : 0 ≤ B)
+    (hLip : ∀ x y, |a x-a y| ≤ L*|x-y|) (hBound : ∀ x, |a x| ≤ B)
+    (g : ℝ) (t : Icc (0 : ℝ) T) :
+    let I := Icc (0 : ℝ) T
+    let cl := projIcc 0 T hT
+    let E := C(I,ℝ)
+    let A := ∫ r in (0 : ℝ)..T,q (cl r)
+    let load := fun (v : E) (s : I) =>
+      (∫ r in (0 : ℝ)..s.val,v (cl r)*q (cl r))/Real.sqrt A
+    (∀ z s, X₀ z s = input s+z*load u s-
+      ∫ r in (0 : ℝ)..s.val,(u (cl r))^2*V (cl r)*a (X₀ z (cl r))) →
+    ∃ score : E × E →L[ℝ] ℝ,
+      ∀ (k noise : E) (X : ℝ × ℝ → E) (F J : ℝ → ℝ → ℝ) (χ : ℝ → ℝ),
+      ContDiff ℝ 3 X → (χ =ᶠ[𝓝 (0 : ℝ)] id) →
+      (∀ θ z s, X (θ,z) s = input s+χ θ*noise s+z*load (u+χ θ • k) s-
+        ∫ r in (0 : ℝ)..s.val,((u+χ θ • k) (cl r))^2*V (cl r)*a (X (θ,z) (cl r))) →
+      (∀ θ z, F θ z = X (θ,z) t) → (∀ θ z, HasDerivAt (F θ) (J θ z) z) →
+      let f := fun z : ℝ × ℝ => F z.1 z.2
+      let jac := fun z : ℝ × ℝ => J z.1 z.2
+      let p := ((0 : ℝ),g)
+      let P := fderiv ℝ f p ((1 : ℝ),0)
+      let J₀ := jac p
+      let P₁ := fderiv ℝ jac p ((1 : ℝ),0)
+      let J₁ := fderiv ℝ jac p ((0 : ℝ),1)
+      score (k,noise) = gaussianIntegrationByPartsWeight g (P*J₀⁻¹)
+        (P₁*J₀⁻¹-P*J₁*(J₀⁻¹)^2) := by
+  intro I cl E A load hBase
+  obtain ⟨score,hScore⟩ := exists_linear_varianceClock_affine_first_score hT u q V input X₀
+    (ha.of_le (by norm_num)) g t
+  refine ⟨score,fun k noise X F J χ hXC hχ hEq hF hJ => ?_⟩
+  intro f jac p P J₀ P₁ J₁
+  obtain ⟨Y,hYC,hYE,hLocal⟩ := exists_affine_reserved_flow_locally_eq hT u k q V input noise X χ 0
+    hχ hV ha hSign hL hB hLip hBound hEq
+  have hYE' (s z : ℝ) (r : I) : Y (s,z) r = input r+s*noise r+z*load (u+s • k) r-
+      ∫ v in (0 : ℝ)..r.val,((u+s • k) (cl v))^2*V (cl v)*a (Y (s,z) (cl v)) := by
+    simpa only [zero_smul,add_zero] using hYE s z r
+  have hEqBase (z : ℝ) : Y (0,z) = X₀ z := by
+    let G : E := (Real.sqrt A)⁻¹ • timePrimitiveContinuousMap hT (q*u)
+    have hG (r : I) : G r = load u r := by
+      change (Real.sqrt A)⁻¹*(∫ s in (0 : ℝ)..r.val,q (cl s)*u (cl s)) = _
+      rw [show (∫ s in (0 : ℝ)..r.val,q (cl s)*u (cl s)) =
+        ∫ s in (0 : ℝ)..r.val,u (cl s)*q (cl s) from intervalIntegral.integral_congr (fun s _ => mul_comm _ _)]
+      simp only [load,div_eq_mul_inv,mul_comm]
+    apply eq_dissipative_lamperti_paths hT (input+z • G) (u^2*V) _ _
+      (fun x => ((ha.differentiable (by norm_num)) x).hasDerivAt)
+      (ha.continuous_deriv (by norm_num)) hSign (fun r => mul_nonneg (sq_nonneg _) (hV r))
+    · intro r
+      change Y (0,z) r = input r+z*G r-
+        ∫ s in (0 : ℝ)..r.val,(u (cl s))^2*V (cl s)*a (Y (0,z) (cl s))
+      have h := hYE' 0 z r
+      simpa only [zero_smul,zero_mul,add_zero,ContinuousMap.add_apply,ContinuousMap.smul_apply,smul_eq_mul,hG] using h
+    · intro r
+      change X₀ z r = input r+z*G r-
+        ∫ s in (0 : ℝ)..r.val,(u (cl s))^2*V (cl s)*a (X₀ z (cl s))
+      simpa only [ContinuousMap.add_apply,ContinuousMap.smul_apply,smul_eq_mul,hG] using hBase z r
+  have he : X =ᶠ[𝓝 p] Y := by simpa only [zero_add] using hLocal g
+  have hDiff (v : ℝ × ℝ) : ContDiff ℝ 2 (fun z => fderiv ℝ Y z v) :=
+    (hYC.contDiff_fderiv_apply (by norm_num)).comp (contDiff_id.prodMk contDiff_const)
+  let Dh := fun (H : ℝ × ℝ → E) z => fderiv ℝ H z ((1 : ℝ),0)
+  let Dg := fun (H : ℝ × ℝ → E) z => fderiv ℝ H z ((0 : ℝ),1)
+  obtain ⟨hP,hJ₀,hP₁,_,hJ₁,_,_,_⟩ :=
+    gaussian_terminal_score_jets_eq_path_evaluations X F J hXC t hF hJ 0 g
+  have h₁ v : fderiv ℝ X p v = fderiv ℝ Y p v := congrArg (fun M : (ℝ × ℝ) →L[ℝ] E => M v) he.fderiv_eq
+  have h₂ v w : fderiv ℝ (fun z => fderiv ℝ X z v) p w =
+      fderiv ℝ (fun z => fderiv ℝ Y z v) p w := by
+    have h : (fun z => fderiv ℝ X z v) =ᶠ[𝓝 p] (fun z => fderiv ℝ Y z v) :=
+      he.fderiv.mono (fun z hz => congrArg (fun M : (ℝ × ℝ) →L[ℝ] E => M v) hz)
+    exact congrArg (fun M : (ℝ × ℝ) →L[ℝ] E => M w) h.fderiv_eq
+  have hSliceDg (H : ℝ × ℝ → E) (hD : Differentiable ℝ H) (z : ℝ) :
+      deriv (fun r : ℝ => H (0,r)) z = Dg H (0,z) := by
+    have hLine : HasDerivAt (fun s : ℝ => ((0 : ℝ),s)) ((0 : ℝ),1) z :=
+      (hasDerivAt_const z (0 : ℝ)).prodMk (hasDerivAt_id z)
+    exact ((hD (0,z)).hasFDerivAt.comp_hasDerivAt z hLine).deriv
+  have hSliceDh (H : ℝ × ℝ → E) (hD : Differentiable ℝ H) :
+      deriv (fun θ : ℝ => H (θ,g)) 0 = Dh H p := by
+    have hLine : HasDerivAt (fun s : ℝ => (s,g)) ((1 : ℝ),0) 0 :=
+      (hasDerivAt_id 0).prodMk (hasDerivAt_const 0 g)
+    exact ((hD p).hasFDerivAt.comp_hasDerivAt 0 hLine).deriv
+  have hFirst : deriv X₀ = fun z => Dg Y (0,z) := by
+    rw [← funext hEqBase]
+    exact funext (hSliceDg Y (hYC.differentiable (by norm_num)))
+  have hSecond : deriv (deriv X₀) g = Dg (Dg Y) p := by
+    rw [hFirst]
+    exact hSliceDg _ ((hDiff (0,1)).differentiable (by norm_num)) g
+  have hResp := hScore k noise Y (hYC.of_le (by norm_num)) hEqBase hYE'
+  change score (k,noise) = gaussianIntegrationByPartsWeight g
+    (deriv (fun θ : ℝ => Y (θ,g)) 0 t*(deriv X₀ g t)⁻¹)
+    (deriv (fun θ : ℝ => Dg Y (θ,g)) 0 t*(deriv X₀ g t)⁻¹-
+      deriv (fun θ : ℝ => Y (θ,g)) 0 t*deriv (deriv X₀) g t*((deriv X₀ g t)⁻¹)^2) at hResp
+  change P = fderiv ℝ X p ((1 : ℝ),0) t at hP
+  change J₀ = fderiv ℝ X p ((0 : ℝ),1) t at hJ₀
+  change P₁ = fderiv ℝ (fun z => fderiv ℝ X z ((0 : ℝ),1)) p ((1 : ℝ),0) t at hP₁
+  change J₁ = fderiv ℝ (fun z => fderiv ℝ X z ((0 : ℝ),1)) p ((0 : ℝ),1) t at hJ₁
+  rw [hP,hJ₀,hP₁,hJ₁,h₁,h₁,h₂,h₂]
+  rw [hSecond,hFirst,hSliceDh Y (hYC.differentiable (by norm_num)),
+    hSliceDh (Dg Y) ((hDiff (0,1)).differentiable (by norm_num))] at hResp
+  exact hResp
+
+/-- A finite Gaussian fixing grid has a first score respecting each
+linear combination for which the height and residual noise directions
+combine linearly. The base path, factor and reserve of each cell are
+held fixed in the comparison. -/
+theorem ae_varianceClock_grid_first_score_linear_combination
+    {Ω K ι : Type*} [MeasurableSpace Ω] [Fintype ι] (μ : Measure Ω)
+    (T : ι → ℝ) (hT : ∀ i, 0 ≤ T i)
+    (u q V input : (i : ι) → Ω → C(Icc (0 : ℝ) (T i),ℝ))
+    (X₀ : (i : ι) → Ω → ℝ → C(Icc (0 : ℝ) (T i),ℝ))
+    (g : ι → Ω → ℝ) (k noise : (i : ι) → K → Ω → C(Icc (0 : ℝ) (T i),ℝ))
+    (F J : ι → K → Ω → ℝ → ℝ → ℝ) (χ : K → ℝ → ℝ)
+    {a : ℝ → ℝ} (ha : ContDiff ℝ 3 a)
+    (hSign : ∀ x, 0 ≤ deriv a x) (hV : ∀ i w t, 0 ≤ V i w t)
+    {L B : ℝ} (hL : 0 ≤ L) (hB : 0 ≤ B)
+    (hLip : ∀ x y, |a x-a y| ≤ L*|x-y|) (hBound : ∀ x, |a x| ≤ B)
+    (e₁ e₂ e : K) (c₁ c₂ : ℝ) (hχ : ∀ e, χ e =ᶠ[𝓝 (0 : ℝ)] id)
+    (hJ : ∀ i e w θ z, HasDerivAt (F i e w θ) (J i e w θ z) z) :
+    let I := fun i => Icc (0 : ℝ) (T i)
+    let cl := fun i => projIcc 0 (T i) (hT i)
+    let tT := fun i => (⟨T i,hT i,le_rfl⟩ : I i)
+    let A := fun i w => ∫ r in (0 : ℝ)..T i,q i w (cl i r)
+    let load := fun i w (v : C(I i,ℝ)) (s : I i) =>
+      (∫ r in (0 : ℝ)..s.val,v (cl i r)*q i w (cl i r))/Real.sqrt (A i w)
+    (∀ᵐ w ∂μ, ∀ i z s, X₀ i w z s = input i w s+z*load i w (u i w) s-
+      ∫ r in (0 : ℝ)..s.val,(u i w (cl i r))^2*V i w (cl i r)*a (X₀ i w z (cl i r))) →
+    (∀ e, ∀ᵐ w ∂μ, ∀ i, ∃ X : ℝ × ℝ → C(I i,ℝ), ContDiff ℝ 3 X ∧
+      (∀ θ z s, X (θ,z) s = input i w s+χ e θ*noise i e w s+z*load i w (u i w+χ e θ • k i e w) s-
+        ∫ r in (0 : ℝ)..s.val,((u i w+χ e θ • k i e w) (cl i r))^2*V i w (cl i r)*a (X (θ,z) (cl i r))) ∧
+      ∀ θ z, F i e w θ z = X (θ,z) (tT i)) →
+    (∀ᵐ w ∂μ, ∀ i, k i e w = c₁ • k i e₁ w+c₂ • k i e₂ w ∧
+      noise i e w = c₁ • noise i e₁ w+c₂ • noise i e₂ w) →
+    let score := fun e w => ∑ i,
+      let f := fun z : ℝ × ℝ => F i e w z.1 z.2
+      let jac := fun z : ℝ × ℝ => J i e w z.1 z.2
+      let p := ((0 : ℝ),g i w)
+      let P := fderiv ℝ f p ((1 : ℝ),0)
+      let J₀ := jac p
+      let P₁ := fderiv ℝ jac p ((1 : ℝ),0)
+      let J₁ := fderiv ℝ jac p ((0 : ℝ),1)
+      gaussianIntegrationByPartsWeight (g i w) (P*J₀⁻¹)
+        (P₁*J₀⁻¹-P*J₁*(J₀⁻¹)^2)
+    ∀ᵐ w ∂μ, score e w = c₁*score e₁ w+c₂*score e₂ w := by
+  intro I cl tT A load hBase hPath hComb score
+  filter_upwards [hBase,hPath e,hPath e₁,hPath e₂,hComb] with w hw hp hp₁ hp₂ hc
+  let cell := fun i e =>
+    let f := fun z : ℝ × ℝ => F i e w z.1 z.2
+    let j := fun z : ℝ × ℝ => J i e w z.1 z.2
+    let p := ((0 : ℝ),g i w)
+    let P := fderiv ℝ f p ((1 : ℝ),0)
+    let P₁ := fderiv ℝ j p ((1 : ℝ),0)
+    let J₁ := fderiv ℝ j p ((0 : ℝ),1)
+    let Jinv := (j p)⁻¹
+    gaussianIntegrationByPartsWeight (g i w) (P*Jinv) (P₁*Jinv-P*J₁*Jinv^2)
+  have hCell i : cell i e = c₁*cell i e₁+c₂*cell i e₂ := by
+    obtain ⟨σ,hσ⟩ := exists_linear_varianceClock_terminal_first_score (hT i) (u i w) (q i w)
+      (V i w) (input i w) (X₀ i w) ha hSign (hV i w) hL hB hLip hBound (g i w) (tT i) (hw i)
+    have hMatch (e : K) (he : ∃ X : ℝ × ℝ → C(I i,ℝ), ContDiff ℝ 3 X ∧
+        (∀ θ z s, X (θ,z) s = input i w s+χ e θ*noise i e w s+z*load i w (u i w+χ e θ • k i e w) s-
+          ∫ r in (0 : ℝ)..s.val,((u i w+χ e θ • k i e w) (cl i r))^2*V i w (cl i r)*a (X (θ,z) (cl i r))) ∧
+        ∀ θ z, F i e w θ z = X (θ,z) (tT i)) : σ (k i e w,noise i e w) = cell i e := by
+      obtain ⟨X,hX,hEq,hF⟩ := he
+      exact hσ (k i e w) (noise i e w) X (F i e w) (J i e w) (χ e) hX (hχ e) hEq hF (hJ i e w)
+    rw [← hMatch e (hp i),← hMatch e₁ (hp₁ i),← hMatch e₂ (hp₂ i),(hc i).1,(hc i).2]
+    change σ (c₁ • (k i e₁ w,noise i e₁ w)+c₂ • (k i e₂ w,noise i e₂ w)) = _
+    simp only [map_add,map_smul,smul_eq_mul]
+  change (∑ i,cell i e) = c₁*(∑ i,cell i e₁)+c₂*(∑ i,cell i e₂)
+  simp_rw [hCell]
+  simp only [Finset.sum_add_distrib,Finset.mul_sum]
 
 end DufetelleMath.MathematicalFinance

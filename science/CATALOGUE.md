@@ -3750,6 +3750,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicRecalibrationBranch`. [L
 Lean declaration `DufetelleMath.MathematicalFinance.TransportProgram.verifyUpper_sound_for_laws`
 after `import DufetelleMath.MathematicalFinance.TransportPhysicalBound`. [Lean source](../DufetelleMath/MathematicalFinance/TransportPhysicalBound.lean)
 
+### Recalibrated L² adjoint from admissible Borel price scores
+
+`dfm.finance.admissible-borel-price-calibrated-adjoint` · Level A · Certified
+
+**Hypotheses.** The sampled first scores respect linear combinations on the admissible ball. Their integrals have the calendar L² bound and the Borel price has a quadratic remainder on the ball. Calibration has the stated causal differential and quadratic remainder.
+
+**Conclusion.** The actual price derivative is represented in calendar L². The unique backward solution yields the derivative of the recalibrated price, with a quadratic price remainder.
+
+**Formal proof.** The integrated linear response on the ball extends by rescaling, preserving the L² bound. Use the backward adjoint for the causal calibration differential.
+
+**Scope.** The moment estimates, physical payoff identity, and the calibration and Itô witnesses are supplied by the model.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_varianceClock_calibrated_Borel_price_adjoint_of_admissible_scores`
+after `import DufetelleMath.MathematicalFinance.VarianceClockPriceScoreAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockPriceScoreAdjoint.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Recalibrated price adjoint with quadratic uniform remainder
 
 `dfm.finance.variance-clock-calibrated-price-l2-adjoint` · Level A · Certified

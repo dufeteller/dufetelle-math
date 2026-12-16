@@ -215,4 +215,44 @@ theorem varianceClock_cell_occupation_moments_of_uniform_slices
   apply h₂.sqrt_of_nonneg
   exact ae_of_all _ (fun w => intervalIntegral.integral_nonneg_of_forall hElapsed.le (fun _ => sq_nonneg _))
 
+/-- Subtracting a fixed Gaussian reserve contribution is linear in the
+calendar direction and in the actual centered cell noise. -/
+theorem varianceClock_residual_cell_noise_linear_combination
+    {T : ℝ} (hT : 0 ≤ T) (q : C(Icc (0 : ℝ) T,ℝ)) (g : ℝ)
+    (k k₁ k₂ J J₁ J₂ r r₁ r₂ : C(Icc (0 : ℝ) T,ℝ)) (c₁ c₂ : ℝ) :
+    let I := Icc (0 : ℝ) T
+    let A := ∫ s in (0 : ℝ)..T,q (projIcc 0 T hT s)
+    let impulse := fun (h : C(I,ℝ)) => (Real.sqrt A)⁻¹ • timePrimitiveContinuousMap hT (q*h)
+    k = c₁ • k₁+c₂ • k₂ →
+    J = c₁ • J₁+c₂ • J₂ →
+    r+g • impulse k = J →
+    r₁+g • impulse k₁ = J₁ →
+    r₂+g • impulse k₂ = J₂ →
+    r = c₁ • r₁+c₂ • r₂ := by
+  intro I A impulse hk hJ hr hr₁ hr₂
+  let Λ : C(I,ℝ) →L[ℝ] C(I,ℝ) := g • ((Real.sqrt A)⁻¹ •
+    (timePrimitiveContinuousMap hT ∘L ContinuousLinearMap.mul ℝ C(I,ℝ) q))
+  have hΛ (h : C(I,ℝ)) : Λ h = g • impulse h := rfl
+  have hr' : r = J-Λ k := by
+    rw [hΛ,← hr,add_sub_cancel_right]
+  have hr₁' : r₁ = J₁-Λ k₁ := by
+    rw [hΛ,← hr₁,add_sub_cancel_right]
+  have hr₂' : r₂ = J₂-Λ k₂ := by
+    rw [hΛ,← hr₂,add_sub_cancel_right]
+  rw [hr',hr₁',hr₂',hk,hJ,map_add,map_smul,map_smul]
+  module
+
+/-- Centering a path at a cell's left end and restricting it to elapsed
+cell time preserve linear combinations. -/
+theorem varianceClock_restricted_centering_linear_combination
+    {T : ℝ} (a b : Icc (0 : ℝ) T) (N₁ N₂ : C(Icc (0 : ℝ) T,ℝ)) (c₁ c₂ : ℝ) :
+    let I := Icc (0 : ℝ) T
+    let restrict := fun (N : C(I,ℝ)) => (N-ContinuousMap.const I (N a)).comp (varianceClockCellShift a b)
+    restrict (c₁ • N₁+c₂ • N₂) = c₁ • restrict N₁+c₂ • restrict N₂ := by
+  intro I restrict
+  ext t
+  simp only [restrict,ContinuousMap.comp_apply,ContinuousMap.add_apply,ContinuousMap.sub_apply,
+    ContinuousMap.const_apply,ContinuousMap.smul_apply,smul_eq_mul]
+  ring
+
 end DufetelleMath.MathematicalFinance

@@ -3,6 +3,30 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.admissible-borel-price-calibrated-adjoint",
+      "title": "Recalibrated L² adjoint from admissible Borel price scores",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.exists_varianceClock_calibrated_Borel_price_adjoint_of_admissible_scores",
+      "import_module": "DufetelleMath.MathematicalFinance.VarianceClockPriceScoreAdjoint",
+      "keywords": [
+        "Borel fixing payoff",
+        "local score",
+        "backward equation",
+        "calendar L² adjoint"
+      ],
+      "hypotheses": "The sampled first scores respect linear combinations on the admissible ball. Their integrals have the calendar L² bound and the Borel price has a quadratic remainder on the ball. Calibration has the stated causal differential and quadratic remainder.",
+      "conclusion": "The actual price derivative is represented in calendar L². The unique backward solution yields the derivative of the recalibrated price, with a quadratic price remainder.",
+      "proof": "The integrated linear response on the ball extends by rescaling, preserving the L² bound. Use the backward adjoint for the causal calibration differential.",
+      "limits": "The moment estimates, physical payoff identity, and the calibration and Itô witnesses are supplied by the model.",
+      "related": [
+        "dfm.finance.actual-variance-clock-fixing-borel-price",
+        "dfm.finance.gaussian-grid-terminal-jet-price"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.terminal-smile-fourier-chart-equivalence",
       "title": "Continuous equivalence in the weighted terminal smile Fourier charts",
       "domain": "mathematical-finance",
