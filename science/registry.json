@@ -8509,6 +8509,30 @@
         "dfm.finance.cir-stationary-local-garding"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-continuous-coefficient-evolution-inverse",
+      "title": "CIR evolution inverse for continuous physical coefficient families",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirCenteredEvolutionEquiv_of_continuousCoefficients",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRContinuousCoefficientEvolution",
+      "keywords": [
+        "CIR factor",
+        "continuous coefficients",
+        "time evolution",
+        "Gårding inequality"
+      ],
+      "status": "certified",
+      "hypotheses": "The six stationary CIR coefficients are continuous in their essential supremum norms and the actual full spatial form satisfies the common Gårding inequality on zero original marginal states.",
+      "conclusion": "The centered zero-trace CIR graph is continuously equivalent to the Bochner space of dual source fields by the physical evolution operator, with the stated quantitative inverse bound.",
+      "proof": "Assemble the continuous physical form, bound it by its compact-time supremum, and apply the fixed-pivot Gårding inverse after restriction to the centered graph.",
+      "limits": "This inverse assumes a common spatial Gårding bound and a fixed stationary factor weight.",
+      "related": [
+        "dfm.finance.cir-spatial-form-coefficient-continuity",
+        "dfm.finance.cir-stationary-local-garding"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

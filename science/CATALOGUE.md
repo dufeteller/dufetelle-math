@@ -4900,6 +4900,23 @@ after `import Examples.ArchivedSPXDual.ExactFebruaryPrice`. [Lean source](../Exa
 
 [Compiled application](../Examples/ArchivedSPXDual/February0939.lean)
 
+### CIR evolution inverse for continuous physical coefficient families
+
+`dfm.finance.cir-continuous-coefficient-evolution-inverse` · Level B · Certified
+
+**Hypotheses.** The six stationary CIR coefficients are continuous in their essential supremum norms and the actual full spatial form satisfies the common Gårding inequality on zero original marginal states.
+
+**Conclusion.** The centered zero-trace CIR graph is continuously equivalent to the Bochner space of dual source fields by the physical evolution operator, with the stated quantitative inverse bound.
+
+**Formal proof.** Assemble the continuous physical form, bound it by its compact-time supremum, and apply the fixed-pivot Gårding inverse after restriction to the centered graph.
+
+**Scope.** This inverse assumes a common spatial Gårding bound and a fixed stationary factor weight.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCenteredEvolutionEquiv_of_continuousCoefficients`
+after `import DufetelleMath.MathematicalFinance.CIRContinuousCoefficientEvolution`. [Lean source](../DufetelleMath/MathematicalFinance/CIRContinuousCoefficientEvolution.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Centered horizontal energy on a tilted gamma pivot
 
 `dfm.finance.cir-tilted-horizontal-coercivity` · Level B · Certified
