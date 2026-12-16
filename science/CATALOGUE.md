@@ -4883,6 +4883,23 @@ after `import DufetelleMath.MathematicalFinance.RationalPathTree`. [Lean source]
 
 [Compiled application](../Examples/ArchivedSPXPrimal/February0939.lean)
 
+### Exact two-weight flux budget for the CIR scalar marginal lift
+
+`dfm.finance.cir-marginal-lift-flux-budget` · Level B · Certified
+
+**Hypotheses.** The reference gamma shape exceeds one and its rate is positive. The marginal profile and price derivative are given at the point.
+
+**Conclusion.** The normalized centered price correction has exact squared current norms under both reference gamma weights.
+
+**Formal proof.** Split the actual lifted flux into its mean and the normalized factor minus one. Evaluate the two resulting gamma moments and scale by the squared scalar coefficient.
+
+**Scope.** The theorem bounds the source after lifting a scalar marginal. It supplies neither the marginal solution nor the inverse of the full closed graph.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMarginalLift_centered_source_budget`
+after `import DufetelleMath.MathematicalFinance.CIRCenteredFluxBounds`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCenteredFluxBounds.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Quantitative inverse of a compensated multi-strike put market
 
 `dfm.finance.point-start-put-ribbon-inverse` · Level B · Certified

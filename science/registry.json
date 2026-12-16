@@ -7912,6 +7912,30 @@
         "dfm.analysis.bernstein-ellipse-lobatto-error"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-marginal-lift-flux-budget",
+      "title": "Exact two-weight flux budget for the CIR scalar marginal lift",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMarginalLift_centered_source_budget",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRCenteredFluxBounds",
+      "keywords": [
+        "CIR factor",
+        "scalar marginal lift",
+        "gamma moments",
+        "centered flux"
+      ],
+      "status": "certified",
+      "hypotheses": "The reference gamma shape exceeds one and its rate is positive. The marginal profile and price derivative are given at the point.",
+      "conclusion": "The normalized centered price correction has exact squared current norms under both reference gamma weights.",
+      "proof": "Split the actual lifted flux into its mean and the normalized factor minus one. Evaluate the two resulting gamma moments and scale by the squared scalar coefficient.",
+      "limits": "The theorem bounds the source after lifting a scalar marginal. It supplies neither the marginal solution nor the inverse of the full closed graph.",
+      "related": [
+        "dfm.finance.cir-moving-principal-coercivity",
+        "dfm.finance.cir-relative-flux-variation"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
