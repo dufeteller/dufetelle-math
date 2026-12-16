@@ -1,5 +1,4 @@
 import LSV.StrongExistence.ScalarStoppedItoData
-import LSV.StrongExistence.JointFactorFirstEquations
 import LSV.LocalizedContinuousMartingaleStopping
 import LSV.LocalizedItoActualBracket
 import LSV.StrongExistence.SmallerStopIntegral
@@ -7,7 +6,7 @@ import LSV.StrongExistence.BoundedScalarItoTransform
 import LSV.FiniteEnergyItoTransformData
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped ContDiff ENNReal Interval
+open scoped ContDiff ENNReal Interval Topology
 
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
@@ -226,9 +225,23 @@ theorem finiteEnergy_scalar_transform_eq_of_stops
       have hP₀ : P t₀ ξ = 0 := by simpa only [P,hmin] using h₀
       rw [hY₀,hP₀,sub_zero,hInt] at h
       linarith only [h]
-    exact LSV.ae_all_eq_of_continuous μ _ _ (hGc.mono (fun ξ h =>
-      ⟨hf.continuous.comp ((X ξ).continuous.comp (continuous_id.min continuous_const)),
-        (continuous_const.add (hPc ξ)).add (h.comp (continuous_id.min continuous_const))⟩)) hAt
+    let lhs := fun ξ t => f (Y t ξ)
+    let rhs := fun ξ t => f (X ξ t₀)+P t ξ+∫ r in Ioc 0 (min t (σ ξ)).val,g r ξ
+    let grid := d.scalarNormalizationGrid hT.le
+    have hGrid : ∀ᵐ ξ ∂μ, ∀ n k, lhs ξ (grid n k) = rhs ξ (grid n k) :=
+      ae_all_iff.mpr (fun n => ae_all_iff.mpr (fun k => hAt (grid n k)))
+    filter_upwards [hGc,hGrid] with ξ h hGrid t
+    obtain ⟨k,_,hKt⟩ := d.scalarNormalizationGrid_approximates hT t
+    have hLeft : Continuous (lhs ξ) :=
+      hf.continuous.comp ((X ξ).continuous.comp (continuous_id.min continuous_const))
+    have hRight : Continuous (rhs ξ) :=
+      (continuous_const.add (hPc ξ)).add (h.comp (continuous_id.min continuous_const))
+    have hSame : (fun n => lhs ξ (grid n (k n))) = fun n => rhs ξ (grid n (k n)) :=
+      funext (fun n => hGrid n (k n))
+    have hLim : Tendsto (fun n => lhs ξ (grid n (k n))) atTop (𝓝 (lhs ξ t)) :=
+      hLeft.continuousAt.tendsto.comp hKt
+    rw [hSame] at hLim
+    exact tendsto_nhds_unique hLim (hRight.continuousAt.tendsto.comp hKt)
   filter_upwards [hEnd,ae_all_iff.mpr hLocal] with ξ hEnd hs t
   obtain ⟨n,hn⟩ := hEnd
   have hm : t ≤ τ n ξ := by change t.val ≤ _; rw [hn]; exact t.2.2
