@@ -207,4 +207,225 @@ theorem abs_varianceClock_height_jet_le_of_directional_budget
     exact (mul_le_mul_of_nonneg_left hPR (by positivity)).trans_eq (by ring)
   exact (add_le_add hFirst hSecond).trans_eq (by dsimp only [Ybudget]; ring)
 
+open DufetelleMath.Analysis
+
+
+/-- The second height variation costs one weighted quadratic
+occupation, a mixed first variation, and the square of a first variation. -/
+theorem abs_lamperti_second_height_response_le
+    (w u v a a₁ a₂ P Q : ℝ → ℝ)
+    (hw : Continuous w) (hu : Continuous u) (hv : Continuous v)
+    (ha : Continuous a) (ha₁ : Continuous a₁) (ha₂ : Continuous a₂)
+    (hP : Continuous P) (hQ : Continuous Q)
+    {T B L K P₀ W W₁ W₂ : ℝ} (hB : 0 ≤ B) (hL : 0 ≤ L) (hK : 0 ≤ K) (hP₀ : 0 ≤ P₀)
+    (hSign : ∀ s ∈ Icc 0 T, 0 ≤ w s*a₁ s)
+    (hBounds : ∀ s ∈ Icc 0 T, |a s| ≤ B ∧ |a₁ s| ≤ L ∧ |a₂ s| ≤ K ∧ |P s| ≤ P₀)
+    (hW : (∫ r in (0 : ℝ)..T,|w r|) ≤ W) (hW₁ : (∫ r in (0 : ℝ)..T,|u r|) ≤ W₁)
+    (hW₂ : (∫ r in (0 : ℝ)..T,|v r|) ≤ W₂)
+    (hEq : ∀ s ∈ Icc 0 T, Q s = -(∫ r in (0 : ℝ)..s,
+      w r*a₁ r*Q r+2*u r*a₁ r*P r+w r*a₂ r*(P r)^2+v r*a r)) :
+    ∀ s ∈ Icc 0 T, |Q s| ≤ K*P₀^2*W+2*L*P₀*W₁+B*W₂ := by
+  let A := fun r => w r*a₁ r
+  let f := fun r => a₂ r*(P r)^2
+  let g := fun r => 2*a₁ r*P r
+  have hF : Continuous f := ha₂.mul (hP.pow 2)
+  have hG : Continuous g := (continuous_const.mul ha₁).mul hP
+  refine abs_dampedVolterra_response_le_occupation_products A Q w u v f g a
+    (hw.mul ha₁) hQ hw hu hv hF hG ha (by positivity) (by positivity) hB
+    hSign (fun r hr => ?_) hW hW₁ hW₂ (fun s hs => ?_)
+  · obtain ⟨haB,haL,haK,hPB⟩ := hBounds r hr
+    refine ⟨?_,?_,haB⟩
+    · simp only [f,abs_mul,abs_pow]
+      gcongr
+    · simp only [g,abs_mul,abs_of_nonneg (by norm_num : 0 ≤ (2 : ℝ))]
+      gcongr
+  · rw [hEq s hs]
+    congr 1
+    exact intervalIntegral.integral_congr (fun r _ => by dsimp only [A,f,g]; ring)
+
+/-- The height–height–reserve variation is bounded by the integrated
+quadratic occupation and products of lower-order variations. -/
+theorem abs_lamperti_height_height_reserve_response_le
+    (w u v a₁ a₂ a₃ P Q G Y R : ℝ → ℝ)
+    (hw : Continuous w) (hu : Continuous u) (hv : Continuous v)
+    (ha₁ : Continuous a₁) (ha₂ : Continuous a₂) (ha₃ : Continuous a₃)
+    (hP : Continuous P) (hQ : Continuous Q) (hG : Continuous G) (hY : Continuous Y) (hR : Continuous R)
+    {T L K M P₀ Q₀ G₀ Y₀ W W₁ W₂ : ℝ}
+    (hL : 0 ≤ L) (hK : 0 ≤ K) (hM : 0 ≤ M) (hP₀ : 0 ≤ P₀) (hQ₀ : 0 ≤ Q₀)
+    (hG₀ : 0 ≤ G₀) (hY₀ : 0 ≤ Y₀)
+    (hSign : ∀ s ∈ Icc 0 T, 0 ≤ w s*a₁ s)
+    (hA : ∀ s ∈ Icc 0 T, |a₁ s| ≤ L ∧ |a₂ s| ≤ K ∧ |a₃ s| ≤ M)
+    (hJets : ∀ s ∈ Icc 0 T, |P s| ≤ P₀ ∧ |Q s| ≤ Q₀ ∧ |G s| ≤ G₀ ∧ |Y s| ≤ Y₀)
+    (hW : (∫ r in (0 : ℝ)..T,|w r|) ≤ W) (hW₁ : (∫ r in (0 : ℝ)..T,|u r|) ≤ W₁)
+    (hW₂ : (∫ r in (0 : ℝ)..T,|v r|) ≤ W₂)
+    (hEq : ∀ s ∈ Icc 0 T, R s = -(∫ r in (0 : ℝ)..s,
+      w r*a₁ r*R r+2*(u r*a₁ r+w r*a₂ r*P r)*Y r+
+        (v r*a₁ r+2*u r*a₂ r*P r+w r*(a₃ r*(P r)^2+a₂ r*Q r))*G r)) :
+    ∀ s ∈ Icc 0 T, |R s| ≤
+      (2*K*P₀*Y₀+(M*P₀^2+K*Q₀)*G₀)*W+(2*L*Y₀+2*K*P₀*G₀)*W₁+L*G₀*W₂ := by
+  let A := fun r => w r*a₁ r
+  let f := fun r => 2*a₂ r*P r*Y r+(a₃ r*(P r)^2+a₂ r*Q r)*G r
+  let g := fun r => 2*a₁ r*Y r+2*a₂ r*P r*G r
+  let h := fun r => a₁ r*G r
+  have hf : Continuous f := (((continuous_const.mul ha₂).mul hP).mul hY).add
+    ((((ha₃.mul (hP.pow 2)).add (ha₂.mul hQ))).mul hG)
+  have hg : Continuous g := ((continuous_const.mul ha₁).mul hY).add
+    (((continuous_const.mul ha₂).mul hP).mul hG)
+  have hh : Continuous h := ha₁.mul hG
+  refine abs_dampedVolterra_response_le_occupation_products A R w u v f g h
+    (hw.mul ha₁) hR hw hu hv hf hg hh (by positivity) (by positivity) (by positivity)
+    hSign (fun r hr => ?_) hW hW₁ hW₂ (fun s hs => ?_)
+  · obtain ⟨haL,haK,haM⟩ := hA r hr
+    obtain ⟨hPB,hQB,hGB,hYB⟩ := hJets r hr
+    have hInner : |a₃ r*(P r)^2+a₂ r*Q r| ≤ M*P₀^2+K*Q₀ := by
+      refine (abs_add_le _ _).trans ?_
+      simp only [abs_mul,abs_pow]
+      gcongr
+    refine ⟨?_,?_,?_⟩
+    · dsimp only [f]
+      refine (abs_add_le _ _).trans ?_
+      simp only [abs_mul,abs_of_nonneg (by norm_num : 0 ≤ (2 : ℝ))]
+      gcongr
+    · dsimp only [g]
+      refine (abs_add_le _ _).trans ?_
+      simp only [abs_mul,abs_of_nonneg (by norm_num : 0 ≤ (2 : ℝ))]
+      gcongr
+    · simp only [h,abs_mul]
+      gcongr
+  · rw [hEq s hs]
+    congr 1
+    exact intervalIntegral.integral_congr (fun r _ => by dsimp only [A,f,g,h]; ring)
+
+/-- The height–reserve–reserve response uses one height direction and
+one differentiated weight. -/
+theorem abs_lamperti_height_reserve_reserve_response_le
+    (w u a₁ a₂ a₃ P G H Y S : ℝ → ℝ)
+    (hw : Continuous w) (hu : Continuous u)
+    (ha₁ : Continuous a₁) (ha₂ : Continuous a₂) (ha₃ : Continuous a₃)
+    (hP : Continuous P) (hG : Continuous G) (hH : Continuous H) (hY : Continuous Y) (hS : Continuous S)
+    {T L K M P₀ G₀ H₀ Y₀ W W₁ : ℝ}
+    (hL : 0 ≤ L) (hK : 0 ≤ K) (hM : 0 ≤ M) (hP₀ : 0 ≤ P₀)
+    (hG₀ : 0 ≤ G₀) (hH₀ : 0 ≤ H₀) (hY₀ : 0 ≤ Y₀)
+    (hSign : ∀ s ∈ Icc 0 T, 0 ≤ w s*a₁ s)
+    (hA : ∀ s ∈ Icc 0 T, |a₁ s| ≤ L ∧ |a₂ s| ≤ K ∧ |a₃ s| ≤ M)
+    (hJets : ∀ s ∈ Icc 0 T, |P s| ≤ P₀ ∧ |G s| ≤ G₀ ∧ |H s| ≤ H₀ ∧ |Y s| ≤ Y₀)
+    (hW : (∫ r in (0 : ℝ)..T,|w r|) ≤ W) (hW₁ : (∫ r in (0 : ℝ)..T,|u r|) ≤ W₁)
+    (hEq : ∀ s ∈ Icc 0 T, S s = -(∫ r in (0 : ℝ)..s,
+      w r*a₁ r*S r+2*w r*a₂ r*G r*Y r+
+        w r*(a₃ r*(G r)^2+a₂ r*H r)*P r+u r*(a₂ r*(G r)^2+a₁ r*H r))) :
+    ∀ s ∈ Icc 0 T, |S s| ≤
+      (2*K*G₀*Y₀+(M*G₀^2+K*H₀)*P₀)*W+(K*G₀^2+L*H₀)*W₁ := by
+  let A := fun r => w r*a₁ r
+  let f := fun r => 2*a₂ r*G r*Y r+(a₃ r*(G r)^2+a₂ r*H r)*P r
+  let g := fun r => a₂ r*(G r)^2+a₁ r*H r
+  have hf : Continuous f := (((continuous_const.mul ha₂).mul hG).mul hY).add
+    ((((ha₃.mul (hG.pow 2)).add (ha₂.mul hH))).mul hP)
+  have hg : Continuous g := (ha₂.mul (hG.pow 2)).add (ha₁.mul hH)
+  have h := abs_dampedVolterra_response_le_occupation_products
+    (C₀ := 2*K*G₀*Y₀+(M*G₀^2+K*H₀)*P₀) (C₁ := K*G₀^2+L*H₀) A S w u (fun _ => 0) f g (fun _ => 0)
+    (hw.mul ha₁) hS hw hu continuous_const hf hg continuous_const (by positivity) (by positivity)
+    (show (0 : ℝ) ≤ 0 from le_rfl) hSign (fun r hr => ?_) hW hW₁ (show (∫ r in (0 : ℝ)..T,|(0 : ℝ)|) ≤ 0 by simp)
+    (fun s hs => ?_)
+  · simpa only [zero_mul,add_zero] using h
+  · obtain ⟨haL,haK,haM⟩ := hA r hr
+    obtain ⟨hPB,hGB,hHB,hYB⟩ := hJets r hr
+    have hInner : |a₃ r*(G r)^2+a₂ r*H r| ≤ M*G₀^2+K*H₀ := by
+      refine (abs_add_le _ _).trans ?_
+      simp only [abs_mul,abs_pow]
+      gcongr
+    refine ⟨?_,?_,by simp⟩
+    · dsimp only [f]
+      refine (abs_add_le _ _).trans ?_
+      simp only [abs_mul,abs_of_nonneg (by norm_num : 0 ≤ (2 : ℝ))]
+      gcongr
+    · dsimp only [g]
+      refine (abs_add_le _ _).trans ?_
+      simp only [abs_mul,abs_pow]
+      gcongr
+  · rw [hEq s hs]
+    congr 1
+    exact intervalIntegral.integral_congr (fun r _ => by dsimp only [A,f,g]; ring)
+
+/-- The higher jet bounds are homogeneous of degree one or two in the
+common size of a height direction. Their coefficients involve only
+the base flow and occupations. -/
+theorem varianceClock_higher_jet_directional_envelopes
+    {B L K M Cₚ Cᵧ G H W D₁ D₂ d P Y W₁ W₂ Q R S : ℝ}
+    (hB : 0 ≤ B) (hL : 0 ≤ L) (hK : 0 ≤ K) (hM : 0 ≤ M)
+    (hCₚ : 0 ≤ Cₚ) (hCᵧ : 0 ≤ Cᵧ) (hG : 0 ≤ G) (hH : 0 ≤ H) (hW : 0 ≤ W)
+    (hd : 0 ≤ d)
+    (hP : 0 ≤ P) (hY : 0 ≤ Y) (hW₁ : 0 ≤ W₁)
+    (hP' : P ≤ Cₚ*d) (hY' : Y ≤ Cᵧ*d) (hW₁' : W₁ ≤ D₁*d) (hW₂' : W₂ ≤ D₂*d^2)
+    (hQ' : Q ≤ K*P^2*W+2*L*P*W₁+B*W₂)
+    (hR' : R ≤ (2*K*P*Y+(M*P^2+K*Q)*G)*W+(2*L*Y+2*K*P*G)*W₁+L*G*W₂)
+    (hS' : S ≤ (2*K*G*Y+(M*G^2+K*H)*P)*W+(K*G^2+L*H)*W₁) :
+    let Cq := K*Cₚ^2*W+2*L*Cₚ*D₁+B*D₂
+    let Cr := (2*K*Cₚ*Cᵧ+(M*Cₚ^2+K*Cq)*G)*W+(2*L*Cᵧ+2*K*Cₚ*G)*D₁+L*G*D₂
+    let Cs := (2*K*G*Cᵧ+(M*G^2+K*H)*Cₚ)*W+(K*G^2+L*H)*D₁
+    Q ≤ Cq*d^2 ∧ R ≤ Cr*d^2 ∧ S ≤ Cs*d := by
+  intro Cq Cr Cs
+  have hQd : Q ≤ Cq*d^2 := by
+    calc
+      _ ≤ K*P^2*W+2*L*P*W₁+B*W₂ := hQ'
+      _ ≤ K*(Cₚ*d)^2*W+2*L*(Cₚ*d)*(D₁*d)+B*(D₂*d^2) := by gcongr
+      _ = _ := by dsimp only [Cq]; ring
+  refine ⟨hQd,?_,?_⟩
+  · calc
+      _ ≤ (2*K*P*Y+(M*P^2+K*Q)*G)*W+(2*L*Y+2*K*P*G)*W₁+L*G*W₂ := hR'
+      _ ≤ (2*K*(Cₚ*d)*(Cᵧ*d)+(M*(Cₚ*d)^2+K*(Cq*d^2))*G)*W+
+          (2*L*(Cᵧ*d)+2*K*(Cₚ*d)*G)*(D₁*d)+L*G*(D₂*d^2) := by gcongr
+      _ = _ := by dsimp only [Cr]; ring
+  · calc
+      _ ≤ (2*K*G*Y+(M*G^2+K*H)*P)*W+(K*G^2+L*H)*W₁ := hS'
+      _ ≤ (2*K*G*(Cᵧ*d)+(M*G^2+K*H)*(Cₚ*d))*W+(K*G^2+L*H)*(D₁*d) := by gcongr
+      _ = _ := by dsimp only [Cs]; ring
+
+/-- On an affine height line the three weights are controlled by total
+factor occupation, calendar energy, and quadratic weighted occupation. -/
+theorem varianceClock_higher_height_weight_budgets
+    {T U : ℝ} (hT : 0 ≤ T) (hU : 0 ≤ U) (u k V : ℝ → ℝ)
+    (hu : Continuous u) (hk : Continuous k) (hV : Continuous V)
+    (hV₀ : ∀ s, 0 ≤ V s) (huB : ∀ s ∈ Icc 0 T, |u s| ≤ U) :
+    let w := fun s => (u s)^2*V s
+    let u₁ := fun s => 2*u s*k s*V s
+    let u₂ := fun s => 2*(k s)^2*V s
+    let κ := Real.sqrt (∫ s in (0 : ℝ)..T,(k s)^2)
+    let V₂ := Real.sqrt (∫ s in (0 : ℝ)..T,(V s)^2)
+    let V₁ := ∫ s in (0 : ℝ)..T,V s
+    let A := ∫ s in (0 : ℝ)..T,(k s)^2*V s
+    (∫ s in (0 : ℝ)..T,|w s|) ≤ U^2*V₁ ∧
+    (∫ s in (0 : ℝ)..T,|u₁ s|) ≤ (2*U*V₂)*κ ∧
+    (∫ s in (0 : ℝ)..T,|u₂ s|) = 2*A := by
+  intro w u₁ u₂ κ V₂ V₁ A
+  have hW : Continuous w := (hu.pow 2).mul hV
+  have hU₁ : Continuous u₁ := (((continuous_const.mul hu).mul hk).mul hV)
+  have hU₂ : Continuous u₂ := (continuous_const.mul (hk.pow 2)).mul hV
+  refine ⟨?_,?_,?_⟩
+  · rw [← intervalIntegral.integral_const_mul]
+    refine intervalIntegral.integral_mono_on hT (hW.abs.intervalIntegrable _ _)
+      ((continuous_const.mul hV).intervalIntegrable _ _) (fun s hs => ?_)
+    rw [abs_of_nonneg (mul_nonneg (sq_nonneg _) (hV₀ s))]
+    have h := pow_le_pow_left₀ (abs_nonneg _) (huB s hs) 2
+    rw [sq_abs] at h
+    exact mul_le_mul_of_nonneg_right h (hV₀ s)
+  · calc
+      _ ≤ ∫ s in (0 : ℝ)..T,(2*U)*(|k s| * |V s|) := by
+        refine intervalIntegral.integral_mono_on hT (hU₁.abs.intervalIntegrable _ _)
+          ((continuous_const.mul (hk.abs.mul hV.abs)).intervalIntegrable _ _) (fun s hs => ?_)
+        simp only [u₁,abs_mul,abs_of_nonneg (by norm_num : 0 ≤ (2 : ℝ))]
+        have h := mul_le_mul_of_nonneg_left (huB s hs) (by norm_num : 0 ≤ (2 : ℝ))
+        exact (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h (abs_nonneg _))
+          (abs_nonneg _)).trans_eq (by ring)
+      _ ≤ (2*U)*(κ*V₂) := by
+        rw [intervalIntegral.integral_const_mul]
+        exact mul_le_mul_of_nonneg_left (integral_clock_mul_abs_le hk hV hT) (by positivity)
+      _ = _ := by ring
+  · rw [← intervalIntegral.integral_const_mul]
+    apply intervalIntegral.integral_congr
+    intro s _
+    change |u₂ s| = 2*((k s)^2*V s)
+    rw [abs_of_nonneg (show 0 ≤ u₂ s from mul_nonneg (mul_nonneg (by norm_num) (sq_nonneg _)) (hV₀ s))]
+    dsimp only [u₂]
+    ring
+
 end DufetelleMath.MathematicalFinance

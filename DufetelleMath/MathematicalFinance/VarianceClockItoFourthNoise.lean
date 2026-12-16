@@ -186,4 +186,59 @@ theorem varianceClock_sqrt_quadraticOccupation_L4
   rw [← Real.rpow_natCast,← Real.rpow_mul hProd]
   norm_num
 
+/-- The quadratic-occupation bound for the actual Itô shock gives a
+supremum L⁴ bound on any cell after recentering. -/
+theorem varianceClock_Ito_noise_difference_recentered_L4
+    {d : OriginalLSVCoefficientValues} (hT : 0 < d.T)
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (ℱ : Filtration (Icc (0 : ℝ) d.T) (inferInstance : MeasurableSpace Ω))
+    (hc : relativeCompletedFiltration μ ℱ = ℱ)
+    (W : Icc (0 : ℝ) d.T → Ω → ℝ) (hW : Martingale W ℱ μ)
+    (hWsq : Martingale (fun t ω => (W t ω)^2-t.val) ℱ μ)
+    (hW₂ : ∀ t, MemLp (W t) 2 μ)
+    (u v : C(Icc (0 : ℝ) d.T, ℝ)) (V : Ω → C(Icc (0 : ℝ) d.T, ℝ))
+    (hVa : StronglyAdapted ℱ (fun t ω => V ω t))
+    (hV₀ : ∀ ω t, 0 ≤ V ω t) {v₂ : ℝ}
+    (hV₂ : ∀ t, Integrable (fun ω => (V ω t)^2) μ)
+    (hMoment : ∀ t, (∫ ω, (V ω t)^2 ∂μ) ≤ v₂^2)
+    (J K : Ω → C(Icc (0 : ℝ) d.T, ℝ)) (hJm : Measurable J) (hKm : Measurable K)
+    (hJM : Martingale (fun t ω => J ω t) ℱ μ) (hKM : Martingale (fun t ω => K ω t) ℱ μ)
+    (hJ : d.IsFiniteEnergyItoIntegral hT.le μ ℱ W
+      (d.progressiveRealExtension hT.le (fun t ω => u t*Real.sqrt (V ω t))) (fun t ω => J ω t))
+    (hK : d.IsFiniteEnergyItoIntegral hT.le μ ℱ W
+      (d.progressiveRealExtension hT.le (fun t ω => v t*Real.sqrt (V ω t))) (fun t ω => K ω t))
+    (a : Icc (0 : ℝ) d.T) :
+    let I := Icc (0 : ℝ) d.T
+    let cl := scalarTimeClamp d.T hT.le
+    let D := fun ω => ‖(J ω-K ω)-ContinuousMap.const I (J ω a-K ω a)‖
+    MemLp D 4 μ ∧ lpNorm D 4 μ ≤ 2*Real.sqrt (Real.sqrt (576*v₂^2))*
+      Real.sqrt (∫ s in (0 : ℝ)..d.T,(u (cl s)-v (cl s))^2) := by
+  intro I cl D
+  let E := ∫ s in Ioc (0 : ℝ) d.T,(u (cl s)-v (cl s))^2
+  let F := fun ω => J ω-K ω
+  let N := fun ω => ‖F ω‖
+  have hE : 0 ≤ E := integral_nonneg (fun _ => sq_nonneg _)
+  obtain ⟨hNI,hNB⟩ := varianceClock_Ito_noise_difference_fourth_maximal hT μ ℱ hc W hW hWsq hW₂
+    u v V hVa hV₀ hV₂ hMoment J K hJM hKM hJ hK
+  have hNm : AEStronglyMeasurable N μ := (hJm.sub hKm).norm.aestronglyMeasurable
+  have hN : MemLp N 4 μ := (integrable_norm_rpow_iff hNm (by norm_num) (by norm_num)).mp (by
+    have hNN (ω : Ω) : ‖N ω‖ = N ω := Real.norm_of_nonneg (norm_nonneg _)
+    simpa only [hNN,ENNReal.toReal_ofNat,Real.rpow_ofNat,N,F] using hNI)
+  have hLp : lpNorm N 4 μ ≤ Real.sqrt (Real.sqrt (576*v₂^2))*Real.sqrt E := by
+    have hEq : lpNorm N 4 μ = Real.sqrt (Real.sqrt (∫ ω,(N ω)^4 ∂μ)) := by
+      rw [lpNorm_eq_integral_norm_rpow_toReal (by norm_num) (by norm_num) hNm]
+      have hNN (ω : Ω) : ‖N ω‖ = N ω := Real.norm_of_nonneg (norm_nonneg _)
+      simp only [hNN,ENNReal.toReal_ofNat,Real.rpow_ofNat]
+      rw [Real.sqrt_eq_rpow,Real.sqrt_eq_rpow,← Real.rpow_mul (integral_nonneg (fun _ => by positivity))]
+      norm_num
+    rw [hEq]
+    calc
+      _ ≤ Real.sqrt (Real.sqrt ((576*v₂^2)*E^2)) := Real.sqrt_le_sqrt (Real.sqrt_le_sqrt hNB)
+      _ = _ := by rw [Real.sqrt_mul (by positivity : 0 ≤ 576*v₂^2),Real.sqrt_sq hE,
+                       Real.sqrt_mul (Real.sqrt_nonneg _)]
+  obtain ⟨hDLp,hDSize⟩ := lpNorm_varianceClock_recentered_path_le F (hJm.sub hKm) hN a
+  rw [intervalIntegral.integral_of_le hT.le]
+  change MemLp D 4 μ ∧ lpNorm D 4 μ ≤ 2*Real.sqrt (Real.sqrt (576*v₂^2))*Real.sqrt E
+  exact ⟨hDLp,hDSize.trans ((mul_le_mul_of_nonneg_left hLp (by norm_num)).trans_eq (by ring))⟩
+
 end DufetelleMath.MathematicalFinance

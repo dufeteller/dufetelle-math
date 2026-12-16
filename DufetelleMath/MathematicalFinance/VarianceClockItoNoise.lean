@@ -272,6 +272,33 @@ theorem norm_varianceClock_recentered_path_le
   change |F s-F a| ≤ _
   exact (abs_sub _ _).trans ((add_le_add (F.norm_coe_le_norm s) (F.norm_coe_le_norm a)).trans_eq (by ring))
 
+/-- Recentering at a fixed time costs at most a factor two in a finite
+moment norm of the supremum of the path. -/
+theorem lpNorm_varianceClock_recentered_path_le
+    {Ω I : Type*} [MeasurableSpace Ω] [TopologicalSpace I] [CompactSpace I]
+    [LocallyCompactSpace I] [SecondCountableTopology I]
+    {μ : Measure Ω} {p : ℝ≥0∞} (F : Ω → C(I,ℝ)) (hF : Measurable F)
+    (hLp : MemLp (fun ω => ‖F ω‖) p μ) (a : I) :
+    let D := fun ω => ‖F ω-ContinuousMap.const I (F ω a)‖
+    MemLp D p μ ∧ lpNorm D p μ ≤ 2*lpNorm (fun ω => ‖F ω‖) p μ := by
+  intro D
+  have hEval (s : I) : Measurable (fun ω => F ω s) := (ContinuousMap.measurable_eval s).comp hF
+  have hmD : Measurable D := by
+    have hm : Measurable (fun ω => F ω-ContinuousMap.const I (F ω a)) :=
+      ContinuousMap.measurable_iff_eval.mpr (fun s => (hEval s).sub (hEval a))
+    exact hm.norm
+  have hDom (ω : Ω) : ‖D ω‖ ≤ 2*‖F ω‖ := by
+    change ‖‖F ω-ContinuousMap.const I (F ω a)‖‖ ≤ 2*‖F ω‖
+    rw [Real.norm_of_nonneg (norm_nonneg _)]
+    exact norm_varianceClock_recentered_path_le (F ω) a
+  have hG : MemLp (fun ω => (2 : ℝ)*‖F ω‖) p μ := hLp.const_mul 2
+  have hTwo : lpNorm (fun ω => (2 : ℝ)*‖F ω‖) p μ = 2*lpNorm (fun ω => ‖F ω‖) p μ := by
+    change lpNorm ((2 : ℝ) • fun ω => ‖F ω‖) p μ = _
+    rw [lpNorm_const_smul]
+    norm_num [Real.norm_eq_abs]
+  exact ⟨hG.mono' hmD.aestronglyMeasurable (ae_of_all _ hDom),
+    (lpNorm_mono_real hG hDom).trans_eq hTwo⟩
+
 /-- The actual driver contribution to a height shock on any fixing cell
 is bounded in L² by the L² calendar size of that shock. -/
 theorem varianceClock_Ito_noise_difference_recentered_L2
@@ -312,29 +339,11 @@ theorem varianceClock_Ito_noise_difference_recentered_L2
     rw [intervalIntegral.integral_of_le hT.le]
     change lpNorm (fun z => ‖scalarStoppedPath tT (F z)‖) 2 μ ≤ _ at hB
     simpa only [hTstop] using hB
-  have hmF : Measurable F := hJm.sub hKm
-  have hEval (s : I) : Measurable (fun z => F z s) :=
-    (ContinuousMap.measurable_eval s).comp hmF
-  have hmD : Measurable D := by
-    have hm : Measurable (fun z => F z-ContinuousMap.const I (F z a)) :=
-      ContinuousMap.measurable_iff_eval.mpr (fun s => (hEval s).sub (hEval a))
-    exact hm.norm
-  have hDom (z : Ω) : ‖D z‖ ≤ 2*‖F z‖ := by
-    change ‖‖F z-ContinuousMap.const I (F z a)‖‖ ≤ 2*‖F z‖
-    rw [Real.norm_of_nonneg (norm_nonneg _)]
-    exact norm_varianceClock_recentered_path_le (F z) a
-  have hG : MemLp (fun z => (2 : ℝ)*‖F z‖) 2 μ := hMax.const_mul 2
-  have h2 : lpNorm (fun z => (2 : ℝ)*‖F z‖) 2 μ = 2*lpNorm (fun z => ‖F z‖) 2 μ := by
-    change lpNorm ((2 : ℝ) • fun z => ‖F z‖) 2 μ = _
-    rw [lpNorm_const_smul]
-    norm_num [Real.norm_eq_abs]
   have hm : 0 ≤ m := (integral_nonneg_of_ae (hV₀ tT)).trans (hMean tT)
-  refine ⟨hG.mono' hmD.aestronglyMeasurable (ae_of_all _ hDom),?_⟩
-  calc
-    _ ≤ lpNorm (fun z => (2 : ℝ)*‖F z‖) 2 μ := lpNorm_mono_real hG hDom
-    _ = 2*lpNorm (fun z => ‖F z‖) 2 μ := h2
-    _ ≤ _ := (mul_le_mul_of_nonneg_left hMaxBound (by norm_num)).trans_eq (by
-      rw [Real.sqrt_mul hm]
-      ring)
+  obtain ⟨hLp,hSize⟩ := lpNorm_varianceClock_recentered_path_le F (hJm.sub hKm) hMax a
+  refine ⟨hLp,?_⟩
+  refine hSize.trans ((mul_le_mul_of_nonneg_left hMaxBound (by norm_num)).trans_eq ?_)
+  rw [Real.sqrt_mul hm]
+  ring
 
 end DufetelleMath.MathematicalFinance

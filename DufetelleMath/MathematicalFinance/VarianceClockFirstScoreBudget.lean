@@ -1,4 +1,5 @@
 import DufetelleMath.MathematicalFinance.GaussianTransportDirectionalScores
+import DufetelleMath.MathematicalFinance.VarianceClockItoFourthNoise
 
 /-! An L² budget for the first relative height score of a variance-clock cell. -/
 
@@ -65,5 +66,32 @@ theorem varianceClock_first_score_L1_of_height_jet_budgets
       h.2.trans (by rw [← abs_mul]; exact le_abs_self _)⟩
   exact gaussian_first_score_uniform_L1_gain μ g inv jacG b b₁ P Y d hg hi hJacG hb hb₁
     (fun k => (hd k).1) hP hY hAbs κ (by positivity) (fun k => (hd k).2)
+
+/-- One direction can be used in the first and second Gaussian score
+budgets by adding its additive shock norm, calendar norm, and square
+root of the weighted quadratic occupation. -/
+theorem varianceClock_second_height_envelope_memLp
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {N A : Ω → ℝ} {v κ M : ℝ} (hv : 0 ≤ v) (hκ : 0 ≤ κ)
+    (hN : MemLp N 4 μ) (hSize : lpNorm N 4 μ ≤ M*κ)
+    (hA₀ : ∀ᵐ ω ∂μ, 0 ≤ A ω) (hA : MemLp A 2 μ)
+    (hB : (∫ ω,(A ω)^2 ∂μ) ≤ v^2*κ^4) :
+    let d := fun ω => N ω+κ+Real.sqrt (A ω)
+    MemLp d 4 μ ∧ lpNorm d 4 μ ≤ (M+1+Real.sqrt v)*κ := by
+  intro d
+  let Q := fun ω => Real.sqrt (A ω)
+  obtain ⟨hQ,hQL⟩ := varianceClock_sqrt_quadraticOccupation_L4 hv hκ hA₀ hA hB
+  have hConst := memLp_const (μ := μ) (p := (4 : ℝ≥0∞)) κ
+  have hN₁ : MemLp (fun ω => N ω+κ) 4 μ := hN.add hConst
+  have hD : MemLp d 4 μ := hN₁.add hQ
+  refine ⟨hD,?_⟩
+  have hTri : lpNorm d 4 μ ≤ lpNorm (fun ω => N ω+κ) 4 μ+lpNorm Q 4 μ :=
+    lpNorm_add_le hN₁ (by norm_num)
+  have hN₂ : lpNorm (fun ω => N ω+κ) 4 μ ≤ lpNorm N 4 μ+lpNorm (fun _ : Ω => κ) 4 μ :=
+    lpNorm_add_le hN (by norm_num)
+  have hMass : μ.real Set.univ = 1 := by simp [Measure.real]
+  rw [lpNorm_const (by norm_num) (by infer_instance : NeZero μ).out,hMass,
+    Real.one_rpow,mul_one,Real.norm_of_nonneg hκ] at hN₂
+  exact (hTri.trans (add_le_add (hN₂.trans (add_le_add hSize le_rfl)) hQL)).trans_eq (by ring)
 
 end DufetelleMath.MathematicalFinance

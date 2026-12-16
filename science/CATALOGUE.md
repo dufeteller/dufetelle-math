@@ -3361,6 +3361,23 @@ after `import DufetelleMath.MathematicalFinance.ModelRiskLowerBound`. [Lean sour
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Occupation bounds for higher variance-clock height and reserve variations
+
+`dfm.finance.variance-clock-height-jet-budgets` · Level A · Certified
+
+**Hypotheses.** A C³ reserved variance-clock path solves the affine height equation, the drift is dissipative, and the lower path variations and drift derivatives have the stated bounds.
+
+**Conclusion.** Exact occupation polynomials bound the second height variation and the two higher mixed variations at every point of the cell.
+
+**Formal proof.** The dissipative response integrates absolute source bounds. The three weights are controlled by total occupation, calendar energy, and the quadratic occupation weighted by the height direction.
+
+**Scope.** The lower-jet bounds and the cell equation are supplied. Integrated pricing requires identifying the budgets with the conditional transports of the physical grid.
+
+Lean declaration `DufetelleMath.MathematicalFinance.varianceClock_affine_higher_height_jet_budgets`
+after `import DufetelleMath.MathematicalFinance.VarianceClockHigherHeightJets`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockHigherHeightJets.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Order-two terminal smile multiplier
 
 `dfm.finance.terminal-smile-frequency-bounds` · Level A · Certified

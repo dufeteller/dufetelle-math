@@ -1,4 +1,5 @@
 import Foundations.Analysis.DampedVolterraResponse
+import Mathlib.Data.Fin.VecNotation
 
 /-! Variation of constants with a cumulative source. -/
 
@@ -102,5 +103,52 @@ theorem abs_dampedVolterra_response_le_weighted_source
         ((hw i).abs.intervalIntegrable 0 s) ((hw i).abs.intervalIntegrable s T)
       have h₀ := intervalIntegral.integral_nonneg_of_forall (μ := volume) hs.2 (fun r => abs_nonneg (w i r))
       linarith only [hh,h₀,hB i]) (hc i)
+
+/-- A negative Volterra forcing written as three weighted products is
+bounded by its coefficient suprema times the integrated weights. -/
+theorem abs_dampedVolterra_response_le_occupation_products
+    (A X w u v f g h : ℝ → ℝ) (hA : Continuous A) (hX : Continuous X)
+    (hw : Continuous w) (hu : Continuous u) (hv : Continuous v)
+    (hf : Continuous f) (hg : Continuous g) (hh : Continuous h)
+    {T C₀ C₁ C₂ W W₁ W₂ : ℝ} (hC₀ : 0 ≤ C₀) (hC₁ : 0 ≤ C₁) (hC₂ : 0 ≤ C₂)
+    (hSign : ∀ s ∈ Icc 0 T, 0 ≤ A s)
+    (hCoeff : ∀ s ∈ Icc 0 T, |f s| ≤ C₀ ∧ |g s| ≤ C₁ ∧ |h s| ≤ C₂)
+    (hW : (∫ r in (0 : ℝ)..T,|w r|) ≤ W) (hW₁ : (∫ r in (0 : ℝ)..T,|u r|) ≤ W₁)
+    (hW₂ : (∫ r in (0 : ℝ)..T,|v r|) ≤ W₂)
+    (hEq : ∀ s ∈ Icc 0 T, X s = -(∫ r in (0 : ℝ)..s,A r*X r+(w r*f r+u r*g r+v r*h r))) :
+    ∀ s ∈ Icc 0 T, |X s| ≤ C₀*W+C₁*W₁+C₂*W₂ := by
+  let F := fun r => w r*f r+u r*g r+v r*h r
+  let b := fun r => -F r
+  let weights : Fin 3 → ℝ → ℝ := ![w,u,v]
+  let coeff : Fin 3 → ℝ := ![C₀,C₁,C₂]
+  let budgets : Fin 3 → ℝ := ![W,W₁,W₂]
+  have hF : Continuous F := ((hw.mul hf).add (hu.mul hg)).add (hv.mul hh)
+  have hb : Continuous b := hF.neg
+  have hEq' (s : ℝ) (hs : s ∈ Icc 0 T) : X s =
+      (∫ r in (0 : ℝ)..s,b r)-(∫ r in (0 : ℝ)..s,A r*X r) := by
+    rw [hEq s hs]
+    change -(∫ r in (0 : ℝ)..s,A r*X r+F r) = _
+    rw [intervalIntegral.integral_add (f := fun r => A r*X r)
+      ((hA.mul hX).intervalIntegrable _ _) (hF.intervalIntegrable _ _),
+      show b = fun r => -F r from rfl,intervalIntegral.integral_neg]
+    ring
+  have hWeights (i : Fin 3) : Continuous (weights i) := by fin_cases i <;> assumption
+  have hCoeff₀ (i : Fin 3) : 0 ≤ coeff i := by fin_cases i <;> assumption
+  have hBudgets (i : Fin 3) : (∫ r in (0 : ℝ)..T,|weights i r|) ≤ budgets i := by fin_cases i <;> assumption
+  have hSrc (r : ℝ) (hr : r ∈ Icc 0 T) : |b r| ≤ ∑ i,coeff i*|weights i r| := by
+    obtain ⟨hfB,hgB,hhB⟩ := hCoeff r hr
+    rw [Fin.sum_univ_three]
+    change |-(w r*f r+u r*g r+v r*h r)| ≤ C₀*|w r|+C₁*|u r|+C₂*|v r|
+    rw [abs_neg]
+    refine ((abs_add_le _ _).trans (add_le_add (abs_add_le _ _) (le_refl _))).trans ?_
+    simp only [abs_mul]
+    rw [mul_comm C₀,mul_comm C₁,mul_comm C₂]
+    exact add_le_add (add_le_add (mul_le_mul_of_nonneg_left hfB (abs_nonneg _))
+      (mul_le_mul_of_nonneg_left hgB (abs_nonneg _))) (mul_le_mul_of_nonneg_left hhB (abs_nonneg _))
+  intro s hs
+  have h := abs_dampedVolterra_response_le_weighted_source hA hb hX hSign hEq' weights coeff budgets
+    hWeights hCoeff₀ hBudgets hSrc s hs
+  rw [Fin.sum_univ_three] at h
+  exact h
 
 end DufetelleMath.Analysis

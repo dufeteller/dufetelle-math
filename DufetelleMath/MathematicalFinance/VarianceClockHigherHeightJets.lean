@@ -1,5 +1,6 @@
 import DufetelleMath.MathematicalFinance.DissipativeLampertiHigherJets
 import DufetelleMath.MathematicalFinance.VarianceClockReservedGaussianSmooth
+import DufetelleMath.MathematicalFinance.LampertiDirectionalBudgets
 
 /-! Higher height and reserve variations of the variance-clock flow. -/
 
@@ -129,5 +130,114 @@ theorem varianceClock_affine_higher_height_jet_equations
   · simpa only [hI₁,deriv_const,ContinuousMap.zero_apply,zero_sub,cl,hw₀,hw₁,hw₂] using hQ
   · simpa only [hD₁,deriv_const,ContinuousMap.zero_apply,zero_sub,cl,hw₀,hw₁,hw₂] using hR
   · simpa only [cl,hw₀,hw₁] using hS
+
+/-- On a reserved variance-clock cell, the higher response bounds apply
+to the actual endpoint and path jets of an affine height perturbation. -/
+theorem varianceClock_affine_higher_height_jet_budgets
+    {T : ℝ} (hT : 0 ≤ T) (u k q V input noise : C(Icc (0 : ℝ) T,ℝ))
+    (X : ℝ × ℝ → C(Icc (0 : ℝ) T,ℝ)) {a : ℝ → ℝ}
+    (ha : ContDiff ℝ 3 a) (hX : ContDiff ℝ 3 X)
+    (hSign : ∀ x, 0 ≤ deriv a x) (hV : ∀ s, 0 ≤ V s)
+    {U B L K M : ℝ} (hU : 0 ≤ U) (hB : 0 ≤ B) (hL : 0 ≤ L) (hK : 0 ≤ K) (hM : 0 ≤ M)
+    (hu : ∀ s, |u s| ≤ U)
+    (hA : ∀ x, |a x| ≤ B ∧ |deriv a x| ≤ L ∧
+      |deriv (deriv a) x| ≤ K ∧ |deriv (deriv (deriv a)) x| ≤ M) :
+    let cl := projIcc 0 T hT
+    let A := ∫ r in (0 : ℝ)..T,q (cl r)
+    let loading := fun (v : C(Icc (0 : ℝ) T,ℝ)) (t : Icc (0 : ℝ) T) =>
+      (∫ r in (0 : ℝ)..t.val,v (cl r)*q (cl r))/Real.sqrt A
+    (∀ θ z t, X (θ,z) t = input t+θ*noise t+z*loading (u+θ • k) t-
+      ∫ r in (0 : ℝ)..t.val,((u+θ • k) (cl r))^2*V (cl r)*a (X (θ,z) (cl r))) →
+    ∀ g : ℝ,
+      let X₁ := fun θ => X (θ,g)
+      let X₂ := fun z => X (0,z)
+      let G := fun θ => fderiv ℝ X (θ,g) ((0 : ℝ),1)
+      let P := fun z => fderiv ℝ X (0,z) ((1 : ℝ),0)
+      let Q := deriv (deriv X₁) 0
+      let R := deriv (deriv G) 0
+      let S := deriv (deriv P) g
+      let κ := Real.sqrt (∫ r in (0 : ℝ)..T,(k (cl r))^2)
+      let W := U^2*(∫ r in (0 : ℝ)..T,V (cl r))
+      let W₁ := (2*U*Real.sqrt (∫ r in (0 : ℝ)..T,(V (cl r))^2))*κ
+      let W₂ := 2*(∫ r in (0 : ℝ)..T,(k (cl r))^2*V (cl r))
+      ∀ {P₀ Y₀ G₀ H₀ : ℝ}, 0 ≤ P₀ → 0 ≤ Y₀ → 0 ≤ G₀ → 0 ≤ H₀ →
+        (∀ t, |deriv X₁ 0 t| ≤ P₀ ∧ |deriv G 0 t| ≤ Y₀ ∧
+          |deriv X₂ g t| ≤ G₀ ∧ |deriv (deriv X₂) g t| ≤ H₀) →
+      let Q₀ := K*P₀^2*W+2*L*P₀*W₁+B*W₂
+      let R₀ := (2*K*P₀*Y₀+(M*P₀^2+K*Q₀)*G₀)*W+(2*L*Y₀+2*K*P₀*G₀)*W₁+L*G₀*W₂
+      let S₀ := (2*K*G₀*Y₀+(M*G₀^2+K*H₀)*P₀)*W+(K*G₀^2+L*H₀)*W₁
+      ∀ t : Icc (0 : ℝ) T, |Q t| ≤ Q₀ ∧ |R t| ≤ R₀ ∧ |S t| ≤ S₀ := by
+  intro cl A loading hEq g X₁ X₂ G P Q R S κ W W₁ W₂ P₀ Y₀ G₀ H₀ hP₀ hY₀ hG₀ hH₀
+    hJets Q₀ R₀ S₀ t
+  let E := C(Icc (0 : ℝ) T,ℝ)
+  let extend := fun (f : E) (s : ℝ) => f (cl s)
+  let c₀ := extend (X (0,g))
+  let a₀ := a ∘ c₀
+  let a₁ := deriv a ∘ c₀
+  let a₂ := deriv (deriv a) ∘ c₀
+  let a₃ := deriv (deriv (deriv a)) ∘ c₀
+  let w := fun r : ℝ => (u (cl r))^2*V (cl r)
+  let u₁ := fun r : ℝ => 2*u (cl r)*k (cl r)*V (cl r)
+  let u₂ := fun r : ℝ => 2*(k (cl r))^2*V (cl r)
+  have hc (f : E) : Continuous (extend f) := f.continuous.comp continuous_projIcc
+  have ha₁' : ContDiff ℝ 2 (deriv a) := (show ContDiff ℝ (2+1) a from ha).deriv'
+  have ha₂' : ContDiff ℝ 1 (deriv (deriv a)) := (show ContDiff ℝ (1+1) (deriv a) from ha₁').deriv'
+  have ha₀ : Continuous a₀ := ha.continuous.comp (hc _)
+  have ha₁ : Continuous a₁ := ha₁'.continuous.comp (hc _)
+  have ha₂ : Continuous a₂ := ha₂'.continuous.comp (hc _)
+  have ha₃ : Continuous a₃ := (ha₂'.continuous_deriv le_rfl).comp (hc _)
+  have hw : Continuous w := ((hc u).pow 2).mul (hc V)
+  have hu₁ : Continuous u₁ := (((continuous_const.mul (hc u)).mul (hc k)).mul (hc V))
+  have hu₂ : Continuous u₂ := (continuous_const.mul ((hc k).pow 2)).mul (hc V)
+  have hDamp (s : ℝ) (_ : s ∈ Icc 0 T) : 0 ≤ w s*a₁ s :=
+    mul_nonneg (mul_nonneg (sq_nonneg _) (hV _)) (hSign _)
+  have hA' (s : ℝ) (_ : s ∈ Icc 0 T) : |a₁ s| ≤ L ∧ |a₂ s| ≤ K ∧ |a₃ s| ≤ M := (hA (c₀ s)).2
+  have htVal (s : ℝ) (hs : s ∈ Icc 0 T) : (cl s).val = s := congrArg Subtype.val (projIcc_of_mem hT hs)
+  obtain ⟨hW,hW₁,hW₂⟩ := varianceClock_higher_height_weight_budgets hT hU
+    (extend u) (extend k) (extend V) (hc u) (hc k) (hc V) (fun r => hV (cl r)) (fun r _ => hu (cl r))
+  have hW₂' : (∫ s in (0 : ℝ)..T,|u₂ s|) ≤ W₂ := hW₂.le
+  have hQ₀ : 0 ≤ Q₀ := by
+    have hWn : 0 ≤ W := mul_nonneg (sq_nonneg _) (intervalIntegral.integral_nonneg_of_forall hT (fun r => hV (cl r)))
+    have hW₁n : 0 ≤ W₁ := by dsimp only [W₁,κ]; positivity
+    have hW₂n : 0 ≤ W₂ := by
+      dsimp only [W₂]
+      exact mul_nonneg (by norm_num) (intervalIntegral.integral_nonneg_of_forall hT
+        (fun r => mul_nonneg (sq_nonneg _) (hV (cl r))))
+    dsimp only [Q₀]
+    positivity
+  have hG' : G 0 = deriv X₂ g := by
+    have hEmbed : HasDerivAt (fun z : ℝ => ((0 : ℝ),z)) ((0 : ℝ),1) g :=
+      (hasDerivAt_const g (0 : ℝ)).prodMk (hasDerivAt_id g)
+    exact ((hX.differentiable (by norm_num) (0,g)).hasFDerivAt.comp_hasDerivAt g hEmbed).deriv.symm
+  have hY' : deriv P g = deriv G 0 := deriv_height_reserve_eq_deriv_reserve_height (hX.of_le (by norm_num)) 0 g
+  have hJ := varianceClock_affine_higher_height_jet_equations hT u k q V input noise X ha hX hEq g
+  have hQB := abs_lamperti_second_height_response_le w u₁ u₂ a₀ a₁ a₂ (extend (deriv X₁ 0)) (extend Q)
+    hw hu₁ hu₂ ha₀ ha₁ ha₂ (hc _) (hc _) hB hL hK hP₀ hDamp (fun r hr =>
+      ⟨(hA _).1,(hA' r hr).1,(hA' r hr).2.1,(hJets (cl r)).1⟩) hW hW₁ hW₂' (fun r hr => by
+        have h := (hJ (cl r)).1
+        rw [htVal r hr] at h
+        exact h)
+  have hRB := abs_lamperti_height_height_reserve_response_le w u₁ u₂ a₁ a₂ a₃
+    (extend (deriv X₁ 0)) (extend Q) (extend (G 0)) (extend (deriv G 0)) (extend R)
+    hw hu₁ hu₂ ha₁ ha₂ ha₃ (hc _) (hc _) (hc _) (hc _) (hc _) hL hK hM hP₀ hQ₀ hG₀ hY₀ hDamp hA'
+    (fun r hr => ⟨(hJets (cl r)).1,hQB r hr,by rw [hG']; exact (hJets (cl r)).2.2.1,
+      (hJets (cl r)).2.1⟩) hW hW₁ hW₂' (fun r hr => by
+        have h := (hJ (cl r)).2.1
+        rw [htVal r hr] at h
+        exact h)
+  have hP' : P g = deriv X₁ 0 := by
+    have hEmbed : HasDerivAt (fun x : ℝ => (x,g)) ((1 : ℝ),0) 0 :=
+      (hasDerivAt_id 0).prodMk (hasDerivAt_const 0 g)
+    exact ((hX.differentiable (by norm_num) (0,g)).hasFDerivAt.comp_hasDerivAt 0 hEmbed).deriv.symm
+  have hSB := abs_lamperti_height_reserve_reserve_response_le w u₁ a₁ a₂ a₃
+    (extend (P g)) (extend (deriv X₂ g)) (extend (deriv (deriv X₂) g)) (extend (deriv P g)) (extend S)
+    hw hu₁ ha₁ ha₂ ha₃ (hc _) (hc _) (hc _) (hc _) (hc _) hL hK hM hP₀ hG₀ hH₀ hY₀ hDamp hA'
+    (fun r _ => ⟨by rw [hP']; exact (hJets (cl r)).1,(hJets (cl r)).2.2.1,(hJets (cl r)).2.2.2,
+      by rw [hY']; exact (hJets (cl r)).2.1⟩) hW hW₁ (fun r hr => by
+        have h := (hJ (cl r)).2.2
+        rw [htVal r hr] at h
+        exact h)
+  have ht : cl t.val = t := projIcc_val hT t
+  simpa only [extend,ht] using And.intro (hQB t.val t.2) (And.intro (hRB t.val t.2) (hSB t.val t.2))
 
 end DufetelleMath.MathematicalFinance

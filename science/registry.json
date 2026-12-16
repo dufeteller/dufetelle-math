@@ -3,6 +3,30 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.variance-clock-height-jet-budgets",
+      "title": "Occupation bounds for higher variance-clock height and reserve variations",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.varianceClock_affine_higher_height_jet_budgets",
+      "import_module": "DufetelleMath.MathematicalFinance.VarianceClockHigherHeightJets",
+      "keywords": [
+        "Lamperti flow",
+        "dissipation",
+        "Itô noise",
+        "mixed variations"
+      ],
+      "hypotheses": "A C³ reserved variance-clock path solves the affine height equation, the drift is dissipative, and the lower path variations and drift derivatives have the stated bounds.",
+      "conclusion": "Exact occupation polynomials bound the second height variation and the two higher mixed variations at every point of the cell.",
+      "proof": "The dissipative response integrates absolute source bounds. The three weights are controlled by total occupation, calendar energy, and the quadratic occupation weighted by the height direction.",
+      "limits": "The lower-jet bounds and the cell equation are supplied. Integrated pricing requires identifying the budgets with the conditional transports of the physical grid.",
+      "related": [
+        "dfm.finance.variance-clock-higher-height-jets",
+        "dfm.finance.variance-clock-spatial-jet-bounds"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.variance-clock-higher-height-jets",
       "title": "Higher height and reserve variations of the variance-clock flow",
       "domain": "mathematical-finance",
