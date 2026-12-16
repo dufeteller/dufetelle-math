@@ -2834,6 +2834,23 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockCommonDriverCalibra
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Local C¹,¹ calibration of weighted realized variance
+
+`dfm.finance.variance-clock-weighted-realized-variance-calibration` · Level A · Certified
+
+**Hypotheses.** The physical observation weight and spatial leverage have positive contrast and bounded derivatives. The autonomous factor, unit-clock driver and essentially bounded initial log-spot satisfy the physical calibration hypotheses.
+
+**Conclusion.** A neighborhood of every positive continuous target has a unique calibrated height on the physical log-spot family, with locally Lipschitz derivative for the weighted realized-variance moment.
+
+**Formal proof.** Compute the first two derivatives and contrast bounds of the observation product w h². Apply the physical log-spot calibration theorem to this product.
+
+**Scope.** The theorem concerns calibration of the occupied variance curve. Price variations and an adjoint for other payouts are separate results.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_weightedRealizedVariance_calibration_localC11_for_logSpot`
+after `import DufetelleMath.MathematicalFinance.VarianceClockWeightedVarianceCalibrationC11`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockWeightedVarianceCalibrationC11.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Local variance risk density on the smooth periodic core
 
 `dfm.pde.periodic-lsv-local-variance-risk-density` · Level A · Certified

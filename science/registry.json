@@ -3,6 +3,28 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.variance-clock-weighted-realized-variance-calibration",
+      "title": "Local C¹,¹ calibration of weighted realized variance",
+      "domain": "mathematical-finance",
+      "name": "DufetelleMath.MathematicalFinance.exists_weightedRealizedVariance_calibration_localC11_for_logSpot",
+      "import_module": "DufetelleMath.MathematicalFinance.VarianceClockWeightedVarianceCalibrationC11",
+      "keywords": [
+        "weighted realized variance",
+        "physical calibration",
+        "locally Lipschitz derivative"
+      ],
+      "hypotheses": "The physical observation weight and spatial leverage have positive contrast and bounded derivatives. The autonomous factor, unit-clock driver and essentially bounded initial log-spot satisfy the physical calibration hypotheses.",
+      "conclusion": "A neighborhood of every positive continuous target has a unique calibrated height on the physical log-spot family, with locally Lipschitz derivative for the weighted realized-variance moment.",
+      "proof": "Compute the first two derivatives and contrast bounds of the observation product w h². Apply the physical log-spot calibration theorem to this product.",
+      "limits": "The theorem concerns calibration of the occupied variance curve. Price variations and an adjoint for other payouts are separate results.",
+      "tier": "A",
+      "status": "certified",
+      "related": [
+        "dfm.finance.variance-clock-physical-calibration-local-c11"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.variance-clock-physical-calibration-local-c11",
       "title": "Locally C¹,¹ calibration of the physical log-spot family",
       "domain": "mathematical-finance",
