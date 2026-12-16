@@ -3,6 +3,27 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.noncompact-localized-variance-chart",
+      "title": "Exact localized conditional variance chart on a noncompact fibre",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.noncompactLocalizedMoment_exact",
+      "import_module": "DufetelleMath.MathematicalFinance.NoncompactLocalizedVarianceChart",
+      "keywords": [
+        "noncompact chart",
+        "conditional variance",
+        "localized perturbation",
+        "weighted projection"
+      ],
+      "hypotheses": "The variance perturbation vanishes outside the active price set and has contrast below one. The cutoff is one on that set, where the nonnegative integrable density has strictly positive fibre mass.",
+      "conclusion": "The return is bounded by the variance contrast and vanishes outside the active set. The localized formula agrees with the actual conditional moment on positive-mass fibres and yields exact normalization.",
+      "proof": "Bound the true weighted mean by the contrast on active fibres, use vanishing of its numerator elsewhere, and integrate the resulting multiplier with its exact denominator.",
+      "limits": "This chart identity is separate from a nonlinear solution or a parabolic inverse.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.two-fixing-gaussian-conditional-law",
       "title": "Positive two-fixing covariance under Gaussian disintegration",
       "domain": "mathematical-finance",

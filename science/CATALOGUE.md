@@ -2734,6 +2734,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicAnalyticTerminalPayoff`.
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Exact localized conditional variance chart on a noncompact fibre
+
+`dfm.finance.noncompact-localized-variance-chart` · Level A · Certified
+
+**Hypotheses.** The variance perturbation vanishes outside the active price set and has contrast below one. The cutoff is one on that set, where the nonnegative integrable density has strictly positive fibre mass.
+
+**Conclusion.** The return is bounded by the variance contrast and vanishes outside the active set. The localized formula agrees with the actual conditional moment on positive-mass fibres and yields exact normalization.
+
+**Formal proof.** Bound the true weighted mean by the contrast on active fibres, use vanishing of its numerator elsewhere, and integrate the resulting multiplier with its exact denominator.
+
+**Scope.** This chart identity is separate from a nonlinear solution or a parabolic inverse.
+
+Lean declaration `DufetelleMath.MathematicalFinance.noncompactLocalizedMoment_exact`
+after `import DufetelleMath.MathematicalFinance.NoncompactLocalizedVarianceChart`. [Lean source](../DufetelleMath/MathematicalFinance/NoncompactLocalizedVarianceChart.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Exact positive inversion of finite diffusion quote calendars
 
 `dfm.finance.adaptive-diffusion-calendar-positive-inverse` · Level A · Certified

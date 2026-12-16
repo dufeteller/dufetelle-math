@@ -51,6 +51,7 @@ import Foundations.Analysis.AnalyticMarkedPropagation
 import Foundations.Analysis.FourierDifferenceQuotient
 import Foundations.Analysis.BochnerPrimitive
 import Foundations.Analysis.PeriodicFibreKernel
+import Foundations.Analysis.NoncompactFibreKernel
 import Foundations.Analysis.UniformIntervalSubdivision
 import Foundations.Analysis.BochnerL2Representation
 
