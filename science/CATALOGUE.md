@@ -4764,6 +4764,23 @@ after `import DufetelleMath.MathematicalFinance.PointStartGaussianTrace`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Weak evolution of exp–OU fibre moments
+
+`dfm.finance.expou-fibre-moment-evolution` · Level B · Certified
+
+**Hypotheses.** The canonical joint path law solves the compact-test martingale problem with the stated homogeneous factor coefficients. The strike leverage and the prescribed strike test and its first two derivatives are bounded. The factor path supremum has an integrable Gaussian envelope.
+
+**Conclusion.** The strike pairing against any tree weight follows the integrated weak evolution with the three exact generator terms, preserving the original joint law.
+
+**Formal proof.** The polynomial–exponential tree closes under all three generator operators. Gaussian domination for their weights extends compact Dynkin tests by localization and integration in time.
+
+**Scope.** Classical density regularity, physical calendar jets and quantitative stochastic variations require further arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.expOUFibreMoment_weak_evolution`
+after `import DufetelleMath.MathematicalFinance.ExpOUFibreHierarchy`. [Lean source](../DufetelleMath/MathematicalFinance/ExpOUFibreHierarchy.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ## Open questions
 
 ### Unrestricted nonlinear uniqueness on the whole state space

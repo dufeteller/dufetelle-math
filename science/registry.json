@@ -7594,6 +7594,27 @@
       "limits": "A specific stochastic market map must supply the derivative and Lipschitz estimates for the initial and late put curves.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.expou-fibre-moment-evolution",
+      "title": "Weak evolution of exp–OU fibre moments",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.expOUFibreMoment_weak_evolution",
+      "import_module": "DufetelleMath.MathematicalFinance.ExpOUFibreHierarchy",
+      "keywords": [
+        "exponential Ornstein–Uhlenbeck",
+        "fibre moment",
+        "martingale problem",
+        "moment tree"
+      ],
+      "status": "certified",
+      "hypotheses": "The canonical joint path law solves the compact-test martingale problem with the stated homogeneous factor coefficients. The strike leverage and the prescribed strike test and its first two derivatives are bounded. The factor path supremum has an integrable Gaussian envelope.",
+      "conclusion": "The strike pairing against any tree weight follows the integrated weak evolution with the three exact generator terms, preserving the original joint law.",
+      "proof": "The polynomial–exponential tree closes under all three generator operators. Gaussian domination for their weights extends compact Dynkin tests by localization and integration in time.",
+      "limits": "Classical density regularity, physical calendar jets and quantitative stochastic variations require further arguments.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
