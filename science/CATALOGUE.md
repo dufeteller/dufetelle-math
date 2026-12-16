@@ -4985,6 +4985,23 @@ after `import DufetelleMath.MathematicalFinance.CIRFixedPivotConjugation`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Exact diagonal energy of the light stationary CIR form
+
+`dfm.finance.cir-light-spatial-diagonal-energy` · Level B · Certified
+
+**Hypotheses.** The stationary gamma shape exceeds one and the rate is positive. The state belongs to the light weighted closure, variance is constant, and the two affine currents have their given physical representatives.
+
+**Conclusion.** The stationary spatial form on the diagonal is the sum of the principal energy, affine and rank-one gradient tests, price-score tests and the scalar reaction.
+
+**Formal proof.** Identify the normalized horizontal current almost everywhere. Use the closed square-root Hardy multiplier for the price test and split the integrals by square-integrability of the corresponding pivot functions.
+
+**Scope.** The decomposition uses the light stationary weight and zero factor-score correction.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirLightLinearizedSpatialForm_diagonal`
+after `import DufetelleMath.MathematicalFinance.CIRLightSpatialEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightSpatialEnergy.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Exact market verification for a finite path list
 
 `dfm.finance.sparse-two-fixing-market-witness` · Level B · Certified

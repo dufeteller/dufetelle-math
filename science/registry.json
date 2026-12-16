@@ -8226,6 +8226,30 @@
         "dfm.finance.cir-physical-centered-galerkin-spans"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-light-spatial-diagonal-energy",
+      "title": "Exact diagonal energy of the light stationary CIR form",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirLightLinearizedSpatialForm_diagonal",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRLightSpatialEnergy",
+      "keywords": [
+        "CIR factor",
+        "physical current",
+        "gamma weight",
+        "energy estimate"
+      ],
+      "status": "certified",
+      "hypotheses": "The stationary gamma shape exceeds one and the rate is positive. The state belongs to the light weighted closure, variance is constant, and the two affine currents have their given physical representatives.",
+      "conclusion": "The stationary spatial form on the diagonal is the sum of the principal energy, affine and rank-one gradient tests, price-score tests and the scalar reaction.",
+      "proof": "Identify the normalized horizontal current almost everywhere. Use the closed square-root Hardy multiplier for the price test and split the integrals by square-integrability of the corresponding pivot functions.",
+      "limits": "The decomposition uses the light stationary weight and zero factor-score correction.",
+      "related": [
+        "dfm.finance.cir-closed-centered-principal-coercivity",
+        "dfm.finance.cir-centered-zero-trace-energy-bound"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
