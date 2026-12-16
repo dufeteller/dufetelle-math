@@ -3,6 +3,30 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.variance-clock-physical-calibration-local-c11",
+      "title": "Locally C¹,¹ calibration of the physical log-spot family",
+      "domain": "mathematical-finance",
+      "name": "DufetelleMath.MathematicalFinance.exists_varianceClock_calibration_localC11_for_logSpot",
+      "import_module": "DufetelleMath.MathematicalFinance.VarianceClockPhysicalCalibrationC11",
+      "keywords": [
+        "log-spot equation",
+        "exact calibration",
+        "Lamperti inverse",
+        "locally Lipschitz derivative"
+      ],
+      "hypotheses": "The autonomous factor and the unit-clock driver satisfy the moment and continuity conditions. The bounded positive spatial profile and physical observation weight satisfy the given derivative bounds, with the dissipativity sign. The initial log-spot is essentially bounded.",
+      "conclusion": "The constructed family solves the physical log-spot Itô equation. It has a unique positive continuous calibrated height near each strictly positive target curve, with a locally Lipschitz Fréchet derivative.",
+      "proof": "Transfer the profile bounds to Lamperti coordinates and apply the common-driver calibration theorem. The inverse Itô formula on exhausting stops identifies the original physical drift and noise.",
+      "limits": "The theorem uses the physical occupation weight as a profile. Payoff differentiation and price adjoints are separate results.",
+      "tier": "A",
+      "status": "certified",
+      "related": [
+        "dfm.finance.variance-clock-driver-calibration-local-c11",
+        "dfm.finance.variance-clock-calibrated-log-spot"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.variance-clock-driver-calibration-local-c11",
       "title": "Local C¹,¹ calibration for a variance clock on a common stochastic driver",
       "domain": "mathematical-finance",

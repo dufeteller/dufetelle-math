@@ -2851,6 +2851,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicTangentSpatialAdjoint`. 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Locally C¹,¹ calibration of the physical log-spot family
+
+`dfm.finance.variance-clock-physical-calibration-local-c11` · Level A · Certified
+
+**Hypotheses.** The autonomous factor and the unit-clock driver satisfy the moment and continuity conditions. The bounded positive spatial profile and physical observation weight satisfy the given derivative bounds, with the dissipativity sign. The initial log-spot is essentially bounded.
+
+**Conclusion.** The constructed family solves the physical log-spot Itô equation. It has a unique positive continuous calibrated height near each strictly positive target curve, with a locally Lipschitz Fréchet derivative.
+
+**Formal proof.** Transfer the profile bounds to Lamperti coordinates and apply the common-driver calibration theorem. The inverse Itô formula on exhausting stops identifies the original physical drift and noise.
+
+**Scope.** The theorem uses the physical occupation weight as a profile. Payoff differentiation and price adjoints are separate results.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_varianceClock_calibration_localC11_for_logSpot`
+after `import DufetelleMath.MathematicalFinance.VarianceClockPhysicalCalibrationC11`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockPhysicalCalibrationC11.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Locally Lipschitz derivative of the dissipative Lamperti flow
 
 `dfm.finance.dissipative-lamperti-flow-derivative` · Level A · Certified
