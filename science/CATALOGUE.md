@@ -2683,6 +2683,23 @@ after `import DufetelleMath.MathematicalFinance.DisplacedPutDerivatives`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Early-correlated Itô construction for the two-fixing covariance test
+
+`dfm.finance.two-fixing-early-correlated-ito` · Level A · Certified
+
+**Hypotheses.** A continuous Gaussian unit-clock driver has the stated martingale properties. Price and factor volatilities are positive. The deterministic correlation vanishes beyond the cutoff and has strictly positive integral before it.
+
+**Conclusion.** The centred price and factor histories exist as certified Itô integrals on two independent copies of the driver and yield positive conditional covariance of bounded strictly increasing marks at the stated times.
+
+**Formal proof.** Calculate the ordered covariance by the shared integration prefix, add the independent Gaussian factor component, and apply the joint Gaussian conditional covariance theorem.
+
+**Scope.** The marked pricing identity and the variation of exactly calibrated laws remain separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_twoFixing_earlyCorrelated_Ito_centre`
+after `import DufetelleMath.MathematicalFinance.TwoFixingEarlyCorrelatedIto`. [Lean source](../DufetelleMath/MathematicalFinance/TwoFixingEarlyCorrelatedIto.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Effective rank bound for prescribed put strikes
 
 `dfm.finance.fixed-put-strike-rank-bound` · Level A · Certified

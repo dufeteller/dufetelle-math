@@ -3,6 +3,29 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.two-fixing-early-correlated-ito",
+      "title": "Early-correlated Itô construction for the two-fixing covariance test",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.exists_twoFixing_earlyCorrelated_Ito_centre",
+      "import_module": "DufetelleMath.MathematicalFinance.TwoFixingEarlyCorrelatedIto",
+      "keywords": [
+        "two fixings",
+        "deterministic Itô integrals",
+        "early correlation",
+        "Gaussian conditional law"
+      ],
+      "hypotheses": "A continuous Gaussian unit-clock driver has the stated martingale properties. Price and factor volatilities are positive. The deterministic correlation vanishes beyond the cutoff and has strictly positive integral before it.",
+      "conclusion": "The centred price and factor histories exist as certified Itô integrals on two independent copies of the driver and yield positive conditional covariance of bounded strictly increasing marks at the stated times.",
+      "proof": "Calculate the ordered covariance by the shared integration prefix, add the independent Gaussian factor component, and apply the joint Gaussian conditional covariance theorem.",
+      "limits": "The marked pricing identity and the variation of exactly calibrated laws remain separate.",
+      "related": [
+        "dfm.finance.two-fixing-gaussian-conditional-law"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.noncompact-price-window-comparison",
       "title": "Uniform comparison of integer price bands with exponential windows",
       "domain": "mathematical-finance",
