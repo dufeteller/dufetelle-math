@@ -7986,6 +7986,30 @@
         "dfm.analysis.centered-galerkin-test-core"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-closed-weighted-energy-graph",
+      "title": "Density determination of the closed CIR spatial energy graph",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirClosedEnergyGraph_state_injective",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRWeightedEnergyGraph",
+      "keywords": [
+        "CIR factor",
+        "closed graph",
+        "weighted Sobolev energy",
+        "distributional derivatives"
+      ],
+      "status": "certified",
+      "hypotheses": "The CIR gamma shape exceeds one and the rate is positive. The energy measure has the smooth band and one of the two specified gamma pivot weights.",
+      "conclusion": "Projection of the closed physical jet onto its density component is injective. Both gradient components have the corresponding interior weak derivative identities.",
+      "proof": "Extend interior test pairings from smooth compact jets by continuity. Remove the positive weights locally and apply uniqueness of distributions represented by locally integrable functions.",
+      "limits": "The graph is spatial. Uniform coercivity for the full differential equation and matching the time trace require further estimates.",
+      "related": [
+        "dfm.analysis.centered-galerkin-test-core",
+        "dfm.finance.cir-marginal-lift-flux-budget"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

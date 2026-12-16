@@ -4883,6 +4883,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingGammaEnergy`. [Lean sou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Density determination of the closed CIR spatial energy graph
+
+`dfm.finance.cir-closed-weighted-energy-graph` · Level B · Certified
+
+**Hypotheses.** The CIR gamma shape exceeds one and the rate is positive. The energy measure has the smooth band and one of the two specified gamma pivot weights.
+
+**Conclusion.** Projection of the closed physical jet onto its density component is injective. Both gradient components have the corresponding interior weak derivative identities.
+
+**Formal proof.** Extend interior test pairings from smooth compact jets by continuity. Remove the positive weights locally and apply uniqueness of distributions represented by locally integrable functions.
+
+**Scope.** The graph is spatial. Uniform coercivity for the full differential equation and matching the time trace require further estimates.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirClosedEnergyGraph_state_injective`
+after `import DufetelleMath.MathematicalFinance.CIRWeightedEnergyGraph`. [Lean source](../DufetelleMath/MathematicalFinance/CIRWeightedEnergyGraph.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Exact conjugation of the moving CIR pivot equation
 
 `dfm.finance.cir-fixed-pivot-conjugation` · Level B · Certified
