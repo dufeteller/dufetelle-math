@@ -5,5 +5,6 @@ import Foundations.MeasureTheory.L2FibreIntegral
 import Foundations.MeasureTheory.RationalCutGrid
 import Foundations.MeasureTheory.MomentErrorBounds
 import Foundations.MeasureTheory.CenteredDensityEnergy
+import Foundations.MeasureTheory.LpTopMultiplierContinuity
 
 /-! Integrals, densities, conditional means and convergence of measures. -/

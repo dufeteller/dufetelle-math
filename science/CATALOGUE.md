@@ -5155,6 +5155,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLocalPhysicalGarding`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Operator-norm continuity of the CIR spatial form families
+
+`dfm.finance.cir-spatial-form-coefficient-continuity` · Level B · Certified
+
+**Hypotheses.** The physical coefficient paths are continuous in their essential supremum norms. The stationary gamma shape exceeds one and the rate is positive.
+
+**Conclusion.** The actual stationary CIR spatial form including rank one varies continuously in operator norm, at either factor weight.
+
+**Formal proof.** Multiplication by a bounded coefficient varies linearly and continuously as an operator on the pivot. Compose the multiplier maps with the bounded graph coordinates and moment lifts.
+
+**Scope.** The coefficient topology is the essential supremum norm.
+
+Lean declaration `DufetelleMath.MathematicalFinance.continuous_cirLinearizedSpatialForm`
+after `import DufetelleMath.MathematicalFinance.CIRSpatialFormContinuity`. [Lean source](../DufetelleMath/MathematicalFinance/CIRSpatialFormContinuity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Physical CIR linearized spatial form on the closed energy graph
 
 `dfm.finance.cir-linearized-spatial-energy-form` · Level B · Certified

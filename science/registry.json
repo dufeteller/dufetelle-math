@@ -8485,6 +8485,30 @@
         "dfm.finance.cir-heavy-light-local-form-transfer"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-spatial-form-coefficient-continuity",
+      "title": "Operator-norm continuity of the CIR spatial form families",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.continuous_cirLinearizedSpatialForm",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRSpatialFormContinuity",
+      "keywords": [
+        "CIR factor",
+        "operator norm",
+        "essential supremum",
+        "spatial form"
+      ],
+      "status": "certified",
+      "hypotheses": "The physical coefficient paths are continuous in their essential supremum norms. The stationary gamma shape exceeds one and the rate is positive.",
+      "conclusion": "The actual stationary CIR spatial form including rank one varies continuously in operator norm, at either factor weight.",
+      "proof": "Multiplication by a bounded coefficient varies linearly and continuously as an operator on the pivot. Compose the multiplier maps with the bounded graph coordinates and moment lifts.",
+      "limits": "The coefficient topology is the essential supremum norm.",
+      "related": [
+        "dfm.finance.cir-heavy-restricted-evolution",
+        "dfm.finance.cir-stationary-local-garding"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
