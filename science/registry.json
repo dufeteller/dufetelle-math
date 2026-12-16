@@ -8346,6 +8346,54 @@
         "dfm.finance.cir-light-stationary-physical-garding"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-full-fixed-pivot-inverse",
+      "title": "Fixed-pivot inverse on the full physical CIR graph",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirFullEvolutionEquiv_of_garding",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRUncenteredTimeInverse",
+      "keywords": [
+        "CIR factor",
+        "physical pivot",
+        "local evolution",
+        "Gårding inequality"
+      ],
+      "status": "certified",
+      "hypotheses": "The gamma shape exceeds one. A continuous bounded time family satisfies a uniform Gårding estimate in the full weighted CIR graph.",
+      "conclusion": "The physical zero-trace time operator has a bounded inverse on the square-integrable dual sources at either stationary weight.",
+      "proof": "Pull back the Hilbert mass through the injective physical density coordinate. Apply fixed-pivot Galerkin inversion on the separable full spatial graph.",
+      "limits": "The result uses a fixed pivot and a supplied Gårding estimate.",
+      "related": [
+        "dfm.finance.cir-stationary-local-garding",
+        "dfm.finance.cir-centered-fixed-pivot-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-heavy-to-light-weak-test",
+      "title": "Weak-test transfer from the heavy CIR weight to the light weight",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirHeavyDividedInteriorTest_localPairing",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRHeavyWeakTestWeight",
+      "keywords": [
+        "CIR factor",
+        "weak tests",
+        "heavy weight",
+        "factor score"
+      ],
+      "status": "certified",
+      "hypotheses": "The factor has the stationary gamma weight with shape exceeding one. The test is smooth and compactly supported in the positive-factor interior.",
+      "conclusion": "The heavy local current pairing with the test divided by one plus the factor equals the light local pairing with the original test.",
+      "proof": "Divide the compact test by the heavy weight. The derivative term cancels its vertical score, and multiplying the heavy measure by the reciprocal weight recovers the light measure.",
+      "limits": "This identity concerns spatial weak tests and their reaction term.",
+      "related": [
+        "dfm.finance.cir-stationary-local-garding",
+        "dfm.finance.cir-light-to-heavy-rank-forcing"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

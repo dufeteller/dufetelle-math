@@ -5036,6 +5036,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCenteredFluxBounds`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Fixed-pivot inverse on the full physical CIR graph
+
+`dfm.finance.cir-full-fixed-pivot-inverse` · Level B · Certified
+
+**Hypotheses.** The gamma shape exceeds one. A continuous bounded time family satisfies a uniform Gårding estimate in the full weighted CIR graph.
+
+**Conclusion.** The physical zero-trace time operator has a bounded inverse on the square-integrable dual sources at either stationary weight.
+
+**Formal proof.** Pull back the Hilbert mass through the injective physical density coordinate. Apply fixed-pivot Galerkin inversion on the separable full spatial graph.
+
+**Scope.** The result uses a fixed pivot and a supplied Gårding estimate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirFullEvolutionEquiv_of_garding`
+after `import DufetelleMath.MathematicalFinance.CIRUncenteredTimeInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUncenteredTimeInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Fixed-pivot inverse on the physical centered CIR graph
 
 `dfm.finance.cir-centered-fixed-pivot-inverse` · Level B · Certified
@@ -5271,6 +5288,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalFluxMaps`. [Lean sour
 
 Lean declaration `DufetelleMath.MathematicalFinance.expOUFibreMoment_weak_evolution`
 after `import DufetelleMath.MathematicalFinance.ExpOUFibreHierarchy`. [Lean source](../DufetelleMath/MathematicalFinance/ExpOUFibreHierarchy.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Weak-test transfer from the heavy CIR weight to the light weight
+
+`dfm.finance.cir-heavy-to-light-weak-test` · Level B · Certified
+
+**Hypotheses.** The factor has the stationary gamma weight with shape exceeding one. The test is smooth and compactly supported in the positive-factor interior.
+
+**Conclusion.** The heavy local current pairing with the test divided by one plus the factor equals the light local pairing with the original test.
+
+**Formal proof.** Divide the compact test by the heavy weight. The derivative term cancels its vertical score, and multiplying the heavy measure by the reciprocal weight recovers the light measure.
+
+**Scope.** This identity concerns spatial weak tests and their reaction term.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirHeavyDividedInteriorTest_localPairing`
+after `import DufetelleMath.MathematicalFinance.CIRHeavyWeakTestWeight`. [Lean source](../DufetelleMath/MathematicalFinance/CIRHeavyWeakTestWeight.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
