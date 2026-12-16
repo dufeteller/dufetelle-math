@@ -318,5 +318,8 @@ import DufetelleMath.MathematicalFinance.DeterministicItoGaussianProcess
 import DufetelleMath.MathematicalFinance.DeterministicItoGaussianReserve
 import DufetelleMath.MathematicalFinance.DeterministicItoGaussianReserves
 import DufetelleMath.MathematicalFinance.VarianceClockCellGaussianReserves
+import DufetelleMath.MathematicalFinance.GaussianTransportTransitionDensity
+import DufetelleMath.MathematicalFinance.GaussianTerminalGridDensity
+import DufetelleMath.MathematicalFinance.GaussianFixingsBackgroundDensity
 
 /-! Calibration, local stochastic volatility and strong realization. -/

@@ -3,6 +3,29 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.gaussian-terminal-fixing-grid-density",
+      "title": "Product density of nonlinear Gaussian fixing transitions with a measurable background",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.map_gaussian_fixings_with_background",
+      "import_module": "DufetelleMath.MathematicalFinance.GaussianFixingsBackgroundDensity",
+      "keywords": [
+        "finite fixing grid",
+        "conditional transition density",
+        "nonlinear Gaussian transport"
+      ],
+      "hypotheses": "The reserve vector is independent of the background and has the product standard Gaussian law. Each cell map is a differentiable order isomorphism with positive Jacobian and the stated measurability.",
+      "conclusion": "The law of the background and all successive fixings has the product of the cell transition densities relative to the background law times Lebesgue measure.",
+      "proof": "Apply one-dimensional change of variable at every fixed history, append the resulting density to the joint history, and integrate the measurable family against the background law.",
+      "limits": "The theorem is formulated for a supplied independent Gaussian reserve vector and supplied terminal maps.",
+      "related": [
+        "dfm.finance.variance-clock-cell-gaussian-reserves",
+        "dfm.finance.nonlinear-gaussian-terminal-first-score"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.variance-clock-cell-gaussian-reserves",
       "title": "Independent Gaussian reserves and exact loadings on deterministic variance-clock cells",
       "domain": "mathematical-finance",

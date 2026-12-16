@@ -3361,6 +3361,23 @@ after `import DufetelleMath.MathematicalFinance.PutLogSlopeStability`. [Lean sou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Product density of nonlinear Gaussian fixing transitions with a measurable background
+
+`dfm.finance.gaussian-terminal-fixing-grid-density` · Level A · Certified
+
+**Hypotheses.** The reserve vector is independent of the background and has the product standard Gaussian law. Each cell map is a differentiable order isomorphism with positive Jacobian and the stated measurability.
+
+**Conclusion.** The law of the background and all successive fixings has the product of the cell transition densities relative to the background law times Lebesgue measure.
+
+**Formal proof.** Apply one-dimensional change of variable at every fixed history, append the resulting density to the joint history, and integrate the measurable family against the background law.
+
+**Scope.** The theorem is formulated for a supplied independent Gaussian reserve vector and supplied terminal maps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.map_gaussian_fixings_with_background`
+after `import DufetelleMath.MathematicalFinance.GaussianFixingsBackgroundDensity`. [Lean source](../DufetelleMath/MathematicalFinance/GaussianFixingsBackgroundDensity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Quantitative analytic branch of the centered periodic LSV residual
 
 `dfm.pde.periodic-lsv-quantitative-recalibration-branch` · Level A · Certified
