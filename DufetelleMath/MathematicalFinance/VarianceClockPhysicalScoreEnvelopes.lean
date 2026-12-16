@@ -1,10 +1,11 @@
 import Foundations.Probability.UniformFiniteMomentEnvelope
 import DufetelleMath.MathematicalFinance.VarianceClockAffineHeightCellBudgets
+import DufetelleMath.MathematicalFinance.VarianceClockTerminalJetTransfer
 
 /-! Common moment envelopes for physical variance-clock score jets. -/
 
 open Filter MeasureTheory Set
-open scoped ContDiff Interval
+open scoped ContDiff Interval Topology
 
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
@@ -177,5 +178,108 @@ theorem varianceClock_affine_reference_uniform_height_jet_envelopes
     (noise e w) X ha hXC hSign (hV w) (hq w) hU hB hL hK hM (hu e w) hDrv hAw hX (g w) tT
   rw [hP,hY,hQ,hR,hS]
   exact hh
+
+/-- Smooth reserved cells on a physical affine line have all eight
+terminal jet envelopes as soon as their clock and factor occupations
+have the required moments. The directional size uses the total cell
+noise after restoring the reserve loading. -/
+theorem varianceClock_smooth_reserved_cell_terminal_jet_envelopes
+    {Ω E : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsFiniteMeasure μ]
+    {T : ℝ} (hT : 0 ≤ T)
+    (u input noise : E → Ω → C(Icc (0 : ℝ) T,ℝ)) (k : E → C(Icc (0 : ℝ) T,ℝ))
+    (q V : Ω → C(Icc (0 : ℝ) T,ℝ)) (g : Ω → ℝ)
+    (θ : E → ℝ) (χ : E → ℝ → ℝ) (hχ : ∀ e, χ e =ᶠ[𝓝 (θ e)] id)
+    (F J : E → Ω → ℝ → ℝ → ℝ) (hJ : ∀ e w t z, HasDerivAt (F e w t) (J e w t z) z)
+    (hq : ∀ w s, 0 ≤ q w s) (hV : ∀ w s, 0 ≤ V w s)
+    {a : ℝ → ℝ} (ha : ContDiff ℝ 3 a) (hSign : ∀ x, 0 ≤ deriv a x)
+    {U B L K M lo C : ℝ} (hU : 0 ≤ U) (hB : 0 ≤ B) (hL : 0 ≤ L) (hK : 0 ≤ K) (hM : 0 ≤ M)
+    (hlo : 0 < lo) (hC : 0 ≤ C)
+    (hu : ∀ e w r, |(u e w+θ e • k e) r| ≤ U)
+    (hLip : ∀ x y, |a x-a y| ≤ L*|x-y|)
+    (hDrv : ∀ x, |a x| ≤ B ∧ |deriv a x| ≤ L ∧
+      |deriv (deriv a) x| ≤ K ∧ |deriv (deriv (deriv a)) x| ≤ M) :
+    let I := Icc (0 : ℝ) T
+    let cl := projIcc 0 T hT
+    let endTime : I := ⟨T,hT,le_rfl⟩
+    let A := fun w => ∫ r in (0 : ℝ)..T,q w (cl r)
+    let V₁ := fun w => ∫ r in (0 : ℝ)..T,V w (cl r)
+    let V₂ := fun w => Real.sqrt (∫ r in (0 : ℝ)..T,(V w (cl r))^2)
+    let Q₂ := fun w => Real.sqrt (∫ r in (0 : ℝ)..T,(q w (cl r))^2)
+    let κ := fun e => Real.sqrt (∫ r in (0 : ℝ)..T,(k e (cl r))^2)
+    let Ak := fun e w => ∫ r in (0 : ℝ)..T,(k e (cl r))^2*V w (cl r)
+    let load := fun w (v : C(I,ℝ)) (s : I) =>
+      (∫ r in (0 : ℝ)..s.val,v (cl r)*q w (cl r))/Real.sqrt (A w)
+    let impulse := fun e w => (Real.sqrt (A w))⁻¹ • timePrimitiveContinuousMap hT (q w*k e)
+    let d := fun e w => ‖noise e w+g w • impulse e w‖+κ e+Real.sqrt (Ak e w)
+    let f := fun e w (z : ℝ × ℝ) => F e w z.1 z.2
+    let jac := fun e w (z : ℝ × ℝ) => J e w z.1 z.2
+    let dh := fun (H : ℝ × ℝ → ℝ) z => fderiv ℝ H z ((1 : ℝ),0)
+    let dg := fun (H : ℝ × ℝ → ℝ) z => fderiv ℝ H z ((0 : ℝ),1)
+    let p := fun e w => (θ e,g w)
+    let j := fun e w => jac e w (p e w)
+    let j₁ := fun e w => dg (jac e w) (p e w)
+    let j₂ := fun e w => dg (dg (jac e w)) (p e w)
+    let P := fun e w => dh (f e w) (p e w)
+    let P₁ := fun e w => dh (jac e w) (p e w)
+    let P₂ := fun e w => dh (dg (jac e w)) (p e w)
+    let Q := fun e w => dh (dh (f e w)) (p e w)
+    let R := fun e w => dh (dh (jac e w)) (p e w)
+    (∀ᵐ w ∂μ, 0 < A w) → HasAllFiniteMoments μ A →
+    HasAllFiniteMoments μ (fun w => (Real.sqrt (A w))⁻¹) →
+    HasAllFiniteMoments μ V₁ → HasAllFiniteMoments μ V₂ → HasAllFiniteMoments μ Q₂ →
+    (∀ e, AEStronglyMeasurable (j e) μ ∧ AEStronglyMeasurable (j₁ e) μ ∧
+      AEStronglyMeasurable (j₂ e) μ ∧ AEStronglyMeasurable (P e) μ ∧
+      AEStronglyMeasurable (P₁ e) μ ∧ AEStronglyMeasurable (P₂ e) μ ∧
+      AEStronglyMeasurable (Q e) μ ∧ AEStronglyMeasurable (R e) μ) →
+    (∀ e, ∀ᵐ w ∂μ, lo*Real.sqrt (A w)/(1+C*A w) ≤ j e w) →
+    (∀ e, ∀ᵐ w ∂μ, ∃ X : ℝ × ℝ → C(I,ℝ), ContDiff ℝ 3 X ∧
+      (∀ t z r, X (t,z) r = input e w r+χ e t*noise e w r+z*load w (u e w+χ e t • k e) r-
+        ∫ s in (0 : ℝ)..r.val,((u e w+χ e t • k e) (cl s))^2*V w (cl s)*a (X (t,z) (cl s))) ∧
+      ∀ t z, F e w t z = X (t,z) endTime) →
+    UniformFiniteMomentEnvelope μ 1 (fun e w => (j e w)⁻¹) ∧
+    UniformFiniteMomentEnvelope μ 1 j₁ ∧ UniformFiniteMomentEnvelope μ 1 j₂ ∧
+    UniformFiniteMomentEnvelope μ d P ∧ UniformFiniteMomentEnvelope μ d P₁ ∧
+    UniformFiniteMomentEnvelope μ d P₂ ∧ UniformFiniteMomentEnvelope μ (d*d) Q ∧
+    UniformFiniteMomentEnvelope μ (d*d) R := by
+  intro I cl endTime A V₁ V₂ Q₂ κ Ak load impulse d f jac dh dg p j j₁ j₂ P P₁ P₂ Q R
+    hA hAM hInv hV₁ hV₂ hQ₂ hm hJac hPath
+  let base := fun e w => u e w+θ e • k e
+  let seed := fun e w => input e w+θ e • noise e w
+  let Dh := fun (X : ℝ × ℝ → C(I,ℝ)) z => fderiv ℝ X z ((1 : ℝ),0)
+  let Dg := fun (X : ℝ × ℝ → C(I,ℝ)) z => fderiv ℝ X z ((0 : ℝ),1)
+  have hRef (e : E) : ∀ᵐ w ∂μ, ∃ X : ℝ × ℝ → C(I,ℝ), ContDiff ℝ 3 X ∧
+      (∀ t z r, X (t,z) r = seed e w r+t*noise e w r+z*load w (base e w+t • k e) r-
+        ∫ s in (0 : ℝ)..r.val,((base e w+t • k e) (cl s))^2*V w (cl s)*a (X (t,z) (cl s))) ∧
+      let p₀ := ((0 : ℝ),g w)
+      P e w = Dh X p₀ endTime ∧ P₁ e w = Dh (Dg X) p₀ endTime ∧
+      P₂ e w = Dg (Dg (Dh X)) p₀ endTime ∧ Q e w = Dh (Dh X) p₀ endTime ∧
+      R e w = Dh (Dh (Dg X)) p₀ endTime ∧
+      j₁ e w = Dg (Dg X) p₀ endTime ∧ j₂ e w = Dg (Dg (Dg X)) p₀ endTime := by
+    filter_upwards [hPath e] with w hw
+    obtain ⟨X,hXC,hXE,hF⟩ := hw
+    obtain ⟨Y,hYC,hYE,hJets⟩ := exists_affine_reference_for_terminal_score_jets
+      hT (u e w) (k e) (q w) (V w) (input e w) (noise e w) X (F e w) (J e w) (χ e) (θ e)
+      (hχ e) (hV w) hXC ha hSign hL hB hLip (fun x => (hDrv x).1) hXE hF (hJ e w)
+    obtain ⟨hP,_,hP₁,hP₂,hj₁,hj₂,hQ,hR⟩ := hJets (g w)
+    exact ⟨Y,hYC,hYE,hP,hP₁,hP₂,hQ,hR,hj₁,hj₂⟩
+  have hsqrt := hAM.sqrt_of_nonneg (hA.mono (fun _ h => h.le))
+  obtain ⟨hP,hP₁,hP₂,hQ,hR⟩ := varianceClock_affine_reference_uniform_height_jet_envelopes
+    μ hT base seed noise k q V g hq hV ha hSign hU hB hL hK hM hu hDrv P P₁ Q R P₂ (fun e => by
+      obtain ⟨_,_,_,hP,hP₁,hP₂,hQ,hR⟩ := hm e
+      exact ⟨hP,hP₁,hQ,hR,hP₂⟩) hA hsqrt hInv hV₁ hV₂ hQ₂ (fun e => by
+      filter_upwards [hRef e] with w hw
+      obtain ⟨X,hXC,hXE,hP,hP₁,hP₂,hQ,hR,_,_⟩ := hw
+      exact ⟨X,hXC,hXE,hP,hP₁,hQ,hR,hP₂⟩)
+  obtain ⟨hinv,hj₁,hj₂⟩ := varianceClock_reserved_uniform_spatial_jet_envelopes μ A V₁ j j₁ j₂
+    hAM hA hsqrt hInv hV₁ (U := U) (L₂ := K) (L₃ := M) hlo hC
+    (fun e => (hm e).1) (fun e => (hm e).2.1) (fun e => (hm e).2.2.1) (fun e => by
+      filter_upwards [hA,hJac e,hRef e] with w hAw hLower hY
+      obtain ⟨Y,hYC,hYE,_,_,_,_,_,hj₁,hj₂⟩ := hY
+      have hh := varianceClock_reference_reserve_partial_budgets hT (base e w) (q w) (V w) (seed e w) Y
+        ha hYC hSign (hV w) (hq w) hU hK hM (hu e w) (fun x => (hDrv x).2.2.1)
+        (fun x => (hDrv x).2.2.2) hAw (fun z r => by
+          simpa only [zero_mul,add_zero,zero_smul] using hYE 0 z r) (g w) endTime
+      exact ⟨hLower,hj₁ ▸ hh.2.1,hj₂ ▸ hh.2.2⟩)
+  exact ⟨hinv,hj₁,hj₂,hP,hP₁,hP₂,hQ,hR⟩
 
 end DufetelleMath.MathematicalFinance

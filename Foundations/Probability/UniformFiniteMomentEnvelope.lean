@@ -148,4 +148,51 @@ theorem comp_index {Ω A B : Type*} [MeasurableSpace Ω] {μ : MeasureTheory.Mea
 
 end UniformFiniteMomentEnvelope
 
+namespace UniformFiniteMomentEnvelope
+
+/-- Increasing the absolute directional envelope leaves its common
+random coefficient unchanged. -/
+theorem mono_size {Ω E : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    {d e f : E → Ω → ℝ} (h : UniformFiniteMomentEnvelope μ d f)
+    (hSize : ∀ k, ∀ᵐ w ∂μ, |d k w| ≤ |e k w|) : UniformFiniteMomentEnvelope μ e f := by
+  obtain ⟨c,hc,hf⟩ := h
+  refine ⟨c,hc,fun k => ⟨(hf k).1,?_⟩⟩
+  filter_upwards [(hf k).2,hSize k] with w h₁ h₂
+  exact h₁.trans (mul_le_mul_of_nonneg_left h₂ (abs_nonneg _))
+
+end UniformFiniteMomentEnvelope
+
+/-- A finite sum of nonnegative cell sizes dominates each cell size,
+while its L⁴ norm is bounded by the sum of the cell budgets. -/
+theorem finite_cell_envelope_sum
+    {Ω E ι : Type*} [MeasurableSpace Ω] [Fintype ι] {μ : Measure Ω}
+    (d : ι → E → Ω → ℝ) (h₀ : ∀ i k, ∀ᵐ w ∂μ, 0 ≤ d i k w)
+    (hd : ∀ i k, MemLp (d i k) 4 μ)
+    (C : ι → ℝ) (κ : E → ℝ) (hSize : ∀ i k, lpNorm (d i k) 4 μ ≤ C i*κ k) :
+    let total := ∑ i,d i
+    (∀ i k, ∀ᵐ w ∂μ, |d i k w| ≤ |total k w|) ∧
+    (∀ k, MemLp (total k) 4 μ ∧ lpNorm (total k) 4 μ ≤ (∑ i,C i)*κ k) := by
+  intro total
+  classical
+  refine ⟨fun i k => ?_,fun k => ?_⟩
+  · have h := ae_all_iff.mpr (fun j : ι => h₀ j k)
+    filter_upwards [h] with w hw
+    change |d i k w| ≤ |(∑ j,d j) k w|
+    simp only [Finset.sum_apply,abs_of_nonneg (hw i)]
+    exact (Finset.single_le_sum (fun j _ => hw j) (Finset.mem_univ i)).trans (le_abs_self _)
+  · let f := fun i => d i k
+    have he : total k = ∑ i,f i := by funext w; simp only [total,f,Finset.sum_apply]
+    rw [he]
+    have hI : MemLp (∑ i,f i) 4 μ := by
+      have hs (s : Finset ι) : MemLp (∑ i∈s,f i) 4 μ := by
+        induction s using Finset.induction_on with
+        | empty => simp
+        | insert j s hj ih => rw [Finset.sum_insert hj]; exact (hd j k).add ih
+      exact hs Finset.univ
+    refine ⟨hI,?_⟩
+    calc
+      _ ≤ ∑ i,lpNorm (f i) 4 μ := lpNorm_sum_le (fun i _ => hd i k) (by norm_num)
+      _ ≤ ∑ i,C i*κ k := Finset.sum_le_sum (fun i _ => hSize i k)
+      _ = _ := by rw [← Finset.sum_mul]
+
 end DufetelleMath.Probability

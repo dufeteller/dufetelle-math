@@ -3,6 +3,30 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.gaussian-grid-terminal-jet-price",
+      "title": "Borel fixing price remainder from terminal jet envelopes",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.abs_smooth_gaussian_fixing_price_taylor_of_cell_terminal_jet_envelopes",
+      "import_module": "DufetelleMath.MathematicalFinance.GaussianFixingTerminalJetPrice",
+      "keywords": [
+        "conditional terminal transport",
+        "directional Gaussian scores",
+        "Borel payoff",
+        "fixing grid"
+      ],
+      "hypotheses": "A jointly measurable and smooth conditional terminal transport has a positive Gaussian Jacobian. Each cell has uniform terminal jet envelopes and a nonnegative directional size with an L⁴ budget.",
+      "conclusion": "The expected payoff has a first variation given by the integrated initial Gaussian score. The remainder on the physical segment is bounded by the payoff bound times a constant times the squared calendar size.",
+      "proof": "Identify the Gaussian relative density derivatives at the true fixing. Marginal reserve laws follow from the joint product law. Sum the directional cell sizes and use the integrated density Taylor bound.",
+      "limits": "The directional sizes and their uniform L⁴ budgets are inputs. The calibrated adjoint also uses linearity of the sampled first scores across directions.",
+      "related": [
+        "dfm.finance.uniform-gaussian-fixing-borel-price",
+        "dfm.finance.physical-height-jet-envelope-transfer"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.physical-height-jet-envelope-transfer",
       "title": "Common moment envelopes for the physical height score jets",
       "domain": "mathematical-finance",

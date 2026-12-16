@@ -2245,6 +2245,23 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockBackwardAdjoint`. [
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Borel fixing price remainder from terminal jet envelopes
+
+`dfm.finance.gaussian-grid-terminal-jet-price` · Level A · Certified
+
+**Hypotheses.** A jointly measurable and smooth conditional terminal transport has a positive Gaussian Jacobian. Each cell has uniform terminal jet envelopes and a nonnegative directional size with an L⁴ budget.
+
+**Conclusion.** The expected payoff has a first variation given by the integrated initial Gaussian score. The remainder on the physical segment is bounded by the payoff bound times a constant times the squared calendar size.
+
+**Formal proof.** Identify the Gaussian relative density derivatives at the true fixing. Marginal reserve laws follow from the joint product law. Sum the directional cell sizes and use the integrated density Taylor bound.
+
+**Scope.** The directional sizes and their uniform L⁴ budgets are inputs. The calibrated adjoint also uses linearity of the sampled first scores across directions.
+
+Lean declaration `DufetelleMath.MathematicalFinance.abs_smooth_gaussian_fixing_price_taylor_of_cell_terminal_jet_envelopes`
+after `import DufetelleMath.MathematicalFinance.GaussianFixingTerminalJetPrice`. [Lean source](../DufetelleMath/MathematicalFinance/GaussianFixingTerminalJetPrice.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Bounded Borel price Taylor estimate from physical Gaussian fixing scores
 
 `dfm.finance.smooth-gaussian-fixing-price-taylor` · Level A · Certified

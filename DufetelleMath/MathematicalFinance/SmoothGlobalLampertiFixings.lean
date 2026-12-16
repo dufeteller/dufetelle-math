@@ -11,10 +11,9 @@ set_option maxHeartbeats 2700000
 
 namespace DufetelleMath.MathematicalFinance
 
-/-- A physical family of global Lamperti paths with common Gaussian
-reserves is represented on the control segment by smooth measurable
-conditional terminal maps of its successive fixing cells. -/
-theorem exists_smooth_global_lamperti_fixings_representation
+/-- Global Lamperti paths admit a smooth conditional path on each fixing
+cell with the same clock, reserve and entering state as the terminal map. -/
+theorem exists_smooth_global_lamperti_fixing_cell_paths
     {Ω E : Type*} [MeasurableSpace Ω] [MeasurableSpace E] (μ : Measure Ω)
     {T : ℝ} (hT : 0 ≤ T) (n : ℕ)
     (ξ : Ω → E) (G : Ω → Fin (n+1) → ℝ)
@@ -46,28 +45,40 @@ theorem exists_smooth_global_lamperti_fixings_representation
       let t' := varianceClockCellShift (a i) (b i) t
       N θ w t'-N θ w (a i) = R θ (ξ w) i t'+G w i*
         ((∫ s in Ioc (a i).val (min t'.val (b i).val),u θ (cl s)*q (ξ w) (cl s))/Real.sqrt (clock (ξ w) i))) →
+    let index := fun j => Fin.ofNat (n+1) j
+    let elapsed := fun j => (b (index j)).val-(a (index j)).val
+    let shift := fun j => varianceClockCellShift (a (index j)) (b (index j))
+    let cellClamp := fun j => projIcc 0 (elapsed j) (sub_nonneg.mpr (hab (index j)).le)
+    let A := fun j e => ∫ s in (0 : ℝ)..elapsed j,q e (shift j (cellClamp j s))
+    let start : (j : ℕ) → E × (Fin j → ℝ) → ℝ
+      | 0,x => z₀ x.1
+      | j+1,x => x.2 (Fin.last j)
     ∃ (F : ℝ → E → (j : ℕ) → (Fin j → ℝ) → ℝ ≃o ℝ)
-      (J : ℝ → E → (j : ℕ) → (Fin j → ℝ) → ℝ → ℝ),
+      (J : ℝ → E → (j : ℕ) → (Fin j → ℝ) → ℝ → ℝ)
+      (path : (j : ℕ) → ℝ → E × (Fin j → ℝ) → ℝ → C(Icc (0 : ℝ) (elapsed j),ℝ)),
+      (∀ j θ x g t, path j θ x g t = start j x + R θ x.1 (index j) (shift j t) +
+        g*((∫ s in (0 : ℝ)..t.val,u θ (shift j (cellClamp j s))*q x.1 (shift j (cellClamp j s)))/
+          Real.sqrt (A j x.1)) -
+        ∫ s in (0 : ℝ)..t.val,(u θ (shift j (cellClamp j s)))^2*V x.1 (shift j (cellClamp j s))*
+          d (path j θ x g (cellClamp j s))) ∧
+      (∀ j x, ContDiff ℝ 3 (fun z : ℝ × ℝ => path j z.1 x z.2)) ∧
+      (∀ θ e j x g,
+        F θ e j x g = path j θ (e,x) g ⟨elapsed j,sub_nonneg.mpr (hab (index j)).le,le_rfl⟩ ∧
+        lo*Real.sqrt (A j e)/(1+C*A j e) ≤ J θ e j x g ∧ J θ e j x g ≤ hi*Real.sqrt (A j e)) ∧
       (∀ θ e j x g, HasDerivAt (F θ e j x) (J θ e j x g) g ∧
         0 < J θ e j x g) ∧
       (∀ j, Measurable (fun z : (ℝ × E × (Fin j → ℝ)) × ℝ => F z.1.1 z.1.2.1 j z.1.2.2 z.2)) ∧
       (∀ e j x, ContDiff ℝ 3 (fun z : ℝ × ℝ => F z.1 e j x z.2)) ∧
       (∀ θ ∈ Icc (0 : ℝ) 1, (fun w i => Z θ w (b i)) =ᵐ[μ]
         fun w => gaussianTerminalFixings (F θ (ξ w)) (n+1) (G w)) := by
-  intro cl clock hClockPos hNoise
-  let index := fun k => Fin.ofNat (n+1) k
+  intro cl clock hClockPos hNoise index elapsed shift cellClamp A start
   have hIdx (i : Fin (n+1)) : index i.val = i := by
     apply Fin.ext
     exact (Fin.coe_ofNat_eq_mod _ _).trans (Nat.mod_eq_of_lt i.isLt)
-  let elapsed := fun k => (b (index k)).val-(a (index k)).val
   have hElapsed (k : ℕ) : 0 ≤ elapsed k := sub_nonneg.mpr (hab (index k)).le
-  let shift := fun k => varianceClockCellShift (a (index k)) (b (index k))
   let u' := fun k θ (_ : E × (Fin k → ℝ)) => (u θ).comp (shift k)
   let q' := fun k (x : E × (Fin k → ℝ)) => (q x.1).comp (shift k)
   let V' := fun k (x : E × (Fin k → ℝ)) => (V x.1).comp (shift k)
-  let start : (k : ℕ) → E × (Fin k → ℝ) → ℝ
-    | 0,x => z₀ x.1
-    | k+1,x => x.2 (Fin.last k)
   let inp := fun k θ (x : E × (Fin k → ℝ)) =>
     ContinuousMap.const _ (start k x)+(R θ x.1 (index k)).comp (shift k)
   have hSeed (k : ℕ) : Measurable (start k) := by
@@ -175,16 +186,68 @@ theorem exists_smooth_global_lamperti_fixings_representation
         rw [hRt]
       rw [hInp]
       ring
-  obtain ⟨F,J,_,_,hJac,hMF,hCF,_,hLaw⟩ := exists_smooth_lamperti_fixing_representation μ (n+1)
+  obtain ⟨F,J,path,hPath,hJac,hMF,hCF,hPathC,hLaw⟩ := exists_smooth_lamperti_fixing_representation μ (n+1)
     ξ G X elapsed hElapsed u' inp q' V' hmU hiM (fun k => hm k hqM) (fun k => hm k hVM) hUC hIC hd
     hL hK hB hC hlo hhi hSign hLip hLip' hBound
     (fun k θ _ t => hu θ (shift k t)) (fun k x t => hq x.1 (shift k t))
     (fun k x t => hV x.1 (shift k t)) (fun k θ x t => hDamp θ x.1 (shift k t)) hPos hCell
-  refine ⟨F,J,fun θ e j x g => ⟨(hJac θ e j x g).2.1,?_⟩,hMF,hCF,hLaw⟩
+  refine ⟨F,J,path,fun j θ x g t => hPath j θ x g t,hPathC,?_,
+    fun θ e j x g => ⟨(hJac θ e j x g).2.1,?_⟩,hMF,hCF,hLaw⟩
+  · intro θ e j x g
+    exact ⟨(hJac θ e j x g).1,(hJac θ e j x g).2.2⟩
   have hA := hPos j (e,x)
   have hDen : 0 < 1+C*(∫ r in (0 : ℝ)..elapsed j,q' j (e,x) (projIcc 0 (elapsed j) (hElapsed j) r)) := by
     have := mul_nonneg hC hA.le
     linarith
   exact (div_pos (mul_pos hlo (Real.sqrt_pos.2 hA)) hDen).trans_le (hJac θ e j x g).2.2.1
+
+/-- A physical family of global Lamperti paths with common Gaussian
+reserves is represented on the control segment by smooth measurable
+conditional terminal maps of its successive fixing cells. -/
+theorem exists_smooth_global_lamperti_fixings_representation
+    {Ω E : Type*} [MeasurableSpace Ω] [MeasurableSpace E] (μ : Measure Ω)
+    {T : ℝ} (hT : 0 ≤ T) (n : ℕ)
+    (ξ : Ω → E) (G : Ω → Fin (n+1) → ℝ)
+    (a b : Fin (n+1) → Icc (0 : ℝ) T) (hab : ∀ i, a i < b i)
+    (hAdj : ∀ i : Fin n, b i.castSucc = a i.succ)
+    (Z N : ℝ → Ω → C(Icc (0 : ℝ) T,ℝ))
+    (R : ℝ → E → Fin (n+1) → C(Icc (0 : ℝ) T,ℝ))
+    (hRm : ∀ i, Measurable (fun p : ℝ × E => R p.1 p.2 i))
+    (hRC : ∀ e i, ContDiff ℝ 3 (fun θ => R θ e i))
+    (z₀ : E → ℝ) (hz₀ : Measurable z₀)
+    (hStart : ∀ θ ∈ Icc (0 : ℝ) 1, ∀ᵐ w ∂μ, Z θ w (a 0) = z₀ (ξ w))
+    (u : ℝ → C(Icc (0 : ℝ) T,ℝ)) (q V : E → C(Icc (0 : ℝ) T,ℝ))
+    (huC : ContDiff ℝ 3 u) (hqM : Measurable q) (hVM : Measurable V)
+    {d : ℝ → ℝ} (hd : ContDiff ℝ 3 d)
+    {L K B S C lo hi : ℝ} (hL : 0 ≤ L) (hK : 0 ≤ K) (hB : 0 ≤ B) (hC : 0 ≤ C)
+    (hlo : 0 < lo) (hhi : lo ≤ hi) (hSign : ∀ z, 0 ≤ deriv d z ∧ deriv d z ≤ S)
+    (hLip : ∀ x y, |d x-d y| ≤ L*|x-y|)
+    (hLip' : ∀ x y, |deriv d x-deriv d y| ≤ K*|x-y|)
+    (hBound : ∀ x, |d x| ≤ B) (hu : ∀ θ t, lo ≤ u θ t ∧ u θ t ≤ hi)
+    (hq : ∀ e t, 0 ≤ q e t) (hV : ∀ e t, 0 ≤ V e t)
+    (hDamp : ∀ θ e t, (u θ t)^2*V e t*S ≤ C*q e t)
+    (hFlow : ∀ θ ∈ Icc (0 : ℝ) 1, ∀ᵐ w ∂μ, ∀ t, Z θ w t = z₀ (ξ w)+N θ w t-
+      ∫ s in (0 : ℝ)..t.val, (u θ (projIcc 0 T hT s))^2*V (ξ w) (projIcc 0 T hT s)*
+        d (Z θ w (projIcc 0 T hT s))) :
+    let cl := scalarTimeClamp T hT
+    let clock := fun e (i : Fin (n+1)) => ∫ s in Ioc (a i).val (b i).val,q e (cl s)
+    (∀ e i, 0 < clock e i) →
+    (∀ θ ∈ Icc (0 : ℝ) 1, ∀ᵐ w ∂μ, ∀ i (t : Icc (0 : ℝ) ((b i).val-(a i).val)),
+      let t' := varianceClockCellShift (a i) (b i) t
+      N θ w t'-N θ w (a i) = R θ (ξ w) i t'+G w i*
+        ((∫ s in Ioc (a i).val (min t'.val (b i).val),u θ (cl s)*q (ξ w) (cl s))/Real.sqrt (clock (ξ w) i))) →
+    ∃ (F : ℝ → E → (j : ℕ) → (Fin j → ℝ) → ℝ ≃o ℝ)
+      (J : ℝ → E → (j : ℕ) → (Fin j → ℝ) → ℝ → ℝ),
+      (∀ θ e j x g, HasDerivAt (F θ e j x) (J θ e j x g) g ∧
+        0 < J θ e j x g) ∧
+      (∀ j, Measurable (fun z : (ℝ × E × (Fin j → ℝ)) × ℝ => F z.1.1 z.1.2.1 j z.1.2.2 z.2)) ∧
+      (∀ e j x, ContDiff ℝ 3 (fun z : ℝ × ℝ => F z.1 e j x z.2)) ∧
+      (∀ θ ∈ Icc (0 : ℝ) 1, (fun w i => Z θ w (b i)) =ᵐ[μ]
+        fun w => gaussianTerminalFixings (F θ (ξ w)) (n+1) (G w)) := by
+  intro cl clock hClockPos hNoise
+  obtain ⟨F,J,_,_,_,_,hJac,hMF,hCF,hLaw⟩ := exists_smooth_global_lamperti_fixing_cell_paths μ hT n
+    ξ G a b hab hAdj Z N R hRm hRC z₀ hz₀ hStart u q V huC hqM hVM hd hL hK hB hC hlo hhi
+    hSign hLip hLip' hBound hu hq hV hDamp hFlow hClockPos hNoise
+  exact ⟨F,J,hJac,hMF,hCF,hLaw⟩
 
 end DufetelleMath.MathematicalFinance

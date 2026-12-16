@@ -36,4 +36,27 @@ theorem exists_varianceClock_height_price_adjoint_of_linear_scores {T : ℝ} :
     ν DP hC₀ (by simpa only [hDP] using hL₂)
   simpa only [hDP] using hDual
 
+/-- When a finite set of directions uses the same law and the sampled
+scores respect linear combinations almost everywhere, the expectation
+against the fixed payoff is a linear first variation. -/
+theorem exists_linear_price_score_of_ae_linear_scores
+    {Ω H : Type*} [MeasurableSpace Ω] [AddCommGroup H] [Module ℝ H]
+    (μ : Measure Ω) (payoff : Ω → ℝ) (score : H → Ω → ℝ)
+    (hI : ∀ k, Integrable (fun w => payoff w*score k w) μ)
+    (hLinear : ∀ c₁ c₂ k₁ k₂, ∀ᵐ w ∂μ, score (c₁ • k₁+c₂ • k₂) w = c₁*score k₁ w+c₂*score k₂ w) :
+    ∃ D : H →ₗ[ℝ] ℝ, ∀ k, D k = ∫ w,payoff w*score k w ∂μ := by
+  let F := fun k => ∫ w,payoff w*score k w ∂μ
+  have hComb (a b : ℝ) (x y : H) : F (a • x+b • y) = a*F x+b*F y := by
+    have h : (fun w => payoff w*score (a • x+b • y) w) =ᵐ[μ]
+        fun w => a*(payoff w*score x w)+b*(payoff w*score y w) := by
+      filter_upwards [hLinear a b x y] with w hw
+      rw [hw]
+      ring
+    dsimp only [F]
+    rw [integral_congr_ae h,integral_add ((hI x).const_mul a) ((hI y).const_mul b),
+      integral_const_mul,integral_const_mul]
+  refine ⟨{ toFun := F, map_add' := fun x y => ?_, map_smul' := fun c x => ?_ },fun _ => rfl⟩
+  · simpa only [one_smul,one_mul] using hComb 1 1 x y
+  · simpa only [zero_smul,add_zero,zero_mul,smul_eq_mul,RingHom.id_apply] using hComb c 0 x x
+
 end DufetelleMath.MathematicalFinance

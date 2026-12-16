@@ -246,4 +246,54 @@ theorem varianceClock_reserved_inverseJacobian_all_finite_moments
     exact varianceClock_terminal_jacobian_inv_memLp μ hAm hJm hA hlo hC hp' hJac
       (hMom _) (hMom _)
 
+/-- Pure reserve partials of a jointly smooth reference path have the
+spatial variance-clock budgets along the base slice. -/
+theorem varianceClock_reference_reserve_partial_budgets
+    {T : ℝ} (hT : 0 ≤ T) (u q V input : C(Icc (0 : ℝ) T,ℝ)) (X : ℝ × ℝ → C(Icc (0 : ℝ) T,ℝ))
+    {a : ℝ → ℝ} (ha : ContDiff ℝ 3 a) (hX : ContDiff ℝ 3 X)
+    (hSign : ∀ x, 0 ≤ deriv a x) (hV : ∀ s, 0 ≤ V s) (hq : ∀ s, 0 ≤ q s)
+    {U K M : ℝ} (hU : 0 ≤ U) (hK : 0 ≤ K) (hM : 0 ≤ M)
+    (hu : ∀ s, |u s| ≤ U) (hK' : ∀ x, |deriv (deriv a) x| ≤ K)
+    (hM' : ∀ x, |deriv (deriv (deriv a)) x| ≤ M) :
+    let I := Icc (0 : ℝ) T
+    let cl := projIcc 0 T hT
+    let A := ∫ r in (0 : ℝ)..T,q (cl r)
+    let V₁ := ∫ r in (0 : ℝ)..T,V (cl r)
+    let G₀ := U*Real.sqrt A
+    let H₀ := (U^2*K*G₀^2)*V₁
+    let K₀ := (U^2*(M*G₀^3+3*K*G₀*H₀))*V₁
+    0 < A →
+    (∀ g t, X (0,g) t = input t+g*((∫ r in (0 : ℝ)..t.val,u (cl r)*q (cl r))/Real.sqrt A)-
+      ∫ r in (0 : ℝ)..t.val,(u (cl r))^2*V (cl r)*a (X (0,g) (cl r))) →
+    let Dg := fun H : ℝ × ℝ → C(I,ℝ) => fun z => fderiv ℝ H z ((0 : ℝ),1)
+    ∀ g (t : I), |Dg X (0,g) t| ≤ G₀ ∧ |Dg (Dg X) (0,g) t| ≤ H₀ ∧
+      |Dg (Dg (Dg X)) (0,g) t| ≤ K₀ := by
+  intro I cl A V₁ B₁ B₂ B₃ hA hEq Dg g t
+  let E := C(I,ℝ)
+  let X₀ := fun g => X (0,g)
+  have hX₀ : ContDiff ℝ 3 X₀ := hX.comp (contDiff_const.prodMk contDiff_id)
+  have ha₁ : ContDiff ℝ 2 (deriv a) := (show ContDiff ℝ (2+1) a from ha).deriv'
+  have ha₂ : ContDiff ℝ 1 (deriv (deriv a)) := (show ContDiff ℝ (1+1) (deriv a) from ha₁).deriv'
+  have hd (H : ℝ × ℝ → E) (h : Differentiable ℝ H) :
+      deriv (fun z => H (0,z)) = fun z => Dg H (0,z) := by
+    funext z
+    have hl : HasDerivAt (fun s : ℝ => ((0 : ℝ),s)) ((0 : ℝ),1) z :=
+      (hasDerivAt_const z (0 : ℝ)).prodMk (hasDerivAt_id z)
+    exact ((h (0,z)).hasFDerivAt.comp_hasDerivAt z hl).deriv
+  have hC₁ : ContDiff ℝ 2 (Dg X) := (hX.contDiff_fderiv_apply (by norm_num)).comp
+    (contDiff_id.prodMk contDiff_const)
+  have hC₂ : ContDiff ℝ 1 (Dg (Dg X)) := (hC₁.contDiff_fderiv_apply (by norm_num)).comp
+    (contDiff_id.prodMk contDiff_const)
+  have hh := varianceClock_reserved_spatial_jet_budget hT u q V input X₀ ha.continuous ha₁.continuous
+    ha₂.continuous (ha₂.continuous_deriv le_rfl)
+    (fun x => ((ha.differentiable (by norm_num)) x).hasDerivAt)
+    (fun x => ((ha₁.differentiable (by norm_num)) x).hasDerivAt)
+    (fun x => ((ha₂.differentiable (by norm_num)) x).hasDerivAt)
+    hX₀ hSign hV hq hU hK hM hu hK' hM' hA hEq g t
+  change |deriv X₀ g t| ≤ B₁ ∧ |deriv (deriv X₀) g t| ≤ B₂ ∧
+    |deriv (deriv (deriv X₀)) g t| ≤ B₃ at hh
+  rw [show deriv X₀ = _ from hd X (hX.differentiable (by norm_num)),
+    hd (Dg X) (hC₁.differentiable (by norm_num)),hd (Dg (Dg X)) (hC₂.differentiable (by norm_num))] at hh
+  exact hh
+
 end DufetelleMath.MathematicalFinance
