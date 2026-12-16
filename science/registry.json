@@ -7678,6 +7678,27 @@
       "limits": "The physical branch requires a stopped martingale identity and separate upper exit and analytic estimates.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-tilted-horizontal-coercivity",
+      "title": "Centered horizontal energy on a tilted gamma pivot",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.gammaTilt_horizontal_centered_energy_le",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingGammaEnergy",
+      "keywords": [
+        "CIR factor",
+        "gamma tilt",
+        "weighted mean",
+        "coercivity"
+      ],
+      "status": "certified",
+      "hypotheses": "The gamma shape is above one, the rate is positive, and the nonnegative tilt is at most a quarter of the rate. The test has zero mean under the un-tilted density and the stated weighted first and second moments exist.",
+      "conclusion": "The original uncentered horizontal energy in the moving pivot is bounded by the centered horizontal energy times the explicit constant given by the reference shape.",
+      "proof": "Compute the likelihood-ratio moment against the normalized size-biased tilted density and apply its sharp centered comparison. Reattach the common normalization of the energy.",
+      "limits": "Application to the full operator also needs the physical current bounds and the closed energy domain.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

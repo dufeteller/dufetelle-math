@@ -4713,6 +4713,23 @@ after `import Examples.ArchivedSPXDual.ExactFebruaryPrice`. [Lean source](../Exa
 
 [Compiled application](../Examples/ArchivedSPXDual/February0939.lean)
 
+### Centered horizontal energy on a tilted gamma pivot
+
+`dfm.finance.cir-tilted-horizontal-coercivity` · Level B · Certified
+
+**Hypotheses.** The gamma shape is above one, the rate is positive, and the nonnegative tilt is at most a quarter of the rate. The test has zero mean under the un-tilted density and the stated weighted first and second moments exist.
+
+**Conclusion.** The original uncentered horizontal energy in the moving pivot is bounded by the centered horizontal energy times the explicit constant given by the reference shape.
+
+**Formal proof.** Compute the likelihood-ratio moment against the normalized size-biased tilted density and apply its sharp centered comparison. Reattach the common normalization of the energy.
+
+**Scope.** Application to the full operator also needs the physical current bounds and the closed energy domain.
+
+Lean declaration `DufetelleMath.MathematicalFinance.gammaTilt_horizontal_centered_energy_le`
+after `import DufetelleMath.MathematicalFinance.CIRMovingGammaEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingGammaEnergy.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Contractive correction of continuous basket fluxes
 
 `dfm.finance.continuous-basket-flux-correction` · Level B · Certified
