@@ -4798,6 +4798,23 @@ after `import DufetelleMath.MathematicalFinance.CIRClosedTransportEnergy`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Agreement of the light and heavy local CIR forms on divided tests
+
+`dfm.finance.cir-heavy-light-local-form-transfer` · Level B · Certified
+
+**Hypotheses.** The stationary CIR gamma shape exceeds one. The heavy state is in the closed graph, the two coefficient representatives agree in the light measure, and the heavy form uses the heavy factor score.
+
+**Conclusion.** The heavy local form evaluated on a divided compact test equals the light local form on the restricted heavy state and the original test.
+
+**Formal proof.** The density and derivatives restrict with the energy measure. Identify the physical current representatives and apply the cancellation of the heavy factor score in the divided test.
+
+**Scope.** The result concerns the local form on compact interior tests.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirLocalSpatialForm_heavy_light_pairing`
+after `import DufetelleMath.MathematicalFinance.CIRHeavyLightLocalForm`. [Lean source](../DufetelleMath/MathematicalFinance/CIRHeavyLightLocalForm.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### An explicit Feller budget for perturbed CIR factors
 
 `dfm.finance.perturbed-cir-feller-budget` · Level B · Certified
