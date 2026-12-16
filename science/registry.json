@@ -3,6 +3,30 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.variance-clock-spatial-jet-bounds",
+      "title": "Polynomial pathwise bounds for the spatial jets of the reserved Lamperti flow",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.varianceClock_reserved_spatial_jet_budget",
+      "import_module": "DufetelleMath.MathematicalFinance.VarianceClockReservedSpatialJets",
+      "keywords": [
+        "Gaussian coordinate",
+        "Lamperti flow",
+        "third derivative",
+        "clock moments"
+      ],
+      "hypotheses": "A variance-clock Lamperti path is C³ in the reserve, its scalar dissipative drift has three continuous derivatives with bounded second and third derivatives, and the independent clock is positive on the cell.",
+      "conclusion": "The first three spatial derivatives are bounded by the stated polynomials in the square-root clock and total factor occupation, uniformly in the entering state and Gaussian reserve.",
+      "proof": "Differentiate the global cell equation three times. The same nonnegative coefficient damps each variation. Apply the exponential response kernel to the three finite-variation sources in increasing derivative order.",
+      "limits": "This is a pathwise bound. Moment estimates use the indicated moments of the clocks and reciprocal Jacobian.",
+      "related": [
+        "dfm.finance.variance-clock-reserved-flow-smoothness",
+        "dfm.finance.nonlinear-gaussian-score-directional-gain"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.common-variance-clock-cell-reserves",
       "title": "Common cellwise Gaussian reserves for actual variance-clock noise families",
       "domain": "mathematical-finance",

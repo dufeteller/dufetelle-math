@@ -1,11 +1,12 @@
 import Foundations.Probability.InverseMomentAveraging
+import Foundations.Probability.FiniteMomentsAlgebra
 import Mathlib.Analysis.Convex.Integral
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 
 /-! Moment bounds for nonnegative time averages. -/
 
 open Filter MeasureTheory Set
-open scoped ENNReal
+open scoped ENNReal Interval
 
 set_option autoImplicit false
 set_option maxHeartbeats 1300000
@@ -65,5 +66,58 @@ theorem integral_rpow_interval_average_le {Ω : Type*} [MeasurableSpace Ω]
     rw [integral_div,← integral_integral_swap hQ]
     exact (div_le_iff₀ hΔ).2 (hM.trans_eq (mul_comm _ _))
   simpa only [H,ν,Δ,intervalIntegral.integral_of_le hab.le] using And.intro hHI hB
+
+/-- All finite moments of uniform time slices give all finite moments
+of the accumulated occupation, including orders below one. -/
+theorem occupation_integral_all_finite_moments
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {a b : ℝ} (hab : a < b) (V : ℝ → Ω → ℝ)
+    (hV : Measurable (Function.uncurry V)) (hPos : ∀ t z, 0 ≤ V t z)
+    (hVi : Integrable (Function.uncurry V) ((volume.restrict (Ioc a b)).prod μ))
+    (hSlice : ∀ r : ℝ, 1 ≤ r → ∃ M : ℝ, ∀ᵐ t ∂volume.restrict (Ioc a b),
+      Integrable (fun z => (V t z)^r) μ ∧ (∫ z,(V t z)^r ∂μ) ≤ M) :
+    HasAllFiniteMoments μ (fun z => ∫ t in a..b,V t z) := by
+  intro p hp
+  let r := max 1 p.toReal
+  let occupation := fun z => ∫ t in a..b,V t z
+  let average := fun z => occupation z/(b-a)
+  have hR : 1 ≤ r := le_max_left _ _
+  have hr₀ : 0 < r := zero_lt_one.trans_le hR
+  have havg₀ (z : Ω) : 0 ≤ average z :=
+    div_nonneg (intervalIntegral.integral_nonneg_of_forall hab.le (fun t => hPos t z)) (sub_nonneg.mpr hab.le)
+  have hMeas : Measurable occupation := by
+    simp_rw [occupation,intervalIntegral.integral_of_le hab.le]
+    exact (hV.comp measurable_swap).stronglyMeasurable.integral_prod_right'.measurable
+  obtain ⟨M,hSl⟩ := hSlice r hR
+  have hJ := (integral_rpow_interval_average_le μ hab V hV hPos hVi hR hSl).1
+  have hAvg : MemLp average (ENNReal.ofReal r) μ := by
+    apply (integrable_norm_rpow_iff (hMeas.div_const _).aestronglyMeasurable
+      (ENNReal.ofReal_pos.mpr hr₀).ne' ENNReal.ofReal_ne_top).mp
+    have hm (z : Ω) : ‖average z‖ = average z := Real.norm_of_nonneg (havg₀ z)
+    change Integrable (fun z => ‖average z‖^(ENNReal.ofReal r).toReal) μ
+    simpa only [ENNReal.toReal_ofReal hr₀.le,hm] using hJ
+  have hAvgP : MemLp average p μ :=
+    hAvg.mono_exponent (by rw [← ENNReal.ofReal_toReal hp]; exact ENNReal.ofReal_le_ofReal (le_max_right _ _))
+  have he : (fun z => (b-a)*average z) = occupation := by
+    funext z
+    dsimp only [average]
+    field_simp [(sub_pos.mpr hab).ne']
+  change MemLp occupation p μ
+  rw [← he]
+  exact hAvgP.const_mul _
+
+/-- Taking a square root of a nonnegative field preserves finite
+moments. This includes the quadratic occupation clock. -/
+theorem HasAllFiniteMoments.sqrt_of_nonneg
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
+    {f : Ω → ℝ} (hf : HasAllFiniteMoments μ f) (h₀ : ∀ᵐ z ∂μ, 0 ≤ f z) :
+    HasAllFiniteMoments μ (fun z => Real.sqrt (f z)) := by
+  intro p hp
+  have hm := Real.continuous_sqrt.comp_aestronglyMeasurable (hf p hp).aestronglyMeasurable
+  apply (((HasAllFiniteMoments.const 1).add hf) p hp).mono' hm
+  filter_upwards [h₀] with z hz
+  change ‖Real.sqrt (f z)‖ ≤ 1+f z
+  rw [Real.norm_of_nonneg (Real.sqrt_nonneg _),Real.sqrt_le_left (by positivity)]
+  nlinarith [sq_nonneg (f z)]
 
 end DufetelleMath.Probability

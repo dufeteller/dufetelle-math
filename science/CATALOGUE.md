@@ -3463,6 +3463,23 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockReservedGaussianFlo
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Polynomial pathwise bounds for the spatial jets of the reserved Lamperti flow
+
+`dfm.finance.variance-clock-spatial-jet-bounds` · Level A · Certified
+
+**Hypotheses.** A variance-clock Lamperti path is C³ in the reserve, its scalar dissipative drift has three continuous derivatives with bounded second and third derivatives, and the independent clock is positive on the cell.
+
+**Conclusion.** The first three spatial derivatives are bounded by the stated polynomials in the square-root clock and total factor occupation, uniformly in the entering state and Gaussian reserve.
+
+**Formal proof.** Differentiate the global cell equation three times. The same nonnegative coefficient damps each variation. Apply the exponential response kernel to the three finite-variation sources in increasing derivative order.
+
+**Scope.** This is a pathwise bound. Moment estimates use the indicated moments of the clocks and reciprocal Jacobian.
+
+Lean declaration `DufetelleMath.MathematicalFinance.varianceClock_reserved_spatial_jet_budget`
+after `import DufetelleMath.MathematicalFinance.VarianceClockReservedSpatialJets`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockReservedSpatialJets.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Positive Black–Scholes implied volatility coordinate for puts
 
 `dfm.finance.black-scholes-put-implied-coordinate` · Level A · Certified

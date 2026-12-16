@@ -216,4 +216,159 @@ theorem lamperti_mixed_path_derivative_eq
       (w₁' s*a (X p s)+w₁ p s*(a' (X p s)*X' s)) = _
   ring
 
+/-- The mixed height-reserve derivative is a dissipative response to
+the derivative of the reserve loading and the two differentiated drift
+terms. Its Gaussian and height coordinates are taken jointly. -/
+theorem lamperti_height_reserve_mixed_derivative_eq
+    {T : ℝ} (hT : 0 ≤ T)
+    (J D w : ℝ → C(Icc (0 : ℝ) T,ℝ)) (X : ℝ × ℝ → C(Icc (0 : ℝ) T,ℝ))
+    {a a' a'' : ℝ → ℝ} (ha : Continuous a) (ha' : Continuous a') (ha'' : Continuous a'')
+    (hDa : ∀ z, HasDerivAt a (a' z) z) (hDa' : ∀ z, HasDerivAt a' (a'' z) z)
+    (hX : ContDiff ℝ 2 X) (θ g : ℝ)
+    {w' D' : C(Icc (0 : ℝ) T,ℝ)} (hw : HasDerivAt w w' θ) (hD : HasDerivAt D D' θ) :
+    let cl := projIcc 0 T hT
+    (∀ v z t, X (v,z) t = J v t+z*D v t-
+      ∫ r in (0 : ℝ)..t.val,w v (cl r)*a (X (v,z) (cl r))) →
+    let P := deriv (fun v => X (v,g)) θ
+    let G := fun v => fderiv ℝ X (v,g) ((0 : ℝ),1)
+    let Y := deriv G θ
+    ∀ t : Icc (0 : ℝ) T, Y t = D' t-
+      ∫ r in (0 : ℝ)..t.val,
+        let s := cl r
+        w θ s*a' (X (θ,g) s)*Y s+
+          (w' s*a' (X (θ,g) s)+w θ s*a'' (X (θ,g) s)*P s)*G θ s := by
+  intro cl hEq P G Y t
+  let E := C(Icc (0 : ℝ) T,ℝ)
+  have hV : HasDerivAt (fun v : ℝ => (v,g)) ((1 : ℝ),0) θ :=
+    (hasDerivAt_id θ).prodMk (hasDerivAt_const θ g)
+  have hVar (v : ℝ) : HasDerivAt (fun z : ℝ => (v,z)) ((0 : ℝ),1) g :=
+    (hasDerivAt_const g v).prodMk (hasDerivAt_id g)
+  have hXd (p : ℝ × ℝ) := ((hX.differentiable (by norm_num)) p).hasFDerivAt
+  have hPX : HasDerivAt (fun v => X (v,g)) P θ := by
+    have h := (hXd (θ,g)).comp_hasDerivAt θ hV
+    rw [show P = _ from h.deriv]
+    exact h
+  have hGX (v : ℝ) : HasDerivAt (fun z => X (v,z)) (G v) g :=
+    (hXd (v,g)).comp_hasDerivAt g (hVar v)
+  have hG : ContDiff ℝ 1 G := (hX.contDiff_fderiv_apply (by norm_num)).comp
+    ((contDiff_id.prodMk contDiff_const).prodMk contDiff_const)
+  have hY : HasDerivAt G Y θ := ((hG.differentiable (by norm_num)) θ).hasDerivAt
+  have hZero : HasDerivAt (fun _ : ℝ => (0 : E)) (0 : E) θ := hasDerivAt_const θ 0
+  have hEqG (v : ℝ) (t : Icc (0 : ℝ) T) :
+      G v t = D v t-∫ r in (0 : ℝ)..t.val,w v (cl r)*a' (X (v,g) (cl r))*G v (cl r) := by
+    let I := fun z : ℝ => J v+z • D v
+    have hI : HasDerivAt I (D v) g := by
+      change HasDerivAt ((fun _ : ℝ => J v)+fun z => z • D v) _ g
+      simpa only [id_eq,one_smul,zero_add] using
+        (hasDerivAt_const g (J v)).add ((hasDerivAt_id g).smul_const (D v))
+    have h := lamperti_path_derivative_eq hT ha ha' hDa hI
+      (hasDerivAt_const g (w v)) (hGX v) (Eventually.of_forall (hEq v)) t
+    simpa only [ContinuousMap.zero_apply,zero_mul,add_zero] using h
+  have hEq' : ∀ᶠ v in 𝓝 θ, ∀ t : Icc (0 : ℝ) T, G v t = D v t-
+      ∫ r in (0 : ℝ)..t.val,w v (cl r)*a' (X (v,g) (cl r))*G v (cl r)+(0 : E) (cl r)*a (X (v,g) (cl r)) := by
+    have he (s : Icc (0 : ℝ) T) : (0 : E) s = 0 := rfl
+    exact Eventually.of_forall (fun v t => by simpa only [he,zero_mul,add_zero] using hEqG v t)
+  have h := lamperti_mixed_path_derivative_eq hT ha ha' ha'' hDa hDa' hD hw hZero hPX hY hEq' t
+  simpa only [ContinuousMap.zero_apply,zero_mul,add_zero] using h
+
+/-- The first three spatial variations of a reserved Lamperti path solve
+linear equations with the same damping. The higher forcing terms are
+polynomials in the lower variations. -/
+theorem lamperti_reserved_spatial_variation_eqs
+    {T : ℝ} (hT : 0 ≤ T)
+    (input drive w : C(Icc (0 : ℝ) T,ℝ)) (X : ℝ → C(Icc (0 : ℝ) T,ℝ))
+    {a a' a'' a''' : ℝ → ℝ} (ha : Continuous a) (ha' : Continuous a')
+    (ha'' : Continuous a'') (ha''' : Continuous a''')
+    (hD : ∀ z, HasDerivAt a (a' z) z) (hD' : ∀ z, HasDerivAt a' (a'' z) z)
+    (hD'' : ∀ z, HasDerivAt a'' (a''' z) z) (hX : ContDiff ℝ 3 X) :
+    let cl := projIcc 0 T hT
+    (∀ g t, X g t = input t+g*drive t-
+      ∫ r in (0 : ℝ)..t.val,w (cl r)*a (X g (cl r))) →
+    let P := deriv X
+    let Q := deriv P
+    let R := deriv Q
+    ∀ g (t : Icc (0 : ℝ) T),
+      P g t = drive t-∫ r in (0 : ℝ)..t.val,w (cl r)*a' (X g (cl r))*P g (cl r) ∧
+      Q g t = -(∫ r in (0 : ℝ)..t.val,
+        let s := cl r
+        w s*a' (X g s)*Q g s+w s*a'' (X g s)*(P g s)^2) ∧
+      R g t = -(∫ r in (0 : ℝ)..t.val,
+        let s := cl r
+        w s*a' (X g s)*R g s+w s*(a''' (X g s)*(P g s)^3+3*a'' (X g s)*P g s*Q g s)) := by
+  intro cl hEq P Q R
+  let E := C(Icc (0 : ℝ) T,ℝ)
+  let J := fun g : ℝ => input+g • drive
+  have hP : ContDiff ℝ 2 P := (show ContDiff ℝ (2+1) X from hX).deriv'
+  have hQ : ContDiff ℝ 1 Q := (show ContDiff ℝ (1+1) P from hP).deriv'
+  have hXd (g : ℝ) : HasDerivAt X (P g) g := ((hX.differentiable (by norm_num)) g).hasDerivAt
+  have hPd (g : ℝ) : HasDerivAt P (Q g) g := ((hP.differentiable (by norm_num)) g).hasDerivAt
+  have hQd (g : ℝ) : HasDerivAt Q (R g) g := ((hQ.differentiable (by norm_num)) g).hasDerivAt
+  have hJ (g : ℝ) : HasDerivAt J drive g := by
+    change HasDerivAt ((fun _ : ℝ => input)+fun s => s • drive) drive g
+    simpa only [id_eq,one_smul,zero_add] using
+      (hasDerivAt_const g input).add ((hasDerivAt_id g).smul_const drive)
+  have hw (g : ℝ) : HasDerivAt (fun _ : ℝ => w) (0 : E) g := hasDerivAt_const g w
+  have he₁ (g : ℝ) (t : Icc (0 : ℝ) T) :
+      P g t = drive t-∫ r in (0 : ℝ)..t.val,w (cl r)*a' (X g (cl r))*P g (cl r) := by
+    have he := lamperti_path_derivative_eq hT ha ha' hD (hJ g) (hw g) (hXd g)
+      (Eventually.of_forall hEq) t
+    simpa only [ContinuousMap.zero_apply,zero_mul,add_zero] using he
+  have he₂ (g : ℝ) (t : Icc (0 : ℝ) T) :
+      Q g t = -(∫ r in (0 : ℝ)..t.val,
+        let s := cl r
+        w s*a' (X g s)*Q g s+w s*a'' (X g s)*(P g s)^2) := by
+    have hDrv : HasDerivAt (fun _ : ℝ => drive) (0 : E) g := hasDerivAt_const g drive
+    have hZero : HasDerivAt (fun _ : ℝ => (0 : E)) (0 : E) g := hasDerivAt_const g 0
+    have hP' : ∀ᶠ v in 𝓝 g, ∀ t : Icc (0 : ℝ) T, P v t = drive t-
+        ∫ r in (0 : ℝ)..t.val,w (cl r)*a' (X v (cl r))*P v (cl r)+(0 : E) (cl r)*a (X v (cl r)) :=
+      Eventually.of_forall (fun v t => by
+        have hZeroEval (s : Icc (0 : ℝ) T) : (0 : E) s = 0 := rfl
+        simpa only [hZeroEval,zero_mul,add_zero] using he₁ v t)
+    have h := lamperti_mixed_path_derivative_eq hT ha ha' ha'' hD hD' hDrv (hw g)
+      hZero (hXd g) (hPd g) hP' t
+    simpa only [ContinuousMap.zero_apply,zero_mul,zero_add,add_zero,zero_sub,mul_pow, pow_two,mul_assoc] using h
+  intro g t
+  refine ⟨he₁ g t,he₂ g t,?_⟩
+  let A := fun v : ℝ => w*scalarPathComposition a' ha' (X v)
+  let B := fun v : ℝ => w*scalarPathComposition a'' ha'' (X v)*P v*P v
+  have hA' := (hw g).mul ((hasFDerivAt_scalarPathComposition ha' ha'' hD' (X g)).comp_hasDerivAt g (hXd g))
+  have hA'₀ : HasDerivAt A (w*scalarPathComposition a'' ha'' (X g)*P g) g := by
+    change HasDerivAt ((fun _ : ℝ => w) * (scalarPathComposition a' ha' ∘ X)) _ g
+    convert hA' using 1
+    ext s
+    change w s*a'' (X g s)*P g s = 0*a' (X g s)+w s*(a'' (X g s)*P g s)
+    ring
+  have hBC := (hw g).mul ((hasFDerivAt_scalarPathComposition ha'' ha''' hD'' (X g)).comp_hasDerivAt g (hXd g))
+  have hB' := (hBC.mul (hPd g)).mul (hPd g)
+  let B' := w*scalarPathComposition a''' ha''' (X g)*(P g)^3+
+    2*w*scalarPathComposition a'' ha'' (X g)*P g*Q g
+  have hB'₀ : HasDerivAt B B' g := by
+    change HasDerivAt (((fun _ : ℝ => w) * (scalarPathComposition a'' ha'' ∘ X))*P*P) B' g
+    convert hB' using 1
+    ext s
+    change w s*a''' (X g s)*(P g s)^3+2*w s*a'' (X g s)*P g s*Q g s =
+      ((0*a'' (X g s)+w s*(a''' (X g s)*P g s))*P g s+w s*a'' (X g s)*Q g s)*P g s+
+        w s*a'' (X g s)*P g s*Q g s
+    ring
+  have hEq' : ∀ᶠ v in 𝓝 g, ∀ t : Icc (0 : ℝ) T, Q v t = (0 : E) t-
+      ∫ r in (0 : ℝ)..t.val,A v (cl r)*Q v (cl r)+B v (cl r) := by
+    filter_upwards with v s
+    rw [he₂,show (0 : E) s = 0 from rfl,zero_sub]
+    apply congrArg (fun x : ℝ => -x)
+    exact intervalIntegral.integral_congr (fun r _ => by
+      change w (cl r)*a' (X v (cl r))*Q v (cl r)+w (cl r)*a'' (X v (cl r))*(P v (cl r))^2 =
+        w (cl r)*a' (X v (cl r))*Q v (cl r)+w (cl r)*a'' (X v (cl r))*P v (cl r)*P v (cl r)
+      ring)
+  have h := damped_path_derivative_eq hT (hasDerivAt_const g (0 : E)) hA'₀ hB'₀ (hQd g) hEq' t
+  rw [h]
+  simp only [ContinuousMap.zero_apply,zero_sub]
+  congr 1
+  apply intervalIntegral.integral_congr
+  intro r _
+  have hTwo (s : Icc (0 : ℝ) T) : (2 : E) s = 2 := rfl
+  dsimp only [A,B',cl]
+  simp only [ContinuousMap.mul_apply,ContinuousMap.add_apply,ContinuousMap.pow_apply,
+    scalarPathComposition_apply,hTwo]
+  ring
+
 end DufetelleMath.MathematicalFinance
