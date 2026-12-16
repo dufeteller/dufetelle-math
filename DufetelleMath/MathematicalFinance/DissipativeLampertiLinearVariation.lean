@@ -46,21 +46,21 @@ private theorem abs_sub_firstOrder_le {a a' : ℝ → ℝ}
 
 /-- The first variation of two dissipative Lamperti paths has a
 quadratic residual in the joint perturbation of their path and
-time weight. This estimate holds on every finite time band. -/
-theorem abs_dissipativeLamperti_firstVariation_error_le
+time weight. The constants use the time integrals of the weight
+and its change. -/
+theorem abs_dissipativeLamperti_firstVariation_error_integrated_le
     {a a' X Z J I c w P : ℝ → ℝ} (hDa : ∀ z, HasDerivAt a (a' z) z)
     (hCa' : Continuous a') (hSign : ∀ z, 0 ≤ a' z)
     (hX : Continuous X) (hZ : Continuous Z) (hc : Continuous c) (hw : Continuous w)
     (hP : Continuous P) (hc₀ : ∀ s, 0 ≤ c s)
-    {L K C δ η t : ℝ} (ht : 0 ≤ t)
+    {L K δ t : ℝ} (ht : 0 ≤ t)
     (hLip : ∀ x y, |a x-a y| ≤ L*|x-y|) (hLip' : ∀ x y, |a' x-a' y| ≤ K*|x-y|)
-    (hWeight : ∀ s ∈ Icc 0 t, c s ≤ C ∧ |w s-c s| ≤ η)
     (hPath : ∀ s ∈ Icc 0 t, |Z s-X s| ≤ δ)
     (hEqX : ∀ s ∈ Icc 0 t, X s = J s-∫ r in (0 : ℝ)..s, c r*a (X r))
     (hEqZ : ∀ s ∈ Icc 0 t, Z s = I s-∫ r in (0 : ℝ)..s, w r*a (Z r))
     (hEqP : ∀ s ∈ Icc 0 t, P s = I s-J s-∫ r in (0 : ℝ)..s,
       c r*a' (X r)*P r+(w r-c r)*a (X r)) :
-    |Z t-X t-P t| ≤ 2*t*(C*K*δ^2/2+η*L*δ) := by
+    |Z t-X t-P t| ≤ 2*((K*δ^2/2)*(∫ r in (0 : ℝ)..t,c r)+(L*δ)*(∫ r in (0 : ℝ)..t,|w r-c r|)) := by
   let D := fun s => Z s-X s-P s
   let A := fun s => c s*a' (X s)
   let F := fun s => c s*(a (Z s)-a (X s)-a' (X s)*(Z s-X s))+
@@ -75,8 +75,6 @@ theorem abs_dissipativeLamperti_firstVariation_error_le
     (intervalIntegral.continuous_primitive (fun a b => hF.intervalIntegrable a b) 0).neg
   have hL₀ : 0 ≤ L := by simpa using (abs_nonneg _).trans (hLip 1 0)
   have hK₀ : 0 ≤ K := by simpa using (abs_nonneg _).trans (hLip' 1 0)
-  have hC₀ : 0 ≤ C := (hc₀ _).trans (hWeight 0 ⟨le_rfl,ht⟩).1
-  have hη₀ : 0 ≤ η := (abs_nonneg _).trans (hWeight 0 ⟨le_rfl,ht⟩).2
   have hδ₀ : 0 ≤ δ := (abs_nonneg _).trans (hPath 0 ⟨le_rfl,ht⟩)
   have hD : Continuous D := (hZ.sub hX).sub hP
   have hE (s : ℝ) (hs : s ∈ Icc 0 t) :
@@ -98,8 +96,12 @@ theorem abs_dissipativeLamperti_firstVariation_error_le
     dsimp only [D,Jerr]
     rw [hEqX s hs,hEqZ s hs,hEqP s hs]
     linarith only [he]
-  let C₀ := C*K*δ^2/2+η*L*δ
-  have hFbound (s : ℝ) (hs : s ∈ Icc 0 t) : |F s| ≤ C₀ := by
+  let g := fun s => (K*δ^2/2)*c s+(L*δ)*|w s-c s|
+  have hg : Continuous g := (continuous_const.mul hc).add
+    (continuous_const.mul (hw.sub hc).abs)
+  have hg₀ (s : ℝ) : 0 ≤ g s :=
+    add_nonneg (mul_nonneg (by positivity) (hc₀ s)) (mul_nonneg (by positivity) (abs_nonneg _))
+  have hFbound (s : ℝ) (hs : s ∈ Icc 0 t) : |F s| ≤ g s := by
     have hE₁ : |a (Z s)-a (X s)-a' (X s)*(Z s-X s)| ≤ K*δ^2/2 := by
       exact (abs_sub_firstOrder_le hDa hCa' hLip' (X s) (Z s)).trans
         (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left
@@ -108,19 +110,69 @@ theorem abs_dissipativeLamperti_firstVariation_error_le
     change |c s*(a (Z s)-a (X s)-a' (X s)*(Z s-X s))+(w s-c s)*(a (Z s)-a (X s))| ≤ _
     refine (abs_add_le _ _).trans ?_
     rw [abs_mul,abs_mul,abs_of_nonneg (hc₀ s)]
-    exact (add_le_add (mul_le_mul (hWeight s hs).1 hE₁ (abs_nonneg _) hC₀)
-      (mul_le_mul (hWeight s hs).2 hE₂ (abs_nonneg _) hη₀)).trans_eq (by dsimp [C₀]; ring)
-  have hJbound (s : ℝ) (hs : s ∈ Icc 0 t) : |Jerr s| ≤ t*C₀ := by
-    have h := intervalIntegral.norm_integral_le_of_norm_le_const (a := (0 : ℝ)) (b := s) (C := C₀) (f := F)
-      (fun r hr => by
-        rw [Real.norm_eq_abs]
-        rw [uIoc_of_le hs.1] at hr
-        exact hFbound r ⟨hr.1.le,hr.2.trans hs.2⟩)
-    simp only [Jerr,abs_neg,Real.norm_eq_abs,sub_zero,abs_of_nonneg hs.1] at *
-    exact h.trans ((mul_le_mul_of_nonneg_left hs.2 (by dsimp [C₀]; positivity)).trans_eq (mul_comm _ _))
+    exact (add_le_add (mul_le_mul_of_nonneg_left hE₁ (hc₀ s))
+      (mul_le_mul_of_nonneg_left hE₂ (abs_nonneg _))).trans_eq (by dsimp only [g]; ring)
+  have hJbound (s : ℝ) (hs : s ∈ Icc 0 t) :
+      |Jerr s| ≤ ∫ r in (0 : ℝ)..t, g r := by
+    simp only [Jerr,abs_neg]
+    calc
+      _ ≤ ∫ r in (0 : ℝ)..s, |F r| := intervalIntegral.abs_integral_le_integral_abs hs.1
+      _ ≤ ∫ r in (0 : ℝ)..s, g r := intervalIntegral.integral_mono_on hs.1
+        (hF.abs.intervalIntegrable _ _) (hg.intervalIntegrable _ _) (fun r hr =>
+          hFbound r ⟨hr.1,hr.2.trans hs.2⟩)
+      _ ≤ _ := by
+        have h := intervalIntegral.integral_add_adjacent_intervals (μ := volume)
+          (hg.intervalIntegrable 0 s) (hg.intervalIntegrable s t)
+        have h₀ := intervalIntegral.integral_nonneg_of_forall (μ := volume) hs.2 hg₀
+        linarith only [h,h₀]
   have he := Analysis.abs_dampedVolterra_response_le_on hA hJ hD ht hE
     (fun s _ => mul_nonneg (hc₀ _) (hSign _)) hJbound
-  simpa only [D,C₀,mul_assoc] using he
+  have hInt : (∫ r in (0 : ℝ)..t,g r) =
+      (K*δ^2/2)*(∫ r in (0 : ℝ)..t,c r)+(L*δ)*(∫ r in (0 : ℝ)..t,|w r-c r|) := by
+    dsimp only [g]
+    have h₁ : IntervalIntegrable (fun r => (K*δ^2/2)*c r) volume 0 t :=
+      (continuous_const.mul hc).intervalIntegrable _ _
+    have h₂ : IntervalIntegrable (fun r => (L*δ)*|w r-c r|) volume 0 t :=
+      (continuous_const.mul (hw.sub hc).abs).intervalIntegrable _ _
+    rw [intervalIntegral.integral_add h₁ h₂,
+      intervalIntegral.integral_const_mul,intervalIntegral.integral_const_mul]
+  simpa only [D,hInt] using he
+
+/-- The first variation of two dissipative Lamperti paths has a
+quadratic residual in the joint perturbation of their path and
+time weight. This estimate holds on every finite time band. -/
+theorem abs_dissipativeLamperti_firstVariation_error_le
+    {a a' X Z J I c w P : ℝ → ℝ} (hDa : ∀ z, HasDerivAt a (a' z) z)
+    (hCa' : Continuous a') (hSign : ∀ z, 0 ≤ a' z)
+    (hX : Continuous X) (hZ : Continuous Z) (hc : Continuous c) (hw : Continuous w)
+    (hP : Continuous P) (hc₀ : ∀ s, 0 ≤ c s)
+    {L K C δ η t : ℝ} (ht : 0 ≤ t)
+    (hLip : ∀ x y, |a x-a y| ≤ L*|x-y|) (hLip' : ∀ x y, |a' x-a' y| ≤ K*|x-y|)
+    (hWeight : ∀ s ∈ Icc 0 t, c s ≤ C ∧ |w s-c s| ≤ η)
+    (hPath : ∀ s ∈ Icc 0 t, |Z s-X s| ≤ δ)
+    (hEqX : ∀ s ∈ Icc 0 t, X s = J s-∫ r in (0 : ℝ)..s, c r*a (X r))
+    (hEqZ : ∀ s ∈ Icc 0 t, Z s = I s-∫ r in (0 : ℝ)..s, w r*a (Z r))
+    (hEqP : ∀ s ∈ Icc 0 t, P s = I s-J s-∫ r in (0 : ℝ)..s,
+      c r*a' (X r)*P r+(w r-c r)*a (X r)) :
+    |Z t-X t-P t| ≤ 2*t*(C*K*δ^2/2+η*L*δ) := by
+  have hC₀ : 0 ≤ C := (hc₀ _).trans (hWeight 0 ⟨le_rfl,ht⟩).1
+  have hK₀ : 0 ≤ K := by simpa using (abs_nonneg _).trans (hLip' 1 0)
+  have hL₀ : 0 ≤ L := by simpa using (abs_nonneg _).trans (hLip 1 0)
+  have hδ₀ : 0 ≤ δ := (abs_nonneg _).trans (hPath 0 ⟨le_rfl,ht⟩)
+  have h := abs_dissipativeLamperti_firstVariation_error_integrated_le hDa hCa' hSign
+    hX hZ hc hw hP hc₀ ht hLip hLip' hPath hEqX hEqZ hEqP
+  have hC : (∫ r in (0 : ℝ)..t,c r) ≤ C*t := by
+    have h := intervalIntegral.integral_mono_on (μ := volume) ht (hc.intervalIntegrable 0 t)
+      ((continuous_const (y := C)).intervalIntegrable 0 t) (fun r hr => (hWeight r hr).1)
+    simpa only [intervalIntegral.integral_const,sub_zero,smul_eq_mul,mul_comm,Pi.sub_apply] using h
+  have hη : (∫ r in (0 : ℝ)..t,|w r-c r|) ≤ η*t := by
+    have h := intervalIntegral.integral_mono_on (μ := volume) ht ((hw.sub hc).abs.intervalIntegrable 0 t)
+      ((continuous_const (y := η)).intervalIntegrable 0 t) (fun r hr => (hWeight r hr).2)
+    simpa only [intervalIntegral.integral_const,sub_zero,smul_eq_mul,mul_comm,Pi.sub_apply] using h
+  refine h.trans ((mul_le_mul_of_nonneg_left
+    (add_le_add (mul_le_mul_of_nonneg_left hC (by positivity))
+      (mul_le_mul_of_nonneg_left hη (by positivity))) (by norm_num)).trans_eq ?_)
+  ring
 
 /-- The linearized dissipative equation has a bounded solution operator
 in the additive input and time weight directions. Its norm bound is

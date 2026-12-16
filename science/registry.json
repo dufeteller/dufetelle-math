@@ -3,6 +3,29 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.variance-clock-ito-fourth-moment",
+      "title": "Fourth-moment budget for variance-clock differences on a common driver",
+      "domain": "mathematical-finance",
+      "name": "DufetelleMath.MathematicalFinance.varianceClock_Ito_noise_difference_fourth_maximal",
+      "import_module": "DufetelleMath.MathematicalFinance.VarianceClockItoFourthNoise",
+      "keywords": [
+        "variance clock",
+        "fourth moment",
+        "common driver"
+      ],
+      "hypotheses": "The two Itô integrals use the same unit-clock driver and autonomous nonnegative continuous factor. The factor has uniformly bounded second moments at deterministic dates.",
+      "conclusion": "The expected fourth power of the supremum of the noise difference is at most 576 times the factor second-moment bound and the squared time energy of the height difference.",
+      "proof": "Apply scalar Itô to the fourth power on bounded stops and use the continuous Doob inequality and Hölder. Pass to the horizon by Fatou and bound the second moment of the common quadratic clock by Cauchy–Schwarz and Fubini.",
+      "limits": "The budget concerns the additive transformed noise. Differentiation of the occupied moment requires the path and variation estimates.",
+      "tier": "A",
+      "status": "certified",
+      "related": [
+        "dfm.finance.dissipative-lamperti-flow-derivative",
+        "dfm.finance.variance-clock-transformed-spot"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.analysis.contractive-fixed-point-derivative",
       "title": "Quantitative differentiation of a contractive fixed-point branch",
       "domain": "analysis",

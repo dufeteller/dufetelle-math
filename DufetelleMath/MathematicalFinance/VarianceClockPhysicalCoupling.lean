@@ -42,6 +42,75 @@ theorem varianceClock_factor_occupation_L2_of_progressive
     exact hMoment (scalarTimeClamp d.T hT.le s)
   exact varianceClock_factor_occupation_L2 t.2.1 hv hI (fun s _ => hMoment _)
 
+/-- The deterministic comparison for paths with a common factor and
+initial point holds in the stopped supremum norm, also after a
+Lipschitz change of coordinate. -/
+theorem norm_varianceClock_path_coupling_le
+    {d : OriginalLSVCoefficientValues} (hT : 0 < d.T)
+    (u v V X Z J K : C(Icc (0 : ℝ) d.T, ℝ))
+    (hV₀ : ∀ t, 0 ≤ V t)
+    {a a' : ℝ → ℝ} (hDa : ∀ z, HasDerivAt a (a' z) z)
+    (hCa' : Continuous a') (hSign : ∀ z, 0 ≤ a' z)
+    (G : C(ℝ,ℝ)) {hPlus upper bound : ℝ}
+    (hh : 0 ≤ hPlus) (hu : 0 ≤ upper) (hb : 0 ≤ bound)
+    (hG : ∀ x y, |G x-G y| ≤ hPlus*|x-y|)
+    (hRange : ∀ s, 0 ≤ u s ∧ u s ≤ upper ∧ 0 ≤ v s ∧ v s ≤ upper)
+    (hBound : ∀ z, |a z| ≤ bound) (z₀ : ℝ)
+    (hEqX : ∀ t, X t = z₀+J t-∫ s in (0 : ℝ)..(t : ℝ),
+      (u (scalarTimeClamp d.T hT.le s))^2 * V (scalarTimeClamp d.T hT.le s) *
+        a (X (scalarTimeClamp d.T hT.le s)))
+    (hEqZ : ∀ t, Z t = z₀+K t-∫ s in (0 : ℝ)..(t : ℝ),
+      (v (scalarTimeClamp d.T hT.le s))^2 * V (scalarTimeClamp d.T hT.le s) *
+        a (Z (scalarTimeClamp d.T hT.le s)))
+    (t : Icc (0 : ℝ) d.T) :
+    let cl := scalarTimeClamp d.T hT.le
+    let Q := Real.sqrt (∫ s in (0 : ℝ)..(t : ℝ), (V (cl s))^2)
+    let N := ‖scalarStoppedPath t (J-K)‖
+    let E := ∫ s in (0 : ℝ)..(t : ℝ), (u (cl s)-v (cl s))^2
+    ‖scalarStoppedPath t (G.comp X-G.comp Z)‖ ≤
+      2*hPlus*(N+2*upper*bound*Real.sqrt E*Q) := by
+  intro cl Q N E
+  have hQ₀ : 0 ≤ Q := Real.sqrt_nonneg _
+  have hN₀ : 0 ≤ N := norm_nonneg _
+  let x := fun s => X (cl s)
+  let z := fun s => Z (cl s)
+  let j := fun s => z₀+J (cl s)
+  let k := fun s => z₀+K (cl s)
+  have hEqx (s : ℝ) (hs : s ∈ Icc 0 (t : ℝ)) :
+      x s = j s-∫ r in (0 : ℝ)..s, (u (cl r))^2*V (cl r)*a (x r) := by
+    have hr : (cl s).1 = s := scalarTimeClamp_value _ _ _ ⟨hs.1,hs.2.trans t.2.2⟩
+    simpa only [x,j,hr] using hEqX (cl s)
+  have hEqz (s : ℝ) (hs : s ∈ Icc 0 (t : ℝ)) :
+      z s = k s-∫ r in (0 : ℝ)..s, (v (cl r))^2*V (cl r)*a (z r) := by
+    have hr : (cl s).1 = s := scalarTimeClamp_value _ _ _ ⟨hs.1,hs.2.trans t.2.2⟩
+    simpa only [z,k,hr] using hEqZ (cl s)
+  have hSource (s : ℝ) (hs : s ∈ Icc 0 (t : ℝ)) : |j s-k s| ≤ N := by
+    have hr : cl s ≤ t := by
+      change (cl s).1 ≤ t.1
+      rw [scalarTimeClamp_value _ _ _ ⟨hs.1,hs.2.trans t.2.2⟩]
+      exact hs.2
+    have h := (scalarStoppedPath t (J-K)).norm_coe_le_norm (cl s)
+    simpa only [j,k,add_sub_add_left_eq_sub,scalarStoppedPath_apply,min_eq_left hr,
+      ContinuousMap.sub_apply,Real.norm_eq_abs,N] using h
+  have hLocal := abs_varianceClock_coupling_le_on (u.continuous.comp cl.continuous)
+    (v.continuous.comp cl.continuous) (V.continuous.comp cl.continuous) hDa hCa'
+    (X.continuous.comp cl.continuous) (Z.continuous.comp cl.continuous)
+    (continuous_const.add (J.continuous.comp cl.continuous))
+    (continuous_const.add (K.continuous.comp cl.continuous))
+    hSign (fun r => hV₀ (cl r)) t.2.1 hEqx hEqz (fun s _ => hRange (cl s)) hBound hSource
+  apply (ContinuousMap.norm_le _ (by positivity)).mpr
+  intro s
+  let r := min s t
+  have hr : r.1 ∈ Icc 0 (t : ℝ) := ⟨r.2.1,min_le_right s t⟩
+  have hClamp : cl r.1 = r := Subtype.ext (scalarTimeClamp_value _ _ _ r.2)
+  have hStep : |X r-Z r| ≤ 2*(N+2*upper*bound*Real.sqrt E*Q) := by
+    simpa only [Function.comp_apply,hClamp,E,Q] using hLocal r.1 hr
+  simp only [scalarStoppedPath_apply,ContinuousMap.sub_apply,ContinuousMap.comp_apply,Real.norm_eq_abs]
+  calc
+    _ ≤ hPlus*|X r-Z r| := hG _ _
+    _ ≤ _ := by
+      convert mul_le_mul_of_nonneg_left hStep hh using 1; ring
+
 /-- For a common factor and driver, the two continuous transformed
 paths satisfy (50.1) after applying the same Lipschitz inverse
 coordinate. The estimate controls the supremum up to each time. -/
@@ -106,47 +175,8 @@ theorem varianceClock_transformed_coupling_L2
   have hD : Measurable D :=
     ((scalarStoppedPath_continuous t).measurable.comp ((hGPath X hXm).sub (hGPath Z hZm))).norm
   refine varianceClock_coupling_L2 hD.aestronglyMeasurable hN hQ hh hu hb hm hNoise' hFactor ?_
-  refine ae_of_all _ (fun ω => ?_)
-  have hQ₀ : 0 ≤ Q ω := Real.sqrt_nonneg _
-  have hN₀ : 0 ≤ N ω := norm_nonneg _
-  let x := fun s => X ω (cl s)
-  let z := fun s => Z ω (cl s)
-  let j := fun s => z₀ ω+J ω (cl s)
-  let k := fun s => z₀ ω+K ω (cl s)
-  have hEqx (s : ℝ) (hs : s ∈ Icc 0 (t : ℝ)) :
-      x s = j s-∫ r in (0 : ℝ)..s, (u (cl r))^2*V ω (cl r)*a (x r) := by
-    have hr : (cl s).1 = s := scalarTimeClamp_value _ _ _ ⟨hs.1,hs.2.trans t.2.2⟩
-    simpa only [x,j,hr] using hEqX ω (cl s)
-  have hEqz (s : ℝ) (hs : s ∈ Icc 0 (t : ℝ)) :
-      z s = k s-∫ r in (0 : ℝ)..s, (v (cl r))^2*V ω (cl r)*a (z r) := by
-    have hr : (cl s).1 = s := scalarTimeClamp_value _ _ _ ⟨hs.1,hs.2.trans t.2.2⟩
-    simpa only [z,k,hr] using hEqZ ω (cl s)
-  have hSource (s : ℝ) (hs : s ∈ Icc 0 (t : ℝ)) : |j s-k s| ≤ N ω := by
-    have hr : cl s ≤ t := by
-      change (cl s).1 ≤ t.1
-      rw [scalarTimeClamp_value _ _ _ ⟨hs.1,hs.2.trans t.2.2⟩]
-      exact hs.2
-    have h := (scalarStoppedPath t (J ω-K ω)).norm_coe_le_norm (cl s)
-    simpa only [j,k,add_sub_add_left_eq_sub,scalarStoppedPath_apply,min_eq_left hr,
-      ContinuousMap.sub_apply,Real.norm_eq_abs,N] using h
-  have hLocal := abs_varianceClock_coupling_le_on (u.continuous.comp cl.continuous)
-    (v.continuous.comp cl.continuous) ((V ω).continuous.comp cl.continuous) hDa hCa'
-    ((X ω).continuous.comp cl.continuous) ((Z ω).continuous.comp cl.continuous)
-    (continuous_const.add ((J ω).continuous.comp cl.continuous))
-    (continuous_const.add ((K ω).continuous.comp cl.continuous))
-    hSign (fun r => hV₀ ω (cl r)) t.2.1 hEqx hEqz (fun s _ => hRange (cl s)) hBound hSource
-  rw [abs_of_nonneg (norm_nonneg _)]
-  apply (ContinuousMap.norm_le _ (by positivity)).mpr
-  intro s
-  let r := min s t
-  have hr : r.1 ∈ Icc 0 (t : ℝ) := ⟨r.2.1,min_le_right s t⟩
-  have hClamp : cl r.1 = r := Subtype.ext (scalarTimeClamp_value _ _ _ r.2)
-  have hStep : |X ω r-Z ω r| ≤ 2*(N ω+2*upper*bound*Real.sqrt E*Q ω) := by
-    simpa only [Function.comp_apply,hClamp,E,Q] using hLocal r.1 hr
-  simp only [scalarStoppedPath_apply,ContinuousMap.sub_apply,ContinuousMap.comp_apply,Real.norm_eq_abs]
-  calc
-    _ ≤ hPlus*|X ω r-Z ω r| := hG _ _
-    _ ≤ _ := by
-      convert mul_le_mul_of_nonneg_left hStep hh using 1; ring
+  exact ae_of_all _ (fun ω => (le_of_eq (abs_of_nonneg (norm_nonneg _))).trans
+    (norm_varianceClock_path_coupling_le hT u v (V ω) (X ω) (Z ω) (J ω) (K ω)
+      (hV₀ ω) hDa hCa' hSign G hh hu hb hG hRange hBound (z₀ ω) (hEqX ω) (hEqZ ω) t))
 
 end DufetelleMath.MathematicalFinance

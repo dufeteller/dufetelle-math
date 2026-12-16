@@ -2681,6 +2681,23 @@ after `import LSV.StrongExistence.FixedMomentLawUniqueness`. [Lean source](../LS
 
 [Related Lean applications](../AI/Domains/MathematicalFinance.md)
 
+### Fourth-moment budget for variance-clock differences on a common driver
+
+`dfm.finance.variance-clock-ito-fourth-moment` · Level A · Certified
+
+**Hypotheses.** The two Itô integrals use the same unit-clock driver and autonomous nonnegative continuous factor. The factor has uniformly bounded second moments at deterministic dates.
+
+**Conclusion.** The expected fourth power of the supremum of the noise difference is at most 576 times the factor second-moment bound and the squared time energy of the height difference.
+
+**Formal proof.** Apply scalar Itô to the fourth power on bounded stops and use the continuous Doob inequality and Hölder. Pass to the horizon by Fatou and bound the second moment of the common quadratic clock by Cauchy–Schwarz and Fubini.
+
+**Scope.** The budget concerns the additive transformed noise. Differentiation of the occupied moment requires the path and variation estimates.
+
+Lean declaration `DufetelleMath.MathematicalFinance.varianceClock_Ito_noise_difference_fourth_maximal`
+after `import DufetelleMath.MathematicalFinance.VarianceClockItoFourthNoise`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockItoFourthNoise.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Full rank for an individual strike selection from finite put strips
 
 `dfm.finance.full-rank-puts-on-finite-grid` · Level A · Certified

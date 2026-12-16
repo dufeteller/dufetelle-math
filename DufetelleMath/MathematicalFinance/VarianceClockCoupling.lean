@@ -217,6 +217,37 @@ theorem varianceClock_factor_occupation_L2 {Ω : Type*} [MeasurableSpace Ω]
   rw [lpNorm_two_eq_sqrt_integral_sq hMeas, hQ₂, ← Real.sqrt_sq hv, ← Real.sqrt_mul ht]
   exact Real.sqrt_le_sqrt hI
 
+/-- Transfer an almost-sure dissipative comparison to an arbitrary
+probability Lᵖ budget. The two inputs typically represent the noise
+supremum and the integrated occupation of the factor. -/
+theorem varianceClock_coupling_lp {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    {p : ℝ≥0∞} (hp : 1 ≤ p)
+    {D N Q : Ω → ℝ} (hD : AEStronglyMeasurable D μ) (hN : MemLp N p μ) (hQ : MemLp Q p μ)
+    {hPlus c Bn Bq : ℝ} (hh : 0 ≤ hPlus) (hc : 0 ≤ c)
+    (hNoise : lpNorm N p μ ≤ Bn) (hFactor : lpNorm Q p μ ≤ Bq)
+    (hPath : ∀ᵐ ω ∂μ, |D ω| ≤ 2*hPlus*(N ω+c*Q ω)) :
+    MemLp D p μ ∧ lpNorm D p μ ≤ 2*hPlus*(Bn+c*Bq) := by
+  let H : Ω → ℝ := (2*hPlus) • (N+c • Q)
+  have hHQ := hQ.const_smul c
+  have hH : MemLp H p μ := (hN.add hHQ).const_smul (2*hPlus)
+  have hBound : ∀ᵐ ω ∂μ, ‖D ω‖ ≤ H ω := by
+    simpa only [Real.norm_eq_abs, H, Pi.smul_apply, Pi.add_apply, smul_eq_mul] using hPath
+  have hDL : lpNorm D p μ ≤ lpNorm H p μ := by
+    rw [← toReal_eLpNorm, ← toReal_eLpNorm]
+    exact (ENNReal.toReal_le_toReal (hH.mono' hD hBound).eLpNorm_ne_top hH.eLpNorm_ne_top).mpr
+      (eLpNorm_mono_ae_real hD hBound)
+  refine ⟨hH.mono' hD hBound, hDL.trans ?_⟩
+  have hScale (r : ℝ) (h : 0 ≤ r) (f : Ω → ℝ) :
+      lpNorm (r • f) p μ = r * lpNorm f p μ := by
+    simpa only [coe_nnnorm, Real.norm_eq_abs, abs_of_nonneg h] using
+      (lpNorm_const_smul (p := p) r f μ)
+  change lpNorm ((2*hPlus) • (N+c • Q)) p μ ≤ _
+  rw [hScale _ (by positivity)]
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  apply (lpNorm_add_le hN hp).trans
+  rw [hScale _ hc]
+  exact add_le_add hNoise (mul_le_mul_of_nonneg_left hFactor hc)
+
 /-- Pass the deterministic coupling bound to L² using separate
 budgets for the martingale supremum and the square-integrated factor.
 The coefficient is the one in (50.1). -/
@@ -230,31 +261,12 @@ theorem varianceClock_coupling_L2 {Ω : Type*} [MeasurableSpace Ω] {μ : Measur
     MemLp D 2 μ ∧ lpNorm D 2 μ ≤
       2*hPlus*(2*Real.sqrt mPlus+2*uPlus*aBound*v₂*Real.sqrt T)*Real.sqrt E := by
   let c := 2*uPlus*aBound*Real.sqrt E
-  let H : Ω → ℝ := (2*hPlus) • (N+c • Q)
   have hc : 0 ≤ c := by dsimp only [c]; positivity
-  have hHQ := hQ.const_smul c
-  have hH : MemLp H 2 μ := (hN.add hHQ).const_smul (2*hPlus)
-  have hBound : ∀ᵐ ω ∂μ, ‖D ω‖ ≤ H ω := by
-    simpa only [Real.norm_eq_abs, H, c, Pi.smul_apply, Pi.add_apply, smul_eq_mul] using hPath
-  have hDL : lpNorm D 2 μ ≤ lpNorm H 2 μ := by
-    rw [← toReal_eLpNorm, ← toReal_eLpNorm]
-    exact (ENNReal.toReal_le_toReal (hH.mono' hD hBound).eLpNorm_ne_top hH.eLpNorm_ne_top).mpr
-      (eLpNorm_mono_ae_real hD hBound)
-  refine ⟨hH.mono' hD hBound, hDL.trans ?_⟩
-  have hScale (r : ℝ) (h : 0 ≤ r) (f : Ω → ℝ) :
-      lpNorm (r • f) 2 μ = r * lpNorm f 2 μ := by
-    simpa only [coe_nnnorm, Real.norm_eq_abs, abs_of_nonneg h] using
-      (lpNorm_const_smul (p := 2) r f μ)
-  change lpNorm ((2*hPlus) • (N+c • Q)) 2 μ ≤ _
-  rw [hScale _ (by positivity)]
-  have hSum : lpNorm (N+c • Q) 2 μ ≤
-      2*Real.sqrt (mPlus*E)+c*(Real.sqrt T*v₂) := by
-    apply (lpNorm_add_le hN (by norm_num)).trans
-    rw [hScale _ hc]
-    exact add_le_add hNoise (mul_le_mul_of_nonneg_left hFactor hc)
-  calc
-    _ ≤ (2*hPlus)*(2*Real.sqrt (mPlus*E)+c*(Real.sqrt T*v₂)) :=
-      mul_le_mul_of_nonneg_left hSum (by positivity)
-    _ = _ := by rw [Real.sqrt_mul hm]; dsimp only [c]; ring
+  obtain ⟨hInt,hBound⟩ := varianceClock_coupling_lp (by norm_num : (1 : ℝ≥0∞) ≤ 2)
+    hD hN hQ hh hc hNoise hFactor hPath
+  refine ⟨hInt,hBound.trans_eq ?_⟩
+  rw [Real.sqrt_mul hm]
+  dsimp only [c]
+  ring
 
 end DufetelleMath.MathematicalFinance

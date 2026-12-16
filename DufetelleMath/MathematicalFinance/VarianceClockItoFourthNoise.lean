@@ -1,0 +1,155 @@
+import DufetelleMath.MathematicalFinance.VarianceClockItoNoise
+import LSV.StrongExistence.ScalarMartingaleFourthClockBudget
+import LSV.FiniteEnergyItoTransformData
+
+/-! Fourth moments of the Itô noise on a common-factor variance clock. -/
+
+open LSV MeasureTheory ProbabilityTheory Set
+open scoped ENNReal
+
+set_option autoImplicit false
+set_option maxHeartbeats 1200000
+
+namespace DufetelleMath.MathematicalFinance
+
+/-- The quadratic clock of a deterministic height times a nonnegative
+factor has a second-moment bound controlled by the squared time
+energy of the height and the uniform second moment of the factor. -/
+theorem varianceClock_quadraticClock_second_moment
+    {d : OriginalLSVCoefficientValues} (hT : 0 < d.T)
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (ℱ : Filtration (Icc (0 : ℝ) d.T) (inferInstance : MeasurableSpace Ω))
+    (u : C(Icc (0 : ℝ) d.T, ℝ)) (V : Ω → C(Icc (0 : ℝ) d.T, ℝ))
+    (hVa : StronglyAdapted ℱ (fun t ω => V ω t)) (hV₀ : ∀ ω t, 0 ≤ V ω t)
+    {v₂ : ℝ} (hV₂ : ∀ t, Integrable (fun ω => (V ω t)^2) μ)
+    (hMoment : ∀ t, (∫ ω, (V ω t)^2 ∂μ) ≤ v₂^2)
+    (t : Icc (0 : ℝ) d.T) :
+    let cl := scalarTimeClamp d.T hT.le
+    let A := fun ω => ∫ s in Ioc (0 : ℝ) t.val,(u (cl s))^2*V ω (cl s)
+    MemLp A 2 μ ∧
+      (∫ ω, (A ω)^2 ∂μ) ≤ v₂^2*(∫ s in Ioc (0 : ℝ) t.val,(u (cl s))^2)^2 := by
+  intro cl A
+  let e := fun s => u (cl s)
+  let w := fun (ω : Ω) s => V ω (cl s)
+  let ν := volume.restrict (Ioc (0 : ℝ) t.val)
+  let E := ∫ s, (e s)^2 ∂ν
+  let P := fun ω => ∫ s, (e s*w ω s)^2 ∂ν
+  have hE₀ : 0 ≤ E := integral_nonneg (fun _ => sq_nonneg _)
+  have he : Continuous e := u.continuous.comp cl.continuous
+  have hw (ω : Ω) : Continuous (w ω) := (V ω).continuous.comp cl.continuous
+  have hVa' := hVa.isStronglyProgressive_of_continuous (fun ω => (V ω).continuous)
+  have hWm : Measurable (fun z : ℝ × Ω => w z.2 z.1) :=
+    d.progressiveRealExtension_measurable hT.le ℱ (fun t ω => V ω t) hVa'
+  have hVmw : Measurable (Function.uncurry (fun s ω => (w ω s)^2)) := hWm.pow_const 2
+  obtain ⟨hi,hBound⟩ := varianceClock_noiseEnergy_le (μ := μ) (T := t.val) hVmw e he
+    (fun s _ => ae_of_all _ (fun ω => sq_nonneg (w ω s)))
+    (fun s _ => hV₂ (cl s)) (fun s _ => hMoment (cl s))
+  have he' (s : ℝ) (ω : Ω) : Real.sqrt ((w ω s)^2) = w ω s := Real.sqrt_sq (hV₀ _ _)
+  have hiP : Integrable (fun z : Ω × ℝ => (e z.2*w z.1 z.2)^2) (μ.prod ν) := by
+    simpa only [he',ν] using hi
+  have hIntP : Integrable P μ := hiP.integral_prod_left
+  have hPBudget : (∫ ω, P ω ∂μ) ≤ v₂^2*E := by
+    have hEq := integral_prod _ hiP
+    rw [← hEq]
+    simpa only [he',E,ν] using hBound
+  have hAm : AEStronglyMeasurable A μ := by
+    have hm : Measurable (fun z : ℝ × Ω => (e z.1)^2*w z.2 z.1) :=
+      ((he.measurable.comp measurable_fst).pow_const 2).mul hWm
+    exact (hm.stronglyMeasurable.integral_prod_left' (μ := ν)).aestronglyMeasurable
+  have hPI (f : ℝ → ℝ) (hf : Continuous f) : Integrable (fun s => (f s)^2) ν :=
+    (hf.pow 2).intervalIntegrable 0 t.val |>.1
+  have hPoint (ω : Ω) : (A ω)^2 ≤ E*P ω := by
+    have he₁ : MemLp (fun s => |e s|) 2 ν :=
+      (memLp_two_iff_integrable_sq he.abs.aestronglyMeasurable).mpr (by simp only [sq_abs]; exact hPI e he)
+    have he₂ : MemLp (fun s => |e s*w ω s|) 2 ν :=
+      (memLp_two_iff_integrable_sq (he.mul (hw ω)).abs.aestronglyMeasurable).mpr
+        (by simp only [sq_abs]; exact hPI _ (he.mul (hw ω)))
+    have hCS := integral_mul_le_Lp_mul_Lq_of_nonneg Real.HolderConjugate.two_two
+      (ae_of_all ν (fun s => abs_nonneg (e s))) (ae_of_all ν (fun s => abs_nonneg (e s*w ω s)))
+      (by simpa using he₁) (by simpa using he₂)
+    have hAeq : (∫ s, |e s| * |e s*w ω s| ∂ν) = A ω := by
+      change _ = ∫ s, (e s)^2*w ω s ∂ν
+      exact integral_congr_ae (ae_of_all _ (fun s => by
+        change |e s| * |e s*w ω s| = (e s)^2*w ω s
+        rw [abs_mul,abs_of_nonneg (hV₀ ω (cl s)),← mul_assoc,← sq,sq_abs]))
+    have hA₀ : 0 ≤ A ω := integral_nonneg (fun s => mul_nonneg (sq_nonneg _) (hV₀ ω (cl s)))
+    have hP₀ : 0 ≤ P ω := integral_nonneg (fun _ => sq_nonneg _)
+    have hh : A ω ≤ Real.sqrt E*Real.sqrt (P ω) := by
+      simpa only [hAeq,Real.rpow_two,sq_abs,← Real.sqrt_eq_rpow,E,P] using hCS
+    have hh₂ := pow_le_pow_left₀ hA₀ hh 2
+    rwa [mul_pow,Real.sq_sqrt hE₀,Real.sq_sqrt hP₀] at hh₂
+  have hA₂ : Integrable (fun ω => (A ω)^2) μ := by
+    refine (hIntP.const_mul E).mono' (hAm.pow 2) (ae_of_all _ (fun ω => ?_))
+    simpa only [Real.norm_of_nonneg (sq_nonneg _)] using hPoint ω
+  refine ⟨(memLp_two_iff_integrable_sq hAm).mpr hA₂,?_⟩
+  change (∫ ω, (A ω)^2 ∂μ) ≤ v₂^2*E^2
+  calc
+    _ ≤ ∫ ω,E*P ω ∂μ := integral_mono hA₂ (hIntP.const_mul E) hPoint
+    _ = E*(∫ ω,P ω ∂μ) := integral_const_mul _ _
+    _ ≤ E*(v₂^2*E) := mul_le_mul_of_nonneg_left hPBudget hE₀
+    _ = _ := by ring
+
+/-- The common-factor Itô noise has a fourth-moment supremum bound
+depending only on the uniform factor second moment and the square
+energy of the height difference. -/
+theorem varianceClock_Ito_noise_difference_fourth_maximal
+    {d : OriginalLSVCoefficientValues} (hT : 0 < d.T)
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (ℱ : Filtration (Icc (0 : ℝ) d.T) (inferInstance : MeasurableSpace Ω))
+    (hc : relativeCompletedFiltration μ ℱ = ℱ)
+    (W : Icc (0 : ℝ) d.T → Ω → ℝ) (hW : Martingale W ℱ μ)
+    (hWsq : Martingale (fun t ω => (W t ω)^2-t.val) ℱ μ)
+    (hW₂ : ∀ t, MemLp (W t) 2 μ)
+    (u v : C(Icc (0 : ℝ) d.T, ℝ)) (V : Ω → C(Icc (0 : ℝ) d.T, ℝ))
+    (hVa : StronglyAdapted ℱ (fun t ω => V ω t))
+    (hV₀ : ∀ ω t, 0 ≤ V ω t) {v₂ : ℝ}
+    (hV₂ : ∀ t, Integrable (fun ω => (V ω t)^2) μ)
+    (hMoment : ∀ t, (∫ ω, (V ω t)^2 ∂μ) ≤ v₂^2)
+    (J K : Ω → C(Icc (0 : ℝ) d.T, ℝ))
+    (hJM : Martingale (fun t ω => J ω t) ℱ μ) (hKM : Martingale (fun t ω => K ω t) ℱ μ)
+    (hJ : d.IsFiniteEnergyItoIntegral hT.le μ ℱ W
+      (d.progressiveRealExtension hT.le (fun t ω => u t*Real.sqrt (V ω t))) (fun t ω => J ω t))
+    (hK : d.IsFiniteEnergyItoIntegral hT.le μ ℱ W
+      (d.progressiveRealExtension hT.le (fun t ω => v t*Real.sqrt (V ω t))) (fun t ω => K ω t)) :
+    let E := ∫ s in Ioc (0 : ℝ) d.T,
+      (u (scalarTimeClamp d.T hT.le s)-v (scalarTimeClamp d.T hT.le s))^2
+    Integrable (fun ω => ‖J ω-K ω‖^4) μ ∧
+      (∫ ω, ‖J ω-K ω‖^4 ∂μ) ≤ 576*v₂^2*E^2 := by
+  intro E
+  let tT : Icc (0 : ℝ) d.T := ⟨d.T,hT.le,le_rfl⟩
+  let cl := scalarTimeClamp d.T hT.le
+  let U : Ω → C(Icc (0 : ℝ) d.T, ℝ) := fun ω => (u-v)*
+    ⟨fun t => Real.sqrt (V ω t),Real.continuous_sqrt.comp (V ω).continuous⟩
+  let M := fun ω => J ω-K ω
+  have hU (t : Icc (0 : ℝ) d.T) (ω : Ω) : U ω t = (u t-v t)*Real.sqrt (V ω t) := rfl
+  have hUa : StronglyAdapted ℱ (fun t ω => U ω t) := by
+    intro t
+    change StronglyMeasurable[ℱ t] (fun ω => (u t-v t)*Real.sqrt (V ω t))
+    exact stronglyMeasurable_const.mul (Real.continuous_sqrt.comp_stronglyMeasurable (hVa t))
+  have hMM : Martingale (fun t ω => M ω t) ℱ μ := hJM.sub hKM
+  have hMI : d.IsFiniteEnergyItoIntegral hT.le μ ℱ W (fun r ω => U ω (cl r)) (fun t ω => M ω t) := by
+    have hF : (fun r ω => d.progressiveRealExtension hT.le (fun t ω => u t*Real.sqrt (V ω t)) r ω -
+        d.progressiveRealExtension hT.le (fun t ω => v t*Real.sqrt (V ω t)) r ω) =
+        fun r ω => U ω (cl r) := by
+      funext r ω
+      change u (cl r)*Real.sqrt (V ω (cl r))-v (cl r)*Real.sqrt (V ω (cl r)) = _
+      rw [hU,sub_mul]
+    have h := hJ.sub hK hW₂
+    rw [hF] at h
+    exact h
+  obtain ⟨_,hQ,_⟩ := hMI.actual_square_compensator (hT := hT) hMM.stronglyAdapted hW hWsq hW₂
+  rw [hc] at hQ
+  have hU₂ (s : ℝ) (ω : Ω) : (U ω (cl s))^2 = ((u-v) (cl s))^2*V ω (cl s) := by
+    rw [hU,mul_pow,Real.sq_sqrt (hV₀ _ _)]
+    rfl
+  obtain ⟨hC,hB⟩ := varianceClock_quadraticClock_second_moment hT μ ℱ (u-v) V hVa hV₀ hV₂ hMoment tT
+  have hClock : MemLp (fun ω => ∫ r in Ioc (0 : ℝ) d.T,(U ω (cl r))^2) 2 μ := by
+    simpa only [hU₂,cl,tT] using hC
+  obtain ⟨hI,hF⟩ := d.continuous_martingale_fourth_maximal_le_clock_second hT μ ℱ hc M U hMM hUa
+    (hMI.ae_eq_zero_initial (hT := hT) hW hWsq hW₂) hMI.integrand_memLp hQ hClock
+  refine ⟨hI,hF.trans ?_⟩
+  have hE : (∫ ω,(∫ r in Ioc (0 : ℝ) d.T,(U ω (cl r))^2)^2 ∂μ) ≤ v₂^2*E^2 := by
+    simpa only [hU₂,E,tT,cl,ContinuousMap.sub_apply] using hB
+  exact (mul_le_mul_of_nonneg_left hE (by norm_num)).trans_eq (by ring)
+
+end DufetelleMath.MathematicalFinance
