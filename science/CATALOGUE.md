@@ -4968,6 +4968,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCenteredFluxBounds`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Physical CIR linearized spatial form on the closed energy graph
+
+`dfm.finance.cir-linearized-spatial-energy-form` · Level B · Certified
+
+**Hypotheses.** The CIR gamma shape exceeds one and the rate is positive. The bounded coefficients are classes in the physical L-infinity pivot, at either stationary weight.
+
+**Conclusion.** The full spatial form is a continuous bilinear map on the closed energy graph. It agrees with the actual normalized horizontal and vertical currents paired with the weighted test coordinates, and the scalar reaction paired with the state.
+
+**Formal proof.** Lift the original gamma moments along the two normalized factor profiles. Combine their rank-one terms with local affine Hardy multipliers and pair the resulting pivot states by the real L2 inner product.
+
+**Scope.** The stationary spatial identity is independent of the Gårding inequality and of the time-dependent inverse.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirLinearizedSpatialForm_integral`
+after `import DufetelleMath.MathematicalFinance.CIRLinearizedSpatialForm`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLinearizedSpatialForm.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Quantitative inverse of a compensated multi-strike put market
 
 `dfm.finance.point-start-put-ribbon-inverse` · Level B · Certified

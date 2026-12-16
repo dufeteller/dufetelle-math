@@ -8082,6 +8082,30 @@
         "dfm.finance.cir-closed-energy-hardy"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-linearized-spatial-energy-form",
+      "title": "Physical CIR linearized spatial form on the closed energy graph",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirLinearizedSpatialForm_integral",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRLinearizedSpatialForm",
+      "keywords": [
+        "CIR factor",
+        "linearized current",
+        "weighted energy form",
+        "rank-one correction"
+      ],
+      "status": "certified",
+      "hypotheses": "The CIR gamma shape exceeds one and the rate is positive. The bounded coefficients are classes in the physical L-infinity pivot, at either stationary weight.",
+      "conclusion": "The full spatial form is a continuous bilinear map on the closed energy graph. It agrees with the actual normalized horizontal and vertical currents paired with the weighted test coordinates, and the scalar reaction paired with the state.",
+      "proof": "Lift the original gamma moments along the two normalized factor profiles. Combine their rank-one terms with local affine Hardy multipliers and pair the resulting pivot states by the real L2 inner product.",
+      "limits": "The stationary spatial identity is independent of the Gårding inequality and of the time-dependent inverse.",
+      "related": [
+        "dfm.finance.cir-closed-factor-moment-weak-derivative",
+        "dfm.finance.cir-closed-energy-hardy"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
