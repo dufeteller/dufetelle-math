@@ -4662,6 +4662,23 @@ after `import DufetelleMath.MathematicalFinance.HestonFibreHierarchy`. [Lean sou
 Lean declaration `DufetelleMath.MathematicalFinance.MarketInformation.midpoint_minimax`
 after `import DufetelleMath.MathematicalFinance.MarketInformation`. [Lean source](../DufetelleMath/MathematicalFinance/MarketInformation.lean)
 
+### An explicit Feller budget for perturbed CIR factors
+
+`dfm.finance.perturbed-cir-feller-budget` · Level B · Certified
+
+**Hypotheses.** The mean reversion is positive and the reference CIR coefficients have a strict Feller margin.
+
+**Conclusion.** An explicit coefficient neighborhood preserves at least half of that margin and provides the drift minorant, diffusion-square majorant and two-sided variance bounds used by the inverse-power test.
+
+**Formal proof.** Bound the quadratic change of the multiplicative diffusion by a linear expression in the common radius and compare each bounded perturbation with both endpoints of its allowed interval.
+
+**Scope.** The physical branch requires a stopped martingale identity and separate upper exit and analytic estimates.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_perturbedCIR_feller_budget`
+after `import DufetelleMath.MathematicalFinance.PerturbedCIRBoundary`. [Lean source](../DufetelleMath/MathematicalFinance/PerturbedCIRBoundary.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic bounded Borel coupon prices on weighted traces
 
 `dfm.finance.weighted-borel-marked-price` · Level B · Certified
