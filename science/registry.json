@@ -7573,6 +7573,27 @@
         "dfm.finance.weighted-borel-marked-price"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.point-start-put-ribbon-inverse",
+      "title": "Quantitative inverse of a compensated multi-strike put market",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_C11_putRibbonMarketInverse_of_blocks",
+      "import_module": "DufetelleMath.MathematicalFinance.PutRibbonCalibration",
+      "keywords": [
+        "put ribbon",
+        "Schur complement",
+        "causal Volterra inverse",
+        "calibration radius"
+      ],
+      "status": "certified",
+      "hypotheses": "The at-the-money block, compensated premium Schur block and late causal block are invertible. The market derivative at the centre is the stated triangular composition of these blocks. Its inverse and its local Lipschitz modulus satisfy the finite radius budget.",
+      "conclusion": "Market increments in the explicit open ball have an exact local C¹,¹ inverse. The bound controls the response of the inverse and the Lipschitz constant of its derivative.",
+      "proof": "Combine the two mixed-market block inverses and transfer the derivative Lipschitz budget through the reference inverse. Apply the quantitative preconditioned inverse theorem.",
+      "limits": "A specific stochastic market map must supply the derivative and Lipschitz estimates for the initial and late put curves.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

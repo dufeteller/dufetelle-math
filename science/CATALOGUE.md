@@ -4713,6 +4713,23 @@ after `import DufetelleMath.MathematicalFinance.RationalPathTree`. [Lean source]
 
 [Compiled application](../Examples/ArchivedSPXPrimal/February0939.lean)
 
+### Quantitative inverse of a compensated multi-strike put market
+
+`dfm.finance.point-start-put-ribbon-inverse` · Level B · Certified
+
+**Hypotheses.** The at-the-money block, compensated premium Schur block and late causal block are invertible. The market derivative at the centre is the stated triangular composition of these blocks. Its inverse and its local Lipschitz modulus satisfy the finite radius budget.
+
+**Conclusion.** Market increments in the explicit open ball have an exact local C¹,¹ inverse. The bound controls the response of the inverse and the Lipschitz constant of its derivative.
+
+**Formal proof.** Combine the two mixed-market block inverses and transfer the derivative Lipschitz budget through the reference inverse. Apply the quantitative preconditioned inverse theorem.
+
+**Scope.** A specific stochastic market map must supply the derivative and Lipschitz estimates for the initial and late put curves.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_C11_putRibbonMarketInverse_of_blocks`
+after `import DufetelleMath.MathematicalFinance.PutRibbonCalibration`. [Lean source](../DufetelleMath/MathematicalFinance/PutRibbonCalibration.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Reuse of one-fixing price witnesses across quote sets
 
 `dfm.finance.one-fixing-witness-reuse` · Level B · Certified
