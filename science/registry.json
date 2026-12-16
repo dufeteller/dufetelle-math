@@ -7501,6 +7501,30 @@
         "dfm.calibration.periodic-energy-bochner-terminal-adjoint"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.analytic-fourier-marked-prices",
+      "title": "Analytic prices of smooth payoffs at finitely many dates",
+      "domain": "analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.analytic_extension_compact_payoff_of_marked_prices",
+      "import_module": "Foundations.Analysis.FourierMarkedPayoff",
+      "keywords": [
+        "marked prices",
+        "Fourier inversion",
+        "analytic superposition",
+        "Cauchy remainder"
+      ],
+      "status": "certified",
+      "hypotheses": "The payoff is smooth and compactly supported. The Fourier marks have measurable analytic price sections on a common complex disc with polynomial frequency bounds. On the real line they agree with the marks under the finite joint observation law.",
+      "conclusion": "The payoff price extends analytically along the line. Its first derivative is the Fourier integral of the section derivatives, and its half-disc remainder has the exact Cauchy factor with the integrated frequency envelope.",
+      "proof": "Apply Fourier inversion and Fubini to the joint observation law. Integrate Cauchy coefficients with the polynomial envelope controlled by the Schwartz transform.",
+      "limits": "Construction and estimates of the physical propagators for a specified model are required to supply the marked sections.",
+      "related": [
+        "dfm.analysis.complex-ball-cauchy-operator-bounds",
+        "dfm.finance.marked-path-price-analyticity"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

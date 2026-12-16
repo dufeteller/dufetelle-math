@@ -1915,6 +1915,21 @@ construire les propagateurs gelés du modèle périodique et à établir
 cet appariement pour la diffusion correspondante.
 [Propagation linéaire](../Foundations/Analysis/AnalyticMarkedPropagation.lean) · [Récurrence de Markov](../Foundations/Probability/MarkovMarkedPayoff.lean) · [Analyticité du prix de trajectoire](../DufetelleMath/MathematicalFinance/MarkedKernelPropagation.lean)
 
+Le corollaire 13.3 dispose en outre d’une borne de norme pour le produit
+fini d’opérateurs marqués et du reste de Cauchy de constante `2P/r²`
+sur la demi-boule complexe. Avec une enveloppe polynomiale en fréquence
+sur un disque commun et les hypothèses de mesurabilité indiquées, les
+prix marqués se superposent analytiquement. L’inversion de Fourier et
+Fubini identifient la superposition à l’intégrale du paiement lisse
+compact sous la loi jointe des fixings lorsque les prix réels des marques
+coïncident. Le budget de Cauchy intègre le produit des poids
+`(1+|ζᵢ|)^j` contre le module de la transformée. Dans le dual des
+sources, la différence de prix tangent est exactement l’adjoint évalué
+sur le résidu de la tangente proposée. Restent les estimations des
+opérateurs gelés sur la branche non compacte, leur appariement à la loi
+de la diffusion et la source directe dans les coordonnées conjuguées.
+[Majoration de Cauchy](../Foundations/Analysis/ComplexPriceCauchy.lean) · [Superposition des prix marqués](../Foundations/Analysis/FourierMarkedPayoff.lean) · [Certificat par résidu](../Foundations/Analysis/TerminalTraceTransposition.lean)
+
 ## Risque des paiements sur le prix au §7
 
 Pour deux lois dont la marginale du prix est la même, l’espérance

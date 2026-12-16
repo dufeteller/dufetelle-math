@@ -787,6 +787,23 @@ after `import Foundations.Analysis.BanachBinomial`. [Lean source](../Foundations
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analytic prices of smooth payoffs at finitely many dates
+
+`dfm.analysis.analytic-fourier-marked-prices` · Level B · Certified
+
+**Hypotheses.** The payoff is smooth and compactly supported. The Fourier marks have measurable analytic price sections on a common complex disc with polynomial frequency bounds. On the real line they agree with the marks under the finite joint observation law.
+
+**Conclusion.** The payoff price extends analytically along the line. Its first derivative is the Fourier integral of the section derivatives, and its half-disc remainder has the exact Cauchy factor with the integrated frequency envelope.
+
+**Formal proof.** Apply Fourier inversion and Fubini to the joint observation law. Integrate Cauchy coefficients with the polynomial envelope controlled by the Schwartz transform.
+
+**Scope.** Construction and estimates of the physical propagators for a specified model are required to supply the marked sections.
+
+Lean declaration `DufetelleMath.Analysis.analytic_extension_compact_payoff_of_marked_prices`
+after `import Foundations.Analysis.FourierMarkedPayoff`. [Lean source](../Foundations/Analysis/FourierMarkedPayoff.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Explicit dissipative bounds for an energy given by a time primitive
 
 `dfm.analysis.dissipative-energy-integral-budget` · Level B · Certified

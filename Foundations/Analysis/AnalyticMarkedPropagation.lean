@@ -1,5 +1,8 @@
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+import Mathlib.Algebra.Order.BigOperators.Group.List
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-! Analytic linear propagators and their composition at finitely many dates. -/
 
@@ -92,5 +95,28 @@ theorem analyticOnNhd_markedLinearPropagation
       exact (step.2.analyticAt _).comp (((ContinuousLinearMap.apply ℝ E).analyticAt_bilinear (state d, step.1 d)).comp₂
         (hs d hd) (h step (List.mem_cons_self ..) d hd))
     exact ih (fun step hm => h step (List.mem_cons_of_mem _ hm)) hp
+
+/-- At a fixed market, the norm of a marked propagation is controlled
+by the product of the norm bounds of all interval propagators and
+marking operators. -/
+theorem norm_markedLinearPropagation_le
+    {D E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (steps : List ((D → E →L[ℝ] E) × (E →L[ℝ] E))) (d : D) (x : E) :
+    ‖markedLinearPropagation steps d x‖ ≤
+      (steps.map (fun i => ‖i.2‖ * ‖i.1 d‖)).prod*‖x‖ := by
+  induction steps generalizing x with
+  | nil => simp [markedLinearPropagation]
+  | cons y ys ih =>
+    have h := ih (y.2 (y.1 d x))
+    have hNorm : ‖y.2 (y.1 d x)‖ ≤ ‖y.2‖*‖y.1 d‖*‖x‖ :=
+      ((y.2).le_opNorm _).trans <| by
+        rw [mul_assoc]
+        exact mul_le_mul_of_nonneg_left ((y.1 d).le_opNorm _) (norm_nonneg _)
+    have hProd : 0 ≤ (ys.map (fun i => ‖i.2‖*‖i.1 d‖)).prod :=
+      List.prod_nonneg fun i hi => by
+        obtain ⟨z,_,rfl⟩ := List.mem_map.mp hi
+        positivity
+    simpa only [markedLinearPropagation,List.foldl_cons,List.map_cons,List.prod_cons] using
+      (h.trans (mul_le_mul_of_nonneg_left hNorm hProd)).trans_eq (by ring)
 
 end DufetelleMath.Analysis

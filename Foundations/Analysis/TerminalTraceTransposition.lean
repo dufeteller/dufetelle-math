@@ -93,5 +93,27 @@ theorem norm_terminalTraceTransposition_sub_le (L K : X →L[ℝ] Y)
       rw [mul_assoc]
       exact mul_le_mul_of_nonneg_left (L.inverse.le_opNorm f) (by positivity)
 
+/-- A candidate state tangent certifies the price differential through
+the residual of the marked system. The price discrepancy is exactly
+the source adjoint applied to that residual. -/
+theorem terminalTraceTransposition_price_residual_bound
+    {X Y V : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (J : X →L[ℝ] Y) (hJ : J.IsInvertible) (tr : X →L[ℝ] V) (Φ : V →L[ℝ] ℝ)
+    (source : Y) (w : X) :
+    let adj := terminalTraceTransposition J tr Φ
+    adj source - Φ (tr w) = adj (source-J w) ∧
+      |adj source - Φ (tr w)| ≤ ‖Φ.comp tr‖*‖J.inverse‖*‖source-J w‖ := by
+  intro adj
+  have hPair := (terminalTraceTransposition_spec J hJ tr Φ).1 w
+  have hEq : adj source - Φ (tr w) = adj (source-J w) := by
+    rw [map_sub,hPair]
+  refine ⟨hEq,?_⟩
+  rw [hEq,← Real.norm_eq_abs]
+  change ‖(Φ.comp tr) (J.inverse (source-J w))‖ ≤ _
+  refine ((Φ.comp tr).le_opNorm _).trans ?_
+  rw [mul_assoc]
+  exact mul_le_mul_of_nonneg_left (J.inverse.le_opNorm _) (norm_nonneg _)
+
 end
 end DufetelleMath.Analysis
