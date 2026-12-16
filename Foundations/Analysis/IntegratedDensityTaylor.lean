@@ -183,4 +183,72 @@ theorem abs_borel_price_taylor_of_physical_density_scores
   rw [hSource]
   exact h
 
+/-- First and second relative scores of a measurable density family
+are jointly measurable when the density is C² on each control line. -/
+theorem measurable_smooth_density_relative_scores
+    {X : Type*} [MeasurableSpace X] (p : ℝ → X → ℝ) (hm : Measurable (Function.uncurry p))
+    (hC : ∀ x, ContDiff ℝ 2 (fun t => p t x)) :
+    let S := fun t x => deriv (fun s => p s x) t/p t x
+    let Q := fun t x => deriv (fun s => deriv (fun v => p v x) s) t/p t x
+    Measurable (Function.uncurry S) ∧ Measurable (Function.uncurry Q) := by
+  intro S Q
+  let d := fun t x => deriv (fun s => p s x) t
+  let e := fun t x => deriv (fun s => d s x) t
+  have hd (x : X) : ContDiff ℝ 1 (fun s => d s x) :=
+    (show ContDiff ℝ (1+1) (fun s => p s x) from hC x).deriv'
+  have hP' (x : X) (t : ℝ) : HasDerivAt (fun s => p s x) (d t x) t :=
+    ((hC x).differentiable (by norm_num) t).hasDerivAt
+  have hD' (x : X) (t : ℝ) : HasDerivAt (fun s => d s x) (e t x) t :=
+    ((hd x).differentiable (by norm_num) t).hasDerivAt
+  have hdm : Measurable (Function.uncurry d) :=
+    (DufetelleMath.MeasureTheory.measurable_parameter_derivative (fun x t => p t x) (fun x t => d t x)
+      (hm.comp measurable_swap) hP').comp measurable_swap
+  have hem : Measurable (Function.uncurry e) :=
+    (DufetelleMath.MeasureTheory.measurable_parameter_derivative (fun x t => d t x) (fun x t => e t x)
+      (hdm.comp measurable_swap) hD').comp measurable_swap
+  exact ⟨hdm.div hm,hem.div hm⟩
+
+/-- The Borel price Taylor estimate can use the relative score budgets
+on a common sampling space for all the physical laws. -/
+theorem abs_borel_price_taylor_of_pullback_density_scores
+    {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X]
+    (μ : Measure Ω) [IsProbabilityMeasure μ] (ν : Measure X) [SFinite ν]
+    (Y : ℝ → Ω → X) (hY : ∀ t, Measurable (Y t))
+    (p : ℝ → X → ℝ) (hm : Measurable (Function.uncurry p))
+    (hp : ∀ t x, 0 < p t x) (hC : ∀ x, ContDiff ℝ 2 (fun t => p t x))
+    (hLaw : ∀ t, μ.map (Y t) = ν.withDensity (fun x => ENNReal.ofReal (p t x)))
+    {payoff : X → ℝ} (hPay : Measurable payoff) {B M : ℝ} (hB₀ : 0 ≤ B) (hB : ∀ x, |payoff x| ≤ B) :
+    let S := fun t x => deriv (fun s => p s x) t/p t x
+    let Q := fun t x => deriv (fun s => deriv (fun v => p v x) s) t/p t x
+    Integrable (S 0 ∘ Y 0) μ →
+    (∀ᵐ t ∂volume.restrict (Ioc (0 : ℝ) 1),
+      Integrable (Q t ∘ Y t) μ ∧ (∫ w,|Q t (Y t w)| ∂μ) ≤ M) →
+    |(∫ w,payoff (Y 1 w) ∂μ)-(∫ w,payoff (Y 0 w) ∂μ)-
+      (∫ w,payoff (Y 0 w)*S 0 (Y 0 w) ∂μ)| ≤ B*M/2 := by
+  intro S Q hS hQ
+  let law := fun t => μ.map (Y t)
+  have (t : ℝ) : IsProbabilityMeasure (law t) :=
+    (Measure.isProbabilityMeasure_map_iff (hY t).aemeasurable).mpr inferInstance
+  have hMeas := measurable_smooth_density_relative_scores p hm hC
+  have hmS : Measurable (S 0) := hMeas.1.comp (measurable_const.prodMk measurable_id)
+  have hmQ (t : ℝ) : Measurable (Q t) := hMeas.2.comp (measurable_const.prodMk measurable_id)
+  have hSI : Integrable (S 0) (law 0) :=
+    (integrable_map_measure hmS.aestronglyMeasurable (hY 0).aemeasurable).mpr hS
+  have hQI : ∀ᵐ t ∂volume.restrict (Ioc (0 : ℝ) 1),
+      Integrable (Q t) (law t) ∧ (∫ x,|Q t x| ∂law t) ≤ M := by
+    filter_upwards [hQ] with t ht
+    refine ⟨(integrable_map_measure (hmQ t).aestronglyMeasurable (hY t).aemeasurable).mpr ht.1,?_⟩
+    have hmAbs : Measurable (fun x => |Q t x|) := by simpa only [Real.norm_eq_abs] using (hmQ t).norm
+    change (∫ x,|Q t x| ∂μ.map (Y t)) ≤ M
+    rw [integral_map (hY t).aemeasurable hmAbs.aestronglyMeasurable]
+    exact ht.2
+  have h := abs_borel_price_taylor_of_physical_density_scores ν law p hm hp hC hLaw hPay hB₀ hB hSI hQI
+  have hSPay : Measurable (fun x => payoff x*S 0 x) := hPay.mul hmS
+  change |(∫ x,payoff x ∂law 1)-(∫ x,payoff x ∂law 0)-(∫ x,payoff x*S 0 x ∂law 0)| ≤ B*M/2 at h
+  rw [show law 1 = μ.map (Y 1) from rfl,show law 0 = μ.map (Y 0) from rfl,
+    integral_map (hY 1).aemeasurable hPay.aestronglyMeasurable,
+    integral_map (hY 0).aemeasurable hPay.aestronglyMeasurable,
+    integral_map (hY 0).aemeasurable hSPay.aestronglyMeasurable] at h
+  exact h
+
 end DufetelleMath.Analysis

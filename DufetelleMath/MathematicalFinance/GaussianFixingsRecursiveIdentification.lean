@@ -57,4 +57,40 @@ theorem map_recursively_identified_gaussian_fixings
   exact (Measure.map_congr hEq).trans
     (map_gaussian_fixings_with_background μ n ξ G hξ hG hInd hLaw F J hF hJ hm p hp hpm)
 
+/-- Each coordinate of the recursively transported fixing vector is
+obtained by its own terminal map at the observed previous fixings. -/
+theorem gaussianTerminalFixings_apply_eq
+    (F : (k : ℕ) → (Fin k → ℝ) → ℝ ≃o ℝ) (n : ℕ) (g : Fin n → ℝ) (i : Fin n) :
+    let x := gaussianTerminalFixings F n g
+    x i = F i.val (fun j => x ⟨j.val,j.isLt.trans i.isLt⟩) (g i) := by
+  induction n with
+  | zero => exact i.elim0
+  | succ n ih =>
+    let gn := fun j : Fin n => g j.castSucc
+    let seen := gaussianTerminalFixings F n gn
+    let terminal := F n seen (g (Fin.last n))
+    have hCast (j : Fin n) : Fin.snoc (α := fun _ : Fin (n+1) => ℝ) seen terminal j.castSucc = seen j :=
+      Fin.snoc_castSucc (α := fun _ : Fin (n+1) => ℝ) terminal seen j
+    refine Fin.lastCases ?_ (fun k => ?_) i
+    · change Fin.snoc (α := fun _ : Fin (n+1) => ℝ) seen terminal (Fin.last n) = F n (fun j : Fin n => Fin.snoc (α := fun _ : Fin (n+1) => ℝ) seen terminal j.castSucc)
+        (g (Fin.last n))
+      rw [Fin.snoc_last]
+      simp only [hCast,terminal]
+    · change Fin.snoc (α := fun _ : Fin (n+1) => ℝ) seen terminal k.castSucc =
+        F k.val (fun j : Fin k.val => Fin.snoc (α := fun _ : Fin (n+1) => ℝ) seen terminal (⟨j.val,j.isLt.trans k.isLt⟩ : Fin n).castSucc)
+          (g k.castSucc)
+      simp only [hCast]
+      exact ih gn k
+
+/-- Under the transported fixing law the recovered Gaussian coordinate
+is exactly the original reserve on each cell. -/
+theorem gaussianTerminalFixings_recover_reserve
+    (F : (k : ℕ) → (Fin k → ℝ) → ℝ ≃o ℝ) (n : ℕ) (g : Fin n → ℝ) (i : Fin n) :
+    let x := gaussianTerminalFixings F n g
+    (F i.val (fun j => x ⟨j.val,j.isLt.trans i.isLt⟩)).symm (x i) = g i := by
+  intro x
+  have he := gaussianTerminalFixings_apply_eq F n g i
+  change x i = F i.val (fun j => x ⟨j.val,j.isLt.trans i.isLt⟩) (g i) at he
+  rw [he,OrderIso.symm_apply_apply]
+
 end DufetelleMath.MathematicalFinance

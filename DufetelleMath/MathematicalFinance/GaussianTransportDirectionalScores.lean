@@ -1,5 +1,5 @@
 import DufetelleMath.MathematicalFinance.GaussianTransportScoreMoments
-import Foundations.Probability.FiniteMomentEnvelope
+import Foundations.Probability.UniformFiniteMomentEnvelope
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 
 /-! Directional integrability bounds for nonlinear Gaussian scores. -/
@@ -65,6 +65,56 @@ theorem gaussian_first_score_L1_of_directional_gain
     (by simpa using hC₂) (by rw [ENNReal.ofReal_ofNat]; exact hd.abs)
   simpa only [Real.rpow_two,sq_abs,← Real.sqrt_eq_rpow] using hCS
 
+/-- The score polynomials preserve common random coefficients over a
+family of directions and base points. The Jacobian and its derivative
+budgets may vary with the base point within the common envelope. -/
+theorem gaussian_mixed_score_uniform_directional_envelope
+    {Ω E : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (g : Ω → ℝ) (d e i j₁ j₂ P P₁ P₂ Q Q₁ Q₂ Zkl Zgkl : E → Ω → ℝ)
+    (hg : HasLaw g (gaussianReal 0 1) μ)
+    (hi : UniformFiniteMomentEnvelope μ 1 i)
+    (hj₁ : UniformFiniteMomentEnvelope μ 1 j₁) (hj₂ : UniformFiniteMomentEnvelope μ 1 j₂)
+    (hP : UniformFiniteMomentEnvelope μ d P) (hP₁ : UniformFiniteMomentEnvelope μ d P₁)
+    (hP₂ : UniformFiniteMomentEnvelope μ d P₂)
+    (hQ : UniformFiniteMomentEnvelope μ e Q) (hQ₁ : UniformFiniteMomentEnvelope μ e Q₁)
+    (hQ₂ : UniformFiniteMomentEnvelope μ e Q₂)
+    (hZkl : UniformFiniteMomentEnvelope μ (d*e) Zkl) (hZgkl : UniformFiniteMomentEnvelope μ (d*e) Zgkl) :
+    let I := fun (v v' : E → Ω → ℝ) k ω => gaussianIntegrationByPartsWeight (g ω) (v k ω) (v' k ω)
+    let A₀ := P*Q
+    let A₁ := P₁*Q+P*Q₁
+    let A₂ := P₂*Q+2*P₁*Q₁+P*Q₂
+    let Y := A₀*i
+    let Y₁ := A₁*i-A₀*j₁*i^2
+    let Y₂ := A₂*i-2*A₁*j₁*i^2-A₀*j₂*i^2+2*A₀*j₁^2*i^3
+    let flux := Zkl+I Y Y₁
+    let flux₁ := Zgkl+Y+I Y₁ Y₂
+    UniformFiniteMomentEnvelope μ d (I (P*i) (P₁*i-P*j₁*i^2)) ∧
+      UniformFiniteMomentEnvelope μ e (I (Q*i) (Q₁*i-Q*j₁*i^2)) ∧
+      UniformFiniteMomentEnvelope μ (d*e) (I (flux*i) (flux₁*i-flux*j₁*i^2)) := by
+  intro I A₀ A₁ A₂ Y Y₁ Y₂ flux flux₁
+  have hgMom : HasAllFiniteMoments μ g := by
+    intro p hp
+    exact ((hg.map_eq.symm ▸ memLp_id_gaussianReal' p hp)).comp_of_map hg.aemeasurable
+  have hTwo : HasAllFiniteMoments μ (2 : Ω → ℝ) := HasAllFiniteMoments.const 2
+  have hI {h f f' : E → Ω → ℝ} (hf : UniformFiniteMomentEnvelope μ h f) (hf' : UniformFiniteMomentEnvelope μ h f') :
+      UniformFiniteMomentEnvelope μ h (I f f') := (hf.mul_common_left hgMom).sub hf'
+  have hA₀ : UniformFiniteMomentEnvelope μ (d*e) A₀ := hP.mul hQ
+  have hA₁ : UniformFiniteMomentEnvelope μ (d*e) A₁ := (hP₁.mul hQ).add (hP.mul hQ₁)
+  have hA₂ : UniformFiniteMomentEnvelope μ (d*e) A₂ :=
+    ((hP₂.mul hQ).add ((hP₁.mul_common_left hTwo).mul hQ₁)).add (hP.mul hQ₂)
+  have hY : UniformFiniteMomentEnvelope μ (d*e) Y := hA₀.mul_right hi
+  have hY₁ : UniformFiniteMomentEnvelope μ (d*e) Y₁ :=
+    (hA₁.mul_right hi).sub ((hA₀.mul_right hj₁).mul_right (hi.pow_coeff 2))
+  have hY₂ : UniformFiniteMomentEnvelope μ (d*e) Y₂ :=
+    (((hA₂.mul_right hi).sub (((hA₁.mul_common_left hTwo).mul_right hj₁).mul_right (hi.pow_coeff 2))).sub
+      ((hA₀.mul_right hj₂).mul_right (hi.pow_coeff 2))).add
+      (((hA₀.mul_common_left hTwo).mul_right (hj₁.pow_coeff 2)).mul_right (hi.pow_coeff 3))
+  have hF : UniformFiniteMomentEnvelope μ (d*e) flux := hZkl.add (hI hY hY₁)
+  have hF₁ : UniformFiniteMomentEnvelope μ (d*e) flux₁ := (hZgkl.add hY).add (hI hY₁ hY₂)
+  exact ⟨hI (hP.mul_right hi) ((hP₁.mul_right hi).sub ((hP.mul_right hj₁).mul_right (hi.pow_coeff 2))),
+    hI (hQ.mul_right hi) ((hQ₁.mul_right hi).sub ((hQ.mul_right hj₁).mul_right (hi.pow_coeff 2))),
+    hI (hF.mul_right hi) ((hF₁.mul_right hi).sub ((hF.mul_right hj₁).mul_right (hi.pow_coeff 2)))⟩
+
 /-- Mixed nonlinear scores inherit the product envelope of the two
 directions. Only the coefficients of this envelope use all-order moments. -/
 theorem gaussian_mixed_score_directional_envelope
@@ -88,28 +138,22 @@ theorem gaussian_mixed_score_directional_envelope
       FiniteMomentEnvelope μ e (I (Q*i) (Q₁*i-Q*j₁*i^2)) ∧
       FiniteMomentEnvelope μ (d*e) (I (flux*i) (flux₁*i-flux*j₁*i^2)) := by
   intro I A₀ A₁ A₂ Y Y₁ Y₂ flux flux₁
-  have hgMom : HasAllFiniteMoments μ g := by
-    intro p hp
-    exact ((hg.map_eq.symm ▸ memLp_id_gaussianReal' p hp)).comp_of_map hg.aemeasurable
-  have hTwo : HasAllFiniteMoments μ (2 : Ω → ℝ) := HasAllFiniteMoments.const 2
-  have hI {h f f' : Ω → ℝ} (hf : FiniteMomentEnvelope μ h f) (hf' : FiniteMomentEnvelope μ h f') :
-      FiniteMomentEnvelope μ h (I f f') := (hf.mul_left hgMom).sub hf'
-  have hA₀ : FiniteMomentEnvelope μ (d*e) A₀ := hP.mul hQ
-  have hA₁ : FiniteMomentEnvelope μ (d*e) A₁ := (hP₁.mul hQ).add (hP.mul hQ₁)
-  have hA₂ : FiniteMomentEnvelope μ (d*e) A₂ :=
-    ((hP₂.mul hQ).add ((hP₁.mul_left hTwo).mul hQ₁)).add (hP.mul hQ₂)
-  have hY : FiniteMomentEnvelope μ (d*e) Y := hA₀.mul_right hi
-  have hY₁ : FiniteMomentEnvelope μ (d*e) Y₁ :=
-    (hA₁.mul_right hi).sub ((hA₀.mul_right hj₁).mul_right (hi.pow 2))
-  have hY₂ : FiniteMomentEnvelope μ (d*e) Y₂ :=
-    (((hA₂.mul_right hi).sub (((hA₁.mul_left hTwo).mul_right hj₁).mul_right (hi.pow 2))).sub
-      ((hA₀.mul_right hj₂).mul_right (hi.pow 2))).add
-      (((hA₀.mul_left hTwo).mul_right (hj₁.pow 2)).mul_right (hi.pow 3))
-  have hF : FiniteMomentEnvelope μ (d*e) flux := hZkl.add (hI hY hY₁)
-  have hF₁ : FiniteMomentEnvelope μ (d*e) flux₁ := (hZgkl.add hY).add (hI hY₁ hY₂)
-  exact ⟨hI (hP.mul_right hi) ((hP₁.mul_right hi).sub ((hP.mul_right hj₁).mul_right (hi.pow 2))),
-    hI (hQ.mul_right hi) ((hQ₁.mul_right hi).sub ((hQ.mul_right hj₁).mul_right (hi.pow 2))),
-    hI (hF.mul_right hi) ((hF₁.mul_right hi).sub ((hF.mul_right hj₁).mul_right (hi.pow 2)))⟩
+  let c := fun (f : Ω → ℝ) (_ : Unit) => f
+  have hUnit {d f : Ω → ℝ} (h : FiniteMomentEnvelope μ d f) :
+      UniformFiniteMomentEnvelope μ (c d) (c f) := by
+    obtain ⟨hm,b,hb,h⟩ := h
+    exact ⟨b,hb,fun _ => ⟨hm,h⟩⟩
+  have hOne {f : Ω → ℝ} (h : HasAllFiniteMoments μ f) : UniformFiniteMomentEnvelope μ 1 (c f) :=
+    hUnit (FiniteMomentEnvelope.of_moments h)
+  have hAt {d f : Unit → Ω → ℝ} (h : UniformFiniteMomentEnvelope μ d f) :
+      FiniteMomentEnvelope μ (d ()) (f ()) := by
+    obtain ⟨b,hb,he⟩ := h
+    exact ⟨(he ()).1,b,hb,(he ()).2⟩
+  obtain ⟨h₁,h₂,h₃⟩ := gaussian_mixed_score_uniform_directional_envelope μ g (c d) (c e) (c i) (c j₁)
+    (c j₂) (c P) (c P₁) (c P₂) (c Q) (c Q₁) (c Q₂) (c Zkl) (c Zgkl) hg
+    (hOne hi) (hOne hj₁) (hOne hj₂) (hUnit hP) (hUnit hP₁) (hUnit hP₂) (hUnit hQ)
+    (hUnit hQ₁) (hUnit hQ₂) (hUnit hZkl) (hUnit hZgkl)
+  exact ⟨hAt h₁,hAt h₂,hAt h₃⟩
 
 /-- An L⁴ budget for each direction is enough to integrate the mixed
 score under the product envelope. -/
@@ -136,6 +180,23 @@ theorem abs_integral_mixed_score_le_of_fourth_envelopes
     simpa only [smul_eq_mul] using
       (eLpNorm_smul_le_mul_eLpNorm (r := 2) hd.aestronglyMeasurable he.aestronglyMeasurable)
   exact ⟨c,hc,hI,hB.trans (mul_le_mul_of_nonneg_left hLP lpNorm_nonneg)⟩
+
+/-- Common cell envelopes also control a grid, including all cross
+terms in its second derivative. -/
+theorem gaussian_grid_uniform_relative_score_envelopes
+    {Ω E ι : Type*} [MeasurableSpace Ω] [Fintype ι] {μ : Measure Ω}
+    (d : E → Ω → ℝ) (S Q : ι → E → Ω → ℝ)
+    (hS : ∀ i, UniformFiniteMomentEnvelope μ d (S i))
+    (hQ : ∀ i, UniformFiniteMomentEnvelope μ (d*d) (Q i)) :
+    let Ssum := ∑ i,S i
+    UniformFiniteMomentEnvelope μ d Ssum ∧
+      UniformFiniteMomentEnvelope μ (d*d) (Ssum*Ssum+∑ i,(Q i-S i*S i)) := by
+  intro Ssum
+  have hSD : UniformFiniteMomentEnvelope μ d Ssum :=
+    UniformFiniteMomentEnvelope.finset_sum Finset.univ d S (fun i _ => hS i)
+  have hCorr := UniformFiniteMomentEnvelope.finset_sum Finset.univ (d*d) (fun i => Q i-S i*S i)
+    (fun i _ => (hQ i).sub ((hS i).mul (hS i)))
+  exact ⟨hSD,(hSD.mul hSD).add hCorr⟩
 
 /-- A grid inherits the directional envelope of the first scores and
 the quadratic envelope of the second scores, including their cross terms. -/
@@ -180,5 +241,34 @@ theorem gaussian_first_score_uniform_L1_gain
   refine ⟨hI,hBnd.trans ?_⟩
   rw [← hE]
   exact (mul_le_mul_of_nonneg_left (hSize k) (Real.sqrt_nonneg _)).trans_eq (by ring)
+
+/-- Uniform cell envelopes combine into a first-score L¹ budget of
+calendar degree one and a second-score L¹ budget of degree two. -/
+theorem gaussian_grid_score_uniform_L1_bounds
+    {Ω E ι : Type*} [MeasurableSpace Ω] [Fintype ι] {μ : Measure Ω}
+    (d₂ d₄ : E → Ω → ℝ) (S Q : ι → E → Ω → ℝ)
+    (hS₂ : ∀ i, UniformFiniteMomentEnvelope μ d₂ (S i))
+    (hS₄ : ∀ i, UniformFiniteMomentEnvelope μ d₄ (S i))
+    (hQ : ∀ i, UniformFiniteMomentEnvelope μ (d₄*d₄) (Q i))
+    (hd₂ : ∀ k, MemLp (d₂ k) 2 μ) (hd₄ : ∀ k, MemLp (d₄ k) 4 μ)
+    (κ : E → ℝ) {C₂ C₄ : ℝ} (hC₂ : 0 ≤ C₂)
+    (h₂ : ∀ k, lpNorm (d₂ k) 2 μ ≤ C₂*κ k) (h₄ : ∀ k, lpNorm (d₄ k) 4 μ ≤ C₄*κ k) :
+    let Ssum := ∑ i,S i
+    let Qsum := Ssum*Ssum+∑ i,(Q i-S i*S i)
+    ∃ P₁ ≥ 0, ∃ P₂ ≥ 0, ∀ k,
+      (Integrable (Ssum k) μ ∧ (∫ ω,|Ssum k ω| ∂μ) ≤ P₁*κ k) ∧
+      (Integrable (Qsum k) μ ∧ (∫ ω,|Qsum k ω| ∂μ) ≤ P₂*(κ k)^2) := by
+  intro Ssum Qsum
+  have hS : UniformFiniteMomentEnvelope μ d₂ Ssum :=
+    UniformFiniteMomentEnvelope.finset_sum Finset.univ d₂ S (fun i _ => hS₂ i)
+  have hSum := (gaussian_grid_uniform_relative_score_envelopes d₄ S Q hS₄ hQ).2
+  obtain ⟨a,_,ha⟩ := hS.integral_abs_le hd₂
+  obtain ⟨b,_,hb⟩ := hSum.integral_abs_le_mul_fourth hd₄ hd₄
+  refine ⟨lpNorm a 2 μ*C₂,mul_nonneg lpNorm_nonneg hC₂,lpNorm b 2 μ*C₄^2,mul_nonneg lpNorm_nonneg (sq_nonneg _),fun k =>
+    ⟨⟨(ha k).1,(ha k).2.trans ?_⟩,⟨(hb k).1,(hb k).2.trans ?_⟩⟩⟩
+  · exact (mul_le_mul_of_nonneg_left (h₂ k) lpNorm_nonneg).trans_eq (by ring)
+  · have h₄' := pow_le_pow_left₀ lpNorm_nonneg (h₄ k) 2
+    rw [sq, mul_pow] at h₄'
+    exact (mul_le_mul_of_nonneg_left h₄' lpNorm_nonneg).trans_eq (by ring)
 
 end DufetelleMath.MathematicalFinance

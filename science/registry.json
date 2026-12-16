@@ -3,6 +3,30 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.uniform-gaussian-fixing-borel-price",
+      "title": "Uniform Borel price remainder for smooth Gaussian fixing families",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.abs_smooth_gaussian_fixing_price_taylor_of_uniform_pulled_scores",
+      "import_module": "DufetelleMath.MathematicalFinance.SmoothGaussianFixingUniformPrice",
+      "keywords": [
+        "Borel payoff",
+        "relative density score",
+        "Gaussian fixing grid",
+        "uniform Taylor bound"
+      ],
+      "hypotheses": "The conditional Gaussian terminal maps are jointly measurable and C³ on each control line, with positive Jacobians. Pulled cell scores have the stated common moment envelopes and directional sizes.",
+      "conclusion": "The integrated first score is bounded linearly in the direction size, and the bounded Borel price has a quadratic Taylor remainder with one constant for the family.",
+      "proof": "Product density derivatives identify the pulled grid scores including cross terms. Hölder estimates their integrals from the common envelopes and gives the price remainder on the sampling space.",
+      "limits": "The certificate begins with the pulled score envelopes. Their uniform verification for the physical variance-clock model and the calibrated Borel adjoint are separate steps.",
+      "related": [
+        "dfm.finance.variance-clock-height-jet-budgets",
+        "dfm.finance.smooth-gaussian-second-density-score"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.variance-clock-height-jet-budgets",
       "title": "Occupation bounds for higher variance-clock height and reserve variations",
       "domain": "mathematical-finance",

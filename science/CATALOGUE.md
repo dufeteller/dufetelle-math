@@ -4086,6 +4086,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicShortTimeSourceLocality`
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform Borel price remainder for smooth Gaussian fixing families
+
+`dfm.finance.uniform-gaussian-fixing-borel-price` · Level A · Certified
+
+**Hypotheses.** The conditional Gaussian terminal maps are jointly measurable and C³ on each control line, with positive Jacobians. Pulled cell scores have the stated common moment envelopes and directional sizes.
+
+**Conclusion.** The integrated first score is bounded linearly in the direction size, and the bounded Borel price has a quadratic Taylor remainder with one constant for the family.
+
+**Formal proof.** Product density derivatives identify the pulled grid scores including cross terms. Hölder estimates their integrals from the common envelopes and gives the price remainder on the sampling space.
+
+**Scope.** The certificate begins with the pulled score envelopes. Their uniform verification for the physical variance-clock model and the calibrated Borel adjoint are separate steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.abs_smooth_gaussian_fixing_price_taylor_of_uniform_pulled_scores`
+after `import DufetelleMath.MathematicalFinance.SmoothGaussianFixingUniformPrice`. [Lean source](../DufetelleMath/MathematicalFinance/SmoothGaussianFixingUniformPrice.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform Fréchet derivative of the variance-clock occupation curve
 
 `dfm.finance.variance-clock-occupation-frechet-derivative` · Level A · Certified

@@ -13,11 +13,9 @@ set_option maxHeartbeats 800000
 
 namespace DufetelleMath.MathematicalFinance
 
-/-- The bounded Borel price of a smooth Gaussian fixing family has the
-Taylor estimate controlled by the relative density scores in the physical
-law. The hypotheses on the transition maps imply the joint measurability
-and time regularity of the grid density. -/
-theorem abs_smooth_gaussian_fixing_price_taylor
+/-- Smooth monotone Gaussian cell transitions induce the product density
+of their fixing vector jointly with the frozen background. -/
+theorem smooth_gaussian_fixing_grid_density
     {Ω E : Type*} [MeasurableSpace Ω] [MeasurableSpace E]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (n : ℕ)
     (ξ : Ω → E) (Z : Ω → Fin n → ℝ)
@@ -32,20 +30,17 @@ theorem abs_smooth_gaussian_fixing_price_taylor
     (hC : ∀ e k x, ContDiff ℝ 3 (fun z : ℝ × ℝ => F z.1 e k x z.2))
     (density : ℝ → E → (k : ℕ) → (Fin k → ℝ) × ℝ → ℝ)
     (hDensity : ∀ t e k x y, density t e k (x,y) =
-      gaussianTransportDensity ((F t e k x).symm y) (J t e k x ((F t e k x).symm y)))
-    {payoff : E × (Fin n → ℝ) → ℝ} (hPay : Measurable payoff) {B M : ℝ}
-    (hB₀ : 0 ≤ B) (hB : ∀ x, |payoff x| ≤ B) :
+      gaussianTransportDensity ((F t e k x).symm y) (J t e k x ((F t e k x).symm y))) :
     let p : ℝ → E × (Fin n → ℝ) → ℝ := fun t x =>
       ∏ i : Fin n,density t x.1 i.val (fun j => x.2 ⟨j.val,j.isLt.trans i.isLt⟩,x.2 i)
-    let law : ℝ → Measure (E × (Fin n → ℝ)) := fun t => μ.map (fun z => (ξ z,gaussianTerminalFixings (F t (ξ z)) n (Z z)))
-    let S : ℝ → E × (Fin n → ℝ) → ℝ := fun t x => deriv (fun s => p s x) t/p t x
-    let Q : ℝ → E × (Fin n → ℝ) → ℝ := fun t x => deriv (fun s => deriv (fun v => p v x) s) t/p t x
-    Integrable (S 0) (law 0) →
-    (∀ᵐ t ∂volume.restrict (Ioc (0 : ℝ) 1),
-      Integrable (Q t) (law t) ∧ (∫ x,|Q t x| ∂law t) ≤ M) →
-    |(∫ x,payoff x ∂law 1)-(∫ x,payoff x ∂law 0)-(∫ x,payoff x*S 0 x ∂law 0)| ≤ B*M/2 := by
-  intro p law S Q hS hQ
-  let ν := (μ.map ξ).prod (volume : Measure (Fin n → ℝ))
+    let Y := fun t z => (ξ z,gaussianTerminalFixings (F t (ξ z)) n (Z z))
+    let ν := (μ.map ξ).prod (volume : Measure (Fin n → ℝ))
+    Measurable (Function.uncurry p) ∧ (∀ t x, 0 < p t x) ∧
+    (∀ x, ContDiff ℝ 2 (fun t => p t x)) ∧
+    (∀ t, Measurable (Y t)) ∧
+    (∀ t, μ.map (Y t) = ν.withDensity (fun x => ENNReal.ofReal (p t x))) := by
+  intro p Y ν
+  let law := fun t => μ.map (Y t)
   have hmCell (k : ℕ) : Measurable (fun z : (ℝ × E × (Fin k → ℝ)) × ℝ =>
       density z.1.1 z.1.2.1 k (z.1.2.2,z.2)) := by
     have he : (fun z : (ℝ × E × (Fin k → ℝ)) × ℝ =>
@@ -110,13 +105,53 @@ theorem abs_smooth_gaussian_fixing_price_taylor
     rw [gaussianTerminalFixingsDensity_eq_prod]
     exact (ENNReal.ofReal_prod_of_nonneg (fun i : Fin n => fun _ =>
       (hpCell t x.1 i.val (fun j => x.2 ⟨j.val,j.isLt.trans i.isLt⟩) (x.2 i)).le)).symm
-  let hProbability (t : ℝ) : IsProbabilityMeasure (law t) := by
-    have hMap (k : ℕ) : Measurable (fun z : E × ((Fin k → ℝ) × ℝ) => F t z.1 k z.2.1 z.2.2) :=
-      (hm k).comp ((measurable_const.prodMk
-        (measurable_fst.prodMk (measurable_fst.comp measurable_snd))).prodMk
-        (measurable_snd.comp measurable_snd))
-    have hMeas := hξ.prodMk ((measurable_gaussianTerminalFixings_background n (F t) hMap).comp (hξ.prodMk hZ))
-    exact (Measure.isProbabilityMeasure_map_iff hMeas.aemeasurable).mpr inferInstance
-  exact DufetelleMath.Analysis.abs_borel_price_taylor_of_physical_density_scores ν law p hpM hpPos hpC hProb hPay hB₀ hB hS hQ
+  refine ⟨hpM,hpPos,hpC,?_,hProb⟩
+  intro t
+  have hMap (k : ℕ) : Measurable (fun z : E × ((Fin k → ℝ) × ℝ) => F t z.1 k z.2.1 z.2.2) :=
+    (hm k).comp ((measurable_const.prodMk
+      (measurable_fst.prodMk (measurable_fst.comp measurable_snd))).prodMk
+      (measurable_snd.comp measurable_snd))
+  exact hξ.prodMk ((measurable_gaussianTerminalFixings_background n (F t) hMap).comp (hξ.prodMk hZ))
+
+/-- The bounded Borel price of a smooth Gaussian fixing family has the
+Taylor estimate controlled by the relative density scores in the physical
+law. The hypotheses on the transition maps imply the joint measurability
+and time regularity of the grid density. -/
+theorem abs_smooth_gaussian_fixing_price_taylor
+    {Ω E : Type*} [MeasurableSpace Ω] [MeasurableSpace E]
+    (μ : Measure Ω) [IsProbabilityMeasure μ] (n : ℕ)
+    (ξ : Ω → E) (Z : Ω → Fin n → ℝ)
+    (hξ : Measurable ξ) (hZ : Measurable Z) (hInd : IndepFun ξ Z μ)
+    (hLaw : μ.map Z = Measure.pi (fun _ => gaussianReal 0 1))
+    (F : ℝ → E → (k : ℕ) → (Fin k → ℝ) → ℝ ≃o ℝ)
+    (J : ℝ → E → (k : ℕ) → (Fin k → ℝ) → ℝ → ℝ)
+    (hF : ∀ t e k x z, HasDerivAt (F t e k x) (J t e k x z) z)
+    (hJ : ∀ t e k x z, 0 < J t e k x z)
+    (hm : ∀ k, Measurable (fun z : (ℝ × E × (Fin k → ℝ)) × ℝ =>
+      F z.1.1 z.1.2.1 k z.1.2.2 z.2))
+    (hC : ∀ e k x, ContDiff ℝ 3 (fun z : ℝ × ℝ => F z.1 e k x z.2))
+    (density : ℝ → E → (k : ℕ) → (Fin k → ℝ) × ℝ → ℝ)
+    (hDensity : ∀ t e k x y, density t e k (x,y) =
+      gaussianTransportDensity ((F t e k x).symm y) (J t e k x ((F t e k x).symm y)))
+    {payoff : E × (Fin n → ℝ) → ℝ} (hPay : Measurable payoff) {B M : ℝ}
+    (hB₀ : 0 ≤ B) (hB : ∀ x, |payoff x| ≤ B) :
+    let p : ℝ → E × (Fin n → ℝ) → ℝ := fun t x =>
+      ∏ i : Fin n,density t x.1 i.val (fun j => x.2 ⟨j.val,j.isLt.trans i.isLt⟩,x.2 i)
+    let law : ℝ → Measure (E × (Fin n → ℝ)) := fun t => μ.map (fun z => (ξ z,gaussianTerminalFixings (F t (ξ z)) n (Z z)))
+    let S : ℝ → E × (Fin n → ℝ) → ℝ := fun t x => deriv (fun s => p s x) t/p t x
+    let Q : ℝ → E × (Fin n → ℝ) → ℝ := fun t x => deriv (fun s => deriv (fun v => p v x) s) t/p t x
+    Integrable (S 0) (law 0) →
+    (∀ᵐ t ∂volume.restrict (Ioc (0 : ℝ) 1),
+      Integrable (Q t) (law t) ∧ (∫ x,|Q t x| ∂law t) ≤ M) →
+    |(∫ x,payoff x ∂law 1)-(∫ x,payoff x ∂law 0)-(∫ x,payoff x*S 0 x ∂law 0)| ≤ B*M/2 := by
+  intro p law S Q hS hQ
+  let ν := (μ.map ξ).prod (volume : Measure (Fin n → ℝ))
+  let Y := fun t z => (ξ z,gaussianTerminalFixings (F t (ξ z)) n (Z z))
+  obtain ⟨hpm,hpPos,hpC,hY,hProb⟩ := smooth_gaussian_fixing_grid_density μ n ξ Z hξ hZ hInd hLaw
+    F J hF hJ hm hC density hDensity
+  have (t : ℝ) : IsProbabilityMeasure (law t) :=
+    (Measure.isProbabilityMeasure_map_iff ((hY t).aemeasurable)).mpr inferInstance
+  exact DufetelleMath.Analysis.abs_borel_price_taylor_of_physical_density_scores ν law p hpm hpPos hpC
+    hProb hPay hB₀ hB hS hQ
 
 end DufetelleMath.MathematicalFinance
