@@ -3616,6 +3616,23 @@ after `import DufetelleMath.MathematicalFinance.BlackScholesVega`. [Lean source]
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Positive covariance of two increasing payoff factors under Gaussian regression
+
+`dfm.finance.two-fixing-gaussian-structural-covariance` · Level A · Certified
+
+**Hypotheses.** The bridge is Gaussian with positive variance, the residual has a fixed independent probability law, the regression slope is positive, and each payoff factor is bounded and strictly increasing.
+
+**Conclusion.** The two payoff factors have strictly positive covariance under the bridge and residual product representation.
+
+**Formal proof.** Average the second payoff factor over the residual, preserving strict monotonicity, and use the covariance identity for two independent copies of the bridge.
+
+**Scope.** The identification of the conditional law for the diffusion and the marked pricing variation require further arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.twoFixing_gaussianAffinePair_covariance_pos`
+after `import DufetelleMath.MathematicalFinance.TwoFixingGaussianStructuralSensitivity`. [Lean source](../DufetelleMath/MathematicalFinance/TwoFixingGaussianStructuralSensitivity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Positive rank determinant for a conditional variance market
 
 `dfm.finance.conditional-variance-quote-rank` · Level A · Certified

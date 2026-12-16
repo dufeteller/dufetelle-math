@@ -3,6 +3,27 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.two-fixing-gaussian-structural-covariance",
+      "title": "Positive covariance of two increasing payoff factors under Gaussian regression",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.twoFixing_gaussianAffinePair_covariance_pos",
+      "import_module": "DufetelleMath.MathematicalFinance.TwoFixingGaussianStructuralSensitivity",
+      "keywords": [
+        "conditional covariance",
+        "Gaussian regression",
+        "two fixings",
+        "structural sensitivity"
+      ],
+      "hypotheses": "The bridge is Gaussian with positive variance, the residual has a fixed independent probability law, the regression slope is positive, and each payoff factor is bounded and strictly increasing.",
+      "conclusion": "The two payoff factors have strictly positive covariance under the bridge and residual product representation.",
+      "proof": "Average the second payoff factor over the residual, preserving strict monotonicity, and use the covariance identity for two independent copies of the bridge.",
+      "limits": "The identification of the conditional law for the diffusion and the marked pricing variation require further arguments.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.finite-contrast-product-fibre-coercivity",
       "title": "Uniform test-weight coercivity for finite-contrast product fibres",
       "domain": "mathematical-finance",
