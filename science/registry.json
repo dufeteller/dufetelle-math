@@ -8010,6 +8010,30 @@
         "dfm.finance.cir-marginal-lift-flux-budget"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-physical-centered-galerkin-spans",
+      "title": "Compact Galerkin spans of the physical zero-marginal CIR graph",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirCenteredEnergyGraph_galerkin_spans",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRCenteredEnergyGraph",
+      "keywords": [
+        "CIR factor",
+        "zero marginal",
+        "weighted Sobolev energy",
+        "Galerkin approximation"
+      ],
+      "status": "certified",
+      "hypotheses": "The CIR gamma shape exceeds one and the rate is positive. Either stationary energy weight is allowed at any real price-band center.",
+      "conclusion": "There exist increasing finite-dimensional spans of compact smooth jets centered under the original gamma law. Their union is dense in the closed physical zero-marginal graph.",
+      "proof": "Average the state in the original gamma law and extend the lift using the explicit gamma inverse moment. Identify the kernel via tensor multiplication and injectivity of the state coordinate. Project a countable dense core onto this kernel.",
+      "limits": "This result identifies the spatial approximation spaces. The uniform time-dependent Gårding estimate still needs the full flux budgets.",
+      "related": [
+        "dfm.analysis.centered-galerkin-test-core",
+        "dfm.finance.cir-closed-weighted-energy-graph"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

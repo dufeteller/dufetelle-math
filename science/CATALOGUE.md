@@ -4849,6 +4849,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingGammaEnergy`. [Lean sou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Compact Galerkin spans of the physical zero-marginal CIR graph
+
+`dfm.finance.cir-physical-centered-galerkin-spans` · Level B · Certified
+
+**Hypotheses.** The CIR gamma shape exceeds one and the rate is positive. Either stationary energy weight is allowed at any real price-band center.
+
+**Conclusion.** There exist increasing finite-dimensional spans of compact smooth jets centered under the original gamma law. Their union is dense in the closed physical zero-marginal graph.
+
+**Formal proof.** Average the state in the original gamma law and extend the lift using the explicit gamma inverse moment. Identify the kernel via tensor multiplication and injectivity of the state coordinate. Project a countable dense core onto this kernel.
+
+**Scope.** This result identifies the spatial approximation spaces. The uniform time-dependent Gårding estimate still needs the full flux budgets.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCenteredEnergyGraph_galerkin_spans`
+after `import DufetelleMath.MathematicalFinance.CIRCenteredEnergyGraph`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCenteredEnergyGraph.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Contractive correction of continuous basket fluxes
 
 `dfm.finance.continuous-basket-flux-correction` · Level B · Certified
