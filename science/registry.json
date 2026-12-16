@@ -3,6 +3,29 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.gaussian-fixing-grid-borel-price-taylor",
+      "title": "Taylor remainder for bounded Borel prices on a nonlinear Gaussian fixing grid",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.abs_gaussian_grid_borel_price_taylor_remainder_le",
+      "import_module": "DufetelleMath.MathematicalFinance.GaussianGridBorelPrice",
+      "keywords": [
+        "bounded Borel payoff",
+        "finite fixing grid",
+        "product density scores"
+      ],
+      "hypotheses": "The fixing law comes from monotone Gaussian cell transports with measurable background and independent reserves. The cell score identities, absolute continuity and integrated second variation budget hold along the normalized parameter segment.",
+      "conclusion": "The price difference minus the integral against the first total score is bounded by half the second density variation budget times the payoff bound.",
+      "proof": "Differentiate the product of transition densities at a fixed history. Use the conditional product law with the background and integrate its quadratic Taylor remainder against the payoff.",
+      "limits": "The stated score identities and moment budgets are inputs for the family of terminal transports.",
+      "related": [
+        "dfm.finance.gaussian-terminal-fixing-grid-density",
+        "dfm.finance.gaussian-transport-borel-price-taylor"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.gaussian-terminal-fixing-grid-density",
       "title": "Product density of nonlinear Gaussian fixing transitions with a measurable background",
       "domain": "mathematical-finance",

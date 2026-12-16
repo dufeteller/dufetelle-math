@@ -3663,6 +3663,23 @@ after `import LSV.StrongExistence.CalibratedLogRealization`. [Lean source](../LS
 
 [Related Lean applications](../AI/Domains/MathematicalFinance.md)
 
+### Taylor remainder for bounded Borel prices on a nonlinear Gaussian fixing grid
+
+`dfm.finance.gaussian-fixing-grid-borel-price-taylor` · Level A · Certified
+
+**Hypotheses.** The fixing law comes from monotone Gaussian cell transports with measurable background and independent reserves. The cell score identities, absolute continuity and integrated second variation budget hold along the normalized parameter segment.
+
+**Conclusion.** The price difference minus the integral against the first total score is bounded by half the second density variation budget times the payoff bound.
+
+**Formal proof.** Differentiate the product of transition densities at a fixed history. Use the conditional product law with the background and integrate its quadratic Taylor remainder against the payoff.
+
+**Scope.** The stated score identities and moment budgets are inputs for the family of terminal transports.
+
+Lean declaration `DufetelleMath.MathematicalFinance.abs_gaussian_grid_borel_price_taylor_remainder_le`
+after `import DufetelleMath.MathematicalFinance.GaussianGridBorelPrice`. [Lean source](../DufetelleMath/MathematicalFinance/GaussianGridBorelPrice.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Taylor remainder for bounded Borel prices under a Gaussian terminal transport
 
 `dfm.finance.gaussian-transport-borel-price-taylor` · Level A · Certified
