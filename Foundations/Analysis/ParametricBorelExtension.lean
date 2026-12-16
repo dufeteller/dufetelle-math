@@ -1,13 +1,15 @@
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Analysis.Calculus.SmoothSeries
+import Mathlib.Analysis.Calculus.Taylor
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Tactic
 
 /-! A smooth Borel extension in time with a compactly supported spatial parameter. -/
 
-open Filter Function Set
+open Filter Function Metric Set
 open scoped ContDiff Topology
 
 set_option autoImplicit false
@@ -15,19 +17,21 @@ set_option maxHeartbeats 2400000
 
 namespace DufetelleMath.Analysis
 
-private theorem timeSlice_iteratedDeriv (f : ℝ × ℝ → ℝ) (hf : ContDiff ℝ ∞ f)
-    (k : ℕ) (x : ℝ) :
-    iteratedDeriv k (fun h => f (h,x)) 0 =
-      iteratedFDeriv ℝ k f (0,x) (fun _ => (1,0)) := by
+private theorem timeSlice_iteratedDeriv_apply (f : ℝ × ℝ → ℝ) (hf : ContDiff ℝ ∞ f)
+    (k : ℕ) (t x : ℝ) :
+    iteratedDeriv k (fun h => f (h,x)) t =
+      iteratedFDeriv ℝ k f (t,x) (fun _ => (1,0)) := by
   let L := ContinuousLinearMap.inl ℝ ℝ ℝ
   let g := fun p : ℝ × ℝ => f (p+(0,x))
   have hg : ContDiff ℝ ∞ g := hf.comp (contDiff_id.add contDiff_const)
   have h := congrArg (fun d : ContinuousMultilinearMap ℝ (fun _ : Fin k => ℝ) ℝ =>
-      d (fun _ => 1)) (L.iteratedFDeriv_comp_right hg 0 (show (k : ℕ∞ω) ≤ ∞ by simp))
+      d (fun _ => 1)) (L.iteratedFDeriv_comp_right hg t (show (k : ℕ∞ω) ≤ ∞ by simp))
   rw [iteratedFDeriv_apply_eq_iteratedDeriv_mul_prod] at h
   simpa only [Finset.prod_const_one,one_smul,ContinuousMultilinearMap.compContinuousLinearMap_apply,
-    L,ContinuousLinearMap.inl_apply,g,iteratedFDeriv_comp_add_right,Prod.mk_add_mk,zero_add,
+    L,ContinuousLinearMap.inl_apply,g,iteratedFDeriv_comp_add_right,Prod.mk_add_mk,add_zero,zero_add,
     ← show (fun h : ℝ => f (h,x)) = g ∘ L from by ext h; simp [g,L]] using h
+
+
 
 /-- Uniformly summable bounds on all derivatives preserve each prescribed
 time jet when the individual terms are diagonal in the jet order. -/
@@ -51,14 +55,14 @@ theorem smooth_timeJets_of_summable_series
     have hN : Summable (fun j => ‖iteratedFDeriv ℝ k (f j) p‖) :=
       Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun j => hB k j p) (hb k)
     exact (norm_tsum_le_tsum_norm hN).trans (hN.tsum_le_tsum (fun j => hB k j p) (hb k))
-  rw [timeSlice_iteratedDeriv g hg,hSum]
+  rw [timeSlice_iteratedDeriv_apply g hg,hSum]
   have hSm : Summable (fun j => iteratedFDeriv ℝ k (f j) (0,x)) :=
     Summable.of_norm_bounded (hb k) (fun j => hB k j (0,x))
   let E := ContinuousMultilinearMap.apply ℝ (fun _ : Fin k => ℝ × ℝ) ℝ
     (fun _ => (1,0))
   change E (∑' j, iteratedFDeriv ℝ k (f j) (0,x)) = _
   rw [E.map_tsum hSm]
-  simp only [E,ContinuousMultilinearMap.apply_apply,← timeSlice_iteratedDeriv _ (hf _),hJet]
+  simp only [E,ContinuousMultilinearMap.apply_apply,← timeSlice_iteratedDeriv_apply _ (hf _),hJet]
   rw [tsum_eq_single k (fun j hj => ite_eq_right (Ne.symm hj)),ite_eq_left rfl]
 
 private noncomputable def timeInverseScale (a : ℝ) : ℝ × ℝ →L[ℝ] ℝ × ℝ :=
@@ -250,5 +254,205 @@ theorem exists_smooth_positive_leverage_of_logTimeJets
   · intro x hx
     have hz : g (0,x) = 0 := by simpa only [iteratedDeriv_zero,hx] using hJet 0 x
     simp [L,hz]
+
+/-- A compact set inside an open spatial band has a smooth cutoff equal
+to one on a neighborhood, with compact support inside the open band. -/
+theorem exists_compact_cutoff_one_near_compact
+    {D U : Set ℝ} (hD : IsCompact D) (hU : IsOpen U) (hDU : D ⊆ U) :
+    ∃ (χ : ℝ → ℝ) (K : Set ℝ), IsCompact K ∧ K ⊆ U ∧ ContDiff ℝ ∞ χ ∧
+      (∀ x ∉ K, χ x = 0) ∧ ∀ x ∈ D, χ =ᶠ[𝓝 x] 1 := by
+  classical
+  choose r hr hBall using fun x : D => Metric.isOpen_iff.mp hU x.1 (hDU x.2)
+  let bump := fun x : D => (⟨r x/4,r x/2,div_pos (hr x) (by norm_num),by linarith [hr x]⟩ : ContDiffBump x.1)
+  let V := fun x : D => ball x.1 (r x/4)
+  have hCover : D ⊆ ⋃ x : D, V x := fun x hx =>
+    mem_iUnion.2 ⟨⟨x,hx⟩,mem_ball_self (by
+      have h := hr ⟨x,hx⟩
+      positivity)⟩
+  obtain ⟨s,hs⟩ := hD.elim_finite_subcover V (fun _ => isOpen_ball) hCover
+  let K := ⋃ x ∈ s, closedBall x.1 (r x/2)
+  let χ := fun y => 1 - ∏ x ∈ s, (1-bump x y)
+  have hK : IsCompact K := s.isCompact_biUnion (fun _ _ => isCompact_closedBall _ _)
+  have hKU : K ⊆ U := fun y hy => by
+    obtain ⟨x,_,hxy⟩ := mem_iUnion₂.1 hy
+    apply hBall x
+    exact (mem_closedBall.1 hxy).trans_lt (half_lt_self (hr x))
+  have hχ : ContDiff ℝ ∞ χ :=
+    contDiff_const.sub (contDiff_prod fun x _ => contDiff_const.sub (bump x).contDiff)
+  refine ⟨χ,K,hK,hKU,hχ,?_,?_⟩
+  · intro y hy
+    have h : ∀ x ∈ s, bump x y = 0 := fun x hx =>
+      (bump x).zero_of_le_dist (by
+        exact le_of_not_ge (fun h => hy (mem_iUnion₂.2 ⟨x,hx,mem_closedBall.2 h⟩)))
+    change 1 - (∏ x ∈ s, (1-bump x y)) = 0
+    rw [Finset.prod_eq_one (fun x hx => by rw [h x hx,sub_zero]),sub_self]
+  · intro y hy
+    obtain ⟨x,hx,hxy⟩ := mem_iUnion₂.1 (hs hy)
+    filter_upwards [(bump x).eventuallyEq_one_of_mem_ball hxy] with z hz
+    change 1 - (∏ i ∈ s, (1-bump i z)) = 1
+    rw [Finset.prod_eq_zero hx (by rw [show bump x z = 1 from hz,sub_self]),sub_zero]
+
+/-- Local logarithmic jets on an open neighborhood of the observation
+set admit one globally smooth positive leverage extension. -/
+theorem exists_smooth_positive_leverage_of_local_logTimeJets
+    (w : ℕ → ℝ → ℝ) {D U : Set ℝ} (hD : IsCompact D) (hU : IsOpen U) (hDU : D ⊆ U)
+    (hw : ∀ j, ContDiffOn ℝ ∞ (w j) U) :
+    ∃ (L : ℝ × ℝ → ℝ) (K : Set ℝ), IsCompact K ∧ K ⊆ U ∧ ContDiff ℝ ∞ L ∧
+      (∃ C : ℝ, 0 < C ∧ ∀ p, C ≤ L p ∧ L p ≤ C⁻¹) ∧
+      (∀ k, ∃ C, ∀ p, ‖iteratedFDeriv ℝ k (fun q => L q-1) p‖ ≤ C) ∧
+      (∀ p, p ∉ Icc (-1) 1 ×ˢ K → L p = 1) ∧
+      (∀ k x, x ∈ D → iteratedDeriv k (fun h => Real.log ((L (h,x))^2)) 0 = w k x) ∧
+      ((∀ x ∈ U, w 0 x = 0) → ∀ x, L (0,x) = 1) := by
+  obtain ⟨χ,K,hK,hKU,hχ,hOutside,hOne⟩ := exists_compact_cutoff_one_near_compact hD hU hDU
+  let W := fun j x => χ x * w j x
+  have hW (j : ℕ) : ContDiff ℝ ∞ (W j) := by
+    rw [contDiff_iff_contDiffAt]
+    intro x
+    by_cases hx : x ∈ U
+    · exact hχ.contDiffAt.mul (hw j x hx |>.contDiffAt (hU.mem_nhds hx))
+    · have hn : x ∈ Kᶜ := fun hxK => hx (hKU hxK)
+      have hEq : (fun _ : ℝ => (0:ℝ)) =ᶠ[𝓝 x] W j := by
+        filter_upwards [hK.isClosed.isOpen_compl.mem_nhds hn] with y hy
+        simp [W,hOutside y hy]
+      exact contDiffAt_const.congr_of_eventuallyEq hEq.symm
+  have hWK (j : ℕ) (x : ℝ) (hx : x ∉ K) : W j x = 0 := by simp [W,hOutside x hx]
+  obtain ⟨L,hL,hB,hDerivs,hL₁,hJets,hInit⟩ :=
+    exists_smooth_positive_leverage_of_logTimeJets W hK hW hWK
+  refine ⟨L,K,hK,hKU,hL,hB,hDerivs,hL₁,?_,?_⟩
+  · intro k x hx
+    have hχx : χ x = 1 := (hOne x hx).eq_of_nhds
+    simpa [W,hχx] using hJets k x
+  · intro h₀ x
+    apply hInit
+    by_cases hx : x ∈ U
+    · simp [W,h₀ x hx]
+    · exact hWK 0 x (fun h => hx (hKU h))
+
+/-- Vanishing time jets through degree n imply uniform order n+1 contact
+on a compact spatial band. The constant uses one bound for the next
+normal derivative on the time-space rectangle. -/
+theorem uniform_timeJet_contact
+    (f g : ℝ × ℝ → ℝ) (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g)
+    {K : Set ℝ} (hK : IsCompact K) {b : ℝ} (hb : 0 < b) (n : ℕ)
+    (hJet : ∀ k ≤ n, ∀ x ∈ K, iteratedDeriv k (fun h => f (h,x)) 0 =
+      iteratedDeriv k (fun h => g (h,x)) 0) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc 0 b, ∀ x ∈ K, |f (t,x)-g (t,x)| ≤ C*t^(n+1) := by
+  let δ := f-g
+  have hδ : ContDiff ℝ ∞ δ := hf.sub hg
+  let N := fun p => ‖iteratedFDeriv ℝ (n+1) δ p‖
+  have hN : Continuous N := (hδ.continuous_iteratedFDeriv (by simp)).norm
+  have hc : IsCompact (Icc 0 b ×ˢ K) := isCompact_Icc.prod hK
+  obtain ⟨C,hC⟩ := hc.bddAbove_image hN.continuousOn
+  have hCN (t x : ℝ) (ht : t ∈ Icc 0 b) (hx : x ∈ K) : N (t,x) ≤ max 0 C :=
+    (hC (mem_image_of_mem _ (show (t,x) ∈ Icc 0 b ×ˢ K from ⟨ht,hx⟩))).trans (le_max_right _ _)
+  have hF : 0 < (n.factorial : ℝ) := by exact_mod_cast Nat.factorial_pos n
+  refine ⟨max 0 C/(n.factorial : ℝ),div_nonneg (le_max_left _ _) hF.le,?_⟩
+  intro t ht x hx
+  let s := fun u => δ (u,x)
+  have hPair : ContDiff ℝ ∞ (fun u : ℝ => (u,x)) := contDiff_id.prodMk contDiff_const
+  have hS : ContDiff ℝ ∞ s := hδ.comp hPair
+  have hNext (u : ℝ) (hu : u ∈ Icc 0 b) :
+      ‖iteratedDerivWithin (n+1) s (Icc 0 b) u‖ ≤ max 0 C := by
+    rw [iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Icc hb)
+      ((hS.of_le (by simp)).contDiffAt) hu, timeSlice_iteratedDeriv_apply δ hδ]
+    have h := (iteratedFDeriv ℝ (n+1) δ (u,x)).le_opNorm (fun _ => ((1:ℝ),(0:ℝ)))
+    simp only [Prod.norm_def,norm_one,norm_zero,max_eq_left zero_le_one,
+      Finset.prod_const_one,mul_one] at h
+    exact h.trans (hCN u x hu hx)
+  have hSJet (k : ℕ) (hk : k ≤ n) : iteratedDerivWithin k s (Icc 0 b) 0 = 0 := by
+    rw [iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Icc hb)
+      ((hS.of_le (by simp)).contDiffAt) ⟨le_rfl,hb.le⟩]
+    change iteratedDeriv k (fun u => f (u,x)-g (u,x)) 0 = 0
+    have hf' : ContDiffAt ℝ (k:ℕ∞ω) (fun u => f (u,x)) 0 :=
+      ((hf.comp hPair).of_le (by simp)).contDiffAt
+    have hg' : ContDiffAt ℝ (k:ℕ∞ω) (fun u => g (u,x)) 0 :=
+      ((hg.comp hPair).of_le (by simp)).contDiffAt
+    rw [iteratedDeriv_fun_sub hf' hg',hJet k hk x hx,sub_self]
+  have hT : taylorWithinEval s n (Icc 0 b) 0 t = 0 := by
+    rw [taylor_within_apply]
+    refine Finset.sum_eq_zero fun k hk => ?_
+    rw [hSJet k (Nat.le_of_lt_succ (Finset.mem_range.mp hk)),smul_zero]
+  have hsN : ContDiffOn ℝ (n+1) s (Icc 0 b) := (hS.of_le (by simp)).contDiffOn
+  have h := taylor_mean_remainder_bound hb.le hsN ht hNext
+  rw [hT,sub_zero,sub_zero,← div_mul_eq_mul_div₀] at h
+  exact h
+
+private theorem flat_expNegInvGlue (k : ℕ) (x : ℝ) (hx : x ≤ 0) :
+    iteratedDeriv k expNegInvGlue x = 0 := by
+  induction k generalizing x with
+  | zero => simpa using expNegInvGlue.zero_of_nonpos hx
+  | succ k ih =>
+    have hOn : EqOn (iteratedDeriv (k+1) expNegInvGlue) (fun _ => 0) (Iio 0) := by
+      intro y hy
+      rw [iteratedDeriv_succ]
+      have hG : iteratedDeriv k expNegInvGlue =ᶠ[𝓝 y] fun _ => 0 := by
+        filter_upwards [Iio_mem_nhds hy] with z hz
+        exact ih z hz.le
+      rw [hG.deriv_eq,deriv_const]
+    have hCont : Continuous (iteratedDeriv (k+1) expNegInvGlue) :=
+      ContDiff.continuous_iteratedDeriv (n := ∞) (k+1) expNegInvGlue.contDiff (by simp)
+    exact hOn.closure hCont continuous_const (by rwa [closure_Iio])
+
+/-- Localized flat perturbations preserve every initial time jet.
+At a spatial point where the profile is nonzero they change the extension
+at some positive time in every neighborhood of the initial slice. -/
+theorem exists_distinct_flat_timeJet_perturbation
+    (f : ℝ × ℝ → ℝ) (hf : ContDiff ℝ ∞ f) {K : Set ℝ}
+    (φ : ℝ → ℝ) (hφ : ContDiff ℝ ∞ φ) (hφK : ∀ x ∉ K, φ x = 0)
+    {x₀ : ℝ} (hx₀ : φ x₀ ≠ 0) :
+    ∃ g : ℝ × ℝ → ℝ, ContDiff ℝ ∞ g ∧
+      (∀ p, p ∉ Icc 0 1 ×ˢ K → g p = f p) ∧
+      (∀ k x, iteratedDeriv k (fun h => g (h,x)) 0 = iteratedDeriv k (fun h => f (h,x)) 0) ∧
+      ∀ ε > 0, ∃ t ∈ Ioo 0 ε, g (t,x₀) ≠ f (t,x₀) := by
+  let η : ContDiffBump (0 : ℝ) := ⟨1/2,1,by norm_num,by norm_num⟩
+  let R := fun p : ℝ × ℝ => φ p.2 * (expNegInvGlue p.1 * η p.1)
+  let g := f+R
+  have hR : ContDiff ℝ ∞ R :=
+    (hφ.comp contDiff_snd).mul ((expNegInvGlue.contDiff.mul η.contDiff).comp contDiff_fst)
+  refine ⟨g,hf.add hR,?_,?_,?_⟩
+  · intro p hp
+    change f p + R p = f p
+    have hr : R p = 0 := by
+      by_cases hx : p.2 ∈ K
+      · have ht : p.1 ∉ Icc 0 1 := fun ht => hp ⟨ht,hx⟩
+        by_cases hn : p.1 ≤ 0
+        · simp [R,expNegInvGlue.zero_of_nonpos hn]
+        · have h1 : 1 ≤ p.1 := by
+            by_contra! h
+            exact ht ⟨(le_of_not_ge hn),(le_of_lt h)⟩
+          have hη : η p.1 = 0 := η.zero_of_le_dist (by
+            simpa only [η,Real.dist_eq,sub_zero,abs_of_nonneg (zero_le_one.trans h1)] using h1)
+          simp [R,hη]
+      · simp [R,hφK _ hx]
+    rw [hr,add_zero]
+  · intro k x
+    have hLine : ContDiff ℝ ∞ (fun t : ℝ => (t,x)) := contDiff_id.prodMk contDiff_const
+    have hF : ContDiffAt ℝ (k:ℕ∞ω) (fun t => f (t,x)) 0 :=
+      ((hf.comp hLine).of_le (by simp)).contDiffAt
+    have hRR : ContDiffAt ℝ (k:ℕ∞ω) (fun t => R (t,x)) 0 :=
+      ((hR.comp hLine).of_le (by simp)).contDiffAt
+    rw [show (fun t => g (t,x)) = (fun t => f (t,x)) + (fun t => R (t,x)) from rfl,
+      iteratedDeriv_add hF hRR]
+    have hNear : (η : ℝ → ℝ) =ᶠ[𝓝 0] fun _ => 1 :=
+      η.eventuallyEq_one_of_mem_ball (by simp [η])
+    have hEq : (fun t => R (t,x)) =ᶠ[𝓝 0] fun t => φ x * expNegInvGlue t := by
+      filter_upwards [hNear] with t ht
+      change φ x * (expNegInvGlue t * η t) = _
+      rw [show η t = 1 from ht,mul_one]
+    rw [hEq.iteratedDeriv_eq k,iteratedDeriv_const_mul_field,flat_expNegInvGlue k 0 le_rfl,
+      mul_zero,add_zero]
+  · intro ε hε
+    let t := min (ε/2) (1/4:ℝ)
+    have ht : 0 < t := lt_min (half_pos hε) (by norm_num)
+    have htε : t < ε := (min_le_left _ _).trans_lt (half_lt_self hε)
+    have ht' : t ≤ 1/2 := (min_le_right _ _).trans (by norm_num)
+    refine ⟨t,⟨ht,htε⟩,?_⟩
+    have hη : η t = 1 := η.one_of_mem_closedBall (by
+      simpa only [mem_closedBall,η,Real.dist_eq,sub_zero,abs_of_nonneg ht.le] using ht')
+    have hr : R (t,x₀) ≠ 0 := by
+      simp only [R,hη,mul_one]
+      exact mul_ne_zero hx₀ (expNegInvGlue.pos_of_pos ht).ne'
+    intro heq
+    exact hr (by change f (t,x₀) + R (t,x₀) = f (t,x₀) at heq; linarith)
 
 end DufetelleMath.Analysis

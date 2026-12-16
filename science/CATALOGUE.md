@@ -413,6 +413,23 @@ after `import Foundations.Analysis.InitialVolterraWeight`. [Lean source](../Foun
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Local smooth time jets and uniform contact on a compact spatial band
+
+`dfm.analysis.local-calendar-leverage-contact` · Level A · Certified
+
+**Hypotheses.** All spatial time-jet functions are smooth on an open neighborhood of a compact observation set.
+
+**Conclusion.** A single smooth bounded positive leverage realizes the log-square time jets on the observation set and is one outside a compact spatial subset of the neighborhood.
+
+**Formal proof.** Choose finitely many bump plateaux covering the observation set. The complement of the product of their complements is the common cutoff. Multiply the local jet data by the cutoff and apply the smooth Borel extension.
+
+**Scope.** The theorem realizes a given jet sequence for the leverage. Uniform Taylor contact of two smooth surfaces follows once their time jets agree. The stochastic identification of the prescribed jets with the physical projection is a separate step.
+
+Lean declaration `DufetelleMath.Analysis.exists_smooth_positive_leverage_of_local_logTimeJets`
+after `import Foundations.Analysis.ParametricBorelExtension`. [Lean source](../Foundations/Analysis/ParametricBorelExtension.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Mixed variation equation of an analytic centered source branch
 
 `dfm.analysis.centered-source-mixed-variation-equation` · Level A · Certified

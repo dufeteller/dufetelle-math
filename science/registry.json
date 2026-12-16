@@ -3,6 +3,29 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.analysis.local-calendar-leverage-contact",
+      "title": "Local smooth time jets and uniform contact on a compact spatial band",
+      "domain": "analysis",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.Analysis.exists_smooth_positive_leverage_of_local_logTimeJets",
+      "import_module": "Foundations.Analysis.ParametricBorelExtension",
+      "keywords": [
+        "Borel extension",
+        "spatial cutoff",
+        "time jets",
+        "positive leverage"
+      ],
+      "hypotheses": "All spatial time-jet functions are smooth on an open neighborhood of a compact observation set.",
+      "conclusion": "A single smooth bounded positive leverage realizes the log-square time jets on the observation set and is one outside a compact spatial subset of the neighborhood.",
+      "proof": "Choose finitely many bump plateaux covering the observation set. The complement of the product of their complements is the common cutoff. Multiply the local jet data by the cutoff and apply the smooth Borel extension.",
+      "limits": "The theorem realizes a given jet sequence for the leverage. Uniform Taylor contact of two smooth surfaces follows once their time jets agree. The stochastic identification of the prescribed jets with the physical projection is a separate step.",
+      "related": [
+        "dfm.analysis.parametric-borel-log-leverage"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.terminal-smile-mixed-transport-score",
       "title": "Mixed terminal transport score tested against compact pullbacks",
       "domain": "mathematical-finance",
