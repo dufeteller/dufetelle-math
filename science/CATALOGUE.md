@@ -2194,6 +2194,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicPhysicalReferenceBranch`
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Backward L² adjoint for the variance-clock Jacobian
+
+`dfm.finance.variance-clock-backward-l2-adjoint` · Level A · Certified
+
+**Hypotheses.** The linear occupation response satisfies a prefix energy estimate. The continuous diagonal multiplier is nonvanishing.
+
+**Conclusion.** The L² adjoint consists of the diagonal multiplier and a suffix integral. Its backward equation has a unique L² solution for every L² source.
+
+**Formal proof.** Use the causal L² inverse, the jointly measurable kernel, the transposed square-integrable pairing, and invertibility of the adjoint.
+
+**Scope.** The backward equation holds almost everywhere in calendar time.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_varianceClock_backward_L2_adjoint`
+after `import DufetelleMath.MathematicalFinance.VarianceClockBackwardAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockBackwardAdjoint.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Bounded L² inverse of normalized variance-clock feedback
 
 `dfm.finance.variance-clock-normalized-l2-inverse` · Level A · Certified
@@ -3273,6 +3290,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicRecalibrationBranch`. [L
 
 Lean declaration `DufetelleMath.MathematicalFinance.TransportProgram.verifyUpper_sound_for_laws`
 after `import DufetelleMath.MathematicalFinance.TransportPhysicalBound`. [Lean source](../DufetelleMath/MathematicalFinance/TransportPhysicalBound.lean)
+
+### Recalibrated price adjoint with quadratic uniform remainder
+
+`dfm.finance.variance-clock-calibrated-price-l2-adjoint` · Level A · Certified
+
+**Hypotheses.** The calibrated height and the height price have quadratic local remainders. The height-price differential is bounded by the L² shock norm, and the occupation differential satisfies the causal estimate.
+
+**Conclusion.** The derivative in the target variance curve is represented by the unique solution of the backward L² equation with diagonal 2uM. The recalibrated price has a local quadratic remainder in uniform norm.
+
+**Formal proof.** Differentiate the calibration identity and identify its inverse linear map. Use Riesz for the height-price source, transpose the inverse, and compose the two Taylor bounds.
+
+**Scope.** The L² bound and Taylor estimate of the given height-price differential are hypotheses.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_varianceClock_calibrated_price_L2_adjoint`
+after `import DufetelleMath.MathematicalFinance.VarianceClockBackwardAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockBackwardAdjoint.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
 
 ### Reciprocal conditional moment regularity
 

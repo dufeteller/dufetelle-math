@@ -299,5 +299,7 @@ import DufetelleMath.MathematicalFinance.TimeDependentLamperti
 import DufetelleMath.MathematicalFinance.VarianceClockCausalL2Extension
 import DufetelleMath.MathematicalFinance.VarianceClockCausalKernel
 import DufetelleMath.MathematicalFinance.VarianceClockCausalL2Inverse
+import DufetelleMath.MathematicalFinance.VarianceClockJacobian
+import DufetelleMath.MathematicalFinance.VarianceClockBackwardAdjoint
 
 /-! Calibration, local stochastic volatility and strong realization. -/

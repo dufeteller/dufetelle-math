@@ -26,6 +26,8 @@ import Foundations.MeasureTheory.SpaceTimeL2Translations
 import Foundations.MeasureTheory.WeightedQuadraticResidual
 import Foundations.MeasureTheory.ExpectedLinearResponse
 import Foundations.MeasureTheory.ContinuousL2Duality
+import Foundations.MeasureTheory.SquareIntegrableKernelTranspose
+import Foundations.MeasureTheory.ExpectedPayoffTaylor
 
 /-!
 # Measure theory

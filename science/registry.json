@@ -3,6 +3,52 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.variance-clock-backward-l2-adjoint",
+      "title": "Backward L² adjoint for the variance-clock Jacobian",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.exists_varianceClock_backward_L2_adjoint",
+      "import_module": "DufetelleMath.MathematicalFinance.VarianceClockBackwardAdjoint",
+      "keywords": [
+        "causal kernel",
+        "backward Volterra equation",
+        "adjoint"
+      ],
+      "hypotheses": "The linear occupation response satisfies a prefix energy estimate. The continuous diagonal multiplier is nonvanishing.",
+      "conclusion": "The L² adjoint consists of the diagonal multiplier and a suffix integral. Its backward equation has a unique L² solution for every L² source.",
+      "proof": "Use the causal L² inverse, the jointly measurable kernel, the transposed square-integrable pairing, and invertibility of the adjoint.",
+      "limits": "The backward equation holds almost everywhere in calendar time.",
+      "related": [
+        "dfm.finance.variance-clock-joint-causal-kernel",
+        "dfm.finance.variance-clock-normalized-l2-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.variance-clock-calibrated-price-l2-adjoint",
+      "title": "Recalibrated price adjoint with quadratic uniform remainder",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.exists_varianceClock_calibrated_price_L2_adjoint",
+      "import_module": "DufetelleMath.MathematicalFinance.VarianceClockBackwardAdjoint",
+      "keywords": [
+        "price sensitivity",
+        "recalibration",
+        "quadratic remainder"
+      ],
+      "hypotheses": "The calibrated height and the height price have quadratic local remainders. The height-price differential is bounded by the L² shock norm, and the occupation differential satisfies the causal estimate.",
+      "conclusion": "The derivative in the target variance curve is represented by the unique solution of the backward L² equation with diagonal 2uM. The recalibrated price has a local quadratic remainder in uniform norm.",
+      "proof": "Differentiate the calibration identity and identify its inverse linear map. Use Riesz for the height-price source, transpose the inverse, and compose the two Taylor bounds.",
+      "limits": "The L² bound and Taylor estimate of the given height-price differential are hypotheses.",
+      "related": [
+        "dfm.finance.variance-clock-backward-l2-adjoint",
+        "dfm.finance.variance-clock-weighted-realized-variance-calibration"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.variance-clock-joint-causal-kernel",
       "title": "Jointly measurable kernel for the variance-clock differential",
       "domain": "mathematical-finance",
