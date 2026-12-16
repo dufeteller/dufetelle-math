@@ -182,6 +182,49 @@ theorem cirClosedCenteredHorizontal_coercivity {ν rate : ℝ}
   exact integral_mono_ae (hX.integrable_sq.integral_prod_left.const_mul _)
     hR.integrable_sq.integral_prod_left hPoint
 
+/-- Bounds the principal coupled diffusion energy on two real square
+integrable derivative coordinates. The bound uses only the correlation
+margin and therefore applies to both physical weights. -/
+theorem cirLocalPrincipalEnergy_coercivity {Z : Type*} [MeasurableSpace Z] {μ : Measure Z}
+    (X Y : Lp ℝ 2 μ) {a ξ r : ℝ} (ha : 0 ≤ a)
+    {ρ : Z → ℝ} (hρ : AEStronglyMeasurable ρ μ)
+    (hρb : ∀ᵐ z ∂μ, |ρ z| ≤ r) :
+    (1-r)/2*(a*‖X‖^2+ξ^2*‖Y‖^2) ≤
+      ∫ z, a/2*(X z)^2+ρ z*Real.sqrt a*ξ*X z*Y z+ξ^2/2*(Y z)^2 ∂μ := by
+  have hPoint : ∀ᵐ z ∂μ, (1-r)/2*(a*(X z)^2 + ξ^2*(Y z)^2) ≤
+      a/2*(X z)^2 + ρ z*Real.sqrt a*ξ*X z*Y z + ξ^2/2*(Y z)^2 := by
+    filter_upwards [hρb] with z hz
+    let p := Real.sqrt a * X z
+    let q := ξ * Y z
+    have hp : p^2 = a*(X z)^2 := by rw [show p = Real.sqrt a * X z from rfl, mul_pow, Real.sq_sqrt ha]
+    have hq : q^2 = ξ^2*(Y z)^2 := by rw [show q = ξ * Y z from rfl, mul_pow]
+    have hr₀ := (abs_nonneg (ρ z)).trans hz
+    have habs : |p*q| ≤ (p^2+q^2)/2 := by
+      rw [abs_mul]
+      nlinarith only [sq_nonneg (|p|-|q|), sq_abs p, sq_abs q]
+    have hprod : |ρ z*(p*q)| ≤ r*((p^2+q^2)/2) := by
+      rw [abs_mul]
+      exact mul_le_mul hz habs (abs_nonneg _) hr₀
+    have hneg := (neg_le_neg hprod).trans (neg_abs_le _)
+    rw [hp, hq] at hneg
+    have hA : ρ z*(p*q) = ρ z*Real.sqrt a*ξ*X z*Y z := by unfold p q; ring
+    rw [hA] at hneg
+    linarith only [hneg]
+  have hI₀ : Integrable (fun z => (X z)^2) μ := (Lp.memLp X).integrable_sq
+  have hI₁ : Integrable (fun z => (Y z)^2) μ := (Lp.memLp Y).integrable_sq
+  have hMul : Integrable (fun z => X z*Y z) μ := (Lp.memLp X).integrable_mul (Lp.memLp Y)
+  have hCross : Integrable (fun z => ρ z*Real.sqrt a*ξ*X z*Y z) μ := by
+    have h := hMul.mul_bdd hρ (by simpa only [Real.norm_eq_abs] using hρb)
+    apply (h.const_mul (Real.sqrt a*ξ)).congr
+    exact ae_of_all _ fun z => by dsimp only [Pi.mul_apply]; ring
+  have hI := integral_mono_ae ((hI₀.const_mul a).add (hI₁.const_mul (ξ^2)) |>.const_mul ((1-r)/2))
+    (((hI₀.const_mul (a/2)).add hCross).add (hI₁.const_mul (ξ^2/2))) hPoint
+  have hL : (∫ z, (1-r)/2 * (a*(X z)^2+ξ^2*(Y z)^2) ∂μ) =
+      (1-r)/2*(a*‖X‖^2+ξ^2*‖Y‖^2) := by
+    rw [integral_const_mul, integral_add (hI₀.const_mul _) (hI₁.const_mul _),
+      integral_const_mul, integral_const_mul, ← norm_L2_eq_integral_square, ← norm_L2_eq_integral_square]
+  exact hL ▸ hI
+
 /-- The centered correlated principal form is coercive on the closed
 zero-marginal graph with the physical (1-r) correlation margin and the
 exact inverse-gamma correction in the price energy. -/
@@ -200,41 +243,8 @@ theorem cirClosedCenteredPrincipal_coercivity {ν rate : ℝ} (hν : 1 < ν) (hr
     (1-r)/2*(a*((ν-1)/ν)*‖X‖^2 + ξ^2*‖Y‖^2) ≤
       ∫ z, a/2*(R z)^2 + ρ z*Real.sqrt a*ξ*R z*Y z + ξ^2/2*(Y z)^2 ∂μ := by
   intro μ X Y kx R
-  have hPoint : ∀ᵐ z ∂μ, (1-r)/2*(a*(R z)^2 + ξ^2*(Y z)^2) ≤
-      a/2*(R z)^2 + ρ z*Real.sqrt a*ξ*R z*Y z + ξ^2/2*(Y z)^2 := by
-    filter_upwards [hρb] with z hz
-    let p := Real.sqrt a * R z
-    let q := ξ * Y z
-    have hp : p^2 = a*(R z)^2 := by rw [show p = Real.sqrt a * R z from rfl, mul_pow, Real.sq_sqrt ha]
-    have hq : q^2 = ξ^2*(Y z)^2 := by rw [show q = ξ * Y z from rfl, mul_pow]
-    have hr₀ := (abs_nonneg (ρ z)).trans hz
-    have habs : |p*q| ≤ (p^2+q^2)/2 := by
-      rw [abs_mul]
-      nlinarith only [sq_nonneg (|p|-|q|), sq_abs p, sq_abs q]
-    have hprod : |ρ z*(p*q)| ≤ r*((p^2+q^2)/2) := by
-      rw [abs_mul]
-      exact mul_le_mul hz habs (abs_nonneg _) hr₀
-    have hneg := (neg_le_neg hprod).trans (neg_abs_le _)
-    rw [hp, hq] at hneg
-    have hA : ρ z*(p*q) = ρ z*Real.sqrt a*ξ*R z*Y z := by unfold p q; ring
-    rw [hA] at hneg
-    linarith only [hneg]
-  have hI₀ : Integrable (fun z => (R z)^2) μ := (Lp.memLp R).integrable_sq
-  have hI₁ : Integrable (fun z => (Y z)^2) μ := (Lp.memLp Y).integrable_sq
-  have hMul : Integrable (fun z => R z*Y z) μ := (Lp.memLp R).integrable_mul (Lp.memLp Y)
-  have hCross : Integrable (fun z => ρ z*Real.sqrt a*ξ*R z*Y z) μ := by
-    have h := hMul.mul_bdd hρ (by simpa only [Real.norm_eq_abs] using hρb)
-    apply (h.const_mul (Real.sqrt a*ξ)).congr
-    exact ae_of_all _ fun z => by dsimp only [Pi.mul_apply]; ring
-  have hI := integral_mono_ae ((hI₀.const_mul a).add (hI₁.const_mul (ξ^2)) |>.const_mul ((1-r)/2))
-    (((hI₀.const_mul (a/2)).add hCross).add (hI₁.const_mul (ξ^2/2))) hPoint
-  have hL : (∫ z, (1-r)/2 * (a*(R z)^2+ξ^2*(Y z)^2) ∂μ) =
-      (1-r)/2*(a*‖R‖^2+ξ^2*‖Y‖^2) := by
-    rw [integral_const_mul, integral_add (hI₀.const_mul _) (hI₁.const_mul _),
-      integral_const_mul, integral_const_mul, ← norm_L2_eq_integral_square, ← norm_L2_eq_integral_square]
+  have hI := cirLocalPrincipalEnergy_coercivity R Y (ξ := ξ) ha hρ hρb
   have hc := cirClosedCenteredHorizontal_coercivity hν hr j u hu
-  simp only [Pi.add_apply] at hI
-  rw [hL] at hI
   refine le_trans ?_ hI
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   rw [mul_assoc]

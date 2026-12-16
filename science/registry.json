@@ -8298,6 +8298,30 @@
         "dfm.finance.cir-centered-fixed-pivot-inverse"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-light-to-heavy-rank-forcing",
+      "title": "Heavy CIR rank-one forcing from the light energy state",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirLightToHeavyRankForcing_norm_le",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRLightHeavyRankForcing",
+      "keywords": [
+        "CIR factor",
+        "gamma moments",
+        "rank-one forcing",
+        "weighted energy"
+      ],
+      "status": "certified",
+      "hypotheses": "The stationary gamma shape exceeds one, the rate is positive, and the three rank-one current coefficients are essentially bounded at the heavy weight.",
+      "conclusion": "The heavy horizontal rank-one current is controlled by the light state and its light price gradient with explicit gamma moment constants.",
+      "proof": "Use the original gamma state and gradient moment maps. Compute the two tensor norms under the heavy gamma weight. Bound the three products by their coefficient norms.",
+      "limits": "The result supplies the rank-one source of the heavy local equation.",
+      "related": [
+        "dfm.finance.cir-light-spatial-diagonal-energy",
+        "dfm.finance.cir-light-stationary-physical-garding"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

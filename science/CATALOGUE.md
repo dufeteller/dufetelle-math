@@ -5070,6 +5070,23 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryPhysicalGarding`. [
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Heavy CIR rank-one forcing from the light energy state
+
+`dfm.finance.cir-light-to-heavy-rank-forcing` · Level B · Certified
+
+**Hypotheses.** The stationary gamma shape exceeds one, the rate is positive, and the three rank-one current coefficients are essentially bounded at the heavy weight.
+
+**Conclusion.** The heavy horizontal rank-one current is controlled by the light state and its light price gradient with explicit gamma moment constants.
+
+**Formal proof.** Use the original gamma state and gradient moment maps. Compute the two tensor norms under the heavy gamma weight. Bound the three products by their coefficient norms.
+
+**Scope.** The result supplies the rank-one source of the heavy local equation.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirLightToHeavyRankForcing_norm_le`
+after `import DufetelleMath.MathematicalFinance.CIRLightHeavyRankForcing`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightHeavyRankForcing.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Physical CIR linearized spatial form on the closed energy graph
 
 `dfm.finance.cir-linearized-spatial-energy-form` · Level B · Certified
