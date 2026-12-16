@@ -3,6 +3,30 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.variance-clock-occupation-linearization",
+      "title": "First-order expected occupation remainder on the variance clock",
+      "domain": "mathematical-finance",
+      "name": "DufetelleMath.MathematicalFinance.varianceClock_heightOccupation_linearization_error_le",
+      "import_module": "DufetelleMath.MathematicalFinance.VarianceClockOccupationVariation",
+      "keywords": [
+        "variance clock",
+        "occupied moment",
+        "linearized height",
+        "quadratic remainder"
+      ],
+      "hypotheses": "Two heights lie in a bounded nonnegative band. Their Lamperti paths have a fourth-moment coupling, the factor has a fixed-time fourth-moment budget, and the drift and observation profiles satisfy the stated derivative and Taylor bounds.",
+      "conclusion": "The expected occupation increment has an integrable linearized path term and a remainder bounded by the squared height distance and the square root of the fourth path-difference moment, with an explicit square-integrable weight.",
+      "proof": "Estimate the dissipative path remainder using the exact square of the height change in the time weight. Apply Cauchy–Schwarz to the weighted first-order observation error, controlling the product of the factor and its occupation by fixed-time fourth moments.",
+      "limits": "This is a fixed-date occupation expansion. The derivative as an operator between continuous calibration curves requires a uniform estimate and the differentiated fixed point.",
+      "tier": "A",
+      "status": "certified",
+      "related": [
+        "dfm.finance.variance-clock-ito-fourth-moment",
+        "dfm.finance.dissipative-lamperti-flow-derivative"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.variance-clock-ito-fourth-moment",
       "title": "Fourth-moment budget for variance-clock differences on a common driver",
       "domain": "mathematical-finance",

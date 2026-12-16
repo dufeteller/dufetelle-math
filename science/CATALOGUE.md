@@ -2664,6 +2664,23 @@ after `import DufetelleMath.MathematicalFinance.AffineFibreMomentJets`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.TwoTimeCellMoments.compress_partition_laws`
 after `import DufetelleMath.MathematicalFinance.TwoTimeCellLaws`. [Lean source](../DufetelleMath/MathematicalFinance/TwoTimeCellLaws.lean)
 
+### First-order expected occupation remainder on the variance clock
+
+`dfm.finance.variance-clock-occupation-linearization` · Level A · Certified
+
+**Hypotheses.** Two heights lie in a bounded nonnegative band. Their Lamperti paths have a fourth-moment coupling, the factor has a fixed-time fourth-moment budget, and the drift and observation profiles satisfy the stated derivative and Taylor bounds.
+
+**Conclusion.** The expected occupation increment has an integrable linearized path term and a remainder bounded by the squared height distance and the square root of the fourth path-difference moment, with an explicit square-integrable weight.
+
+**Formal proof.** Estimate the dissipative path remainder using the exact square of the height change in the time weight. Apply Cauchy–Schwarz to the weighted first-order observation error, controlling the product of the factor and its occupation by fixed-time fourth moments.
+
+**Scope.** This is a fixed-date occupation expansion. The derivative as an operator between continuous calibration curves requires a uniform estimate and the differentiated fixed point.
+
+Lean declaration `DufetelleMath.MathematicalFinance.varianceClock_heightOccupation_linearization_error_le`
+after `import DufetelleMath.MathematicalFinance.VarianceClockOccupationVariation`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockOccupationVariation.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Fixed-moment uniqueness in law at a prescribed price curve
 
 `dfm.calibration.fixed-moment-law-uniqueness` · Level A · Certified

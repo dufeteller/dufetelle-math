@@ -23,6 +23,7 @@ import Foundations.MeasureTheory.FiniteWeightedL1Error
 import Foundations.MeasureTheory.IntervalAverageDifferentiation
 import Foundations.MeasureTheory.ProductAlmostEverywhere
 import Foundations.MeasureTheory.SpaceTimeL2Translations
+import Foundations.MeasureTheory.WeightedQuadraticResidual
 
 /-!
 # Measure theory
