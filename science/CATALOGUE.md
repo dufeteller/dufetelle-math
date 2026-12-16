@@ -2513,6 +2513,23 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockPhysicalScoreEnvelo
 Lean declaration `DufetelleMath.MathematicalFinance.QuotePolicy.not_guarantees_of_common_box`
 after `import DufetelleMath.MathematicalFinance.AdaptiveQuoteLowerBound`. [Lean source](../DufetelleMath/MathematicalFinance/AdaptiveQuoteLowerBound.lean)
 
+### Conditional factorial occupation budget on a closed terminal-smile interval
+
+`dfm.finance.terminal-smile-closed-interval-occupation` · Level A · Certified
+
+**Hypotheses.** The spot and occupation rates have continuous paths. A bounded log-spot potential gives a compensated martingale for each continuous nonnegative compactly supported spatial weight. The active rate is bounded by a constant times the quadratic variation rate.
+
+**Conclusion.** All conditional moments of occupation of a closed interval are bounded by the corresponding factorial times powers of twice the interval length times the rate comparison constant.
+
+**Formal proof.** Use the bounded potential for the first moment on each past event, iterate by the ordered time identity, and approximate the interval from above by continuous weights with nearly the same mass.
+
+**Scope.** The potential compensation is a hypothesis of the theorem. Constructing that martingale for the physical active-window law is a separate stochastic obligation.
+
+Lean declaration `DufetelleMath.MathematicalFinance.terminalSmile_compactOccupation_factorial_bound`
+after `import DufetelleMath.MathematicalFinance.TerminalSmileCompactOccupation`. [Lean source](../DufetelleMath/MathematicalFinance/TerminalSmileCompactOccupation.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Conditional fixing density identified by the Lamperti cell equations
 
 `dfm.finance.lamperti-fixing-path-conditional-density` · Level A · Certified

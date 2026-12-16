@@ -3,6 +3,29 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.finance.terminal-smile-closed-interval-occupation",
+      "title": "Conditional factorial occupation budget on a closed terminal-smile interval",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "status": "certified",
+      "name": "DufetelleMath.MathematicalFinance.terminalSmile_compactOccupation_factorial_bound",
+      "import_module": "DufetelleMath.MathematicalFinance.TerminalSmileCompactOccupation",
+      "keywords": [
+        "terminal smile",
+        "occupation moments",
+        "potential martingale",
+        "clock comparison"
+      ],
+      "hypotheses": "The spot and occupation rates have continuous paths. A bounded log-spot potential gives a compensated martingale for each continuous nonnegative compactly supported spatial weight. The active rate is bounded by a constant times the quadratic variation rate.",
+      "conclusion": "All conditional moments of occupation of a closed interval are bounded by the corresponding factorial times powers of twice the interval length times the rate comparison constant.",
+      "proof": "Use the bounded potential for the first moment on each past event, iterate by the ordered time identity, and approximate the interval from above by continuous weights with nearly the same mass.",
+      "limits": "The potential compensation is a hypothesis of the theorem. Constructing that martingale for the physical active-window law is a separate stochastic obligation.",
+      "related": [
+        "dfm.finance.terminal-smile-single-inverse-moment-scores"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.analysis.local-calendar-leverage-contact",
       "title": "Local smooth time jets and uniform contact on a compact spatial band",
       "domain": "analysis",

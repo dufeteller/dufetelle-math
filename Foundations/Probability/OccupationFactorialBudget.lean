@@ -143,4 +143,32 @@ theorem lintegral_pow_exp_mul_preWindow_le
     (fun j => hMom j s hs) n).trans_eq ?_
   ac_rfl
 
+/-- A nonnegative finite sum of occupation monomials has the explicit
+conditional mean bound obtained by evaluating each monomial budget. -/
+theorem lintegral_poly_exp_le_of_factorial_moment_bound
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (Θ : Ω → ℝ≥0) (hΘ : Measurable Θ)
+    {ι : Type*} (I : Finset ι) (a : ι → ℝ≥0) (n : ι → ℕ) (rate : ι → ℝ≥0)
+    (O : ℝ≥0) (M : ℝ≥0∞)
+    (hMom : ∀ k : ℕ, (∫⁻ w, (Θ w : ℝ≥0∞)^k ∂μ) ≤ M*(k.factorial:ℝ≥0∞)*(O:ℝ≥0∞)^k)
+    {P : Ω → ℝ≥0∞}
+    (hP : ∀ᵐ w ∂μ, P w ≤ ∑ i ∈ I, (a i:ℝ≥0∞)*((Θ w:ℝ≥0∞)^(n i)*
+      ENNReal.ofReal (Real.exp ((rate i:ℝ)*(Θ w:ℝ))))) :
+    (∫⁻ w, P w ∂μ) ≤
+      (∑ i ∈ I, (a i:ℝ≥0∞)*(n i).factorial*(O:ℝ≥0∞)^(n i)*
+        ((1-(rate i:ℝ≥0∞)*(O:ℝ≥0∞))⁻¹)^(n i+1))*M := by
+  let F := fun i w => (Θ w:ℝ≥0∞)^(n i)*ENNReal.ofReal (Real.exp ((rate i:ℝ)*(Θ w:ℝ)))
+  have hF (i : ι) : Measurable (F i) :=
+    (hΘ.coe_nnreal_ennreal.pow_const _).mul
+      (Real.continuous_exp.measurable.comp (hΘ.coe_nnreal_real.const_mul _)).ennreal_ofReal
+  refine (lintegral_mono_ae hP).trans ?_
+  change (∫⁻ w, ∑ i ∈ I, (a i:ℝ≥0∞)*F i w ∂μ) ≤ _
+  rw [lintegral_finsetSum _ (fun i _ => (hF i).const_mul _),sum_mul]
+  apply sum_le_sum
+  intro i _
+  rw [lintegral_const_mul _ (hF i)]
+  refine (mul_le_mul_of_nonneg_left
+    (lintegral_pow_exp_le_of_factorial_moment_bound μ Θ hΘ O (rate i) M hMom (n i))
+    (zero_le : 0 ≤ (a i : ℝ≥0∞))).trans_eq ?_
+  ac_rfl
+
 end DufetelleMath.Probability
