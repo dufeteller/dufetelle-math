@@ -3,6 +3,26 @@
   "reference_commit": "7395b5dcade087a4b2b0604acdfe42903c66ac52",
   "results": [
     {
+      "id": "dfm.analysis.contractive-fixed-point-derivative",
+      "title": "Quantitative differentiation of a contractive fixed-point branch",
+      "domain": "analysis",
+      "name": "DufetelleMath.Analysis.hasFDerivWithinAt_fixedPoint_of_quadratic_remainder",
+      "import_module": "Foundations.Analysis.ContractiveFixedPointDerivative",
+      "keywords": [
+        "fixed point",
+        "Fréchet derivative",
+        "Neumann inverse"
+      ],
+      "hypotheses": "The fixed-point branch is locally Lipschitz, the update has a quadratic remainder along that branch, and its linear feedback operator has norm strictly below one.",
+      "conclusion": "The branch has a Fréchet derivative within the parameter domain. A Neumann inverse transfers the update remainder to the branch with a bound involving the reciprocal contractivity gap.",
+      "proof": "Invert identity minus the feedback operator, apply this inverse to the increment equation, and use the quadratic remainder and the branch Lipschitz budget.",
+      "limits": "The branch and the update remainder are given as hypotheses. Applying the result to stochastic calibration requires proving the latter from the model.",
+      "tier": "A",
+      "status": "certified",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
       "id": "dfm.finance.dissipative-lamperti-flow-derivative",
       "title": "Locally Lipschitz derivative of the dissipative Lamperti flow",
       "domain": "mathematical-finance",

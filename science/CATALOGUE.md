@@ -481,6 +481,23 @@ after `import Foundations.Analysis.ProjectiveComplexification`. [Lean source](..
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Quantitative differentiation of a contractive fixed-point branch
+
+`dfm.analysis.contractive-fixed-point-derivative` · Level A · Certified
+
+**Hypotheses.** The fixed-point branch is locally Lipschitz, the update has a quadratic remainder along that branch, and its linear feedback operator has norm strictly below one.
+
+**Conclusion.** The branch has a Fréchet derivative within the parameter domain. A Neumann inverse transfers the update remainder to the branch with a bound involving the reciprocal contractivity gap.
+
+**Formal proof.** Invert identity minus the feedback operator, apply this inverse to the increment equation, and use the quadratic remainder and the branch Lipschitz budget.
+
+**Scope.** The branch and the update remainder are given as hypotheses. Applying the result to stochastic calibration requires proving the latter from the model.
+
+Lean declaration `DufetelleMath.Analysis.hasFDerivWithinAt_fixedPoint_of_quadratic_remainder`
+after `import Foundations.Analysis.ContractiveFixedPointDerivative`. [Lean source](../Foundations/Analysis/ContractiveFixedPointDerivative.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Radial capacity for preconditioned calibration
 
 `dfm.analysis.radial-market-capacity` · Level A · Certified
