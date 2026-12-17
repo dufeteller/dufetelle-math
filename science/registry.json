@@ -123,6 +123,33 @@
       "guide": "Examples/Heston.lean"
     },
     {
+      "id": "dfm.calibration.open-interval-weak-existence",
+      "title": "Calibrated weak existence on an open factor interval",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "LSV.Interval.calibrated_weak_existence",
+      "import_module": "LSV.Interval.GeneralTheorem",
+      "keywords": [
+        "open interval",
+        "calibrated weak existence",
+        "full-state coefficients",
+        "Lyapunov function",
+        "non-exit",
+        "Sobolev regularity",
+        "conditional moment"
+      ],
+      "status": "certified",
+      "hypotheses": "On a positive finite horizon assume the scalar variance and its weak price derivatives satisfy Target. The Borel full-state data satisfy Model, Potential, Directions and Bounds, with one time-dependent confinement function and a common power range. The joint initial law is supported on the strip and integrates the price and the initial potential.",
+      "conclusion": "One law of continuous paths stays in the strip and solves the correlated equations with the exact current-price conditional moment at almost every time. It matches the scalar marginal at every time, has a strictly positive continuous log-price density at positive times and a true price martingale. One zero-extended occupation density satisfies both Sobolev estimates for every allowed exponent.",
+      "proof": "Construct finite conditional densities with fixed scalar marginal. Use entropy and confinement to identify the limiting fluxes and extend the forward equation to the plane. Superpose after a change of time, prove non-exit and reconstruct both Brownian drivers.",
+      "limits": "The result selects a weak law. It provides neither nonlinear uniqueness nor the endpoint Sobolev exponent. Applications to individual coefficient families require separate proofs.",
+      "related": [
+        "dfm.calibration.real-weak-existence",
+        "dfm.calibration.positive-weak-existence"
+      ],
+      "guide": "verification/IntervalAxioms.lean"
+    },
+    {
       "id": "dfm.calibration.periodic-comparator-superposition",
       "title": "Stochastic superposition of a positive classical periodic comparator",
       "domain": "mathematical-finance",

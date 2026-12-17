@@ -14,6 +14,7 @@ The top-level `LSV` remains available for projects that use its broad interface.
 
 | Use | Recommended Lean import |
 | --- | --- |
+| [Calibrated weak existence on an open interval](OPEN_INTERVAL.md) | `LSV.Interval.GeneralTheorem` |
 | Finite discrete Gronwall | `Foundations.Analysis.DiscreteGronwall` |
 | Brownian restart at a deterministic time | `DufetelleMath.StochasticCalculus.DeterministicRestart` |
 | Weighted product convergence | `Foundations.MeasureTheory.WeightedProducts` |

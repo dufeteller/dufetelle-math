@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.1.0
+
+- Prove [calibrated weak existence on an open factor interval](docs/OPEN_INTERVAL.md)
+  in `LSV.Interval.GeneralTheorem`. The factor coefficients may depend on time,
+  log price and factor. One path law supplies the stochastic equations,
+  confinement, exact conditional moment, all-maturity calibration, true
+  price martingale and both whole-plane Sobolev estimates.
+- Audit the interval proof and its axiom dependencies in the verification
+  suite. The existing model-specific declarations retain their interfaces.
+
 ## 2.0.0
 
 - Organize the public library by mathematical discipline and retain the established
