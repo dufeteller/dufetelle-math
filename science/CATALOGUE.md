@@ -5274,6 +5274,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLinearizedSpatialForm`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Price differentiability of CIR coefficient families in bounded time norm
+
+`dfm.finance.cir-bochner-price-coefficient-regularity` · Level B · Certified
+
+**Hypotheses.** The bounded spatial and time coefficient classes have representatives with a classical price derivative. The price derivative is Lipschitz with a common constant at almost every time.
+
+**Conclusion.** Translation of the spatial coefficient has the prescribed derivative in the essential supremum Bochner norm.
+
+**Formal proof.** The scalar Taylor estimate bounds the remainder pointwise by a uniform quadratic function of the displacement. Quasi-invariance transfers the remainder to bounded coefficients, and its time-uniform bound gives the strong derivative.
+
+**Scope.** The coefficient and the prescribed derivative are bounded Bochner classes at the chosen stationary weight.
+
+Lean declaration `DufetelleMath.MathematicalFinance.hasDerivAt_cirBochnerPriceShiftCoefficient_zero`
+after `import DufetelleMath.MathematicalFinance.CIRBochnerCoefficientDerivative`. [Lean source](../DufetelleMath/MathematicalFinance/CIRBochnerCoefficientDerivative.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Price shift adjoint for the stationary CIR energy graph
 
 `dfm.finance.cir-weighted-price-shift-adjoint` · Level B · Certified

@@ -8749,6 +8749,30 @@
         "dfm.finance.cir-centered-zero-trace-price-derivative"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-bochner-price-coefficient-regularity",
+      "title": "Price differentiability of CIR coefficient families in bounded time norm",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.hasDerivAt_cirBochnerPriceShiftCoefficient_zero",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRBochnerCoefficientDerivative",
+      "keywords": [
+        "CIR coefficients",
+        "price translation",
+        "essential supremum",
+        "Taylor remainder"
+      ],
+      "status": "certified",
+      "hypotheses": "The bounded spatial and time coefficient classes have representatives with a classical price derivative. The price derivative is Lipschitz with a common constant at almost every time.",
+      "conclusion": "Translation of the spatial coefficient has the prescribed derivative in the essential supremum Bochner norm.",
+      "proof": "The scalar Taylor estimate bounds the remainder pointwise by a uniform quadratic function of the displacement. Quasi-invariance transfers the remainder to bounded coefficients, and its time-uniform bound gives the strong derivative.",
+      "limits": "The coefficient and the prescribed derivative are bounded Bochner classes at the chosen stationary weight.",
+      "related": [
+        "dfm.finance.cir-bochner-flux-price-derivative",
+        "dfm.finance.cir-physical-spatial-price-commutator"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
