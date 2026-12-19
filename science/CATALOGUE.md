@@ -942,6 +942,23 @@ after `import Foundations.Analysis.MovingMassGalerkin`. [Lean source](../Foundat
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Higher derivative bounds for a smooth linear equation
+
+`dfm.analysis.smooth-linear-evolution-derivative-bound` · Level B · Certified
+
+**Hypotheses.** The bounded operator, load and solution paths are smooth to the stated order. At the point of differentiation the operator controls the state norm by a bounded inverse estimate.
+
+**Conclusion.** The derivative norm is controlled by the norm of the load derivative and an explicit binomial sum involving operator derivatives and lower-order solution derivatives.
+
+**Formal proof.** Freeze the operator at the base point, differentiate the equation with its operator defect moved to the load, and apply the bounded bilinear derivative estimate. The defect vanishes at the base point, so only lower-order solution terms contribute.
+
+**Scope.** The result uses smoothness of the three paths and a pointwise inverse estimate. It is applicable to the full zero-trace evolution graph.
+
+Lean declaration `DufetelleMath.Analysis.norm_iteratedDeriv_solution_of_linear_eq`
+after `import Foundations.Analysis.SmoothLinearEvolutionDerivativeBound`. [Lean source](../Foundations/Analysis/SmoothLinearEvolutionDerivativeBound.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Integrated dissipation for finite Galerkin systems with moving mass
 
 `dfm.analysis.moving-galerkin-integrated-dissipation` · Level B · Certified

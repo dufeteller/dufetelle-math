@@ -41,6 +41,8 @@ import Foundations.Analysis.ZeroTraceSpatialDerivativeLoadLimit
 import Foundations.Analysis.HigherTranslationDerivatives
 import Foundations.Analysis.BoundedBochnerBilinear
 import Foundations.Analysis.SmoothTransportedEvolution
+import Foundations.Analysis.SmoothClassEvolutionTransport
+import Foundations.Analysis.BochnerEnergyFormClass
 import Foundations.Analysis.BochnerTranslationDerivative
 import Foundations.Analysis.EvolutionHeavyLift
 import Foundations.Analysis.BochnerWeakDerivativeExtraction

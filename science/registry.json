@@ -8773,6 +8773,30 @@
         "dfm.finance.cir-physical-spatial-price-commutator"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.smooth-linear-evolution-derivative-bound",
+      "title": "Higher derivative bounds for a smooth linear equation",
+      "domain": "analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.norm_iteratedDeriv_solution_of_linear_eq",
+      "import_module": "Foundations.Analysis.SmoothLinearEvolutionDerivativeBound",
+      "keywords": [
+        "linear evolution",
+        "Bochner graph",
+        "inverse bound",
+        "iterated derivative"
+      ],
+      "status": "certified",
+      "hypotheses": "The bounded operator, load and solution paths are smooth to the stated order. At the point of differentiation the operator controls the state norm by a bounded inverse estimate.",
+      "conclusion": "The derivative norm is controlled by the norm of the load derivative and an explicit binomial sum involving operator derivatives and lower-order solution derivatives.",
+      "proof": "Freeze the operator at the base point, differentiate the equation with its operator defect moved to the load, and apply the bounded bilinear derivative estimate. The defect vanishes at the base point, so only lower-order solution terms contribute.",
+      "limits": "The result uses smoothness of the three paths and a pointwise inverse estimate. It is applicable to the full zero-trace evolution graph.",
+      "related": [
+        "dfm.analysis.zero-trace-spatial-derivative",
+        "dfm.finance.cir-bochner-price-coefficient-regularity"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
