@@ -244,4 +244,3 @@ theorem HasCashIntegral.ae_eq_of_price_bracket_budget
   exact Prod.ext (Real.exp_injective (sub_eq_zero.mp he)) (hωfactor t)
 
 end LSV.OriginalLSVCoefficientValues
-
