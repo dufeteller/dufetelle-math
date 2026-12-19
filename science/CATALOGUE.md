@@ -585,6 +585,57 @@ after `import LSV.StrongExistence.CalibratedLogRealization`. [Lean source](../LS
 
 [Related Lean applications](../AI/Domains/MathematicalFinance.md)
 
+### Strong realization of the selected calibrated law for an autonomous factor
+
+`dfm.calibration.interval-strong-existence` · Level A · Certified
+
+**Hypotheses.** In addition to the open-interval weak hypotheses, the factor drift, factor diffusion and correlation depend only on time and factor. The factor equation has pathwise uniqueness in the interval for the two prescribed noises. Variance may depend on price.
+
+**Conclusion.** One selected calibrated path law has a Borel solution map for all prescribed inputs of the given law and a two-dimensional Brownian motion. The solution is adapted after completion and retains the exact conditional moment, every marginal, the true price martingale and both Sobolev estimates.
+
+**Formal proof.** Use the logarithmic estimate and a maximal function to compare prices with a common factor. Couple two samples conditionally on the initial state and drivers. Diagonality yields the map, then the integral equations transfer to each input space.
+
+**Scope.** Comparison holds at the selected law. Uniqueness among nonlinear laws remains open in this generality.
+
+Lean declaration `LSV.Interval.calibrated_strong_existence`
+after `import LSV.Autonomous.GeneralTheorem`. [Lean source](../LSV/Autonomous/GeneralTheorem.lean)
+
+[Related Lean applications](../docs/EXISTENCE_FORTE.md)
+
+### Local Sobolev regularity of the log conditional moment
+
+`dfm.calibration.interval-log-moment` · Level B · Certified
+
+**Hypotheses.** The open-interval weak existence hypotheses Target, Bounds and Potential.Initial hold for one initial law. The factor coefficients and variance may depend on the full state.
+
+**Conclusion.** One calibrated weak solution satisfies the variance projection and its log conditional moment lies locally in L^r in time with values in W^{1,r} in log price on every compact strip at positive times, for every admissible r.
+
+**Formal proof.** Compute the derivative at finite rank with the two conditional measures, apply Jensen, remove the price density on compact strips and identify the limit through the variance-weighted marginal.
+
+**Scope.** The estimate concerns the selected law away from time zero. It gives no endpoint exponent or global unweighted estimate.
+
+Lean declaration `LSV.Interval.calibrated_weak_existence_log`
+after `import LSV.Autonomous.Selection`. [Lean source](../LSV/Autonomous/Selection.lean)
+
+[Related Lean applications](../docs/EXISTENCE_FORTE.md)
+
+### Positive mean-reverting factor with multiplicative volatility
+
+`dfm.calibration.multiplicative-factor` · Level B · Certified
+
+**Hypotheses.** Assume Target, positive constant mean reversion, level and volatility, V = y, factor diffusion σy and Borel correlation ρ(t,x) uniformly separated from ±1. The initial factor is positive, the price integrable and both moments of orders m and −m finite for some m > 2.
+
+**Conclusion.** One calibrated weak law has the density and log conditional moment estimates for 1 < r < 2m/(m+2). The same law has a strong realization when correlation depends only on time.
+
+**Formal proof.** Use the potential 1 + y^m + y^(−m) and verify the directional bounds. Lipschitz comparison proves pathwise uniqueness for the factor driven by both noises.
+
+**Scope.** The strong conclusion requires price-independent correlation in this example. The critical exponent is excluded.
+
+Lean declaration `LSV.Interval.Multiplicative.calibrated_existence`
+after `import LSV.Autonomous.Application`. [Lean source](../LSV/Autonomous/Application.lean)
+
+[Related Lean applications](../docs/EXISTENCE_FORTE.md)
+
 ## Open questions
 
 ### Unrestricted nonlinear uniqueness on the whole state space

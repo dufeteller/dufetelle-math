@@ -95,6 +95,12 @@ A [second proof of the same statement](docs/PREUVE_DIRECTE.md) starts the
 moment equations at zero and uses compact tests on the entire plane.
 Import `LSV.Direct` and use `LSV.Interval.Direct.calibrated_weak_existence`.
 
+The [strong realization proof](docs/EXISTENCE_FORTE.md) controls the spatial
+logarithmic derivative of the conditional moment. If the factor is autonomous
+and pathwise unique for both drivers, a single Borel map realizes the selected
+law on every admissible input space. The variance may still depend on price.
+Import `LSV.Autonomous` and use `LSV.Interval.calibrated_strong_existence`.
+
 The [G0 proof route](docs/G0_FORMAL_SCOPE.md#proof-structure) starts from
 the scalar target diffusion and constructs a joint probability law.
 The [Heston proof route](docs/HESTON_FORMAL_SCOPE.md#proof-structure)

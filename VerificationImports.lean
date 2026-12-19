@@ -22,3 +22,4 @@ import LSV.Guide
 import Examples
 import LSV.Corollaries
 import LSV.Direct
+import LSV.Autonomous
