@@ -121,6 +121,11 @@ The endpoint is excluded.
 
 ## Proof route
 
+The steps below describe the original proof. The
+[ambient moment proof](PREUVE_DIRECTE.md) replaces the finite systems and
+identifies the planar equation directly. Both constructions use the same
+scalar input and the path arguments in steps 3 and 4.
+
 1. Construct the scalar diffusion and its density. Keep that marginal
    fixed while solving the finite equations in an exponential family.
    The [finite-dimensional construction](../LSV/Interval/GalerkinExistence.lean)

@@ -1,6 +1,7 @@
 import LSV
 import LSV.StrongExistence
 import LSV.Corollaries
+import LSV.Direct
 import LSV.MainTheorems.CalibratedWeakExistence
 import LSV.MainTheorems.HestonCalibratedWeakExistence
 import LSV.MainTheorems.PositiveFactorCalibratedWeakExistence

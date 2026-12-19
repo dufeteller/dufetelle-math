@@ -91,6 +91,10 @@ example {f : ℝ → ℝ} {a b : ℝ} (hf : AbsolutelyContinuousOnInterval f a b
 
 The [open-interval proof](docs/OPEN_INTERVAL.md#proof-route) constructs a joint
 law from conditional densities, then realizes the equation on continuous paths.
+A [second proof of the same statement](docs/PREUVE_DIRECTE.md) starts the
+moment equations at zero and uses compact tests on the entire plane.
+Import `LSV.Direct` and use `LSV.Interval.Direct.calibrated_weak_existence`.
+
 The [G0 proof route](docs/G0_FORMAL_SCOPE.md#proof-structure) starts from
 the scalar target diffusion and constructs a joint probability law.
 The [Heston proof route](docs/HESTON_FORMAL_SCOPE.md#proof-structure)

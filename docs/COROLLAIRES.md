@@ -51,6 +51,8 @@ L’indice est $\inf_t 2\kappa(t)\theta(t)/\xi(t)^2>1$, sans hypothèse d’atte
 
 ## Anciennes démonstrations et contrôle
 
+La [seconde preuve du théorème général](PREUVE_DIRECTE.md) peut aussi servir de point de départ aux trois corollaires. [DirectAxioms.lean](../verification/DirectAxioms.lean) vérifie les trois déductions avec ce nouveau point de départ, en conservant les preuves publiées.
+
 Les fichiers antérieurs sous `LSV/`, en particulier `LSV/MainTheorems/` et `LSV/Interval/`, sont inchangés. [Coexistence.lean](../verification/Coexistence.lean) vérifie que les sept noms sont accessibles ensemble, dont les trois énoncés historiques. Les types des solutions et les hypothèses des versions historiques et nouvelles peuvent différer. Aucune identité entre deux lois choisies indépendamment n’est revendiquée.
 
 L’[audit ciblé](../verification/CorollaryAxioms.lean) vérifie le lien direct de chaque preuve avec son théorème parent et l’absence des trois anciens théorèmes spécialisés dans l’import ciblé. Il couvre **579 déclarations dans 22 modules**, dont 388 déclarations de théorèmes en comptant les auxiliaires. Les seuls axiomes relevés sont `propext`, `Classical.choice` et `Quot.sound`. La comparaison avec le manuscrit reste une lecture mathématique des types formels. Les signatures affichées par `Coexistence.lean` permettent notamment de comparer les hypothèses de moments.

@@ -9,6 +9,9 @@ Heston theorem and point specialization, the stochastic equations and the
 correlation identity in [HestonAxioms.lean](HestonAxioms.lean). The positive-factor entry import,
 main theorem, stochastic equations and principal proof steps are checked by
 [PositiveFactorAxioms.lean](PositiveFactorAxioms.lean) and the verifier.
+[DirectAxioms.lean](DirectAxioms.lean) checks that the two open-interval
+statements have the same type. It checks the transitive axioms of every
+new declaration and traces the dependencies of the second proof.
 [CorollaryAxioms.lean](CorollaryAxioms.lean) checks the three applications
 of the open-interval theorem, their direct proof dependencies, deterministic
 starts and transitive axiom sets. [Coexistence.lean](Coexistence.lean)

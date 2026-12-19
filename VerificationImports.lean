@@ -21,3 +21,4 @@ import LSV.PlanarAdjointIntegratedMoments
 import LSV.Guide
 import Examples
 import LSV.Corollaries
+import LSV.Direct
