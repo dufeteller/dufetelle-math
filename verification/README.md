@@ -12,6 +12,9 @@ main theorem, stochastic equations and principal proof steps are checked by
 [DirectAxioms.lean](DirectAxioms.lean) checks that the two open-interval
 statements have the same type. It checks the transitive axioms of every
 new declaration and traces the dependencies of the second proof.
+[AutonomousAxioms.lean](AutonomousAxioms.lean) checks the conditional moment
+estimate, strong realization and the multiplicative example. It traces the
+comparison and transfer steps and audits all modules under `LSV.Autonomous`.
 [CorollaryAxioms.lean](CorollaryAxioms.lean) checks the three applications
 of the open-interval theorem, their direct proof dependencies, deterministic
 starts and transitive axiom sets. [Coexistence.lean](Coexistence.lean)
