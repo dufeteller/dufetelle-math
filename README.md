@@ -47,11 +47,17 @@ results that may be useful to Mathlib.
 
 Exact calibration means that the log-price law equals the scalar
 local-volatility law at every time. All four results accept joint initial
-laws. The real and positive profiles also provide a strong realization of
+laws. The earlier real and positive profiles also provide a strong realization of
 their selected weak law, preserving its conditional moment and price
 marginals. The fixed-moment law comparison establishes equality of path
 distributions in its prescribed marginal class. The nonlinear comparisons
 cover the certified regular or entropy classes on periodic domains.
+
+The [three new corollaries](docs/INTERVAL_COROLLARIES.md) apply the
+open-interval theorem of v2.1.0 to full-state real factors, positive
+factors under a local Feller bound and Heston–LSV with time-dependent
+parameters. Use `import LSV.Corollaries` on this branch. These additions
+postdate the release. The earlier proofs remain available unchanged.
 
 The [scientific limitations](AI/LIMITATIONS.md) describe the scope of each
 comparison and the open whole-space nonlinear uniqueness problem. See also

@@ -12,7 +12,7 @@ for command_name in lean lake python3; do
     exit 1
   }
 done
-for required_file in lean-toolchain LSV.lean verification/HestonAxioms.lean verification/IntervalAxioms.lean verification/PositiveFactorAxioms.lean verification/FluxEstimatesAxioms.lean Inspect.lean Verify.lean VendorAudit.lean scripts/check_docs.py scripts/audit_declarations.sh scripts/DeclarationDependencyGraph.lean VerificationImports.lean scripts/MathlibStatementMatches.lean scripts/audit_inventory.py scripts/CheckFoundations.lean scripts/measure_build.py scripts/MainTheoremBaseline.lean scripts/PublicDeclarationBaseline.lean scripts/check_public_baseline.py scripts/check_dependency_versions.py scripts/check_catalogue.py scripts/audit_sources.py scripts/ReadLeanImports.lean verification/audit/main-theorem-baseline.tsv verification/audit/public-declaration-baseline.tsv verification/audit/module-dependency-graph.json Examples.lean Examples/ConstantCoefficients.lean Examples/VariableLocalVariance.lean LSV/OriginalCalibratedWeakExistenceAudit.lean LSV/FormalizedResultsInventoryAudit.lean; do
+for required_file in lean-toolchain LSV.lean verification/HestonAxioms.lean verification/IntervalAxioms.lean verification/CorollaryAxioms.lean verification/PositiveFactorAxioms.lean verification/FluxEstimatesAxioms.lean Inspect.lean Verify.lean VendorAudit.lean scripts/check_docs.py scripts/audit_declarations.sh scripts/DeclarationDependencyGraph.lean VerificationImports.lean scripts/MathlibStatementMatches.lean scripts/audit_inventory.py scripts/CheckFoundations.lean scripts/measure_build.py scripts/MainTheoremBaseline.lean scripts/PublicDeclarationBaseline.lean scripts/check_public_baseline.py scripts/check_dependency_versions.py scripts/check_catalogue.py scripts/audit_sources.py scripts/ReadLeanImports.lean verification/audit/main-theorem-baseline.tsv verification/audit/public-declaration-baseline.tsv verification/audit/module-dependency-graph.json Examples.lean Examples/ConstantCoefficients.lean Examples/VariableLocalVariance.lean LSV/OriginalCalibratedWeakExistenceAudit.lean LSV/FormalizedResultsInventoryAudit.lean; do
   [[ -f "$required_file" ]] || {
     printf 'verify: missing project file: %s\n' "$required_file" >&2
     exit 1
@@ -91,6 +91,7 @@ run_logged inventory-axioms lake env lean LSV/FormalizedResultsInventoryAudit.le
 run_logged heston-axioms lake env lean verification/HestonAxioms.lean
 run_logged positive-factor-axioms lake env lean verification/PositiveFactorAxioms.lean
 run_logged interval-axioms lake env lean verification/IntervalAxioms.lean
+run_logged corollary-axioms lake env lean verification/CorollaryAxioms.lean
 run_logged flux-estimates-axioms lake env lean verification/FluxEstimatesAxioms.lean
 run_logged declaration-graph ./scripts/audit_declarations.sh
 run_logged mathlib-statement-matches lake env lean scripts/MathlibStatementMatches.lean
@@ -109,7 +110,7 @@ root, logs = map(Path, sys.argv[1:])
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 issues, axiom_names, counts = [], set(), {}
 
-for name in ("build", "library-inventory", "foundation-boundary", "examples", "public-declaration-baseline", "signatures", "main-theorem-baseline", "axioms", "vendor-axioms", "main-theorem-axioms", "inventory-axioms", "heston-axioms", "positive-factor-axioms", "interval-axioms", "flux-estimates-axioms", "declaration-graph", "docs"):
+for name in ("build", "library-inventory", "foundation-boundary", "examples", "public-declaration-baseline", "signatures", "main-theorem-baseline", "axioms", "vendor-axioms", "main-theorem-axioms", "inventory-axioms", "heston-axioms", "positive-factor-axioms", "interval-axioms", "corollary-axioms", "flux-estimates-axioms", "declaration-graph", "docs"):
     text = (logs / (name + ".txt")).read_text(encoding="utf-8")
     if re.search(r"warning: [^\n]*declaration uses .?sorry\b", text):
         issues.append(name + ": Lean reported a declaration with a proof hole")
@@ -124,6 +125,7 @@ for source_name, log_name in (
     ("verification/HestonAxioms.lean", "heston-axioms"),
     ("verification/PositiveFactorAxioms.lean", "positive-factor-axioms"),
     ("verification/IntervalAxioms.lean", "interval-axioms"),
+    ("verification/CorollaryAxioms.lean", "corollary-axioms"),
 ):
     source = (root / source_name).read_text(encoding="utf-8")
     output = (logs / (log_name + ".txt")).read_text(encoding="utf-8")

@@ -374,7 +374,7 @@ after `import LSV.StrongExistence.RealProfileStrongExistence`. [Lean source](../
 
 **Formal proof.** Construct finite conditional densities with fixed scalar marginal. Use entropy and confinement to identify the limiting fluxes and extend the forward equation to the plane. Superpose after a change of time, prove non-exit and reconstruct both Brownian drivers.
 
-**Scope.** The result selects a weak law. It provides neither nonlinear uniqueness nor the endpoint Sobolev exponent. Applications to individual coefficient families require separate proofs.
+**Scope.** The result selects a weak law. It provides neither nonlinear uniqueness nor the endpoint Sobolev exponent. Separate proofs specialize the construction to real, positive and time-dependent Heston factors.
 
 Lean declaration `LSV.Interval.calibrated_weak_existence`
 after `import LSV.Interval.GeneralTheorem`. [Lean source](../LSV/Interval/GeneralTheorem.lean)
@@ -449,6 +449,23 @@ after `import LSV.MainTheorems.HestonCalibratedWeakExistence`. [Lean source](../
 
 [Related Lean applications](../Examples/Heston.lean)
 
+### Heston–LSV with time-dependent parameters
+
+`dfm.calibration.interval-heston` · Level A · Certified
+
+**Hypotheses.** Assume Target and bounded positive Borel κ, θ, ξ with ξ bounded away from zero and Borel correlation uniformly below one in absolute value. The infimum ν of the simultaneous ratios 2κθ/ξ² is above one. The initial conditions are PositiveInitial at this index.
+
+**Conclusion.** One calibrated Heston–LSV weak solution with positive variance paths, true price martingale and both Sobolev estimates for every 1 < r < 2ν/(ν + 1).
+
+**Formal proof.** Realize the variance multiplier as y, verify the uniform boundary estimate from the pointwise ratios and specialize the positive-factor corollary with γ = 1 and ω = 0.
+
+**Scope.** The ratio need not attain its infimum. This result uses a strict threshold and does not cover ν = 1.
+
+Lean declaration `LSV.Interval.Corollaries.heston_calibrated_weak_existence`
+after `import LSV.Corollaries.Heston`. [Lean source](../LSV/Corollaries/Heston.lean)
+
+[Related Lean applications](../verification/CorollaryAxioms.lean)
+
 ### Pathwise uniqueness for planar equations with a fixed conditional moment
 
 `dfm.calibration.fixed-moment-pathwise-uniqueness` · Level A · Certified
@@ -482,6 +499,40 @@ Lean declaration `LSV.ClassicalCalibratedPeriodicSolution.comparator_entropy_pat
 after `import LSV.StrongExistence.PeriodicEntropyCorrelatedUniqueness`. [Lean source](../LSV/StrongExistence/PeriodicEntropyCorrelatedUniqueness.lean)
 
 [Related Lean applications](../AI/Domains/MathematicalFinance.md)
+
+### Positive factors under a local Feller bound
+
+`dfm.calibration.interval-positive` · Level A · Certified
+
+**Hypotheses.** Assume Target and the positive profile with diffusion s times the square root of the factor. The uniform local Feller index is at least ν > max(1, γ + ω). The joint law integrates the price, all positive integer factor powers and inverse powers of orders 0 < p < ν − 1, with positive initial factor.
+
+**Conclusion.** One weak solution stays positive simultaneously in time and has all calibration and Sobolev conclusions for 1 < r < 2ν/(ν + max(1, γ + ω)).
+
+**Formal proof.** Combine a direct and an inverse power before estimating the generator. Normalize their countable sum in the initial law and a common envelope. The dissipative term controls every inverse power of order below ν.
+
+**Scope.** No assumption of autonomy or global affine comparison is needed. The endpoint exponent and nonlinear uniqueness are outside this conclusion.
+
+Lean declaration `LSV.Interval.Corollaries.positive_factor_calibrated_weak_existence`
+after `import LSV.Corollaries.Positive`. [Lean source](../LSV/Corollaries/Positive.lean)
+
+[Related Lean applications](../verification/CorollaryAxioms.lean)
+
+### Real factors of class G0 from the open-interval theorem
+
+`dfm.calibration.interval-real` · Level A · Certified
+
+**Hypotheses.** Assume Target, the real profile with positive bounded factor diffusion, one-sided quadratic drift control and uniform sub-Gaussian growth. The joint initial law integrates the price and some positive Gaussian exponential of the factor squared.
+
+**Conclusion.** One calibrated weak solution has all open-interval conclusions, with both spatial Sobolev estimates for every 1 < r < 2.
+
+**Formal proof.** A Gaussian potential with exponentially decreasing exponent gives the required bounds for every finite power. Apply the open-interval theorem once.
+
+**Scope.** The law is selected. This statement does not give nonlinear uniqueness or the endpoint r = 2.
+
+Lean declaration `LSV.Interval.Corollaries.real_calibrated_weak_existence`
+after `import LSV.Corollaries.Real`. [Lean source](../LSV/Corollaries/Real.lean)
+
+[Related Lean applications](../verification/CorollaryAxioms.lean)
 
 ### Reciprocal conditional moment regularity
 

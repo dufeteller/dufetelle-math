@@ -146,7 +146,8 @@ The endpoint is excluded.
 
 This result does not assert uniqueness of the nonlinear path law, strong
 realization, strict positivity of the joint density or convergence rates.
-It does not derive any model-specific corollaries. Kernel checking applies
+The [three applications](INTERVAL_COROLLARIES.md) derive the real, positive
+and time-dependent Heston corollaries from this theorem. Kernel checking applies
 to the formal proof. The correspondence above explains the mathematical
 interpretation of its definitions.
 
