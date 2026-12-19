@@ -5342,6 +5342,23 @@ after `import DufetelleMath.MathematicalFinance.CIRBochnerCoefficientDerivative`
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Price regularity of the heavy CIR rank-one flux
+
+`dfm.finance.cir-heavy-rank-flux-orbit-regularity` · Level B · Certified
+
+**Hypotheses.** The three heavy coefficient orbits are smooth in the bounded Bochner space. The light state orbit is smooth in the square-integrable Bochner energy space.
+
+**Conclusion.** The normalized heavy rank-one flux pair has a smooth translation orbit of the same order in the heavy square-integrable pivot.
+
+**Formal proof.** The gamma moments commute with the price translation of the light graph. The heavy normalized coefficients multiply their lifted moments through a bounded Bochner bilinear map, with a zero vertical component.
+
+**Scope.** The result uses the two stationary CIR weights and the original gamma moments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.contDiff_cirBochnerHeavyRankFluxPairOrbit`
+after `import DufetelleMath.MathematicalFinance.CIRHeavyRankFluxOrbit`. [Lean source](../DufetelleMath/MathematicalFinance/CIRHeavyRankFluxOrbit.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Price shift adjoint for the stationary CIR energy graph
 
 `dfm.finance.cir-weighted-price-shift-adjoint` · Level B · Certified

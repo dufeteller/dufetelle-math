@@ -8845,6 +8845,30 @@
         "dfm.finance.cir-centered-strong-price-derivative-weak-tests"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-heavy-rank-flux-orbit-regularity",
+      "title": "Price regularity of the heavy CIR rank-one flux",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.contDiff_cirBochnerHeavyRankFluxPairOrbit",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRHeavyRankFluxOrbit",
+      "keywords": [
+        "CIR evolution",
+        "rank-one flux",
+        "stationary weights",
+        "price regularity"
+      ],
+      "status": "certified",
+      "hypotheses": "The three heavy coefficient orbits are smooth in the bounded Bochner space. The light state orbit is smooth in the square-integrable Bochner energy space.",
+      "conclusion": "The normalized heavy rank-one flux pair has a smooth translation orbit of the same order in the heavy square-integrable pivot.",
+      "proof": "The gamma moments commute with the price translation of the light graph. The heavy normalized coefficients multiply their lifted moments through a bounded Bochner bilinear map, with a zero vertical component.",
+      "limits": "The result uses the two stationary CIR weights and the original gamma moments.",
+      "related": [
+        "dfm.finance.cir-local-physical-evolution-orbit-regularity",
+        "dfm.finance.cir-bochner-price-coefficient-regularity"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
