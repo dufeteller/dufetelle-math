@@ -1,3 +1,7 @@
+-- Both historical routes export FiniteHorizonBrownian.relativeCompleted.
+-- Load the joint-path route first to preserve the named instance binder
+-- of the public LSV interface when the two routes are used together.
+import LSV.StrongExistence.JointFactorPathLaw
 import LSV
 import Foundations
 import FixedPointTheorems
