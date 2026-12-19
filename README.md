@@ -6,7 +6,7 @@ stochastic models. It builds on Mathlib’s measures, probability spaces,
 function spaces and integration theory. The project maintains its own
 mathematical interfaces, checked proofs and scientific documentation.
 
-[DufetelleMath 2.1.0 release](https://github.com/dufeteller/dufetelle-math/releases/tag/v2.1.0) ·
+[DufetelleMath 2.2.0 release](https://github.com/dufeteller/dufetelle-math/releases/tag/v2.2.0) ·
 [Version 2.0.0 API reference](https://dufeteller.github.io/dufetelle-math/)
 
 ## Start here
@@ -47,11 +47,21 @@ results that may be useful to Mathlib.
 
 Exact calibration means that the log-price law equals the scalar
 local-volatility law at every time. All four results accept joint initial
-laws. The real and positive profiles also provide a strong realization of
+laws. The earlier real and positive profiles also provide a strong realization of
 their selected weak law, preserving its conditional moment and price
 marginals. The fixed-moment law comparison establishes equality of path
 distributions in its prescribed marginal class. The nonlinear comparisons
 cover the certified regular or entropy classes on periodic domains.
+
+Version 2.2.0 adds [three corollaries](docs/INTERVAL_COROLLARIES.md)
+of the open-interval theorem of v2.1.0. They cover full-state real factors,
+positive factors under a local Feller bound and Heston–LSV with
+time-dependent parameters. Use `import LSV.Corollaries` to access all
+three. The earlier proofs remain available unchanged.
+
+[Guide en français](docs/COROLLAIRES.md) ·
+[Two-regime Heston example](verification/DeuxRegimes.lean) ·
+[Compatibility check](verification/Coexistence.lean)
 
 The [scientific limitations](AI/LIMITATIONS.md) describe the scope of each
 comparison and the open whole-space nonlinear uniqueness problem. See also
@@ -116,19 +126,19 @@ configured modules and audits transitive axioms using the standard list
 Generate a local API reference with `python3 scripts/build_documentation.py`.
 The [documentation notes](docs/README.md) give the entry paths.
 
-To use DufetelleMath 2.1.0 in another Lean project with the same toolchain,
+To use DufetelleMath 2.2.0 in another Lean project with the same toolchain,
 add this dependency to `lakefile.toml` and run `lake update`.
 
 ```toml
 [[require]]
 name = "DufetelleMath"
 git = "https://github.com/dufeteller/dufetelle-math.git"
-rev = "v2.1.0"
+rev = "v2.2.0"
 ```
 
 ## Citation and licence
 
-[CITATION.cff](CITATION.cff) describes version 2.1.0. Earlier releases have
+[CITATION.cff](CITATION.cff) describes version 2.2.0. Earlier releases have
 their own Zenodo records, including [2.0.0](https://zenodo.org/records/24922730)
 (DOI `10.5281/zenodo.24922730`) and [1.0.0](https://doi.org/10.5281/zenodo.24694796).
 Use the [concept DOI](https://doi.org/10.5281/zenodo.24694795) to refer to the project across releases.

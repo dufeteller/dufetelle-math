@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.2.0
+
+- Derive [three calibrated weak-existence corollaries](docs/INTERVAL_COROLLARIES.md)
+  from the general theorem of 2.1.0. Import `LSV.Corollaries` for the
+  full-state real and positive profiles and time-dependent Heston–LSV.
+- Prove the positive case under a local Feller bound. The initial inverse
+  moments have orders $0<p<\nu-1$. A single solution satisfies both
+  Sobolev estimates over the entire open range of exponents.
+- Keep the existing specialized proofs and their interfaces. Check the
+  proof dependencies, deterministic starts, transitive axioms and
+  [joint imports](verification/Coexistence.lean).
+- Add a [French guide](docs/COROLLAIRES.md) and a checked
+  [two-regime example](verification/DeuxRegimes.lean) with Feller index 2.
+
 ## 2.1.0
 
 - Prove [calibrated weak existence on an open factor interval](docs/OPEN_INTERVAL.md)

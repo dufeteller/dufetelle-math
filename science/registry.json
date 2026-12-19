@@ -142,12 +142,88 @@
       "hypotheses": "On a positive finite horizon assume the scalar variance and its weak price derivatives satisfy Target. The Borel full-state data satisfy Model, Potential, Directions and Bounds, with one time-dependent confinement function and a common power range. The joint initial law is supported on the strip and integrates the price and the initial potential.",
       "conclusion": "One law of continuous paths stays in the strip and solves the correlated equations with the exact current-price conditional moment at almost every time. It matches the scalar marginal at every time, has a strictly positive continuous log-price density at positive times and a true price martingale. One zero-extended occupation density satisfies both Sobolev estimates for every allowed exponent.",
       "proof": "Construct finite conditional densities with fixed scalar marginal. Use entropy and confinement to identify the limiting fluxes and extend the forward equation to the plane. Superpose after a change of time, prove non-exit and reconstruct both Brownian drivers.",
-      "limits": "The result selects a weak law. It provides neither nonlinear uniqueness nor the endpoint Sobolev exponent. Applications to individual coefficient families require separate proofs.",
+      "limits": "The result selects a weak law. It provides neither nonlinear uniqueness nor the endpoint Sobolev exponent. Separate proofs specialize the construction to real, positive and time-dependent Heston factors.",
       "related": [
         "dfm.calibration.real-weak-existence",
         "dfm.calibration.positive-weak-existence"
       ],
       "guide": "verification/IntervalAxioms.lean"
+    },
+    {
+      "id": "dfm.calibration.interval-real",
+      "title": "Real factors of class G0 from the open-interval theorem",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "LSV.Interval.Corollaries.real_calibrated_weak_existence",
+      "import_module": "LSV.Corollaries.Real",
+      "keywords": [
+        "real factor",
+        "full-state coefficients",
+        "G0",
+        "sub-Gaussian",
+        "weak derivatives"
+      ],
+      "status": "certified",
+      "hypotheses": "Assume Target, the real profile with positive bounded factor diffusion, one-sided quadratic drift control and uniform sub-Gaussian growth. The joint initial law integrates the price and some positive Gaussian exponential of the factor squared.",
+      "conclusion": "One calibrated weak solution has all open-interval conclusions, with both spatial Sobolev estimates for every 1 < r < 2.",
+      "proof": "A Gaussian potential with exponentially decreasing exponent gives the required bounds for every finite power. Apply the open-interval theorem once.",
+      "limits": "The law is selected. This statement does not give nonlinear uniqueness or the endpoint r = 2.",
+      "related": [
+        "dfm.calibration.open-interval-weak-existence",
+        "dfm.calibration.real-weak-existence"
+      ],
+      "guide": "verification/CorollaryAxioms.lean"
+    },
+    {
+      "id": "dfm.calibration.interval-positive",
+      "title": "Positive factors under a local Feller bound",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "LSV.Interval.Corollaries.positive_factor_calibrated_weak_existence",
+      "import_module": "LSV.Corollaries.Positive",
+      "keywords": [
+        "positive factors",
+        "local Feller",
+        "P1-P4",
+        "state-dependent correlation",
+        "inverse moments"
+      ],
+      "status": "certified",
+      "hypotheses": "Assume Target and the positive profile with diffusion s times the square root of the factor. The uniform local Feller index is at least ν > max(1, γ + ω). The joint law integrates the price, all positive integer factor powers and inverse powers of orders 0 < p < ν − 1, with positive initial factor.",
+      "conclusion": "One weak solution stays positive simultaneously in time and has all calibration and Sobolev conclusions for 1 < r < 2ν/(ν + max(1, γ + ω)).",
+      "proof": "Combine a direct and an inverse power before estimating the generator. Normalize their countable sum in the initial law and a common envelope. The dissipative term controls every inverse power of order below ν.",
+      "limits": "No assumption of autonomy or global affine comparison is needed. The endpoint exponent and nonlinear uniqueness are outside this conclusion.",
+      "related": [
+        "dfm.calibration.open-interval-weak-existence",
+        "dfm.calibration.positive-weak-existence",
+        "dfm.calibration.interval-heston"
+      ],
+      "guide": "verification/CorollaryAxioms.lean"
+    },
+    {
+      "id": "dfm.calibration.interval-heston",
+      "title": "Heston–LSV with time-dependent parameters",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "LSV.Interval.Corollaries.heston_calibrated_weak_existence",
+      "import_module": "LSV.Corollaries.Heston",
+      "keywords": [
+        "Heston",
+        "time-dependent parameters",
+        "CIR",
+        "calibration",
+        "strict Feller"
+      ],
+      "status": "certified",
+      "hypotheses": "Assume Target and bounded positive Borel κ, θ, ξ with ξ bounded away from zero and Borel correlation uniformly below one in absolute value. The infimum ν of the simultaneous ratios 2κθ/ξ² is above one. The initial conditions are PositiveInitial at this index.",
+      "conclusion": "One calibrated Heston–LSV weak solution with positive variance paths, true price martingale and both Sobolev estimates for every 1 < r < 2ν/(ν + 1).",
+      "proof": "Realize the variance multiplier as y, verify the uniform boundary estimate from the pointwise ratios and specialize the positive-factor corollary with γ = 1 and ω = 0.",
+      "limits": "The ratio need not attain its infimum. This result uses a strict threshold and does not cover ν = 1.",
+      "related": [
+        "dfm.calibration.interval-positive",
+        "dfm.calibration.heston-weak-existence"
+      ],
+      "guide": "verification/CorollaryAxioms.lean"
     },
     {
       "id": "dfm.calibration.periodic-comparator-superposition",
