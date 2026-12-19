@@ -40,12 +40,13 @@ import LSV.MainTheorems.CalibratedWeakExistence
 import LSV.MainTheorems.HestonCalibratedWeakExistence
 import LSV.PositiveFactor
 import LSV.Calibration.FluxEstimates
+import LSV.Interval.GeneralTheorem
 
 /-!
 # Local stochastic volatility
 
 The broad entry point for the analytic and probabilistic LSV development.
 Use the domain entry points in `LSV.MainTheorems`, `LSV.Scalar`,
-`LSV.Periodic`, `LSV.Calibration`, `LSV.Analysis` and `LSV.Time`
+`LSV.Interval.GeneralTheorem`, `LSV.Periodic`, `LSV.Calibration`, `LSV.Analysis` and `LSV.Time`
 when a more focused import is sufficient.
 -/

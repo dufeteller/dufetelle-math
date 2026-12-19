@@ -6,7 +6,7 @@ stochastic models. It builds on Mathlib’s measures, probability spaces,
 function spaces and integration theory. The project maintains its own
 mathematical interfaces, checked proofs and scientific documentation.
 
-[DufetelleMath 2.0.0 release](https://github.com/dufeteller/dufetelle-math/releases/tag/v2.0.0) ·
+[DufetelleMath 2.1.0 release](https://github.com/dufeteller/dufetelle-math/releases/tag/v2.1.0) ·
 [Version 2.0.0 API reference](https://dufeteller.github.io/dufetelle-math/)
 
 ## Start here
@@ -40,12 +40,13 @@ results that may be useful to Mathlib.
 
 | Model | What Lean proves | Mathematical guide |
 | --- | --- | --- |
+| General open interval | One calibrated weak solution for full-state coefficients under a time-dependent Lyapunov bound, with pathwise confinement and two simultaneous Sobolev estimates on the full plane | [Open-interval theorem](docs/OPEN_INTERVAL.md) |
 | G0, with a real-valued factor | Calibrated weak existence, a strictly positive log-price density for positive times, and Sobolev regularity of occupation density roots for $1<r<2$ | [G0 assumptions and conclusions](docs/G0_FORMAL_SCOPE.md) |
 | Heston–LSV, with a positive CIR factor | Calibrated weak existence for the strict Feller ratio $\nu>1$, and Sobolev regularity of occupation density roots for $1<r<2\nu/(1+\nu)$ | [Heston assumptions and conclusions](docs/HESTON_FORMAL_SCOPE.md) |
 | Positive factors under (P1)–(P4) | Calibrated weak existence with state-dependent correlation and Sobolev regularity of occupation density roots for $1<r<2\nu/(\nu+g_*)$, where $g_*=\max(1,\gamma+\omega)$ | [Positive-factor assumptions and conclusions](docs/POSITIVE_FACTOR_FORMAL_SCOPE.md) |
 
 Exact calibration means that the log-price law equals the scalar
-local-volatility law at every time. The three branches accept joint initial
+local-volatility law at every time. All four results accept joint initial
 laws. The real and positive profiles also provide a strong realization of
 their selected weak law, preserving its conditional moment and price
 marginals. The fixed-moment law comparison establishes equality of path
@@ -78,6 +79,8 @@ example {f : ℝ → ℝ} {a b : ℝ} (hf : AbsolutelyContinuousOnInterval f a b
 
 ## Follow the proofs
 
+The [open-interval proof](docs/OPEN_INTERVAL.md#proof-route) constructs a joint
+law from conditional densities, then realizes the equation on continuous paths.
 The [G0 proof route](docs/G0_FORMAL_SCOPE.md#proof-structure) starts from
 the scalar target diffusion and constructs a joint probability law.
 The [Heston proof route](docs/HESTON_FORMAL_SCOPE.md#proof-structure)
@@ -113,21 +116,21 @@ configured modules and audits transitive axioms using the standard list
 Generate a local API reference with `python3 scripts/build_documentation.py`.
 The [documentation notes](docs/README.md) give the entry paths.
 
-To use the library from another Lean project
-with the same toolchain, add the dependency below and run `lake update`.
-The release tag pins the library version.
+To use DufetelleMath 2.1.0 in another Lean project with the same toolchain,
+add this dependency to `lakefile.toml` and run `lake update`.
 
 ```toml
 [[require]]
 name = "DufetelleMath"
 git = "https://github.com/dufeteller/dufetelle-math.git"
-rev = "v2.0.0"
+rev = "v2.1.0"
 ```
 
 ## Citation and licence
 
-[CITATION.cff](CITATION.cff) describes version 2.0.0. Cite this release
-using DOI `10.5281/zenodo.24922730`. [Version 2.0.0 on Zenodo](https://zenodo.org/records/24922730)
+[CITATION.cff](CITATION.cff) describes version 2.1.0. Earlier releases have
+their own Zenodo records, including [2.0.0](https://zenodo.org/records/24922730)
+(DOI `10.5281/zenodo.24922730`) and [1.0.0](https://doi.org/10.5281/zenodo.24694796).
 Use the [concept DOI](https://doi.org/10.5281/zenodo.24694795) to refer to the project across releases.
 [Companion book](https://doi.org/10.5281/zenodo.23647895) ·
 [Research manuscript](https://doi.org/10.5281/zenodo.23594980)

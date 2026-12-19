@@ -364,6 +364,23 @@ after `import LSV.StrongExistence.RealProfileStrongExistence`. [Lean source](../
 
 [Related Lean applications](../Examples/ConstantCoefficients.lean)
 
+### Calibrated weak existence on an open factor interval
+
+`dfm.calibration.open-interval-weak-existence` · Level A · Certified
+
+**Hypotheses.** On a positive finite horizon assume the scalar variance and its weak price derivatives satisfy Target. The Borel full-state data satisfy Model, Potential, Directions and Bounds, with one time-dependent confinement function and a common power range. The joint initial law is supported on the strip and integrates the price and the initial potential.
+
+**Conclusion.** One law of continuous paths stays in the strip and solves the correlated equations with the exact current-price conditional moment at almost every time. It matches the scalar marginal at every time, has a strictly positive continuous log-price density at positive times and a true price martingale. One zero-extended occupation density satisfies both Sobolev estimates for every allowed exponent.
+
+**Formal proof.** Construct finite conditional densities with fixed scalar marginal. Use entropy and confinement to identify the limiting fluxes and extend the forward equation to the plane. Superpose after a change of time, prove non-exit and reconstruct both Brownian drivers.
+
+**Scope.** The result selects a weak law. It provides neither nonlinear uniqueness nor the endpoint Sobolev exponent. Applications to individual coefficient families require separate proofs.
+
+Lean declaration `LSV.Interval.calibrated_weak_existence`
+after `import LSV.Interval.GeneralTheorem`. [Lean source](../LSV/Interval/GeneralTheorem.lean)
+
+[Related Lean applications](../verification/IntervalAxioms.lean)
+
 ### Calibrated weak existence with a positive factor
 
 `dfm.calibration.positive-weak-existence` · Level A · Certified

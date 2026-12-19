@@ -91,6 +91,7 @@ def domain_and_tier(row: dict, entry: dict | None, table: dict) -> tuple[str, st
         "LSV.Time": "analysis",
         "LSV.Calibration": "mathematical-finance",
         "LSV.Heston": "mathematical-finance",
+        "LSV.Interval": "mathematical-finance",
         "LSV.PositiveFactor": "mathematical-finance",
     }
     for prefix, domain in domains.items():
