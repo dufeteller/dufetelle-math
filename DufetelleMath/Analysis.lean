@@ -47,6 +47,10 @@ import Foundations.Analysis.UnitIntervalPrimitiveBound
 import Foundations.Analysis.BochnerScalarMultiplication
 import Foundations.Analysis.BochnerBilinearMixed
 import Foundations.Analysis.BochnerEnergyFormClass
+import Foundations.Analysis.SmoothBochnerEnergyForm
+import Foundations.Analysis.BoundedBochnerTimePath
+import Foundations.Analysis.BoundedFormClassGardingInverse
+import Foundations.Analysis.ConstantBochnerTimeNorm
 import Foundations.Analysis.BochnerTranslationDerivative
 import Foundations.Analysis.EvolutionHeavyLift
 import Foundations.Analysis.BochnerWeakDerivativeExtraction

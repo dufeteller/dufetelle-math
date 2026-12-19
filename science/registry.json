@@ -8821,6 +8821,30 @@
         "dfm.analysis.smooth-linear-evolution-derivative-bound"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-local-physical-evolution-orbit-regularity",
+      "title": "Higher price regularity of the local CIR evolution",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.contDiff_cirLocalPhysicalEvolutionOrbit",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRLocalTranslatedEvolutionRegularity",
+      "keywords": [
+        "CIR evolution",
+        "stationary weights",
+        "price regularity",
+        "Bochner space"
+      ],
+      "status": "certified",
+      "hypotheses": "The translated physical coefficient and normalized flux paths have finite order smoothness in their respective Bochner spaces. The local base operator is invertible, and the zero-trace state solves the base equation.",
+      "conclusion": "The state orbit under price translation has the same smoothness in the full zero-trace time graph at either stationary weight.",
+      "proof": "Translate the local current and the test by the physical adjoint identity. The bounded form class and the flux load have smooth parameter dependence. Inverting the translated graph equation at the origin and applying the translation law gives smoothness along the orbit.",
+      "limits": "The result assumes the invertible local base operator and the stated data smoothness.",
+      "related": [
+        "dfm.finance.cir-bochner-price-coefficient-regularity",
+        "dfm.finance.cir-centered-strong-price-derivative-weak-tests"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

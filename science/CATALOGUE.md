@@ -5240,6 +5240,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLightHeavyRankForcing`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Higher price regularity of the local CIR evolution
+
+`dfm.finance.cir-local-physical-evolution-orbit-regularity` · Level B · Certified
+
+**Hypotheses.** The translated physical coefficient and normalized flux paths have finite order smoothness in their respective Bochner spaces. The local base operator is invertible, and the zero-trace state solves the base equation.
+
+**Conclusion.** The state orbit under price translation has the same smoothness in the full zero-trace time graph at either stationary weight.
+
+**Formal proof.** Translate the local current and the test by the physical adjoint identity. The bounded form class and the flux load have smooth parameter dependence. Inverting the translated graph equation at the origin and applying the translation law gives smoothness along the orbit.
+
+**Scope.** The result assumes the invertible local base operator and the stated data smoothness.
+
+Lean declaration `DufetelleMath.MathematicalFinance.contDiff_cirLocalPhysicalEvolutionOrbit`
+after `import DufetelleMath.MathematicalFinance.CIRLocalTranslatedEvolutionRegularity`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLocalTranslatedEvolutionRegularity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Local stationary CIR Gårding inequality at both energy weights
 
 `dfm.finance.cir-stationary-local-garding` · Level B · Certified
