@@ -8797,6 +8797,30 @@
         "dfm.finance.cir-bochner-price-coefficient-regularity"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-centered-strong-price-derivative-weak-tests",
+      "title": "Distributional identification of a centered CIR time-graph derivative",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirCenteredZeroTracePriceDerivative_weakTests",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRTimeGraphShiftWeakDerivative",
+      "keywords": [
+        "CIR evolution",
+        "centered graph",
+        "strong derivative",
+        "distributional tests"
+      ],
+      "status": "certified",
+      "hypotheses": "The centered zero-trace time graph has a strong derivative under price translation at zero displacement.",
+      "conclusion": "The derivative state represents the weak spatial price derivative against every compact interior test as an identity of Bochner time classes.",
+      "proof": "The graph difference quotients converge strongly and project continuously to tested value coordinates. The spatial-test limit lifted to the Bochner space is the distributional pairing. Uniqueness of the strong limit identifies both expressions.",
+      "limits": "The result uses the stationary CIR weights and requires the strong translation derivative in the full centered time graph.",
+      "related": [
+        "dfm.finance.cir-centered-zero-trace-price-derivative",
+        "dfm.analysis.smooth-linear-evolution-derivative-bound"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

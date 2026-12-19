@@ -42,6 +42,10 @@ import Foundations.Analysis.HigherTranslationDerivatives
 import Foundations.Analysis.BoundedBochnerBilinear
 import Foundations.Analysis.SmoothTransportedEvolution
 import Foundations.Analysis.SmoothClassEvolutionTransport
+import Foundations.Analysis.UniformEvolutionDerivativeRecurrence
+import Foundations.Analysis.UnitIntervalPrimitiveBound
+import Foundations.Analysis.BochnerScalarMultiplication
+import Foundations.Analysis.BochnerBilinearMixed
 import Foundations.Analysis.BochnerEnergyFormClass
 import Foundations.Analysis.BochnerTranslationDerivative
 import Foundations.Analysis.EvolutionHeavyLift

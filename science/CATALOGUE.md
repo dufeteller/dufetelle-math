@@ -5070,6 +5070,23 @@ after `import DufetelleMath.MathematicalFinance.CIRWeightedEnergyGraph`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Distributional identification of a centered CIR time-graph derivative
+
+`dfm.finance.cir-centered-strong-price-derivative-weak-tests` · Level B · Certified
+
+**Hypotheses.** The centered zero-trace time graph has a strong derivative under price translation at zero displacement.
+
+**Conclusion.** The derivative state represents the weak spatial price derivative against every compact interior test as an identity of Bochner time classes.
+
+**Formal proof.** The graph difference quotients converge strongly and project continuously to tested value coordinates. The spatial-test limit lifted to the Bochner space is the distributional pairing. Uniqueness of the strong limit identifies both expressions.
+
+**Scope.** The result uses the stationary CIR weights and requires the strong translation derivative in the full centered time graph.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCenteredZeroTracePriceDerivative_weakTests`
+after `import DufetelleMath.MathematicalFinance.CIRTimeGraphShiftWeakDerivative`. [Lean source](../DufetelleMath/MathematicalFinance/CIRTimeGraphShiftWeakDerivative.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Exact conjugation of the moving CIR pivot equation
 
 `dfm.finance.cir-fixed-pivot-conjugation` · Level B · Certified
