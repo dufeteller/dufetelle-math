@@ -1,7 +1,7 @@
 # Three applications of the open-interval theorem
 
 The [general theorem](OPEN_INTERVAL.md) is the result released in v2.1.0.
-The three applications below are subsequent additions. Their hypotheses
+The three applications below were added in v2.2.0. Their hypotheses
 are the coefficient and initial-law conditions of Sections 8–10 of the
 French manuscript (V9). Lean constructs the Lyapunov function, verifies
 the analytic bounds and applies the general theorem.
@@ -23,6 +23,8 @@ All names in this guide are relative to `LSV.Interval.Corollaries`.
 | [Real factor](../LSV/Corollaries/Real.lean) | `LSV.Corollaries.Real` | `RealProfile`, price integrability and a Gaussian moment | $1<r<2$ |
 | [Positive factor](../LSV/Corollaries/Positive.lean) | `LSV.Corollaries.Positive` | `PositiveProfile`, `PositiveInitial` | $1<r<2\nu/(\nu+g_*)$ |
 | [Time-dependent Heston](../LSV/Corollaries/Heston.lean) | `LSV.Corollaries.Heston` | `HestonData`, strict Feller inequality, `PositiveInitial` | $1<r<2\nu/(\nu+1)$ |
+
+[Guide en français](COROLLAIRES.md) · [Two-regime Heston example](../verification/DeuxRegimes.lean)
 
 ## Reading the conclusion
 

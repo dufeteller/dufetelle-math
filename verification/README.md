@@ -11,7 +11,9 @@ main theorem, stochastic equations and principal proof steps are checked by
 [PositiveFactorAxioms.lean](PositiveFactorAxioms.lean) and the verifier.
 [CorollaryAxioms.lean](CorollaryAxioms.lean) checks the three applications
 of the open-interval theorem, their direct proof dependencies, deterministic
-starts and transitive axiom sets.
+starts and transitive axiom sets. [Coexistence.lean](Coexistence.lean)
+checks both generations of theorems together. [DeuxRegimes.lean](DeuxRegimes.lean)
+applies the time-dependent Heston theorem to a two-regime example.
 
 The script inventories dependencies and declarations, locates the catalogue
 entries in the Lean environment and checks local Markdown links. Output is
