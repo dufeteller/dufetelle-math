@@ -7093,6 +7093,23 @@ after `import DufetelleMath.MathematicalFinance.CIRTimePriceLocalization`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform two-weight order-zero inverse at the stationary initial-price reference
+
+`dfm.finance.cir-stationary-initial-price-uniform-paired-inverse` · Level B · Certified
+
+**Hypotheses.** Gamma shape above one, positive rate and volatility parameter, the stationary initial-price tail parameter at least one, a strict correlation cap, a common first derivative budget and variance below the common positive threshold.
+
+**Conclusion.** The complete light and local heavy inverses and the compatible paired solution are bounded independently of center and initial subinterval below a fixed maximum horizon.
+
+**Formal proof.** The stationary physical coefficients have common envelopes and Gårding constants. The scalar and centered light blocks give the complete light inverse. Matching the heavy local solve with the light source identifies the physical state.
+
+**Scope.** The estimate covers order-zero evolution at the stationary initial-price reference.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirStationaryInitialPriceUniformPairedBudget`
+after `import DufetelleMath.MathematicalFinance.CIRStationaryInitialPriceUniformPairedBudget`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryInitialPriceUniformPairedBudget.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Unit-band Sobolev estimate for the normalized CIR moment
 
 `dfm.finance.cir-normalized-moment-unit-band-sobolev` · Level B · Certified

@@ -11084,6 +11084,27 @@
       "limits": "The operator acts on the unit band at the given center.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-stationary-initial-price-uniform-paired-inverse",
+      "title": "Uniform two-weight order-zero inverse at the stationary initial-price reference",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirStationaryInitialPriceUniformPairedBudget",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRStationaryInitialPriceUniformPairedBudget",
+      "keywords": [
+        "CIR",
+        "fixed correlation",
+        "stationary reference",
+        "two weights"
+      ],
+      "status": "certified",
+      "hypotheses": "Gamma shape above one, positive rate and volatility parameter, the stationary initial-price tail parameter at least one, a strict correlation cap, a common first derivative budget and variance below the common positive threshold.",
+      "conclusion": "The complete light and local heavy inverses and the compatible paired solution are bounded independently of center and initial subinterval below a fixed maximum horizon.",
+      "proof": "The stationary physical coefficients have common envelopes and Gårding constants. The scalar and centered light blocks give the complete light inverse. Matching the heavy local solve with the light source identifies the physical state.",
+      "limits": "The estimate covers order-zero evolution at the stationary initial-price reference.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
