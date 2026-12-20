@@ -5019,6 +5019,23 @@ after `import DufetelleMath.MathematicalFinance.WeightedBorelMarkedPrice`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analytic finite marked payoff on the stationary CIR pivot
+
+`dfm.finance.cir-finite-marked-pivot-payoff` · Level B · Certified
+
+**Hypotheses.** Fixed stationary CIR pivot and finite interval durations, analytic dependence of the bounded forms, an invertible zero-trace evolution and Gårding bound at the reference on each interval, bounded fixed marking operators and payoff, and an analytic initial field.
+
+**Conclusion.** The finite composition of weak stationary CIR terminal propagators and marks has an analytic payoff at the reference and a local quadratic price Taylor remainder.
+
+**Formal proof.** Obtain each nearby interval inverse and terminal trace by dense-pivot perturbation. Induct on the marking list with bounded bilinear evaluation and apply the local analytic difference estimate.
+
+**Scope.** The result is for weak stationary-pivot propagation. Stochastic identification of the marked laws is a separate hypothesis.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_analytic_cirMarkedPivotPayoff`
+after `import DufetelleMath.MathematicalFinance.CIRMarkedPivotPayoff`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMarkedPivotPayoff.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic propagation of a frozen CIR physical pivot
 
 `dfm.finance.cir-frozen-analytic-pivot-propagation` · Level B · Certified

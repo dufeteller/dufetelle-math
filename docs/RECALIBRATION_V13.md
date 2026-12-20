@@ -2040,9 +2040,7 @@ borne du score logarithmique de la marginale compare le supremum de Q
 sur chaque bande unitaire à la masse de la bande. La somme fournit
 l’injection L² globale de chaque composante de la trace locale. Sous
 appariement des propagateurs et des tests à la loi de Markov, le prix
-du produit de coupons boréliens est analytique. La construction des
-propagateurs faibles non compacts et la vérification de cet appariement
-pour la diffusion restent ouvertes.
+du produit de coupons boréliens est analytique. Les [propagateurs faibles CIR stationnaires](../DufetelleMath/MathematicalFinance/CIRMarkedPivotPayoff.lean) se composent pour une liste finie de dates. Sous l’analyticité des formes physiques de chaque intervalle et le bilan de Gårding à la référence, leur produit marqué donne un paiement analytique et un reste quadratique du prix. L’appariement de cette propagation faible à la loi de Markov de la diffusion reste à établir.
 [Marques boréliennes sur la trace](../Foundations/Analysis/WeightedBorelMarks.lean) · [Borne par bandes](../DufetelleMath/MathematicalFinance/PriceBandWeightEmbedding.lean) · [Prix sous la loi jointe](../DufetelleMath/MathematicalFinance/WeightedBorelMarkedPrice.lean)
 
 ## Risque des paiements sur le prix au §7

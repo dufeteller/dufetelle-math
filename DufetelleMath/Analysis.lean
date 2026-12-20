@@ -167,6 +167,7 @@ import Foundations.Analysis.BochnerDualRepresentation
 import Foundations.Analysis.LinearLeastSquaresResidual
 import Foundations.Analysis.AnalyticTerminalPayoff
 import Foundations.Analysis.AnalyticMarkedPropagation
+import Foundations.Analysis.MarkedPropagationRemainder
 import Foundations.Analysis.ComplexPriceCauchy
 import Foundations.Analysis.NonlinearResidualPayoff
 import Foundations.Analysis.FourierMarkedPayoff

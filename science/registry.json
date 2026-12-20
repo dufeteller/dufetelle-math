@@ -9895,6 +9895,28 @@
       "limits": "The derivative is at zero tilt from nonnegative tilts and is measured in the price pivot norm.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-finite-marked-pivot-payoff",
+      "title": "Analytic finite marked payoff on the stationary CIR pivot",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_analytic_cirMarkedPivotPayoff",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMarkedPivotPayoff",
+      "keywords": [
+        "CIR",
+        "propagator",
+        "marked payoff",
+        "analyticity",
+        "quadratic remainder"
+      ],
+      "status": "certified",
+      "hypotheses": "Fixed stationary CIR pivot and finite interval durations, analytic dependence of the bounded forms, an invertible zero-trace evolution and Gårding bound at the reference on each interval, bounded fixed marking operators and payoff, and an analytic initial field.",
+      "conclusion": "The finite composition of weak stationary CIR terminal propagators and marks has an analytic payoff at the reference and a local quadratic price Taylor remainder.",
+      "proof": "Obtain each nearby interval inverse and terminal trace by dense-pivot perturbation. Induct on the marking list with bounded bilinear evaluation and apply the local analytic difference estimate.",
+      "limits": "The result is for weak stationary-pivot propagation. Stochastic identification of the marked laws is a separate hypothesis.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
