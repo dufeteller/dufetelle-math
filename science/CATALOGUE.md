@@ -5563,6 +5563,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPriceShiftMoments`. [Lean sou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Unit-band Sobolev estimate for the normalized CIR moment
+
+`dfm.finance.cir-normalized-moment-unit-band-sobolev` · Level B · Certified
+
+**Hypotheses.** The state belongs to the physical stationary CIR graph with either factor weight and the original gamma shape is greater than one.
+
+**Conclusion.** The normalized gamma moment has an absolutely continuous representative and a uniform price supremum estimate on the unit band, using the physical state and horizontal jet norms.
+
+**Formal proof.** The original gamma projection has its weak price derivative in the weighted pivot. A uniform lower density bound on the unit band converts the two weighted L² norms, and the absolutely continuous representative satisfies the one-dimensional primitive estimate.
+
+**Scope.** The result concerns each spatial graph state and the given stationary price localization.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirNormalizedMoment_unitBandBound`
+after `import DufetelleMath.MathematicalFinance.CIRMomentUnitInterval`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMomentUnitInterval.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Vanishing of the centered light CIR form on factor-constant tests
 
 `dfm.finance.cir-centered-form-constant-test` · Level B · Certified

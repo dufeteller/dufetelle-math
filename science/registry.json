@@ -8917,6 +8917,30 @@
         "dfm.finance.cir-centered-physical-class-garding-inverse"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-normalized-moment-unit-band-sobolev",
+      "title": "Unit-band Sobolev estimate for the normalized CIR moment",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirNormalizedMoment_unitBandBound",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMomentUnitInterval",
+      "keywords": [
+        "CIR evolution",
+        "gamma moment",
+        "Sobolev bound",
+        "price localization"
+      ],
+      "status": "certified",
+      "hypotheses": "The state belongs to the physical stationary CIR graph with either factor weight and the original gamma shape is greater than one.",
+      "conclusion": "The normalized gamma moment has an absolutely continuous representative and a uniform price supremum estimate on the unit band, using the physical state and horizontal jet norms.",
+      "proof": "The original gamma projection has its weak price derivative in the weighted pivot. A uniform lower density bound on the unit band converts the two weighted L² norms, and the absolutely continuous representative satisfies the one-dimensional primitive estimate.",
+      "limits": "The result concerns each spatial graph state and the given stationary price localization.",
+      "related": [
+        "dfm.finance.cir-local-physical-price-jet",
+        "dfm.finance.cir-centered-strong-price-derivative-weak-tests"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

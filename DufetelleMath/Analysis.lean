@@ -50,6 +50,11 @@ import Foundations.Analysis.BochnerEnergyFormClass
 import Foundations.Analysis.SmoothBochnerEnergyForm
 import Foundations.Analysis.BilinearJetNorm
 import Foundations.Analysis.BochnerPairJet
+import Foundations.Analysis.BochnerOperatorFamilyJetNorm
+import Foundations.Analysis.UniformGardingEstimate
+import Foundations.Analysis.LocallyIntegrableWeightedPrice
+import Foundations.Analysis.WeakScalarUnitIntervalBound
+import Foundations.Analysis.UnitIntervalScalarSobolevProduct
 import Foundations.Analysis.BochnerEnergyFormJetNorm
 import Foundations.Analysis.BoundedBochnerTimePath
 import Foundations.Analysis.BoundedFormClassGardingInverse
