@@ -5257,6 +5257,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCenteredEnergyGraph`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Compatible light and heavy CIR evolutions along one physical price path
+
+`dfm.finance.cir-matched-stationary-two-weight-price-path` · Level B · Certified
+
+**Hypotheses.** Fixed stationary gamma parameters, one physical price coefficient path, a square-integrable heavy flux, inverse maps for the full light and local heavy equations, and injectivity of the local light equation.
+
+**Conclusion.** The complete light solve and the heavy local solve with the projected rank correction give the same Bochner state after restriction. Both solve bounds use their corresponding physical loads.
+
+**Formal proof.** Lift each price coefficient to the two weights. The exact local form and load identities on divided tests transfer the heavy evolution to the light equation, where injectivity identifies the restricted state.
+
+**Scope.** The hypothesis supplies the diagonal inverses and the local light injectivity.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirStationaryCoupledPathSolve`
+after `import DufetelleMath.MathematicalFinance.CIRStationaryCoupledPathSolve`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryCoupledPathSolve.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Complete two-weight data space for normalized CIR fluxes
 
 `dfm.finance.cir-reinforced-two-weight-flux-space` · Level B · Certified

@@ -10286,6 +10286,30 @@
         "dfm.finance.cir-pivot-coefficient-fibre-realization"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-matched-stationary-two-weight-price-path",
+      "title": "Compatible light and heavy CIR evolutions along one physical price path",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirStationaryCoupledPathSolve",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRStationaryCoupledPathSolve",
+      "keywords": [
+        "CIR",
+        "two weights",
+        "price path",
+        "Bochner evolution",
+        "rank-one load"
+      ],
+      "status": "certified",
+      "hypotheses": "Fixed stationary gamma parameters, one physical price coefficient path, a square-integrable heavy flux, inverse maps for the full light and local heavy equations, and injectivity of the local light equation.",
+      "conclusion": "The complete light solve and the heavy local solve with the projected rank correction give the same Bochner state after restriction. Both solve bounds use their corresponding physical loads.",
+      "proof": "Lift each price coefficient to the two weights. The exact local form and load identities on divided tests transfer the heavy evolution to the light equation, where injectivity identifies the restricted state.",
+      "limits": "The hypothesis supplies the diagonal inverses and the local light injectivity.",
+      "related": [
+        "dfm.finance.cir-physical-scalar-uniform-price-path-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
