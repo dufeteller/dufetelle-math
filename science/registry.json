@@ -9085,6 +9085,29 @@
         "dfm.finance.cir-uniform-centered-physical-inverse"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-local-form-negative-part",
+      "title": "Negative-part testing of the local CIR spatial form",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirLocalSpatialForm_negativePart",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRNegativePartLocality",
+      "keywords": [
+        "CIR evolution",
+        "negative part",
+        "local form",
+        "weighted energy"
+      ],
+      "status": "certified",
+      "hypotheses": "The stationary CIR factor has shape greater than one. The state belongs to the closed energy graph at either stationary weight, and the form uses bounded physical coefficients.",
+      "conclusion": "Testing a state against its negative part gives the opposite of the local spatial form on the negative part alone.",
+      "proof": "The closed energy jet of the negative part is supported on the set where the pivot is strictly negative. There the jet of the sum of the state and its negative part is zero. Each local flux and reaction pairing respects these pointwise identities.",
+      "limits": "The identity is spatial. Passing to the time energy balance also uses the weak time primitive.",
+      "related": [
+        "dfm.finance.cir-negative-part-closed-energy-graph"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

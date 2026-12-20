@@ -5359,6 +5359,23 @@ after `import DufetelleMath.MathematicalFinance.CIRNegativePartGraph`. [Lean sou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Negative-part testing of the local CIR spatial form
+
+`dfm.finance.cir-local-form-negative-part` · Level B · Certified
+
+**Hypotheses.** The stationary CIR factor has shape greater than one. The state belongs to the closed energy graph at either stationary weight, and the form uses bounded physical coefficients.
+
+**Conclusion.** Testing a state against its negative part gives the opposite of the local spatial form on the negative part alone.
+
+**Formal proof.** The closed energy jet of the negative part is supported on the set where the pivot is strictly negative. There the jet of the sum of the state and its negative part is zero. Each local flux and reaction pairing respects these pointwise identities.
+
+**Scope.** The identity is spatial. Passing to the time energy balance also uses the weak time primitive.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirLocalSpatialForm_negativePart`
+after `import DufetelleMath.MathematicalFinance.CIRNegativePartLocality`. [Lean source](../DufetelleMath/MathematicalFinance/CIRNegativePartLocality.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Operator-norm bound for the physical CIR price commutator
 
 `dfm.finance.cir-physical-spatial-price-commutator` · Level B · Certified
