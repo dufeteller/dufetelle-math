@@ -5291,6 +5291,23 @@ after `import DufetelleMath.MathematicalFinance.CIRContinuousCoefficientEvolutio
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Center transport of the stationary physical CIR solves
+
+`dfm.finance.cir-stationary-physical-solve-center-transport` · Level B · Certified
+
+**Hypotheses.** Matching normalized flux representatives at two centers and injectivity of the stationary complete light evolution.
+
+**Conclusion.** The complete light solutions give the same state after recentering. The companion theorem transports the ranked heavy solve when its light states match.
+
+**Formal proof.** Recenter the stationary signed test score and use the exact representative equalities for the common drift, covariance, and zero reaction.
+
+**Scope.** This transport concerns the order-zero equations at fixed correlation.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirStationaryInitialPriceLightSolve_changeCenter`
+after `import DufetelleMath.MathematicalFinance.CIRStationaryInitialPricePhysicalSolveCenters`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryInitialPricePhysicalSolveCenters.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Centered CIR kernel transport under gamma tilt
 
 `dfm.finance.cir-moving-centered-kernel` · Level B · Certified

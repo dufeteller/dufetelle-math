@@ -11210,6 +11210,27 @@
       "limits": "The product rule concerns the continuous pivot trace recovered in the light factor pivot.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-stationary-physical-solve-center-transport",
+      "title": "Center transport of the stationary physical CIR solves",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirStationaryInitialPriceLightSolve_changeCenter",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRStationaryInitialPricePhysicalSolveCenters",
+      "keywords": [
+        "CIR",
+        "stationary initial price",
+        "fixed correlation",
+        "center transport"
+      ],
+      "status": "certified",
+      "hypotheses": "Matching normalized flux representatives at two centers and injectivity of the stationary complete light evolution.",
+      "conclusion": "The complete light solutions give the same state after recentering. The companion theorem transports the ranked heavy solve when its light states match.",
+      "proof": "Recenter the stationary signed test score and use the exact representative equalities for the common drift, covariance, and zero reaction.",
+      "limits": "This transport concerns the order-zero equations at fixed correlation.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
