@@ -11652,6 +11652,31 @@
         "dfm.finance.cir-physical-paired-price-jets"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-uniform-scalar-time-algebra",
+      "title": "Analytic reciprocal and square root for uniform scalar CIR price jets",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirScalarPriceTimeAlgebra_unit_series",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRScalarPriceTimeAlgebra",
+      "keywords": [
+        "CIR",
+        "mixed norm",
+        "weak price derivatives",
+        "Banach algebra",
+        "square root"
+      ],
+      "status": "certified",
+      "hypotheses": "A nonnegative finite horizon and integer order s ≥ 2. Compatible scalar jets have continuous weighted pivot traces up to order s and square-integrable derivatives up to order s + 1, uniformly over integer price centers.",
+      "conclusion": "Pointwise multiplication is bounded in the original mixed norm with a constant depending only on s. In the equivalent submultiplicative norm the reciprocal and square root of one plus a perturbation have convergent power series on the open unit ball. At each date and price they agree with the ordinary real reciprocal and positive square root.",
+      "proof": "Choose common bounded representatives of the lower derivatives. Apply the weighted Leibniz estimate at each center, assemble the compatible product traces and use faithful pointwise evaluation. Contractivity of real characters identifies the branches of the two series.",
+      "limits": "The scalar product estimate does not include multiplication by an energy state with a factor variable. The nonlinear calibrated branch requires this additional mixed estimate.",
+      "related": [
+        "dfm.finance.cir-pointwise-stationary-higher-physical-inverse",
+        "dfm.finance.cir-compensated-higher-physical-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

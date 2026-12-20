@@ -13,6 +13,7 @@ import Foundations.Analysis.PointwiseScalarTimeProductPair
 import Foundations.Analysis.ScalarTimeLeibnizCoordinates
 import Foundations.Analysis.WeightedScalarPriceTimeProduct
 import Foundations.Analysis.WeightedScalarPriceTimeProductFromJets
+import Foundations.Analysis.UniformLocalPriceTimeProduct
 import Foundations.Analysis.PaddedUniformScalarMultipliers
 import Foundations.Analysis.ForcedFourierMode
 import Foundations.Analysis.ForcedFourierModalEstimates
@@ -110,6 +111,7 @@ import Foundations.Analysis.WeightedScalarPriceTimeConstant
 import Foundations.Analysis.WeightedScalarPriceTimeOnly
 import Foundations.Analysis.WeightedScalarSmoothPriceTimeJet
 import Foundations.Analysis.PointwiseBanachAlgebra
+import Foundations.Analysis.PointwiseUnitSeries
 import Foundations.Analysis.WeightedScalarPriceTimeCoordinates
 import Foundations.Analysis.ObservedOrbitJetIntertwining
 import Foundations.Analysis.ObservedOrbitJetLinearity

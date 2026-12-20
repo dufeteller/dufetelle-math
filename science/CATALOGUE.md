@@ -5240,6 +5240,23 @@ after `import DufetelleMath.MathematicalFinance.CIRAnalyticLocalPivotTerminal`. 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analytic reciprocal and square root for uniform scalar CIR price jets
+
+`dfm.finance.cir-uniform-scalar-time-algebra` · Level B · Certified
+
+**Hypotheses.** A nonnegative finite horizon and integer order s ≥ 2. Compatible scalar jets have continuous weighted pivot traces up to order s and square-integrable derivatives up to order s + 1, uniformly over integer price centers.
+
+**Conclusion.** Pointwise multiplication is bounded in the original mixed norm with a constant depending only on s. In the equivalent submultiplicative norm the reciprocal and square root of one plus a perturbation have convergent power series on the open unit ball. At each date and price they agree with the ordinary real reciprocal and positive square root.
+
+**Formal proof.** Choose common bounded representatives of the lower derivatives. Apply the weighted Leibniz estimate at each center, assemble the compatible product traces and use faithful pointwise evaluation. Contractivity of real characters identifies the branches of the two series.
+
+**Scope.** The scalar product estimate does not include multiplication by an energy state with a factor variable. The nonlinear calibrated branch requires this additional mixed estimate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirScalarPriceTimeAlgebra_unit_series`
+after `import DufetelleMath.MathematicalFinance.CIRScalarPriceTimeAlgebra`. [Lean source](../DufetelleMath/MathematicalFinance/CIRScalarPriceTimeAlgebra.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic relative CIR flux profiles and their first variations
 
 `dfm.finance.cir-relative-flux-variation` · Level B · Certified
