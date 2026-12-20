@@ -1164,6 +1164,23 @@ after `import Foundations.Analysis.ZeroTraceSpatialDerivative`. [Lean source](..
 
 ## Measure theory
 
+### Product L² to Bochner fibre L² section isometry
+
+`dfm.measure-theory.product-l2-section-isometry` · Level B · Certified
+
+**Hypotheses.** S-finite measures on the two spaces. The real L² space for the second measure is second countable.
+
+**Conclusion.** The section map is a real linear isometry from real L² of the product into Bochner L² of the first factor with real L² fibre. It is represented almost everywhere by the fibre sections of the original representative.
+
+**Formal proof.** Prove measurability through the fibre L² distances and obtain the norm identity by Tonelli. Fubini transfers equality almost everywhere and pointwise linearity to the two quotient spaces.
+
+**Scope.** The isometry supplies the section realization. Surjectivity is a separate statement.
+
+Lean declaration `DufetelleMath.MeasureTheory.productL2SectionLinearIsometry_ae`
+after `import Foundations.MeasureTheory.ProductL2SectionIsometry`. [Lean source](../Foundations/MeasureTheory/ProductL2SectionIsometry.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Simultaneous strong convergence of density roots
 
 `dfm.measure.all-density-roots` · Level B · Certified

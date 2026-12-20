@@ -3,6 +3,9 @@ import Foundations.MeasureTheory.ConditionalMomentUnitFibre
 import Foundations.MeasureTheory.BarycentricWeights
 import Foundations.MeasureTheory.HalfOpenCellIntegral
 import Foundations.MeasureTheory.L2FibreIntegral
+import Foundations.MeasureTheory.ProductL2Sections
+import Foundations.MeasureTheory.ProductL2Curry
+import Foundations.MeasureTheory.ProductL2SectionIsometry
 import Foundations.MeasureTheory.RationalCutGrid
 import Foundations.MeasureTheory.MomentErrorBounds
 import Foundations.MeasureTheory.CenteredDensityEnergy

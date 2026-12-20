@@ -10073,6 +10073,28 @@
       "limits": "The hypothesis supplies the frozen homogeneous affine equation and centering of its weak solution.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.measure-theory.product-l2-section-isometry",
+      "title": "Product L² to Bochner fibre L² section isometry",
+      "domain": "measure-theory",
+      "tier": "B",
+      "name": "DufetelleMath.MeasureTheory.productL2SectionLinearIsometry_ae",
+      "import_module": "Foundations.MeasureTheory.ProductL2SectionIsometry",
+      "keywords": [
+        "L²",
+        "product measure",
+        "sections",
+        "Bochner L²",
+        "Fubini"
+      ],
+      "status": "certified",
+      "hypotheses": "S-finite measures on the two spaces. The real L² space for the second measure is second countable.",
+      "conclusion": "The section map is a real linear isometry from real L² of the product into Bochner L² of the first factor with real L² fibre. It is represented almost everywhere by the fibre sections of the original representative.",
+      "proof": "Prove measurability through the fibre L² distances and obtain the norm identity by Tonelli. Fubini transfers equality almost everywhere and pointwise linearity to the two quotient spaces.",
+      "limits": "The isometry supplies the section realization. Surjectivity is a separate statement.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

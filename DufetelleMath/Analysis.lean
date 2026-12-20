@@ -65,6 +65,7 @@ import Foundations.Analysis.InitialIntervalCoefficientRestriction
 import Foundations.Analysis.MomentTraceWeakPriceDerivative
 import Foundations.Analysis.UniformZeroTraceEvolutionDerivative
 import Foundations.Analysis.ContinuousBandMixedProducts
+import Foundations.Analysis.ContinuousTimeBandProducts
 import Foundations.Analysis.WeakBanachUnitInterval
 import Foundations.Analysis.WeightedPriceBandTrace
 import Foundations.Analysis.WeightedPriceSobolevBand
