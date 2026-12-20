@@ -86,6 +86,7 @@ import Foundations.Analysis.AffineTimeGraphPivotBudget
 import Foundations.Analysis.DenseInitialPivotTrace
 import Foundations.Analysis.DenseInitialPivotState
 import Foundations.Analysis.DensePivotPositiveTrace
+import Foundations.Analysis.WeakBoundaryIntegration
 import Foundations.Analysis.UniformBandMassSummation
 import Foundations.Analysis.TimeGraphBoundedSection
 import Foundations.Analysis.TriangularEvolutionOfSplits

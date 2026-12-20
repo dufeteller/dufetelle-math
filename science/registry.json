@@ -9293,6 +9293,30 @@
         "dfm.analysis.affine-weak-pivot-energy"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-frozen-positive-pivot-propagation",
+      "title": "Positivity for frozen CIR propagation from the full pivot",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.ae_nonneg_cirLocalDenseInitialPivotTrace",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRLocalDensePivotPositivity",
+      "keywords": [
+        "CIR energy",
+        "positive evolution",
+        "rough initial data",
+        "Hilbert pivot"
+      ],
+      "status": "certified",
+      "hypotheses": "The bounded frozen local CIR form satisfies a common Gårding estimate and has its zero-trace inverse. The spatial domain is dense in the pivot and the initial pivot state is nonnegative.",
+      "conclusion": "The homogeneous continuous density trace is nonnegative almost everywhere at every date of the closed interval.",
+      "proof": "The affine graph with initial data in the spatial domain satisfies the weak local equation and its negative part energy estimate. The positive-part lift gives density of positive states and continuity preserves their sign in the pivot.",
+      "limits": "The frozen operator and its inverse are data for the theorem. Constructing the nonlinear recalibration and identifying the associated diffusion law are separate steps.",
+      "related": [
+        "dfm.finance.cir-frozen-local-pivot-positivity",
+        "dfm.analysis.dense-initial-pivot-evolution-state"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

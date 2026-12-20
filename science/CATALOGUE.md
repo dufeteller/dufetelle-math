@@ -5495,6 +5495,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLinearizedSpatialForm`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Positivity for frozen CIR propagation from the full pivot
+
+`dfm.finance.cir-frozen-positive-pivot-propagation` · Level B · Certified
+
+**Hypotheses.** The bounded frozen local CIR form satisfies a common Gårding estimate and has its zero-trace inverse. The spatial domain is dense in the pivot and the initial pivot state is nonnegative.
+
+**Conclusion.** The homogeneous continuous density trace is nonnegative almost everywhere at every date of the closed interval.
+
+**Formal proof.** The affine graph with initial data in the spatial domain satisfies the weak local equation and its negative part energy estimate. The positive-part lift gives density of positive states and continuity preserves their sign in the pivot.
+
+**Scope.** The frozen operator and its inverse are data for the theorem. Constructing the nonlinear recalibration and identifying the associated diffusion law are separate steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.ae_nonneg_cirLocalDenseInitialPivotTrace`
+after `import DufetelleMath.MathematicalFinance.CIRLocalDensePivotPositivity`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLocalDensePivotPositivity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Price derivative budgets for positive CIR relative multipliers
 
 `dfm.finance.cir-relative-multiplier-slope-bound` · Level B · Certified
