@@ -9753,6 +9753,31 @@
       "limits": "The two diagonal inverses are hypotheses.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.numerics.dupire-compact-surface-differential",
+      "title": "Analytic Dupire conversion on compact price windows",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.analyticAt_compactDupireSurface",
+      "import_module": "DufetelleMath.MathematicalFinance.CompactDupireSurface",
+      "keywords": [
+        "Dupire",
+        "maturity derivative",
+        "strike curvature",
+        "analyticity",
+        "Fréchet derivative",
+        "calibration"
+      ],
+      "status": "certified",
+      "hypotheses": "Compact observation window, bounded linear maturity and curvature observations, and pointwise nonzero strike and reference curvature.",
+      "conclusion": "The complete variance surface is analytic in the surface norm. At positive strikes and curvature its Fréchet derivative evaluates to the pointwise Dupire differential.",
+      "proof": "The denominator is a unit in the Banach algebra of continuous functions on the compact window. Compose analytic inversion and multiplication, then evaluate the differential along each affine perturbation.",
+      "limits": "The maturity and curvature maps are assumed to be continuous for the chosen input norm.",
+      "related": [
+        "dfm.numerics.dupire-pointwise-differential"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

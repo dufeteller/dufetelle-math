@@ -2073,6 +2073,9 @@ solution et sa différentiabilité échoue en zéro. Le raccord des surfaces
 continues admissibles au domaine périodique reste à établir.
 [Reconstruction et différentiel de Dupire](../DufetelleMath/MathematicalFinance/ActiveQuoteReconstruction.lean)
 
+Sur une fenêtre compacte, les observations linéaires continues de la dérivée de maturité et de la courbure donnent une variance de Dupire analytique en norme de surface. La différentielle de Fréchet évaluée en chaque point redonne le différentiel ponctuel. Lorsque la perturbation de courbure reste sous la moitié de la marge initiale, le rapport des courbures initiale et perturbée donne l’incrément exact et une borne quadratique en norme uniforme.
+[Variance de Dupire sur la fenêtre compacte](../DufetelleMath/MathematicalFinance/CompactDupireSurface.lean) · [Incrément et reste quadratique](../DufetelleMath/MathematicalFinance/CompactDupireRemainder.lean)
+
 Une perturbation de prix localisée en strike a une amplitude uniforme
 en `ε/(n+1)²`. Sur le plateau de la coupure, sa courbure varie
 exactement de `−ε` au strike central, à toute fréquence. La dérivée en

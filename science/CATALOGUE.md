@@ -4985,6 +4985,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMixedRelativeFluxProfiles`. [
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analytic Dupire conversion on compact price windows
+
+`dfm.numerics.dupire-compact-surface-differential` · Level B · Certified
+
+**Hypotheses.** Compact observation window, bounded linear maturity and curvature observations, and pointwise nonzero strike and reference curvature.
+
+**Conclusion.** The complete variance surface is analytic in the surface norm. At positive strikes and curvature its Fréchet derivative evaluates to the pointwise Dupire differential.
+
+**Formal proof.** The denominator is a unit in the Banach algebra of continuous functions on the compact window. Compose analytic inversion and multiplication, then evaluate the differential along each affine perturbation.
+
+**Scope.** The maturity and curvature maps are assumed to be continuous for the chosen input norm.
+
+Lean declaration `DufetelleMath.MathematicalFinance.analyticAt_compactDupireSurface`
+after `import DufetelleMath.MathematicalFinance.CompactDupireSurface`. [Lean source](../DufetelleMath/MathematicalFinance/CompactDupireSurface.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic bounded Borel coupon prices on weighted traces
 
 `dfm.finance.weighted-borel-marked-price` · Level B · Certified
