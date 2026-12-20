@@ -39,6 +39,7 @@ import Foundations.Analysis.EvolutionMatchedHeavyClass
 import Foundations.Analysis.ZeroTracePivotContinuity
 import Foundations.Analysis.ZeroTracePivotTraceMap
 import Foundations.Analysis.ZeroTracePivotObservationClosure
+import Foundations.Analysis.ContinuousClosedSubmoduleTimeLift
 import Foundations.Analysis.TimeContinuousImageGraphUniqueness
 import Foundations.Analysis.ZeroTraceTimeEnergyEmbedding
 import Foundations.Analysis.EvolutionCommutingGraphMap
@@ -73,10 +74,12 @@ import Foundations.Analysis.ContinuousTimeBandProducts
 import Foundations.Analysis.ProductL2SectionBandMultiplier
 import Foundations.Analysis.ProductL2SectionTimeMultiplier
 import Foundations.Analysis.ProductL2WeakPricePairing
+import Foundations.Analysis.ProductL2SmoothPriceJet
 import Foundations.Analysis.WeakBanachUnitInterval
 import Foundations.Analysis.WeightedPriceBandTrace
 import Foundations.Analysis.WeightedPriceSobolevBand
 import Foundations.Analysis.WeightedHilbertPriceSobolevBand
+import Foundations.Analysis.ContinuousWeightedHilbertPriceBand
 import Foundations.Analysis.ClassEvolutionOrbitEquation
 import Foundations.Analysis.WeakFiniteJetGraph
 import Foundations.Analysis.WeakFiniteJetPackage

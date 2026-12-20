@@ -6277,6 +6277,23 @@ after `import DufetelleMath.MathematicalFinance.CIRBochnerMomentBandOperator`. [
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Square-root factor observation in the CIR price Sobolev graph
+
+`dfm.finance.cir-square-root-fibre-price-sobolev` · Level B · Certified
+
+**Hypotheses.** Fixed stationary gamma parameters and either stationary factor weight in the closed price-factor energy graph.
+
+**Conclusion.** The factor-valued sections of √y times the state and √y times its price derivative form the value and weak derivative of a bounded Hilbert-valued price Sobolev observation.
+
+**Formal proof.** Identify the two sections on the smooth compact core through Fubini and the one-dimensional price derivative. The Hardy multiplier and the horizontal energy coordinate are bounded, so the closed price Sobolev graph gives the result on the whole energy space.
+
+**Scope.** The observation applies to the stationary weighted energy graph.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirSquareRootFibrePriceGraphMap`
+after `import DufetelleMath.MathematicalFinance.CIRSquareRootFibrePriceGraph`. [Lean source](../DufetelleMath/MathematicalFinance/CIRSquareRootFibrePriceGraph.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Stochastic-exponential moments from factorial occupation
 
 `dfm.finance.occupation-stochastic-exponential-moments` · Level B · Certified
