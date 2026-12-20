@@ -1076,6 +1076,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicUnitSobolevProduct`. [Le
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Weak parabolic evolution from arbitrary initial pivot data
+
+`dfm.analysis.dense-pivot-weak-evolution` · Level B · Certified
+
+**Hypotheses.** The spatial energy space embeds densely in the Hilbert pivot. The bounded form class has an invertible zero-trace evolution and satisfies the given Gårding estimate.
+
+**Conclusion.** The homogeneous energy response to arbitrary pivot data satisfies the weak primitive equation with exactly that initial datum. The energy state is unique.
+
+**Formal proof.** The formula holds on energy initial states by affine zero-trace correction and passes to the dense pivot as an identity between bounded maps. The difference of any two solutions belongs to the kernel of the zero-trace evolution.
+
+**Scope.** The estimate and equation use the given form-class inverse and its energy bound.
+
+Lean declaration `DufetelleMath.Analysis.denseInitialPivotBochnerState_equation`
+after `import Foundations.Analysis.DenseInitialPivotEquation`. [Lean source](../Foundations/Analysis/DenseInitialPivotEquation.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Weak spatial derivative in the zero-trace Bochner evolution graph
 
 `dfm.analysis.zero-trace-spatial-derivative` · Level B · Certified
