@@ -5869,6 +5869,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLocalDensePivotPositivity`. [
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Prescribed probability marginals of the continuous CIR pivot at every date
+
+`dfm.finance.cir-continuous-pivot-probability` · Level B · Certified
+
+**Hypotheses.** Fixed stationary gamma parameters, a zero-trace evolution with centered Bochner state, a nonnegative relative pivot at each time, and prescribed price probabilities absolutely continuous with respect to the price band.
+
+**Conclusion.** At every date, the relative pivot defines a probability measure with the prescribed price marginal.
+
+**Formal proof.** The original gamma marginal is a bounded pivot observation compatible with the state observation almost everywhere. Uniqueness of continuous representatives then gives a centered pivot at every date. The relative density transfers this centering to the prescribed price probability.
+
+**Scope.** The hypothesis supplies positivity of the relative pivot.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCenteredTimePivot_probability`
+after `import DufetelleMath.MathematicalFinance.CIRTimePivotProbability`. [Lean source](../DufetelleMath/MathematicalFinance/CIRTimePivotProbability.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Price derivative budgets for positive CIR relative multipliers
 
 `dfm.finance.cir-relative-multiplier-slope-bound` · Level B · Certified

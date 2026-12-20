@@ -10095,6 +10095,30 @@
       "limits": "The isometry supplies the section realization. Surjectivity is a separate statement.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-continuous-pivot-probability",
+      "title": "Prescribed probability marginals of the continuous CIR pivot at every date",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirCenteredTimePivot_probability",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRTimePivotProbability",
+      "keywords": [
+        "CIR",
+        "probability",
+        "prescribed marginal",
+        "continuous pivot",
+        "zero trace"
+      ],
+      "status": "certified",
+      "hypotheses": "Fixed stationary gamma parameters, a zero-trace evolution with centered Bochner state, a nonnegative relative pivot at each time, and prescribed price probabilities absolutely continuous with respect to the price band.",
+      "conclusion": "At every date, the relative pivot defines a probability measure with the prescribed price marginal.",
+      "proof": "The original gamma marginal is a bounded pivot observation compatible with the state observation almost everywhere. Uniqueness of continuous representatives then gives a centered pivot at every date. The relative density transfers this centering to the prescribed price probability.",
+      "limits": "The hypothesis supplies positivity of the relative pivot.",
+      "related": [
+        "dfm.finance.cir-frozen-affine-positive-probability"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

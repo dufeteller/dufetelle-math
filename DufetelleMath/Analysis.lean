@@ -36,6 +36,7 @@ import Foundations.Analysis.EvolutionDenseClassTransfer
 import Foundations.Analysis.EvolutionMatchedHeavyClass
 import Foundations.Analysis.ZeroTracePivotContinuity
 import Foundations.Analysis.ZeroTracePivotTraceMap
+import Foundations.Analysis.ZeroTracePivotObservationClosure
 import Foundations.Analysis.TimeContinuousImageGraphUniqueness
 import Foundations.Analysis.ZeroTraceTimeEnergyEmbedding
 import Foundations.Analysis.EvolutionCommutingGraphMap
