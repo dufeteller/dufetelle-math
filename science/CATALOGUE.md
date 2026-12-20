@@ -5376,6 +5376,23 @@ after `import DufetelleMath.MathematicalFinance.CIRNegativePartLocality`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Nonnegative continuous pivot for frozen local CIR evolution
+
+`dfm.finance.cir-frozen-local-pivot-positivity` · Level B · Certified
+
+**Hypotheses.** The physical local CIR form satisfies a Gårding bound. A continuous density pivot represents a weak time primitive solving the homogeneous local equation. Its initial value is nonnegative.
+
+**Conclusion.** The density pivot is nonnegative almost everywhere at every date of the closed evolution interval.
+
+**Formal proof.** The Bochner negative-part test is admissible. Convexity and backward averages give its upper energy increment from the weak time derivative. Locality, Gårding and Gronwall close the sign estimate.
+
+**Scope.** The frozen homogeneous equation and its Gårding bound are hypotheses. The analytic recalibration branch and its identification as a diffusion law require further results.
+
+Lean declaration `DufetelleMath.MathematicalFinance.ae_nonneg_cirLocalEvolution_pivotTrace`
+after `import DufetelleMath.MathematicalFinance.CIRLocalPivotPositivity`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLocalPivotPositivity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Operator-norm bound for the physical CIR price commutator
 
 `dfm.finance.cir-physical-spatial-price-commutator` · Level B · Certified

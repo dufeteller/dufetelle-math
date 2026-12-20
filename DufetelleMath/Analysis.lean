@@ -72,6 +72,8 @@ import Foundations.Analysis.TriangularEvolutionInverse
 import Foundations.Analysis.BoundedSectionSplit
 import Foundations.Analysis.NegativePartEnergyGronwall
 import Foundations.Analysis.NegativePartEnergyDerivative
+import Foundations.Analysis.WeakNegativePartTimeEnergy
+import Foundations.Analysis.UniformBandMassSummation
 import Foundations.Analysis.BoundedScalarProductLimit
 import Foundations.Analysis.FiniteBochnerCoordinates
 import Foundations.Analysis.SmoothNegativePart
