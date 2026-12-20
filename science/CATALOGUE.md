@@ -5427,6 +5427,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCompensatedPriceGaussianLaw`.
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Compensated physical test coefficient and transport between price bands
+
+`dfm.finance.cir-compensated-operator-price-score-center-transport` · Level B · Certified
+
+**Hypotheses.** Nonnegative physical variance, a tail parameter at least one, and time in the prescribed closed horizon.
+
+**Conclusion.** The test coefficient added to the price gradient equals the weight score minus the density score. The coefficients in two bands differ by the two weight scores.
+
+**Formal proof.** The smoothed density has a positive pointwise formula and a logarithmic derivative. The density score cancels when comparing the coefficients between centers.
+
+**Scope.** The identity is pointwise and concerns the test coefficient of the compensated Gaussian reference.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirGaussianCompensatedOperatorPriceScorePath_changeCenter`
+after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPhysicalCoefficientIdentities`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianPhysicalCoefficientIdentities.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Complete light CIR inverse at the compensated Gaussian reference
 
 `dfm.finance.cir-compensated-gaussian-full-light-inverse` · Level B · Certified

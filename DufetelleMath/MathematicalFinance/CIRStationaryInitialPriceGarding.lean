@@ -27,7 +27,7 @@ theorem cirStationaryInitialPriceGarding {ν rate T : ℝ}
     let A₀ := cirBoundedPriceCoefficient j (BoundedContinuousFunction.const ℝ a)
     let d := cirBoundedPriceCoefficientPath j (cirStationaryBoundedPriceDriftPath (T := T) ha.le (zero_le_one.trans hb))
     let c := cirBoundedPriceCoefficientPath j (cirBoundedStationaryCovariancePath (ν := ν) (rate := rate) a ξ ρ)
-    let ℓ := cirBoundedPriceCoefficientPath j (cirStationaryBoundedPriceTestScorePath (T := T) (zero_le_one.trans hb) j)
+    let ℓ := cirBoundedPriceCoefficientPath j (cirStationaryOperatorPriceScorePath (T := T) (zero_le_one.trans hb) j)
     let μ (heavy : Bool) := cirEnergyMeasure ν rate j heavy
     let P (heavy : Bool) := cirPriceCoefficientLiftWeight hν hr j heavy
     let L := cirLightPriceCoefficientLift hν hr j
@@ -44,12 +44,15 @@ theorem cirStationaryInitialPriceGarding {ν rate T : ℝ}
   let A := BoundedContinuousFunction ℝ ℝ
   have hb₀ : 0 ≤ b := zero_le_one.trans hb
   let D := cirStationaryBoundedPriceDriftPath (T := T) ha.le hb₀
-  let S := cirStationaryBoundedPriceTestScorePath (T := T) hb₀ j
+  let S := cirStationaryOperatorPriceScorePath (T := T) hb₀ j
   let q : C(I,A) := 0
   have hD (t : I) : ContDiff ℝ 1 (D t) := (contDiff_cirStationaryPriceDrift a b).of_le le_top
   have hDb (t : I) (x : ℝ) : |D t x|+|deriv (D t) x| ≤ (1/2+b)*a :=
     abs_cirStationaryPriceDrift_add_deriv_le ha.le hb₀ x
-  have hS (t : I) (x : ℝ) : |S t x| ≤ b+1 := abs_cirStationaryPriceTestScore_le hb₀ j x
+  have hS (t : I) (x : ℝ) : |S t x| ≤ b+1 := by
+    change |-cirStationaryPriceTestScore b j x| ≤ b+1
+    rw [abs_neg]
+    exact abs_cirStationaryPriceTestScore_le hb₀ j x
   have hq (t : I) (x : ℝ) : |q t x| ≤ 0 := by
     change |(0 : ℝ)| ≤ 0
     simp

@@ -26,7 +26,7 @@ theorem exists_cirCompensatedGaussianLocalInverse {b ν rate ξ : ℝ}
         let D := cirBoundedPriceCoefficientPath j (cirGaussianCompensatedDriftPath (T := T) ha.le hb)
         let ρ := cirGaussianCompensatedCorrelationPath (T := T) ha.le hb ν ξ (ν/rate)
         let C := cirBoundedPriceCoefficientPath j (cirBoundedStationaryCovariancePath (ν := ν) (rate := rate) a ξ ρ)
-        let L := cirBoundedPriceCoefficientPath j (cirGaussianCompensatedTestScorePath (T := T) ha.le hb j)
+        let L := cirBoundedPriceCoefficientPath j (cirGaussianCompensatedOperatorPriceScorePath (T := T) ha.le hb j)
         let Q := cirBoundedPriceCoefficientPath j (cirGaussianCompensatedReactionPath (T := T) ha.le hb)
         let μ := cirEnergyMeasure ν rate j heavy
         let J := hilbertPivotMass (cirClosedEnergyGraph_component ν rate μ 0)

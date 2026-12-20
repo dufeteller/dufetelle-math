@@ -21,7 +21,7 @@ theorem exists_cirCompensatedGaussianGardingInputs {b ν ξ rate : ℝ} (hb : 1 
         |cirGaussianCompensatedCorrelationPath ha.le hb ν ξ (ν/rate) t x| ≤ 1/2 ∧
         |cirGaussianCompensatedCorrelationPath ha.le hb ν ξ (ν/rate) t x|+
           |deriv (cirGaussianCompensatedCorrelationPath ha.le hb ν ξ (ν/rate) t) x| ≤ R₀ ∧
-        |cirGaussianCompensatedTestScorePath ha.le hb j t x| ≤ b+1 ∧
+        |cirGaussianCompensatedOperatorPriceScorePath ha.le hb j t x| ≤ b+1 ∧
         |cirGaussianCompensatedReactionPath ha.le hb t x| ≤ Q₀ := by
   have hν₀ : 0 < ν := zero_lt_one.trans hν
   have hθ : 0 < ν/rate := div_pos hν₀ hr
@@ -46,6 +46,10 @@ theorem exists_cirCompensatedGaussianGardingInputs {b ν ξ rate : ℝ} (hb : 1 
       _ = _ := by
         dsimp only [m]
         field_simp [hν₀.ne', hξ.ne', (Real.sqrt_pos.2 hθ).ne', show 1+b ≠ 0 by positivity]
-  exact ⟨hD,hρ',hρD,hL,hQ⟩
+  have hL' : |cirGaussianCompensatedOperatorPriceScorePath ha.le hb j t x| ≤ b+1 := by
+    change |-cirGaussianCompensatedTestScorePath ha.le hb j t x| ≤ b+1
+    rw [abs_neg]
+    exact hL
+  exact ⟨hD,hρ',hρD,hL',hQ⟩
 
 end DufetelleMath.MathematicalFinance

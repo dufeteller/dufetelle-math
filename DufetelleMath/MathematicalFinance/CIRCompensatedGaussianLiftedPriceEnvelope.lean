@@ -19,7 +19,7 @@ theorem exists_cirCompensatedGaussianLiftedPriceEnvelope {b ν ξ rate : ℝ} (h
       let D := cirBoundedPriceCoefficientPath j (cirGaussianCompensatedDriftPath (T := T) ha.le hb)
       let ρ := cirGaussianCompensatedCorrelationPath (T := T) ha.le hb ν ξ (ν/rate)
       let C := cirBoundedPriceCoefficientPath j (cirBoundedStationaryCovariancePath (ν := ν) (rate := rate) a ξ ρ)
-      let L := cirBoundedPriceCoefficientPath j (cirGaussianCompensatedTestScorePath (T := T) ha.le hb j)
+      let L := cirBoundedPriceCoefficientPath j (cirGaussianCompensatedOperatorPriceScorePath (T := T) ha.le hb j)
       let Q := cirBoundedPriceCoefficientPath j (cirGaussianCompensatedReactionPath (T := T) ha.le hb)
       ‖ContinuousMap.const (Icc (0 : ℝ) T) A₀‖ ≤ M ∧ ‖D‖ ≤ M ∧ ‖C‖ ≤ M ∧ ‖L‖ ≤ M ∧ ‖Q‖ ≤ M ∧
         ∀ᵐ x ∂(volume.withDensity (ENNReal.ofReal ∘ cirPriceBandWeight j)), a ≤ A₀ x := by
@@ -60,7 +60,7 @@ theorem exists_cirCompensatedGaussianLiftedPriceEnvelope {b ν ξ rate : ℝ} (h
     calc
       _ ≤ (Real.sqrt a*ξ*Real.sqrt (rate/ν))*1 := mul_le_mul_of_nonneg_left hρ (by positivity)
       _ ≤ B := by dsimp only [B]; rw [mul_one,mul_assoc]; exact mul_le_of_le_one_left hB hFactor
-  have hL (t : I) (x : ℝ) : ‖cirGaussianCompensatedTestScorePath ha.le hb j t x‖ ≤ b+1 :=
+  have hL (t : I) (x : ℝ) : ‖cirGaussianCompensatedOperatorPriceScorePath ha.le hb j t x‖ ≤ b+1 :=
     (hInputs ha ha₁ t x j).2.2.2.1
   have hQ (t : I) (x : ℝ) : ‖cirGaussianCompensatedReactionPath ha.le hb t x‖ ≤ Q₀ :=
     (hInputs ha ha₁ t x j).2.2.2.2

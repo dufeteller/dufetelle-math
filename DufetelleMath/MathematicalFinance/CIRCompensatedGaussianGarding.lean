@@ -21,7 +21,7 @@ theorem exists_cirCompensatedGaussianGarding {b ν rate ξ : ℝ}
       (ha : 0 < a), a ≤ a₀ →
         let D := cirGaussianCompensatedDriftPath (T := T) ha.le hb
         let ρ := cirGaussianCompensatedCorrelationPath (T := T) ha.le hb ν ξ (ν/rate)
-        let ℓ := cirGaussianCompensatedTestScorePath (T := T) ha.le hb j
+        let ℓ := cirGaussianCompensatedOperatorPriceScorePath (T := T) ha.le hb j
         let q := cirGaussianCompensatedReactionPath (T := T) ha.le hb
         let A₀ := cirBoundedPriceCoefficient j (BoundedContinuousFunction.const ℝ a)
         let d := cirBoundedPriceCoefficientPath j D

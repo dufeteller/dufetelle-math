@@ -52,6 +52,10 @@ noncomputable def cirGaussianCompensatedTestScorePath (j : ℝ) : C(Θ,B) :=
       exact (norm_sub_le _ _).trans ((add_le_add (norm_cirPriceBandScore_le j x)
         (norm_cirPriceBandScore_le j y)).trans_eq (by norm_num))))
 
+/-- The spatial form adds its price score to the test gradient. This path supplies the negative of the paper's test correction. -/
+noncomputable def cirGaussianCompensatedOperatorPriceScorePath (j : ℝ) : C(Θ,B) :=
+  -cirGaussianCompensatedTestScorePath ha hb j
+
 /-- The compensation determines the correlation throughout the Gaussian reference. -/
 noncomputable def cirGaussianCompensatedCorrelationPath (ν ξ θ : ℝ) : C(Θ,B) :=
   (Real.sqrt θ/(ν*ξ*Real.sqrt a)) • cirGaussianCompensatedDriftPath ha hb
@@ -68,6 +72,12 @@ theorem cirGaussianCompensatedReactionPath_apply (t : Θ) (x : ℝ) :
 theorem cirGaussianCompensatedTestScorePath_apply (j : ℝ) (t : Θ) (x : ℝ) :
     cirGaussianCompensatedTestScorePath ha hb j t x =
       cirGaussianCompensatedPriceDensity_jetRatio b 1 (a*t) x-cirPriceBandScore j x := rfl
+
+theorem cirGaussianCompensatedOperatorPriceScorePath_apply (j : ℝ) (t : Θ) (x : ℝ) :
+    cirGaussianCompensatedOperatorPriceScorePath ha hb j t x =
+      cirPriceBandScore j x-cirGaussianCompensatedPriceDensity_jetRatio b 1 (a*t) x := by
+  change -(cirGaussianCompensatedPriceDensity_jetRatio b 1 (a*t) x-cirPriceBandScore j x) = _
+  rw [neg_sub]
 
 theorem cirGaussianCompensatedCorrelationPath_apply (ν ξ θ : ℝ) (t : Θ) (x : ℝ) :
     cirGaussianCompensatedCorrelationPath ha hb ν ξ θ t x =

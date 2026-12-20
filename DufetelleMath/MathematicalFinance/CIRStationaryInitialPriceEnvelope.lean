@@ -19,7 +19,7 @@ theorem cirStationaryInitialPriceEnvelope {ν rate T : ℝ} (j : ℝ)
     let A := ContinuousMap.const (Icc (0 : ℝ) T) A₀
     let d := cirBoundedPriceCoefficientPath j (cirStationaryBoundedPriceDriftPath (T := T) ha hb)
     let c := cirBoundedPriceCoefficientPath j (cirBoundedStationaryCovariancePath (ν := ν) (rate := rate) a ξ ρ)
-    let ℓ := cirBoundedPriceCoefficientPath j (cirStationaryBoundedPriceTestScorePath (T := T) hb j)
+    let ℓ := cirBoundedPriceCoefficientPath j (cirStationaryOperatorPriceScorePath (T := T) hb j)
     let M := 1+a+((1/2+b)*a)+(b+1)+r*(Real.sqrt a*ξ*Real.sqrt (rate/ν))
     1 ≤ M ∧ ‖A‖ ≤ M ∧ ‖d‖ ≤ M ∧ ‖c‖ ≤ M ∧ ‖ℓ‖ ≤ M ∧
       ∀ t, ∀ᵐ x ∂volume.withDensity (ENNReal.ofReal ∘ cirPriceBandWeight j), a ≤ A t x := by
@@ -66,13 +66,13 @@ theorem cirStationaryInitialPriceEnvelope {ν rate T : ℝ} (j : ℝ)
       exact (mul_le_mul_of_nonneg_left (hρ t x) (by positivity)).trans_eq (mul_comm _ _)
     exact hc.trans (by rw [hEnv]; linarith)
   · refine (norm_cirBoundedPriceCoefficientPath_le j _).trans ?_
-    have hℓ : ‖cirStationaryBoundedPriceTestScorePath (T := T) hb j‖ ≤ L := by
+    have hℓ : ‖cirStationaryOperatorPriceScorePath (T := T) hb j‖ ≤ L := by
       apply (ContinuousMap.norm_le _ hL).mpr
       intro t
       apply (BoundedContinuousFunction.norm_le hL).mpr
       intro x
-      change ‖cirStationaryPriceTestScore b j x‖ ≤ _
-      rw [Real.norm_eq_abs]
+      change |-cirStationaryPriceTestScore b j x| ≤ _
+      rw [abs_neg]
       exact abs_cirStationaryPriceTestScore_le hb j x
     exact hℓ.trans (by rw [hEnv]; linarith)
   · intro t

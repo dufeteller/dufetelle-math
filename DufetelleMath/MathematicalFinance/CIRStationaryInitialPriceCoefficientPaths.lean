@@ -50,6 +50,29 @@ noncomputable def cirStationaryBoundedPriceTestScorePath {T b : ℝ} (hb : 0 ≤
     (((contDiff_cirPriceBandScore 0).continuous.const_mul b).sub (contDiff_cirPriceBandScore j).continuous)
     (abs_cirStationaryPriceTestScore_le hb j))
 
+/-- The spatial form adds its price score to the test gradient, so its score is the negative of the paper's correction. -/
+noncomputable def cirStationaryOperatorPriceScorePath {T b : ℝ} (hb : 0 ≤ b) (j : ℝ) :
+    C(Icc (0 : ℝ) T, BoundedContinuousFunction ℝ ℝ) :=
+  -cirStationaryBoundedPriceTestScorePath hb j
+
+/-- The operator price score equals the band log derivative minus the physical log derivative. -/
+theorem cirStationaryOperatorPriceScorePath_apply {T b : ℝ} (hb : 1 ≤ b)
+    (j : ℝ) (t : Icc (0 : ℝ) T) (x : ℝ) :
+    cirStationaryOperatorPriceScorePath (zero_le_one.trans hb) j t x =
+      deriv (fun z => Real.log (cirPriceBandWeight j z)) x -
+      deriv (cirStationaryPriceDensity b) x / cirStationaryPriceDensity b x := by
+  change -cirStationaryPriceTestScore b j x = _
+  rw [cirStationaryPriceTestScore_eq hb,neg_sub]
+
+/-- The stationary operator price score transforms by the two band scores when changing centers. -/
+theorem cirStationaryOperatorPriceScorePath_changeCenter {T b : ℝ} (hb : 1 ≤ b)
+    (j k : ℝ) (t : Icc (0 : ℝ) T) (x : ℝ) :
+    cirStationaryOperatorPriceScorePath (zero_le_one.trans hb) j t x =
+      cirStationaryOperatorPriceScorePath (zero_le_one.trans hb) k t x+cirPriceBandScore j x-cirPriceBandScore k x := by
+  change -(b*cirPriceBandScore 0 x-cirPriceBandScore j x) =
+    -(b*cirPriceBandScore 0 x-cirPriceBandScore k x)+cirPriceBandScore j x-cirPriceBandScore k x
+  ring
+
 /-- The coefficient paths recover the exact paper formulas at every date and longitude. -/
 theorem cirStationaryBoundedPricePaths_apply {T a b : ℝ} (ha : 0 ≤ a) (hb : 1 ≤ b)
     (j : ℝ) (t : Icc (0 : ℝ) T) (x : ℝ) :

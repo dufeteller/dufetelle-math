@@ -10853,6 +10853,27 @@
       "limits": "The statement concerns evaluation of the uniform scalar state and its traces.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-compensated-operator-price-score-center-transport",
+      "title": "Compensated physical test coefficient and transport between price bands",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirGaussianCompensatedOperatorPriceScorePath_changeCenter",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPhysicalCoefficientIdentities",
+      "keywords": [
+        "CIR",
+        "compensated reference",
+        "price bands",
+        "weighted weak form"
+      ],
+      "status": "certified",
+      "hypotheses": "Nonnegative physical variance, a tail parameter at least one, and time in the prescribed closed horizon.",
+      "conclusion": "The test coefficient added to the price gradient equals the weight score minus the density score. The coefficients in two bands differ by the two weight scores.",
+      "proof": "The smoothed density has a positive pointwise formula and a logarithmic derivative. The density score cancels when comparing the coefficients between centers.",
+      "limits": "The identity is pointwise and concerns the test coefficient of the compensated Gaussian reference.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

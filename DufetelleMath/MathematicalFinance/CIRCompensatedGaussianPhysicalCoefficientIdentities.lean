@@ -33,6 +33,23 @@ theorem cirGaussianCompensatedTestScorePath_eq_logDeriv {a b T : ℝ} (ha : 0 �
   rw [iteratedDeriv_one,(cirPriceBandWeight_logDeriv j x).1.deriv]
   rfl
 
+/-- The operator uses the band score minus the log derivative of the Gaussian reference. -/
+theorem cirGaussianCompensatedOperatorPriceScorePath_eq_logDeriv {a b T : ℝ} (ha : 0 ≤ a) (hb : 1 ≤ b)
+    (j : ℝ) (t : Icc (0 : ℝ) T) (x : ℝ) :
+    cirGaussianCompensatedOperatorPriceScorePath ha hb j t x =
+      deriv (fun z => Real.log (cirPriceBandWeight j z)) x-
+        deriv (cirGaussianCompensatedPriceDensityAt a b t) x/cirGaussianCompensatedPriceDensityAt a b t x := by
+  change -(cirGaussianCompensatedTestScorePath ha hb j t x) = _
+  rw [cirGaussianCompensatedTestScorePath_eq_logDeriv,neg_sub]
+
+/-- The operator price scores at different centers differ precisely by the two band scores. -/
+theorem cirGaussianCompensatedOperatorPriceScorePath_changeCenter {a b T : ℝ} (ha : 0 ≤ a) (hb : 1 ≤ b)
+    (j k : ℝ) (t : Icc (0 : ℝ) T) (x : ℝ) :
+    cirGaussianCompensatedOperatorPriceScorePath ha hb j t x =
+      cirGaussianCompensatedOperatorPriceScorePath ha hb k t x+cirPriceBandScore j x-cirPriceBandScore k x := by
+  rw [cirGaussianCompensatedOperatorPriceScorePath_apply,cirGaussianCompensatedOperatorPriceScorePath_apply]
+  ring
+
 /-- The normalized horizontal factor coefficient equals exactly the compensated flux multiplier `D/ν`. -/
 theorem cirGaussianCompensatedCovariancePath_eq {a b T ν rate ξ : ℝ} (ha : 0 < a) (hb : 1 ≤ b)
     (hν : 0 < ν) (hr : 0 < rate) (hξ : 0 < ξ) (t : Icc (0 : ℝ) T) (x : ℝ) :
