@@ -6821,6 +6821,23 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformCenteredPhysicalPriceJ
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform scalar jet of the perturbed CIR variance denominator
+
+`dfm.finance.cir-uniform-physical-variance-denominator` · Level B · Certified
+
+**Hypotheses.** A gamma shape above one, a positive rate, a continuous bounded factor variance perturbation and the two state moment jets.
+
+**Conclusion.** The uniformly localized scalar family contains the sum of the two state jets and the physical gamma reference correction, with the explicit common norm budget.
+
+**Formal proof.** The gamma moment is a continuous scalar time path. Its price-constant lift has the same trace in every band, and the compatible scalar addition yields the physical denominator increment.
+
+**Scope.** The statement takes the two state moment jets as inputs.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirUniformPhysicalVarianceDenominatorIncrement`
+after `import DufetelleMath.MathematicalFinance.CIRUniformPhysicalVarianceDenominator`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformPhysicalVarianceDenominator.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform scalar price time jets and common bounded representatives
 
 `dfm.finance.cir-uniform-scalar-price-time-representatives` · Level B · Certified

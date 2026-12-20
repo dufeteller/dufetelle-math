@@ -10747,6 +10747,27 @@
       "limits": "The estimates concern the order-zero forms along the compensated Gaussian reference.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-uniform-physical-variance-denominator",
+      "title": "Uniform scalar jet of the perturbed CIR variance denominator",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirUniformPhysicalVarianceDenominatorIncrement",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRUniformPhysicalVarianceDenominator",
+      "keywords": [
+        "CIR",
+        "variance perturbation",
+        "gamma moment",
+        "uniform scalar jet"
+      ],
+      "status": "certified",
+      "hypotheses": "A gamma shape above one, a positive rate, a continuous bounded factor variance perturbation and the two state moment jets.",
+      "conclusion": "The uniformly localized scalar family contains the sum of the two state jets and the physical gamma reference correction, with the explicit common norm budget.",
+      "proof": "The gamma moment is a continuous scalar time path. Its price-constant lift has the same trace in every band, and the compatible scalar addition yields the physical denominator increment.",
+      "limits": "The statement takes the two state moment jets as inputs.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
