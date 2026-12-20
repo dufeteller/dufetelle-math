@@ -6447,6 +6447,23 @@ after `import Foundations.Probability.OccupationStochasticExponential`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Strict positivity for the perturbed CIR factor with a gamma entrance
+
+`dfm.finance.perturbed-cir-gamma-entrance-positive-factor` · Level B · Certified
+
+**Hypotheses.** An existing continuous local Brownian factor with gamma entrance, strict Feller margin, and small bounded drift and diffusion perturbations.
+
+**Conclusion.** Almost every path remains strictly positive at every date of the finite horizon.
+
+**Formal proof.** Construct bounded data at interval exits, control discounted compact inverse-power tests by the gamma initial moment, and exhaust the positive domain.
+
+**Scope.** Existence of the local Brownian factor is an input.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_perturbedCIRGammaEntrance_radius_of_strictFeller`
+after `import DufetelleMath.MathematicalFinance.PerturbedCIRGammaEntrancePositivity`. [Lean source](../DufetelleMath/MathematicalFinance/PerturbedCIRGammaEntrancePositivity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Strong price derivative of weakly differentiable CIR flux data
 
 `dfm.finance.cir-bochner-flux-price-derivative` · Level B · Certified

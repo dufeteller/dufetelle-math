@@ -10470,6 +10470,28 @@
       "limits": "The estimate constructs the jet at each fixed localization weight.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.perturbed-cir-gamma-entrance-positive-factor",
+      "title": "Strict positivity for the perturbed CIR factor with a gamma entrance",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_perturbedCIRGammaEntrance_radius_of_strictFeller",
+      "import_module": "DufetelleMath.MathematicalFinance.PerturbedCIRGammaEntrancePositivity",
+      "keywords": [
+        "CIR",
+        "stopping",
+        "inverse moments",
+        "Lyapunov",
+        "Itô"
+      ],
+      "status": "certified",
+      "hypotheses": "An existing continuous local Brownian factor with gamma entrance, strict Feller margin, and small bounded drift and diffusion perturbations.",
+      "conclusion": "Almost every path remains strictly positive at every date of the finite horizon.",
+      "proof": "Construct bounded data at interval exits, control discounted compact inverse-power tests by the gamma initial moment, and exhaust the positive domain.",
+      "limits": "Existence of the local Brownian factor is an input.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
