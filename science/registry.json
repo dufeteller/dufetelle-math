@@ -9778,6 +9778,31 @@
         "dfm.numerics.dupire-pointwise-differential"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-full-light-price-center-transport",
+      "title": "Localization transport of the complete light CIR equation",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirFullLightEvolution_changeCenter",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRFullLightEvolutionPriceCenters",
+      "keywords": [
+        "CIR",
+        "light energy",
+        "zero trace",
+        "localization",
+        "rank one",
+        "stationary gamma"
+      ],
+      "status": "certified",
+      "hypotheses": "Matching bounded physical coefficient classes at two price centers, with the horizontal test scores shifted by the difference of the localization scores.",
+      "conclusion": "The complete light zero-trace evolution commutes with the physical state transfer and the transpose on loads.",
+      "proof": "Original gamma moments and centering preserve their representatives. Transfer the projected rank flux, apply the exact local spatial pairing, and lift the resulting mass and form identities to the time graph.",
+      "limits": "The identity concerns the stationary closed CIR graphs and the specified coefficient and score agreement.",
+      "related": [
+        "dfm.finance.cir-full-light-price-path-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

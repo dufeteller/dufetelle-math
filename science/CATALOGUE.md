@@ -5631,6 +5631,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLocalPhysicalGarding`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Localization transport of the complete light CIR equation
+
+`dfm.finance.cir-full-light-price-center-transport` · Level B · Certified
+
+**Hypotheses.** Matching bounded physical coefficient classes at two price centers, with the horizontal test scores shifted by the difference of the localization scores.
+
+**Conclusion.** The complete light zero-trace evolution commutes with the physical state transfer and the transpose on loads.
+
+**Formal proof.** Original gamma moments and centering preserve their representatives. Transfer the projected rank flux, apply the exact local spatial pairing, and lift the resulting mass and form identities to the time graph.
+
+**Scope.** The identity concerns the stationary closed CIR graphs and the specified coefficient and score agreement.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirFullLightEvolution_changeCenter`
+after `import DufetelleMath.MathematicalFinance.CIRFullLightEvolutionPriceCenters`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFullLightEvolutionPriceCenters.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Negative part in the closed stationary CIR energy graph
 
 `dfm.finance.cir-negative-part-closed-energy-graph` · Level B · Certified
