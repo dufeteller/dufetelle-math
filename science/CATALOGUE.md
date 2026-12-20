@@ -1110,6 +1110,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicUnitSobolevProduct`. [Le
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform weighted Sobolev band trace for Hilbert-valued price states
+
+`dfm.analysis.weighted-hilbert-price-sobolev-band` · Level B · Certified
+
+**Hypotheses.** A separable real Hilbert fibre, a continuous strictly positive price weight with a positive floor on a unit band, and a state and weak derivative in the weighted Bochner square norm.
+
+**Conclusion.** Restriction to the continuous representative on the band is a bounded real linear map with norm at most twice the reciprocal square root of the weight floor.
+
+**Formal proof.** Reconstruct the Bochner primitive from scalar tests against a dense sequence. Weighted measure comparison on the band transfers both square norms, and the interval primitive estimate gives the supremum budget.
+
+**Scope.** Membership in the weak derivative graph is a hypothesis of the band trace estimate.
+
+Lean declaration `DufetelleMath.Analysis.exists_weightedHilbertPriceSobolevBandOperator`
+after `import Foundations.Analysis.WeightedHilbertPriceSobolevBand`. [Lean source](../Foundations/Analysis/WeightedHilbertPriceSobolevBand.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Weak Leibniz rule for absolutely continuous price jets
 
 `dfm.analysis.weak-price-jet-leibniz` · Level B · Certified

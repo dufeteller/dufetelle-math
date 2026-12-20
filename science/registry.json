@@ -10214,6 +10214,29 @@
         "dfm.finance.cir-frozen-affine-probability-every-date"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.weighted-hilbert-price-sobolev-band",
+      "title": "Uniform weighted Sobolev band trace for Hilbert-valued price states",
+      "domain": "analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.exists_weightedHilbertPriceSobolevBandOperator",
+      "import_module": "Foundations.Analysis.WeightedHilbertPriceSobolevBand",
+      "keywords": [
+        "weighted Sobolev",
+        "Hilbert-valued price fibre",
+        "weak derivative",
+        "band trace"
+      ],
+      "status": "certified",
+      "hypotheses": "A separable real Hilbert fibre, a continuous strictly positive price weight with a positive floor on a unit band, and a state and weak derivative in the weighted Bochner square norm.",
+      "conclusion": "Restriction to the continuous representative on the band is a bounded real linear map with norm at most twice the reciprocal square root of the weight floor.",
+      "proof": "Reconstruct the Bochner primitive from scalar tests against a dense sequence. Weighted measure comparison on the band transfers both square norms, and the interval primitive estimate gives the supremum budget.",
+      "limits": "Membership in the weak derivative graph is a hypothesis of the band trace estimate.",
+      "related": [
+        "dfm.measure-theory.product-l2-section-isometry"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

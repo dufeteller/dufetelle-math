@@ -62,6 +62,7 @@ import Foundations.Analysis.BochnerOperatorFamilyJetNorm
 import Foundations.Analysis.UniformGardingEstimate
 import Foundations.Analysis.LocallyIntegrableWeightedPrice
 import Foundations.Analysis.WeakScalarUnitIntervalBound
+import Foundations.Analysis.WeakHilbertPricePrimitive
 import Foundations.Analysis.InitialIntervalClassEvolution
 import Foundations.Analysis.AffineBochnerJetNorm
 import Foundations.Analysis.InitialIntervalCoefficientRestriction
@@ -71,9 +72,11 @@ import Foundations.Analysis.ContinuousBandMixedProducts
 import Foundations.Analysis.ContinuousTimeBandProducts
 import Foundations.Analysis.ProductL2SectionBandMultiplier
 import Foundations.Analysis.ProductL2SectionTimeMultiplier
+import Foundations.Analysis.ProductL2WeakPricePairing
 import Foundations.Analysis.WeakBanachUnitInterval
 import Foundations.Analysis.WeightedPriceBandTrace
 import Foundations.Analysis.WeightedPriceSobolevBand
+import Foundations.Analysis.WeightedHilbertPriceSobolevBand
 import Foundations.Analysis.ClassEvolutionOrbitEquation
 import Foundations.Analysis.WeakFiniteJetGraph
 import Foundations.Analysis.WeakFiniteJetPackage
