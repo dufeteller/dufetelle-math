@@ -10576,6 +10576,27 @@
       "limits": "The theorem bounds the analytic interpolation error from exact node prices.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.two-fixing-fourier-fejer-prices",
+      "title": "Two-fixing payoff expectations from finite Fourier–Fejér sums",
+      "domain": "analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.tendsto_fourierTensorFejer_characteristic_payoff",
+      "import_module": "Foundations.Analysis.FejerTensorCharacteristicConvergence",
+      "keywords": [
+        "Fejér kernel",
+        "payoff expectation",
+        "characteristic function",
+        "two fixings"
+      ],
+      "status": "certified",
+      "hypotheses": "A finite pricing measure and a bounded measurable payoff continuous at almost every point for that measure.",
+      "conclusion": "Finite joint characteristic sums of tensor Fejér means converge to the payoff expectation.",
+      "proof": "The normalized positive product kernels concentrate at the origin. Dominated convergence passes pointwise convergence to the expectation, and finite Fourier expansion identifies each approximant.",
+      "limits": "The theorem uses the pricing measure and its characteristic expectations as inputs.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

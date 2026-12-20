@@ -1178,6 +1178,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicUnitSobolevProduct`. [Le
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Two-fixing payoff expectations from finite Fourier–Fejér sums
+
+`dfm.analysis.two-fixing-fourier-fejer-prices` · Level B · Certified
+
+**Hypotheses.** A finite pricing measure and a bounded measurable payoff continuous at almost every point for that measure.
+
+**Conclusion.** Finite joint characteristic sums of tensor Fejér means converge to the payoff expectation.
+
+**Formal proof.** The normalized positive product kernels concentrate at the origin. Dominated convergence passes pointwise convergence to the expectation, and finite Fourier expansion identifies each approximant.
+
+**Scope.** The theorem uses the pricing measure and its characteristic expectations as inputs.
+
+Lean declaration `DufetelleMath.Analysis.tendsto_fourierTensorFejer_characteristic_payoff`
+after `import Foundations.Analysis.FejerTensorCharacteristicConvergence`. [Lean source](../Foundations/Analysis/FejerTensorCharacteristicConvergence.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform weighted Sobolev band trace for Hilbert-valued price states
 
 `dfm.analysis.weighted-hilbert-price-sobolev-band` · Level B · Certified
