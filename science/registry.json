@@ -10597,6 +10597,27 @@
       "limits": "The theorem uses the pricing measure and its characteristic expectations as inputs.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-stationary-paired-solve-budget",
+      "title": "Compatible stationary CIR paired solve with a common norm bound",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirStationaryPhysicalPairedSolve_compatible_and_bounded",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRStationaryMatchedPairedBudget",
+      "keywords": [
+        "CIR",
+        "stationary",
+        "two weights",
+        "physical flux"
+      ],
+      "status": "certified",
+      "hypotheses": "Common stationary price paths, the diagonal inverse budgets, and injectivity of the unprojected light operator.",
+      "conclusion": "The physical flux solve is bounded and its heavy solution restricts to the full light solution.",
+      "proof": "The coefficient lifts have a common supremum budget. The light solve feeds the projected rank correction and the heavy local solve through bounded maps.",
+      "limits": "The estimate controls the order-zero map from the weighted Bochner flux space.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

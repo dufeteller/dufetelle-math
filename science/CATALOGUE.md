@@ -5376,6 +5376,23 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryCoupledPathSolve`. 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Compatible stationary CIR paired solve with a common norm bound
+
+`dfm.finance.cir-stationary-paired-solve-budget` · Level B · Certified
+
+**Hypotheses.** Common stationary price paths, the diagonal inverse budgets, and injectivity of the unprojected light operator.
+
+**Conclusion.** The physical flux solve is bounded and its heavy solution restricts to the full light solution.
+
+**Formal proof.** The coefficient lifts have a common supremum budget. The light solve feeds the projected rank correction and the heavy local solve through bounded maps.
+
+**Scope.** The estimate controls the order-zero map from the weighted Bochner flux space.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirStationaryPhysicalPairedSolve_compatible_and_bounded`
+after `import DufetelleMath.MathematicalFinance.CIRStationaryMatchedPairedBudget`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryMatchedPairedBudget.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Complete two-weight data space for normalized CIR fluxes
 
 `dfm.finance.cir-reinforced-two-weight-flux-space` · Level B · Certified
