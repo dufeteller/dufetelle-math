@@ -11063,6 +11063,27 @@
       "limits": "The estimate acts on the stated field and its unit-band bounds.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-uniform-unit-price-band-restriction",
+      "title": "Uniform restriction of weighted CIR price pivots to unit bands",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.norm_cirUnitPriceBandRestriction_le",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRUnitPriceBandRestriction",
+      "keywords": [
+        "CIR",
+        "price localization",
+        "weighted pivot",
+        "Bochner field"
+      ],
+      "status": "certified",
+      "hypotheses": "A square-integrable field under the smooth price weight and the unit band starting at the same center.",
+      "conclusion": "Restriction to the unweighted band has operator norm at most exp(sqrt(2)/2). The companion theorems identify the restricted spatial and Bochner representatives.",
+      "proof": "The weight is bounded below on the unit band. Measure domination gives the L2 restriction bound, and the inclusion of the subtype preserves the restricted measure.",
+      "limits": "The operator acts on the unit band at the given center.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

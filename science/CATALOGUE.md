@@ -6991,6 +6991,23 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformCenteredPhysicalPriceJ
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform restriction of weighted CIR price pivots to unit bands
+
+`dfm.finance.cir-uniform-unit-price-band-restriction` · Level B · Certified
+
+**Hypotheses.** A square-integrable field under the smooth price weight and the unit band starting at the same center.
+
+**Conclusion.** Restriction to the unweighted band has operator norm at most exp(sqrt(2)/2). The companion theorems identify the restricted spatial and Bochner representatives.
+
+**Formal proof.** The weight is bounded below on the unit band. Measure domination gives the L2 restriction bound, and the inclusion of the subtype preserves the restricted measure.
+
+**Scope.** The operator acts on the unit band at the given center.
+
+Lean declaration `DufetelleMath.MathematicalFinance.norm_cirUnitPriceBandRestriction_le`
+after `import DufetelleMath.MathematicalFinance.CIRUnitPriceBandRestriction`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUnitPriceBandRestriction.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform scalar jet of the perturbed CIR variance denominator
 
 `dfm.finance.cir-uniform-physical-variance-denominator` · Level B · Certified

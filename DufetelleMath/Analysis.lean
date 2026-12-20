@@ -81,6 +81,7 @@ import Foundations.Analysis.MomentTraceWeakPriceDerivative
 import Foundations.Analysis.UniformZeroTraceEvolutionDerivative
 import Foundations.Analysis.ContinuousBandMixedProducts
 import Foundations.Analysis.ContinuousBandMixedProductRepresentatives
+import Foundations.Analysis.BinomialPriceProductBudget
 import Foundations.Analysis.ContinuousTimeBandProducts
 import Foundations.Analysis.ContinuousScalarPriceJetProduct
 import Foundations.Analysis.ProductL2SectionBandMultiplier
