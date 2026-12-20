@@ -5665,6 +5665,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPriceShiftMoments`. [Lean sou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform price jets of the centered physical CIR evolution
+
+`dfm.finance.cir-uniform-centered-physical-price-jets` · Level B · Certified
+
+**Hypotheses.** The physical centered inverse has a norm bound common to all price centers and time horizons under consideration. The translated coefficient and localization score jets have common bounds. The source has a bounded weak price jet.
+
+**Conclusion.** Each prescribed price derivative of the translated centered solution is controlled in its zero-trace time graph by the source budget with a constant independent of the center and horizon.
+
+**Formal proof.** The actual equations transport under price translation. Centering is contractive on the differentiated forms and loads. Differentiating the linear equation at each order and applying the common inverse closes the finite recurrence.
+
+**Scope.** The estimate is for the centered time graph with the supplied common inverse budget. The two-weight assembly also uses the transfer of the rank source to the heavier weight.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_uniform_cirCenteredPhysicalPriceJet_bounds`
+after `import DufetelleMath.MathematicalFinance.CIRUniformCenteredPhysicalPriceJet`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformCenteredPhysicalPriceJet.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Unit-band Sobolev estimate for the normalized CIR moment
 
 `dfm.finance.cir-normalized-moment-unit-band-sobolev` · Level B · Certified

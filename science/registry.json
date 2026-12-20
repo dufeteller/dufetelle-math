@@ -9108,6 +9108,29 @@
         "dfm.finance.cir-negative-part-closed-energy-graph"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-uniform-centered-physical-price-jets",
+      "title": "Uniform price jets of the centered physical CIR evolution",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_uniform_cirCenteredPhysicalPriceJet_bounds",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRUniformCenteredPhysicalPriceJet",
+      "keywords": [
+        "CIR evolution",
+        "zero gamma marginal",
+        "price jet",
+        "uniform bound"
+      ],
+      "status": "certified",
+      "hypotheses": "The physical centered inverse has a norm bound common to all price centers and time horizons under consideration. The translated coefficient and localization score jets have common bounds. The source has a bounded weak price jet.",
+      "conclusion": "Each prescribed price derivative of the translated centered solution is controlled in its zero-trace time graph by the source budget with a constant independent of the center and horizon.",
+      "proof": "The actual equations transport under price translation. Centering is contractive on the differentiated forms and loads. Differentiating the linear equation at each order and applying the common inverse closes the finite recurrence.",
+      "limits": "The estimate is for the centered time graph with the supplied common inverse budget. The two-weight assembly also uses the transfer of the rank source to the heavier weight.",
+      "related": [
+        "dfm.finance.cir-uniform-centered-physical-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

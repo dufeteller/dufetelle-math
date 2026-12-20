@@ -117,6 +117,42 @@ private theorem norm_top_le_of_ae_bound {α X : Type*} [MeasurableSpace α] [Nor
   exact ENNReal.toReal_mono ENNReal.ofReal_ne_top (eLpNormEssSup_le_of_ae_bound hb)
 
 /-- The derivatives of the localization correction in bounded time norm
+are uniformly bounded in the center and duration at both stationary weights. -/
+theorem exists_norm_iteratedDeriv_cirBochnerPriceScoreCorrection_zero_le_all_intervals (n : ℕ) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ k ≤ n, ∀ j heavy (T' : ℝ),
+      ‖iteratedDeriv k (cirBochnerPriceScoreCorrection (T := T') hν hr j heavy) 0‖ ≤ K := by
+  obtain ⟨K,hK,hJet⟩ := exists_norm_iteratedDeriv_cirPriceBandScore_le n
+  refine ⟨K,hK,?_⟩
+  intro k hk j heavy T'
+  let μt := volume.restrict (Ioc 0 T')
+  let u := cirBochnerPriceBandJet (ν := ν) (rate := rate) (T := T') j heavy
+  let P (d : ℝ) := cirBochnerPriceShiftCoefficient hν hr j heavy μt d
+  let f (d : ℝ) := P d (u 0)
+  have hP : P 0 = ContinuousLinearMap.id ℝ (Lp (Lp ℝ ⊤ (cirEnergyMeasure ν rate j heavy)) ⊤ μt) := cirBochnerPriceShiftCoefficient_zero hν hr j heavy μt
+  cases k with
+  | zero =>
+    change ‖u 0-P 0 (u 0)‖ ≤ K
+    simpa only [hP,ContinuousLinearMap.id_apply,sub_self,norm_zero] using hK
+  | succ k =>
+    have h := contDiff_cirBochnerPriceShiftCoefficient_of_derivativeChain hν hr j heavy μt u (k+1)
+      (fun i _ => hasDerivAt_cirBochnerPriceBandJet (T := T') hν hr j heavy i)
+    have he : iteratedDeriv (k+1) f 0 = u (k+1) := by
+      have he := congrFun (h.2 (k+1) le_rfl) 0
+      exact he.trans (DFunLike.congr_fun hP (u (k+1)))
+    change ‖iteratedDeriv (k+1) (fun d => u 0-f d) 0‖ ≤ K
+    rw [iteratedDeriv_const_sub (f := f) (x := 0) (Nat.zero_lt_succ k) (u 0),iteratedDeriv_neg (k+1) f,norm_neg,he]
+    apply norm_top_le_of_ae_bound _ hK
+    have hb : ‖cirBoundedPriceBandDerivative (ν := ν) (rate := rate) j heavy (k+1)‖ ≤ K := by
+      apply norm_top_le_of_ae_bound _ hK
+      filter_upwards [cirBoundedPriceBandDerivative_ae (ν := ν) (rate := rate) j heavy (k+1)] with z hz
+      rw [hz]
+      exact hJet (k+1) hk j z.1
+    filter_upwards [boundedBochnerConstant_ae μt (cirBoundedPriceBandDerivative (ν := ν) (rate := rate) j heavy (k+1))]
+      with t ht
+    have hbt : u (k+1) t = _ := ht
+    rwa [hbt]
+
+/-- The derivatives of the localization correction in bounded time norm
 are uniformly bounded in the center and at both stationary weights. -/
 theorem exists_norm_iteratedDeriv_cirBochnerPriceScoreCorrection_zero_le (n : ℕ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ k ≤ n, ∀ j heavy,
