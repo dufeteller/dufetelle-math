@@ -9616,6 +9616,29 @@
       "limits": "The estimate controls the vertical portion of the moving linearized form.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-reinforced-two-weight-flux-space",
+      "title": "Complete two-weight data space for normalized CIR fluxes",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.completeSpace_cirTwoWeightFluxPriceSpace",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRTwoWeightFluxPriceSpace",
+      "keywords": [
+        "CIR energy",
+        "normalized flux",
+        "weak price derivatives",
+        "uniform localization"
+      ],
+      "status": "certified",
+      "hypotheses": "The CIR shape is greater than one and the gamma rate is positive. Both horizontal and vertical normalized currents carry weak price jets, with one additional order at the light weight.",
+      "conclusion": "The physical flux jets common to both weights form a complete normed space. Its norm is the maximum of the two uniform localization norms.",
+      "proof": "At each weight, compatibility across centers and consecutive weak-derivative relations are closed linear conditions. The heavy-to-light contraction supplies a closed compatibility condition on the common derivatives.",
+      "limits": "The space retains the two normalized currents as data, and does not identify all pairs yielding the same divergence.",
+      "related": [
+        "dfm.finance.cir-local-weak-evolution-center-transport"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

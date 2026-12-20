@@ -68,6 +68,7 @@ import Foundations.Analysis.WeightedPriceBandTrace
 import Foundations.Analysis.WeightedPriceSobolevBand
 import Foundations.Analysis.ClassEvolutionOrbitEquation
 import Foundations.Analysis.WeakFiniteJetGraph
+import Foundations.Analysis.WeakFiniteJetPackage
 import Foundations.Analysis.ContractivePriceJetObservation
 import Foundations.Analysis.TwoWeightLeibnizBudget
 import Foundations.Analysis.EuclideanQuoteGridBudget
@@ -115,6 +116,7 @@ import Foundations.Analysis.FiniteBochnerCoordinates
 import Foundations.Analysis.SmoothNegativePart
 import Foundations.Analysis.TimeContinuousImageGraphMap
 import Foundations.Analysis.UniformCompatibleFamily
+import Foundations.Analysis.CompatibleObservationPackage
 import Foundations.Analysis.PhysicalWeakBandTraceLift
 import Foundations.Analysis.WeightedPriceTestDifference
 import Foundations.Analysis.ContinuousInitialTraceEquality

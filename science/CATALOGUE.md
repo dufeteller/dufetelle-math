@@ -5155,6 +5155,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCenteredEnergyGraph`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Complete two-weight data space for normalized CIR fluxes
+
+`dfm.finance.cir-reinforced-two-weight-flux-space` · Level B · Certified
+
+**Hypotheses.** The CIR shape is greater than one and the gamma rate is positive. Both horizontal and vertical normalized currents carry weak price jets, with one additional order at the light weight.
+
+**Conclusion.** The physical flux jets common to both weights form a complete normed space. Its norm is the maximum of the two uniform localization norms.
+
+**Formal proof.** At each weight, compatibility across centers and consecutive weak-derivative relations are closed linear conditions. The heavy-to-light contraction supplies a closed compatibility condition on the common derivatives.
+
+**Scope.** The space retains the two normalized currents as data, and does not identify all pairs yielding the same divergence.
+
+Lean declaration `DufetelleMath.MathematicalFinance.completeSpace_cirTwoWeightFluxPriceSpace`
+after `import DufetelleMath.MathematicalFinance.CIRTwoWeightFluxPriceSpace`. [Lean source](../DufetelleMath/MathematicalFinance/CIRTwoWeightFluxPriceSpace.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Conditional variance calibration in a centered CIR density
 
 `dfm.finance.cir-centered-conditional-calibration` · Level B · Certified
