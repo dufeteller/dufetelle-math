@@ -7076,6 +7076,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianTensorWeak
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Weak forward law at the compensated Gaussian CIR reference
+
+`dfm.finance.cir-compensated-gaussian-physical-forward-law` · Level B · Certified
+
+**Hypotheses.** Positive CIR and price-variance parameters, tail parameter at least one, a positive date, and a smooth compact test supported at strictly positive factor values.
+
+**Conclusion.** The test expectation under the compensated product law has a time derivative given by the full two-coordinate physical generator, including the mixed covariance.
+
+**Formal proof.** Compact price and factor slices admit integration by parts. The normalized price density and current give the horizontal and crossed flux identity, and a common integrable bound differentiates the test expectation.
+
+**Scope.** The weak identity concerns the compensated product reference and interior tests at positive dates.
+
+Lean declaration `DufetelleMath.MathematicalFinance.hasDerivAt_cirCompensatedGaussianJointLaw_forward`
+after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPhysicalForwardLaw`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianPhysicalForwardLaw.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Weak price derivative from bounded differences in the Bochner CIR graph
 
 `dfm.finance.cir-bochner-price-derivative-closure` · Level B · Certified

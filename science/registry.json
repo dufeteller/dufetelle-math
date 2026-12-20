@@ -10874,6 +10874,27 @@
       "limits": "The identity is pointwise and concerns the test coefficient of the compensated Gaussian reference.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-compensated-gaussian-physical-forward-law",
+      "title": "Weak forward law at the compensated Gaussian CIR reference",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.hasDerivAt_cirCompensatedGaussianJointLaw_forward",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPhysicalForwardLaw",
+      "keywords": [
+        "CIR",
+        "forward equation",
+        "compensated reference",
+        "compact joint test"
+      ],
+      "status": "certified",
+      "hypotheses": "Positive CIR and price-variance parameters, tail parameter at least one, a positive date, and a smooth compact test supported at strictly positive factor values.",
+      "conclusion": "The test expectation under the compensated product law has a time derivative given by the full two-coordinate physical generator, including the mixed covariance.",
+      "proof": "Compact price and factor slices admit integration by parts. The normalized price density and current give the horizontal and crossed flux identity, and a common integrable bound differentiates the test expectation.",
+      "limits": "The weak identity concerns the compensated product reference and interior tests at positive dates.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
