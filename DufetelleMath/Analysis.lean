@@ -133,6 +133,9 @@ import Foundations.Analysis.ContinuousInitialTraceEquality
 import Foundations.Analysis.ZeroTraceSpatialClassNorm
 import Foundations.Analysis.UniformAffineEvolutionDerivative
 import Foundations.Analysis.UnitIntervalScalarSobolevProduct
+import Foundations.Analysis.WeakScalarPriceJetLeibniz
+import Foundations.Analysis.WeakScalarPriceJetProductNorm
+import Foundations.Analysis.WeakVectorPriceJetLeibniz
 import Foundations.Analysis.BochnerEnergyFormJetNorm
 import Foundations.Analysis.BoundedBochnerTimePath
 import Foundations.Analysis.AnalyticBochnerEnergyForm

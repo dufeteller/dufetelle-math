@@ -1110,6 +1110,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicUnitSobolevProduct`. [Le
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Weak Leibniz rule for absolutely continuous price jets
+
+`dfm.analysis.weak-price-jet-leibniz` · Level B · Certified
+
+**Hypotheses.** Two finite scalar jets on an interval, with absolutely continuous representatives below the top order and next jets equal to their derivatives almost everywhere.
+
+**Conclusion.** The product jets defined by the binomial Leibniz formula are absolutely continuous below the top order and have the next product jet as their derivative almost everywhere.
+
+**Formal proof.** Collect the finitely many almost-everywhere derivative identities, use differentiation of bounded finite products and sums, and reindex the two sums by Pascal arithmetic.
+
+**Scope.** The statement concerns scalar absolutely continuous functions on a price band.
+
+Lean declaration `DufetelleMath.Analysis.scalarPriceJetProduct_AC_derivative`
+after `import Foundations.Analysis.WeakScalarPriceJetLeibniz`. [Lean source](../Foundations/Analysis/WeakScalarPriceJetLeibniz.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Weak parabolic evolution from arbitrary initial pivot data
 
 `dfm.analysis.dense-pivot-weak-evolution` · Level B · Certified

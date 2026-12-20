@@ -10007,6 +10007,28 @@
       "limits": "The estimate assumes a local Gårding inequality and concerns the local operator with the rank term moved to the source.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.weak-price-jet-leibniz",
+      "title": "Weak Leibniz rule for absolutely continuous price jets",
+      "domain": "analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.scalarPriceJetProduct_AC_derivative",
+      "import_module": "Foundations.Analysis.WeakScalarPriceJetLeibniz",
+      "keywords": [
+        "Sobolev",
+        "weak derivatives",
+        "Leibniz rule",
+        "price band",
+        "absolutely continuous"
+      ],
+      "status": "certified",
+      "hypotheses": "Two finite scalar jets on an interval, with absolutely continuous representatives below the top order and next jets equal to their derivatives almost everywhere.",
+      "conclusion": "The product jets defined by the binomial Leibniz formula are absolutely continuous below the top order and have the next product jet as their derivative almost everywhere.",
+      "proof": "Collect the finitely many almost-everywhere derivative identities, use differentiation of bounded finite products and sums, and reindex the two sums by Pascal arithmetic.",
+      "limits": "The statement concerns scalar absolutely continuous functions on a price band.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
