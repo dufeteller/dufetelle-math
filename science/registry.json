@@ -9155,6 +9155,29 @@
         "dfm.finance.cir-negative-part-closed-energy-graph"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-scalar-marginal-inverse",
+      "title": "Quantitative scalar CIR marginal inverse",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirScalarMarginalClassEquiv",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRScalarMarginalInverse",
+      "keywords": [
+        "CIR evolution",
+        "scalar marginal",
+        "Gårding",
+        "weighted price form"
+      ],
+      "status": "certified",
+      "hypotheses": "The CIR shape exceeds one. A continuous scalar coefficient path has a positive principal lower bound and common cross-term and reaction budgets.",
+      "conclusion": "The scalar marginal equation on the factor-constant light energy graph has a bounded zero-trace inverse with an explicit horizon-dependent bound.",
+      "proof": "Gamma normalization identifies the marginal energy norm and pivot. The scalar weak form has a quantitative Gårding estimate after bounding the two cross terms by Young’s inequality.",
+      "limits": "This is the scalar diagonal block. A full marginal and centered solve additionally uses the evolution projection and the centered inverse.",
+      "related": [
+        "dfm.finance.cir-frozen-local-pivot-positivity"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

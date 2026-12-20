@@ -5529,6 +5529,23 @@ after `import DufetelleMath.MathematicalFinance.PutRibbonCalibration`. [Lean sou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Quantitative scalar CIR marginal inverse
+
+`dfm.finance.cir-scalar-marginal-inverse` · Level B · Certified
+
+**Hypotheses.** The CIR shape exceeds one. A continuous scalar coefficient path has a positive principal lower bound and common cross-term and reaction budgets.
+
+**Conclusion.** The scalar marginal equation on the factor-constant light energy graph has a bounded zero-trace inverse with an explicit horizon-dependent bound.
+
+**Formal proof.** Gamma normalization identifies the marginal energy norm and pivot. The scalar weak form has a quantitative Gårding estimate after bounding the two cross terms by Young’s inequality.
+
+**Scope.** This is the scalar diagonal block. A full marginal and centered solve additionally uses the evolution projection and the centered inverse.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirScalarMarginalClassEquiv`
+after `import DufetelleMath.MathematicalFinance.CIRScalarMarginalInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRScalarMarginalInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Restriction of the heavy CIR time evolution through divided tests
 
 `dfm.finance.cir-heavy-restricted-evolution` · Level B · Certified
