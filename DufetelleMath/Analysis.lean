@@ -69,6 +69,7 @@ import Foundations.Analysis.WeightedPriceSobolevBand
 import Foundations.Analysis.ClassEvolutionOrbitEquation
 import Foundations.Analysis.WeakFiniteJetGraph
 import Foundations.Analysis.WeakFiniteJetPackage
+import Foundations.Analysis.ObservedOrbitJetIntertwining
 import Foundations.Analysis.ContractivePriceJetObservation
 import Foundations.Analysis.TwoWeightLeibnizBudget
 import Foundations.Analysis.EuclideanQuoteGridBudget

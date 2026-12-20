@@ -5665,6 +5665,23 @@ after `import DufetelleMath.MathematicalFinance.CIRSpatialFormContinuity`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Physical Bochner flux load agreement at the two stationary CIR weights
+
+`dfm.finance.cir-bochner-load-two-weight-agreement` · Level B · Certified
+
+**Hypotheses.** The CIR shape is greater than one. The light normalized flux is the restriction of the heavy flux. The horizontal scores agree and the heavy vertical score is the logarithmic derivative of its factor weight.
+
+**Conclusion.** The physical Bochner loads agree on every compact interior light test and its divided heavy lift, almost everywhere in time.
+
+**Formal proof.** At each time, the derivative of the divided heavy test cancels the heavy vertical score. The flux and score restrictions then identify the pairings under the light measure.
+
+**Scope.** The theorem supplies the matching-source hypothesis for the two-weight evolution.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirBochnerFluxLoad_weight_agreement`
+after `import DufetelleMath.MathematicalFinance.CIRBochnerLoadWeightAgreement`. [Lean source](../DufetelleMath/MathematicalFinance/CIRBochnerLoadWeightAgreement.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Physical CIR linearized spatial form on the closed energy graph
 
 `dfm.finance.cir-linearized-spatial-energy-form` · Level B · Certified

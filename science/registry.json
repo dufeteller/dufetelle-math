@@ -9683,6 +9683,30 @@
       "limits": "The certificate uses analytic row moduli and an approximate inverse supplied for the market.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-bochner-load-two-weight-agreement",
+      "title": "Physical Bochner flux load agreement at the two stationary CIR weights",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirBochnerFluxLoad_weight_agreement",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRBochnerLoadWeightAgreement",
+      "keywords": [
+        "CIR energy",
+        "normalized flux",
+        "heavy and light weights",
+        "divided tests"
+      ],
+      "status": "certified",
+      "hypotheses": "The CIR shape is greater than one. The light normalized flux is the restriction of the heavy flux. The horizontal scores agree and the heavy vertical score is the logarithmic derivative of its factor weight.",
+      "conclusion": "The physical Bochner loads agree on every compact interior light test and its divided heavy lift, almost everywhere in time.",
+      "proof": "At each time, the derivative of the divided heavy test cancels the heavy vertical score. The flux and score restrictions then identify the pairings under the light measure.",
+      "limits": "The theorem supplies the matching-source hypothesis for the two-weight evolution.",
+      "related": [
+        "dfm.finance.cir-reinforced-two-weight-flux-space",
+        "dfm.finance.cir-local-weak-evolution-center-transport"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
