@@ -10618,6 +10618,28 @@
       "limits": "The estimate controls the order-zero map from the weighted Bochner flux space.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.heston-cir-actual-inverse-moment",
+      "title": "Published Heston inverse moment from the local CIR equation",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.integral_hestonFactor_inv_le_fifty_of_localIto",
+      "import_module": "DufetelleMath.MathematicalFinance.HestonCIRActualInverseMoment",
+      "keywords": [
+        "CIR",
+        "Heston",
+        "Laplace transform",
+        "inverse moment",
+        "stopping"
+      ],
+      "status": "certified",
+      "hypotheses": "The positive-horizon local Brownian CIR equation and the published deterministic entrance.",
+      "conclusion": "The factor stays positive and its terminal inverse moment is finite and at most fifty.",
+      "proof": "The actual stopped driver yields the weighted noise and its compensators. The real backward affine test has zero exponential drift, so exhaustion identifies the marginal Laplace transform.",
+      "limits": "The certificate concerns the scalar variance marginal and the published entrance.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

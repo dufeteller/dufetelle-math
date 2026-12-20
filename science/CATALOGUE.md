@@ -6226,6 +6226,23 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryEnergyBudgets`. [Le
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Published Heston inverse moment from the local CIR equation
+
+`dfm.finance.heston-cir-actual-inverse-moment` · Level B · Certified
+
+**Hypotheses.** The positive-horizon local Brownian CIR equation and the published deterministic entrance.
+
+**Conclusion.** The factor stays positive and its terminal inverse moment is finite and at most fifty.
+
+**Formal proof.** The actual stopped driver yields the weighted noise and its compensators. The real backward affine test has zero exponential drift, so exhaustion identifies the marginal Laplace transform.
+
+**Scope.** The certificate concerns the scalar variance marginal and the published entrance.
+
+Lean declaration `DufetelleMath.MathematicalFinance.integral_hestonFactor_inv_le_fifty_of_localIto`
+after `import DufetelleMath.MathematicalFinance.HestonCIRActualInverseMoment`. [Lean source](../DufetelleMath/MathematicalFinance/HestonCIRActualInverseMoment.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Quantitative CIR time inverse under fixed-pivot tail compensation
 
 `dfm.finance.cir-moving-fixed-pivot-inverse` · Level B · Certified

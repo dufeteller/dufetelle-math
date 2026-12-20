@@ -175,6 +175,7 @@ import Foundations.Analysis.AnalyticBochnerEnergyForm
 import Foundations.Analysis.BoundedBochnerTimePathCLM
 import Foundations.Analysis.ContinuousLinearInverseBudget
 import Foundations.Analysis.PairedLinearSolveBudget
+import Foundations.Analysis.DiscreteProductIncrements
 import Foundations.Analysis.CompactTimePathRestriction
 import Foundations.Analysis.BoundedFormClassGardingInverse
 import Foundations.Analysis.TailCompensatedEvolutionInverse
