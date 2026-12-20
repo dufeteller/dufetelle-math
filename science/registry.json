@@ -10958,6 +10958,27 @@
       "limits": "The theorem acts on prescribed energy states and their weak price derivatives.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-uniform-physical-flux-strong-price-orbits",
+      "title": "Strong translation jets of uniform physical CIR flux data",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirUniformFluxPriceSpace_localOrbit",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRUniformFluxPhysicalOrbits",
+      "keywords": [
+        "CIR",
+        "flux data",
+        "weak derivative",
+        "Bochner orbit"
+      ],
+      "status": "certified",
+      "hypotheses": "Positive CIR rate, gamma shape above one, a finite weak flux jet, and locally finite stationary energy measures.",
+      "conclusion": "The physical flux translation in each price band is strongly differentiable to the prescribed order, with every derivative bounded by the uniform data norm at zero shift.",
+      "proof": "Closed weighted test conditions hold at common dates by separability. The spatial weak derivative then generates the strong horizontal translation at every finite order.",
+      "limits": "The estimate applies separately at each stationary factor weight.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

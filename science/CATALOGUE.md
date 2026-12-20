@@ -6736,6 +6736,23 @@ after `import DufetelleMath.MathematicalFinance.CIRBochnerFluxPriceDerivative`. 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Strong translation jets of uniform physical CIR flux data
+
+`dfm.finance.cir-uniform-physical-flux-strong-price-orbits` · Level B · Certified
+
+**Hypotheses.** Positive CIR rate, gamma shape above one, a finite weak flux jet, and locally finite stationary energy measures.
+
+**Conclusion.** The physical flux translation in each price band is strongly differentiable to the prescribed order, with every derivative bounded by the uniform data norm at zero shift.
+
+**Formal proof.** Closed weighted test conditions hold at common dates by separability. The spatial weak derivative then generates the strong horizontal translation at every finite order.
+
+**Scope.** The estimate applies separately at each stationary factor weight.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirUniformFluxPriceSpace_localOrbit`
+after `import DufetelleMath.MathematicalFinance.CIRUniformFluxPhysicalOrbits`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformFluxPhysicalOrbits.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Tangent of the original-gamma moving marginal at nonnegative tilt
 
 `dfm.finance.cir-moving-marginal-time-tangent` · Level B · Certified
