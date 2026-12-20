@@ -5393,6 +5393,23 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryMatchedPairedBudget
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Compensated CIR Gaussian price reference and spot expectation
+
+`dfm.finance.cir-compensated-price-gaussian-law` · Level B · Certified
+
+**Hypotheses.** The stationary price profile has tail parameter b > 1, and the Gaussian shift has nonnegative variance v and mean v/2.
+
+**Conclusion.** The convolved price density stays positive, has mass one, and has the same finite spot expectation as the stationary price.
+
+**Formal proof.** Tonelli and translation invariance give unit mass and the exact moment product. The Gaussian moment generating function at minus one gives the factor one.
+
+**Scope.** This statement gives the marginal law at each variance and the preserved exponential moment.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirGaussianCompensatedPriceDensity_law`
+after `import DufetelleMath.MathematicalFinance.CIRCompensatedPriceGaussianLaw`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedPriceGaussianLaw.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Complete two-weight data space for normalized CIR fluxes
 
 `dfm.finance.cir-reinforced-two-weight-flux-space` · Level B · Certified

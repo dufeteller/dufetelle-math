@@ -10683,6 +10683,27 @@
       "limits": "The estimate applies to the order-zero forms at the stationary reference.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-compensated-price-gaussian-law",
+      "title": "Compensated CIR Gaussian price reference and spot expectation",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirGaussianCompensatedPriceDensity_law",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRCompensatedPriceGaussianLaw",
+      "keywords": [
+        "CIR",
+        "compensated reference",
+        "Gaussian convolution",
+        "exponential moment"
+      ],
+      "status": "certified",
+      "hypotheses": "The stationary price profile has tail parameter b > 1, and the Gaussian shift has nonnegative variance v and mean v/2.",
+      "conclusion": "The convolved price density stays positive, has mass one, and has the same finite spot expectation as the stationary price.",
+      "proof": "Tonelli and translation invariance give unit mass and the exact moment product. The Gaussian moment generating function at minus one gives the factor one.",
+      "limits": "This statement gives the marginal law at each variance and the preserved exponential moment.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
