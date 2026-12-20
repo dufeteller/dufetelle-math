@@ -5274,6 +5274,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLocalTranslatedEvolutionRegul
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Local physical CIR price jets from the Gårding inverse
+
+`dfm.finance.cir-local-physical-price-jet` · Level B · Certified
+
+**Hypotheses.** The six physical coefficient fields have continuous time representatives, a uniform local Gårding estimate and smooth price orbits. The normalized forcing admits a finite chain of square-integrable weak price derivatives.
+
+**Conclusion.** There is a zero-trace solution of the physical local evolution whose graph-valued price orbit has the same finite regularity.
+
+**Formal proof.** The continuous-family Gårding estimate inverts the bounded form class at zero displacement. A weak flux derivative chain gives smooth translated forcing, and the exact physical transport equation gives the graph derivative chain.
+
+**Scope.** The result uses the local physical equation at either stationary weight and the specified coefficient and forcing classes.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirLocalPhysicalPriceJet_of_garding`
+after `import DufetelleMath.MathematicalFinance.CIRLocalPhysicalPriceJetGarding`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLocalPhysicalPriceJetGarding.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Local stationary CIR Gårding inequality at both energy weights
 
 `dfm.finance.cir-stationary-local-garding` · Level B · Certified

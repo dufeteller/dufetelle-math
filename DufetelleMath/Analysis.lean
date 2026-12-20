@@ -48,6 +48,9 @@ import Foundations.Analysis.BochnerScalarMultiplication
 import Foundations.Analysis.BochnerBilinearMixed
 import Foundations.Analysis.BochnerEnergyFormClass
 import Foundations.Analysis.SmoothBochnerEnergyForm
+import Foundations.Analysis.BilinearJetNorm
+import Foundations.Analysis.BochnerPairJet
+import Foundations.Analysis.BochnerEnergyFormJetNorm
 import Foundations.Analysis.BoundedBochnerTimePath
 import Foundations.Analysis.BoundedFormClassGardingInverse
 import Foundations.Analysis.ConstantBochnerTimeNorm

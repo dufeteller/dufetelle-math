@@ -8893,6 +8893,30 @@
         "dfm.finance.cir-heavy-rank-flux-orbit-regularity"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-local-physical-price-jet",
+      "title": "Local physical CIR price jets from the Gårding inverse",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirLocalPhysicalPriceJet_of_garding",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRLocalPhysicalPriceJetGarding",
+      "keywords": [
+        "CIR evolution",
+        "stationary weights",
+        "weak flux derivative",
+        "price regularity"
+      ],
+      "status": "certified",
+      "hypotheses": "The six physical coefficient fields have continuous time representatives, a uniform local Gårding estimate and smooth price orbits. The normalized forcing admits a finite chain of square-integrable weak price derivatives.",
+      "conclusion": "There is a zero-trace solution of the physical local evolution whose graph-valued price orbit has the same finite regularity.",
+      "proof": "The continuous-family Gårding estimate inverts the bounded form class at zero displacement. A weak flux derivative chain gives smooth translated forcing, and the exact physical transport equation gives the graph derivative chain.",
+      "limits": "The result uses the local physical equation at either stationary weight and the specified coefficient and forcing classes.",
+      "related": [
+        "dfm.finance.cir-local-physical-evolution-orbit-regularity",
+        "dfm.finance.cir-centered-physical-class-garding-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
