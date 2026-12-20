@@ -10768,6 +10768,27 @@
       "limits": "The statement takes the two state moment jets as inputs.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-compensated-gaussian-polynomial-orbits",
+      "title": "Strong compensated Gaussian coefficient derivatives in both CIR weights",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirCompensatedGaussian_polynomialPath_orbits",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPolynomialOrbits",
+      "keywords": [
+        "CIR",
+        "compensated reference",
+        "relative price jets",
+        "Bochner coefficient orbits"
+      ],
+      "status": "certified",
+      "hypotheses": "Tail parameter at least one, a polynomial of relative price jets, and the physical CIR band parameters.",
+      "conclusion": "The translated polynomial coefficient path has all finite-order strong Bochner derivatives in both physical weights, with a bound independent of price center and horizon.",
+      "proof": "The quotient rule supplies the derivation of the polynomial algebra. Bounded continuous derivative paths and their spatial Lipschitz bounds give the strong Bochner derivatives.",
+      "limits": "The result controls coefficient orbits at fixed reference parameters and polynomial.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

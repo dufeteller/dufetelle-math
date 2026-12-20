@@ -6634,6 +6634,23 @@ after `import DufetelleMath.MathematicalFinance.PerturbedCIRGammaEntrancePositiv
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Strong compensated Gaussian coefficient derivatives in both CIR weights
+
+`dfm.finance.cir-compensated-gaussian-polynomial-orbits` · Level B · Certified
+
+**Hypotheses.** Tail parameter at least one, a polynomial of relative price jets, and the physical CIR band parameters.
+
+**Conclusion.** The translated polynomial coefficient path has all finite-order strong Bochner derivatives in both physical weights, with a bound independent of price center and horizon.
+
+**Formal proof.** The quotient rule supplies the derivation of the polynomial algebra. Bounded continuous derivative paths and their spatial Lipschitz bounds give the strong Bochner derivatives.
+
+**Scope.** The result controls coefficient orbits at fixed reference parameters and polynomial.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCompensatedGaussian_polynomialPath_orbits`
+after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPolynomialOrbits`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianPolynomialOrbits.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Strong price derivative of weakly differentiable CIR flux data
 
 `dfm.finance.cir-bochner-flux-price-derivative` · Level B · Certified
