@@ -6175,6 +6175,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianProductCur
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Joint expansion of the relative CIR price and covariance multipliers
+
+`dfm.finance.cir-uniform-scalar-relative-expansion` · Level B · Certified
+
+**Hypotheses.** A nonnegative finite horizon, integer s ≥ 2 and three inputs h, p, k in the uniform scalar jet algebra with the equivalent submultiplicative norm.
+
+**Conclusion.** The relative coefficient R and its positive square root are analytic at zero. The first variations are h + p − k and half that expression. At each date and price R equals (1 + h)(1 + p)/(1 + k) on the open unit ball. The joint remainder is quadratic and satisfies a two-point Lipschitz bound proportional to the larger input norm on a smaller ball.
+
+**Formal proof.** Apply the analytic relative profiles to the three coordinate projections. Evaluate by real algebra characters, identify the value at zero and use the analytic Taylor remainder difference estimate in the complete scalar space.
+
+**Scope.** The two moment perturbations are independent scalar inputs here. The resulting estimates cover the scalar factors of the physical fluxes. The mixed products with energy states are a separate step.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirScalarPriceTimeAlgebra_relative_expansion`
+after `import DufetelleMath.MathematicalFinance.CIRScalarRelativeExpansion`. [Lean source](../DufetelleMath/MathematicalFinance/CIRScalarRelativeExpansion.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Local CIR Gårding bound under physical relative coefficient perturbations
 
 `dfm.finance.cir-frozen-relative-multiplier-garding` · Level B · Certified
