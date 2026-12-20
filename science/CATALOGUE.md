@@ -7144,6 +7144,23 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryInitialPriceUniform
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniqueness for the two physical zero-trace CIR flux equations
+
+`dfm.finance.cir-physical-paired-flux-solve-uniqueness` · Level B · Certified
+
+**Hypotheses.** Invertible complete light and local heavy diagonal evolutions with matching physical normalized flux data.
+
+**Conclusion.** Any pair satisfying the two physical equations equals the paired solve map at the original flux.
+
+**Formal proof.** Injectivity fixes the light component. Substitution fixes the projected rank load and injectivity then fixes the heavy component.
+
+**Scope.** Uniqueness is stated for the two order-zero equations and their given diagonal inverses.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPhysicalPairedSolve_unique`
+after `import DufetelleMath.MathematicalFinance.CIRPhysicalPairedSolveUnique`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalPairedSolveUnique.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Unit-band Sobolev estimate for the normalized CIR moment
 
 `dfm.finance.cir-normalized-moment-unit-band-sobolev` · Level B · Certified

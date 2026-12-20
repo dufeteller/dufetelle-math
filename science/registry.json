@@ -11147,6 +11147,27 @@
       "limits": "The estimate starts with compatible local physical representatives and common local bounds.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-physical-paired-flux-solve-uniqueness",
+      "title": "Uniqueness for the two physical zero-trace CIR flux equations",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirPhysicalPairedSolve_unique",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPhysicalPairedSolveUnique",
+      "keywords": [
+        "CIR",
+        "zero trace",
+        "normalized flux",
+        "two weights"
+      ],
+      "status": "certified",
+      "hypotheses": "Invertible complete light and local heavy diagonal evolutions with matching physical normalized flux data.",
+      "conclusion": "Any pair satisfying the two physical equations equals the paired solve map at the original flux.",
+      "proof": "Injectivity fixes the light component. Substitution fixes the projected rank load and injectivity then fixes the heavy component.",
+      "limits": "Uniqueness is stated for the two order-zero equations and their given diagonal inverses.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
