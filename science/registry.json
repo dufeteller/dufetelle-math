@@ -9178,6 +9178,29 @@
         "dfm.finance.cir-frozen-local-pivot-positivity"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-centered-kernel",
+      "title": "Centered CIR kernel transport under gamma tilt",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingCenteredKernelEquiv",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingCenteredKernel",
+      "keywords": [
+        "CIR energy",
+        "gamma tilt",
+        "centered kernel",
+        "factor multiplier"
+      ],
+      "status": "certified",
+      "hypotheses": "The CIR shape exceeds one, the rate is positive and the stationary gamma tilt is nonnegative.",
+      "conclusion": "The stationary and conjugated centered kernels are equivalent by a bounded linear correction through the constant marginal section at either energy weight.",
+      "proof": "Undo the exponential conjugation by bounded factor multiplication in the energy graph. The original gamma average of the inverse tilt gives the positive normalization of the shared section.",
+      "limits": "The equivalence is for a given tilt. A moving parabolic equation requires the time derivative of the transformed test and uniform current budgets.",
+      "related": [
+        "dfm.finance.cir-scalar-marginal-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

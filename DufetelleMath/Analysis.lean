@@ -70,6 +70,7 @@ import Foundations.Analysis.LocalQuadraticDifference
 import Foundations.Analysis.CausalEvolutionPriceJet
 import Foundations.Analysis.TriangularEvolutionInverse
 import Foundations.Analysis.BoundedSectionSplit
+import Foundations.Analysis.SharedSectionKernelTransport
 import Foundations.Analysis.NegativePartEnergyGronwall
 import Foundations.Analysis.NegativePartEnergyDerivative
 import Foundations.Analysis.WeakNegativePartTimeEnergy

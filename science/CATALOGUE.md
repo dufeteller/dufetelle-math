@@ -4985,6 +4985,23 @@ after `import DufetelleMath.MathematicalFinance.CIRContinuousCoefficientEvolutio
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Centered CIR kernel transport under gamma tilt
+
+`dfm.finance.cir-moving-centered-kernel` · Level B · Certified
+
+**Hypotheses.** The CIR shape exceeds one, the rate is positive and the stationary gamma tilt is nonnegative.
+
+**Conclusion.** The stationary and conjugated centered kernels are equivalent by a bounded linear correction through the constant marginal section at either energy weight.
+
+**Formal proof.** Undo the exponential conjugation by bounded factor multiplication in the energy graph. The original gamma average of the inverse tilt gives the positive normalization of the shared section.
+
+**Scope.** The equivalence is for a given tilt. A moving parabolic equation requires the time derivative of the transformed test and uniform current budgets.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingCenteredKernelEquiv`
+after `import DufetelleMath.MathematicalFinance.CIRMovingCenteredKernel`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingCenteredKernel.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Centered horizontal energy on a tilted gamma pivot
 
 `dfm.finance.cir-tilted-horizontal-coercivity` · Level B · Certified
