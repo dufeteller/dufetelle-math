@@ -31,6 +31,7 @@ import Foundations.Analysis.TimeEnergyOperator
 import Foundations.Analysis.FixedPivotGalerkinExistence
 import Foundations.Analysis.FixedPivotEmbedding
 import Foundations.Analysis.DensityPivotPayoff
+import Foundations.Analysis.DensityPivotLawContinuity
 import Foundations.Analysis.EvolutionDenseTestTransfer
 import Foundations.Analysis.EvolutionDenseClassTransfer
 import Foundations.Analysis.EvolutionMatchedHeavyClass

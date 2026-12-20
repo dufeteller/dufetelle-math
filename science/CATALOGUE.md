@@ -5869,6 +5869,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLocalDensePivotPositivity`. [
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Prescribed probability marginals of a frozen affine CIR solution at every date
+
+`dfm.finance.cir-frozen-affine-probability-every-date` · Level B · Certified
+
+**Hypotheses.** Fixed stationary gamma parameters, a frozen local CIR equation with a Gårding bound, an affine zero-trace correction with initial relative density one, almost-everywhere original-gamma centering of that correction, and prescribed price probability measures absolutely continuous with respect to the price band.
+
+**Conclusion.** At every date, the frozen affine solution defines a probability measure with its prescribed price marginal.
+
+**Formal proof.** The frozen equation gives nonnegativity in the continuous pivot. The bounded marginal observation extends the almost-everywhere centering to every time. Integrating out the original gamma factor then fixes the price marginal and total mass.
+
+**Scope.** The hypothesis supplies the frozen homogeneous affine equation and centering of its weak solution.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirAffineLocalEvolution_probability_every_date`
+after `import DufetelleMath.MathematicalFinance.CIRAffineProbabilityEveryDate`. [Lean source](../DufetelleMath/MathematicalFinance/CIRAffineProbabilityEveryDate.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Prescribed probability marginals of the continuous CIR pivot at every date
 
 `dfm.finance.cir-continuous-pivot-probability` · Level B · Certified
