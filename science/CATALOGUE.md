@@ -5971,6 +5971,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLocalTranslatedEvolutionRegul
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Holomorphic integration of threshold reset put mark prices
+
+`dfm.lsv.threshold-reset-put-mark-holomorphy` · Level B · Certified
+
+**Hypotheses.** Measurable layer prices that are holomorphic along a complex market line with a common square-root polynomial times decaying exponential envelope.
+
+**Conclusion.** The layer-integrated price remains holomorphic on the same complex disk.
+
+**Formal proof.** A decaying exponential bounds the square-root polynomial envelope on the negative tail. The envelope is integrable on the remaining compact interval, so holomorphic integration under domination applies.
+
+**Scope.** The envelope is supplied as a bound on the layer prices.
+
+Lean declaration `DufetelleMath.MathematicalFinance.analyticOnNhd_integral_thresholdResetPutMarkPrices`
+after `import DufetelleMath.MathematicalFinance.ThresholdResetPutHolomorphicMarks`. [Lean source](../DufetelleMath/MathematicalFinance/ThresholdResetPutHolomorphicMarks.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Individual quoted puts from a compact smile Jacobian
 
 `dfm.finance.compact-smile-quoted-put-grid` · Level B · Certified

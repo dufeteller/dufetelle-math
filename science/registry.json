@@ -11376,6 +11376,28 @@
       "limits": "The statement takes the joint law as input.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.lsv.threshold-reset-put-mark-holomorphy",
+      "title": "Holomorphic integration of threshold reset put mark prices",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.analyticOnNhd_integral_thresholdResetPutMarkPrices",
+      "import_module": "DufetelleMath.MathematicalFinance.ThresholdResetPutHolomorphicMarks",
+      "keywords": [
+        "reset put",
+        "holomorphic integration",
+        "exponential envelope"
+      ],
+      "status": "certified",
+      "hypotheses": "Measurable layer prices that are holomorphic along a complex market line with a common square-root polynomial times decaying exponential envelope.",
+      "conclusion": "The layer-integrated price remains holomorphic on the same complex disk.",
+      "proof": "A decaying exponential bounds the square-root polynomial envelope on the negative tail. The envelope is integrable on the remaining compact interval, so holomorphic integration under domination applies.",
+      "limits": "The envelope is supplied as a bound on the layer prices.",
+      "related": [
+        "dfm.lsv.threshold-reset-put-mark-prices"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
