@@ -942,6 +942,23 @@ after `import Foundations.Analysis.MovingMassGalerkin`. [Lean source](../Foundat
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Gårding energy bound with an affine initial pivot trace
+
+`dfm.analysis.affine-weak-pivot-energy` · Level B · Certified
+
+**Hypotheses.** An affine initial state in the spatial energy domain and a zero-trace weak time graph satisfy a pointwise Gårding bound with square-integrable forcing.
+
+**Conclusion.** The uniform pivot energy and accumulated space energy admit explicit bounds depending on the initial pivot norm and the forcing budget.
+
+**Formal proof.** Backward time differences test the weak affine equation by its state. The resulting integrated upper energy inequality closes by Gronwall with its initial contribution.
+
+**Scope.** The estimate applies to initial states in the spatial domain. The bound supplies the estimate for extension by density to the full pivot.
+
+Lean declaration `DufetelleMath.Analysis.affineZeroTracePivot_garding_budget`
+after `import Foundations.Analysis.AffineTimeGraphPivotBudget`. [Lean source](../Foundations/Analysis/AffineTimeGraphPivotBudget.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Higher derivative bounds for a smooth linear equation
 
 `dfm.analysis.smooth-linear-evolution-derivative-bound` · Level B · Certified

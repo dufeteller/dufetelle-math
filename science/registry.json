@@ -9201,6 +9201,29 @@
         "dfm.finance.cir-scalar-marginal-inverse"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.affine-weak-pivot-energy",
+      "title": "Gårding energy bound with an affine initial pivot trace",
+      "domain": "analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.affineZeroTracePivot_garding_budget",
+      "import_module": "Foundations.Analysis.AffineTimeGraphPivotBudget",
+      "keywords": [
+        "weak evolution",
+        "initial trace",
+        "Gårding",
+        "Hilbert pivot"
+      ],
+      "status": "certified",
+      "hypotheses": "An affine initial state in the spatial energy domain and a zero-trace weak time graph satisfy a pointwise Gårding bound with square-integrable forcing.",
+      "conclusion": "The uniform pivot energy and accumulated space energy admit explicit bounds depending on the initial pivot norm and the forcing budget.",
+      "proof": "Backward time differences test the weak affine equation by its state. The resulting integrated upper energy inequality closes by Gronwall with its initial contribution.",
+      "limits": "The estimate applies to initial states in the spatial domain. The bound supplies the estimate for extension by density to the full pivot.",
+      "related": [
+        "dfm.finance.cir-frozen-local-pivot-positivity"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

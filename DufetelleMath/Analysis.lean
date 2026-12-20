@@ -73,7 +73,13 @@ import Foundations.Analysis.BoundedSectionSplit
 import Foundations.Analysis.SharedSectionKernelTransport
 import Foundations.Analysis.NegativePartEnergyGronwall
 import Foundations.Analysis.NegativePartEnergyDerivative
+import Foundations.Analysis.WeakConvexTimeEnergy
 import Foundations.Analysis.WeakNegativePartTimeEnergy
+import Foundations.Analysis.IntegratedUpperEnergyBudget
+import Foundations.Analysis.WeakPivotEnergyBudget
+import Foundations.Analysis.WholeVolumeAffineTimeGraph
+import Foundations.Analysis.AffineInitialEvolution
+import Foundations.Analysis.AffineTimeGraphPivotBudget
 import Foundations.Analysis.UniformBandMassSummation
 import Foundations.Analysis.TimeGraphBoundedSection
 import Foundations.Analysis.TriangularEvolutionOfSplits
