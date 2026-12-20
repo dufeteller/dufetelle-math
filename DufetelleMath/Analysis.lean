@@ -86,6 +86,10 @@ import Foundations.Analysis.AffineTimeGraphPivotBudget
 import Foundations.Analysis.UniformBandMassSummation
 import Foundations.Analysis.TimeGraphBoundedSection
 import Foundations.Analysis.TriangularEvolutionOfSplits
+import Foundations.Analysis.ComplementarySectionEquiv
+import Foundations.Analysis.ComplementaryTimeGraphEquiv
+import Foundations.Analysis.TwoCoordinateEvolutionSolve
+import Foundations.Analysis.ZeroTraceEvolutionIntertwining
 import Foundations.Analysis.WeightedScalarPriceForm
 import Foundations.Analysis.CollectedScalarPriceForm
 import Foundations.Analysis.BoundedScalarProductLimit

@@ -5631,6 +5631,23 @@ after `import DufetelleMath.MathematicalFinance.MarketWitnessReuse`. [Lean sourc
 
 [Compiled application](../Examples/OneFixingCertificates.lean)
 
+### Scalar and centered decomposition of the light CIR time graph
+
+`dfm.finance.cir-light-scalar-centered-decomposition` · Level B · Certified
+
+**Hypotheses.** The CIR shape exceeds one and the rate is positive. The light physical spatial graph uses the original stationary gamma factor law.
+
+**Conclusion.** The full zero-trace time graph is continuously linearly equivalent to the product of the scalar marginal time graph and the original-gamma-centered time graph.
+
+**Formal proof.** The scalar and centered projections and sections reconstruct both the state and dual load. The mass identities let each section and projection act on the two Bochner graph coordinates.
+
+**Scope.** The decomposition is linear. Existence for a spatial form additionally requires its projected equation and the two diagonal inverse estimates.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirLightTimeGraphScalarCenteredEquiv`
+after `import DufetelleMath.MathematicalFinance.CIRLightComplementaryGraphs`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightComplementaryGraphs.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Smooth interior approximation in the CIR factor energy
 
 `dfm.finance.cir-factor-cutoff-energy` · Level B · Certified
