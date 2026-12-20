@@ -7195,6 +7195,23 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryLocalPricePathUnifo
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform strong price jets of the physical compensated CIR coefficients
+
+`dfm.finance.cir-compensated-physical-coefficient-orbit-envelope` · Level B · Certified
+
+**Hypotheses.** Positive CIR parameters, gamma shape above one, and stationary initial-price tail parameter at least one.
+
+**Conclusion.** The six compensated physical coefficient orbits have bounded strong jets through any given finite order, uniformly in center, horizon, and either factor weight.
+
+**Formal proof.** Identify the drift, covariance, and reaction with polynomial functions of the Gaussian relative derivatives. Use the signed score estimate and invariance of the vertical test score.
+
+**Scope.** The bound controls the physical coefficient orbits used in the evolution estimates.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCompensatedGaussianPhysicalOrbitEnvelope`
+after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPhysicalOrbitEnvelope`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianPhysicalOrbitEnvelope.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform time-price square budget from unit price bands
 
 `dfm.finance.cir-mixed-time-price-band-localization` · Level B · Certified

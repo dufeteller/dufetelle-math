@@ -11315,6 +11315,27 @@
       "limits": "The statement concerns order-zero solutions when the two weights agree on the source.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-compensated-physical-coefficient-orbit-envelope",
+      "title": "Uniform strong price jets of the physical compensated CIR coefficients",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirCompensatedGaussianPhysicalOrbitEnvelope",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPhysicalOrbitEnvelope",
+      "keywords": [
+        "CIR",
+        "compensated reference",
+        "price translation",
+        "uniform coefficient budget"
+      ],
+      "status": "certified",
+      "hypotheses": "Positive CIR parameters, gamma shape above one, and stationary initial-price tail parameter at least one.",
+      "conclusion": "The six compensated physical coefficient orbits have bounded strong jets through any given finite order, uniformly in center, horizon, and either factor weight.",
+      "proof": "Identify the drift, covariance, and reaction with polynomial functions of the Gaussian relative derivatives. Use the signed score estimate and invariance of the vertical test score.",
+      "limits": "The bound controls the physical coefficient orbits used in the evolution estimates.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
