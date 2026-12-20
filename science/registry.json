@@ -11418,6 +11418,28 @@
       "limits": "The jet norm is supplied as a hypothesis.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.lsv.threshold-reset-put-mark-sensitivity",
+      "title": "Differentiated reset mark superposition and Cauchy price remainder",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.thresholdResetPutMarkPrices_hasDerivAt_and_remainder",
+      "import_module": "DufetelleMath.MathematicalFinance.ThresholdResetPutMarkSensitivity",
+      "keywords": [
+        "reset put",
+        "Cauchy remainder",
+        "price sensitivity"
+      ],
+      "status": "certified",
+      "hypotheses": "Measurable holomorphic mark prices on a common disk and an integrable exponential envelope for all marks on that disk.",
+      "conclusion": "The derivative of the integrated price is the integral of the derivatives. The linear remainder has the Cauchy bound on the half disk with the integrated envelope.",
+      "proof": "Cauchy bounds the derivative of each mark by the integrable envelope divided by the radius. Measurable slopes give derivative measurability and the dominated superposition theorem gives the remainder.",
+      "limits": "The common complex disk and envelope for the mark prices are hypotheses.",
+      "related": [
+        "dfm.lsv.threshold-reset-put-mark-holomorphy"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

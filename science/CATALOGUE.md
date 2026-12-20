@@ -5665,6 +5665,23 @@ after `import DufetelleMath.MathematicalFinance.CIRWeightedEnergyGraph`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Differentiated reset mark superposition and Cauchy price remainder
+
+`dfm.lsv.threshold-reset-put-mark-sensitivity` · Level B · Certified
+
+**Hypotheses.** Measurable holomorphic mark prices on a common disk and an integrable exponential envelope for all marks on that disk.
+
+**Conclusion.** The derivative of the integrated price is the integral of the derivatives. The linear remainder has the Cauchy bound on the half disk with the integrated envelope.
+
+**Formal proof.** Cauchy bounds the derivative of each mark by the integrable envelope divided by the radius. Measurable slopes give derivative measurability and the dominated superposition theorem gives the remainder.
+
+**Scope.** The common complex disk and envelope for the mark prices are hypotheses.
+
+Lean declaration `DufetelleMath.MathematicalFinance.thresholdResetPutMarkPrices_hasDerivAt_and_remainder`
+after `import DufetelleMath.MathematicalFinance.ThresholdResetPutMarkSensitivity`. [Lean source](../DufetelleMath/MathematicalFinance/ThresholdResetPutMarkSensitivity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Discounted first-moment test for upper exits of perturbed CIR factors
 
 `dfm.finance.perturbed-cir-upper-exit-test` · Level B · Certified
