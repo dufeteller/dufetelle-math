@@ -8965,6 +8965,30 @@
         "dfm.finance.cir-normalized-moment-unit-band-sobolev"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-bochner-normalized-moment-band",
+      "title": "Square-integrable normalized CIR moment on a unit price band",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirBochnerNormalizedMomentBandOperator",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRBochnerMomentBandOperator",
+      "keywords": [
+        "CIR evolution",
+        "gamma moment",
+        "unit price band",
+        "Bochner space"
+      ],
+      "status": "certified",
+      "hypotheses": "The CIR gamma shape is greater than one and its rate is positive. The state belongs to the physical square-integrable time energy class.",
+      "conclusion": "The normalized gamma moment on a unit price band lies in the square-integrable time space of continuous price functions, with a bound uniform in band location and factor weight.",
+      "proof": "The spatial band observation is bounded in the weighted closed energy graph. Its Bochner lift preserves its norm bound and agrees almost everywhere with the physical moment.",
+      "limits": "The result uses the stationary gamma law and controls the observation in square-integrable time.",
+      "related": [
+        "dfm.finance.cir-normalized-moment-unit-band-sobolev",
+        "dfm.finance.cir-uniform-centered-physical-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

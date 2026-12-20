@@ -5495,6 +5495,23 @@ after `import DufetelleMath.MathematicalFinance.CIRGammaEnergyCutoffs`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Square-integrable normalized CIR moment on a unit price band
+
+`dfm.finance.cir-bochner-normalized-moment-band` · Level B · Certified
+
+**Hypotheses.** The CIR gamma shape is greater than one and its rate is positive. The state belongs to the physical square-integrable time energy class.
+
+**Conclusion.** The normalized gamma moment on a unit price band lies in the square-integrable time space of continuous price functions, with a bound uniform in band location and factor weight.
+
+**Formal proof.** The spatial band observation is bounded in the weighted closed energy graph. Its Bochner lift preserves its norm bound and agrees almost everywhere with the physical moment.
+
+**Scope.** The result uses the stationary gamma law and controls the observation in square-integrable time.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirBochnerNormalizedMomentBandOperator`
+after `import DufetelleMath.MathematicalFinance.CIRBochnerMomentBandOperator`. [Lean source](../DufetelleMath/MathematicalFinance/CIRBochnerMomentBandOperator.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Stochastic-exponential moments from factorial occupation
 
 `dfm.finance.occupation-stochastic-exponential-moments` · Level B · Certified
