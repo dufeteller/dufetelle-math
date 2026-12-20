@@ -77,6 +77,9 @@ import Foundations.Analysis.WeakConvexTimeEnergy
 import Foundations.Analysis.WeakNegativePartTimeEnergy
 import Foundations.Analysis.IntegratedUpperEnergyBudget
 import Foundations.Analysis.WeakPivotEnergyBudget
+import Foundations.Analysis.GardingFormPerturbation
+import Foundations.Analysis.WeakMixedDivergence
+import Foundations.Analysis.UniformPriceBandEssentialBound
 import Foundations.Analysis.WholeVolumeAffineTimeGraph
 import Foundations.Analysis.AffineInitialEvolution
 import Foundations.Analysis.AffineTimeGraphPivotBudget

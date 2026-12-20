@@ -9224,6 +9224,29 @@
         "dfm.finance.cir-frozen-local-pivot-positivity"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-relative-multiplier-slope-bound",
+      "title": "Price derivative budgets for positive CIR relative multipliers",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirRelativeScalarMultiplier_deriv_le",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRRelativeScalarMultiplierBounds",
+      "keywords": [
+        "CIR recalibration",
+        "relative quotient",
+        "covariance multiplier",
+        "price derivative"
+      ],
+      "status": "certified",
+      "hypotheses": "The three scalar relative perturbations have absolute values at most one quarter at a given price. Their price derivatives have a common bound.",
+      "conclusion": "The relative quotient and its positive square root have first price derivative bounded by seven times the perturbation slope budget.",
+      "proof": "The quotient is bounded below by 9/20 and above by 25/12. The product and quotient rules bound its derivative. The square root derivative has a denominator at least one.",
+      "limits": "The estimate is pointwise and first order. The full nonlinear branch also requires bounds in the physical mixed time and price norms.",
+      "related": [
+        "dfm.finance.cir-frozen-local-pivot-positivity"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

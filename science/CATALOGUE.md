@@ -5478,6 +5478,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLinearizedSpatialForm`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Price derivative budgets for positive CIR relative multipliers
+
+`dfm.finance.cir-relative-multiplier-slope-bound` · Level B · Certified
+
+**Hypotheses.** The three scalar relative perturbations have absolute values at most one quarter at a given price. Their price derivatives have a common bound.
+
+**Conclusion.** The relative quotient and its positive square root have first price derivative bounded by seven times the perturbation slope budget.
+
+**Formal proof.** The quotient is bounded below by 9/20 and above by 25/12. The product and quotient rules bound its derivative. The square root derivative has a denominator at least one.
+
+**Scope.** The estimate is pointwise and first order. The full nonlinear branch also requires bounds in the physical mixed time and price norms.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirRelativeScalarMultiplier_deriv_le`
+after `import DufetelleMath.MathematicalFinance.CIRRelativeScalarMultiplierBounds`. [Lean source](../DufetelleMath/MathematicalFinance/CIRRelativeScalarMultiplierBounds.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Price differentiability of CIR coefficient families in bounded time norm
 
 `dfm.finance.cir-bochner-price-coefficient-regularity` · Level B · Certified
