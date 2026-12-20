@@ -9572,6 +9572,29 @@
         "dfm.finance.cir-frozen-analytic-pivot-propagation"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-closed-vertical-generator-adjoint",
+      "title": "Vertical CIR generator on the closed light energy graph",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.integral_cirClosedVerticalGenerator_eq_flux",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRClosedVerticalGenerator",
+      "keywords": [
+        "CIR energy",
+        "gamma integration by parts",
+        "degenerate boundary",
+        "generator"
+      ],
+      "status": "certified",
+      "hypotheses": "The CIR shape and gamma rate are positive. The density lies in the closed light energy graph. The joint price-factor test is smooth and compactly supported.",
+      "conclusion": "Testing the physical vertical CIR generator against the density gives the negative of its closed vertical gradient flux pairing. The test can be nonzero at the degenerate edge.",
+      "proof": "Apply the gamma derivative identity in every factor fibre on the interior test core and extend the two L² pairings by continuity on the closed graph.",
+      "limits": "The identity concerns the stationary vertical CIR contribution at the light factor weight.",
+      "related": [
+        "dfm.finance.cir-local-weak-evolution-center-transport"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

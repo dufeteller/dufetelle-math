@@ -6039,6 +6039,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCenteredFormConstantTest`. [L
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Vertical CIR generator on the closed light energy graph
+
+`dfm.finance.cir-closed-vertical-generator-adjoint` · Level B · Certified
+
+**Hypotheses.** The CIR shape and gamma rate are positive. The density lies in the closed light energy graph. The joint price-factor test is smooth and compactly supported.
+
+**Conclusion.** Testing the physical vertical CIR generator against the density gives the negative of its closed vertical gradient flux pairing. The test can be nonzero at the degenerate edge.
+
+**Formal proof.** Apply the gamma derivative identity in every factor fibre on the interior test core and extend the two L² pairings by continuity on the closed graph.
+
+**Scope.** The identity concerns the stationary vertical CIR contribution at the light factor weight.
+
+Lean declaration `DufetelleMath.MathematicalFinance.integral_cirClosedVerticalGenerator_eq_flux`
+after `import DufetelleMath.MathematicalFinance.CIRClosedVerticalGenerator`. [Lean source](../DufetelleMath/MathematicalFinance/CIRClosedVerticalGenerator.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Vertical Hardy bounds in the closed CIR energy graph
 
 `dfm.finance.cir-closed-energy-hardy` · Level B · Certified
