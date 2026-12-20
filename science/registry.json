@@ -11231,6 +11231,27 @@
       "limits": "This transport concerns the order-zero equations at fixed correlation.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-physical-flux-solves-initial-interval",
+      "title": "Initial interval restriction of the paired physical CIR equations",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirFullLightPhysicalSolve_initialInterval",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPhysicalPairedSolveInitialInterval",
+      "keywords": [
+        "CIR",
+        "causal restriction",
+        "normalized flux",
+        "initial interval"
+      ],
+      "status": "certified",
+      "hypotheses": "Matching coefficient and flux representatives on the initial interval and injective short light evolution. The heavy companion uses matching local forms and light states.",
+      "conclusion": "Restriction of the long light and ranked heavy states gives the short-interval solution.",
+      "proof": "Restrict the bounded forms and physical loads. The rank term depends only on the restricted light state. Injectivity identifies each graph solution.",
+      "limits": "The elementary restriction result covers the physical equations at order zero.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

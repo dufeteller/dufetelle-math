@@ -5937,6 +5937,23 @@ after `import DufetelleMath.MathematicalFinance.CompactSmileQuoteGrid`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Initial interval restriction of the paired physical CIR equations
+
+`dfm.finance.cir-physical-flux-solves-initial-interval` · Level B · Certified
+
+**Hypotheses.** Matching coefficient and flux representatives on the initial interval and injective short light evolution. The heavy companion uses matching local forms and light states.
+
+**Conclusion.** Restriction of the long light and ranked heavy states gives the short-interval solution.
+
+**Formal proof.** Restrict the bounded forms and physical loads. The rank term depends only on the restricted light state. Injectivity identifies each graph solution.
+
+**Scope.** The elementary restriction result covers the physical equations at order zero.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirFullLightPhysicalSolve_initialInterval`
+after `import DufetelleMath.MathematicalFinance.CIRPhysicalPairedSolveInitialInterval`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalPairedSolveInitialInterval.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Interior current of the compensated Gaussian CIR product
 
 `dfm.finance.cir-compensated-gaussian-product-current` · Level B · Certified

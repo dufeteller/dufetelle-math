@@ -203,6 +203,7 @@ import Foundations.Analysis.PreconditionedSourceBranch
 import Foundations.Analysis.AnalyticSmallForcedBranch
 import Foundations.Analysis.ShortTimeSource
 import Foundations.Analysis.InitialIntervalGraphRestriction
+import Foundations.Analysis.InitialIntervalLpExtensionMap
 import Foundations.Analysis.AffineTimePrimitive
 import Foundations.Analysis.TaylorSegmentRemainder
 import Foundations.Analysis.OrderedIntegralRemainder
