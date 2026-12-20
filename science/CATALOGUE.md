@@ -6073,6 +6073,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalPairedSolveInitialInt
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Initial-interval agreement of compensated Gaussian physical coefficients
+
+`dfm.lsv.causal-compensated-gaussian-coefficients` · Level B · Certified
+
+**Hypotheses.** An admissible stationary gamma reference and two nested initial horizons.
+
+**Conclusion.** The six physical coefficient classes at either weight coincide almost everywhere on the shorter horizon.
+
+**Formal proof.** Their continuous price paths depend only on the common time value. The stationary vertical correction is constant, and the factor-constant Bochner lift preserves time restriction.
+
+**Scope.** The statement concerns coefficient paths on the compensated Gaussian reference.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussianPhysicalCoefficients_ae_initialIntervalRestriction`
+after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPhysicalInitialIntervalPaths`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianPhysicalInitialIntervalPaths.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Interior current of the compensated Gaussian CIR product
 
 `dfm.finance.cir-compensated-gaussian-product-current` · Level B · Certified

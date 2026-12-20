@@ -11506,6 +11506,29 @@
         "dfm.analysis.weak-finite-jet-transport"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.lsv.causal-compensated-gaussian-coefficients",
+      "title": "Initial-interval agreement of compensated Gaussian physical coefficients",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirCompensatedGaussianPhysicalCoefficients_ae_initialIntervalRestriction",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPhysicalInitialIntervalPaths",
+      "keywords": [
+        "compensated Gaussian reference",
+        "CIR",
+        "initial interval",
+        "coefficient paths"
+      ],
+      "status": "certified",
+      "hypotheses": "An admissible stationary gamma reference and two nested initial horizons.",
+      "conclusion": "The six physical coefficient classes at either weight coincide almost everywhere on the shorter horizon.",
+      "proof": "Their continuous price paths depend only on the common time value. The stationary vertical correction is constant, and the factor-constant Bochner lift preserves time restriction.",
+      "limits": "The statement concerns coefficient paths on the compensated Gaussian reference.",
+      "related": [
+        "dfm.finance.cir-compensated-physical-coefficient-orbit-envelope"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
