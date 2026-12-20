@@ -872,6 +872,23 @@ after `import Foundations.Analysis.WeightedScalarSmoothPriceTimeJet`. [Lean sour
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Bounded transport of finite weak jets
+
+`dfm.analysis.weak-finite-jet-transport` · Level B · Certified
+
+**Hypotheses.** A bounded state map commutes with the value and weak-derivative tests through the same map of observations for each test.
+
+**Conclusion.** The induced map of finite weak jets has operator norm bounded by the state map, with a bound independent of the jet order.
+
+**Formal proof.** Apply the same state map to each coordinate. The commuting tests preserve consecutive weak derivative identities and the supremum norm retains the coordinate budget.
+
+**Scope.** The commuting test identities are supplied as hypotheses.
+
+Lean declaration `DufetelleMath.Analysis.norm_weakFiniteJetGraphMap_le`
+after `import Foundations.Analysis.WeakFiniteJetGraphMap`. [Lean source](../Foundations/Analysis/WeakFiniteJetGraphMap.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Chebyshev–Lobatto mixed derivative tail on the physical square
 
 `dfm.analysis.chebyshev-lobatto-physical-tensor-tail` · Level B · Certified

@@ -101,6 +101,7 @@ import Foundations.Analysis.ContinuousWeightedHilbertPriceBand
 import Foundations.Analysis.ClassEvolutionOrbitEquation
 import Foundations.Analysis.WeakFiniteJetGraph
 import Foundations.Analysis.WeakFiniteJetPackage
+import Foundations.Analysis.WeakFiniteJetGraphMap
 import Foundations.Analysis.WeakFiniteJetRestriction
 import Foundations.Analysis.WeightedScalarPriceJet
 import Foundations.Analysis.WeightedScalarPriceTimeAssembly
@@ -167,9 +168,11 @@ import Foundations.Analysis.FiniteBochnerCoordinates
 import Foundations.Analysis.SmoothNegativePart
 import Foundations.Analysis.TimeContinuousImageGraphMap
 import Foundations.Analysis.UniformCompatibleFamily
+import Foundations.Analysis.UniformCompatibleFamilyMap
 import Foundations.Analysis.UniformCommonObservations
 import Foundations.Analysis.UniformCommonObservationPackage
 import Foundations.Analysis.CompatibleObservationPackage
+import Foundations.Analysis.CompatibleObservationPairsMap
 import Foundations.Analysis.PhysicalWeakBandTraceLift
 import Foundations.Analysis.WeightedPriceTestDifference
 import Foundations.Analysis.ContinuousInitialTraceEquality

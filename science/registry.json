@@ -11440,6 +11440,28 @@
         "dfm.lsv.threshold-reset-put-mark-holomorphy"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.weak-finite-jet-transport",
+      "title": "Bounded transport of finite weak jets",
+      "domain": "analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.norm_weakFiniteJetGraphMap_le",
+      "import_module": "Foundations.Analysis.WeakFiniteJetGraphMap",
+      "keywords": [
+        "weak jet",
+        "bounded coordinate maps",
+        "commuting tests"
+      ],
+      "status": "certified",
+      "hypotheses": "A bounded state map commutes with the value and weak-derivative tests through the same map of observations for each test.",
+      "conclusion": "The induced map of finite weak jets has operator norm bounded by the state map, with a bound independent of the jet order.",
+      "proof": "Apply the same state map to each coordinate. The commuting tests preserve consecutive weak derivative identities and the supremum norm retains the coordinate budget.",
+      "limits": "The commuting test identities are supplied as hypotheses.",
+      "related": [
+        "dfm.analysis.observed-orbit-finite-jet-linearity"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
