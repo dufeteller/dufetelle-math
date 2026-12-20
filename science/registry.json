@@ -10144,6 +10144,28 @@
         "dfm.finance.cir-continuous-pivot-probability"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-physical-scalar-uniform-price-path-inverse",
+      "title": "Uniform marginal CIR inverse on the physical price path",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirCollectedScalarEvolutionEquiv_uniform_bound",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRCollectedScalarUniformInverse",
+      "keywords": [
+        "CIR",
+        "scalar marginal",
+        "Gårding",
+        "price path",
+        "uniform inverse"
+      ],
+      "status": "certified",
+      "hypotheses": "Fixed stationary gamma parameters, a compact time interval bounded by a fixed duration, and continuous physical price coefficient paths with positive principal lower bound and common essential supremum envelopes.",
+      "conclusion": "The complete scalar marginal block has a bounded inverse with an explicit norm budget determined by the common coefficient and duration bounds.",
+      "proof": "Collect the principal and two first-order terms and the reaction in the scalar weighted form. Their common envelopes give a uniform Gårding estimate for the actual Bochner coefficient class, yielding the parabolic inverse and norm bound.",
+      "limits": "The physical coefficient envelopes are hypotheses of the estimate.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

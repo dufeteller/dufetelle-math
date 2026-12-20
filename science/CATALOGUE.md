@@ -6345,6 +6345,23 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformFullLightRawPriceJet`.
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform marginal CIR inverse on the physical price path
+
+`dfm.finance.cir-physical-scalar-uniform-price-path-inverse` · Level B · Certified
+
+**Hypotheses.** Fixed stationary gamma parameters, a compact time interval bounded by a fixed duration, and continuous physical price coefficient paths with positive principal lower bound and common essential supremum envelopes.
+
+**Conclusion.** The complete scalar marginal block has a bounded inverse with an explicit norm budget determined by the common coefficient and duration bounds.
+
+**Formal proof.** Collect the principal and two first-order terms and the reaction in the scalar weighted form. Their common envelopes give a uniform Gårding estimate for the actual Bochner coefficient class, yielding the parabolic inverse and norm bound.
+
+**Scope.** The physical coefficient envelopes are hypotheses of the estimate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCollectedScalarEvolutionEquiv_uniform_bound`
+after `import DufetelleMath.MathematicalFinance.CIRCollectedScalarUniformInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCollectedScalarUniformInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform price derivatives of the complete light CIR solution
 
 `dfm.finance.cir-full-light-price-jet-uniform-bound` · Level B · Certified
