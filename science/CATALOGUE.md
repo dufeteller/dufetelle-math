@@ -6940,6 +6940,23 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformPhysicalVarianceDenomi
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform scalar price jet of the original-gamma state moment
+
+`dfm.finance.cir-uniform-original-gamma-moment-price-jet` · Level B · Certified
+
+**Hypotheses.** Gamma shape above one, positive rate and horizon, linked square-integrable moment profiles, local weak price derivatives and a single physical base trace across price bands.
+
+**Conclusion.** The moment has a uniform scalar jet with an explicit norm bound. Each coordinate is the original-gamma pairing of the corresponding physical derivative.
+
+**Formal proof.** Local compact weak tests pass to the moment pairing through cutoffs. The original-gamma pairing intertwines the change of price center. The continuous traces then assemble in the uniform scalar space.
+
+**Scope.** The theorem acts on prescribed energy states and their weak price derivatives.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirUniformTimeEnergyScalarMomentJet`
+after `import DufetelleMath.MathematicalFinance.CIRUniformTimeEnergyScalarMomentJet`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformTimeEnergyScalarMomentJet.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform scalar price time jets and common bounded representatives
 
 `dfm.finance.cir-uniform-scalar-price-time-representatives` · Level B · Certified
