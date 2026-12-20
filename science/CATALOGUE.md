@@ -5614,6 +5614,23 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryEnergyBudgets`. [Le
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Quantitative CIR time inverse under fixed-pivot tail compensation
+
+`dfm.finance.cir-moving-fixed-pivot-inverse` · Level B · Certified
+
+**Hypotheses.** At either stationary weight, the compact-time form satisfies a Gårding estimate with an additional factor-tail cost. The nonnegative tilt speed is at least twice that cost.
+
+**Conclusion.** Adding half the tilt speed times the factor-mass potential gives an invertible zero-trace evolution with an explicit graph-norm bound.
+
+**Formal proof.** The quadratic potential is the squared factor-mass norm. Hardy bounds its operator norm on both energy graphs. Its contribution absorbs the factor-tail cost and the bounded-form Gårding inverse applies.
+
+**Scope.** The estimate uses the supplied compact-time form budget and the factor-tail inequality for its uncompensated part.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirMovingTailClassEquiv`
+after `import DufetelleMath.MathematicalFinance.CIRMovingTailInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingTailInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Quantitative inverse of a compensated multi-strike put market
 
 `dfm.finance.point-start-put-ribbon-inverse` · Level B · Certified

@@ -110,6 +110,7 @@ import Foundations.Analysis.UnitIntervalScalarSobolevProduct
 import Foundations.Analysis.BochnerEnergyFormJetNorm
 import Foundations.Analysis.BoundedBochnerTimePath
 import Foundations.Analysis.BoundedFormClassGardingInverse
+import Foundations.Analysis.TailCompensatedEvolutionInverse
 import Foundations.Analysis.ConstantBochnerTimeNorm
 import Foundations.Analysis.BochnerTranslationDerivative
 import Foundations.Analysis.EvolutionHeavyLift
