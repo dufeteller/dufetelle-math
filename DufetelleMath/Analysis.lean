@@ -161,6 +161,7 @@ import Foundations.Analysis.CompatibleObservationPackage
 import Foundations.Analysis.PhysicalWeakBandTraceLift
 import Foundations.Analysis.WeightedPriceTestDifference
 import Foundations.Analysis.ContinuousInitialTraceEquality
+import Foundations.Analysis.AlmostEveryClosedTests
 import Foundations.Analysis.ZeroTraceSpatialClassNorm
 import Foundations.Analysis.UniformAffineEvolutionDerivative
 import Foundations.Analysis.UnitIntervalScalarSobolevProduct

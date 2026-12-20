@@ -10449,6 +10449,27 @@
       "limits": "The construction acts at a fixed price weight.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-physical-weak-gamma-moment-jet",
+      "title": "Scalar original-gamma moment jet of the weak CIR price graph",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirTimeEnergyScalarMomentJet",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRTimeEnergyScalarMomentJet",
+      "keywords": [
+        "CIR",
+        "gamma moment",
+        "weak price derivative",
+        "Bochner space"
+      ],
+      "status": "certified",
+      "hypotheses": "A compatible finite physical price jet at a fixed localization weight on a positive time interval, with square-integrable matched gamma profiles.",
+      "conclusion": "Its original-gamma moments assemble into the complete scalar price and time graph with an additional square-time horizontal energy coordinate and an explicit budget.",
+      "proof": "Use compact gamma tensor tests and remove the cutoff in the gamma square norm. Transfer weak tests to the continuous traces and assemble with the top order from horizontal energy.",
+      "limits": "The estimate constructs the jet at each fixed localization weight.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

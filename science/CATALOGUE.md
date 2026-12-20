@@ -6328,6 +6328,23 @@ after `import DufetelleMath.MathematicalFinance.CIRFactorMomentTimeJet`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Scalar original-gamma moment jet of the weak CIR price graph
+
+`dfm.finance.cir-physical-weak-gamma-moment-jet` · Level B · Certified
+
+**Hypotheses.** A compatible finite physical price jet at a fixed localization weight on a positive time interval, with square-integrable matched gamma profiles.
+
+**Conclusion.** Its original-gamma moments assemble into the complete scalar price and time graph with an additional square-time horizontal energy coordinate and an explicit budget.
+
+**Formal proof.** Use compact gamma tensor tests and remove the cutoff in the gamma square norm. Transfer weak tests to the continuous traces and assemble with the top order from horizontal energy.
+
+**Scope.** The estimate constructs the jet at each fixed localization weight.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirTimeEnergyScalarMomentJet`
+after `import DufetelleMath.MathematicalFinance.CIRTimeEnergyScalarMomentJet`. [Lean source](../DufetelleMath/MathematicalFinance/CIRTimeEnergyScalarMomentJet.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Scalar projection of the light CIR evolution for continuous price paths
 
 `dfm.finance.cir-marginal-projection-continuous-price-coefficients` · Level B · Certified

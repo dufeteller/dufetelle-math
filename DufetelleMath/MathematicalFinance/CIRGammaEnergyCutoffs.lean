@@ -161,7 +161,8 @@ theorem cirCompactCutoff_smooth_support {ε : ℝ} (hε : 0 < ε) :
     · simp [cirCompactCutoff, cirLowerCutoff_eq_one (inv_pos.mpr hε) hhi.le]
   exact ⟨hc, isCompact_Icc.of_isClosed_subset (isClosed_tsupport _) hs, fun y hy => hε.trans_le (hs hy).1⟩
 
-private theorem cirCompactCutoff_range (ε y : ℝ) : cirCompactCutoff ε y ∈ Icc (0 : ℝ) 1 := by
+/-- The two-sided cutoff takes values in the unit interval. -/
+theorem cirCompactCutoff_range (ε y : ℝ) : cirCompactCutoff ε y ∈ Icc (0 : ℝ) 1 := by
   have lo (r : ℝ) : 0 ≤ cirLowerCutoff r y := smoothTransition.nonneg _
   have hi (r : ℝ) : cirLowerCutoff r y ≤ 1 := smoothTransition.le_one _
   refine ⟨mul_nonneg (lo _) (sub_nonneg.mpr (hi _)), ?_⟩
@@ -169,7 +170,8 @@ private theorem cirCompactCutoff_range (ε y : ℝ) : cirCompactCutoff ε y ∈ 
     _ ≤ 1 * (1 - cirLowerCutoff ε⁻¹ y) := mul_le_mul_of_nonneg_right (hi _) (sub_nonneg.mpr (hi _))
     _ ≤ 1 := by rw [one_mul]; exact sub_le_self _ (lo _)
 
-private theorem eventually_cirCompactCutoff_one {y : ℝ} (hy : 0 < y) :
+/-- At a positive factor value the two-sided cutoff is eventually one. -/
+theorem eventually_cirCompactCutoff_one {y : ℝ} (hy : 0 < y) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), cirCompactCutoff ε y = 1 := by
   filter_upwards [Ioo_mem_nhdsGT (half_pos hy), Ioo_mem_nhdsGT (inv_pos.mpr hy)] with ε h₁ h₂
   have hLo : 2 * ε ≤ y := by linarith only [h₁.2]
