@@ -5138,6 +5138,23 @@ after `import DufetelleMath.MathematicalFinance.CIRContinuousFactorMomentBand`. 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Continuous-pivot agreement of the two stationary CIR weights
+
+`dfm.finance.cir-two-weight-continuous-pivot-agreement` · Level B · Certified
+
+**Hypotheses.** The light and heavy states lie in the zero-trace time graphs of the stationary gamma weights. The heavy Bochner energy state restricts to the light one.
+
+**Conclusion.** Restriction of the heavy continuous pivot and its energy class gives the light continuous pivot and its energy class.
+
+**Formal proof.** The weight restriction commutes with the spatial pivot embeddings. Both restricted paths represent the same weak energy state and have zero initial trace, so the continuous representatives agree.
+
+**Scope.** The state equality is supplied by the two-weight evolution comparison or by another identification on the graph.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirTimeEnergy_restrictHeavy_eq_of_zeroTraceState`
+after `import DufetelleMath.MathematicalFinance.CIRTimeEnergyWeightAgreement`. [Lean source](../DufetelleMath/MathematicalFinance/CIRTimeEnergyWeightAgreement.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Contractive correction of continuous basket fluxes
 
 `dfm.finance.continuous-basket-flux-correction` · Level B · Certified

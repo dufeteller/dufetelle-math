@@ -33,6 +33,8 @@ import Foundations.Analysis.FixedPivotEmbedding
 import Foundations.Analysis.EvolutionDenseTestTransfer
 import Foundations.Analysis.ZeroTracePivotContinuity
 import Foundations.Analysis.ZeroTracePivotTraceMap
+import Foundations.Analysis.TimeContinuousImageGraphUniqueness
+import Foundations.Analysis.ZeroTraceTimeEnergyEmbedding
 import Foundations.Analysis.EvolutionCommutingGraphMap
 import Foundations.Analysis.EvolutionGraphCommutator
 import Foundations.Analysis.EvolutionSpatialDifferenceBound
@@ -116,6 +118,7 @@ import Foundations.Analysis.UniformAffineEvolutionDerivative
 import Foundations.Analysis.UnitIntervalScalarSobolevProduct
 import Foundations.Analysis.BochnerEnergyFormJetNorm
 import Foundations.Analysis.BoundedBochnerTimePath
+import Foundations.Analysis.CompactTimePathRestriction
 import Foundations.Analysis.BoundedFormClassGardingInverse
 import Foundations.Analysis.TailCompensatedEvolutionInverse
 import Foundations.Analysis.ConstantBochnerTimeNorm

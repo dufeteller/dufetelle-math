@@ -9433,6 +9433,30 @@
         "dfm.analysis.dense-pivot-weak-evolution"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-two-weight-continuous-pivot-agreement",
+      "title": "Continuous-pivot agreement of the two stationary CIR weights",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirTimeEnergy_restrictHeavy_eq_of_zeroTraceState",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRTimeEnergyWeightAgreement",
+      "keywords": [
+        "continuous pivot",
+        "zero trace",
+        "gamma weight",
+        "energy transfer"
+      ],
+      "status": "certified",
+      "hypotheses": "The light and heavy states lie in the zero-trace time graphs of the stationary gamma weights. The heavy Bochner energy state restricts to the light one.",
+      "conclusion": "Restriction of the heavy continuous pivot and its energy class gives the light continuous pivot and its energy class.",
+      "proof": "The weight restriction commutes with the spatial pivot embeddings. Both restricted paths represent the same weak energy state and have zero initial trace, so the continuous representatives agree.",
+      "limits": "The state equality is supplied by the two-weight evolution comparison or by another identification on the graph.",
+      "related": [
+        "dfm.finance.cir-heavy-rank-flux-jet-budget",
+        "dfm.analysis.dense-pivot-weak-evolution"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
