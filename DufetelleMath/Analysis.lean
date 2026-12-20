@@ -32,6 +32,7 @@ import Foundations.Analysis.FixedPivotGalerkinExistence
 import Foundations.Analysis.FixedPivotEmbedding
 import Foundations.Analysis.DensityPivotPayoff
 import Foundations.Analysis.EvolutionDenseTestTransfer
+import Foundations.Analysis.EvolutionDenseClassTransfer
 import Foundations.Analysis.ZeroTracePivotContinuity
 import Foundations.Analysis.ZeroTracePivotTraceMap
 import Foundations.Analysis.TimeContinuousImageGraphUniqueness

@@ -5444,6 +5444,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCenteredTimeInverse`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Full light CIR inverse from its physical price blocks
+
+`dfm.finance.cir-full-light-price-path-inverse` · Level B · Certified
+
+**Hypotheses.** Continuous bounded price coefficient paths and invertibility of the induced scalar and centered zero-trace evolution operators.
+
+**Conclusion.** The complete physical light evolution operator, including the scalar marginal, is invertible.
+
+**Formal proof.** Establish the exact scalar projection and centered section identities for the lifted spatial coefficient classes. Apply the triangular inverse to the associated split time graphs.
+
+**Scope.** The two diagonal inverses are hypotheses.
+
+Lean declaration `DufetelleMath.MathematicalFinance.isInvertible_cirFullLightEvolution_of_pricePathBlocks`
+after `import DufetelleMath.MathematicalFinance.CIRLightInverseFromPricePathBlocks`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightInverseFromPricePathBlocks.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Gårding inequality for the light physical stationary CIR form
 
 `dfm.finance.cir-light-stationary-physical-garding` · Level B · Certified

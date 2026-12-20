@@ -9731,6 +9731,28 @@
         "dfm.finance.compact-smile-quoted-put-grid"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-full-light-price-path-inverse",
+      "title": "Full light CIR inverse from its physical price blocks",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.isInvertible_cirFullLightEvolution_of_pricePathBlocks",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRLightInverseFromPricePathBlocks",
+      "keywords": [
+        "CIR",
+        "light energy",
+        "zero trace",
+        "scalar marginal",
+        "centered graph"
+      ],
+      "status": "certified",
+      "hypotheses": "Continuous bounded price coefficient paths and invertibility of the induced scalar and centered zero-trace evolution operators.",
+      "conclusion": "The complete physical light evolution operator, including the scalar marginal, is invertible.",
+      "proof": "Establish the exact scalar projection and centered section identities for the lifted spatial coefficient classes. Apply the triangular inverse to the associated split time graphs.",
+      "limits": "The two diagonal inverses are hypotheses.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
