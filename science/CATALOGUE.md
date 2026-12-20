@@ -6226,6 +6226,23 @@ after `import DufetelleMath.MathematicalFinance.CIRTimePivotProbability`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Price center transport of the compensated CIR physical solves
+
+`dfm.finance.cir-compensated-gaussian-solve-center-transport` · Level B · Certified
+
+**Hypotheses.** The physical fluxes agree in the respective localization measures and the target evolution is injective.
+
+**Conclusion.** The complete light solutions agree after changing price band. The companion theorem gives the same conclusion for the ranked heavy solve once the light states match.
+
+**Formal proof.** The almost-everywhere coefficient representatives come from the same bounded physical paths. The test coefficient transports with the difference of weight scores. The raw and projected rank loads then intertwine with the time-graph transport.
+
+**Scope.** The transport applies to the compensated Gaussian reference and the stated matching flux representatives.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussianLightSolve_changeCenter`
+after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPhysicalSolveCenters`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianPhysicalSolveCenters.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Price derivative budgets for positive CIR relative multipliers
 
 `dfm.finance.cir-relative-multiplier-slope-bound` · Level B · Certified

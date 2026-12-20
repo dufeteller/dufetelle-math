@@ -10916,6 +10916,27 @@
       "limits": "The statement concerns order-zero paired resolution along the compensated Gaussian reference.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-compensated-gaussian-solve-center-transport",
+      "title": "Price center transport of the compensated CIR physical solves",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirCompensatedGaussianLightSolve_changeCenter",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPhysicalSolveCenters",
+      "keywords": [
+        "CIR",
+        "compensated reference",
+        "price center",
+        "physical flux"
+      ],
+      "status": "certified",
+      "hypotheses": "The physical fluxes agree in the respective localization measures and the target evolution is injective.",
+      "conclusion": "The complete light solutions agree after changing price band. The companion theorem gives the same conclusion for the ranked heavy solve once the light states match.",
+      "proof": "The almost-everywhere coefficient representatives come from the same bounded physical paths. The test coefficient transports with the difference of weight scores. The raw and projected rank loads then intertwine with the time-graph transport.",
+      "limits": "The transport applies to the compensated Gaussian reference and the stated matching flux representatives.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
