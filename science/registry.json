@@ -11000,6 +11000,27 @@
       "limits": "The estimate applies to the physical coefficient paths used in the stationary reference.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-physical-two-weight-solve-equations",
+      "title": "Physical load equations of the CIR two-weight solve",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirPhysicalPairedSolve_equations",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPhysicalPairedSolveEquations",
+      "keywords": [
+        "CIR",
+        "two weights",
+        "physical flux",
+        "rank correction"
+      ],
+      "status": "certified",
+      "hypotheses": "Bounded coefficient classes and continuous linear equivalences for the complete light and local heavy zero-trace evolutions.",
+      "conclusion": "The complete light state solves the restricted raw flux equation. The heavy state solves the raw load plus the projected rank correction formed from that light state.",
+      "proof": "The diagonal equivalences cancel their inverse applications. Linearity of the physical load identifies the sum of the heavy dual loads with the load of the sum of the normalized flux pairs.",
+      "limits": "The equations concern the stated diagonal evolutions on their stationary energy graphs.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

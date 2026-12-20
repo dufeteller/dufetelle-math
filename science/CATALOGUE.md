@@ -6141,6 +6141,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLinearizedSpatialForm`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Physical load equations of the CIR two-weight solve
+
+`dfm.finance.cir-physical-two-weight-solve-equations` · Level B · Certified
+
+**Hypotheses.** Bounded coefficient classes and continuous linear equivalences for the complete light and local heavy zero-trace evolutions.
+
+**Conclusion.** The complete light state solves the restricted raw flux equation. The heavy state solves the raw load plus the projected rank correction formed from that light state.
+
+**Formal proof.** The diagonal equivalences cancel their inverse applications. Linearity of the physical load identifies the sum of the heavy dual loads with the load of the sum of the normalized flux pairs.
+
+**Scope.** The equations concern the stated diagonal evolutions on their stationary energy graphs.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPhysicalPairedSolve_equations`
+after `import DufetelleMath.MathematicalFinance.CIRPhysicalPairedSolveEquations`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalPairedSolveEquations.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Physical price coefficients in the factor-valued CIR pivot
 
 `dfm.finance.cir-pivot-coefficient-fibre-realization` · Level B · Certified
