@@ -5427,6 +5427,23 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryCoupledPathSolve`. 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Compatible order-zero physical solutions at the compensated Gaussian CIR reference
+
+`dfm.finance.cir-compensated-order-zero-compatible-solutions` · Level B · Certified
+
+**Hypotheses.** Compatible light and heavy order-zero flux families, equality under the heavy-to-light restriction, and the two physical diagonal inverses.
+
+**Conclusion.** At every integer center the paired state satisfies its two physical equations, and both state families transport coherently across centers.
+
+**Formal proof.** Solve both physical equations with the paired inverse. Center transport follows from injectivity and the equality of each physical flux representative.
+
+**Scope.** The statement concerns order-zero solutions when the two weights agree on the source.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCompensatedGaussianOrderZeroSolutions`
+after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianOrderZeroSolutions`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianOrderZeroSolutions.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Compatible stationary CIR paired solve with a common norm bound
 
 `dfm.finance.cir-stationary-paired-solve-budget` · Level B · Certified

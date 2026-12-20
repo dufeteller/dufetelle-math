@@ -11294,6 +11294,27 @@
       "limits": "The estimate starts from a continuous band observation for the state factor.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-compensated-order-zero-compatible-solutions",
+      "title": "Compatible order-zero physical solutions at the compensated Gaussian CIR reference",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirCompensatedGaussianOrderZeroSolutions",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRCompensatedGaussianOrderZeroSolutions",
+      "keywords": [
+        "CIR",
+        "compensated reference",
+        "compatible fluxes",
+        "order-zero inverse"
+      ],
+      "status": "certified",
+      "hypotheses": "Compatible light and heavy order-zero flux families, equality under the heavy-to-light restriction, and the two physical diagonal inverses.",
+      "conclusion": "At every integer center the paired state satisfies its two physical equations, and both state families transport coherently across centers.",
+      "proof": "Solve both physical equations with the paired inverse. Center transport follows from injectivity and the equality of each physical flux representative.",
+      "limits": "The statement concerns order-zero solutions when the two weights agree on the source.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
