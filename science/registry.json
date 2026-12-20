@@ -9984,6 +9984,29 @@
       "limits": "The budget is for the finite derivative order in the statement, with the displayed common input bounds.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-stationary-local-price-path-inverse-budget",
+      "title": "Uniform stationary local CIR inverse on the physical price path",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirStationaryLocalPricePathInverse_uniform_bound",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRStationaryLocalPricePathUniformInverse",
+      "keywords": [
+        "CIR",
+        "light energy",
+        "heavy energy",
+        "Gårding",
+        "inverse norm",
+        "vertical score"
+      ],
+      "status": "certified",
+      "hypotheses": "Fixed stationary gamma shape above one, positive rate, either stationary weight, continuous physical price coefficient paths with a common bounded envelope and a local Gårding estimate.",
+      "conclusion": "The physical local evolution with the actual stationary vertical score has an inverse norm bounded uniformly on covered price centers and initial time intervals.",
+      "proof": "Use the contractive scalar price lift at the selected weight and the norm bound of the stationary vertical log-score. Apply the local Bochner Gårding inverse with the common physical coefficient envelope.",
+      "limits": "The estimate assumes a local Gårding inequality and concerns the local operator with the rank term moved to the source.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

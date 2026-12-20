@@ -6277,6 +6277,23 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformCenteredPhysicalPriceJ
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform stationary local CIR inverse on the physical price path
+
+`dfm.finance.cir-stationary-local-price-path-inverse-budget` · Level B · Certified
+
+**Hypotheses.** Fixed stationary gamma shape above one, positive rate, either stationary weight, continuous physical price coefficient paths with a common bounded envelope and a local Gårding estimate.
+
+**Conclusion.** The physical local evolution with the actual stationary vertical score has an inverse norm bounded uniformly on covered price centers and initial time intervals.
+
+**Formal proof.** Use the contractive scalar price lift at the selected weight and the norm bound of the stationary vertical log-score. Apply the local Bochner Gårding inverse with the common physical coefficient envelope.
+
+**Scope.** The estimate assumes a local Gårding inequality and concerns the local operator with the rank term moved to the source.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirStationaryLocalPricePathInverse_uniform_bound`
+after `import DufetelleMath.MathematicalFinance.CIRStationaryLocalPricePathUniformInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryLocalPricePathUniformInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Unit-band Sobolev estimate for the normalized CIR moment
 
 `dfm.finance.cir-normalized-moment-unit-band-sobolev` · Level B · Certified
