@@ -5546,6 +5546,23 @@ after `import DufetelleMath.MathematicalFinance.CompactSmileQuoteGrid`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Local chart from selected individual scored puts
+
+`dfm.finance.compact-smile-selected-put-chart` · Level B · Certified
+
+**Hypotheses.** The nonempty bounded strike zones contain compact spot payoffs with an invertible scored Jacobian. Individual put quote vectors have continuous first derivatives and the indicated scored derivative at the reference.
+
+**Conclusion.** There is one selected put per zone whose price vector is a differentiable local coordinate. The recalibrated payoff derivative is its parameter derivative composed with the inverse quote Jacobian.
+
+**Formal proof.** Choose internal finite meshes at a radius that satisfies the spectral budget. Select individual puts by determinant multilinearity, then apply the inverse function theorem to their scored matrix and the chain rule to the payoff.
+
+**Scope.** The local chart uses the specified scored derivative of the individual put prices.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_individualPutQuoteChart_of_compactSmileJacobian`
+after `import DufetelleMath.MathematicalFinance.CompactSmileSelectedQuoteChart`. [Lean source](../DufetelleMath/MathematicalFinance/CompactSmileSelectedQuoteChart.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Local physical CIR price jets from the Gårding inverse
 
 `dfm.finance.cir-local-physical-price-jet` · Level B · Certified

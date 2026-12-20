@@ -9707,6 +9707,30 @@
         "dfm.finance.cir-local-weak-evolution-center-transport"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.compact-smile-selected-put-chart",
+      "title": "Local chart from selected individual scored puts",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_individualPutQuoteChart_of_compactSmileJacobian",
+      "import_module": "DufetelleMath.MathematicalFinance.CompactSmileSelectedQuoteChart",
+      "keywords": [
+        "put quotes",
+        "smile chart",
+        "inverse function",
+        "adjoint risk",
+        "score sensitivity"
+      ],
+      "status": "certified",
+      "hypotheses": "The nonempty bounded strike zones contain compact spot payoffs with an invertible scored Jacobian. Individual put quote vectors have continuous first derivatives and the indicated scored derivative at the reference.",
+      "conclusion": "There is one selected put per zone whose price vector is a differentiable local coordinate. The recalibrated payoff derivative is its parameter derivative composed with the inverse quote Jacobian.",
+      "proof": "Choose internal finite meshes at a radius that satisfies the spectral budget. Select individual puts by determinant multilinearity, then apply the inverse function theorem to their scored matrix and the chain rule to the payoff.",
+      "limits": "The local chart uses the specified scored derivative of the individual put prices.",
+      "related": [
+        "dfm.finance.compact-smile-quoted-put-grid"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
