@@ -94,6 +94,7 @@ import Foundations.Analysis.ProductL2WeakPricePairing
 import Foundations.Analysis.ProductL2SmoothPriceJet
 import Foundations.Analysis.WeakBanachUnitInterval
 import Foundations.Analysis.WeightedPriceBandTrace
+import Foundations.Analysis.WeightedPriceBochnerBandTrace
 import Foundations.Analysis.UniformScalarPriceTimeRepresentative
 import Foundations.Analysis.WeightedPriceSobolevBand
 import Foundations.Analysis.WeightedHilbertPriceSobolevBand

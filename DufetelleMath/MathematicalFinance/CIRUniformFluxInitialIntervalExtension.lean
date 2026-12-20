@@ -1,14 +1,15 @@
 import Foundations.Analysis.InitialIntervalLpExtensionMap
 import DufetelleMath.MathematicalFinance.CIRUniformFluxCenterRepresentatives
+import Foundations.Analysis.UniformCompatibleFamilyMap
 
-/-! Extend compatible CIR flux families by zero in time with their uniform norm. -/
+/-! Lift zero time extension to bounded linear maps on all normalized flux jets. -/
 
-open Filter MeasureTheory Set
+open MeasureTheory Set
 open scoped ENNReal
 
 set_option autoImplicit false
 set_option quotPrecheck false
-set_option maxHeartbeats 850000
+set_option maxHeartbeats 1300000
 
 namespace DufetelleMath.MathematicalFinance
 
@@ -16,30 +17,40 @@ open DufetelleMath.Analysis
 
 variable {ν rate t T : ℝ} (hν : 0 < ν) (hr : 0 < rate) (heavy : Bool) (htT : t ≤ T)
 
-local notation "μ[" j "]" => cirEnergyMeasure ν rate (j : ℝ) heavy
-local notation "τ[" s "]" => volume.restrict (Ioc 0 s)
-local notation "H[" j "]" => (Lp ℝ 2 μ[j] : Type)
-local notation "F[" s "," j "]" => (Lp (H[j] × H[j]) 2 τ[s] : Type)
-local notation "Y[" s "]" => cirUniformFluxDataFamily (T := s) hν hr heavy
+local notation "H[" j "]" => (Lp ℝ 2 (cirEnergyMeasure ν rate (j : ℝ) heavy) : Type)
+local notation "F[" s "," j "]" => (Lp (H[j] × H[j]) 2 (volume.restrict (Ioc 0 s)) : Type)
+local notation "K[" s "]" => cirUniformFluxDataFamily (T := s) hν hr heavy
+
+/-- Initial extension by zero is linear on the uniformly local family of fluxes. -/
+noncomputable def cirUniformFluxDataFamily_initialIntervalExtensionMap : K[t] →L[ℝ] K[T] :=
+  uniformCompatibleFamilyMap
+    (fun j : ℤ => (initialIntervalLpExtensionMap (E := H[j] × H[j]) htT).toContinuousLinearMap) zero_le_one
+    (fun j => ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun u : F[t,j] =>
+      ((initialIntervalLpExtensionMap htT).norm_map u).le.trans_eq (one_mul _).symm)
+    (P := cirBochnerFluxData_changeCenter (T := t) hν hr heavy)
+    (P' := cirBochnerFluxData_changeCenter (T := T) hν hr heavy)
+    (fun j k u => by
+      let P := cirEnergyPivot_changeCenter hν hr heavy j k
+      let R : (H[j] × H[j]) →L[ℝ] (H[k] × H[k]) := P.prodMap P
+      exact (initialIntervalLpExtensionMap_compLpL htT R u).symm)
+
+/-- The extension at a given localization center is ordinary Bochner extension. -/
+theorem cirUniformFluxDataFamily_initialIntervalExtensionMap_apply (u : K[t]) (j : ℤ) :
+    (cirUniformFluxDataFamily_initialIntervalExtensionMap hν hr heavy htT u).val j =
+      initialIntervalLpExtensionMap htT (u.val j) := rfl
+
+/-- Extension by zero does not increase the norm of the compatible flux family. -/
+theorem norm_cirUniformFluxDataFamily_initialIntervalExtensionMap_le :
+    ‖cirUniformFluxDataFamily_initialIntervalExtensionMap hν hr heavy htT‖ ≤ 1 :=
+  norm_uniformCompatibleFamilyMap_le _ _ _ _
 
 /-- Extending each normalized flux pair by zero preserves the common center
 identities and its uniform source norm. -/
-theorem exists_cirUniformFluxDataFamily_initialIntervalExtension (u : Y[t]) :
-    ∃ (v : Y[T]), ‖v‖ ≤ ‖u‖ ∧
+theorem exists_cirUniformFluxDataFamily_initialIntervalExtension (u : K[t]) :
+    ∃ (v : K[T]), ‖v‖ ≤ ‖u‖ ∧
       ∀ j : ℤ, v.val j = initialIntervalLpExtensionMap htT (u.val j) := by
-  let e (j : ℤ) := initialIntervalLpExtensionMap htT (u.val j)
-  have hB (j : ℤ) : ‖e j‖ ≤ ‖u‖ :=
-    ((initialIntervalLpExtensionMap htT).norm_map (u.val j)).le.trans
-      (lp.norm_apply_le_norm ENNReal.top_ne_zero u.val j)
-  have hu := (mem_uniformCompatibleFamily_iff
-    (cirBochnerFluxData_changeCenter (T := t) hν hr heavy) u.val).mp u.prop
-  have hC (j k : ℤ) : cirBochnerFluxData_changeCenter (T := T) hν hr heavy j k (e j) = e k := by
-    let P := cirEnergyPivot_changeCenter hν hr heavy j k
-    let R : (H[j] × H[j]) →L[ℝ] (H[k] × H[k]) := P.prodMap P
-    have hc : R.compLpL 2 τ[t] (u.val j) = u.val k := hu j k
-    exact (initialIntervalLpExtensionMap_compLpL htT R (u.val j)).symm.trans
-      (congrArg (initialIntervalLpExtensionMap htT) hc)
-  exact exists_uniformCompatibleFamily_of_bound
-    (cirBochnerFluxData_changeCenter (T := T) hν hr heavy) e (norm_nonneg u) hB hC
+  let E := cirUniformFluxDataFamily_initialIntervalExtensionMap hν hr heavy htT
+  refine ⟨E u, ?_, cirUniformFluxDataFamily_initialIntervalExtensionMap_apply hν hr heavy htT u⟩
+  exact (E.le_of_opNorm_le (norm_cirUniformFluxDataFamily_initialIntervalExtensionMap_le hν hr heavy htT) u).trans_eq (one_mul _)
 
 end DufetelleMath.MathematicalFinance

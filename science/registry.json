@@ -11484,6 +11484,28 @@
         "dfm.lsv.uniform-relative-denominator-margin"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.lsv.uniform-flux-family-extension-map",
+      "title": "Contractive linear initial-interval extension of CIR flux families",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirUniformFluxDataFamily_initialIntervalExtensionMap_apply",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRUniformFluxInitialIntervalExtension",
+      "keywords": [
+        "CIR flux",
+        "Bochner extension by zero",
+        "uniform localization"
+      ],
+      "status": "certified",
+      "hypotheses": "A compatible normalized CIR flux family at either weight and an extension to a longer initial time interval.",
+      "conclusion": "At any band the linear extension equals the usual Bochner extension by zero and its global operator norm is at most one.",
+      "proof": "Bochner extension commutes with the bounded spatial change of center. Apply the uniformly bounded compatible-family map with budget one.",
+      "limits": "The extension is stated for the underlying family of physical flux pairs.",
+      "related": [
+        "dfm.analysis.weak-finite-jet-transport"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

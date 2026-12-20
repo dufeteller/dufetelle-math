@@ -5648,6 +5648,23 @@ after `import DufetelleMath.MathematicalFinance.BasketFluxPicard`. [Lean source]
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Contractive linear initial-interval extension of CIR flux families
+
+`dfm.lsv.uniform-flux-family-extension-map` · Level B · Certified
+
+**Hypotheses.** A compatible normalized CIR flux family at either weight and an extension to a longer initial time interval.
+
+**Conclusion.** At any band the linear extension equals the usual Bochner extension by zero and its global operator norm is at most one.
+
+**Formal proof.** Bochner extension commutes with the bounded spatial change of center. Apply the uniformly bounded compatible-family map with budget one.
+
+**Scope.** The extension is stated for the underlying family of physical flux pairs.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirUniformFluxDataFamily_initialIntervalExtensionMap_apply`
+after `import DufetelleMath.MathematicalFinance.CIRUniformFluxInitialIntervalExtension`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformFluxInitialIntervalExtension.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Correlated principal coercivity for the moving CIR gamma pivot
 
 `dfm.finance.cir-moving-principal-coercivity` · Level B · Certified
