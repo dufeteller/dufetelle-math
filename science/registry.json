@@ -10382,6 +10382,30 @@
         "dfm.analysis.cir-mixed-physical-price-flux-bands"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-mixed-time-factor-moment-jet",
+      "title": "Scalar gamma moment jets with one additional square-time price derivative",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirFactorMomentTimeJet",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRFactorMomentTimeJet",
+      "keywords": [
+        "CIR",
+        "gamma marginal",
+        "weak price derivative",
+        "Bochner space",
+        "mixed norm"
+      ],
+      "status": "certified",
+      "hypotheses": "Original gamma factor, compatible strong price derivatives in the zero-trace evolution graph, and square-integrable factor profiles matched through the normalized horizontal gradient.",
+      "conclusion": "The moment has a continuous price jet and one additional square-time price derivative, with explicit gamma-profile norm bounds and zero initial trace.",
+      "proof": "The strong price derivatives give the lower weak tests, and pairing the highest horizontal energy coordinate gives the remaining derivative. Apply completeness of the mixed scalar graph.",
+      "limits": "The estimate takes the strong state price jet at a specific price weight as input.",
+      "related": [
+        "dfm.analysis.weighted-scalar-price-time-jet"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

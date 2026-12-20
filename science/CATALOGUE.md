@@ -6277,6 +6277,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLightComplementaryGraphs`. [L
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Scalar gamma moment jets with one additional square-time price derivative
+
+`dfm.finance.cir-mixed-time-factor-moment-jet` · Level B · Certified
+
+**Hypotheses.** Original gamma factor, compatible strong price derivatives in the zero-trace evolution graph, and square-integrable factor profiles matched through the normalized horizontal gradient.
+
+**Conclusion.** The moment has a continuous price jet and one additional square-time price derivative, with explicit gamma-profile norm bounds and zero initial trace.
+
+**Formal proof.** The strong price derivatives give the lower weak tests, and pairing the highest horizontal energy coordinate gives the remaining derivative. Apply completeness of the mixed scalar graph.
+
+**Scope.** The estimate takes the strong state price jet at a specific price weight as input.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirFactorMomentTimeJet`
+after `import DufetelleMath.MathematicalFinance.CIRFactorMomentTimeJet`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFactorMomentTimeJet.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Scalar projection of the light CIR evolution for continuous price paths
 
 `dfm.finance.cir-marginal-projection-continuous-price-coefficients` · Level B · Certified
