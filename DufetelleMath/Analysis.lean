@@ -87,7 +87,11 @@ import Foundations.Analysis.AffineTimeGraphPivotBudget
 import Foundations.Analysis.DenseInitialPivotTrace
 import Foundations.Analysis.DenseInitialPivotState
 import Foundations.Analysis.DenseInitialPivotEquation
+import Foundations.Analysis.DensePivotWeakEvolution
 import Foundations.Analysis.InitialPivotTracePerturbation
+import Foundations.Analysis.InitialPivotTraceCorrectionIdentity
+import Foundations.Analysis.AnalyticDensePivotPropagation
+import Foundations.Analysis.DensePivotMarking
 import Foundations.Analysis.DensePivotPositiveTrace
 import Foundations.Analysis.WeakBoundaryIntegration
 import Foundations.Analysis.UniformBandMassSummation

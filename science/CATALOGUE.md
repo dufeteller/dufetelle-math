@@ -821,6 +821,23 @@ after `import Foundations.Analysis.FourierMarkedPayoff`. [Lean source](../Founda
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analytic terminal propagation of a dense Hilbert pivot
+
+`dfm.analysis.analytic-dense-pivot-terminal-propagation` · Level B · Certified
+
+**Hypotheses.** In a neighborhood of the parameter, the form classes have the common energy budget and an invertible zero-trace evolution. The coefficient class varies analytically and the energy embedding has dense range in the pivot.
+
+**Conclusion.** The actual homogeneous terminal response is analytic as a bounded operator on the full pivot.
+
+**Formal proof.** The difference of the weak states is the zero-trace solution forced by the coefficient change on the reference state. Continuous trace uniqueness identifies the analytic correction, and terminal evaluation is bounded linear.
+
+**Scope.** The operator acts on pivot data and uses the supplied local energy and invertibility hypotheses.
+
+Lean declaration `DufetelleMath.Analysis.analyticAt_denseInitialPivotTerminal`
+after `import Foundations.Analysis.AnalyticDensePivotPropagation`. [Lean source](../Foundations/Analysis/AnalyticDensePivotPropagation.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Bounded fixed-pivot inverse by Galerkin approximation
 
 `dfm.analysis.fixed-pivot-galerkin-inverse` · Level B · Certified

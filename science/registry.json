@@ -9410,6 +9410,29 @@
         "dfm.finance.cir-light-marginal-time-equation"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.analytic-dense-pivot-terminal-propagation",
+      "title": "Analytic terminal propagation of a dense Hilbert pivot",
+      "domain": "analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.analyticAt_denseInitialPivotTerminal",
+      "import_module": "Foundations.Analysis.AnalyticDensePivotPropagation",
+      "keywords": [
+        "dense pivot",
+        "analytic propagation",
+        "marked payoff",
+        "Gårding inequality"
+      ],
+      "status": "certified",
+      "hypotheses": "In a neighborhood of the parameter, the form classes have the common energy budget and an invertible zero-trace evolution. The coefficient class varies analytically and the energy embedding has dense range in the pivot.",
+      "conclusion": "The actual homogeneous terminal response is analytic as a bounded operator on the full pivot.",
+      "proof": "The difference of the weak states is the zero-trace solution forced by the coefficient change on the reference state. Continuous trace uniqueness identifies the analytic correction, and terminal evaluation is bounded linear.",
+      "limits": "The operator acts on pivot data and uses the supplied local energy and invertibility hypotheses.",
+      "related": [
+        "dfm.analysis.dense-pivot-weak-evolution"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
