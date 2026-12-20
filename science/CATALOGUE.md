@@ -4985,6 +4985,23 @@ after `import DufetelleMath.MathematicalFinance.WeightedBorelMarkedPrice`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analytic propagation of a frozen CIR physical pivot
+
+`dfm.finance.cir-frozen-analytic-pivot-propagation` · Level B · Certified
+
+**Hypotheses.** The six compact-time CIR coefficient paths depend analytically on the parameter. At the reference, the local evolution is invertible and satisfies Gårding coercivity in the chosen stationary weight.
+
+**Conclusion.** The homogeneous terminal propagator on the physical density pivot is analytic near the reference. The neighboring zero-trace equations remain invertible and inherit a common half-margin energy estimate.
+
+**Formal proof.** The physical flux pairings are polynomial in their bounded Bochner fields. Neumann inversion and the open energy estimate give uniform local solvability. The exact weak trace correction identifies the terminal propagator.
+
+**Scope.** The theorem describes the frozen evolution in the density pivot, under the reference inverse and energy hypotheses.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_analytic_cirLocalPivotTerminal`
+after `import DufetelleMath.MathematicalFinance.CIRAnalyticLocalPivotTerminal`. [Lean source](../DufetelleMath/MathematicalFinance/CIRAnalyticLocalPivotTerminal.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic relative CIR flux profiles and their first variations
 
 `dfm.finance.cir-relative-flux-variation` · Level B · Certified

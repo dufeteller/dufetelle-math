@@ -93,6 +93,7 @@ import Foundations.Analysis.DensePivotWeakEvolution
 import Foundations.Analysis.InitialPivotTracePerturbation
 import Foundations.Analysis.InitialPivotTraceCorrectionIdentity
 import Foundations.Analysis.AnalyticDensePivotPropagation
+import Foundations.Analysis.OpenGardingPivotPropagation
 import Foundations.Analysis.DensePivotMarking
 import Foundations.Analysis.DensePivotPositiveTrace
 import Foundations.Analysis.WeakBoundaryIntegration
@@ -120,6 +121,8 @@ import Foundations.Analysis.UniformAffineEvolutionDerivative
 import Foundations.Analysis.UnitIntervalScalarSobolevProduct
 import Foundations.Analysis.BochnerEnergyFormJetNorm
 import Foundations.Analysis.BoundedBochnerTimePath
+import Foundations.Analysis.AnalyticBochnerEnergyForm
+import Foundations.Analysis.BoundedBochnerTimePathCLM
 import Foundations.Analysis.CompactTimePathRestriction
 import Foundations.Analysis.BoundedFormClassGardingInverse
 import Foundations.Analysis.TailCompensatedEvolutionInverse

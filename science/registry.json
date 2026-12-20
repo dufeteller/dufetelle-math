@@ -9481,6 +9481,29 @@
         "dfm.finance.cir-scalar-marginal-inverse"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-frozen-analytic-pivot-propagation",
+      "title": "Analytic propagation of a frozen CIR physical pivot",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_analytic_cirLocalPivotTerminal",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRAnalyticLocalPivotTerminal",
+      "keywords": [
+        "CIR energy",
+        "analytic propagation",
+        "bounded Bochner class",
+        "frozen coefficients"
+      ],
+      "status": "certified",
+      "hypotheses": "The six compact-time CIR coefficient paths depend analytically on the parameter. At the reference, the local evolution is invertible and satisfies Gårding coercivity in the chosen stationary weight.",
+      "conclusion": "The homogeneous terminal propagator on the physical density pivot is analytic near the reference. The neighboring zero-trace equations remain invertible and inherit a common half-margin energy estimate.",
+      "proof": "The physical flux pairings are polynomial in their bounded Bochner fields. Neumann inversion and the open energy estimate give uniform local solvability. The exact weak trace correction identifies the terminal propagator.",
+      "limits": "The theorem describes the frozen evolution in the density pivot, under the reference inverse and energy hypotheses.",
+      "related": [
+        "dfm.analysis.analytic-dense-pivot-terminal-propagation"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
