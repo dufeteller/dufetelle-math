@@ -65,6 +65,10 @@ import Foundations.Analysis.WeightedPriceBandTrace
 import Foundations.Analysis.WeightedPriceSobolevBand
 import Foundations.Analysis.ClassEvolutionOrbitEquation
 import Foundations.Analysis.WeakFiniteJetGraph
+import Foundations.Analysis.NegativePartEnergyGronwall
+import Foundations.Analysis.BoundedScalarProductLimit
+import Foundations.Analysis.FiniteBochnerCoordinates
+import Foundations.Analysis.SmoothNegativePart
 import Foundations.Analysis.TimeContinuousImageGraphMap
 import Foundations.Analysis.UniformCompatibleFamily
 import Foundations.Analysis.PhysicalWeakBandTraceLift

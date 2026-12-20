@@ -9037,6 +9037,30 @@
         "dfm.finance.cir-bochner-normalized-moment-band"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-negative-part-closed-energy-graph",
+      "title": "Negative part in the closed stationary CIR energy graph",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirClosedEnergyGraph_negativePart",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRNegativePartGraph",
+      "keywords": [
+        "CIR evolution",
+        "negative part",
+        "closed energy graph",
+        "weak derivatives"
+      ],
+      "status": "certified",
+      "hypotheses": "The state belongs to the closed weighted energy graph over a locally finite measure.",
+      "conclusion": "The negative part belongs to the same energy graph, with no increase of its norm. Its weighted derivative coordinates are the negatives of the original coordinates on the strictly negative part of the state.",
+      "proof": "Smooth truncations preserve the compact interior core. Strong square-integrable limits pass the smooth chain rules to the closed graph and then to the exact negative part.",
+      "limits": "The result provides the spatial negative-part test. The differential energy inequality for the evolving density is a separate premise in the positivity argument.",
+      "related": [
+        "dfm.finance.cir-continuous-factor-moment-band",
+        "dfm.finance.cir-continuous-factor-moment-price-derivative"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

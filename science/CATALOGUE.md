@@ -5325,6 +5325,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLocalPhysicalGarding`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Negative part in the closed stationary CIR energy graph
+
+`dfm.finance.cir-negative-part-closed-energy-graph` · Level B · Certified
+
+**Hypotheses.** The state belongs to the closed weighted energy graph over a locally finite measure.
+
+**Conclusion.** The negative part belongs to the same energy graph, with no increase of its norm. Its weighted derivative coordinates are the negatives of the original coordinates on the strictly negative part of the state.
+
+**Formal proof.** Smooth truncations preserve the compact interior core. Strong square-integrable limits pass the smooth chain rules to the closed graph and then to the exact negative part.
+
+**Scope.** The result provides the spatial negative-part test. The differential energy inequality for the evolving density is a separate premise in the positivity argument.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirClosedEnergyGraph_negativePart`
+after `import DufetelleMath.MathematicalFinance.CIRNegativePartGraph`. [Lean source](../DufetelleMath/MathematicalFinance/CIRNegativePartGraph.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Operator-norm bound for the physical CIR price commutator
 
 `dfm.finance.cir-physical-spatial-price-commutator` · Level B · Certified
