@@ -5138,6 +5138,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCenteredEnergyGraph`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Conditional variance calibration in a centered CIR density
+
+`dfm.finance.cir-centered-conditional-calibration` · Level B · Certified
+
+**Hypotheses.** The relative CIR state is measurable and square-integrable under the price law times the gamma law. It is centered in the gamma fibres and yields a nonnegative density. The price target is measurable and integrable.
+
+**Conclusion.** The physical variance quotient has the prescribed conditional expectation given price. Its absolute integral equals the absolute integral of the price target.
+
+**Formal proof.** The conditional factor moment equals the positive gamma-weighted numerator because every centered conditional density has mass one. Its normalization cancels inside the fibre integral, yielding both absolute integrability and the calibration equation.
+
+**Scope.** The theorem applies to each centered nonnegative density in the physical law.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCenteredRelativeDensity_calibrates_integrableVariance`
+after `import DufetelleMath.MathematicalFinance.CIRCenteredLawIntegrableCalibration`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCenteredLawIntegrableCalibration.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Continuous stationary CIR moment trace on a unit price band
 
 `dfm.finance.cir-continuous-factor-moment-band` · Level B · Certified

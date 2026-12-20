@@ -1,4 +1,5 @@
 import Foundations.MeasureTheory
+import Foundations.MeasureTheory.ConditionalMomentUnitFibre
 import Foundations.MeasureTheory.BarycentricWeights
 import Foundations.MeasureTheory.HalfOpenCellIntegral
 import Foundations.MeasureTheory.L2FibreIntegral

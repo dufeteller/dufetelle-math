@@ -9504,6 +9504,29 @@
         "dfm.analysis.analytic-dense-pivot-terminal-propagation"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-centered-conditional-calibration",
+      "title": "Conditional variance calibration in a centered CIR density",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirCenteredRelativeDensity_calibrates_integrableVariance",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRCenteredLawIntegrableCalibration",
+      "keywords": [
+        "CIR energy",
+        "conditional expectation",
+        "variance calibration",
+        "gamma factor"
+      ],
+      "status": "certified",
+      "hypotheses": "The relative CIR state is measurable and square-integrable under the price law times the gamma law. It is centered in the gamma fibres and yields a nonnegative density. The price target is measurable and integrable.",
+      "conclusion": "The physical variance quotient has the prescribed conditional expectation given price. Its absolute integral equals the absolute integral of the price target.",
+      "proof": "The conditional factor moment equals the positive gamma-weighted numerator because every centered conditional density has mass one. Its normalization cancels inside the fibre integral, yielding both absolute integrability and the calibration equation.",
+      "limits": "The theorem applies to each centered nonnegative density in the physical law.",
+      "related": [
+        "dfm.finance.cir-frozen-analytic-pivot-propagation"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
