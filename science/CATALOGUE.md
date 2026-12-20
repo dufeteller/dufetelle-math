@@ -5223,6 +5223,23 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryPhysicalGarding`. [
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Gårding inverse for the centered physical CIR form class
+
+`dfm.finance.cir-centered-physical-class-garding-inverse` · Level B · Certified
+
+**Hypotheses.** The six physical coefficient fields are continuous in time with values in the spatial essential supremum space. The full spatial form satisfies a Gårding inequality on states with zero original gamma marginal.
+
+**Conclusion.** The zero-trace operator of the unshifted centered form class has a bounded inverse with the continuous-family Gårding estimate.
+
+**Formal proof.** The time coefficient classes have the prescribed continuous representatives almost everywhere. Restricting the unshifted physical form to the centered graph identifies its class with the representative of the continuous Gårding evolution.
+
+**Scope.** The result uses the stationary CIR pivot and assumes the stated physical Gårding inequality.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCenteredPhysicalClassEquiv_of_continuousCoefficients`
+after `import DufetelleMath.MathematicalFinance.CIRCenteredClassInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCenteredClassInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Heavy CIR rank-one forcing from the light energy state
 
 `dfm.finance.cir-light-to-heavy-rank-forcing` · Level B · Certified

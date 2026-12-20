@@ -8869,6 +8869,30 @@
         "dfm.finance.cir-bochner-price-coefficient-regularity"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-centered-physical-class-garding-inverse",
+      "title": "Gårding inverse for the centered physical CIR form class",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirCenteredPhysicalClassEquiv_of_continuousCoefficients",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRCenteredClassInverse",
+      "keywords": [
+        "CIR evolution",
+        "centered graph",
+        "Gårding inequality",
+        "Bochner coefficients"
+      ],
+      "status": "certified",
+      "hypotheses": "The six physical coefficient fields are continuous in time with values in the spatial essential supremum space. The full spatial form satisfies a Gårding inequality on states with zero original gamma marginal.",
+      "conclusion": "The zero-trace operator of the unshifted centered form class has a bounded inverse with the continuous-family Gårding estimate.",
+      "proof": "The time coefficient classes have the prescribed continuous representatives almost everywhere. Restricting the unshifted physical form to the centered graph identifies its class with the representative of the continuous Gårding evolution.",
+      "limits": "The result uses the stationary CIR pivot and assumes the stated physical Gårding inequality.",
+      "related": [
+        "dfm.finance.cir-centered-strong-price-derivative-weak-tests",
+        "dfm.finance.cir-heavy-rank-flux-orbit-regularity"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
