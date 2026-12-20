@@ -9061,6 +9061,30 @@
         "dfm.finance.cir-continuous-factor-moment-price-derivative"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-mixed-relative-flux-remainder",
+      "title": "Analytic CIR mixed flux profiles and their quadratic remainder",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.BanachLSV.cirMixedRelativeFluxProfiles_remainder_bounds",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMixedRelativeFluxProfiles",
+      "keywords": [
+        "CIR evolution",
+        "analytic flux",
+        "bounded multiplier",
+        "quadratic remainder"
+      ],
+      "status": "certified",
+      "hypotheses": "The scalar coefficients form a real commutative Banach algebra. The scalar lift and the action of multipliers on the state are bounded.",
+      "conclusion": "The two normalized relative profiles have an exact first variation, a local quadratic error bound, and a two-point Lipschitz bound proportional to the radius.",
+      "proof": "The inverse and square-root scalar factors are analytic. Composing with the mixed bilinear action and the linear lift gives the stated derivative and a locally Lipschitz derivative.",
+      "limits": "The Banach algebra and the bounded mixed action are supplied as hypotheses.",
+      "related": [
+        "dfm.finance.cir-continuous-factor-moment-band",
+        "dfm.finance.cir-uniform-centered-physical-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

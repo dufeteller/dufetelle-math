@@ -4883,6 +4883,23 @@ after `import DufetelleMath.MathematicalFinance.PerturbedCIRBoundary`. [Lean sou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analytic CIR mixed flux profiles and their quadratic remainder
+
+`dfm.finance.cir-mixed-relative-flux-remainder` · Level B · Certified
+
+**Hypotheses.** The scalar coefficients form a real commutative Banach algebra. The scalar lift and the action of multipliers on the state are bounded.
+
+**Conclusion.** The two normalized relative profiles have an exact first variation, a local quadratic error bound, and a two-point Lipschitz bound proportional to the radius.
+
+**Formal proof.** The inverse and square-root scalar factors are analytic. Composing with the mixed bilinear action and the linear lift gives the stated derivative and a locally Lipschitz derivative.
+
+**Scope.** The Banach algebra and the bounded mixed action are supplied as hypotheses.
+
+Lean declaration `DufetelleMath.MathematicalFinance.BanachLSV.cirMixedRelativeFluxProfiles_remainder_bounds`
+after `import DufetelleMath.MathematicalFinance.CIRMixedRelativeFluxProfiles`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMixedRelativeFluxProfiles.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic bounded Borel coupon prices on weighted traces
 
 `dfm.finance.weighted-borel-marked-price` · Level B · Certified
