@@ -6532,6 +6532,23 @@ after `import DufetelleMath.MathematicalFinance.CIRSquareRootFibrePriceGraph`. [
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Stationary CIR Gårding forms for the normalized initial price
+
+`dfm.finance.cir-stationary-initial-price-garding` · Level B · Certified
+
+**Hypotheses.** The physical gamma parameters, a uniformly controlled correlation path and small constant variance within the common cap.
+
+**Conclusion.** The normalized stationary price gives the centered light and both local physical Gårding estimates.
+
+**Formal proof.** The normalized density has the original logarithmic derivative. Canonical contractive lifts retain the bounded price representatives in either physical energy weight.
+
+**Scope.** The estimate applies to the order-zero forms at the stationary reference.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirStationaryInitialPriceGarding`
+after `import DufetelleMath.MathematicalFinance.CIRStationaryInitialPriceGarding`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryInitialPriceGarding.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Stochastic-exponential moments from factorial occupation
 
 `dfm.finance.occupation-stochastic-exponential-moments` · Level B · Certified

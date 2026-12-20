@@ -10661,6 +10661,28 @@
       "limits": "The representative estimate applies below the last strongly continuous spatial derivative.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-stationary-initial-price-garding",
+      "title": "Stationary CIR Gårding forms for the normalized initial price",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirStationaryInitialPriceGarding",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRStationaryInitialPriceGarding",
+      "keywords": [
+        "CIR",
+        "stationary",
+        "normalized density",
+        "Gårding",
+        "two weights"
+      ],
+      "status": "certified",
+      "hypotheses": "The physical gamma parameters, a uniformly controlled correlation path and small constant variance within the common cap.",
+      "conclusion": "The normalized stationary price gives the centered light and both local physical Gårding estimates.",
+      "proof": "The normalized density has the original logarithmic derivative. Canonical contractive lifts retain the bounded price representatives in either physical energy weight.",
+      "limits": "The estimate applies to the order-zero forms at the stationary reference.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
