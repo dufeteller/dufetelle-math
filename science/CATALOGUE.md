@@ -855,6 +855,23 @@ after `import Foundations.Analysis.FixedPivotGalerkinExistence`. [Lean source](.
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Bounded smooth market jets in the complete scalar price and time graph
+
+`dfm.analysis.weighted-scalar-smooth-market-jet` · Level B · Certified
+
+**Hypotheses.** A positive continuous finite-mass price weight and a bounded continuous-in-time family of smooth price derivatives up to the required order.
+
+**Conclusion.** The complete scalar price and time graph contains the specified jet and represents each declared derivative, with a bound in terms of the common derivative budget, weight mass and square root of the horizon.
+
+**Formal proof.** Embed each bounded continuous derivative in the weighted pivot, use classical integration by parts on compact tests, and assemble the strong and Bochner coordinates.
+
+**Scope.** The construction acts at a fixed price weight.
+
+Lean declaration `DufetelleMath.Analysis.exists_weightedScalarPriceTimeJet_of_smooth`
+after `import Foundations.Analysis.WeightedScalarSmoothPriceTimeJet`. [Lean source](../Foundations/Analysis/WeightedScalarSmoothPriceTimeJet.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Complete weighted scalar price jets with strong and square-time coordinates
 
 `dfm.analysis.weighted-scalar-price-time-jet` · Level B · Certified
