@@ -5427,6 +5427,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCompensatedPriceGaussianLaw`.
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Complete light CIR inverse at the compensated Gaussian reference
+
+`dfm.finance.cir-compensated-gaussian-full-light-inverse` · Level B · Certified
+
+**Hypotheses.** Gamma shape above one, positive rate and volatility parameter, tail parameter at least one, and strictly positive variance below a common cap.
+
+**Conclusion.** The complete light evolution operator for the compensated Gaussian reference is invertible, including its price marginal, on all price centers and horizons.
+
+**Formal proof.** The compensated paths satisfy centered light Gårding and the common lifted coefficient envelope. The physical scalar and centered inverse theorem applies to these paths.
+
+**Scope.** The statement concerns the order-zero light evolution with zero initial trace.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCompensatedGaussianFullLightInverse`
+after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianFullLightInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianFullLightInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Complete two-weight data space for normalized CIR fluxes
 
 `dfm.finance.cir-reinforced-two-weight-flux-space` · Level B · Certified

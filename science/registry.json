@@ -10810,6 +10810,28 @@
       "limits": "The theorem states the weak equation on compact tensor tests at positive time.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-compensated-gaussian-full-light-inverse",
+      "title": "Complete light CIR inverse at the compensated Gaussian reference",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirCompensatedGaussianFullLightInverse",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRCompensatedGaussianFullLightInverse",
+      "keywords": [
+        "CIR",
+        "compensated reference",
+        "light energy",
+        "zero-trace inverse",
+        "price marginal"
+      ],
+      "status": "certified",
+      "hypotheses": "Gamma shape above one, positive rate and volatility parameter, tail parameter at least one, and strictly positive variance below a common cap.",
+      "conclusion": "The complete light evolution operator for the compensated Gaussian reference is invertible, including its price marginal, on all price centers and horizons.",
+      "proof": "The compensated paths satisfy centered light Gårding and the common lifted coefficient envelope. The physical scalar and centered inverse theorem applies to these paths.",
+      "limits": "The statement concerns the order-zero light evolution with zero initial trace.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
