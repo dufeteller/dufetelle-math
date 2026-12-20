@@ -9013,6 +9013,30 @@
         "dfm.finance.cir-bochner-normalized-moment-band"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-continuous-factor-moment-band",
+      "title": "Continuous stationary CIR moment trace on a unit price band",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirContinuousFactorMomentBand",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRContinuousFactorMomentBand",
+      "keywords": [
+        "CIR evolution",
+        "gamma moment",
+        "unit price band",
+        "continuous time trace"
+      ],
+      "status": "certified",
+      "hypotheses": "The original-gamma profile is square-integrable. The physical zero-trace evolution has a strong price translation derivative in its time graph.",
+      "conclusion": "The observed stationary moment is continuous in time in the supremum norm on a unit price band. It has zero initial value and a bound uniform in band location.",
+      "proof": "The physical moment and its derivative have weakly related continuous price-pivot traces. The weighted Sobolev band operator acts on the pair of traces, preserving time continuity.",
+      "limits": "The result uses the original stationary gamma observation and requires the first strong graph derivative.",
+      "related": [
+        "dfm.finance.cir-continuous-factor-moment-price-derivative",
+        "dfm.finance.cir-bochner-normalized-moment-band"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

@@ -5019,6 +5019,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCenteredEnergyGraph`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Continuous stationary CIR moment trace on a unit price band
+
+`dfm.finance.cir-continuous-factor-moment-band` · Level B · Certified
+
+**Hypotheses.** The original-gamma profile is square-integrable. The physical zero-trace evolution has a strong price translation derivative in its time graph.
+
+**Conclusion.** The observed stationary moment is continuous in time in the supremum norm on a unit price band. It has zero initial value and a bound uniform in band location.
+
+**Formal proof.** The physical moment and its derivative have weakly related continuous price-pivot traces. The weighted Sobolev band operator acts on the pair of traces, preserving time continuity.
+
+**Scope.** The result uses the original stationary gamma observation and requires the first strong graph derivative.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirContinuousFactorMomentBand`
+after `import DufetelleMath.MathematicalFinance.CIRContinuousFactorMomentBand`. [Lean source](../DufetelleMath/MathematicalFinance/CIRContinuousFactorMomentBand.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Contractive correction of continuous basket fluxes
 
 `dfm.finance.continuous-basket-flux-correction` · Level B · Certified
