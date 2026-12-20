@@ -9457,6 +9457,30 @@
         "dfm.analysis.dense-pivot-weak-evolution"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-light-full-triangular-inverse",
+      "title": "Triangular inversion on the full light CIR time graph",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.isInvertible_cirLightFullEvolution_of_diagonals",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRLightEvolutionFromDiagonals",
+      "keywords": [
+        "CIR energy",
+        "scalar marginal",
+        "centered graph",
+        "triangular inverse"
+      ],
+      "status": "certified",
+      "hypotheses": "The physical zero-trace operator intertwines the scalar projection and the centered section with two invertible diagonal operators.",
+      "conclusion": "The complete light operator is invertible on the actual closed time graph and the full dual Bochner space.",
+      "proof": "The physical complementary graph decomposition identifies the projected and lifted equations with the two coordinate equations. Triangular inversion solves the scalar coordinate first and compensates its contribution to the centered load.",
+      "limits": "The diagonal inverses are supplied as hypotheses. Their quantitative bounds and the coupling factor are tracked by the general triangular estimate.",
+      "related": [
+        "dfm.finance.cir-light-marginal-time-equation",
+        "dfm.finance.cir-scalar-marginal-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

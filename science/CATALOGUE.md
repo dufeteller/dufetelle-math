@@ -5869,6 +5869,23 @@ after `import DufetelleMath.MathematicalFinance.PointStartGaussianTrace`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Triangular inversion on the full light CIR time graph
+
+`dfm.finance.cir-light-full-triangular-inverse` · Level B · Certified
+
+**Hypotheses.** The physical zero-trace operator intertwines the scalar projection and the centered section with two invertible diagonal operators.
+
+**Conclusion.** The complete light operator is invertible on the actual closed time graph and the full dual Bochner space.
+
+**Formal proof.** The physical complementary graph decomposition identifies the projected and lifted equations with the two coordinate equations. Triangular inversion solves the scalar coordinate first and compensates its contribution to the centered load.
+
+**Scope.** The diagonal inverses are supplied as hypotheses. Their quantitative bounds and the coupling factor are tracked by the general triangular estimate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.isInvertible_cirLightFullEvolution_of_diagonals`
+after `import DufetelleMath.MathematicalFinance.CIRLightEvolutionFromDiagonals`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightEvolutionFromDiagonals.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform centered CIR inverse on initial intervals
 
 `dfm.finance.cir-uniform-centered-physical-inverse` · Level B · Certified

@@ -1,5 +1,5 @@
 import DufetelleMath.MathematicalFinance.CIRLightMarginalMassMaps
-import Foundations.Analysis.ComplementaryTimeGraphEquiv
+import Foundations.Analysis.ComplementaryGraphPackage
 
 /-! Simultaneous decomposition of the light time graph and the dual source space. -/
 
@@ -91,12 +91,8 @@ private theorem centered_scalar_dual_zero (f : Y₀) : r₁ (l₀ f) = 0 := by
   change f (p₀ (i₁ u)) = 0
   rw [scalar_centered_zero,map_zero]
 
-/-- The light time graph decomposes into the scalar marginal time graph and
-the actual original-gamma-centered time graph, both with zero trace. -/
-noncomputable def cirLightTimeGraphScalarCenteredEquiv :
-    zeroTraceTimeGraph (μ := τ) J 0 ≃L[ℝ]
-      zeroTraceTimeGraph (μ := τ) J₀ 0 × zeroTraceTimeGraph (μ := τ) J₁ 0 :=
-  zeroTraceTimeGraph_complementarySectionEquiv J J₀ J₁ 0 p₀ i₀ p₁ i₁ r₀ l₀ r₁ l₁
+private noncomputable def cirLightTimeGraphScalarCenteredPackage :=
+  zeroTraceTimeGraph_complementarySectionPackage (μ := τ) J J₀ J₁ 0 p₀ i₀ p₁ i₁ r₀ l₀ r₁ l₁
     (cirLightMarginalMass_projection hν hr j) (cirLightCenteredMass_projection hν hr j)
     (cirLightMarginalMass_section hν hr j) (cirLightCenteredMass_comp_subtype hν hr j)
     (scalar_section hν hr j) (centered_section hν hr j)
@@ -105,10 +101,47 @@ noncomputable def cirLightTimeGraphScalarCenteredEquiv :
     (scalar_centered_dual_zero hν hr j) (centered_scalar_dual_zero hν hr j)
     (cirLightMarginalCentered_reconstruct hν hr j) (cirLightMarginalCenteredSource_reconstruct hν hr j)
 
+/-- The light time graph decomposes into the scalar marginal time graph and
+the actual original-gamma-centered time graph, both with zero trace. -/
+noncomputable def cirLightTimeGraphScalarCenteredEquiv :
+    zeroTraceTimeGraph (μ := τ) J 0 ≃L[ℝ]
+      zeroTraceTimeGraph (μ := τ) J₀ 0 × zeroTraceTimeGraph (μ := τ) J₁ 0 :=
+  (cirLightTimeGraphScalarCenteredPackage (T := T) hν hr j).val
+
+private noncomputable def cirLightSourceScalarCenteredPackage :=
+  complementarySectionPackageLp (μ := τ) r₀ l₀ r₁ l₁ (scalar_dual_section hν hr j) (centered_dual_section hν hr j)
+    (scalar_centered_dual_zero hν hr j) (centered_scalar_dual_zero hν hr j) (cirLightMarginalCenteredSource_reconstruct hν hr j)
+
 /-- Splitting a time-dependent full load restricts it to the scalar and
 centered test spaces almost everywhere. -/
 noncomputable def cirLightSourceScalarCenteredEquiv : Lp Y 2 τ ≃L[ℝ] Lp Y₀ 2 τ × Lp Y₁ 2 τ :=
-  complementarySectionEquivLp r₀ l₀ r₁ l₁ (scalar_dual_section hν hr j) (centered_dual_section hν hr j)
-    (scalar_centered_dual_zero hν hr j) (centered_scalar_dual_zero hν hr j) (cirLightMarginalCenteredSource_reconstruct hν hr j)
+  (cirLightSourceScalarCenteredPackage (T := T) hν hr j).val
+
+/-- The factor-constant projection is the first coordinate in the physical
+zero-trace graph splitting. -/
+theorem cirLightTimeGraphScalarCenteredEquiv_marginal
+    (g : zeroTraceTimeGraph (μ := τ) J 0) :
+    (cirLightTimeGraphScalarCenteredEquiv hν hr j g).1 =
+      zeroTraceTimeGraphMap J J₀ 0 p₀ r₀ (cirLightMarginalMass_projection hν hr j) g :=
+  (cirLightTimeGraphScalarCenteredPackage (T := T) hν hr j).property.1 g
+
+/-- The centered section in the splitting is the physical lift on the
+original-gamma-centered time graph. -/
+theorem cirLightTimeGraphScalarCenteredEquiv_centered_section
+    (x : zeroTraceTimeGraph (μ := τ) J₁ 0) :
+    (cirLightTimeGraphScalarCenteredEquiv (T := T) hν hr j).symm (0,x) =
+      cirLightCenteredEvolutionGraphLift hν hr j x :=
+  (cirLightTimeGraphScalarCenteredPackage (T := T) hν hr j).property.2 x
+
+/-- The marginal dual coordinate is the restriction to factor-constant tests. -/
+theorem cirLightSourceScalarCenteredEquiv_marginal (x : Lp Y 2 τ) :
+    (cirLightSourceScalarCenteredEquiv hν hr j x).1 = (r₀).compLpL 2 τ x :=
+  (cirLightSourceScalarCenteredPackage (T := T) hν hr j).property.1 x
+
+/-- The centered dual restriction recovers the original dual load after
+lifting by the centered source section. -/
+theorem cirLightSourceScalarCenteredEquiv_centered_section (x : Lp Y₁ 2 τ) :
+    (cirLightSourceScalarCenteredEquiv hν hr j ((l₁).compLpL 2 τ x)).2 = x :=
+  (cirLightSourceScalarCenteredPackage (T := T) hν hr j).property.2 x
 
 end DufetelleMath.MathematicalFinance
