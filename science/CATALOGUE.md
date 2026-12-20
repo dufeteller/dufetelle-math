@@ -6498,6 +6498,23 @@ after `import DufetelleMath.MathematicalFinance.CIRBochnerFluxPriceDerivative`. 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Tangent of the original-gamma moving marginal at nonnegative tilt
+
+`dfm.finance.cir-moving-marginal-time-tangent` · Level B · Certified
+
+**Hypotheses.** A differentiable nonnegative tilt path and a differentiable energy path in the corresponding moving centered kernel.
+
+**Conclusion.** The marginal of the tangent is the negative tilt speed times the derivative of the gamma observation applied to the state.
+
+**Formal proof.** A gamma square-norm Taylor estimate gives operator differentiation, followed by the chain rule for the centered observation.
+
+**Scope.** The energy path and its zero moving observation are inputs.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingMarginal_tangent_at`
+after `import DufetelleMath.MathematicalFinance.CIRMovingMarginalDerivativeAt`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingMarginalDerivativeAt.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### The Gaussian trace of a deterministic early market
 
 `dfm.finance.gaussian-point-start-trace` · Level B · Certified

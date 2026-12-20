@@ -10513,6 +10513,27 @@
       "limits": "The physical jet and profile identities are inputs.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-marginal-time-tangent",
+      "title": "Tangent of the original-gamma moving marginal at nonnegative tilt",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingMarginal_tangent_at",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingMarginalDerivativeAt",
+      "keywords": [
+        "CIR",
+        "gamma tilt",
+        "weak energy",
+        "marginal"
+      ],
+      "status": "certified",
+      "hypotheses": "A differentiable nonnegative tilt path and a differentiable energy path in the corresponding moving centered kernel.",
+      "conclusion": "The marginal of the tangent is the negative tilt speed times the derivative of the gamma observation applied to the state.",
+      "proof": "A gamma square-norm Taylor estimate gives operator differentiation, followed by the chain rule for the centered observation.",
+      "limits": "The energy path and its zero moving observation are inputs.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
