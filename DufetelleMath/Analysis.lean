@@ -32,6 +32,7 @@ import Foundations.Analysis.FixedPivotGalerkinExistence
 import Foundations.Analysis.FixedPivotEmbedding
 import Foundations.Analysis.DensityPivotPayoff
 import Foundations.Analysis.DensityPivotLawContinuity
+import Foundations.Analysis.WeightedDensityPivotLawContinuity
 import Foundations.Analysis.EvolutionDenseTestTransfer
 import Foundations.Analysis.EvolutionDenseClassTransfer
 import Foundations.Analysis.EvolutionMatchedHeavyClass
@@ -68,6 +69,8 @@ import Foundations.Analysis.MomentTraceWeakPriceDerivative
 import Foundations.Analysis.UniformZeroTraceEvolutionDerivative
 import Foundations.Analysis.ContinuousBandMixedProducts
 import Foundations.Analysis.ContinuousTimeBandProducts
+import Foundations.Analysis.ProductL2SectionBandMultiplier
+import Foundations.Analysis.ProductL2SectionTimeMultiplier
 import Foundations.Analysis.WeakBanachUnitInterval
 import Foundations.Analysis.WeightedPriceBandTrace
 import Foundations.Analysis.WeightedPriceSobolevBand

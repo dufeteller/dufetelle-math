@@ -10166,6 +10166,30 @@
       "limits": "The physical coefficient envelopes are hypotheses of the estimate.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-pivot-coefficient-fibre-realization",
+      "title": "Physical price coefficients in the factor-valued CIR pivot",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirProductPivotSections_coefficientMul",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRProductPivotSections",
+      "keywords": [
+        "CIR",
+        "Bochner L²",
+        "factor sections",
+        "price multiplier",
+        "stationary gamma"
+      ],
+      "status": "certified",
+      "hypotheses": "Fixed stationary gamma parameters, either factor weight, and a bounded price coefficient on a price band.",
+      "conclusion": "The isometric factor-section map intertwines multiplication by the lifted physical price coefficient with scalar multiplication of the factor-valued price sections.",
+      "proof": "The gamma factors have finite measures and second-countable real L² spaces. Apply Fubini to the representatives of the joint multiplier and use the exact scalar multiplication of each factor section.",
+      "limits": "The physical coefficient is a price-only scalar in the essential supremum class.",
+      "related": [
+        "dfm.measure-theory.product-l2-section-isometry"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

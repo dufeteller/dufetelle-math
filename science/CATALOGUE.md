@@ -5835,6 +5835,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLinearizedSpatialForm`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Physical price coefficients in the factor-valued CIR pivot
+
+`dfm.finance.cir-pivot-coefficient-fibre-realization` · Level B · Certified
+
+**Hypotheses.** Fixed stationary gamma parameters, either factor weight, and a bounded price coefficient on a price band.
+
+**Conclusion.** The isometric factor-section map intertwines multiplication by the lifted physical price coefficient with scalar multiplication of the factor-valued price sections.
+
+**Formal proof.** The gamma factors have finite measures and second-countable real L² spaces. Apply Fubini to the representatives of the joint multiplier and use the exact scalar multiplication of each factor section.
+
+**Scope.** The physical coefficient is a price-only scalar in the essential supremum class.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirProductPivotSections_coefficientMul`
+after `import DufetelleMath.MathematicalFinance.CIRProductPivotSections`. [Lean source](../DufetelleMath/MathematicalFinance/CIRProductPivotSections.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Positivity and prescribed probability marginals for frozen affine CIR solutions
 
 `dfm.finance.cir-frozen-affine-positive-probability` · Level B · Certified
