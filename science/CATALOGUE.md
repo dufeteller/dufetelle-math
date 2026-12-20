@@ -1076,6 +1076,23 @@ after `import DufetelleMath.MathematicalFinance.PeriodicSobolevTimeAlgebra`. [Le
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Radial calibration capacity from individual quote derivatives
+
+`dfm.analysis.radial-capacity-from-price-rows` · Level B · Certified
+
+**Hypotheses.** A finite quote map and its price have continuous derivatives on the prescribed ball. The approximate inverse is invertible, the quote rows have centered derivative budgets, and the origin dual risk cancels the price derivative.
+
+**Conclusion.** The absolute preconditioner matrix yields the centered derivative budget. A shock within the radial capacity has a unique calibration in the original ball, with the smaller explicit root radius and quadratic dual price remainder.
+
+**Formal proof.** Expand the preconditioner in the finite-coordinate basis and use the absolute entry row bound in the supremum norm. Apply the radial inverse and sum the quote moduli against the absolute dual coefficients.
+
+**Scope.** The certificate uses analytic row moduli and an approximate inverse supplied for the market.
+
+Lean declaration `DufetelleMath.Analysis.exists_radialCalibration_of_priceRows`
+after `import Foundations.Analysis.RadialCapacityFromPriceRows`. [Lean source](../Foundations/Analysis/RadialCapacityFromPriceRows.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Tame multiplication in the periodic Sobolev graph
 
 `dfm.analysis.periodic-sobolev-tame-product` · Level B · Certified

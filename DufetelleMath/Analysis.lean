@@ -109,6 +109,7 @@ import Foundations.Analysis.ComplementarySectionNorms
 import Foundations.Analysis.ComplementaryGraphPackage
 import Foundations.Analysis.TwoCoordinateEvolutionSolve
 import Foundations.Analysis.TriangularEvolutionUniformBudget
+import Foundations.Analysis.RadialCapacityFromPriceRows
 import Foundations.Analysis.TriangularEvolutionIntertwining
 import Foundations.Analysis.ZeroTraceEvolutionIntertwining
 import Foundations.Analysis.WeightedScalarPriceForm
