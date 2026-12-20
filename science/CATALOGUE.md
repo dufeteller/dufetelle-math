@@ -1078,6 +1078,23 @@ after `import Foundations.Analysis.MovingMassGalerkin`. [Lean source](../Foundat
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Linearity of observed finite derivatives of strong orbits
+
+`dfm.analysis.observed-orbit-finite-jet-linearity` · Level B · Certified
+
+**Hypotheses.** Two orbits of a linear family with a common finite order of strong differentiability and a bounded linear observation.
+
+**Conclusion.** The observed derivative of any linear combination equals the same combination of the observed derivatives.
+
+**Formal proof.** Expand the orbit using its linear maps, apply additivity and scalar linearity of the iterated derivative, and commute the observation with the combination.
+
+**Scope.** The differentiability of the two orbits is a hypothesis.
+
+Lean declaration `DufetelleMath.Analysis.observed_iteratedDeriv_linearCombination`
+after `import Foundations.Analysis.ObservedOrbitJetLinearity`. [Lean source](../Foundations/Analysis/ObservedOrbitJetLinearity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Lobatto interpolation error for analytic Bernstein ellipse profiles
 
 `dfm.analysis.bernstein-ellipse-lobatto-error` · Level B · Certified

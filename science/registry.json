@@ -11336,6 +11336,26 @@
       "limits": "The bound controls the physical coefficient orbits used in the evolution estimates.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.observed-orbit-finite-jet-linearity",
+      "title": "Linearity of observed finite derivatives of strong orbits",
+      "domain": "analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.observed_iteratedDeriv_linearCombination",
+      "import_module": "Foundations.Analysis.ObservedOrbitJetLinearity",
+      "keywords": [
+        "continuous linear map",
+        "strong orbit",
+        "finite jets"
+      ],
+      "status": "certified",
+      "hypotheses": "Two orbits of a linear family with a common finite order of strong differentiability and a bounded linear observation.",
+      "conclusion": "The observed derivative of any linear combination equals the same combination of the observed derivatives.",
+      "proof": "Expand the orbit using its linear maps, apply additivity and scalar linearity of the iterated derivative, and commute the observation with the combination.",
+      "limits": "The differentiability of the two orbits is a hypothesis.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

@@ -108,6 +108,7 @@ import Foundations.Analysis.WeightedScalarSmoothPriceTimeJet
 import Foundations.Analysis.PointwiseBanachAlgebra
 import Foundations.Analysis.WeightedScalarPriceTimeCoordinates
 import Foundations.Analysis.ObservedOrbitJetIntertwining
+import Foundations.Analysis.ObservedOrbitJetLinearity
 import Foundations.Analysis.BochnerProjectedSpatialForm
 import Foundations.Analysis.BochnerProjectedSpatialFormNorm
 import Foundations.Analysis.UniformCompatibleSolve
