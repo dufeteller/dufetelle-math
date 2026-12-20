@@ -5682,6 +5682,23 @@ after `import DufetelleMath.MathematicalFinance.CIRFrozenRelativeGarding`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Local CIR Gårding estimate for the actual recalibration quotient
+
+`dfm.finance.cir-frozen-recalibration-profile-garding` · Level B · Certified
+
+**Hypotheses.** Fixed stationary gamma parameters, either factor weight, a reference local Gårding bound and small essential supremum envelopes for the three scalar inputs of the recalibration profile and their price derivatives.
+
+**Conclusion.** The actual quotient and positive square root supply the required frozen coefficients and their common perturbation budget, leaving half of the reference Gårding margin under the explicit smallness inequality.
+
+**Formal proof.** Apply the pointwise quotient and square-root bounds to the scalar inputs, combine the physical current perturbation budget and invoke the local Gårding comparison.
+
+**Scope.** The hypothesis supplies a reference local Gårding bound and the stated input envelopes.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirLocalSpatialForm_garding_of_recalibration_profile`
+after `import DufetelleMath.MathematicalFinance.CIRFrozenCalibrationProfileGarding`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFrozenCalibrationProfileGarding.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Local chart from selected individual scored puts
 
 `dfm.finance.compact-smile-selected-put-chart` · Level B · Certified

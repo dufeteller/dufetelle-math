@@ -10237,6 +10237,30 @@
         "dfm.measure-theory.product-l2-section-isometry"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-frozen-recalibration-profile-garding",
+      "title": "Local CIR Gårding estimate for the actual recalibration quotient",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirLocalSpatialForm_garding_of_recalibration_profile",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRFrozenCalibrationProfileGarding",
+      "keywords": [
+        "CIR",
+        "Gårding",
+        "frozen coefficient",
+        "relative quotient",
+        "price derivative"
+      ],
+      "status": "certified",
+      "hypotheses": "Fixed stationary gamma parameters, either factor weight, a reference local Gårding bound and small essential supremum envelopes for the three scalar inputs of the recalibration profile and their price derivatives.",
+      "conclusion": "The actual quotient and positive square root supply the required frozen coefficients and their common perturbation budget, leaving half of the reference Gårding margin under the explicit smallness inequality.",
+      "proof": "Apply the pointwise quotient and square-root bounds to the scalar inputs, combine the physical current perturbation budget and invoke the local Gårding comparison.",
+      "limits": "The hypothesis supplies a reference local Gårding bound and the stated input envelopes.",
+      "related": [
+        "dfm.finance.cir-frozen-relative-multiplier-garding"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
