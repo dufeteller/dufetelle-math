@@ -9387,6 +9387,29 @@
         "dfm.finance.cir-moving-fixed-pivot-inverse"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-heavy-rank-flux-jet-budget",
+      "title": "Heavy CIR rank-flux jets from the light centered time graph",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.norm_iteratedDeriv_cirBochnerHeavyRankFluxOrbit_of_centeredGraph_le",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRHeavyRankOrbitFromGraph",
+      "keywords": [
+        "CIR energy",
+        "rank one",
+        "price derivatives",
+        "two weights"
+      ],
+      "status": "certified",
+      "hypotheses": "The three heavy coefficient translation paths and the light centered time-graph orbit have bounded derivatives through the stated order.",
+      "conclusion": "The normalized heavy rank-flux orbit has the same price regularity budget, with the explicit rank-flux constant and the Leibniz factor.",
+      "proof": "The light physical Bochner state is a contractive observation of the centered time graph and commutes with price translations. The bounded heavy rank-flux coefficient map then supplies the bilinear jet estimate.",
+      "limits": "The estimate controls the rank-one forcing using the light solution orbit and the supplied coefficient budgets.",
+      "related": [
+        "dfm.finance.cir-light-marginal-time-equation"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

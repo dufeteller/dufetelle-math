@@ -65,6 +65,7 @@ import Foundations.Analysis.WeightedPriceBandTrace
 import Foundations.Analysis.WeightedPriceSobolevBand
 import Foundations.Analysis.ClassEvolutionOrbitEquation
 import Foundations.Analysis.WeakFiniteJetGraph
+import Foundations.Analysis.ContractivePriceJetObservation
 import Foundations.Analysis.TwoWeightLeibnizBudget
 import Foundations.Analysis.LocalQuadraticDifference
 import Foundations.Analysis.CausalEvolutionPriceJet

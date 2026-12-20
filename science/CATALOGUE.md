@@ -5359,6 +5359,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCenteredClassInverse`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Heavy CIR rank-flux jets from the light centered time graph
+
+`dfm.finance.cir-heavy-rank-flux-jet-budget` · Level B · Certified
+
+**Hypotheses.** The three heavy coefficient translation paths and the light centered time-graph orbit have bounded derivatives through the stated order.
+
+**Conclusion.** The normalized heavy rank-flux orbit has the same price regularity budget, with the explicit rank-flux constant and the Leibniz factor.
+
+**Formal proof.** The light physical Bochner state is a contractive observation of the centered time graph and commutes with price translations. The bounded heavy rank-flux coefficient map then supplies the bilinear jet estimate.
+
+**Scope.** The estimate controls the rank-one forcing using the light solution orbit and the supplied coefficient budgets.
+
+Lean declaration `DufetelleMath.MathematicalFinance.norm_iteratedDeriv_cirBochnerHeavyRankFluxOrbit_of_centeredGraph_le`
+after `import DufetelleMath.MathematicalFinance.CIRHeavyRankOrbitFromGraph`. [Lean source](../DufetelleMath/MathematicalFinance/CIRHeavyRankOrbitFromGraph.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Heavy CIR rank-one forcing from the light energy state
 
 `dfm.finance.cir-light-to-heavy-rank-forcing` · Level B · Certified
