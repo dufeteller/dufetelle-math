@@ -5648,6 +5648,23 @@ after `import DufetelleMath.MathematicalFinance.CompactSmileQuoteGrid`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Local CIR Gårding bound under physical relative coefficient perturbations
+
+`dfm.finance.cir-frozen-relative-multiplier-garding` · Level B · Certified
+
+**Hypotheses.** Fixed stationary gamma parameters, either factor weight, a reference local Gårding bound and essential supremum envelopes for the base coefficients, the relative multipliers and the horizontal derivative of the price multiplier.
+
+**Conclusion.** The relative multipliers perturb the three local physical coefficients by at most M (5 ε + 7 δ/2) in maximum essential supremum norm. The recalibrated spatial form retains half the reference Gårding margin under the explicit smallness inequality.
+
+**Formal proof.** The product rule supplies the additional horizontal current a Rₓ/2. Bound the changes in the three physical coefficient classes and apply the operator-norm Gårding perturbation estimate.
+
+**Scope.** The local energy estimate uses the reference Gårding bound and the stated coefficient envelopes.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirLocalSpatialForm_garding_of_relative_coefficients`
+after `import DufetelleMath.MathematicalFinance.CIRFrozenRelativeGarding`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFrozenRelativeGarding.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Local chart from selected individual scored puts
 
 `dfm.finance.compact-smile-selected-put-chart` · Level B · Certified

@@ -10190,6 +10190,30 @@
         "dfm.measure-theory.product-l2-section-isometry"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-frozen-relative-multiplier-garding",
+      "title": "Local CIR Gårding bound under physical relative coefficient perturbations",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirLocalSpatialForm_garding_of_relative_coefficients",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRFrozenRelativeGarding",
+      "keywords": [
+        "CIR",
+        "Gårding",
+        "frozen coefficient",
+        "relative quotient",
+        "price current"
+      ],
+      "status": "certified",
+      "hypotheses": "Fixed stationary gamma parameters, either factor weight, a reference local Gårding bound and essential supremum envelopes for the base coefficients, the relative multipliers and the horizontal derivative of the price multiplier.",
+      "conclusion": "The relative multipliers perturb the three local physical coefficients by at most M (5 ε + 7 δ/2) in maximum essential supremum norm. The recalibrated spatial form retains half the reference Gårding margin under the explicit smallness inequality.",
+      "proof": "The product rule supplies the additional horizontal current a Rₓ/2. Bound the changes in the three physical coefficient classes and apply the operator-norm Gårding perturbation estimate.",
+      "limits": "The local energy estimate uses the reference Gårding bound and the stated coefficient envelopes.",
+      "related": [
+        "dfm.finance.cir-frozen-affine-probability-every-date"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
