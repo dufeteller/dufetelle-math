@@ -8989,6 +8989,30 @@
         "dfm.finance.cir-uniform-centered-physical-inverse"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-continuous-factor-moment-price-derivative",
+      "title": "Weak price derivative of the continuous physical CIR moment trace",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirContinuousFactorMomentDerivativePair",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRFactorMomentTracePriceDerivative",
+      "keywords": [
+        "CIR evolution",
+        "gamma moment",
+        "continuous trace",
+        "weak price derivative"
+      ],
+      "status": "certified",
+      "hypotheses": "The original-gamma profile is square-integrable. The physical zero-trace time graph has a strong price translation derivative.",
+      "conclusion": "The moments of the state and its price derivative have continuous price-pivot traces and satisfy the ordinary weak price derivative identity at every time.",
+      "proof": "The original-gamma moment commutes with price translations. Weighted compact test pairings identify the spatial distributional derivative in the time Bochner class, and continuity extends the identity to each time.",
+      "limits": "The result uses the stationary original gamma moment and assumes a graph price derivative.",
+      "related": [
+        "dfm.finance.cir-normalized-moment-unit-band-sobolev",
+        "dfm.finance.cir-bochner-normalized-moment-band"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

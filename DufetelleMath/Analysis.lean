@@ -58,6 +58,11 @@ import Foundations.Analysis.InitialIntervalClassEvolution
 import Foundations.Analysis.AffineBochnerJetNorm
 import Foundations.Analysis.InitialIntervalCoefficientRestriction
 import Foundations.Analysis.MomentTraceWeakPriceDerivative
+import Foundations.Analysis.UniformZeroTraceEvolutionDerivative
+import Foundations.Analysis.ContinuousBandMixedProducts
+import Foundations.Analysis.WeakBanachUnitInterval
+import Foundations.Analysis.WeightedPriceBandTrace
+import Foundations.Analysis.WeightedPriceSobolevBand
 import Foundations.Analysis.WeightedPriceTestDifference
 import Foundations.Analysis.ContinuousInitialTraceEquality
 import Foundations.Analysis.ZeroTraceSpatialClassNorm

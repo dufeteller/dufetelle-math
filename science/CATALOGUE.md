@@ -5716,6 +5716,23 @@ after `import DufetelleMath.MathematicalFinance.CIRTimeGraphPriceDerivative`. [L
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Weak price derivative of the continuous physical CIR moment trace
+
+`dfm.finance.cir-continuous-factor-moment-price-derivative` · Level B · Certified
+
+**Hypotheses.** The original-gamma profile is square-integrable. The physical zero-trace time graph has a strong price translation derivative.
+
+**Conclusion.** The moments of the state and its price derivative have continuous price-pivot traces and satisfy the ordinary weak price derivative identity at every time.
+
+**Formal proof.** The original-gamma moment commutes with price translations. Weighted compact test pairings identify the spatial distributional derivative in the time Bochner class, and continuity extends the identity to each time.
+
+**Scope.** The result uses the stationary original gamma moment and assumes a graph price derivative.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirContinuousFactorMomentDerivativePair`
+after `import DufetelleMath.MathematicalFinance.CIRFactorMomentTracePriceDerivative`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFactorMomentTracePriceDerivative.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Weak-test transfer from the heavy CIR weight to the light weight
 
 `dfm.finance.cir-heavy-to-light-weak-test` · Level B · Certified

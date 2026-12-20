@@ -3,6 +3,7 @@ import DufetelleMath.MathematicalFinance.CIRTranslatedBochnerLoad
 import DufetelleMath.MathematicalFinance.CIRCenteredFluxPriceRestriction
 import DufetelleMath.MathematicalFinance.CIRStationarySpatialRestriction
 import Foundations.Analysis.SmoothClassEvolutionTransport
+import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 
 /-! Passing translated CIR form and load classes to zero gamma marginal. -/
 
@@ -42,6 +43,18 @@ private noncomputable def withBochnerAction {X Y : Type*}
     (μt : Measure ℝ) (R : X →L[ℝ] Y) :
     {K : Lp X ⊤ μt →L[ℝ] Lp Y ⊤ μt // ∀ A, K A =ᵐ[μt] fun t => R (A t)} :=
   ⟨R.compLpL ⊤ μt, fun A => R.coeFn_compLpL A⟩
+
+private theorem norm_iteratedDeriv_comp_clm_le {X Y : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (R : X →L[ℝ] Y) (F : ℝ → X) {n : ℕ} (hF : ContDiffAt ℝ n F 0) (hR : ‖R‖ ≤ 1) :
+    ‖iteratedDeriv n (fun d => R (F d)) 0‖ ≤ ‖iteratedDeriv n F 0‖ := by
+  change ‖iteratedDeriv n (R ∘ F) 0‖ ≤ _
+  simp only [iteratedDeriv_eq_iteratedFDeriv]
+  rw [R.iteratedFDeriv_comp_left hF (show (n : ℕ∞ω) ≤ n from le_rfl)]
+  let x := iteratedFDeriv ℝ n F 0 (fun _ => 1)
+  change ‖R x‖ ≤ ‖x‖
+  exact (R.le_opNorm x).trans ((mul_le_mul_of_nonneg_right hR (norm_nonneg x)).trans_eq (one_mul _))
+
 
 section
 
@@ -139,6 +152,44 @@ theorem cirCenteredTranslatedBochnerLoad_intertwines (L σ : W) (f : F) (d : ℝ
   have h₁ := DFunLike.congr_fun (compLpL_comp τ 2 I D) (A 0)
   have h₂ := DFunLike.congr_fun (compLpL_comp τ 2 (Qc d) I) (A 0)
   exact (congrArg (I.compLpL 2 τ) he).trans (h₁.symm.trans (hf.trans h₂))
+
+/-- Restricting the physical form to the centered graph cannot increase
+its operator-valued price derivatives. -/
+theorem norm_iteratedDeriv_cirCenteredTranslatedBochnerForm_le
+    (a D c L σ q : W) (n : ℕ)
+    (h : ∀ b ∈ ({a,D,c,L,σ,q} : Set W), ContDiff ℝ n (fun d => P d b)) :
+    ‖iteratedDeriv n (cirCenteredTranslatedBochnerForm hν hr ξ j heavy a D c L σ q) 0‖ ≤
+      ‖iteratedDeriv n (cirBochnerTranslatedSpatialForm hν hr ξ j heavy true a D c L σ q) 0‖ := by
+  let R : S →L[ℝ] Sc := centeredFormClassRestriction (T := T) hν hr j heavy
+  let A := cirBochnerTranslatedSpatialForm hν hr ξ j heavy true a D c L σ q
+  have hA : ContDiffAt ℝ n A 0 :=
+    (contDiff_cirBochnerTranslatedSpatialForm hν hr ξ j heavy true a D c L σ q n h).contDiffAt
+  have hR : ‖R‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound R zero_le_one
+    intro form
+    apply Lp.norm_le_mul_norm_of_ae_le_mul
+    filter_upwards [(bundledCenteredFormRestriction (T := T) hν hr j heavy).property form] with t ht
+    change R form t = _ at ht
+    rw [ht,one_mul]
+    exact cirCenteredSpatialRestriction_norm_le hν hr j heavy (form t)
+  exact @norm_iteratedDeriv_comp_clm_le S Sc _ _ _ _ R A n hA hR
+
+/-- The restriction of the normalized flux load to centered tests passes
+its price derivative budget to the centered dual class. -/
+theorem norm_iteratedDeriv_cirCenteredTranslatedBochnerLoad_le
+    (L σ : W) (f : F) (n : ℕ)
+    (hL : ContDiff ℝ n (fun d => P d L)) (hσ : ContDiff ℝ n (fun d => P d σ))
+    (hf : ContDiff ℝ n (fun d => cirBochnerPriceShiftFluxPair hν hr j heavy d f)) :
+    ‖iteratedDeriv n (cirCenteredTranslatedBochnerLoad hν hr j heavy L σ f) 0‖ ≤
+      ‖iteratedDeriv n (cirBochnerTranslatedFluxLoad hν hr j heavy L σ f) 0‖ := by
+  let R := (cirCenteredFluxSourceRestriction hν hr j heavy).compLpL 2 τ
+  let F' := cirBochnerTranslatedFluxLoad hν hr j heavy L σ f
+  have hF : ContDiffAt ℝ n F' 0 :=
+    (contDiff_cirBochnerTranslatedFluxLoad hν hr j heavy L σ f n hL hσ hf).contDiffAt
+  have hR : ‖R‖ ≤ 1 := (cirCenteredFluxSourceRestriction hν hr j heavy).norm_compLpL_le.trans
+    (norm_cirCenteredFluxSourceRestriction_le hν hr j heavy)
+  exact @norm_iteratedDeriv_comp_clm_le (Lp (V →L[ℝ] ℝ) 2 τ) (Lp (Vc →L[ℝ] ℝ) 2 τ)
+    _ _ _ _ R F' n hF hR
 
 end
 
