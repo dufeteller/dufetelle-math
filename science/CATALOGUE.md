@@ -5971,6 +5971,23 @@ after `import DufetelleMath.MathematicalFinance.MarketWitnessReuse`. [Lean sourc
 
 [Compiled application](../Examples/OneFixingCertificates.lean)
 
+### Right derivative of the moving CIR marginal at zero tilt
+
+`dfm.finance.cir-moving-marginal-zero-tilt-derivative` · Level B · Certified
+
+**Hypotheses.** Original stationary gamma shape greater than one, positive rate, either stationary energy weight, and a state in the closed physical energy graph.
+
+**Conclusion.** The marginal after inverse tilt has right derivative at zero equal to minus one half of the first factor moment. The whole price marginal has an operator-norm quadratic remainder. The tangent of a right differentiable moving-centered curve has initial price marginal equal to one half of the first factor moment of the initial state.
+
+**Formal proof.** Bound the scalar exponential Taylor remainder on the nonnegative half-line, use the fourth gamma moment for its square-norm bound, and transfer through the bounded factor pairing.
+
+**Scope.** The derivative is at zero tilt from nonnegative tilts and is measured in the price pivot norm.
+
+Lean declaration `DufetelleMath.MathematicalFinance.hasDerivWithinAt_cirClosedEnergyMarginal_inverseTilt_zero`
+after `import DufetelleMath.MathematicalFinance.CIRMovingMarginalTaylor`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingMarginalTaylor.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Scalar CIR evolution inverse for the physical price envelope
 
 `dfm.finance.cir-scalar-price-envelope-inverse` · Level B · Certified

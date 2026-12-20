@@ -9873,6 +9873,28 @@
         "dfm.finance.cir-full-light-price-path-inverse"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-marginal-zero-tilt-derivative",
+      "title": "Right derivative of the moving CIR marginal at zero tilt",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.hasDerivWithinAt_cirClosedEnergyMarginal_inverseTilt_zero",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingMarginalTaylor",
+      "keywords": [
+        "CIR",
+        "moving gamma",
+        "marginal",
+        "right derivative",
+        "quadratic remainder"
+      ],
+      "status": "certified",
+      "hypotheses": "Original stationary gamma shape greater than one, positive rate, either stationary energy weight, and a state in the closed physical energy graph.",
+      "conclusion": "The marginal after inverse tilt has right derivative at zero equal to minus one half of the first factor moment. The whole price marginal has an operator-norm quadratic remainder. The tangent of a right differentiable moving-centered curve has initial price marginal equal to one half of the first factor moment of the initial state.",
+      "proof": "Bound the scalar exponential Taylor remainder on the nonnegative half-line, use the fourth gamma moment for its square-norm bound, and transfer through the bounded factor pairing.",
+      "limits": "The derivative is at zero tilt from nonnegative tilts and is measured in the price pivot norm.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
