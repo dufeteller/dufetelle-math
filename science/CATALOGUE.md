@@ -6005,6 +6005,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLightProjectionFromPricePaths
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Short-time price jets of the stationary CIR reference defect
+
+`dfm.finance.cir-stationary-center-defect-price-jets` · Level B · Certified
+
+**Hypotheses.** Continuous scalar reference currents whose price translates form a finitely differentiable path in the continuous-time price pivot.
+
+**Conclusion.** At every prescribed price order and both stationary weights, the normalized defect inherits the square-root duration factor and uniform gamma lift bound.
+
+**Formal proof.** The rank-one tensor lift commutes with price translation. A fixed bounded linear map then preserves differentiation, and the continuous-time inclusion contributes the square-root duration factor.
+
+**Scope.** The differentiable price path of the scalar reference currents is supplied.
+
+Lean declaration `DufetelleMath.MathematicalFinance.norm_iteratedDeriv_cirStationaryCenterFluxPair_time_le`
+after `import DufetelleMath.MathematicalFinance.CIRStationaryCenterFluxPriceJets`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryCenterFluxPriceJets.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Smooth interior approximation in the CIR factor energy
 
 `dfm.finance.cir-factor-cutoff-energy` · Level B · Certified

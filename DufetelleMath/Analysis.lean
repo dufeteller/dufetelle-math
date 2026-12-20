@@ -33,6 +33,7 @@ import Foundations.Analysis.FixedPivotEmbedding
 import Foundations.Analysis.DensityPivotPayoff
 import Foundations.Analysis.EvolutionDenseTestTransfer
 import Foundations.Analysis.EvolutionDenseClassTransfer
+import Foundations.Analysis.EvolutionMatchedHeavyClass
 import Foundations.Analysis.ZeroTracePivotContinuity
 import Foundations.Analysis.ZeroTracePivotTraceMap
 import Foundations.Analysis.TimeContinuousImageGraphUniqueness
@@ -72,6 +73,7 @@ import Foundations.Analysis.WeakFiniteJetGraph
 import Foundations.Analysis.WeakFiniteJetPackage
 import Foundations.Analysis.ObservedOrbitJetIntertwining
 import Foundations.Analysis.BochnerProjectedSpatialForm
+import Foundations.Analysis.BochnerProjectedSpatialFormNorm
 import Foundations.Analysis.UniformCompatibleSolve
 import Foundations.Analysis.ContractivePriceJetObservation
 import Foundations.Analysis.TwoWeightLeibnizBudget
@@ -150,6 +152,7 @@ import Foundations.Analysis.TimeEnergyAveraging
 import Foundations.Analysis.PreconditionedResidual
 import Foundations.Analysis.PreconditionedResidualRadii
 import Foundations.Analysis.PreconditionedSourceBranch
+import Foundations.Analysis.AnalyticSmallForcedBranch
 import Foundations.Analysis.ShortTimeSource
 import Foundations.Analysis.InitialIntervalGraphRestriction
 import Foundations.Analysis.AffineTimePrimitive
