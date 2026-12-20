@@ -9917,6 +9917,29 @@
       "limits": "The result is for weak stationary-pivot propagation. Stochastic identification of the marked laws is a separate hypothesis.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-full-light-physical-garding-inverse",
+      "title": "Full light stationary CIR inverse on the physical price path",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.isInvertible_cirFullLightEvolution_of_priceEnvelope",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRLightPhysicalGardingInverse",
+      "keywords": [
+        "CIR",
+        "light energy",
+        "zero trace",
+        "Gårding",
+        "scalar marginal",
+        "triangular inverse"
+      ],
+      "status": "certified",
+      "hypotheses": "Stationary gamma shape above one, positive rate, continuous bounded physical price coefficient paths with positive principal coefficient and bounded lower orders, and a uniform centered Gårding inequality on the light closed energy graph.",
+      "conclusion": "The complete stationary light evolution at zero trace is continuously invertible on the stated price paths.",
+      "proof": "Collect the scalar coefficients and obtain its Gårding inverse. Apply the centered Gårding inverse using the literal zero vertical coefficient. Combine the two inverses by the exact triangular splitting.",
+      "limits": "The statement concerns the light weight. The physical coefficient envelopes and centered Gårding inequality are assumed.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

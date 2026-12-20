@@ -5495,6 +5495,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLightInverseFromPricePathBloc
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Full light stationary CIR inverse on the physical price path
+
+`dfm.finance.cir-full-light-physical-garding-inverse` · Level B · Certified
+
+**Hypotheses.** Stationary gamma shape above one, positive rate, continuous bounded physical price coefficient paths with positive principal coefficient and bounded lower orders, and a uniform centered Gårding inequality on the light closed energy graph.
+
+**Conclusion.** The complete stationary light evolution at zero trace is continuously invertible on the stated price paths.
+
+**Formal proof.** Collect the scalar coefficients and obtain its Gårding inverse. Apply the centered Gårding inverse using the literal zero vertical coefficient. Combine the two inverses by the exact triangular splitting.
+
+**Scope.** The statement concerns the light weight. The physical coefficient envelopes and centered Gårding inequality are assumed.
+
+Lean declaration `DufetelleMath.MathematicalFinance.isInvertible_cirFullLightEvolution_of_priceEnvelope`
+after `import DufetelleMath.MathematicalFinance.CIRLightPhysicalGardingInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightPhysicalGardingInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Gårding inequality for the light physical stationary CIR form
 
 `dfm.finance.cir-light-stationary-physical-garding` · Level B · Certified
