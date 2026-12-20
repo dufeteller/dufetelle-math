@@ -8941,6 +8941,30 @@
         "dfm.finance.cir-centered-strong-price-derivative-weak-tests"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-uniform-centered-physical-inverse",
+      "title": "Uniform centered CIR inverse on initial intervals",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirCenteredPhysicalClassInverse_uniform_bound",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRUniformPhysicalClassInverse",
+      "keywords": [
+        "CIR evolution",
+        "centered graph",
+        "Gårding inequality",
+        "uniform inverse"
+      ],
+      "status": "certified",
+      "hypotheses": "The continuous physical coefficients and normalized horizontal current map share common bounds. The spatial form satisfies a Gårding estimate on the centered graph. The evolution interval lies within the specified horizon.",
+      "conclusion": "The unshifted centered evolution is invertible. The graph norm of its inverse is bounded by the common coefficient and Gårding budgets and the upper time horizon.",
+      "proof": "The norm of the continuous physical form is controlled by its uniform coefficient envelope. The corresponding centered class has the continuous Gårding inverse, whose bound is monotone in the form norm and horizon.",
+      "limits": "The result uses the stationary CIR pivot and assumes the physical Gårding inequality for the chosen coefficient family.",
+      "related": [
+        "dfm.finance.cir-centered-physical-class-garding-inverse",
+        "dfm.finance.cir-normalized-moment-unit-band-sobolev"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

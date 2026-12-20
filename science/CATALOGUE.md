@@ -5546,6 +5546,23 @@ after `import DufetelleMath.MathematicalFinance.PointStartGaussianTrace`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform centered CIR inverse on initial intervals
+
+`dfm.finance.cir-uniform-centered-physical-inverse` · Level B · Certified
+
+**Hypotheses.** The continuous physical coefficients and normalized horizontal current map share common bounds. The spatial form satisfies a Gårding estimate on the centered graph. The evolution interval lies within the specified horizon.
+
+**Conclusion.** The unshifted centered evolution is invertible. The graph norm of its inverse is bounded by the common coefficient and Gårding budgets and the upper time horizon.
+
+**Formal proof.** The norm of the continuous physical form is controlled by its uniform coefficient envelope. The corresponding centered class has the continuous Gårding inverse, whose bound is monotone in the form norm and horizon.
+
+**Scope.** The result uses the stationary CIR pivot and assumes the physical Gårding inequality for the chosen coefficient family.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCenteredPhysicalClassInverse_uniform_bound`
+after `import DufetelleMath.MathematicalFinance.CIRUniformPhysicalClassInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformPhysicalClassInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform horizontal translations of the centered CIR energy graph
 
 `dfm.finance.cir-centered-graph-price-translation` · Level B · Certified

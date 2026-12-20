@@ -54,6 +54,9 @@ import Foundations.Analysis.BochnerOperatorFamilyJetNorm
 import Foundations.Analysis.UniformGardingEstimate
 import Foundations.Analysis.LocallyIntegrableWeightedPrice
 import Foundations.Analysis.WeakScalarUnitIntervalBound
+import Foundations.Analysis.InitialIntervalClassEvolution
+import Foundations.Analysis.AffineBochnerJetNorm
+import Foundations.Analysis.InitialIntervalCoefficientRestriction
 import Foundations.Analysis.UnitIntervalScalarSobolevProduct
 import Foundations.Analysis.BochnerEnergyFormJetNorm
 import Foundations.Analysis.BoundedBochnerTimePath
