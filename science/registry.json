@@ -11273,6 +11273,27 @@
       "limits": "The weak observations are stated on normalized flux families in the stationary weighted pivots.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-mixed-products-weighted-scalar-input",
+      "title": "Mixed CIR band products with weighted scalar inputs",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.norm_cirWeightedBandMixedProduct_flip_le",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRWeightedBandMixedProducts",
+      "keywords": [
+        "CIR",
+        "Bochner product",
+        "weighted scalar pivot",
+        "unit price band"
+      ],
+      "status": "certified",
+      "hypotheses": "Scalar data in the weighted price pivot and a continuous band observation in the complementary time norm.",
+      "conclusion": "Both mixed products are bounded after restricting the weighted scalar input, with the same restriction factor at every band center.",
+      "proof": "Lift the bounded price restriction to the two Bochner exponents and use the complementary mixed product estimates.",
+      "limits": "The estimate starts from a continuous band observation for the state factor.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

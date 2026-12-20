@@ -6090,6 +6090,23 @@ after `import DufetelleMath.MathematicalFinance.CIRVarianceMarkedGammaTimePaths`
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Mixed CIR band products with weighted scalar inputs
+
+`dfm.finance.cir-mixed-products-weighted-scalar-input` · Level B · Certified
+
+**Hypotheses.** Scalar data in the weighted price pivot and a continuous band observation in the complementary time norm.
+
+**Conclusion.** Both mixed products are bounded after restricting the weighted scalar input, with the same restriction factor at every band center.
+
+**Formal proof.** Lift the bounded price restriction to the two Bochner exponents and use the complementary mixed product estimates.
+
+**Scope.** The estimate starts from a continuous band observation for the state factor.
+
+Lean declaration `DufetelleMath.MathematicalFinance.norm_cirWeightedBandMixedProduct_flip_le`
+after `import DufetelleMath.MathematicalFinance.CIRWeightedBandMixedProducts`. [Lean source](../DufetelleMath/MathematicalFinance/CIRWeightedBandMixedProducts.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Negative part in the closed stationary CIR energy graph
 
 `dfm.finance.cir-negative-part-closed-energy-graph` · Level B · Certified
