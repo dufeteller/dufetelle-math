@@ -9803,6 +9803,30 @@
         "dfm.finance.cir-full-light-price-path-inverse"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-full-light-price-orbit-regularity",
+      "title": "Price-orbit regularity of the complete light CIR evolution",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.contDiff_cirFullLightPhysicalEvolutionOrbit",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRFullLightOrbitRegularity",
+      "keywords": [
+        "CIR",
+        "light energy",
+        "zero trace",
+        "price jet",
+        "finite differentiability"
+      ],
+      "status": "certified",
+      "hypotheses": "Finite differentiability of the five bounded coefficient price orbits and the normalized forcing, plus invertibility of the complete light zero-trace operator at the origin.",
+      "conclusion": "The complete light solution orbit has the same price differentiability in its time graph.",
+      "proof": "The stationary gamma projection and its centered complement commute with the physical shift. Precompose the two shifted form classes, transport the dual load, and apply the smooth class evolution orbit theorem.",
+      "limits": "The base inverse and regularity of the coefficient and forcing paths are supplied.",
+      "related": [
+        "dfm.finance.cir-full-light-price-path-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

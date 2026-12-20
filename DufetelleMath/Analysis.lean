@@ -71,6 +71,8 @@ import Foundations.Analysis.ClassEvolutionOrbitEquation
 import Foundations.Analysis.WeakFiniteJetGraph
 import Foundations.Analysis.WeakFiniteJetPackage
 import Foundations.Analysis.ObservedOrbitJetIntertwining
+import Foundations.Analysis.BochnerProjectedSpatialForm
+import Foundations.Analysis.UniformCompatibleSolve
 import Foundations.Analysis.ContractivePriceJetObservation
 import Foundations.Analysis.TwoWeightLeibnizBudget
 import Foundations.Analysis.EuclideanQuoteGridBudget
@@ -115,6 +117,7 @@ import Foundations.Analysis.RadialCapacityFromPriceRows
 import Foundations.Analysis.TriangularEvolutionIntertwining
 import Foundations.Analysis.ZeroTraceEvolutionIntertwining
 import Foundations.Analysis.WeightedScalarPriceForm
+import Foundations.Analysis.WeightedScalarPriceFormNorm
 import Foundations.Analysis.CollectedScalarPriceForm
 import Foundations.Analysis.BoundedScalarProductLimit
 import Foundations.Analysis.FiniteBochnerCoordinates

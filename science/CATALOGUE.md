@@ -5852,6 +5852,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPriceAdjointGraph`. [Lean sou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Price-orbit regularity of the complete light CIR evolution
+
+`dfm.finance.cir-full-light-price-orbit-regularity` · Level B · Certified
+
+**Hypotheses.** Finite differentiability of the five bounded coefficient price orbits and the normalized forcing, plus invertibility of the complete light zero-trace operator at the origin.
+
+**Conclusion.** The complete light solution orbit has the same price differentiability in its time graph.
+
+**Formal proof.** The stationary gamma projection and its centered complement commute with the physical shift. Precompose the two shifted form classes, transport the dual load, and apply the smooth class evolution orbit theorem.
+
+**Scope.** The base inverse and regularity of the coefficient and forcing paths are supplied.
+
+Lean declaration `DufetelleMath.MathematicalFinance.contDiff_cirFullLightPhysicalEvolutionOrbit`
+after `import DufetelleMath.MathematicalFinance.CIRFullLightOrbitRegularity`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFullLightOrbitRegularity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Principal CIR coercivity with the physical price test
 
 `dfm.finance.cir-principal-physical-test-garding-budget` · Level B · Certified
