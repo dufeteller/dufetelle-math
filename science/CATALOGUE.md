@@ -7110,6 +7110,23 @@ after `import DufetelleMath.MathematicalFinance.CIRTimePriceLocalization`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform time-price-factor localization from mixed Bochner norms
+
+`dfm.finance.cir-mixed-bochner-time-price-factor-localization` · Level B · Certified
+
+**Hypotheses.** A measurable physical field with a common square norm for its time, price, and factor Bochner sections on the unit price bands.
+
+**Conclusion.** The joint square norm at every smooth price center is bounded using one summable geometric coefficient.
+
+**Formal proof.** Fubini identifies the local Bochner square norm with the physical square integral. Geometric time-price localization controls all smooth price weights.
+
+**Scope.** The estimate starts with compatible local physical representatives and common local bounds.
+
+Lean declaration `DufetelleMath.MathematicalFinance.eLpNorm_cirTimePriceFactor_le_of_bochner_unit_bands`
+after `import DufetelleMath.MathematicalFinance.CIRTimePriceFactorLocalization`. [Lean source](../DufetelleMath/MathematicalFinance/CIRTimePriceFactorLocalization.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform two-weight order-zero inverse at the stationary initial-price reference
 
 `dfm.finance.cir-stationary-initial-price-uniform-paired-inverse` · Level B · Certified
