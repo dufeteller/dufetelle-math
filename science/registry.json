@@ -10534,6 +10534,27 @@
       "limits": "The energy path and its zero moving observation are inputs.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.heston-bidisk-moment-envelope",
+      "title": "Quantitative Heston bidisk envelope from stochastic moments",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.hestonAveragedBidiskPrice_analytic_and_bound",
+      "import_module": "DufetelleMath.MathematicalFinance.HestonAveragedBidiskEnvelope",
+      "keywords": [
+        "Heston",
+        "Gaussian mixture",
+        "complex prices",
+        "moment bounds"
+      ],
+      "status": "certified",
+      "hypotheses": "Two self-normalized score moments and the integrated variance exponential moment, with the published interpolation constants.",
+      "conclusion": "The averaged two-increment price is holomorphic in each parameter, and its modulus is strictly below sixteen for a Borel payoff bounded by 1.10.",
+      "proof": "Gaussian mixing, dyadic score tail bounds, three-factor Hölder and dominated holomorphic integration give the envelope.",
+      "limits": "The stochastic moment hypotheses are explicit inputs to the price theorem.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

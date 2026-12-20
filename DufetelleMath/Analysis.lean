@@ -205,6 +205,10 @@ import Foundations.Analysis.AnalyticTerminalPayoff
 import Foundations.Analysis.AnalyticMarkedPropagation
 import Foundations.Analysis.MarkedPropagationRemainder
 import Foundations.Analysis.ComplexPriceCauchy
+import Foundations.Analysis.DominatedHolomorphicIntegral
+import Foundations.Analysis.DominatedHolomorphicBidiskAverage
+import Foundations.Analysis.ProjectivePathNoPole
+import Foundations.Analysis.ProjectivePathOnCompact
 import Foundations.Analysis.NonlinearResidualPayoff
 import Foundations.Analysis.FourierMarkedPayoff
 import Foundations.Analysis.WeightedBorelMarks

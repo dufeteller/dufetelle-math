@@ -6192,6 +6192,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingTailInverse`. [Lean sou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Quantitative Heston bidisk envelope from stochastic moments
+
+`dfm.finance.heston-bidisk-moment-envelope` · Level B · Certified
+
+**Hypotheses.** Two self-normalized score moments and the integrated variance exponential moment, with the published interpolation constants.
+
+**Conclusion.** The averaged two-increment price is holomorphic in each parameter, and its modulus is strictly below sixteen for a Borel payoff bounded by 1.10.
+
+**Formal proof.** Gaussian mixing, dyadic score tail bounds, three-factor Hölder and dominated holomorphic integration give the envelope.
+
+**Scope.** The stochastic moment hypotheses are explicit inputs to the price theorem.
+
+Lean declaration `DufetelleMath.MathematicalFinance.hestonAveragedBidiskPrice_analytic_and_bound`
+after `import DufetelleMath.MathematicalFinance.HestonAveragedBidiskEnvelope`. [Lean source](../DufetelleMath/MathematicalFinance/HestonAveragedBidiskEnvelope.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Quantitative inverse of a compensated multi-strike put market
 
 `dfm.finance.point-start-put-ribbon-inverse` · Level B · Certified
