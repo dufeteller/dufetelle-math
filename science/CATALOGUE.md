@@ -5835,6 +5835,23 @@ after `import DufetelleMath.MathematicalFinance.CompactSmileQuoteGrid`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Interior current of the compensated Gaussian CIR product
+
+`dfm.finance.cir-compensated-gaussian-product-current` · Level B · Certified
+
+**Hypotheses.** Positive constant variance and time, tail parameter at least one, and an interior factor value of a gamma law with positive shape and rate.
+
+**Conclusion.** The Gaussian product reference satisfies the scalar time derivative equal to the sum of the horizontal and crossed flux derivatives.
+
+**Formal proof.** Gaussian integration by parts differentiates the average in its standard deviation. The price heat equation gives the constant-variance current, and differentiating the gamma primitive supplies the missing mixed term.
+
+**Scope.** The identity holds at positive time and at interior factor values.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussianProduct_fluxBalance`
+after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianProductCurrent`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianProductCurrent.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Local CIR Gårding bound under physical relative coefficient perturbations
 
 `dfm.finance.cir-frozen-relative-multiplier-garding` · Level B · Certified
