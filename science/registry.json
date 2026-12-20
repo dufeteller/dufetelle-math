@@ -9639,6 +9639,29 @@
         "dfm.finance.cir-local-weak-evolution-center-transport"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-marginal-projection-continuous-price-coefficients",
+      "title": "Scalar projection of the light CIR evolution for continuous price paths",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirFullLightEvolution_project_of_pricePaths",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRLightProjectionFromPricePaths",
+      "keywords": [
+        "CIR energy",
+        "scalar marginal",
+        "triangular inverse",
+        "Bochner coefficient class"
+      ],
+      "status": "certified",
+      "hypotheses": "The CIR shape is greater than one and the gamma rate is positive. The five bounded physical coefficients are lifted from continuous paths of price fields.",
+      "conclusion": "The marginal projection of the full light weak operator is exactly the scalar zero-trace evolution with the collected physical price coefficients.",
+      "proof": "The almost-everywhere physical representative of each lifted coefficient agrees with its scalar field. The collected scalar coefficient path therefore gives the form in the exact marginal projection identity.",
+      "limits": "The operator identity is for the stationary light weight.",
+      "related": [
+        "dfm.finance.cir-reinforced-two-weight-flux-space"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

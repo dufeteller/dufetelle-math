@@ -5869,6 +5869,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLightComplementaryGraphs`. [L
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Scalar projection of the light CIR evolution for continuous price paths
+
+`dfm.finance.cir-marginal-projection-continuous-price-coefficients` · Level B · Certified
+
+**Hypotheses.** The CIR shape is greater than one and the gamma rate is positive. The five bounded physical coefficients are lifted from continuous paths of price fields.
+
+**Conclusion.** The marginal projection of the full light weak operator is exactly the scalar zero-trace evolution with the collected physical price coefficients.
+
+**Formal proof.** The almost-everywhere physical representative of each lifted coefficient agrees with its scalar field. The collected scalar coefficient path therefore gives the form in the exact marginal projection identity.
+
+**Scope.** The operator identity is for the stationary light weight.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirFullLightEvolution_project_of_pricePaths`
+after `import DufetelleMath.MathematicalFinance.CIRLightProjectionFromPricePaths`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightProjectionFromPricePaths.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Smooth interior approximation in the CIR factor energy
 
 `dfm.finance.cir-factor-cutoff-energy` · Level B · Certified

@@ -105,8 +105,10 @@ import Foundations.Analysis.TimeGraphBoundedSection
 import Foundations.Analysis.TriangularEvolutionOfSplits
 import Foundations.Analysis.ComplementarySectionEquiv
 import Foundations.Analysis.ComplementaryTimeGraphEquiv
+import Foundations.Analysis.ComplementarySectionNorms
 import Foundations.Analysis.ComplementaryGraphPackage
 import Foundations.Analysis.TwoCoordinateEvolutionSolve
+import Foundations.Analysis.TriangularEvolutionUniformBudget
 import Foundations.Analysis.TriangularEvolutionIntertwining
 import Foundations.Analysis.ZeroTraceEvolutionIntertwining
 import Foundations.Analysis.WeightedScalarPriceForm
