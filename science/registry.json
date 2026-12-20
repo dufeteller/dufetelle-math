@@ -9527,6 +9527,28 @@
         "dfm.finance.cir-frozen-analytic-pivot-propagation"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.compact-smile-quoted-put-grid",
+      "title": "Individual quoted puts from a compact smile Jacobian",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_individualPuts_of_compactSmileJacobian",
+      "import_module": "DufetelleMath.MathematicalFinance.CompactSmileQuoteGrid",
+      "keywords": [
+        "put quotes",
+        "strike grid",
+        "smile Jacobian",
+        "score sensitivity",
+        "spectral perturbation"
+      ],
+      "status": "certified",
+      "hypotheses": "Compact twice differentiable spot payoffs with continuous second derivatives lie in prescribed strike zones. Their vector scores are integrable and their scored Jacobian is invertible. Each nonempty quoted grid covers its zone at the given mesh radius.",
+      "conclusion": "If the spectral mesh error times the norm of the inverse Jacobian is below one, one put per zone can be selected with a full-rank scored sensitivity matrix.",
+      "proof": "Replicate each payoff by its second-derivative put strip and interchange the score and strike integrals. Round inside each zone using measurable finite cells, apply the spectral perturbation bound, and extract an individual strike per row by determinant multilinearity.",
+      "limits": "The theorem is conditional on the specified scored compact-payoff Jacobian and a common score bound.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

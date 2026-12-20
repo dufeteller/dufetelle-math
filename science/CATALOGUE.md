@@ -5478,6 +5478,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLocalTranslatedEvolutionRegul
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Individual quoted puts from a compact smile Jacobian
+
+`dfm.finance.compact-smile-quoted-put-grid` · Level B · Certified
+
+**Hypotheses.** Compact twice differentiable spot payoffs with continuous second derivatives lie in prescribed strike zones. Their vector scores are integrable and their scored Jacobian is invertible. Each nonempty quoted grid covers its zone at the given mesh radius.
+
+**Conclusion.** If the spectral mesh error times the norm of the inverse Jacobian is below one, one put per zone can be selected with a full-rank scored sensitivity matrix.
+
+**Formal proof.** Replicate each payoff by its second-derivative put strip and interchange the score and strike integrals. Round inside each zone using measurable finite cells, apply the spectral perturbation bound, and extract an individual strike per row by determinant multilinearity.
+
+**Scope.** The theorem is conditional on the specified scored compact-payoff Jacobian and a common score bound.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_individualPuts_of_compactSmileJacobian`
+after `import DufetelleMath.MathematicalFinance.CompactSmileQuoteGrid`. [Lean source](../DufetelleMath/MathematicalFinance/CompactSmileQuoteGrid.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Local physical CIR price jets from the Gårding inverse
 
 `dfm.finance.cir-local-physical-price-jet` · Level B · Certified

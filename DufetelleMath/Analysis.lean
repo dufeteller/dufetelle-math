@@ -70,6 +70,7 @@ import Foundations.Analysis.ClassEvolutionOrbitEquation
 import Foundations.Analysis.WeakFiniteJetGraph
 import Foundations.Analysis.ContractivePriceJetObservation
 import Foundations.Analysis.TwoWeightLeibnizBudget
+import Foundations.Analysis.EuclideanQuoteGridBudget
 import Foundations.Analysis.LocalQuadraticDifference
 import Foundations.Analysis.CausalEvolutionPriceJet
 import Foundations.Analysis.TriangularEvolutionInverse
