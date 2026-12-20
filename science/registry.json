@@ -10334,6 +10334,30 @@
         "dfm.finance.cir-matched-stationary-two-weight-price-path"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-physical-inverse-center-and-time-restrictions",
+      "title": "Compatibility of the physical CIR solves across price centers and initial horizons",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirFullLightPhysicalSolve_changeCenter",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRLightPhysicalSolveCenter",
+      "keywords": [
+        "CIR",
+        "localization",
+        "causal inverse",
+        "rank-one load",
+        "Bochner evolution"
+      ],
+      "status": "certified",
+      "hypotheses": "Matching physical flux and coefficient representatives with the corrected price localization score. The complete or local spatial evolution is injective at the target center.",
+      "conclusion": "The complete light solve and the heavy local solve with the corresponding light-state rank source agree across centers. The local inverse and both physical loads are compatible with restriction to an initial interval.",
+      "proof": "Transport the equations via the exact weighted test identities and apply uniqueness. On an initial interval the time restriction of the form and source is the corresponding local representative.",
+      "limits": "The causal inverse statement concerns the local form. The change-of-center statements take matching representatives as hypotheses.",
+      "related": [
+        "dfm.finance.cir-matched-stationary-two-weight-price-path"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

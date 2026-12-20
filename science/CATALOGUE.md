@@ -5274,6 +5274,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCenteredEnergyGraph`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Compatibility of the physical CIR solves across price centers and initial horizons
+
+`dfm.finance.cir-physical-inverse-center-and-time-restrictions` · Level B · Certified
+
+**Hypotheses.** Matching physical flux and coefficient representatives with the corrected price localization score. The complete or local spatial evolution is injective at the target center.
+
+**Conclusion.** The complete light solve and the heavy local solve with the corresponding light-state rank source agree across centers. The local inverse and both physical loads are compatible with restriction to an initial interval.
+
+**Formal proof.** Transport the equations via the exact weighted test identities and apply uniqueness. On an initial interval the time restriction of the form and source is the corresponding local representative.
+
+**Scope.** The causal inverse statement concerns the local form. The change-of-center statements take matching representatives as hypotheses.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirFullLightPhysicalSolve_changeCenter`
+after `import DufetelleMath.MathematicalFinance.CIRLightPhysicalSolveCenter`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightPhysicalSolveCenter.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Compatible light and heavy CIR evolutions along one physical price path
 
 `dfm.finance.cir-matched-stationary-two-weight-price-path` · Level B · Certified
