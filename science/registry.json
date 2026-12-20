@@ -11398,6 +11398,26 @@
         "dfm.lsv.threshold-reset-put-mark-prices"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.lsv.uniform-relative-denominator-margin",
+      "title": "Uniform positive margin of the relative calibration denominator",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.scalarPriceRepresentative_add_one_bounds",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRUniformScalarRepresentativeDenominatorBounds",
+      "keywords": [
+        "relative calibration",
+        "positive denominator",
+        "scalar price jet"
+      ],
+      "status": "certified",
+      "hypotheses": "A scalar price jet of order at least two with uniform norm times the evaluation constant at most one half.",
+      "conclusion": "The representative added to one lies between one half and three halves at every date and log-price.",
+      "proof": "Apply the uniform linear evaluation bound to the zeroth jet component and use the pointwise absolute-value bound.",
+      "limits": "The jet norm is supplied as a hypothesis.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

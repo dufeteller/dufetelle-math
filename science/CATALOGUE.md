@@ -7110,6 +7110,23 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryInitialPriceOrbitEn
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform positive margin of the relative calibration denominator
+
+`dfm.lsv.uniform-relative-denominator-margin` · Level B · Certified
+
+**Hypotheses.** A scalar price jet of order at least two with uniform norm times the evaluation constant at most one half.
+
+**Conclusion.** The representative added to one lies between one half and three halves at every date and log-price.
+
+**Formal proof.** Apply the uniform linear evaluation bound to the zeroth jet component and use the pointwise absolute-value bound.
+
+**Scope.** The jet norm is supplied as a hypothesis.
+
+Lean declaration `DufetelleMath.MathematicalFinance.scalarPriceRepresentative_add_one_bounds`
+after `import DufetelleMath.MathematicalFinance.CIRUniformScalarRepresentativeDenominatorBounds`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformScalarRepresentativeDenominatorBounds.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform price derivatives of the complete light CIR solution
 
 `dfm.finance.cir-full-light-price-jet-uniform-bound` · Level B · Certified
