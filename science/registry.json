@@ -10029,6 +10029,28 @@
       "limits": "The statement concerns scalar absolutely continuous functions on a price band.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-light-physical-price-envelope-jets",
+      "title": "Uniform light CIR solution jets from physical price and source envelopes",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_uniform_cirFullLightRawPriceJet_bounds",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRUniformFullLightRawPriceJet",
+      "keywords": [
+        "CIR",
+        "light energy",
+        "zero trace",
+        "price derivative",
+        "flux envelope"
+      ],
+      "status": "certified",
+      "hypotheses": "Fixed stationary gamma parameters and common derivative envelopes for the physical price coefficients, the localization score, the normalized flux and the light inverse at zero shift.",
+      "conclusion": "All prescribed finite price derivatives of the complete light solution have a common bound in the normalized source norm.",
+      "proof": "Estimate the local and centered form derivatives separately. Combine them using the original gamma projection budget, and transfer the flux derivative through the time dual form. Apply the full light derivative estimate to the resulting budgets.",
+      "limits": "The estimate applies at the finite derivative order in the statement on the stationary light pivot.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

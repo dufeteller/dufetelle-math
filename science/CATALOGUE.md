@@ -6260,6 +6260,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPriceShiftMoments`. [Lean sou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform light CIR solution jets from physical price and source envelopes
+
+`dfm.finance.cir-light-physical-price-envelope-jets` · Level B · Certified
+
+**Hypotheses.** Fixed stationary gamma parameters and common derivative envelopes for the physical price coefficients, the localization score, the normalized flux and the light inverse at zero shift.
+
+**Conclusion.** All prescribed finite price derivatives of the complete light solution have a common bound in the normalized source norm.
+
+**Formal proof.** Estimate the local and centered form derivatives separately. Combine them using the original gamma projection budget, and transfer the flux derivative through the time dual form. Apply the full light derivative estimate to the resulting budgets.
+
+**Scope.** The estimate applies at the finite derivative order in the statement on the stationary light pivot.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_uniform_cirFullLightRawPriceJet_bounds`
+after `import DufetelleMath.MathematicalFinance.CIRUniformFullLightRawPriceJet`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformFullLightRawPriceJet.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform price derivatives of the complete light CIR solution
 
 `dfm.finance.cir-full-light-price-jet-uniform-bound` · Level B · Certified
