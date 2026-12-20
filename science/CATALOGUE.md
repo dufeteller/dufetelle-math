@@ -5342,6 +5342,40 @@ after `import DufetelleMath.MathematicalFinance.ThresholdResetPutMarks`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Causal two-weight physical inverse at a compensated Gaussian reference
+
+`dfm.finance.cir-compensated-higher-physical-inverse` · Level B · Certified
+
+**Hypotheses.** Positive variance below the compensated cutoff, initial price exponent b > 1, shape ν > 1, positive rate and volatility parameter ξ. The finite horizon and derivative order n are arbitrary.
+
+**Conclusion.** On each initial interval the compatible flux space maps continuously and linearly to zero-trace states of light order n+1 and heavy order n. The operator norm bound is common to the intervals. Equal past fluxes give equal past states, including all traces.
+
+**Formal proof.** Solve the light equation, insert its projected rank-one load in the heavy equation, and identify the states by uniqueness. Assemble the bounded translated derivatives using the separating weak jet coordinates. Restriction of the graph equations gives causality.
+
+**Scope.** This is the linear inverse at the fixed reference. Existence of the nonlinear calibrated branch requires separate estimates.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_higherPhysicalInverse`
+after `import DufetelleMath.MathematicalFinance.CIRHigherPhysicalInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRHigherPhysicalInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Causal two-weight physical inverse at the stationary initial profile
+
+`dfm.finance.cir-stationary-initial-higher-physical-inverse` · Level B · Certified
+
+**Hypotheses.** Initial exponent b > 1, shape ν > 1, positive rate and ξ. The correlation path is continuous in the supremum norm on bounded continuous price profiles, bounded in modulus by r < 1 and has bounded price derivatives through s+3, with s ≥ 4. The variance is positive below the first-derivative cutoff.
+
+**Conclusion.** At light order s and heavy order s−1 the physical flux-to-state map is continuous, linear and causal. One norm bound works for every initial interval. The positive cutoff is independent of s and of any higher derivative budget.
+
+**Formal proof.** The correlation and its first price derivative determine the cutoff for the two graph inverses. Higher derivatives control the translated equations. Center and weight compatibility give a single bounded operator, whose restriction is fixed by uniqueness.
+
+**Scope.** Time continuity is in the uniform topology. The theorem does not deduce that property from pointwise time continuity or assert the nonlinear calibrated branch.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirStationaryInitial_higherPhysicalInverse`
+after `import DufetelleMath.MathematicalFinance.CIRHigherPhysicalInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRHigherPhysicalInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Center transport of the stationary physical CIR solves
 
 `dfm.finance.cir-stationary-physical-solve-center-transport` · Level B · Certified
@@ -5662,6 +5696,23 @@ after `import DufetelleMath.MathematicalFinance.BasketFluxPicard`. [Lean source]
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirUniformFluxDataFamily_initialIntervalExtensionMap_apply`
 after `import DufetelleMath.MathematicalFinance.CIRUniformFluxInitialIntervalExtension`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformFluxInitialIntervalExtension.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Contractive time extension of physical weak flux price jets
+
+`dfm.lsv.uniform-flux-price-jet-extension` · Level B · Certified
+
+**Hypotheses.** A finite weak normalized flux price jet at a stationary factor weight and an extension to a longer initial horizon.
+
+**Conclusion.** The extended jet has a nonincreasing norm and each of its coordinates is the Bochner zero extension at that order and center.
+
+**Formal proof.** The extension of the uniformly local family commutes with the bounded value and weak derivative tests, so it induces the coefficientwise map of weak finite jets.
+
+**Scope.** The bound holds at either stationary factor weight.
+
+Lean declaration `DufetelleMath.MathematicalFinance.norm_cirUniformFluxPriceSpace_initialIntervalExtensionMap_apply_le`
+after `import DufetelleMath.MathematicalFinance.CIRUniformFluxPriceInitialIntervalMap`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformFluxPriceInitialIntervalMap.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
@@ -6342,6 +6393,23 @@ after `import DufetelleMath.MathematicalFinance.CIRSpatialFormContinuity`. [Lean
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirBochnerFluxLoad_weight_agreement`
 after `import DufetelleMath.MathematicalFinance.CIRBochnerLoadWeightAgreement`. [Lean source](../DufetelleMath/MathematicalFinance/CIRBochnerLoadWeightAgreement.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Physical CIR inverse for pointwise time-continuous correlations
+
+`dfm.finance.cir-pointwise-stationary-higher-physical-inverse` · Level B · Certified
+
+**Hypotheses.** Initial exponent b > 1, shape ν > 1, positive rate and ξ. At each price the correlation is time-continuous, uniformly bounded in modulus by r < 1 and has bounded price derivatives through s+3, where s ≥ 4. The variance lies strictly between zero and the first-order cutoff.
+
+**Conclusion.** The physical flux-to-state map at zero initial trace is linear, continuous and causal with a common bound for all initial intervals. It controls the light order s and heavy order s−1. The positive cutoff does not depend on s.
+
+**Formal proof.** Convex temporal approximations preserve the first-order and higher budgets. The multiplier acts by the given correlation almost everywhere. Strong convergence on the space and dual preserves invertibility by separation of the closed range. Weak compactness of the time graph passes every derivative estimate to the limit.
+
+**Scope.** The result concerns the physical linearized equation. The nonlinear calibrated branch and the probabilistic representation of its prices are separate assertions.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_higherPhysicalInverse`
+after `import DufetelleMath.MathematicalFinance.CIRPointwisePhysicalInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPointwisePhysicalInverse.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
@@ -7090,6 +7158,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLightEvolutionPricePathBudget
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirCenteredPhysicalClassInverse_uniform_bound`
 after `import DufetelleMath.MathematicalFinance.CIRUniformPhysicalClassInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformPhysicalClassInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Uniform higher price derivatives of the two physical CIR solutions
+
+`dfm.finance.cir-physical-paired-price-jets` · Level B · Certified
+
+**Hypotheses.** Compensated Gaussian coefficients, compatible orders of source regularity, the light and ranked heavy equations, invertible diagonals with common graph estimates.
+
+**Conclusion.** One bound controls the strong translated state derivatives up to n+1 at the light weight and n at the heavy weight uniformly over all indexed sources, centers and durations.
+
+**Formal proof.** The light coefficient envelope transfers the full diagonal estimate to all translated derivatives. The projected light load then controls the heavy derivatives. The maximum of the two bounds suffices.
+
+**Scope.** This estimate for solutions of the two equations precedes assembly in the weak physical jet spaces.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCompensatedGaussianPairedPriceJets`
+after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPairedPriceJets`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianPairedPriceJets.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

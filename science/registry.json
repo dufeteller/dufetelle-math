@@ -11529,6 +11529,129 @@
         "dfm.finance.cir-compensated-physical-coefficient-orbit-envelope"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.lsv.uniform-flux-price-jet-extension",
+      "title": "Contractive time extension of physical weak flux price jets",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.norm_cirUniformFluxPriceSpace_initialIntervalExtensionMap_apply_le",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRUniformFluxPriceInitialIntervalMap",
+      "keywords": [
+        "CIR flux",
+        "weak derivatives",
+        "initial interval",
+        "extension by zero"
+      ],
+      "status": "certified",
+      "hypotheses": "A finite weak normalized flux price jet at a stationary factor weight and an extension to a longer initial horizon.",
+      "conclusion": "The extended jet has a nonincreasing norm and each of its coordinates is the Bochner zero extension at that order and center.",
+      "proof": "The extension of the uniformly local family commutes with the bounded value and weak derivative tests, so it induces the coefficientwise map of weak finite jets.",
+      "limits": "The bound holds at either stationary factor weight.",
+      "related": [
+        "dfm.analysis.weak-finite-jet-transport",
+        "dfm.lsv.uniform-flux-family-extension-map"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-physical-paired-price-jets",
+      "title": "Uniform higher price derivatives of the two physical CIR solutions",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirCompensatedGaussianPairedPriceJets",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPairedPriceJets",
+      "keywords": [
+        "CIR",
+        "price derivatives",
+        "rank-one load",
+        "two weights"
+      ],
+      "status": "certified",
+      "hypotheses": "Compensated Gaussian coefficients, compatible orders of source regularity, the light and ranked heavy equations, invertible diagonals with common graph estimates.",
+      "conclusion": "One bound controls the strong translated state derivatives up to n+1 at the light weight and n at the heavy weight uniformly over all indexed sources, centers and durations.",
+      "proof": "The light coefficient envelope transfers the full diagonal estimate to all translated derivatives. The projected light load then controls the heavy derivatives. The maximum of the two bounds suffices.",
+      "limits": "This estimate for solutions of the two equations precedes assembly in the weak physical jet spaces.",
+      "related": [
+        "dfm.finance.cir-compensated-order-zero-compatible-solutions",
+        "dfm.finance.cir-compensated-physical-coefficient-orbit-envelope"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-compensated-higher-physical-inverse",
+      "title": "Causal two-weight physical inverse at a compensated Gaussian reference",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirCompensatedGaussian_higherPhysicalInverse",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRHigherPhysicalInverse",
+      "keywords": [
+        "CIR",
+        "two weights",
+        "causality",
+        "price derivatives",
+        "linear inverse"
+      ],
+      "status": "certified",
+      "hypotheses": "Positive variance below the compensated cutoff, initial price exponent b > 1, shape ν > 1, positive rate and volatility parameter ξ. The finite horizon and derivative order n are arbitrary.",
+      "conclusion": "On each initial interval the compatible flux space maps continuously and linearly to zero-trace states of light order n+1 and heavy order n. The operator norm bound is common to the intervals. Equal past fluxes give equal past states, including all traces.",
+      "proof": "Solve the light equation, insert its projected rank-one load in the heavy equation, and identify the states by uniqueness. Assemble the bounded translated derivatives using the separating weak jet coordinates. Restriction of the graph equations gives causality.",
+      "limits": "This is the linear inverse at the fixed reference. Existence of the nonlinear calibrated branch requires separate estimates.",
+      "related": [
+        "dfm.finance.cir-physical-paired-price-jets",
+        "dfm.finance.cir-compensated-order-zero-compatible-solutions"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-stationary-initial-higher-physical-inverse",
+      "title": "Causal two-weight physical inverse at the stationary initial profile",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirStationaryInitial_higherPhysicalInverse",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRHigherPhysicalInverse",
+      "keywords": [
+        "CIR",
+        "two weights",
+        "causality",
+        "price derivatives",
+        "linear inverse"
+      ],
+      "status": "certified",
+      "hypotheses": "Initial exponent b > 1, shape ν > 1, positive rate and ξ. The correlation path is continuous in the supremum norm on bounded continuous price profiles, bounded in modulus by r < 1 and has bounded price derivatives through s+3, with s ≥ 4. The variance is positive below the first-derivative cutoff.",
+      "conclusion": "At light order s and heavy order s−1 the physical flux-to-state map is continuous, linear and causal. One norm bound works for every initial interval. The positive cutoff is independent of s and of any higher derivative budget.",
+      "proof": "The correlation and its first price derivative determine the cutoff for the two graph inverses. Higher derivatives control the translated equations. Center and weight compatibility give a single bounded operator, whose restriction is fixed by uniqueness.",
+      "limits": "Time continuity is in the uniform topology. The theorem does not deduce that property from pointwise time continuity or assert the nonlinear calibrated branch.",
+      "related": [
+        "dfm.finance.cir-physical-paired-price-jets",
+        "dfm.finance.cir-compensated-higher-physical-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-pointwise-stationary-higher-physical-inverse",
+      "title": "Physical CIR inverse for pointwise time-continuous correlations",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirPointwiseStationary_higherPhysicalInverse",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPointwisePhysicalInverse",
+      "keywords": [
+        "CIR",
+        "two weights",
+        "pointwise time continuity",
+        "causality",
+        "price derivatives"
+      ],
+      "status": "certified",
+      "hypotheses": "Initial exponent b > 1, shape ν > 1, positive rate and ξ. At each price the correlation is time-continuous, uniformly bounded in modulus by r < 1 and has bounded price derivatives through s+3, where s ≥ 4. The variance lies strictly between zero and the first-order cutoff.",
+      "conclusion": "The physical flux-to-state map at zero initial trace is linear, continuous and causal with a common bound for all initial intervals. It controls the light order s and heavy order s−1. The positive cutoff does not depend on s.",
+      "proof": "Convex temporal approximations preserve the first-order and higher budgets. The multiplier acts by the given correlation almost everywhere. Strong convergence on the space and dual preserves invertibility by separation of the closed range. Weak compactness of the time graph passes every derivative estimate to the limit.",
+      "limits": "The result concerns the physical linearized equation. The nonlinear calibrated branch and the probabilistic representation of its prices are separate assertions.",
+      "related": [
+        "dfm.finance.cir-stationary-initial-higher-physical-inverse",
+        "dfm.finance.cir-physical-paired-price-jets"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

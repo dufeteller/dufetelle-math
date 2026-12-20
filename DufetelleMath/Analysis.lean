@@ -113,6 +113,12 @@ import Foundations.Analysis.PointwiseBanachAlgebra
 import Foundations.Analysis.WeightedScalarPriceTimeCoordinates
 import Foundations.Analysis.ObservedOrbitJetIntertwining
 import Foundations.Analysis.ObservedOrbitJetLinearity
+import Foundations.Analysis.PairedJetLinearity
+import Foundations.Analysis.StrongLimitInverses
+import Foundations.Analysis.StrongTransposeLimit
+import Foundations.Analysis.ZeroTraceStrongMultiplierLimit
+import Foundations.Analysis.PointwisePriceProfileApproximation
+import Foundations.Analysis.TranslationOrbitWeakLimit
 import Foundations.Analysis.BochnerProjectedSpatialForm
 import Foundations.Analysis.BochnerProjectedSpatialFormNorm
 import Foundations.Analysis.UniformCompatibleSolve
