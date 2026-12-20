@@ -10640,6 +10640,27 @@
       "limits": "The certificate concerns the scalar variance marginal and the published entrance.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-uniform-scalar-price-time-representatives",
+      "title": "Uniform scalar price time jets and common bounded representatives",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirUniformScalarPriceTimeSpace_multiplier",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRUniformScalarPriceTimeRepresentatives",
+      "keywords": [
+        "CIR",
+        "weighted Sobolev jets",
+        "price localization",
+        "uniform scalar space"
+      ],
+      "status": "certified",
+      "hypotheses": "A compatible uniformly bounded family of weighted scalar price time jets.",
+      "conclusion": "Every lower spatial derivative has a bounded continuous price representative, continuous in time at every price.",
+      "proof": "The common observation closes the family in the uniform norm. Weak derivatives preserve compatibility. Local Sobolev bounds on the unit price bands yield the common supremum budget.",
+      "limits": "The representative estimate applies below the last strongly continuous spatial derivative.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

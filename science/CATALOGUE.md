@@ -6753,6 +6753,23 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformCenteredPhysicalPriceJ
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform scalar price time jets and common bounded representatives
+
+`dfm.finance.cir-uniform-scalar-price-time-representatives` · Level B · Certified
+
+**Hypotheses.** A compatible uniformly bounded family of weighted scalar price time jets.
+
+**Conclusion.** Every lower spatial derivative has a bounded continuous price representative, continuous in time at every price.
+
+**Formal proof.** The common observation closes the family in the uniform norm. Weak derivatives preserve compatibility. Local Sobolev bounds on the unit price bands yield the common supremum budget.
+
+**Scope.** The representative estimate applies below the last strongly continuous spatial derivative.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirUniformScalarPriceTimeSpace_multiplier`
+after `import DufetelleMath.MathematicalFinance.CIRUniformScalarPriceTimeRepresentatives`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformScalarPriceTimeRepresentatives.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform stationary local CIR inverse on the physical price path
 
 `dfm.finance.cir-stationary-local-price-path-inverse-budget` · Level B · Certified
