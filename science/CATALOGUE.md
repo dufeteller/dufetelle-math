@@ -1229,6 +1229,23 @@ after `import Foundations.Analysis.WeakScalarPriceJetLeibniz`. [Lean source](../
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Weak Leibniz tests for a scalar-vector price jet
+
+`dfm.analysis.weak-vector-price-jet-product` · Level B · Certified
+
+**Hypotheses.** Locally integrable finite scalar and observed vector jets satisfying consecutive weak derivative identities.
+
+**Conclusion.** Every continuous linear observation of the vector Leibniz expressions satisfies the corresponding weak derivative identities.
+
+**Formal proof.** Apply the observation to the finite binomial sum and use the scalar weak Leibniz theorem for both observed jets.
+
+**Scope.** The weak derivative statement is expressed through the given continuous linear observation.
+
+Lean declaration `DufetelleMath.Analysis.vectorPriceJetProduct_weakTest`
+after `import Foundations.Analysis.WeakVectorPriceJetProductTests`. [Lean source](../Foundations/Analysis/WeakVectorPriceJetProductTests.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Weak parabolic evolution from arbitrary initial pivot data
 
 `dfm.analysis.dense-pivot-weak-evolution` · Level B · Certified

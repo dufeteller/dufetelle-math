@@ -82,6 +82,7 @@ import Foundations.Analysis.UniformZeroTraceEvolutionDerivative
 import Foundations.Analysis.ContinuousBandMixedProducts
 import Foundations.Analysis.ContinuousBandMixedProductRepresentatives
 import Foundations.Analysis.BochnerSquareSectionNorm
+import Foundations.Analysis.WeakVectorPriceJetProductTests
 import Foundations.Analysis.BinomialPriceProductBudget
 import Foundations.Analysis.ContinuousTimeBandProducts
 import Foundations.Analysis.ContinuousScalarPriceJetProduct

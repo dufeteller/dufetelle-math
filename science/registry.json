@@ -11168,6 +11168,27 @@
       "limits": "Uniqueness is stated for the two order-zero equations and their given diagonal inverses.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.weak-vector-price-jet-product",
+      "title": "Weak Leibniz tests for a scalar-vector price jet",
+      "domain": "analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.vectorPriceJetProduct_weakTest",
+      "import_module": "Foundations.Analysis.WeakVectorPriceJetProductTests",
+      "keywords": [
+        "weak derivatives",
+        "Leibniz rule",
+        "price jets",
+        "vector observations"
+      ],
+      "status": "certified",
+      "hypotheses": "Locally integrable finite scalar and observed vector jets satisfying consecutive weak derivative identities.",
+      "conclusion": "Every continuous linear observation of the vector Leibniz expressions satisfies the corresponding weak derivative identities.",
+      "proof": "Apply the observation to the finite binomial sum and use the scalar weak Leibniz theorem for both observed jets.",
+      "limits": "The weak derivative statement is expressed through the given continuous linear observation.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
