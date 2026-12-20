@@ -1,5 +1,28 @@
 # Changelog
 
+## 2.3.0 — 2026-12-20
+
+- Add a [second proof of calibrated weak existence](docs/PREUVE_DIRECTE.md)
+  on an open factor interval. It evolves the moment equations from time
+  zero and uses compactly supported tests on the plane. Both proofs have
+  the same Lean statement and remain available.
+- Prove local Sobolev regularity of the logarithm of the conditional
+  moment on compact price intervals away from time zero, under the weak
+  existence assumptions.
+- Give a [strong realization of the selected law](docs/EXISTENCE_FORTE.md)
+  when the factor drift, diffusion and correlation depend only on time
+  and factor, and the factor equation has pathwise uniqueness for the two
+  prescribed Brownian drivers. This preserves the exact conditional moment,
+  all price marginals, true martingality and both density estimates.
+  The comparison is restricted to the selected law.
+- Treat the [positive multiplicative factor](LSV/Autonomous/Application.lean)
+  with volatility $\sigma y$. Initial moments of orders $m$ and $-m$ for
+  $m>2$ give the Sobolev range $1<r<2m/(m+2)$. The weak result allows
+  price-dependent correlation. Time-only correlation gives a strong
+  realization under the same moment conditions.
+- Add [direct proof](verification/DirectAxioms.lean) and
+  [strong realization](verification/AutonomousAxioms.lean) audits.
+
 ## 2.2.0
 
 - Derive [three calibrated weak-existence corollaries](docs/INTERVAL_COROLLARIES.md)

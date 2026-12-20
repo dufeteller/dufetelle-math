@@ -5,21 +5,32 @@ type: software
 authors:
   - family-names: Dufetelle
     given-names: Romain
-version: 2.2.0
+version: "2.3.0"
+date-released: "2026-12-20"
 license: CC-BY-4.0
 url: https://github.com/dufeteller/dufetelle-math
 repository-code: https://github.com/dufeteller/dufetelle-math
 abstract: >-
-  Lean 4 library for analysis, measure theory, probability, stochastic
-  calculus, differential equations and numerical approximation. Applications
-  include calibrated weak existence and strong realization, fixed-moment
-  uniqueness and nonlinear uniqueness in specified periodic classes.
-  Original material is CC BY 4.0, with separate licences for identified
-  third-party components.
+  DufetelleMath is a Lean 4 library for analysis, measure theory, probability,
+  stochastic calculus, differential equations and numerical approximation.
+  Version 2.3.0 adds a second proof of weak existence and exact calibration
+  for local stochastic volatility models on an open factor interval. It
+  proves local Sobolev regularity at positive times for the logarithm of
+  the conditional mean of variance given the current log price.
+  When the factor drift, diffusion and
+  correlation are independent of price and the factor equation has pathwise
+  uniqueness for the two prescribed Brownian drivers, the selected law
+  admits a strong realization. The variance may still depend on price.
+  Uniqueness of the nonlinear law remains open in this generality.
+  Original material is licensed under CC BY 4.0. Identified third-party
+  components retain their own licences.
 keywords:
   - Lean 4
   - formal verification
   - local stochastic volatility
+  - exact calibration
+  - weak and strong existence
+  - Sobolev regularity
   - stochastic analysis
   - Fokker-Planck equations
   - mathematical finance
