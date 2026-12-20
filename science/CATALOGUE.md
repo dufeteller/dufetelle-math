@@ -5308,6 +5308,23 @@ after `import DufetelleMath.MathematicalFinance.CIRContinuousCoefficientEvolutio
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Capped reset put as an integral of double-mark prices
+
+`dfm.lsv.threshold-reset-put-mark-prices` · Level B · Certified
+
+**Hypotheses.** Any finite joint measure of reset and terminal log-prices and a fixed reset threshold.
+
+**Conclusion.** The capped reset put price is the integral of the prices of products of a reset mark and a terminal digital mark.
+
+**Formal proof.** Integrate the exponential on the interval between the terminal and reset log-prices. The resulting payoff lies between zero and one and bounds the integral of the absolute marks, yielding product integrability and Fubini.
+
+**Scope.** The statement takes the joint law as input.
+
+Lean declaration `DufetelleMath.MathematicalFinance.integral_thresholdResetPut_eq_integral_markPrices`
+after `import DufetelleMath.MathematicalFinance.ThresholdResetPutMarks`. [Lean source](../DufetelleMath/MathematicalFinance/ThresholdResetPutMarks.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Center transport of the stationary physical CIR solves
 
 `dfm.finance.cir-stationary-physical-solve-center-transport` · Level B · Certified

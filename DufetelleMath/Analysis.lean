@@ -52,6 +52,7 @@ import Foundations.Analysis.ContinuousClosedSubmoduleTimeLift
 import Foundations.Analysis.ClosedSubmoduleBochnerLift
 import Foundations.Analysis.TimeContinuousImageGraphUniqueness
 import Foundations.Analysis.ZeroTraceTimeEnergyEmbedding
+import Foundations.Analysis.TimeContinuousImageGraphInitialInterval
 import Foundations.Analysis.EvolutionCommutingGraphMap
 import Foundations.Analysis.EvolutionGraphCommutator
 import Foundations.Analysis.EvolutionSpatialDifferenceBound
