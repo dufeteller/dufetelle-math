@@ -10725,6 +10725,28 @@
       "limits": "The identity holds at positive time and at interior factor values.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-compensated-gaussian-garding",
+      "title": "CIR Gårding estimates at the compensated Gaussian reference",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirCompensatedGaussianGarding",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRCompensatedGaussianGarding",
+      "keywords": [
+        "CIR",
+        "Gaussian convolution",
+        "compensated reference",
+        "Gårding",
+        "two weights"
+      ],
+      "status": "certified",
+      "hypotheses": "Positive CIR rate and volatility parameter, gamma shape above one, tail parameter at least one, and strictly positive constant variance below a common cap.",
+      "conclusion": "The compensated physical coefficient paths satisfy the centered light and both local Gårding estimates for all centers and horizons.",
+      "proof": "The quotient rule and the Gaussian heat identity bound the relative jets through the trace. Their exact physical profiles meet the common hypotheses of the centered and local Gårding estimates.",
+      "limits": "The estimates concern the order-zero forms along the compensated Gaussian reference.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

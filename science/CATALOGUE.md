@@ -5240,6 +5240,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalBochnerFluxIncrement`
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### CIR Gårding estimates at the compensated Gaussian reference
+
+`dfm.finance.cir-compensated-gaussian-garding` · Level B · Certified
+
+**Hypotheses.** Positive CIR rate and volatility parameter, gamma shape above one, tail parameter at least one, and strictly positive constant variance below a common cap.
+
+**Conclusion.** The compensated physical coefficient paths satisfy the centered light and both local Gårding estimates for all centers and horizons.
+
+**Formal proof.** The quotient rule and the Gaussian heat identity bound the relative jets through the trace. Their exact physical profiles meet the common hypotheses of the centered and local Gårding estimates.
+
+**Scope.** The estimates concern the order-zero forms along the compensated Gaussian reference.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCompensatedGaussianGarding`
+after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianGarding`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianGarding.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### CIR evolution inverse for continuous physical coefficient families
 
 `dfm.finance.cir-continuous-coefficient-evolution-inverse` · Level B · Certified
