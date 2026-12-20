@@ -10492,6 +10492,27 @@
       "limits": "Existence of the local Brownian factor is an input.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-variable-gamma-scalar-moment-jet",
+      "title": "Scalar price jets of CIR moments with variable gamma profiles",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirVariableGammaScalarMomentJet",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRVariableGammaScalarMomentJet",
+      "keywords": [
+        "CIR",
+        "gamma moments",
+        "weak derivatives",
+        "Sobolev"
+      ],
+      "status": "certified",
+      "hypotheses": "Compatible local physical price jet, a time-continuous square-integrable gamma profile with bounded time class, and a matched horizontal profile.",
+      "conclusion": "The projected moment is a mixed scalar price jet with continuous lower traces and a bounded highest square-time price derivative.",
+      "proof": "Joint weak tests pass to the varying profile on a common full-measure set in time. The matched horizontal coordinate supplies the last weak derivative.",
+      "limits": "The physical jet and profile identities are inputs.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

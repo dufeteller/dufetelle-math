@@ -6345,6 +6345,23 @@ after `import DufetelleMath.MathematicalFinance.CIRTimeEnergyScalarMomentJet`. [
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Scalar price jets of CIR moments with variable gamma profiles
+
+`dfm.finance.cir-variable-gamma-scalar-moment-jet` · Level B · Certified
+
+**Hypotheses.** Compatible local physical price jet, a time-continuous square-integrable gamma profile with bounded time class, and a matched horizontal profile.
+
+**Conclusion.** The projected moment is a mixed scalar price jet with continuous lower traces and a bounded highest square-time price derivative.
+
+**Formal proof.** Joint weak tests pass to the varying profile on a common full-measure set in time. The matched horizontal coordinate supplies the last weak derivative.
+
+**Scope.** The physical jet and profile identities are inputs.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirVariableGammaScalarMomentJet`
+after `import DufetelleMath.MathematicalFinance.CIRVariableGammaScalarMomentJet`. [Lean source](../DufetelleMath/MathematicalFinance/CIRVariableGammaScalarMomentJet.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Scalar projection of the light CIR evolution for continuous price paths
 
 `dfm.finance.cir-marginal-projection-continuous-price-coefficients` · Level B · Certified

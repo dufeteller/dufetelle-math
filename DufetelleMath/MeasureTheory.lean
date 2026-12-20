@@ -11,6 +11,7 @@ import Foundations.MeasureTheory.MomentErrorBounds
 import Foundations.MeasureTheory.CenteredDensityEnergy
 import Foundations.MeasureTheory.LpTopMultiplierContinuity
 import Foundations.MeasureTheory.ProductL2TensorAdjoint
+import Foundations.MeasureTheory.ProductL2FactorPairingBilinear
 import Foundations.MeasureTheory.FactorPairingProfileIncrement
 
 /-! Integrals, densities, conditional means and convergence of measures. -/
