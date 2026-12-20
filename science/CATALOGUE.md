@@ -976,6 +976,23 @@ after `import Foundations.Analysis.SmoothLinearEvolutionDerivativeBound`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Homogeneous state and trace from dense Hilbert pivot initial data
+
+`dfm.analysis.dense-initial-pivot-evolution-state` · Level B · Certified
+
+**Hypotheses.** The spatial energy space maps densely into the Hilbert pivot. A homogeneous zero-trace evolution inverse and a Gårding estimate are available.
+
+**Conclusion.** The homogeneous solution state extends boundedly from spatial initial conditions to all pivot initial conditions. Its Bochner state realizes the extended continuous trace.
+
+**Formal proof.** The affine energy estimate depends only on the initial pivot norm. Extend the linear state and trace maps from the dense image, then use closedness of their continuous image graph.
+
+**Scope.** This theorem identifies the extended Bochner state with the continuous trace. The weak equation for rough initial data and the stochastic interpretation have separate obligations.
+
+Lean declaration `DufetelleMath.Analysis.denseInitialPivotBochnerState_spec`
+after `import Foundations.Analysis.DenseInitialPivotState`. [Lean source](../Foundations/Analysis/DenseInitialPivotState.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Integrated dissipation for finite Galerkin systems with moving mass
 
 `dfm.analysis.moving-galerkin-integrated-dissipation` · Level B · Certified

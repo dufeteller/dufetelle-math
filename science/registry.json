@@ -9270,6 +9270,29 @@
         "dfm.finance.cir-scalar-marginal-inverse"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.dense-initial-pivot-evolution-state",
+      "title": "Homogeneous state and trace from dense Hilbert pivot initial data",
+      "domain": "analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.denseInitialPivotBochnerState_spec",
+      "import_module": "Foundations.Analysis.DenseInitialPivotState",
+      "keywords": [
+        "dense initial data",
+        "Bochner trajectory",
+        "energy estimates",
+        "Hilbert pivot"
+      ],
+      "status": "certified",
+      "hypotheses": "The spatial energy space maps densely into the Hilbert pivot. A homogeneous zero-trace evolution inverse and a Gårding estimate are available.",
+      "conclusion": "The homogeneous solution state extends boundedly from spatial initial conditions to all pivot initial conditions. Its Bochner state realizes the extended continuous trace.",
+      "proof": "The affine energy estimate depends only on the initial pivot norm. Extend the linear state and trace maps from the dense image, then use closedness of their continuous image graph.",
+      "limits": "This theorem identifies the extended Bochner state with the continuous trace. The weak equation for rough initial data and the stochastic interpretation have separate obligations.",
+      "related": [
+        "dfm.analysis.affine-weak-pivot-energy"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
