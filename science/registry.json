@@ -9549,6 +9549,29 @@
       "limits": "The theorem is conditional on the specified scored compact-payoff Jacobian and a common score bound.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-local-weak-evolution-center-transport",
+      "title": "Change of localization center in the physical CIR weak equation",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirLocalPhysicalEvolution_changeCenter",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRLocalEvolutionCenterTransport",
+      "keywords": [
+        "CIR energy",
+        "localization center",
+        "price weight",
+        "Bochner evolution"
+      ],
+      "status": "certified",
+      "hypotheses": "The CIR shape is greater than one. The bounded measurable physical coefficient fields agree in both stationary price centers. The horizontal test score includes the derivative of the price weight ratio.",
+      "conclusion": "The state and dual load maps intertwine the physical local zero-trace evolution operators at the two centers. The associated continuous traces are consistent under the same change of center.",
+      "proof": "The ratio of the two weights supplies the test transpose and intertwines the pivot masses. The score shift cancels its derivative in the horizontal flux, leaving the normalized vertical flux and order-zero pairings unchanged.",
+      "limits": "The operator identity is for the local CIR equation at one fixed stationary factor weight.",
+      "related": [
+        "dfm.finance.cir-frozen-analytic-pivot-propagation"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

@@ -5121,6 +5121,23 @@ after `import DufetelleMath.MathematicalFinance.CIRClosedPrincipalEnergy`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Change of localization center in the physical CIR weak equation
+
+`dfm.finance.cir-local-weak-evolution-center-transport` · Level B · Certified
+
+**Hypotheses.** The CIR shape is greater than one. The bounded measurable physical coefficient fields agree in both stationary price centers. The horizontal test score includes the derivative of the price weight ratio.
+
+**Conclusion.** The state and dual load maps intertwine the physical local zero-trace evolution operators at the two centers. The associated continuous traces are consistent under the same change of center.
+
+**Formal proof.** The ratio of the two weights supplies the test transpose and intertwines the pivot masses. The score shift cancels its derivative in the horizontal flux, leaving the normalized vertical flux and order-zero pairings unchanged.
+
+**Scope.** The operator identity is for the local CIR equation at one fixed stationary factor weight.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirLocalPhysicalEvolution_changeCenter`
+after `import DufetelleMath.MathematicalFinance.CIRLocalEvolutionCenterTransport`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLocalEvolutionCenterTransport.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Compact Galerkin spans of the physical zero-marginal CIR graph
 
 `dfm.finance.cir-physical-centered-galerkin-spans` · Level B · Certified
