@@ -10051,6 +10051,28 @@
       "limits": "The estimate applies at the finite derivative order in the statement on the stationary light pivot.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-frozen-affine-positive-probability",
+      "title": "Positivity and prescribed probability marginals for frozen affine CIR solutions",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.ae_exists_cirAffineLocalEvolution_probability",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRAffinePositiveProbability",
+      "keywords": [
+        "CIR",
+        "positivity",
+        "probability",
+        "prescribed marginal",
+        "frozen affine evolution"
+      ],
+      "status": "certified",
+      "hypotheses": "Fixed stationary gamma parameters, either factor weight, a frozen local CIR equation with a Gårding bound, an affine zero-trace correction with initial relative density one, almost-everywhere original-gamma centering of that correction, and prescribed price probability measures absolutely continuous with respect to the price band.",
+      "conclusion": "The relative continuous pivot is nonnegative at every date. The weak affine solution defines, at almost every date, a probability measure with the prescribed price marginal.",
+      "proof": "Pass from the zero-trace graph to whole-line representatives and apply the local negative-part energy estimate. Use the original gamma marginal of the correction to identify the price projection and unit mass of the relative density.",
+      "limits": "The hypothesis supplies the frozen homogeneous affine equation and centering of its weak solution.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

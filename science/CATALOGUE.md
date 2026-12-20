@@ -5818,6 +5818,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLinearizedSpatialForm`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Positivity and prescribed probability marginals for frozen affine CIR solutions
+
+`dfm.finance.cir-frozen-affine-positive-probability` · Level B · Certified
+
+**Hypotheses.** Fixed stationary gamma parameters, either factor weight, a frozen local CIR equation with a Gårding bound, an affine zero-trace correction with initial relative density one, almost-everywhere original-gamma centering of that correction, and prescribed price probability measures absolutely continuous with respect to the price band.
+
+**Conclusion.** The relative continuous pivot is nonnegative at every date. The weak affine solution defines, at almost every date, a probability measure with the prescribed price marginal.
+
+**Formal proof.** Pass from the zero-trace graph to whole-line representatives and apply the local negative-part energy estimate. Use the original gamma marginal of the correction to identify the price projection and unit mass of the relative density.
+
+**Scope.** The hypothesis supplies the frozen homogeneous affine equation and centering of its weak solution.
+
+Lean declaration `DufetelleMath.MathematicalFinance.ae_exists_cirAffineLocalEvolution_probability`
+after `import DufetelleMath.MathematicalFinance.CIRAffinePositiveProbability`. [Lean source](../DufetelleMath/MathematicalFinance/CIRAffinePositiveProbability.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Positivity for frozen CIR propagation from the full pivot
 
 `dfm.finance.cir-frozen-positive-pivot-propagation` · Level B · Certified
