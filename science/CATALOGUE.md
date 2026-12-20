@@ -5444,6 +5444,23 @@ after `import DufetelleMath.MathematicalFinance.CIRWeightedEnergyGraph`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Discounted first-moment test for upper exits of perturbed CIR factors
+
+`dfm.finance.perturbed-cir-upper-exit-test` · Level B · Certified
+
+**Hypotheses.** Nonnegative stopped states, a finite time horizon, an affine upper drift bound, and a uniform expectation bound for the discounted linear test.
+
+**Conclusion.** The test has nonpositive time-plus-generator drift. Its uniform stopped expectation implies vanishing probability of an event forcing the stopped states above levels tending to infinity.
+
+**Formal proof.** Undo the discount by its bounded horizon factor and apply the first-moment Markov inequality on the exit event.
+
+**Scope.** The stochastic expectation bound at the stated stopping times is an input.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirBoundary_no_upper_exit_of_discounted_tests`
+after `import DufetelleMath.MathematicalFinance.PerturbedCIRUpperBoundary`. [Lean source](../DufetelleMath/MathematicalFinance/PerturbedCIRUpperBoundary.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Distributional identification of a centered CIR time-graph derivative
 
 `dfm.finance.cir-centered-strong-price-derivative-weak-tests` · Level B · Certified

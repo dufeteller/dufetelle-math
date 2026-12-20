@@ -10406,6 +10406,28 @@
         "dfm.analysis.weighted-scalar-price-time-jet"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.perturbed-cir-upper-exit-test",
+      "title": "Discounted first-moment test for upper exits of perturbed CIR factors",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirBoundary_no_upper_exit_of_discounted_tests",
+      "import_module": "DufetelleMath.MathematicalFinance.PerturbedCIRUpperBoundary",
+      "keywords": [
+        "CIR",
+        "stopping",
+        "first moment",
+        "non-explosion",
+        "Lyapunov"
+      ],
+      "status": "certified",
+      "hypotheses": "Nonnegative stopped states, a finite time horizon, an affine upper drift bound, and a uniform expectation bound for the discounted linear test.",
+      "conclusion": "The test has nonpositive time-plus-generator drift. Its uniform stopped expectation implies vanishing probability of an event forcing the stopped states above levels tending to infinity.",
+      "proof": "Undo the discount by its bounded horizon factor and apply the first-moment Markov inequality on the exit event.",
+      "limits": "The stochastic expectation bound at the stated stopping times is an input.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

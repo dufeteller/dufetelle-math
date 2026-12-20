@@ -13,5 +13,6 @@ import Foundations.Probability.MartingaleIncrementSecondMoment
 import Foundations.Probability.PositiveFactorProjection
 import Foundations.Probability.OccupationStochasticExponential
 import Foundations.Probability.StoppedInversePowerExit
+import Foundations.Probability.StoppedFirstMomentExit
 
 /-! Probability laws, couplings, martingales and continuous paths. -/
