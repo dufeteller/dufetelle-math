@@ -9849,6 +9849,30 @@
       "limits": "The differentiable price path of the scalar reference currents is supplied.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-scalar-price-envelope-inverse",
+      "title": "Scalar CIR evolution inverse for the physical price envelope",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.isInvertible_cirCollectedScalarEvolution_of_priceEnvelope",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRCollectedScalarEvolutionInverse",
+      "keywords": [
+        "CIR",
+        "scalar marginal",
+        "Gårding",
+        "price coefficients",
+        "ellipticity"
+      ],
+      "status": "certified",
+      "hypotheses": "Continuous bounded price coefficient paths, a positive uniform lower bound on the principal coefficient, and uniform coefficient norms.",
+      "conclusion": "The induced zero-trace scalar marginal evolution operator is invertible.",
+      "proof": "Collect the principal, drift, score and reaction coefficients and apply the scalar Gårding inverse with the physical price budgets.",
+      "limits": "The price coefficient envelope is supplied.",
+      "related": [
+        "dfm.finance.cir-full-light-price-path-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

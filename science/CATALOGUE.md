@@ -5971,6 +5971,23 @@ after `import DufetelleMath.MathematicalFinance.MarketWitnessReuse`. [Lean sourc
 
 [Compiled application](../Examples/OneFixingCertificates.lean)
 
+### Scalar CIR evolution inverse for the physical price envelope
+
+`dfm.finance.cir-scalar-price-envelope-inverse` · Level B · Certified
+
+**Hypotheses.** Continuous bounded price coefficient paths, a positive uniform lower bound on the principal coefficient, and uniform coefficient norms.
+
+**Conclusion.** The induced zero-trace scalar marginal evolution operator is invertible.
+
+**Formal proof.** Collect the principal, drift, score and reaction coefficients and apply the scalar Gårding inverse with the physical price budgets.
+
+**Scope.** The price coefficient envelope is supplied.
+
+Lean declaration `DufetelleMath.MathematicalFinance.isInvertible_cirCollectedScalarEvolution_of_priceEnvelope`
+after `import DufetelleMath.MathematicalFinance.CIRCollectedScalarEvolutionInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCollectedScalarEvolutionInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Scalar and centered decomposition of the light CIR time graph
 
 `dfm.finance.cir-light-scalar-centered-decomposition` · Level B · Certified
