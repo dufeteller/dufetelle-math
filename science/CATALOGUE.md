@@ -6243,6 +6243,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPriceShiftMoments`. [Lean sou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform price derivatives of the complete light CIR solution
+
+`dfm.finance.cir-full-light-price-jet-uniform-bound` · Level B · Certified
+
+**Hypotheses.** Actual full light physical coefficient and normalized flux paths with finitely many price derivatives, common coefficient-form and flux-load derivative bounds, and a common estimate for the inverse at zero shift.
+
+**Conclusion.** All prescribed price derivatives of the full light zero-trace solution are bounded by one multiple of the source budget, simultaneously at each price center and duration.
+
+**Formal proof.** Use the translated physical equation and smooth dependence of the orbit, then apply the uniform derivative estimate for affine zero-trace evolution operators.
+
+**Scope.** The budget is for the finite derivative order in the statement, with the displayed common input bounds.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_uniform_cirFullLightPhysicalPriceJet_bounds`
+after `import DufetelleMath.MathematicalFinance.CIRUniformFullLightPhysicalPriceJet`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformFullLightPhysicalPriceJet.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform price jets of the centered physical CIR evolution
 
 `dfm.finance.cir-uniform-centered-physical-price-jets` · Level B · Certified
