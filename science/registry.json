@@ -10789,6 +10789,27 @@
       "limits": "The result controls coefficient orbits at fixed reference parameters and polynomial.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-compensated-gaussian-tensor-weak-equation",
+      "title": "Weak forward equation for the compensated Gaussian CIR product",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirCompensatedGaussianProduct_tensorWeakEquation",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRCompensatedGaussianTensorWeakEquation",
+      "keywords": [
+        "CIR",
+        "forward equation",
+        "compensated reference",
+        "compact tensor tests"
+      ],
+      "status": "certified",
+      "hypotheses": "Positive CIR parameters, positive constant variance and time, and compact smooth price and positive-interior factor tests.",
+      "conclusion": "The compensated product law satisfies the weak forward equation for tensor tests, with the original horizontal, vertical and mixed contributions.",
+      "proof": "The scalar heat current is integrated by parts in price. The gamma compensation and stationary factor current are integrated by parts in the positive interior, and the separated terms give the tested equation.",
+      "limits": "The theorem states the weak equation on compact tensor tests at positive time.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

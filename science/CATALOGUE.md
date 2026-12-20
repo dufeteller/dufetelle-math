@@ -7008,6 +7008,23 @@ after `import DufetelleMath.MathematicalFinance.ExpOUFibreHierarchy`. [Lean sour
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Weak forward equation for the compensated Gaussian CIR product
+
+`dfm.finance.cir-compensated-gaussian-tensor-weak-equation` · Level B · Certified
+
+**Hypotheses.** Positive CIR parameters, positive constant variance and time, and compact smooth price and positive-interior factor tests.
+
+**Conclusion.** The compensated product law satisfies the weak forward equation for tensor tests, with the original horizontal, vertical and mixed contributions.
+
+**Formal proof.** The scalar heat current is integrated by parts in price. The gamma compensation and stationary factor current are integrated by parts in the positive interior, and the separated terms give the tested equation.
+
+**Scope.** The theorem states the weak equation on compact tensor tests at positive time.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussianProduct_tensorWeakEquation`
+after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianTensorWeakEquation`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianTensorWeakEquation.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Weak price derivative from bounded differences in the Bochner CIR graph
 
 `dfm.finance.cir-bochner-price-derivative-closure` · Level B · Certified
