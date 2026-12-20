@@ -10310,6 +10310,30 @@
         "dfm.finance.cir-physical-scalar-uniform-price-path-inverse"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.cir-mixed-physical-price-flux-bands",
+      "title": "Mixed time and price band budgets for the two physical flux weights",
+      "domain": "analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.norm_lightMixedPriceFluxJet_le",
+      "import_module": "Foundations.Analysis.MixedPriceJetFluxBudget",
+      "keywords": [
+        "Bochner space",
+        "Leibniz formula",
+        "CIR",
+        "Sobolev product",
+        "price localization"
+      ],
+      "status": "certified",
+      "hypotheses": "Finite price band, square-integrable vector jets, and the complementary time and band bounds for the scalar multiplier and vector state.",
+      "conclusion": "The complete finite Leibniz combination is square-integrable in time and price at both weight levels. Its representatives give the ordinary sectionwise formula almost everywhere.",
+      "proof": "At the light level the two highest scalar orders use the strong vector band norm. At the heavy level only the top scalar order uses the square-time vector band norm. Binomial summation controls the total.",
+      "limits": "The product bound is local on a band and takes the underlying scalar and vector section bounds as input.",
+      "related": [
+        "dfm.finance.cir-matched-stationary-two-weight-price-path"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

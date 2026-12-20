@@ -71,6 +71,7 @@ import Foundations.Analysis.MomentTraceWeakPriceDerivative
 import Foundations.Analysis.UniformZeroTraceEvolutionDerivative
 import Foundations.Analysis.ContinuousBandMixedProducts
 import Foundations.Analysis.ContinuousTimeBandProducts
+import Foundations.Analysis.ContinuousScalarPriceJetProduct
 import Foundations.Analysis.ProductL2SectionBandMultiplier
 import Foundations.Analysis.ProductL2SectionTimeMultiplier
 import Foundations.Analysis.ProductL2WeakPricePairing
@@ -89,6 +90,8 @@ import Foundations.Analysis.BochnerProjectedSpatialFormNorm
 import Foundations.Analysis.UniformCompatibleSolve
 import Foundations.Analysis.ContractivePriceJetObservation
 import Foundations.Analysis.TwoWeightLeibnizBudget
+import Foundations.Analysis.MixedPriceJetFluxBudget
+import Foundations.Analysis.MixedPriceJetFluxRepresentatives
 import Foundations.Analysis.EuclideanQuoteGridBudget
 import Foundations.Analysis.LocalQuadraticDifference
 import Foundations.Analysis.CausalEvolutionPriceJet

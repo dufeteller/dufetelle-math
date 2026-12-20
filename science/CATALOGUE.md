@@ -1059,6 +1059,23 @@ after `import Foundations.Analysis.ChebyshevBernsteinEllipse`. [Lean source](../
 Lean declaration `DufetelleMath.Analysis.mixed_sobolev_primitive_closure`
 after `import Foundations.Analysis.MixedSobolevPrimitiveClosure`. [Lean source](../Foundations/Analysis/MixedSobolevPrimitiveClosure.lean)
 
+### Mixed time and price band budgets for the two physical flux weights
+
+`dfm.analysis.cir-mixed-physical-price-flux-bands` · Level B · Certified
+
+**Hypotheses.** Finite price band, square-integrable vector jets, and the complementary time and band bounds for the scalar multiplier and vector state.
+
+**Conclusion.** The complete finite Leibniz combination is square-integrable in time and price at both weight levels. Its representatives give the ordinary sectionwise formula almost everywhere.
+
+**Formal proof.** At the light level the two highest scalar orders use the strong vector band norm. At the heavy level only the top scalar order uses the square-time vector band norm. Binomial summation controls the total.
+
+**Scope.** The product bound is local on a band and takes the underlying scalar and vector section bounds as input.
+
+Lean declaration `DufetelleMath.Analysis.norm_lightMixedPriceFluxJet_le`
+after `import Foundations.Analysis.MixedPriceJetFluxBudget`. [Lean source](../Foundations/Analysis/MixedPriceJetFluxBudget.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Neumann inversion in the periodic Sobolev time algebra
 
 `dfm.analysis.periodic-sobolev-neumann-inverse` · Level B · Certified
