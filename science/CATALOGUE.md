@@ -7059,6 +7059,23 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryLocalPricePathUnifo
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform time-price square budget from unit price bands
+
+`dfm.finance.cir-mixed-time-price-band-localization` · Level B · Certified
+
+**Hypotheses.** A strongly measurable field on time and price and a common square-integral bound on all unit price cylinders.
+
+**Conclusion.** The time-price square norm under every smooth price weight obeys the same explicit geometric bound.
+
+**Formal proof.** Tonelli reduces the time-price claim to the scalar unit-band localization estimate. The two orientations of the mixed band product retain their scalar-vector representatives almost everywhere.
+
+**Scope.** The estimate acts on the stated field and its unit-band bounds.
+
+Lean declaration `DufetelleMath.MathematicalFinance.eLpNorm_cirPriceBandTime_le_of_unit_bands`
+after `import DufetelleMath.MathematicalFinance.CIRTimePriceLocalization`. [Lean source](../DufetelleMath/MathematicalFinance/CIRTimePriceLocalization.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Unit-band Sobolev estimate for the normalized CIR moment
 
 `dfm.finance.cir-normalized-moment-unit-band-sobolev` · Level B · Certified
