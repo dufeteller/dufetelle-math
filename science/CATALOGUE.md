@@ -6073,6 +6073,23 @@ after `import DufetelleMath.MathematicalFinance.CIRWeightedHardy`. [Lean source]
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Vertical energy of the fixed-pivot transformation for a moving CIR tilt
+
+`dfm.finance.cir-moving-vertical-form-tail-control` · Level B · Certified
+
+**Hypotheses.** The CIR shape is greater than one. The state belongs to the closed light graph. The derivative of the tilt satisfies the rate-dependent vertical tail condition.
+
+**Conclusion.** The transformed light vertical form controls the original gradients up to an explicit scalar budget. The opposite derivatives introduce the stated quadratic factor-mass correction.
+
+**Formal proof.** Write the compensated gradient as a closed graph operator. Pair the opposite shifted gradients, cancel their mixed terms and absorb the factor potential by the gamma Hardy estimate.
+
+**Scope.** The estimate controls the vertical portion of the moving linearized form.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingLightVerticalForm_tail_control`
+after `import DufetelleMath.MathematicalFinance.CIRMovingVerticalFormDiagonal`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingVerticalFormDiagonal.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Weak derivative of the normalized CIR factor moment
 
 `dfm.finance.cir-closed-factor-moment-weak-derivative` · Level B · Certified

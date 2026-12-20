@@ -9595,6 +9595,27 @@
         "dfm.finance.cir-local-weak-evolution-center-transport"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-vertical-form-tail-control",
+      "title": "Vertical energy of the fixed-pivot transformation for a moving CIR tilt",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingLightVerticalForm_tail_control",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingVerticalFormDiagonal",
+      "keywords": [
+        "CIR energy",
+        "gamma tilt",
+        "fixed pivot",
+        "moving variance"
+      ],
+      "status": "certified",
+      "hypotheses": "The CIR shape is greater than one. The state belongs to the closed light graph. The derivative of the tilt satisfies the rate-dependent vertical tail condition.",
+      "conclusion": "The transformed light vertical form controls the original gradients up to an explicit scalar budget. The opposite derivatives introduce the stated quadratic factor-mass correction.",
+      "proof": "Write the compensated gradient as a closed graph operator. Pair the opposite shifted gradients, cancel their mixed terms and absorb the factor potential by the gamma Hardy estimate.",
+      "limits": "The estimate controls the vertical portion of the moving linearized form.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
