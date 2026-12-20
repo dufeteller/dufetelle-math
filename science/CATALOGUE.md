@@ -6872,6 +6872,23 @@ after `import DufetelleMath.MathematicalFinance.PointStartGaussianTrace`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Time zero extension of CIR flux tests and weight restrictions
+
+`dfm.finance.cir-flux-initial-interval-test-extension` · Level B · Certified
+
+**Hypotheses.** Matching short-interval and extended flux coordinates in each band.
+
+**Conclusion.** The weak value and price derivative tests extend by zero, and restriction from the heavy to the light factor weight commutes with the time extension.
+
+**Formal proof.** Each flux test and weight restriction is the time lifting of a bounded spatial map, which commutes with zero extension.
+
+**Scope.** The weak observations are stated on normalized flux families in the stationary weighted pivots.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirUniformFluxValueTest_initialIntervalExtension`
+after `import DufetelleMath.MathematicalFinance.CIRFluxInitialIntervalTestExtension`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFluxInitialIntervalTestExtension.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Triangular inversion on the full light CIR time graph
 
 `dfm.finance.cir-light-full-triangular-inverse` · Level B · Certified
