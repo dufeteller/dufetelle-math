@@ -6192,6 +6192,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLightEvolutionFromDiagonals`.
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform bound for the full light stationary CIR inverse
+
+`dfm.finance.cir-full-light-inverse-price-path-budget` · Level B · Certified
+
+**Hypotheses.** Fixed stationary gamma shape above one, positive rate, actual continuous physical price coefficient paths and bounded inverses of their scalar and centered diagonal time-graph evolutions. The local and the linearized spatial forms have common norm envelopes.
+
+**Conclusion.** The complete stationary light evolution has an inverse with an explicit norm bound in those envelopes and the gamma shape, uniform where the envelopes are common.
+
+**Formal proof.** Use the exact scalar restriction and centered inclusion in the time and dual graphs. Bound their splitting and reconstruction norms and apply the triangular inverse budget to the physical blocks.
+
+**Scope.** The estimate is for the light stationary energy weight.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirFullLightEvolutionEquiv_with_pricePathBudget`
+after `import DufetelleMath.MathematicalFinance.CIRLightEvolutionPricePathBudgets`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightEvolutionPricePathBudgets.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform centered CIR inverse on initial intervals
 
 `dfm.finance.cir-uniform-centered-physical-inverse` · Level B · Certified

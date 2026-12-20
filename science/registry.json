@@ -9940,6 +9940,28 @@
       "limits": "The statement concerns the light weight. The physical coefficient envelopes and centered Gårding inequality are assumed.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-full-light-inverse-price-path-budget",
+      "title": "Uniform bound for the full light stationary CIR inverse",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirFullLightEvolutionEquiv_with_pricePathBudget",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRLightEvolutionPricePathBudgets",
+      "keywords": [
+        "CIR",
+        "light energy",
+        "zero trace",
+        "inverse norm",
+        "triangular inverse"
+      ],
+      "status": "certified",
+      "hypotheses": "Fixed stationary gamma shape above one, positive rate, actual continuous physical price coefficient paths and bounded inverses of their scalar and centered diagonal time-graph evolutions. The local and the linearized spatial forms have common norm envelopes.",
+      "conclusion": "The complete stationary light evolution has an inverse with an explicit norm bound in those envelopes and the gamma shape, uniform where the envelopes are common.",
+      "proof": "Use the exact scalar restriction and centered inclusion in the time and dual graphs. Bound their splitting and reconstruction norms and apply the triangular inverse budget to the physical blocks.",
+      "limits": "The estimate is for the light stationary energy weight.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
