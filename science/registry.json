@@ -10358,6 +10358,30 @@
         "dfm.finance.cir-matched-stationary-two-weight-price-path"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.weighted-scalar-price-time-jet",
+      "title": "Complete weighted scalar price jets with strong and square-time coordinates",
+      "domain": "analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.completeSpace_weightedScalarPriceTimeJet",
+      "import_module": "Foundations.Analysis.WeightedScalarPriceJet",
+      "keywords": [
+        "weighted Sobolev space",
+        "Bochner space",
+        "weak derivative",
+        "time trace",
+        "price localization"
+      ],
+      "status": "certified",
+      "hypotheses": "Continuous positive price weight and a nonnegative initial horizon. Adjacent spatial derivatives obey the compact distributional tests.",
+      "conclusion": "The lower-order continuous trace and the square-time jet with one extra spatial derivative form a complete graph. Bounded compatible coordinates assemble in the graph.",
+      "proof": "Use kernels of weighted smooth-test pairings and a Bochner graph over order restriction. Compact weak tests make the scalar jet unique from its order-zero coordinate.",
+      "limits": "The norm and the graph concern a single positive spatial weight. Uniform multipliers are obtained from compatible local representatives with a common bound.",
+      "related": [
+        "dfm.analysis.cir-mixed-physical-price-flux-bands"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

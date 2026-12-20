@@ -855,6 +855,23 @@ after `import Foundations.Analysis.FixedPivotGalerkinExistence`. [Lean source](.
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Complete weighted scalar price jets with strong and square-time coordinates
+
+`dfm.analysis.weighted-scalar-price-time-jet` · Level B · Certified
+
+**Hypotheses.** Continuous positive price weight and a nonnegative initial horizon. Adjacent spatial derivatives obey the compact distributional tests.
+
+**Conclusion.** The lower-order continuous trace and the square-time jet with one extra spatial derivative form a complete graph. Bounded compatible coordinates assemble in the graph.
+
+**Formal proof.** Use kernels of weighted smooth-test pairings and a Bochner graph over order restriction. Compact weak tests make the scalar jet unique from its order-zero coordinate.
+
+**Scope.** The norm and the graph concern a single positive spatial weight. Uniform multipliers are obtained from compatible local representatives with a common bound.
+
+Lean declaration `DufetelleMath.Analysis.completeSpace_weightedScalarPriceTimeJet`
+after `import Foundations.Analysis.WeightedScalarPriceJet`. [Lean source](../Foundations/Analysis/WeightedScalarPriceJet.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Complex residual tube root and price error
 
 `dfm.analysis.complex-residual-tube` · Level B · Certified

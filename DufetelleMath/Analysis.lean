@@ -5,6 +5,11 @@ import Foundations.Analysis.LinearContinuation
 import Foundations.Analysis.LpOperatorFamily
 import Foundations.Analysis.LpOperatorFamilyTranspose
 import Foundations.Analysis.LpBoundedMultiplier
+import Foundations.Analysis.BoundedContinuousScalarLpProduct
+import Foundations.Analysis.PointwiseContinuousScalarLpProduct
+import Foundations.Analysis.PointwiseScalarTimeProductPair
+import Foundations.Analysis.ScalarTimeLeibnizCoordinates
+import Foundations.Analysis.WeightedScalarPriceTimeProduct
 import Foundations.Analysis.ForcedFourierMode
 import Foundations.Analysis.ForcedFourierModalEstimates
 import Foundations.Analysis.ForcedFourierSpectralEstimates
@@ -40,6 +45,7 @@ import Foundations.Analysis.ZeroTracePivotContinuity
 import Foundations.Analysis.ZeroTracePivotTraceMap
 import Foundations.Analysis.ZeroTracePivotObservationClosure
 import Foundations.Analysis.ContinuousClosedSubmoduleTimeLift
+import Foundations.Analysis.ClosedSubmoduleBochnerLift
 import Foundations.Analysis.TimeContinuousImageGraphUniqueness
 import Foundations.Analysis.ZeroTraceTimeEnergyEmbedding
 import Foundations.Analysis.EvolutionCommutingGraphMap
@@ -78,12 +84,17 @@ import Foundations.Analysis.ProductL2WeakPricePairing
 import Foundations.Analysis.ProductL2SmoothPriceJet
 import Foundations.Analysis.WeakBanachUnitInterval
 import Foundations.Analysis.WeightedPriceBandTrace
+import Foundations.Analysis.UniformScalarPriceTimeRepresentative
 import Foundations.Analysis.WeightedPriceSobolevBand
 import Foundations.Analysis.WeightedHilbertPriceSobolevBand
 import Foundations.Analysis.ContinuousWeightedHilbertPriceBand
 import Foundations.Analysis.ClassEvolutionOrbitEquation
 import Foundations.Analysis.WeakFiniteJetGraph
 import Foundations.Analysis.WeakFiniteJetPackage
+import Foundations.Analysis.WeakFiniteJetRestriction
+import Foundations.Analysis.WeightedScalarPriceJet
+import Foundations.Analysis.WeightedScalarPriceTimeAssembly
+import Foundations.Analysis.WeightedScalarPriceTimeCoordinates
 import Foundations.Analysis.ObservedOrbitJetIntertwining
 import Foundations.Analysis.BochnerProjectedSpatialForm
 import Foundations.Analysis.BochnerProjectedSpatialFormNorm
@@ -149,6 +160,7 @@ import Foundations.Analysis.ZeroTraceSpatialClassNorm
 import Foundations.Analysis.UniformAffineEvolutionDerivative
 import Foundations.Analysis.UnitIntervalScalarSobolevProduct
 import Foundations.Analysis.WeakScalarPriceJetLeibniz
+import Foundations.Analysis.WeakScalarPriceJetProductTests
 import Foundations.Analysis.WeakScalarPriceJetProductNorm
 import Foundations.Analysis.WeakVectorPriceJetLeibniz
 import Foundations.Analysis.BochnerEnergyFormJetNorm
