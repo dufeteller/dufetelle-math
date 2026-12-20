@@ -11189,6 +11189,27 @@
       "limits": "The weak derivative statement is expressed through the given continuous linear observation.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-heavy-fibre-orbit-weak-product",
+      "title": "Weak scalar products of the physical CIR square-root-factor trace",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirHeavyFibreOrbitProduct_weakTest",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRHeavyFibreOrbitProductWeakTests",
+      "keywords": [
+        "CIR",
+        "heavy energy graph",
+        "weak derivatives",
+        "square-root factor"
+      ],
+      "status": "certified",
+      "hypotheses": "A positive horizon, a CIR gamma shape above one, a scalar weak price jet and consecutive derivatives of the heavy time-energy price orbit.",
+      "conclusion": "The observed product trace satisfies the weak Leibniz identity at each date for all compact price tests and all Hilbert fibre observations.",
+      "proof": "The physical heavy orbit gives the weak derivative of each fibre pairing. Apply the observed scalar-vector product rule to the two weak jets.",
+      "limits": "The product rule concerns the continuous pivot trace recovered in the light factor pivot.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

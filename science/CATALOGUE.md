@@ -7382,6 +7382,23 @@ after `import DufetelleMath.MathematicalFinance.CIRFactorMomentTracePriceDerivat
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Weak scalar products of the physical CIR square-root-factor trace
+
+`dfm.finance.cir-heavy-fibre-orbit-weak-product` · Level B · Certified
+
+**Hypotheses.** A positive horizon, a CIR gamma shape above one, a scalar weak price jet and consecutive derivatives of the heavy time-energy price orbit.
+
+**Conclusion.** The observed product trace satisfies the weak Leibniz identity at each date for all compact price tests and all Hilbert fibre observations.
+
+**Formal proof.** The physical heavy orbit gives the weak derivative of each fibre pairing. Apply the observed scalar-vector product rule to the two weak jets.
+
+**Scope.** The product rule concerns the continuous pivot trace recovered in the light factor pivot.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirHeavyFibreOrbitProduct_weakTest`
+after `import DufetelleMath.MathematicalFinance.CIRHeavyFibreOrbitProductWeakTests`. [Lean source](../DufetelleMath/MathematicalFinance/CIRHeavyFibreOrbitProductWeakTests.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Weak-test transfer from the heavy CIR weight to the light weight
 
 `dfm.finance.cir-heavy-to-light-weak-test` · Level B · Certified
