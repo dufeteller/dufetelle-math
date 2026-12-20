@@ -7025,6 +7025,23 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformPhysicalVarianceDenomi
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform scalar price jet of a time-varying CIR gamma moment
+
+`dfm.finance.cir-uniform-variable-gamma-state-moment` · Level B · Certified
+
+**Hypotheses.** Compatible bounded local time-energy jets, a smoothly represented original-gamma profile, and a matched bounded horizontal profile.
+
+**Conclusion.** The moment has a common scalar time-price jet at all integer centers, with an explicit norm budget and exact continuous traces.
+
+**Formal proof.** Form the scalar jet locally, identify the continuous traces by center transport, and assemble with the uniform local norm bound.
+
+**Scope.** The gamma profile can vary in time and is common across price centers.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirUniformVariableTimeEnergyGammaMoment`
+after `import DufetelleMath.MathematicalFinance.CIRUniformVariableTimeEnergyGammaMoment`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformVariableTimeEnergyGammaMoment.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform scalar price jet of the original-gamma state moment
 
 `dfm.finance.cir-uniform-original-gamma-moment-price-jet` · Level B · Certified

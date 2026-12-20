@@ -11105,6 +11105,27 @@
       "limits": "The estimate covers order-zero evolution at the stationary initial-price reference.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-uniform-variable-gamma-state-moment",
+      "title": "Uniform scalar price jet of a time-varying CIR gamma moment",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirUniformVariableTimeEnergyGammaMoment",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRUniformVariableTimeEnergyGammaMoment",
+      "keywords": [
+        "CIR",
+        "gamma moment",
+        "variance marks",
+        "price jets"
+      ],
+      "status": "certified",
+      "hypotheses": "Compatible bounded local time-energy jets, a smoothly represented original-gamma profile, and a matched bounded horizontal profile.",
+      "conclusion": "The moment has a common scalar time-price jet at all integer centers, with an explicit norm budget and exact continuous traces.",
+      "proof": "Form the scalar jet locally, identify the continuous traces by center transport, and assemble with the uniform local norm bound.",
+      "limits": "The gamma profile can vary in time and is common across price centers.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
