@@ -10895,6 +10895,27 @@
       "limits": "The weak identity concerns the compensated product reference and interior tests at positive dates.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-compensated-gaussian-uniform-paired-budget",
+      "title": "Uniform paired order-zero inverse at the compensated physical CIR reference",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirCompensatedGaussianUniformPairedBudget",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRCompensatedGaussianUniformPairedBudget",
+      "keywords": [
+        "CIR",
+        "compensated reference",
+        "two weights",
+        "uniform paired evolution"
+      ],
+      "status": "certified",
+      "hypotheses": "Positive CIR rate and volatility parameter, gamma shape above one, tail parameter at least one, and strictly positive variance below a common cap.",
+      "conclusion": "For every price center and subinterval of a fixed maximum horizon, the complete light and local heavy solves agree after restriction, with one common norm bound on the paired map.",
+      "proof": "The compensated physical coefficient and Gårding estimates are independent of center and horizon. The two diagonal inverse budgets feed the matched physical solve, and the light local injectivity proves compatibility.",
+      "limits": "The statement concerns order-zero paired resolution along the compensated Gaussian reference.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

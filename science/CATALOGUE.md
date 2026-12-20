@@ -6855,6 +6855,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCollectedScalarUniformInverse
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform paired order-zero inverse at the compensated physical CIR reference
+
+`dfm.finance.cir-compensated-gaussian-uniform-paired-budget` · Level B · Certified
+
+**Hypotheses.** Positive CIR rate and volatility parameter, gamma shape above one, tail parameter at least one, and strictly positive variance below a common cap.
+
+**Conclusion.** For every price center and subinterval of a fixed maximum horizon, the complete light and local heavy solves agree after restriction, with one common norm bound on the paired map.
+
+**Formal proof.** The compensated physical coefficient and Gårding estimates are independent of center and horizon. The two diagonal inverse budgets feed the matched physical solve, and the light local injectivity proves compatibility.
+
+**Scope.** The statement concerns order-zero paired resolution along the compensated Gaussian reference.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCompensatedGaussianUniformPairedBudget`
+after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianUniformPairedBudget`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianUniformPairedBudget.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform price derivatives of the complete light CIR solution
 
 `dfm.finance.cir-full-light-price-jet-uniform-bound` · Level B · Certified
