@@ -11462,6 +11462,28 @@
         "dfm.analysis.observed-orbit-finite-jet-linearity"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.lsv.uniform-relative-leverage-quotient",
+      "title": "Uniform positive leverage quotient of scalar calibration jets",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirRelativeScalarPriceTimeMultiplier_bounds",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRRelativeScalarPriceTimeMultiplierBounds",
+      "keywords": [
+        "relative calibration",
+        "leverage quotient",
+        "scalar price jet"
+      ],
+      "status": "certified",
+      "hypotheses": "The shared uniform evaluation budget of the market, marginal and factor moment scalar jets is at most one quarter.",
+      "conclusion": "At every date and log-price the relative quotient is between nine twentieths and twenty-five twelfths. Its deviation from one and the deviation of its square root are each bounded by five times the common budget.",
+      "proof": "The representative estimates convert each uniform jet norm to the same pointwise radius, to which the quantitative quotient and square-root inequalities apply.",
+      "limits": "The common uniform jet budget is a hypothesis.",
+      "related": [
+        "dfm.lsv.uniform-relative-denominator-margin"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

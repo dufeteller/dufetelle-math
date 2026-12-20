@@ -7144,6 +7144,23 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryInitialPriceOrbitEn
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform positive leverage quotient of scalar calibration jets
+
+`dfm.lsv.uniform-relative-leverage-quotient` · Level B · Certified
+
+**Hypotheses.** The shared uniform evaluation budget of the market, marginal and factor moment scalar jets is at most one quarter.
+
+**Conclusion.** At every date and log-price the relative quotient is between nine twentieths and twenty-five twelfths. Its deviation from one and the deviation of its square root are each bounded by five times the common budget.
+
+**Formal proof.** The representative estimates convert each uniform jet norm to the same pointwise radius, to which the quantitative quotient and square-root inequalities apply.
+
+**Scope.** The common uniform jet budget is a hypothesis.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirRelativeScalarPriceTimeMultiplier_bounds`
+after `import DufetelleMath.MathematicalFinance.CIRRelativeScalarPriceTimeMultiplierBounds`. [Lean source](../DufetelleMath/MathematicalFinance/CIRRelativeScalarPriceTimeMultiplierBounds.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform positive margin of the relative calibration denominator
 
 `dfm.lsv.uniform-relative-denominator-margin` · Level B · Certified
