@@ -10979,6 +10979,27 @@
       "limits": "The estimate applies separately at each stationary factor weight.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-stationary-initial-price-physical-orbits",
+      "title": "Uniform physical coefficient orbits at the stationary CIR price reference",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirStationaryInitialPriceOrbitEnvelope",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRStationaryInitialPriceOrbitEnvelope",
+      "keywords": [
+        "CIR",
+        "stationary reference",
+        "fixed correlation",
+        "strong price derivatives"
+      ],
+      "status": "certified",
+      "hypotheses": "Gamma shape above one, positive rate, nonnegative variance, strong continuous time dependence of the bounded correlation and a common bound on its spatial derivatives through order n+2.",
+      "conclusion": "All six coefficient orbits have strong derivatives through order n at both stationary energy weights, with one bound over price centers and horizons.",
+      "proof": "Uniform difference quotients give continuous time paths of the spatial derivatives. The covariance is a constant multiple of the correlation, and the stationary drift and signed score have explicit bounds.",
+      "limits": "The estimate applies to the physical coefficient paths used in the stationary reference.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

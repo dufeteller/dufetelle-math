@@ -6906,6 +6906,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianUniformPai
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform physical coefficient orbits at the stationary CIR price reference
+
+`dfm.finance.cir-stationary-initial-price-physical-orbits` · Level B · Certified
+
+**Hypotheses.** Gamma shape above one, positive rate, nonnegative variance, strong continuous time dependence of the bounded correlation and a common bound on its spatial derivatives through order n+2.
+
+**Conclusion.** All six coefficient orbits have strong derivatives through order n at both stationary energy weights, with one bound over price centers and horizons.
+
+**Formal proof.** Uniform difference quotients give continuous time paths of the spatial derivatives. The covariance is a constant multiple of the correlation, and the stationary drift and signed score have explicit bounds.
+
+**Scope.** The estimate applies to the physical coefficient paths used in the stationary reference.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirStationaryInitialPriceOrbitEnvelope`
+after `import DufetelleMath.MathematicalFinance.CIRStationaryInitialPriceOrbitEnvelope`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryInitialPriceOrbitEnvelope.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform price derivatives of the complete light CIR solution
 
 `dfm.finance.cir-full-light-price-jet-uniform-bound` · Level B · Certified

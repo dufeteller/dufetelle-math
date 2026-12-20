@@ -6,6 +6,8 @@ import Foundations.Analysis.LpOperatorFamily
 import Foundations.Analysis.LpOperatorFamilyTranspose
 import Foundations.Analysis.LpBoundedMultiplier
 import Foundations.Analysis.BoundedContinuousScalarLpProduct
+import Foundations.Analysis.BoundedPriceDerivativeContinuity
+import Foundations.Analysis.BoundedPriceDerivativePaths
 import Foundations.Analysis.PointwiseContinuousScalarLpProduct
 import Foundations.Analysis.PointwiseScalarTimeProductPair
 import Foundations.Analysis.ScalarTimeLeibnizCoordinates
