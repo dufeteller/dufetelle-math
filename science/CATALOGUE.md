@@ -872,6 +872,23 @@ after `import Foundations.Analysis.WeightedScalarSmoothPriceTimeJet`. [Lean sour
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Chebyshev–Lobatto mixed derivative tail on the physical square
+
+`dfm.analysis.chebyshev-lobatto-physical-tensor-tail` · Level B · Certified
+
+**Hypotheses.** Separate holomorphy and a common norm bound on the disk, with the scaled Bernstein ellipses lying in that disk.
+
+**Conclusion.** The exact tensor Lobatto interpolant has the published mixed derivative error bound in the physical coordinates.
+
+**Formal proof.** Apply Cauchy twice, reconstruct the real profile, fold its modes exactly, and differentiate the series under a summable dominating bound.
+
+**Scope.** The theorem bounds the analytic interpolation error from exact node prices.
+
+Lean declaration `DufetelleMath.Analysis.norm_ellipseLobattoVolatilityInterpolant_mixed_error_le`
+after `import Foundations.Analysis.ChebyshevLobattoPhysicalTensorTail`. [Lean source](../Foundations/Analysis/ChebyshevLobattoPhysicalTensorTail.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Complete weighted scalar price jets with strong and square-time coordinates
 
 `dfm.analysis.weighted-scalar-price-time-jet` · Level B · Certified
