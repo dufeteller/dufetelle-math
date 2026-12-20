@@ -11,6 +11,7 @@ import Foundations.Analysis.PointwiseScalarTimeProductPair
 import Foundations.Analysis.ScalarTimeLeibnizCoordinates
 import Foundations.Analysis.WeightedScalarPriceTimeProduct
 import Foundations.Analysis.WeightedScalarPriceTimeProductFromJets
+import Foundations.Analysis.PaddedUniformScalarMultipliers
 import Foundations.Analysis.ForcedFourierMode
 import Foundations.Analysis.ForcedFourierModalEstimates
 import Foundations.Analysis.ForcedFourierSpectralEstimates

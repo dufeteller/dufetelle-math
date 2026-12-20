@@ -10832,6 +10832,27 @@
       "limits": "The statement concerns the order-zero light evolution with zero initial trace.",
       "related": [],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-uniform-scalar-bounded-evaluation",
+      "title": "Faithful bounded evaluation of the uniform CIR scalar price jets",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.scalarPriceEval_injective",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRUniformScalarBoundedEvaluation",
+      "keywords": [
+        "CIR",
+        "uniform price space",
+        "scalar jets",
+        "bounded evaluation"
+      ],
+      "status": "certified",
+      "hypotheses": "A nonnegative horizon and a uniform scalar price jet of order at least two.",
+      "conclusion": "Evaluation of the common continuous scalar trace is bounded and linear at each date and price. All pointwise evaluations together determine the uniform jet.",
+      "proof": "Uniqueness of continuous representatives preserves addition. The uniform representative bound gives continuous linear evaluation over the reals, and compatibility of the weak derivatives makes it injective.",
+      "limits": "The statement concerns evaluation of the uniform scalar state and its traces.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

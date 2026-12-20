@@ -5699,6 +5699,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalCenteredFullEvolution
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Faithful bounded evaluation of the uniform CIR scalar price jets
+
+`dfm.finance.cir-uniform-scalar-bounded-evaluation` · Level B · Certified
+
+**Hypotheses.** A nonnegative horizon and a uniform scalar price jet of order at least two.
+
+**Conclusion.** Evaluation of the common continuous scalar trace is bounded and linear at each date and price. All pointwise evaluations together determine the uniform jet.
+
+**Formal proof.** Uniqueness of continuous representatives preserves addition. The uniform representative bound gives continuous linear evaluation over the reals, and compatibility of the weak derivatives makes it injective.
+
+**Scope.** The statement concerns evaluation of the uniform scalar state and its traces.
+
+Lean declaration `DufetelleMath.MathematicalFinance.scalarPriceEval_injective`
+after `import DufetelleMath.MathematicalFinance.CIRUniformScalarBoundedEvaluation`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformScalarBoundedEvaluation.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Fixed-pivot inverse on the full physical CIR graph
 
 `dfm.finance.cir-full-fixed-pivot-inverse` · Level B · Certified
