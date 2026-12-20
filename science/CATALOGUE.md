@@ -6022,6 +6022,23 @@ after `import DufetelleMath.MathematicalFinance.CIRFullLightEvolutionPriceCenter
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Matched gamma time profiles of the relative variance perturbation
+
+`dfm.finance.cir-variance-marked-gamma-time-paths` · Level B · Certified
+
+**Hypotheses.** Gamma shape above one, positive rate, a nonnegative horizon and a continuous bounded factor perturbation represented by smooth spatial profiles on the time interval.
+
+**Conclusion.** The moment profile and its matched horizontal profile give continuous paths and bounded Bochner representatives with explicit gamma norm factors.
+
+**Formal proof.** The bounded scalar mark multiplies the normalized factor and its square root. Bochner extension preserves each bound and the pointwise matching identity. The companion assembly transports the continuous moment traces across price bands date by date.
+
+**Scope.** The marked profiles here depend on time and factor.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirVarianceMarkedGammaPaths_bochner`
+after `import DufetelleMath.MathematicalFinance.CIRVarianceMarkedGammaTimePaths`. [Lean source](../DufetelleMath/MathematicalFinance/CIRVarianceMarkedGammaTimePaths.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Negative part in the closed stationary CIR energy graph
 
 `dfm.finance.cir-negative-part-closed-energy-graph` · Level B · Certified
