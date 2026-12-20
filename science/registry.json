@@ -9317,6 +9317,30 @@
         "dfm.analysis.dense-initial-pivot-evolution-state"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-light-marginal-time-equation",
+      "title": "Exact marginal projection of the full light CIR time operator",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirFullLightEvolution_marginal",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRLightEvolutionDiagonal",
+      "keywords": [
+        "CIR energy",
+        "scalar marginal",
+        "zero trace",
+        "time evolution"
+      ],
+      "status": "certified",
+      "hypotheses": "The light CIR energy graph uses the stationary gamma law with shape greater than one. The bounded physical coefficients are lifted from price fields and the scalar form collects the same coefficients.",
+      "conclusion": "Projecting the full time equation to factor-constant tests gives the scalar time equation of the projected state.",
+      "proof": "The full physical weak form agrees with the scored scalar current and reaction when tested against the constant-factor section. The pivot mass commutes with the projection, so the two identities pass to the Bochner time graph.",
+      "limits": "The projected identity is linear. Applying an inverse requires Gårding budgets for the two equations and their coupling.",
+      "related": [
+        "dfm.finance.cir-light-scalar-centered-decomposition",
+        "dfm.finance.cir-scalar-marginal-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

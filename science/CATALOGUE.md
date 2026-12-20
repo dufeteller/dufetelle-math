@@ -5206,6 +5206,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLightSpatialEnergy`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Exact marginal projection of the full light CIR time operator
+
+`dfm.finance.cir-light-marginal-time-equation` · Level B · Certified
+
+**Hypotheses.** The light CIR energy graph uses the stationary gamma law with shape greater than one. The bounded physical coefficients are lifted from price fields and the scalar form collects the same coefficients.
+
+**Conclusion.** Projecting the full time equation to factor-constant tests gives the scalar time equation of the projected state.
+
+**Formal proof.** The full physical weak form agrees with the scored scalar current and reaction when tested against the constant-factor section. The pivot mass commutes with the projection, so the two identities pass to the Bochner time graph.
+
+**Scope.** The projected identity is linear. Applying an inverse requires Gårding budgets for the two equations and their coupling.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirFullLightEvolution_marginal`
+after `import DufetelleMath.MathematicalFinance.CIRLightEvolutionDiagonal`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightEvolutionDiagonal.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Exact market verification for a finite path list
 
 `dfm.finance.sparse-two-fixing-market-witness` · Level B · Certified
