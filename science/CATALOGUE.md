@@ -7144,6 +7144,23 @@ after `import DufetelleMath.MathematicalFinance.CIRFluxInitialIntervalTestExtens
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Top-order scalar derivatives against CIR energy fibres on a price band
+
+`dfm.finance.cir-uniform-scalar-jet-fibre-products` · Level B · Certified
+
+**Hypotheses.** CIR shape ν > 1, positive rate, positive finite horizon, integer center and scalar order s. At the heavy weight the state is in the square-time energy space. At the light weight a heavy trace and its first price translation derivative are given.
+
+**Conclusion.** Every scalar coordinate through order s acts on the heavy energy fibre. Through order s + 1 the scalar square-time jet acts on the light fibre represented by a continuous heavy trace. Both band products obey explicit bounds in the same uniform scalar norm with constants independent of the center and horizon.
+
+**Formal proof.** Restrict the weighted scalar pivot to a unit band. Use the Hardy bound in the heavy energy graph and the continuous price trace from a heavy translation derivative at the light level. Apply the two mixed Bochner product inequalities and the uniform jet coordinate bounds.
+
+**Scope.** These are bounds for individual terms of the Leibniz expansion. Identification of their sums as compatible weak flux jets is separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirScalarJetFibreProducts`
+after `import DufetelleMath.MathematicalFinance.CIRScalarJetFibreProducts`. [Lean source](../DufetelleMath/MathematicalFinance/CIRScalarJetFibreProducts.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Triangular inversion on the full light CIR time graph
 
 `dfm.finance.cir-light-full-triangular-inverse` · Level B · Certified
