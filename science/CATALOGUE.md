@@ -5121,6 +5121,23 @@ after `import DufetelleMath.MathematicalFinance.HestonFibreHierarchy`. [Lean sou
 Lean declaration `DufetelleMath.MathematicalFinance.MarketInformation.midpoint_minimax`
 after `import DufetelleMath.MathematicalFinance.MarketInformation`. [Lean source](../DufetelleMath/MathematicalFinance/MarketInformation.lean)
 
+### Adjoint of a frozen variational price from analytic scalar increments
+
+`dfm.finance.cir-frozen-marked-adjoint` · Level B · Certified
+
+**Hypotheses.** A fixed light band and a finite schedule of measurable date selections from a common bounded reference with a Gårding inequality. Linear relative fields are controlled by the same jet budget on every interval. The market-to-increments map and initial pivot data are analytic at the market of interest, with the increments within the perturbation margin there. Marks are bounded measurable and the payoff is a bounded linear functional.
+
+**Conclusion.** The five explicit physical coefficient fields determine interval actions with terminal operators on a common market neighborhood. The marked variational price has an analytic expansion, a derivative computed by the backward adjoint and a local quadratic remainder.
+
+**Formal proof.** Construct the actions on the time energy spaces, compose with the analytic increments and retain half the Gårding margin at the given market. Apply the finite marked adjoint to this family and the signed Borel multipliers.
+
+**Scope.** The two reference bands are available. Linking the analytic increments to each forward solution, identifying the probabilistic price and proving the prescribed complex-radius estimate require further results.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirBandMarkedAdjoint`
+after `import DufetelleMath.MathematicalFinance.CIRBandMarkedAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/CIRBandMarkedAdjoint.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Adjoint of the closed light CIR form against physical tests
 
 `dfm.finance.cir-light-generator-adjoint` · Level B · Certified
@@ -6920,6 +6937,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCalibratedMarketBranches`. [L
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_calibratedMarketBranch`
 after `import DufetelleMath.MathematicalFinance.CIRCalibratedMarketBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCalibratedMarketBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Positive analytic evolution for a frozen CIR triple of relative fields
+
+`dfm.finance.cir-frozen-jet-propagation` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate, a fixed band and weight, and a nonnegative horizon. A bounded measurable reference form satisfies Gårding with positive margin κ. The two relative increments and the first price derivative of the first increment have linear spatial evaluations, joint measurability and a uniform jet bound. The perturbation budget at tolerance ε is at most κ/2.
+
+**Conclusion.** A single analytic family represents the price, current and covariance variations. Wherever the jet bound is at most ε, the action retains margin κ/2. It gives analytic energy and continuous pivot solution maps and preserves positivity at every date.
+
+**Formal proof.** Lift the affine variation of the horizontal triple through its bounded space-time action. Control the current including the derivative term by the relative coefficient estimate. Apply the positive analytic propagation theorem on the invertible set.
+
+**Scope.** The reference fields and their Gårding margin are inputs. The analytic statements concern a variational evolution on a fixed band.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirFrozenJetPropagation`
+after `import DufetelleMath.MathematicalFinance.CIRFrozenJetPropagation`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFrozenJetPropagation.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

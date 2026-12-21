@@ -182,6 +182,7 @@ import Foundations.Analysis.PivotActionAffine
 import Foundations.Analysis.PivotActionEquation
 import Foundations.Analysis.MeasurablePivotForm
 import Foundations.Analysis.BoundedPivotAction
+import Foundations.Analysis.AffinePivotFamily
 import Foundations.Analysis.InitialPivotTracePerturbation
 import Foundations.Analysis.InitialPivotTraceCorrectionIdentity
 import Foundations.Analysis.AnalyticDensePivotPropagation
