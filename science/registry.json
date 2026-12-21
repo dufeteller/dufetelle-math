@@ -12349,6 +12349,57 @@
         "dfm.finance.cir-light-flux-decomposition",
         "dfm.finance.cir-signed-light-equation"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-compensated-market-positivity",
+      "title": "Nonnegative total density on the compensated CIR market branch",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirCompensatedGaussian_positiveMarketBranch",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPositiveMarketBranches",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "nonnegative density",
+        "compensated reference",
+        "analytic branch"
+      ],
+      "hypotheses": "Positive horizon, shape ν > 1, positive rate and volatility of volatility, b > 1, positive reference variance below the common compensated cutoff, n ≥ 2. The compensated correlation stays fixed. The scalar market domain is continuous in time with price regularity W^{n+3,∞}.",
+      "conclusion": "A common market ball on all positive initial intervals gives an analytic locally unique normalized solution. Its relative moments are between one half and three halves and its two positive scalar profiles have the stated quotient and square-root values. The total pivot 1 + u is nonnegative at every date in every band at both weights.",
+      "proof": "Bound the unscaled scalar increments by reducing the branch radius. The compensated center vanishes. Reconstruct the homogeneous local equation with half the reference margin, test the negative part at one band and transfer the sign by trace compatibility.",
+      "limits": "This proves the density sign and relative calibration identities. The unit mass, diffusion law and marked prices require additional arguments.",
+      "related": [
+        "dfm.finance.cir-frozen-pivot-positivity",
+        "dfm.finance.cir-light-flux-decomposition"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-stationary-market-positivity",
+      "title": "Nonnegative total density for the stationary CIR reference with fixed correlation",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirPointwiseStationary_positiveMarketBranch",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPositiveMarketBranches",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "stationary reference",
+        "positivity",
+        "two weights"
+      ],
+      "hypotheses": "Shape ν > 1, positive rate and volatility of volatility, b > 1, positive horizon, s ≥ 4. Correlation is continuous in time at each price, bounded by r < 1 with bounded price derivatives through s + 3. Positive reference variance below the common stationary cutoff.",
+      "conclusion": "On a positive initial duration and all its shorter positive intervals the same market radius gives a locally unique analytic branch. Every solution in the uniqueness ball has positive scalar profiles, relative moments in [1/2,3/2] and nonnegative shifted pivot traces at every date, center and weight.",
+      "proof": "Choose the uniform perturbation tolerance at band zero, then the state and market radii and the duration controlling the center. Use the signed flux identity including the projected rank and stationary defect. The local frozen form preserves the energy margin and the negative-part argument gives the sign, which transfers to the remaining bands and the heavy weight.",
+      "limits": "No norm continuity in time of the correlation is needed. Unit mass, weak law and prices remain separate obligations.",
+      "related": [
+        "dfm.finance.cir-compensated-market-positivity",
+        "dfm.finance.cir-frozen-pivot-positivity",
+        "dfm.finance.cir-light-flux-decomposition"
+      ]
     }
   ],
   "open_questions": [

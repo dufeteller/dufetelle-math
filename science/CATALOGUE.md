@@ -6583,6 +6583,40 @@ after `import DufetelleMath.MathematicalFinance.CIRLocalPivotPositivity`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Nonnegative total density for the stationary CIR reference with fixed correlation
+
+`dfm.finance.cir-stationary-market-positivity` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate and volatility of volatility, b > 1, positive horizon, s ≥ 4. Correlation is continuous in time at each price, bounded by r < 1 with bounded price derivatives through s + 3. Positive reference variance below the common stationary cutoff.
+
+**Conclusion.** On a positive initial duration and all its shorter positive intervals the same market radius gives a locally unique analytic branch. Every solution in the uniqueness ball has positive scalar profiles, relative moments in [1/2,3/2] and nonnegative shifted pivot traces at every date, center and weight.
+
+**Formal proof.** Choose the uniform perturbation tolerance at band zero, then the state and market radii and the duration controlling the center. Use the signed flux identity including the projected rank and stationary defect. The local frozen form preserves the energy margin and the negative-part argument gives the sign, which transfers to the remaining bands and the heavy weight.
+
+**Scope.** No norm continuity in time of the correlation is needed. Unit mass, weak law and prices remain separate obligations.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_positiveMarketBranch`
+after `import DufetelleMath.MathematicalFinance.CIRPositiveMarketBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPositiveMarketBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Nonnegative total density on the compensated CIR market branch
+
+`dfm.finance.cir-compensated-market-positivity` · Level B · Certified
+
+**Hypotheses.** Positive horizon, shape ν > 1, positive rate and volatility of volatility, b > 1, positive reference variance below the common compensated cutoff, n ≥ 2. The compensated correlation stays fixed. The scalar market domain is continuous in time with price regularity W^{n+3,∞}.
+
+**Conclusion.** A common market ball on all positive initial intervals gives an analytic locally unique normalized solution. Its relative moments are between one half and three halves and its two positive scalar profiles have the stated quotient and square-root values. The total pivot 1 + u is nonnegative at every date in every band at both weights.
+
+**Formal proof.** Bound the unscaled scalar increments by reducing the branch radius. The compensated center vanishes. Reconstruct the homogeneous local equation with half the reference margin, test the negative part at one band and transfer the sign by trace compatibility.
+
+**Scope.** This proves the density sign and relative calibration identities. The unit mass, diffusion law and marked prices require additional arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_positiveMarketBranch`
+after `import DufetelleMath.MathematicalFinance.CIRPositiveMarketBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPositiveMarketBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Nonnegative total light pivot at every date from frozen local equations
 
 `dfm.finance.cir-frozen-pivot-positivity` · Level B · Certified
