@@ -12647,6 +12647,54 @@
         "dfm.finance.cir-compensated-market-forward",
         "dfm.finance.cir-stationary-market-forward"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-measurable-pivot-action",
+      "title": "Space-time action of six measurable frozen CIR fields",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirMeasurablePivotAction",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMeasurablePivotAction",
+      "keywords": [
+        "CIR",
+        "weak measurability",
+        "Bochner space",
+        "energy form"
+      ],
+      "hypotheses": "Shape ν > 1, positive rate, a fixed band and either energy weight. The six fields admit jointly measurable representatives at each date and satisfy common essential bounds on the time interval.",
+      "conclusion": "The local forms define a bounded operator from time L² energy states to the time L² dual. Its value on each state agrees almost everywhere with the corresponding pointwise action.",
+      "proof": "Integrate measurable scalar evaluations of the CIR form. Use a countable separating family on the Hilbert dual and prove measurability after evaluation on Bochner states. The spatial form estimate bounds the resulting action.",
+      "limits": "This construction does not by itself imply a Gårding estimate or positivity of the evolution.",
+      "related": [
+        "dfm.analysis.pivot-action-inverse"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-positive-measurable-propagation",
+      "title": "Positive propagation from measurable frozen CIR coefficients",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirPositiveMeasurablePropagation",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPositivePivotAction",
+      "keywords": [
+        "CIR",
+        "Gårding inequality",
+        "Hilbert pivot",
+        "positivity",
+        "propagation"
+      ],
+      "hypotheses": "Shape ν > 1, positive rate, nonnegative finite horizon, a fixed band and either weight. Six measurable bounded fields as in the space-time construction. The local forms satisfy a common Gårding inequality almost everywhere with positive lower bound and nonnegative pivot penalty.",
+      "conclusion": "There are bounded linear solution maps from arbitrary pivot data to the continuous pivot trace and to the time L² energy state. They solve the evolution for the represented action and preserve nonnegativity at every date.",
+      "proof": "Apply the Gårding inverse to the represented action. The negative-part identity of the local form yields positivity for energy data, and density extends it to the full pivot.",
+      "limits": "The result is variational. Matching the marked propagation with a diffusion law requires further work.",
+      "related": [
+        "dfm.finance.cir-measurable-pivot-action",
+        "dfm.finance.cir-marked-action-adjoint"
+      ]
     }
   ],
   "open_questions": [

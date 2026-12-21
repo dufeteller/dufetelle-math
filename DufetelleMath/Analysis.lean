@@ -178,6 +178,10 @@ import Foundations.Analysis.AnalyticPivotAction
 import Foundations.Analysis.PivotActionTerminal
 import Foundations.Analysis.MarkedPropagationAdjoint
 import Foundations.Analysis.MarkedPivotAction
+import Foundations.Analysis.PivotActionAffine
+import Foundations.Analysis.PivotActionEquation
+import Foundations.Analysis.MeasurablePivotForm
+import Foundations.Analysis.BoundedPivotAction
 import Foundations.Analysis.InitialPivotTracePerturbation
 import Foundations.Analysis.InitialPivotTraceCorrectionIdentity
 import Foundations.Analysis.AnalyticDensePivotPropagation

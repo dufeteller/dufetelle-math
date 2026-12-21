@@ -6923,6 +6923,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCalibratedMarketBranches`. [L
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Positive propagation from measurable frozen CIR coefficients
+
+`dfm.finance.cir-positive-measurable-propagation` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate, nonnegative finite horizon, a fixed band and either weight. Six measurable bounded fields as in the space-time construction. The local forms satisfy a common Gårding inequality almost everywhere with positive lower bound and nonnegative pivot penalty.
+
+**Conclusion.** There are bounded linear solution maps from arbitrary pivot data to the continuous pivot trace and to the time L² energy state. They solve the evolution for the represented action and preserve nonnegativity at every date.
+
+**Formal proof.** Apply the Gårding inverse to the represented action. The negative-part identity of the local form yields positivity for energy data, and density extends it to the full pivot.
+
+**Scope.** The result is variational. Matching the marked propagation with a diffusion law requires further work.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirPositiveMeasurablePropagation`
+after `import DufetelleMath.MathematicalFinance.CIRPositivePivotAction`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPositivePivotAction.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Positivity and prescribed probability marginals for frozen affine CIR solutions
 
 `dfm.finance.cir-frozen-affine-positive-probability` · Level B · Certified
@@ -7498,6 +7515,23 @@ after `import DufetelleMath.MathematicalFinance.CIRGammaEnergyCutoffs`. [Lean so
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_weakMarketBranch`
 after `import DufetelleMath.MathematicalFinance.CIRWeakMarketBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRWeakMarketBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Space-time action of six measurable frozen CIR fields
+
+`dfm.finance.cir-measurable-pivot-action` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate, a fixed band and either energy weight. The six fields admit jointly measurable representatives at each date and satisfy common essential bounds on the time interval.
+
+**Conclusion.** The local forms define a bounded operator from time L² energy states to the time L² dual. Its value on each state agrees almost everywhere with the corresponding pointwise action.
+
+**Formal proof.** Integrate measurable scalar evaluations of the CIR form. Use a countable separating family on the Hilbert dual and prove measurability after evaluation on Bochner states. The spatial form estimate bounds the resulting action.
+
+**Scope.** This construction does not by itself imply a Gårding estimate or positivity of the evolution.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirMeasurablePivotAction`
+after `import DufetelleMath.MathematicalFinance.CIRMeasurablePivotAction`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMeasurablePivotAction.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
