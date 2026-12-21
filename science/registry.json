@@ -12151,6 +12151,57 @@
         "dfm.finance.cir-stationary-center-bound",
         "dfm.finance.cir-physical-flux-expansion"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-compensated-weak-market-branch",
+      "title": "Sobolev market paths for the compensated Gaussian CIR fixed point",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirCompensatedGaussian_weakMarketBranch",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRWeakMarketBranches",
+      "keywords": [
+        "CIR",
+        "compensated reference",
+        "analytic branch",
+        "weak Sobolev paths",
+        "quadratic system",
+        "local uniqueness"
+      ],
+      "hypotheses": "Shape ν > 1, positive rate and volatility parameter ξ, b > 1, positive finite horizon, a positive reference variance below the compensated inverse cutoff, and physical order n ≥ 2 with s = n + 1.",
+      "conclusion": "The normalized fixed point has an analytic, locally unique two-weight state for continuous time paths of W^{s+2,∞} market shocks. A common positive market radius works on every positive initial interval. The state has a bounded Fréchet derivative at zero with quadratic and two-point remainder estimates on a smaller ball.",
+      "proof": "Represent the weak jet by its continuous derivatives through order s + 1 and bound its scalar algebra norm by a constant monotone in the duration. Precompose the compensated source branch with this bounded linear map and use analytic remainder estimates.",
+      "limits": "The result is a fixed point in the normalized source spaces. The distributional cancellation of the compensated center, positivity of the full density and identification of a calibrated probability law are separate steps.",
+      "related": [
+        "dfm.finance.cir-compensated-source-branch"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-stationary-weak-market-branch",
+      "title": "Short-time stationary CIR fixed point on the weak Sobolev market domain",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirPointwiseStationary_weakMarketBranch",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRWeakMarketBranches",
+      "keywords": [
+        "CIR",
+        "stationary reference",
+        "pointwise time continuity",
+        "analytic branch",
+        "weak Sobolev paths",
+        "local uniqueness"
+      ],
+      "hypotheses": "Shape ν > 1, positive rate and ξ, b > 1, positive horizon, s ≥ 4, and positive variance below the stationary pointwise inverse cutoff. The correlation is continuous in time at each price, has absolute value at most r < 1 and has bounded price derivatives through order s + 3.",
+      "conclusion": "There is a positive time cutoff within the horizon and common positive state and market radii on every shorter positive initial interval. On continuous time paths of W^{s+2,∞} shocks the normalized fixed point is analytic and locally unique, with a bounded derivative and quadratic and two-point remainder estimates near zero. The variance cutoff is unchanged.",
+      "proof": "Use the closed weak derivative graph in the finite product of L-infinity spaces. Continuous representatives through order s + 1 supply the needed time-dependent scalar jet without imposing classical regularity at the highest order. Pull back the short-time branch through the resulting bounded linear map.",
+      "limits": "The result concerns the normalized fixed point, with the variance scale assumed below the inverse cutoff. Positivity of the full density, the distributional equation, probability and pricing conclusions require further arguments.",
+      "related": [
+        "dfm.finance.cir-compensated-weak-market-branch",
+        "dfm.finance.cir-stationary-source-branch"
+      ]
     }
   ],
   "open_questions": [

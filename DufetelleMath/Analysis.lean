@@ -125,6 +125,10 @@ import Foundations.Analysis.ObservedBilinear
 import Foundations.Analysis.LinearRelations
 import Foundations.Analysis.AnalyticFluxCombination
 import Foundations.Analysis.UniformQuadraticBranch
+import Foundations.Analysis.WeakMarketRepresentative
+import Foundations.Analysis.WeakMarketSpace
+import Foundations.Analysis.WeakMarketJets
+import Foundations.Analysis.AnalyticSolutionBranch
 import Foundations.Analysis.StrongLimitInverses
 import Foundations.Analysis.StrongTransposeLimit
 import Foundations.Analysis.ZeroTraceStrongMultiplierLimit
