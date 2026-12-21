@@ -5342,6 +5342,40 @@ after `import DufetelleMath.MathematicalFinance.CIRRelativeFluxProfiles`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analytic relative fields for the compensated CIR forward law
+
+`dfm.finance.cir-compensated-forward-increments` · Level B · Certified
+
+**Hypotheses.** Positive horizon, shape ν > 1, positive rate and volatility of volatility, price parameter b > 1, positive reference variance below the compensated local cap. Finite jet index n ≥ 2 and a prescribed positive tolerance.
+
+**Conclusion.** There is a common positive market radius for all positive initial subintervals and a positive tolerance below the requested bound or equal to it. The solution and both relative increments are analytic in the market, obey the jet tolerance and realize the same joint and projected forward equations through the observed moments.
+
+**Formal proof.** Retain the two analytic auxiliary components of the quadratic solution. Uniqueness of the preconditioned branch, faithfulness of the scalar traces and the positive root identify them. The zero center permits the entire prescribed horizon.
+
+**Scope.** The result concerns the analytic states and their laws at individual dates. Identification of a marked payoff with a path expectation is separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_forwardIncrements`
+after `import DufetelleMath.MathematicalFinance.CIRForwardIncrementFamilies`. [Lean source](../DufetelleMath/MathematicalFinance/CIRForwardIncrementFamilies.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Analytic relative fields for the stationary CIR forward law
+
+`dfm.finance.cir-stationary-forward-increments` · Level B · Certified
+
+**Hypotheses.** Positive horizon, shape ν > 1, positive rate and volatility of volatility, b > 1 and positive variance below the stationary local cap. Price order s ≥ 4, pointwise continuous correlation in time with absolute bound strictly below one and uniformly bounded spatial derivatives through s+3. Positive target tolerance.
+
+**Conclusion.** A positive common duration and a market radius give analytic states and analytic relative increments on all shorter positive initial intervals. The increments obey the prescribed tolerance in the stated scalar normalization and agree with every calibrated profile for that state. Both forward equations hold.
+
+**Formal proof.** Impose a common smallness budget before choosing the duration. The stationary center obeys a square-root time estimate. Use the analytic quadratic pair and identify its components by uniqueness and moment traces.
+
+**Scope.** The duration and market radius may depend on the derivative order. The variance cap is independent of this order. A path-space interpretation requires further analysis.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_forwardIncrements`
+after `import DufetelleMath.MathematicalFinance.CIRForwardIncrementFamilies`. [Lean source](../DufetelleMath/MathematicalFinance/CIRForwardIncrementFamilies.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Assembly of normalized weak fluxes in the two-weight CIR source space
 
 `dfm.finance.cir-paired-flux-assembly` · Level B · Certified

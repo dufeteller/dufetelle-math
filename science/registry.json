@@ -12745,6 +12745,56 @@
         "dfm.finance.cir-frozen-jet-propagation",
         "dfm.finance.cir-marked-action-adjoint"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-compensated-forward-increments",
+      "title": "Analytic relative fields for the compensated CIR forward law",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirCompensatedGaussian_forwardIncrements",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRForwardIncrementFamilies",
+      "keywords": [
+        "CIR",
+        "Gaussian compensation",
+        "market sensitivities",
+        "relative multipliers",
+        "Fokker–Planck equation"
+      ],
+      "hypotheses": "Positive horizon, shape ν > 1, positive rate and volatility of volatility, price parameter b > 1, positive reference variance below the compensated local cap. Finite jet index n ≥ 2 and a prescribed positive tolerance.",
+      "conclusion": "There is a common positive market radius for all positive initial subintervals and a positive tolerance below the requested bound or equal to it. The solution and both relative increments are analytic in the market, obey the jet tolerance and realize the same joint and projected forward equations through the observed moments.",
+      "proof": "Retain the two analytic auxiliary components of the quadratic solution. Uniqueness of the preconditioned branch, faithfulness of the scalar traces and the positive root identify them. The zero center permits the entire prescribed horizon.",
+      "limits": "The result concerns the analytic states and their laws at individual dates. Identification of a marked payoff with a path expectation is separate.",
+      "related": [
+        "dfm.finance.cir-compensated-market-forward",
+        "dfm.finance.cir-frozen-marked-adjoint"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-stationary-forward-increments",
+      "title": "Analytic relative fields for the stationary CIR forward law",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirPointwiseStationary_forwardIncrements",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRForwardIncrementFamilies",
+      "keywords": [
+        "CIR",
+        "pointwise correlation",
+        "market sensitivities",
+        "relative multipliers",
+        "Fokker–Planck equation"
+      ],
+      "hypotheses": "Positive horizon, shape ν > 1, positive rate and volatility of volatility, b > 1 and positive variance below the stationary local cap. Price order s ≥ 4, pointwise continuous correlation in time with absolute bound strictly below one and uniformly bounded spatial derivatives through s+3. Positive target tolerance.",
+      "conclusion": "A positive common duration and a market radius give analytic states and analytic relative increments on all shorter positive initial intervals. The increments obey the prescribed tolerance in the stated scalar normalization and agree with every calibrated profile for that state. Both forward equations hold.",
+      "proof": "Impose a common smallness budget before choosing the duration. The stationary center obeys a square-root time estimate. Use the analytic quadratic pair and identify its components by uniqueness and moment traces.",
+      "limits": "The duration and market radius may depend on the derivative order. The variance cap is independent of this order. A path-space interpretation requires further analysis.",
+      "related": [
+        "dfm.finance.cir-stationary-market-forward",
+        "dfm.finance.cir-compensated-forward-increments"
+      ]
     }
   ],
   "open_questions": [
