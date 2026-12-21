@@ -5920,6 +5920,23 @@ after `import DufetelleMath.MathematicalFinance.CIRTimeGraphShiftWeakDerivative`
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Energy lift of the centered moment in the light CIR rank current
+
+`dfm.finance.cir-projected-rank-profile` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate, a price center and an arbitrary state of finite light energy.
+
+**Conclusion.** The continuous projected rank lift has value π(mu) − π(u), horizontal coordinate equal to the corresponding price derivative multiplied by √m, and zero factor derivative.
+
+**Formal proof.** Lift the scalar moment of the centered state as a factor-constant function. The scalar projection and derivative commute with the constant mean lift. On this lifted profile the local horizontal flux with half covariance realizes the projected rank flux.
+
+**Scope.** This spatial calculation does not by itself identify all time-dependent scalar traces or give positivity.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirProjectedRankProfile_components`
+after `import DufetelleMath.MathematicalFinance.CIRRankProfileLift`. [Lean source](../DufetelleMath/MathematicalFinance/CIRRankProfileLift.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Exact conjugation of the moving CIR pivot equation
 
 `dfm.finance.cir-fixed-pivot-conjugation` · Level B · Certified
@@ -6087,6 +6104,23 @@ after `import DufetelleMath.MathematicalFinance.CIRUncenteredTimeInverse`. [Lean
 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCenteredEvolutionEquiv`
 after `import DufetelleMath.MathematicalFinance.CIRCenteredTimeInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCenteredTimeInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### From the signed light flux decomposition to the frozen equation for the total state
+
+`dfm.finance.cir-signed-light-equation` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate, a light energy state and its full variational equation. The raw pair is the negative sum of a reference defect pair, a coefficient increment on the total state and the projected rank pair. The two covariance profiles are C¹ with the stated corrected derivatives and the localized test score represents the difference of the two logarithmic scores.
+
+**Conclusion.** The time derivative plus the frozen local form evaluated on the reference state plus the perturbation equals zero in the full spatial dual.
+
+**Formal proof.** Identify the three dual loads by the covariance exchange, the projected rank lift and the center identity. Use the full-form identity on arbitrary states and cancel the signed terms in the spatial dual.
+
+**Scope.** Application to the nonlinear branch needs the pointwise realization of its flux components, followed by the uniform smallness estimate for the frozen coefficients.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirFrozenLightEquation_of_signed_pairs`
+after `import DufetelleMath.MathematicalFinance.CIRFrozenLightEquation`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFrozenLightEquation.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

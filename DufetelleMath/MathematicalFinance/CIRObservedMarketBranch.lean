@@ -24,7 +24,8 @@ variable {X Z Y Ω ι Θ κ : Type} {W : ι → Type}
     {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (m : E → Ω → ℝ) (A ε : ℝ)
 
 /-- The normalized source equation is solved for each admissible price surface,
-with the original moment, flux and state observations and a Taylor estimate. -/
+using the negative variational pairing. The conclusion retains the moment,
+flux and state observations and a Taylor estimate. -/
 def HasObservedMarketBranch : Prop :=
   letI := σ.1
   letI := σ.2
@@ -38,9 +39,9 @@ def HasObservedMarketBranch : Prop :=
     (∀ x j t k, p j t k (P x) = a j t k x) ∧ (∀ x j t k, p j t k (Q x) = b j t k x) ∧
     (∀ z w, R z w (S (z,w))) ∧ (∀ z w x, V z w x (B (z,w) x)) ∧ (∀ y, U y (T y)) ∧
     ‖J‖ ≤ A ∧ (∀ w t, PointwiseBanachAlgebra.evalAlgHom t (J w) = m w t) ∧
-    HasCIRSourceBranch D P Q S B T (if stationary then S (D.one,D.one) else 0) r d ∧
+    HasCIRSourceBranch D P Q S B (-T) (if stationary then S (D.one,D.one) else 0) r d ∧
     HasAnalyticSolutionBranch
-      (fun w => IsCIRSourceFixedPoint D P Q S B T (if stationary then S (D.one,D.one) else 0) (J w)) r ε
+      (fun w => IsCIRSourceFixedPoint D P Q S B (-T) (if stationary then S (D.one,D.one) else 0) (J w)) r ε
 
 theorem hasObservedMarketBranch (he : 0 < ε) (hd : A*ε < d)
     (hu : HasObservedSourceBranch σ δ η D p a b K L R V M N U H stationary r d)
@@ -55,7 +56,7 @@ theorem hasObservedMarketBranch (he : 0 < ε) (hd : A*ε < d)
   obtain ⟨P,Q,S,B,T,hP,hQ,hS,hB,hT,ep,eq,es,eb,et,_,_,h⟩ := hu
   obtain ⟨J,hJ,ej⟩ := hm
   exact ⟨P,Q,S,B,T,J,hP,hQ,hS,hB,hT,ep,eq,es,eb,et,hJ,ej,h,
-    hasAnalyticSolutionBranch_comp (IsCIRSourceFixedPoint D P Q S B T
+    hasAnalyticSolutionBranch_comp (IsCIRSourceFixedPoint D P Q S B (-T)
       (if stationary then S (D.one,D.one) else 0)) J hJ he hd h⟩
 
 /-- A single market radius for all shorter positive durations. -/

@@ -193,7 +193,7 @@ local notation "W[" p "]" => cirLightBochnerPriceCoefficient hν hr j hT (cirBou
 local notation "P₀[" g "]" => cirPriceCoefficientLiftWeight hν hr j false (cirBoundedPriceCoefficient j g)
 
 omit [IsLocallyFiniteMeasure μ₀] in
-private theorem cirLightBochner_eq_lift_ae (p : C(Θ,BoundedContinuousFunction ℝ ℝ)) :
+theorem cirLightBochner_eq_lift_ae (p : C(Θ,BoundedContinuousFunction ℝ ℝ)) :
     W[p] =ᵐ[τ] fun t => P₀[p (projIcc 0 T hT t)] := by
   filter_upwards [cirLightBochnerPriceCoefficient_ae hν hr j hT (cirBoundedPriceCoefficientPath j p)]
     with t ht
