@@ -6583,6 +6583,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLocalPivotPositivity`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Nonnegative total light pivot at every date from frozen local equations
+
+`dfm.finance.cir-frozen-pivot-positivity` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate, nonnegative horizon, a unit lift in the light graph and a zero-trace perturbation. Almost every date admits frozen local coefficients with the homogeneous total equation and a common Gårding bound.
+
+**Conclusion.** One plus the continuous light pivot trace is nonnegative almost everywhere in space at every date, including both endpoints.
+
+**Formal proof.** Select spatial coefficient classes separately at each good date. Locality identifies the negative part test. Apply the shifted energy estimate to the graph representatives. The companion theorem constructs the same equation and half the reference energy margin from signed flux data and a small coefficient increment.
+
+**Scope.** Applying this criterion to the analytic branches still requires their specific coefficient bounds and observations. It gives no mass or price identity.
+
+Lean declaration `DufetelleMath.MathematicalFinance.ae_nonneg_cirFrozenEvolution_pivotTrace`
+after `import DufetelleMath.MathematicalFinance.CIRFrozenPivotCriterion`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFrozenPivotCriterion.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### One additional price derivative for square-root observations of CIR states
 
 `dfm.finance.cir-square-root-energy-jet` · Level B · Certified
@@ -7260,6 +7277,23 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryCenterFluxPriceJets
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_weakMarketBranch`
 after `import DufetelleMath.MathematicalFinance.CIRWeakMarketBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRWeakMarketBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Signed light divergence of the unit state, perturbation and projected rank
+
+`dfm.finance.cir-light-flux-decomposition` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate and time, scalar order at least two, bounded price jets, marginal and factor trace identities, and paired pure, product and rank sources with the signed summation identity.
+
+**Conclusion.** At each localization center and almost every date the light flux equals the negative sum of the reference pair, the local increment on the total state and the projected rank current. The identity holds for all representatives of the prescribed classes.
+
+**Formal proof.** Recover the first price derivative of the continuous scalar trace by integration on the price line, identify the two Bochner coordinates, and lift the marginal and factor observations. Combine the pure, product and projected rank identities in the light pivot.
+
+**Scope.** The statement concerns an observed signed load. The local energy margin is checked separately.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirLightFluxDecomposition_ae`
+after `import DufetelleMath.MathematicalFinance.CIRLightFluxDecomposition`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightFluxDecomposition.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
