@@ -167,6 +167,17 @@ import Foundations.Analysis.DenseInitialPivotTrace
 import Foundations.Analysis.DenseInitialPivotState
 import Foundations.Analysis.DenseInitialPivotEquation
 import Foundations.Analysis.DensePivotWeakEvolution
+import Foundations.Analysis.OperatorContinuation
+import Foundations.Analysis.RieszPivotReference
+import Foundations.Analysis.PivotAction
+import Foundations.Analysis.PivotActionSolution
+import Foundations.Analysis.PivotActionInverse
+import Foundations.Analysis.AffineActionCorrection
+import Foundations.Analysis.PivotActionPropagation
+import Foundations.Analysis.AnalyticPivotAction
+import Foundations.Analysis.PivotActionTerminal
+import Foundations.Analysis.MarkedPropagationAdjoint
+import Foundations.Analysis.MarkedPivotAction
 import Foundations.Analysis.InitialPivotTracePerturbation
 import Foundations.Analysis.InitialPivotTraceCorrectionIdentity
 import Foundations.Analysis.AnalyticDensePivotPropagation

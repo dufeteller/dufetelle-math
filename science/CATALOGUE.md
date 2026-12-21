@@ -1044,6 +1044,23 @@ after `import Foundations.Analysis.AffineTimeGraphPivotBudget`. [Lean source](..
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Gårding inverse for bounded actions on Bochner states
+
+`dfm.analysis.pivot-action-inverse` · Level B · Certified
+
+**Hypotheses.** A bounded injective map from a separable real Hilbert space into a real Hilbert pivot, finite nonnegative horizon. A bounded map from the time L² energy space into the time L² dual satisfies the Gårding estimate almost everywhere for each energy state, with a positive lower constant and nonnegative pivot penalty.
+
+**Conclusion.** The sum of the dual time derivative and this action is an invertible bounded map from the zero-trace graph to the time L² dual.
+
+**Formal proof.** Use a constant Riesz form as the starting point. A coercive pairing estimate bounds the full graph norm along the segment. Uniform continuation of invertibility gives the inverse at the terminal operator.
+
+**Scope.** There is no requirement that the action be given by a strongly measurable path in operator norm. The statewise Gårding estimate is still required.
+
+Lean declaration `DufetelleMath.Analysis.isInvertible_pivotActionEvolution`
+after `import Foundations.Analysis.PivotActionInverse`. [Lean source](../Foundations/Analysis/PivotActionInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Higher derivative bounds for a smooth linear equation
 
 `dfm.analysis.smooth-linear-evolution-derivative-bound` · Level B · Certified
@@ -5341,6 +5358,23 @@ Lean declaration `DufetelleMath.Examples.ArchivedSPXDual.ExactFebruaryPrice.exac
 after `import Examples.ArchivedSPXDual.ExactFebruaryPrice`. [Lean source](../Examples/ArchivedSPXDual/ExactFebruaryPrice.lean)
 
 [Compiled application](../Examples/ArchivedSPXDual/February0939.lean)
+
+### Backward adjoint for finite Borel marks and analytic CIR interval actions
+
+`dfm.finance.cir-marked-action-adjoint` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate, a closed CIR graph on a fixed band and weight. The finite interval actions on time L² energy states are analytic at the reference market and satisfy a common Gårding estimate there. The initial pivot data are analytic. Marks are measurable and essentially bounded, and the terminal payoff is a bounded linear functional.
+
+**Conclusion.** A common market neighborhood has interval terminal operators determined by unique weak solutions. The marked payoff is analytic and its continuous derivative is the sum of a backward initial-state pairing and the accumulated market sensitivities. A local quadratic price remainder holds.
+
+**Formal proof.** Correct a Riesz reference lift by a zero-trace solve and evaluate the trace at each endpoint. Apply the chain rule in reverse order to the bounded marking operators and analytic terminal propagators.
+
+**Scope.** This is a result about variational propagators. Instantiation for the two calibrated coefficient families, identification with path expectations and the explicit complex-ball envelope require additional arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirMarkedActionAdjoint`
+after `import DufetelleMath.MathematicalFinance.CIRMarkedActionAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMarkedActionAdjoint.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
 
 ### Bochner price increments of the normalized physical CIR flux source
 
