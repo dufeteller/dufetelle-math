@@ -35,7 +35,7 @@ local notation "Full" => cirFullLinearizedSpatialForm hν hr j ξ
 local notation "BC" => BoundedContinuousFunction ℝ ℝ
 local notation "P[" g "]" => cirPriceCoefficientLiftWeight hν hr j false (cirBoundedPriceCoefficient j g)
 
-private theorem lightJetFacts {n : ℕ} {q c : ℕ → ℝ → ℝ → ℝ} {Q C : ℝ}
+theorem cirLightJetFacts {n : ℕ} {q c : ℕ → ℝ → ℝ → ℝ} {Q C : ℝ}
     (hq : IsCIRBoundedPriceJet τ q (n+1) Q) (hc : IsCIRBoundedPriceJet τ c (n+2) C) :
     ∀ᵐ t ∂τ, Continuous (q 0 t) ∧ ContDiff ℝ 1 (c 0 t) ∧
       (∀ x, |q 0 t x| ≤ Q ∧ |c 0 t x| ≤ C ∧ |deriv (c 0 t) x| ≤ C) ∧
@@ -77,7 +77,7 @@ theorem HasCIRLightReference.nonneg (n : ℕ) (a₀ : ℝ) (q c : ℕ → ℝ �
   have hX : S[1] U = 0 := one.choose_spec.2.1
   have hY : S[2] U = 0 := one.choose_spec.2.2
   refine ae_nonneg_cirFrozenEvolution_pivotTrace hν hr hT.le ξ j hκ.le hβ U g hU ?_
-  refine ((hrf g f hu).and (hdef.and (hpair.and (lightJetFacts hq hc)))).mono fun t ht => ?_
+  refine ((hrf g f hu).and (hdef.and (hpair.and (cirLightJetFacts hq hc)))).mono fun t ht => ?_
   have hj := ht.2.2.2
   have hp' := (congrArg (fun d => IsCIRLightFluxDecomposition hν hr j a₀ (q 0 t) (c 0 t)
     d (w t) (y t) (g.val.1 t) (center t) (f t)) hj.2.2.2).mp ht.2.2.1

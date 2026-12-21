@@ -34,12 +34,10 @@ local notation "Eval[" hs "," z "]" => fun t : Θ × ℝ => scalarPriceRepresent
 local notation "Law[" n "," p "," x "]" => cirPhysicalStateLaw hν hr hT n p x
 local notation "Market[" n "," h "]" => @cirWeakMarketValue T (n+1) h
 
-/-- The same four physical profiles give the price marginal, the
-projected variance, and all integrable entries of the frozen generator. -/
-def HasCIRCalibratedState (n : ℕ) (hs : 2 ≤ n+1) (a ξ : ℝ)
-    (c : B) (p : ℝ → ℝ → ℝ) (h : Mark[n]) (x : X[n]) : Prop :=
-  HasCIRSpaceTimeLaw (Law[n,p,x]) ∧
-  ∃ (m k w y : Z[n]),
+/-- Calibration for specified profiles. Keeping the witnesses explicit
+allows the weak equation and the projected variance to share a multiplier. -/
+def IsCIRCalibratedProfile (n : ℕ) (hs : 2 ≤ n+1) (a ξ : ℝ)
+    (c : B) (p : ℝ → ℝ → ℝ) (h : Mark[n]) (x : X[n]) (m k w y : Z[n]) : Prop :=
     (∀ j t i, cirScalarMomentRead hT n j t i m = cirPairedMomentTrace hν hr hT n m₀ j t i x) ∧
     (∀ j t i, cirScalarMomentRead hT n j t i k = cirPairedMomentTrace hν hr hT n m₁ j t i x) ∧
     IsCIRRelativeCalibration Market[n,h] Eval[hs,m] Eval[hs,k] Eval[hs,w] Eval[hs,y] ∧
@@ -47,7 +45,14 @@ def HasCIRCalibratedState (n : ℕ) (hs : 2 ≤ n+1) (a ξ : ℝ)
     ∀ t : Θ, IsCIRCalibratedPhysicalSlice ν rate a (p t.val) Market[n,h] Eval[hs,m] Eval[hs,w]
       t (Law[n,p,x] t)
 
-theorem hasCIRCalibratedState_of_moments (n : ℕ) (hs : 2 ≤ n+1) (a ξ : ℝ)
+/-- The same four physical profiles give the price marginal, the
+projected variance, and all integrable entries of the frozen generator. -/
+def HasCIRCalibratedState (n : ℕ) (hs : 2 ≤ n+1) (a ξ : ℝ)
+    (c : B) (p : ℝ → ℝ → ℝ) (h : Mark[n]) (x : X[n]) : Prop :=
+  HasCIRSpaceTimeLaw (Law[n,p,x]) ∧
+  ∃ m k w y : Z[n], IsCIRCalibratedProfile hν hr hT n hs a ξ c p h x m k w y
+
+theorem isCIRCalibratedProfile_of_moments (n : ℕ) (hs : 2 ≤ n+1) (a ξ : ℝ)
     (c : B) (p : ℝ → ℝ → ℝ) (h : Mark[n]) (x : X[n])
     (hp : IsCIRRegularReference ν rate T p)
     (hc : Measurable (fun s : ℝ × ℝ => c 0 s.1 s.2) ∧ ∃ C : ℝ, 0 ≤ C ∧ ∀ t x, |c 0 t x| ≤ C)
@@ -56,13 +61,13 @@ theorem hasCIRCalibratedState_of_moments (n : ℕ) (hs : 2 ≤ n+1) (a ξ : ℝ)
     (hm : ∀ j t i, cirScalarMomentRead hT n j t i m = cirPairedMomentTrace hν hr hT n m₀ j t i x)
     (hk : ∀ j t i, cirScalarMomentRead hT n j t i k = cirPairedMomentTrace hν hr hT n m₁ j t i x)
     (he : IsCIRRelativeCalibration Market[n,h] Eval[hs,m] Eval[hs,k] Eval[hs,w] Eval[hs,y]) :
-    HasCIRCalibratedState hν hr hT n hs a ξ c p h x := by
+    HasCIRSpaceTimeLaw (Law[n,p,x]) ∧ IsCIRCalibratedProfile hν hr hT n hs a ξ c p h x m k w y := by
   have hw := IsCIRNonnegativeState.squareDensity hν hr hT n p hx hp
   have hl := hasCIRSpaceTimeLaw_of_squareDensity hν hr hw (fun t => (hρ.2 t).2.2)
   have hi := HasCIRSpaceTimeLaw.coefficients ν rate a ξ (c 0) hl hc he
     (continuous_scalarPriceRepresentative hT.le hs w).measurable
     (continuous_scalarPriceRepresentative hT.le hs y).measurable
-  refine ⟨hl,m,k,w,y,hm,hk,he,hi,?_⟩
+  refine ⟨hl,hm,hk,he,hi,?_⟩
   intro t
   have hm₀ := scalarPriceRepresentative_ae_of_cirPairedMomentTrace hν hr hT n hs
     m₀ m x t 0 (hm 0 t 0)
@@ -74,5 +79,18 @@ theorem hasCIRCalibratedState_of_moments (n : ℕ) (hs : 2 ≤ n+1) (a ξ : ℝ)
   exact isCIRCalibratedPhysicalSlice_of_moments hν hr ((0 : ℤ) : ℝ) a (p t.val) (hp.1 t) t
     Market[n,h] Eval[hs,m] Eval[hs,k] Eval[hs,w] Eval[hs,y] he hh u (hx t 0).1
     (hρ.2 t).1 hm₀ hk₀ (Law[n,p,x] t) rfl (hρ.2 t).2.2 (hi.1 t).2.2.1
+
+theorem hasCIRCalibratedState_of_moments (n : ℕ) (hs : 2 ≤ n+1) (a ξ : ℝ)
+    (c : B) (p : ℝ → ℝ → ℝ) (h : Mark[n]) (x : X[n])
+    (hp : IsCIRRegularReference ν rate T p)
+    (hc : Measurable (fun s : ℝ × ℝ => c 0 s.1 s.2) ∧ ∃ C : ℝ, 0 ≤ C ∧ ∀ t x, |c 0 t x| ≤ C)
+    (hx : IsCIRNonnegativeState hν hr hT n x) (hρ : IsCIRProbabilityState hν hr hT n p x)
+    (m k w y : Z[n])
+    (hm : ∀ j t i, cirScalarMomentRead hT n j t i m = cirPairedMomentTrace hν hr hT n m₀ j t i x)
+    (hk : ∀ j t i, cirScalarMomentRead hT n j t i k = cirPairedMomentTrace hν hr hT n m₁ j t i x)
+    (he : IsCIRRelativeCalibration Market[n,h] Eval[hs,m] Eval[hs,k] Eval[hs,w] Eval[hs,y]) :
+    HasCIRCalibratedState hν hr hT n hs a ξ c p h x := by
+  have h₀ := isCIRCalibratedProfile_of_moments hν hr hT n hs a ξ c p h x hp hc hx hρ m k w y hm hk he
+  exact ⟨h₀.1,m,k,w,y,h₀.2⟩
 
 end DufetelleMath.MathematicalFinance

@@ -12547,6 +12547,57 @@
       "related": [
         "dfm.finance.cir-light-generator-adjoint"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-compensated-market-forward",
+      "title": "Joint and marginal forward equations for the compensated market branch",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirCompensatedGaussian_forwardMarketBranch",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRForwardMarketBranches",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "compensated Gaussian",
+        "Fokker–Planck",
+        "variance projection"
+      ],
+      "hypotheses": "Shape ν > 1, positive rate, volatility of volatility and horizon, b > 1, positive reference variance below the compensated local cutoff, fixed compensating correlation, order n ≥ 2. Market inputs are small in the continuous time path space with W^{n+3,∞} price regularity.",
+      "conclusion": "On every positive initial interval of the prescribed horizon the analytic solution gives a physical probability curve satisfying the joint forward equation against all compact smooth tests on the plane. The same scalar profiles calibrate its variance. The actual log-price marginal solves the scalar forward equation with volatility squared a₀(1+h) at every date.",
+      "proof": "Match the reaction to the time derivative of the moving price ratio. The signed flux identity gives the frozen coefficients of the joint generator. Remove a smooth factor cutoff using the uniform first absolute moment, then apply the variance projection to the log-price test.",
+      "limits": "The probability curve solves weak forward equations. Realization and uniqueness on path space and marked observations are separate questions.",
+      "related": [
+        "dfm.finance.cir-light-generator-forward",
+        "dfm.finance.cir-compensated-market-projection"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-stationary-market-forward",
+      "title": "Joint and marginal forward equations for the stationary market branch",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirPointwiseStationary_forwardMarketBranch",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRForwardMarketBranches",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "stationary reference",
+        "Fokker–Planck",
+        "pointwise time continuity"
+      ],
+      "hypotheses": "Shape ν > 1, positive rate, volatility of volatility and horizon, b > 1, s ≥ 4. The fixed correlation is continuous in time at each price, bounded by r < 1 with bounded price derivatives through s + 3. The positive base variance is below the stationary local cutoff.",
+      "conclusion": "On all initial intervals up to a common positive duration the locally unique analytic market branch has continuous physical probabilities. Their joint generator equation and the scalar forward equation for the projected log-price law hold at all dates, with the same calibrated profiles and target variance a₀(1+h).",
+      "proof": "Recover the order-zero light equation with zero reaction and the stationary center term. Combine the signed flux decomposition with the exact physical trace. Use compact tests on both sides of the factor boundary, then pass to price-only tests by dominated convergence and the calibrated projection.",
+      "limits": "Uniqueness here concerns the analytic branch of the state equation. The path law, its uniqueness and marked pricing require separate proofs.",
+      "related": [
+        "dfm.finance.cir-light-generator-forward",
+        "dfm.finance.cir-stationary-market-projection",
+        "dfm.finance.cir-compensated-market-forward"
+      ]
     }
   ],
   "open_questions": [

@@ -6413,6 +6413,40 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalMomentExpansion`. [Le
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Joint and marginal forward equations for the compensated market branch
+
+`dfm.finance.cir-compensated-market-forward` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate, volatility of volatility and horizon, b > 1, positive reference variance below the compensated local cutoff, fixed compensating correlation, order n ≥ 2. Market inputs are small in the continuous time path space with W^{n+3,∞} price regularity.
+
+**Conclusion.** On every positive initial interval of the prescribed horizon the analytic solution gives a physical probability curve satisfying the joint forward equation against all compact smooth tests on the plane. The same scalar profiles calibrate its variance. The actual log-price marginal solves the scalar forward equation with volatility squared a₀(1+h) at every date.
+
+**Formal proof.** Match the reaction to the time derivative of the moving price ratio. The signed flux identity gives the frozen coefficients of the joint generator. Remove a smooth factor cutoff using the uniform first absolute moment, then apply the variance projection to the log-price test.
+
+**Scope.** The probability curve solves weak forward equations. Realization and uniqueness on path space and marked observations are separate questions.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_forwardMarketBranch`
+after `import DufetelleMath.MathematicalFinance.CIRForwardMarketBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRForwardMarketBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Joint and marginal forward equations for the stationary market branch
+
+`dfm.finance.cir-stationary-market-forward` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate, volatility of volatility and horizon, b > 1, s ≥ 4. The fixed correlation is continuous in time at each price, bounded by r < 1 with bounded price derivatives through s + 3. The positive base variance is below the stationary local cutoff.
+
+**Conclusion.** On all initial intervals up to a common positive duration the locally unique analytic market branch has continuous physical probabilities. Their joint generator equation and the scalar forward equation for the projected log-price law hold at all dates, with the same calibrated profiles and target variance a₀(1+h).
+
+**Formal proof.** Recover the order-zero light equation with zero reaction and the stationary center term. Combine the signed flux decomposition with the exact physical trace. Use compact tests on both sides of the factor boundary, then pass to price-only tests by dominated convergence and the calibrated projection.
+
+**Scope.** Uniqueness here concerns the analytic branch of the state equation. The path law, its uniqueness and marked pricing require separate proofs.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_forwardMarketBranch`
+after `import DufetelleMath.MathematicalFinance.CIRForwardMarketBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRForwardMarketBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Joint expansion of the relative CIR price and covariance multipliers
 
 `dfm.finance.cir-uniform-scalar-relative-expansion` · Level B · Certified
