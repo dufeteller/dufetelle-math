@@ -122,6 +122,8 @@ import Foundations.Analysis.ObservedOrbitJetIntertwining
 import Foundations.Analysis.ObservedOrbitJetLinearity
 import Foundations.Analysis.PairedJetLinearity
 import Foundations.Analysis.ObservedBilinear
+import Foundations.Analysis.LinearRelations
+import Foundations.Analysis.AnalyticFluxCombination
 import Foundations.Analysis.StrongLimitInverses
 import Foundations.Analysis.StrongTransposeLimit
 import Foundations.Analysis.ZeroTraceStrongMultiplierLimit

@@ -6260,6 +6260,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianProductCur
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Joint analytic expansion of the two physical CIR fluxes in the paired source norm
+
+`dfm.finance.cir-physical-flux-expansion` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate and horizon, locally finite energy measures, order s = n + 1 ≥ 2 and the pure and product source bounds of HasCIRReferenceSources. The latter are established for the stationary and compensated Gaussian references at the manuscript orders.
+
+**Conclusion.** Bounded linear maps P, Q realize the two physical moments. A bounded linear map S and a bounded bilinear map B realize the pure and product flux jets at both weights. With f = (R, √R) and J the passage to the original scalar norm, the map S(J f) + B(J f)u is analytic at the origin. Its differential is S(J df) + B(J(1,1))u. The remainder has quadratic and two-point difference bounds in the paired flux norm on a common ball.
+
+**Formal proof.** Recover linearity and bilinearity from the heavy order-zero observations, the linearity of the scalar and energy fibres and uniqueness of the compatible flux jets. Combine the two moment maps and source operators with the analytic profile pair, and apply the two-point Taylor estimate in an isometric completion.
+
+**Scope.** The expansion is local at positive horizon. Uniform radii for a family of shrinking horizons, the fixed point, and the probabilistic identification require further work.
+
+Lean declaration `DufetelleMath.MathematicalFinance.HasCIRReferenceSources.physicalFluxExpansion`
+after `import DufetelleMath.MathematicalFinance.CIRPhysicalFluxExpansion`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalFluxExpansion.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Joint analytic price and covariance multipliers of the market and physical CIR state
 
 `dfm.finance.cir-physical-moment-expansion` · Level B · Certified
@@ -7175,6 +7192,23 @@ after `import DufetelleMath.MathematicalFinance.CIRBochnerMomentBandOperator`. [
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirSquareRootFibrePriceGraphMap`
 after `import DufetelleMath.MathematicalFinance.CIRSquareRootFibrePriceGraph`. [Lean source](../DufetelleMath/MathematicalFinance/CIRSquareRootFibrePriceGraph.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Square-root time bound for the stationary two-weight source at the center
+
+`dfm.finance.cir-stationary-center-bound` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate, nonnegative horizons and locally finite energy measures. The stationary reference has b ≥ 1. The correlation is continuous in time at each price, with spatial derivatives through n + 4 bounded by M.
+
+**Conclusion.** There exist a constant unit scalar jet and a realization of the pure price and covariance source at that pair of units. Its full paired flux norm is at most the stationary center budget times √T, with a budget independent of T and the reference horizon.
+
+**Formal proof.** Identify each scalar coordinate by the order-zero trace and compute the time L² bound for the constant field. Propagate that bound through the gamma fibre and the first-order fluxes. The heavy order-zero observations identify any realization by uniqueness of the weak derivatives.
+
+**Scope.** The estimate concerns the normalized pure source at the stationary reference. It does not assert existence of a nonlinear solution.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_exists_pureCenter`
+after `import DufetelleMath.MathematicalFinance.CIRStationaryCenterPureSource`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryCenterPureSource.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
