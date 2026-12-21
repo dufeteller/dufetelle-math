@@ -6787,6 +6787,40 @@ after `import DufetelleMath.MathematicalFinance.CIRProductPivotSections`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Physical variance projection for the compensated CIR market branch
+
+`dfm.finance.cir-compensated-market-projection` · Level B · Certified
+
+**Hypotheses.** Positive horizon, shape ν > 1, positive rate and volatility of volatility, b > 1, positive reference variance below the common compensated cutoff, n ≥ 2. The compensated correlation stays fixed. The scalar market domain is continuous in time with price regularity W^{n+3,∞}.
+
+**Conclusion.** At every date the physical price marginal has density 1 + m₀ against the compensated reference price law. The instantaneous variance and the perturbed target agree against all bounded Borel tests of price. The law is narrowly and setwise continuous. All absolute factor moments are continuous, and every drift and covariance entry is integrable in space and time.
+
+**Formal proof.** Use a continuous density in the central light pivot with a bounded moving reference ratio. Square-integrable tests give continuity of moments and set probabilities. Integrate the actual trace against gamma and cancel the relative first moment using the positive multiplier and its denominator bound.
+
+**Scope.** This identifies the variance projection of the physical probability curve. The generator equation and realization on path space are separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_calibratedMarketBranch`
+after `import DufetelleMath.MathematicalFinance.CIRCalibratedMarketBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCalibratedMarketBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Physical variance projection for the stationary CIR market branch
+
+`dfm.finance.cir-stationary-market-projection` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate and volatility of volatility, b > 1, positive horizon, s ≥ 4. Correlation is continuous in time at each price, bounded by r < 1 with bounded price derivatives through s + 3. Positive reference variance below the common stationary cutoff.
+
+**Conclusion.** On all initial intervals within a common positive duration the physical law is continuous for all Borel sets, with continuous absolute factor moments of every natural order. The five drift and covariance entries are integrable. The calibrated variance projects to the target under the actual perturbed price marginal at every date.
+
+**Formal proof.** Identify both scalar representatives with gamma integrals of the light state. Test the variance against bounded functions of price, using the zeroth and first normalized moments. Uniform bounds for the covariance and continuous representatives control the generator entries for any finite time measure.
+
+**Scope.** No zero price marginal of the perturbation is imposed. The weak generator, path law and marked prices require additional arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_calibratedMarketBranch`
+after `import DufetelleMath.MathematicalFinance.CIRCalibratedMarketBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCalibratedMarketBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Positivity and prescribed probability marginals for frozen affine CIR solutions
 
 `dfm.finance.cir-frozen-affine-positive-probability` · Level B · Certified

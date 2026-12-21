@@ -387,7 +387,11 @@ Les [lois physiques des deux branches](../DufetelleMath/MathematicalFinance/CIRM
 
 Le [test de masse](../DufetelleMath/MathematicalFinance/CIRMassReferences.lean) est le quotient de la densité de prix par le poids central. Les flux s’annulent contre ce test. Dans le cas compensé, sa dérivée temporelle annule la réaction. La [règle de dérivation du couplage](../Foundations/Analysis/PivotConservation.lean) donne la conservation sur la trace continue. Les rayons, les durées et les seuils des branches positives restent inchangés.
 
-Restent à établir l’intégrabilité en espace-temps, l’équation marginale, le passage au générateur physique et à la loi faible, puis les prix marqués et leur adjoint.
+La [projection physique de la variance](../DufetelleMath/MathematicalFinance/CIRCalibratedMarketBranches.lean) vaut à chaque date sur les deux branches. La marginale effective en log-prix est Q(t,x)(1 + m₀(t,x)) dx. Pour toute fonction borélienne bornée φ du log-prix, la [formule de calibration](../DufetelleMath/MathematicalFinance/CIRCalibratedPhysicalSlice.lean) donne ∫ φ V dpₜ = ∫ φ a₀(1 + h) dpₜ, où V = a₀(rate y/ν)R. Les moments m₀ et m₁ sont obtenus par intégration de la trace physique contre la gamma. Le dénominateur 1 + m₁ se simplifie dans le calcul de la variance projetée.
+
+La [courbe de lois](../DufetelleMath/MathematicalFinance/CIRSpaceTimeLaw.lean) est continue au sens faible et sur tout ensemble borélien. Ses moments absolus du facteur de chaque ordre entier sont continus, y compris aux extrémités. Le [noyau de probabilités](../DufetelleMath/MathematicalFinance/CIRPhysicalLawKernel.lean) associe à une date la loi à cette date. Les [deux dérives et trois entrées de covariance](../DufetelleMath/MathematicalFinance/CIRSpaceTimeCoefficients.lean) sont intégrables à chaque date et en espace-temps pour toute mesure de temps finie.
+
+Restent à établir les équations faibles du générateur et de la marginale, la loi de diffusion, puis les prix marqués et leur adjoint.
 
 **Portée du §19.1.** La continuité en temps à chaque prix suffit dans la version stationnaire de l’inverse. Elle couvre par exemple la corrélation sin(tx)/2 sur tout horizon fini. Pour t positif, sa distance uniforme au profil nul vaut 1/2, ce qui exclut la continuité à l’origine en norme uniforme. Les résultats d’inversion concernent le linéarisé à trace nulle. Il reste à établir la branche calibrée non linéaire et ses conclusions financières dans les espaces physiques du manuscrit.
 
