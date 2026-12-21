@@ -6906,6 +6906,23 @@ after `import DufetelleMath.MathematicalFinance.CIRFactorMomentTimeJet`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Scalar multiplication of a physical two-weight CIR energy jet
+
+`dfm.finance.cir-physical-two-weight-product` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate, nonnegative horizon, locally finite CIR energy measures, order n ≥ 2, a paired energy state of order n and a uniform scalar multiplier of order s = n + 1.
+
+**Conclusion.** The product of the scalar multiplier and √y times the state has weak price jets through s + 1 at the light weight and s at the heavy weight. The estimates use the original scalar and paired energy norms and constants independent of the center and horizon. All common orders agree after restriction of the factor weight.
+
+**Formal proof.** Use the physical pair agreement to read the low light coordinates from the continuous heavy pivot with operator norm at most one. Prove that restriction commutes with the square-root and horizontal observations. Apply the mixed product theorem to the compatible representatives of the actual scalar and energy jets.
+
+**Scope.** The result constructs the product in factor-valued sections. The two normalized source fluxes also involve price differentiation and the model coefficients.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPairedEnergyJet_scalarProduct`
+after `import DufetelleMath.MathematicalFinance.CIRPhysicalFibreProduct`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalFibreProduct.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Scalar original-gamma moment jet of the weak CIR price graph
 
 `dfm.finance.cir-physical-weak-gamma-moment-jet` · Level B · Certified

@@ -11776,6 +11776,32 @@
         "dfm.finance.cir-square-root-energy-jet",
         "dfm.finance.cir-uniform-scalar-jet-fibre-products"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-physical-two-weight-product",
+      "title": "Scalar multiplication of a physical two-weight CIR energy jet",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirPairedEnergyJet_scalarProduct",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPhysicalFibreProduct",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "keywords": [
+        "CIR",
+        "two weights",
+        "scalar multiplier",
+        "energy jet",
+        "weak derivatives"
+      ],
+      "hypotheses": "Shape ν > 1, positive rate, nonnegative horizon, locally finite CIR energy measures, order n ≥ 2, a paired energy state of order n and a uniform scalar multiplier of order s = n + 1.",
+      "conclusion": "The product of the scalar multiplier and √y times the state has weak price jets through s + 1 at the light weight and s at the heavy weight. The estimates use the original scalar and paired energy norms and constants independent of the center and horizon. All common orders agree after restriction of the factor weight.",
+      "proof": "Use the physical pair agreement to read the low light coordinates from the continuous heavy pivot with operator norm at most one. Prove that restriction commutes with the square-root and horizontal observations. Apply the mixed product theorem to the compatible representatives of the actual scalar and energy jets.",
+      "limits": "The result constructs the product in factor-valued sections. The two normalized source fluxes also involve price differentiation and the model coefficients.",
+      "related": [
+        "dfm.finance.cir-square-root-energy-jet",
+        "dfm.finance.cir-two-weight-weak-product",
+        "dfm.finance.cir-uniform-scalar-time-algebra"
+      ]
     }
   ],
   "open_questions": [
