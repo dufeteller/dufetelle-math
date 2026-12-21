@@ -5223,6 +5223,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMarkedPivotPayoff`. [Lean sou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analytic fixed point for the normalized CIR source at the compensated Gaussian reference
+
+`dfm.finance.cir-compensated-source-branch` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate and volatility parameter ξ, b > 1, positive finite horizon, a positive reference variance below the compensated inverse cutoff, and physical order n ≥ 2 with s = n + 1.
+
+**Conclusion.** With zero center forcing, the normalized physical source equation has an analytic branch in the scalar market algebra. The state is unique in a closed paired energy ball, with common positive state and market radii on every positive initial interval of the full horizon. Both relative multiplier profiles agree with the positive quotient and its positive square root.
+
+**Formal proof.** Use the physical inverse, linear moment maps and paired source operators. Adjoin the two scalar increments, clear the denominator and eliminate the triangular linear terms. Bound the resulting bilinear map by common operator budgets. Analytic contraction gives a branch, and unique reconstruction of scalar increments at fixed state gives uniqueness for the state alone.
+
+**Scope.** The result is a fixed point in the normalized source spaces. The distributional cancellation of the compensated center, positivity of the full density and identification of a calibrated probability law are separate steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_physicalSourceBranch`
+after `import DufetelleMath.MathematicalFinance.CIRPhysicalSourceBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalSourceBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic propagation of a frozen CIR physical pivot
 
 `dfm.finance.cir-frozen-analytic-pivot-propagation` · Level B · Certified
@@ -7124,6 +7141,23 @@ after `import DufetelleMath.MathematicalFinance.CIRVariableGammaScalarMomentJet`
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirFullLightEvolution_project_of_pricePaths`
 after `import DufetelleMath.MathematicalFinance.CIRLightProjectionFromPricePaths`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightProjectionFromPricePaths.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Short-time analytic fixed point for the normalized stationary CIR source
+
+`dfm.finance.cir-stationary-source-branch` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate and ξ, b > 1, positive horizon, s ≥ 4, and positive variance below the stationary pointwise inverse cutoff. The correlation is continuous in time at each price, has absolute value at most r < 1 and has bounded price derivatives through order s + 3.
+
+**Conclusion.** There exists a positive time τ no larger than the horizon such that on every positive initial interval up to τ the normalized source equation has an analytic branch in the scalar market algebra. The two-weight energy state is unique in a fixed closed ball. The radii are common to these intervals and the variance restriction is independent of s.
+
+**Formal proof.** Choose the radii using the moment, source and inverse bounds before choosing τ. The unit profile realizes the physical stationary center. Its source norm is bounded by a constant times the square root of the duration, so the preconditioned forcing fits the common radius on all shorter intervals. The quadratic system gives the positive relative multiplier profiles and state uniqueness.
+
+**Scope.** The result concerns the normalized fixed point, with the variance scale assumed below the inverse cutoff. Positivity of the full density, the distributional equation, probability and pricing conclusions require further arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_physicalSourceBranch`
+after `import DufetelleMath.MathematicalFinance.CIRPhysicalSourceBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalSourceBranches.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
