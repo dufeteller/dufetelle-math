@@ -6158,6 +6158,23 @@ after `import DufetelleMath.MathematicalFinance.ThresholdResetPutHolomorphicMark
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Horizon-uniform scalar and state-dependent fluxes at the compensated Gaussian reference
+
+`dfm.finance.cir-gaussian-reference-sources` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate, b ≥ 1, nonnegative variance level, n ≥ 2 and locally finite energy measures. The price reference is the Gaussian evolution with its compensating covariance.
+
+**Conclusion.** One pair of score and covariance budgets works for every nonnegative reference horizon and initial interval. For every pair of uniform scalar inputs, both the pure and state-dependent first-order fluxes belong to the domain of the reinforced inverse and satisfy explicit bounds.
+
+**Formal proof.** Identify the iterated price derivatives of the Gaussian log score and compensating covariance. Obtain uniform bounds before fixing time, then apply the two-weight estimates for scalar and state-dependent expressions with the same coefficient budgets.
+
+**Scope.** This source estimate alone does not establish cancellation of the center defect, the nonlinear branch or positivity of a law.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_referenceSources`
+after `import DufetelleMath.MathematicalFinance.CIRReferenceSources`. [Lean source](../DufetelleMath/MathematicalFinance/CIRReferenceSources.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Individual quoted puts from a compact smile Jacobian
 
 `dfm.finance.compact-smile-quoted-put-grid` · Level B · Certified
@@ -6954,6 +6971,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCollectedScalarEvolutionInver
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirLightTimeGraphScalarCenteredEquiv`
 after `import DufetelleMath.MathematicalFinance.CIRLightComplementaryGraphs`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightComplementaryGraphs.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Scalar and state-dependent two-weight fluxes at the stationary reference
+
+`dfm.finance.cir-stationary-reference-sources` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate, b ≥ 1, n ≥ 2, locally finite energy measures and nonnegative time horizons. The correlation is continuous in time at each price, with differentiable price jets below order s + 3 and a common bound M through s + 3, where s = n + 1.
+
+**Conclusion.** The pure scalar and state-dependent contributions to both normalized fluxes are realized in the physical two-weight source space. The stationary score budget and |ξ √(a₀ rate/ν)| M work on every initial interval.
+
+**Formal proof.** Extend the time argument by clamping, prove measurability of each price derivative, then use the stationary score formula. For pure terms tensor each scalar jet with the fixed square-root gamma vector at both weights and compute its exact norm. Apply the first-order operator and pair the two channels.
+
+**Scope.** The result concerns the two types of terms for arbitrary independent scalar multipliers. Composition with moments and the nonlinear fixed point require further arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_referenceSources`
+after `import DufetelleMath.MathematicalFinance.CIRReferenceSources`. [Lean source](../DufetelleMath/MathematicalFinance/CIRReferenceSources.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
