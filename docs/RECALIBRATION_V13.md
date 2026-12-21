@@ -365,7 +365,13 @@ Le [domaine de marché](../Foundations/Analysis/WeakMarketSpace.lean) est le gra
 
 Les [deux branches](../DufetelleMath/MathematicalFinance/CIRWeakMarketBranches.lean) de l’équation normalisée sont donc analytiques pour h dans `C([0,T], W^{s+2,∞}(ℝ))`, avec un rayon positif commun aux sous-intervalles initiaux admissibles. L’unicité vaut dans la boule fermée des états. La différentielle en zéro est continue. Sur une boule de marché plus petite, le reste après linéarisation est majoré par C‖h‖² et son écart entre h et k par C max(‖h‖, ‖k‖) ‖h − k‖.
 
-Il reste à relier la formulation normalisée à l’équation distributionnelle, à établir la positivité de la densité complète, puis à traiter la probabilité et les prix.
+L’[annulation au centre compensé](../DufetelleMath/MathematicalFinance/CIRZeroCenter.lean) est une égalité dans le dual d’énergie aux deux poids. La forme locale appliquée à la constante un vaut zéro à toute date. L’identité de dérivation de la dérive localisée tient compte du terme de réaction et du score du test. La version légère vaut aussi pour les représentants de Bochner de l’équation.
+
+L’[échange de divergence](../DufetelleMath/MathematicalFinance/CIRMixedGraphExchange.lean) identifie les deux formes du terme de covariance sur le graphe léger fermé. Pour un incrément c de covariance et q = Qₓ/Q, le flux vertical normalisé vaut √y (c uₓ + (cₓ + c q)u). L’[intégration par parties](../Foundations/Analysis/MixedTestCorrection.lean) transporte la correction w′/w − q du test en prix. Elle ne demande aucune dérivée de q. Les bornes de Hardy et la densité du cœur compact donnent l’égalité pour tous les états et tests du graphe.
+
+Les [inégalités de Gårding locales](../DufetelleMath/MathematicalFinance/CIRLocalBaseGarding.lean) sans rang un sont certifiées aux deux références. On prend le minimum des seuils de l’inverse et de la forme locale pour disposer des deux estimations. Ce seuil est strictement positif et indépendant de l’ordre. Le seuil de l’inverse seul reste inchangé.
+
+Restent le raccordement des flux et du terme de rang un à l’équation de la densité complète, la positivité de celle-ci, la probabilité et les prix.
 
 **Portée du §19.1.** La continuité en temps à chaque prix suffit dans la version stationnaire de l’inverse. Elle couvre par exemple la corrélation sin(tx)/2 sur tout horizon fini. Pour t positif, sa distance uniforme au profil nul vaut 1/2, ce qui exclut la continuité à l’origine en norme uniforme. Les résultats d’inversion concernent le linéarisé à trace nulle. Il reste à établir la branche calibrée non linéaire et ses conclusions financières dans les espaces physiques du manuscrit.
 

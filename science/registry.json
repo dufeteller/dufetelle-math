@@ -12202,6 +12202,55 @@
         "dfm.finance.cir-compensated-weak-market-branch",
         "dfm.finance.cir-stationary-source-branch"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-compensated-center-zero",
+      "title": "Cancellation of the compensated Gaussian center in the closed energy dual",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirGaussianCompensated_localSpatialForm_constant_one_zero",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRZeroCenter",
+      "keywords": [
+        "CIR",
+        "compensated reference",
+        "price localization",
+        "stationary factor",
+        "weak equation"
+      ],
+      "hypotheses": "Shape ν > 1, positive rate, positive reference variance and ξ, b ≥ 1, either factor weight and an energy state with value one and zero horizontal and vertical derivatives.",
+      "conclusion": "At every date, the compensated Gaussian local form vanishes on the constant trial state for every test of finite energy and every vertical test score.",
+      "proof": "The covariance equals the normalized drift divided by ν. The remaining drift and the reaction combine with the localized test score to form a full price derivative. Integrate first on the compact core and extend the dual identity by density. The light Bochner coefficient representatives agree almost everywhere.",
+      "limits": "This cancellation holds at the compensated center. A nonzero stationary forcing is retained at the other reference.",
+      "related": [
+        "dfm.finance.cir-compensated-source-branch"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-mixed-graph-exchange",
+      "title": "Covariance divergence exchange on the closed light CIR energy graph",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirLocalSpatialForm_sub_eq_mixedVerticalForm",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMixedGraphExchange",
+      "keywords": [
+        "CIR",
+        "covariance",
+        "weak divergence",
+        "mixed derivative",
+        "energy graph"
+      ],
+      "hypotheses": "Shape ν > 1 and positive rate. The covariance difference has a C¹ price representative c. With continuous price score q, the bounded classes represent c, its corrected derivative c′ + c q, and the localized score w′/w − q.",
+      "conclusion": "The difference of the two local forms at the specified covariances is the continuous vertical form with coefficients c and c′ + c q, on all light energy states and tests. The other coefficients are unchanged.",
+      "proof": "Apply symmetry of mixed derivatives to the weighted current on interior tests. A second integration by parts transports the localized test correction in the factor direction. The gamma current identity gives the horizontal flux, Hardy bounds the vertical flux, and density gives equality of the continuous bilinear forms.",
+      "limits": "The result is a spatial identity at the light weight. The time-dependent equation for the complete density requires the rank correction and the initial trace.",
+      "related": [
+        "dfm.finance.cir-compensated-center-zero",
+        "dfm.finance.cir-physical-flux-expansion"
+      ]
     }
   ],
   "open_questions": [

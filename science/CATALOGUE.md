@@ -5393,6 +5393,23 @@ after `import DufetelleMath.MathematicalFinance.CIRContinuousCoefficientEvolutio
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Cancellation of the compensated Gaussian center in the closed energy dual
+
+`dfm.finance.cir-compensated-center-zero` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate, positive reference variance and ξ, b ≥ 1, either factor weight and an energy state with value one and zero horizontal and vertical derivatives.
+
+**Conclusion.** At every date, the compensated Gaussian local form vanishes on the constant trial state for every test of finite energy and every vertical test score.
+
+**Formal proof.** The covariance equals the normalized drift divided by ν. The remaining drift and the reaction combine with the localized test score to form a full price derivative. Integrate first on the compact core and extend the dual identity by density. The light Bochner coefficient representatives agree almost everywhere.
+
+**Scope.** This cancellation holds at the compensated center. A nonzero stationary forcing is retained at the other reference.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirGaussianCompensated_localSpatialForm_constant_one_zero`
+after `import DufetelleMath.MathematicalFinance.CIRZeroCenter`. [Lean source](../DufetelleMath/MathematicalFinance/CIRZeroCenter.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Capped reset put as an integral of double-mark prices
 
 `dfm.lsv.threshold-reset-put-mark-prices` · Level B · Certified
@@ -5815,6 +5832,23 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformFluxPriceInitialInterv
 
 Lean declaration `DufetelleMath.MathematicalFinance.gammaTilt_principal_coercivity`
 after `import DufetelleMath.MathematicalFinance.CIRMovingGammaEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingGammaEnergy.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Covariance divergence exchange on the closed light CIR energy graph
+
+`dfm.finance.cir-mixed-graph-exchange` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1 and positive rate. The covariance difference has a C¹ price representative c. With continuous price score q, the bounded classes represent c, its corrected derivative c′ + c q, and the localized score w′/w − q.
+
+**Conclusion.** The difference of the two local forms at the specified covariances is the continuous vertical form with coefficients c and c′ + c q, on all light energy states and tests. The other coefficients are unchanged.
+
+**Formal proof.** Apply symmetry of mixed derivatives to the weighted current on interior tests. A second integration by parts transports the localized test correction in the factor direction. The gamma current identity gives the horizontal flux, Hardy bounds the vertical flux, and density gives equality of the continuous bilinear forms.
+
+**Scope.** The result is a spatial identity at the light weight. The time-dependent equation for the complete density requires the rank correction and the initial trace.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirLocalSpatialForm_sub_eq_mixedVerticalForm`
+after `import DufetelleMath.MathematicalFinance.CIRMixedGraphExchange`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMixedGraphExchange.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
