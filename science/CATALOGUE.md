@@ -5274,6 +5274,23 @@ after `import DufetelleMath.MathematicalFinance.CIRRelativeFluxProfiles`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Assembly of normalized weak fluxes in the two-weight CIR source space
+
+`dfm.finance.cir-paired-flux-assembly` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate, locally finite energy measures, and two normalized components given by compatible weak price jets in the physical pivots of light order n + 1 and heavy order n.
+
+**Conclusion.** One member of the native two-weight source space realizes every normalized component at every derivative order and price center. Its norm is at most the maximum of the sums of the two component bounds at each weight.
+
+**Formal proof.** Pair the components in square time. Pass from interior weak derivatives to the Bochner tests of the finite jet graph. Use equality after restriction at each shared order to obtain membership in the compatible source submodule.
+
+**Scope.** The result assembles data in the domain of the reinforced inverse. It imposes no uniqueness on flux representations of a distribution.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirPairedFluxJet_of_pivots`
+after `import DufetelleMath.MathematicalFinance.CIRPairedFluxAssembly`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPairedFluxAssembly.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Attained continuous price bound for the archived SPX autocall
 
 `dfm.finance.archived-spx-february-optimum` · Level B · Certified
@@ -6631,6 +6648,23 @@ after `import DufetelleMath.MathematicalFinance.CIRAffineProbabilityEveryDate`. 
 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCenteredTimePivot_probability`
 after `import DufetelleMath.MathematicalFinance.CIRTimePivotProbability`. [Lean source](../DufetelleMath/MathematicalFinance/CIRTimePivotProbability.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Price and covariance product terms in the physical two-weight CIR source norm
+
+`dfm.finance.cir-price-covariance-source` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate, nonnegative horizon, locally finite energy measures, n ≥ 2, two uniform scalar multipliers of order s = n + 1, a paired energy state of order n, a real variance level, and measurable price score and covariance fields with bounded classical price jets through s and s + 1 respectively.
+
+**Conclusion.** The two normalized first-order expressions acting on the scalar multiples of √y times the state are realized simultaneously in the source space of the inverse. The value coefficients are a₀ √(rate/ν) (1 + Qx/Q) / 2 and cx + c Qx/Q. The explicit bound uses the two scalar norms, the paired state norm and the coefficient budgets, independently of the localization center and horizon.
+
+**Formal proof.** Compute the classical coefficient jets using the finite binomial formula. Use the extra horizontal price derivative, the low light coordinates controlled by the heavy pivot, and the two-weight product theorem. Reconstruct the physical pivot expressions and assemble both components in a single paired source.
+
+**Scope.** This bound covers the products with the state. Pure scalar terms, analytic composition with the conditional moments, the nonlinear fixed point and probability conclusions are separate steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPairedEnergyJet_priceCovarianceSource`
+after `import DufetelleMath.MathematicalFinance.CIRPriceCovarianceSource`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPriceCovarianceSource.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
