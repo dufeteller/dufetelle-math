@@ -73,6 +73,32 @@ private theorem ae_ae_leibniz_flux_value (k : ℕ) (f : ℕ → U) (F : ℕ → 
 
 variable [SecondCountableTopology Band]
 
+/-- Only low scalar orders need a bounded representative. At the top two light orders
+the continuous fibre is needed only for the complementary state derivatives. -/
+theorem ae_ae_lightMixedPriceFluxJet_of_range (s k : ℕ) (b : ℕ → A) (u : ℕ → U)
+    (b₂ : ℕ → R₂) (uTop : ℕ → V∞) (F : ℕ → Time → Band → ℝ) (G : ℕ → Time → Band → H)
+    (hB : ∀ d < s, ∀ᵐ t ∂τ, ∀ᵐ x ∂μ, b d t x = F d t x)
+    (hU : ∀ d ≤ k, ∀ᵐ t ∂τ, ∀ᵐ x ∂μ, u d t x = G d t x)
+    (hB₂ : ∀ d ≤ k, s ≤ d → ∀ᵐ t ∂τ, ∀ᵐ x ∂μ, b₂ d t x = F d t x)
+    (hUTop : ∀ d, s+d ≤ k → ∀ᵐ t ∂τ, ∀ᵐ x ∂μ, uTop d t x = G d t x) :
+    ∀ᵐ t ∂τ, ∀ᵐ x ∂μ, lightMixedPriceFluxJet s k b u b₂ uTop t x =
+      ∑ d ∈ Finset.range (k+1), (k.choose d : ℝ) • (F d t x • G (k-d) t x) := by
+  unfold lightMixedPriceFluxJet
+  apply ae_ae_leibniz_flux_value
+  intro d hdk
+  have dle : d ≤ k := Nat.le_of_lt_succ (Finset.mem_range.mp hdk)
+  by_cases hd : d < s
+  · simp only [ite_eq_left hd]
+    filter_upwards [ae_ae_bochnerScalarBand (b d) (u (k-d)),hB d hd,hU (k-d) (Nat.sub_le _ _)] with t ht hb hu
+    filter_upwards [ht,hb,hu] with x hx hb' hu'
+    exact hx.trans (congrArg₂ (· • ·) hb' hu')
+  · simp only [ite_eq_right hd]
+    filter_upwards [bochnerBilinearMixed_ae continuousBandVectorMul (uTop (k-d)) (b₂ d),
+      hB₂ d dle (not_lt.mp hd),hUTop (k-d) (by omega)] with t ht hb hu
+    rw [ht]
+    filter_upwards [continuousBandVectorMul_ae (uTop (k-d) t) (b₂ d t),hb,hu] with x hx hb' hu'
+    exact hx.trans (congrArg₂ (· • ·) hb' hu')
+
 /-- The light-weight mixed-norm sum represents the physical scalar-times-fibre
 Leibniz sum when the two norms use representatives of the same fields. -/
 theorem ae_ae_lightMixedPriceFluxJet (s k : ℕ) (b : ℕ → A) (u : ℕ → U)
@@ -82,28 +108,15 @@ theorem ae_ae_lightMixedPriceFluxJet (s k : ℕ) (b : ℕ → A) (u : ℕ → U)
     (hB₂ : ∀ d, ∀ᵐ t ∂τ, ∀ᵐ x ∂μ, b₂ d t x = F d t x)
     (hUTop : ∀ d, ∀ᵐ t ∂τ, ∀ᵐ x ∂μ, uTop d t x = G d t x) :
     ∀ᵐ t ∂τ, ∀ᵐ x ∂μ, lightMixedPriceFluxJet s k b u b₂ uTop t x =
-      ∑ d ∈ Finset.range (k+1), (k.choose d : ℝ) • (F d t x • G (k-d) t x) := by
-  unfold lightMixedPriceFluxJet
-  apply ae_ae_leibniz_flux_value
-  intro d _
-  by_cases hd : d < s
-  · simp only [ite_eq_left hd]
-    filter_upwards [ae_ae_bochnerScalarBand (b d) (u (k-d)),hB d,hU (k-d)] with t ht hb hu
-    filter_upwards [ht,hb,hu] with x hx hb' hu'
-    exact hx.trans (congrArg₂ (· • ·) hb' hu')
-  · simp only [ite_eq_right hd]
-    filter_upwards [bochnerBilinearMixed_ae continuousBandVectorMul (uTop (k-d)) (b₂ d),
-      hB₂ d,hUTop (k-d)] with t ht hb hu
-    rw [ht]
-    filter_upwards [continuousBandVectorMul_ae (uTop (k-d) t) (b₂ d t),hb,hu] with x hx hb' hu'
-    exact hx.trans (congrArg₂ (· • ·) hb' hu')
+      ∑ d ∈ Finset.range (k+1), (k.choose d : ℝ) • (F d t x • G (k-d) t x) :=
+  ae_ae_lightMixedPriceFluxJet_of_range s k b u b₂ uTop F G
+    (fun d _ => hB d) (fun d _ => hU d) (fun d _ _ => hB₂ d) (fun d _ => hUTop d)
 
-/-- The heavy-weight mixed-norm sum has the same physical representative through
-the heavy top order. -/
-theorem ae_ae_heavyMixedPriceFluxJet {s k : ℕ} (hk : k ≤ s) (b : ℕ → A) (u : ℕ → U)
+/-- At the heavy level only scalar orders strictly below s require a uniform representative. -/
+theorem ae_ae_heavyMixedPriceFluxJet_of_range {s k : ℕ} (hk : k ≤ s) (b : ℕ → A) (u : ℕ → U)
     (b₂ : R∞) (u₂ : V₂) (F : ℕ → Time → Band → ℝ) (G : ℕ → Time → Band → H)
-    (hB : ∀ d, ∀ᵐ t ∂τ, ∀ᵐ x ∂μ, b d t x = F d t x)
-    (hU : ∀ d, ∀ᵐ t ∂τ, ∀ᵐ x ∂μ, u d t x = G d t x)
+    (hB : ∀ d < s, ∀ᵐ t ∂τ, ∀ᵐ x ∂μ, b d t x = F d t x)
+    (hU : ∀ d ≤ k, ∀ᵐ t ∂τ, ∀ᵐ x ∂μ, u d t x = G d t x)
     (hB₂ : ∀ᵐ t ∂τ, ∀ᵐ x ∂μ, b₂ t x = F s t x)
     (hU₂ : ∀ᵐ t ∂τ, ∀ᵐ x ∂μ, u₂ t x = G 0 t x) :
     ∀ᵐ t ∂τ, ∀ᵐ x ∂μ, heavyMixedPriceFluxJet s k b u b₂ u₂ t x =
@@ -114,7 +127,7 @@ theorem ae_ae_heavyMixedPriceFluxJet {s k : ℕ} (hk : k ≤ s) (b : ℕ → A) 
   have hdk : d ≤ k := Nat.le_of_lt_succ (Finset.mem_range.mp hd)
   by_cases hs : d < s
   · simp only [ite_eq_left hs]
-    filter_upwards [ae_ae_bochnerScalarBand (b d) (u (k-d)),hB d,hU (k-d)] with t ht hb hu
+    filter_upwards [ae_ae_bochnerScalarBand (b d) (u (k-d)),hB d hs,hU (k-d) (Nat.sub_le _ _)] with t ht hb hu
     filter_upwards [ht,hb,hu] with x hx hb' hu'
     exact hx.trans (congrArg₂ (· • ·) hb' hu')
   · have hd_eq : d = s := by omega
@@ -126,5 +139,18 @@ theorem ae_ae_heavyMixedPriceFluxJet {s k : ℕ} (hk : k ≤ s) (b : ℕ → A) 
     rw [ht]
     filter_upwards [continuousBandVectorMul_ae (u₂ t) (b₂ t),hb,hu] with x hx hb' hu'
     exact hx.trans (congrArg₂ (· • ·) hb' hu')
+
+/-- The heavy-weight mixed-norm sum has the same physical representative through
+the heavy top order. -/
+theorem ae_ae_heavyMixedPriceFluxJet {s k : ℕ} (hk : k ≤ s) (b : ℕ → A) (u : ℕ → U)
+    (b₂ : R∞) (u₂ : V₂) (F : ℕ → Time → Band → ℝ) (G : ℕ → Time → Band → H)
+    (hB : ∀ d, ∀ᵐ t ∂τ, ∀ᵐ x ∂μ, b d t x = F d t x)
+    (hU : ∀ d, ∀ᵐ t ∂τ, ∀ᵐ x ∂μ, u d t x = G d t x)
+    (hB₂ : ∀ᵐ t ∂τ, ∀ᵐ x ∂μ, b₂ t x = F s t x)
+    (hU₂ : ∀ᵐ t ∂τ, ∀ᵐ x ∂μ, u₂ t x = G 0 t x) :
+    ∀ᵐ t ∂τ, ∀ᵐ x ∂μ, heavyMixedPriceFluxJet s k b u b₂ u₂ t x =
+      ∑ d ∈ Finset.range (k+1), (k.choose d : ℝ) • (F d t x • G (k-d) t x) :=
+  ae_ae_heavyMixedPriceFluxJet_of_range hk b u b₂ u₂ F G
+    (fun d _ => hB d) (fun d _ => hU d) hB₂ hU₂
 
 end DufetelleMath.Analysis

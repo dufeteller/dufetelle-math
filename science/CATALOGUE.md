@@ -5563,6 +5563,23 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryMatchedPairedBudget
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Compatible weak Leibniz products in two weighted families of price bands
+
+`dfm.finance.cir-two-weight-weak-product` · Level B · Certified
+
+**Hypotheses.** Order s ≥ 1, scalar band bounds and weak tests through s + 1, compatible square-time Hilbert fibre jets through s + 1 and s, a uniform time bound through light order two and a bounded map identifying the undifferentiated heavy and light fibres.
+
+**Conclusion.** There exist weighted weak product jets through s + 1 and s with explicit bounds independent of the center and the time measure. At all common orders their representatives agree after the change of fibre, simultaneously at all integer centers for almost every time.
+
+**Formal proof.** Use the Sobolev graph on each unit interval to obtain the strong low coordinates. Apply mixed estimates, reconstruct the smooth weighted sections by a summable envelope and identify the Leibniz sums by weak tests. Uniqueness of derivatives propagates order-zero compatibility to every common order.
+
+**Scope.** This is a product theorem for specified inputs. The identification of these inputs for a physical pair, flux assembly and the nonlinear branch are separate steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.hasCIRTwoWeightFibreProduct_of_jets`
+after `import DufetelleMath.MathematicalFinance.CIRTwoWeightFibreProduct`. [Lean source](../DufetelleMath/MathematicalFinance/CIRTwoWeightFibreProduct.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Compensated CIR Gaussian price reference and spot expectation
 
 `dfm.finance.cir-compensated-price-gaussian-law` · Level B · Certified
@@ -6376,6 +6393,23 @@ after `import DufetelleMath.MathematicalFinance.CIRNegativePartLocality`. [Lean 
 
 Lean declaration `DufetelleMath.MathematicalFinance.ae_nonneg_cirLocalEvolution_pivotTrace`
 after `import DufetelleMath.MathematicalFinance.CIRLocalPivotPositivity`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLocalPivotPositivity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### One additional price derivative for square-root observations of CIR states
+
+`dfm.finance.cir-square-root-energy-jet` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate, nonnegative horizon, either CIR weight, local finiteness of the energy measures and a physical weak energy jet of order n.
+
+**Conclusion.** The factor-valued observations of √y times the state form a square-time price jet through order n + 1. Its norm at each center is bounded by an explicit multiple of the energy jet norm. Weak tests hold on a common full set of times and the unweighted representatives agree across price centers.
+
+**Formal proof.** Identify the price derivative by the horizontal component of the closed energy graph. Use Hardy for the first coordinate and the rescaled horizontal component for the last. Transfer to factor sections by the pivot isometry and compare representatives under changes of center.
+
+**Scope.** The bound concerns the square-time fibres. The essential time bound on low light orders also uses the heavy pivot.
+
+Lean declaration `DufetelleMath.MathematicalFinance.isCIRFibreJet_of_energy`
+after `import DufetelleMath.MathematicalFinance.CIREnergyFibreSeq`. [Lean source](../DufetelleMath/MathematicalFinance/CIREnergyFibreSeq.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

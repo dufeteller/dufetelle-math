@@ -11727,6 +11727,55 @@
         "dfm.finance.cir-uniform-scalar-relative-expansion"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-square-root-energy-jet",
+      "title": "One additional price derivative for square-root observations of CIR states",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.isCIRFibreJet_of_energy",
+      "import_module": "DufetelleMath.MathematicalFinance.CIREnergyFibreSeq",
+      "keywords": [
+        "CIR",
+        "Hardy inequality",
+        "horizontal energy",
+        "price derivative",
+        "localization"
+      ],
+      "hypotheses": "Shape ν > 1, positive rate, nonnegative horizon, either CIR weight, local finiteness of the energy measures and a physical weak energy jet of order n.",
+      "conclusion": "The factor-valued observations of √y times the state form a square-time price jet through order n + 1. Its norm at each center is bounded by an explicit multiple of the energy jet norm. Weak tests hold on a common full set of times and the unweighted representatives agree across price centers.",
+      "proof": "Identify the price derivative by the horizontal component of the closed energy graph. Use Hardy for the first coordinate and the rescaled horizontal component for the last. Transfer to factor sections by the pivot isometry and compare representatives under changes of center.",
+      "limits": "The bound concerns the square-time fibres. The essential time bound on low light orders also uses the heavy pivot.",
+      "related": [
+        "dfm.finance.cir-uniform-scalar-jet-fibre-products"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-two-weight-weak-product",
+      "title": "Compatible weak Leibniz products in two weighted families of price bands",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.hasCIRTwoWeightFibreProduct_of_jets",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRTwoWeightFibreProduct",
+      "keywords": [
+        "CIR",
+        "mixed norm",
+        "two weights",
+        "Leibniz rule",
+        "weak derivatives"
+      ],
+      "hypotheses": "Order s ≥ 1, scalar band bounds and weak tests through s + 1, compatible square-time Hilbert fibre jets through s + 1 and s, a uniform time bound through light order two and a bounded map identifying the undifferentiated heavy and light fibres.",
+      "conclusion": "There exist weighted weak product jets through s + 1 and s with explicit bounds independent of the center and the time measure. At all common orders their representatives agree after the change of fibre, simultaneously at all integer centers for almost every time.",
+      "proof": "Use the Sobolev graph on each unit interval to obtain the strong low coordinates. Apply mixed estimates, reconstruct the smooth weighted sections by a summable envelope and identify the Leibniz sums by weak tests. Uniqueness of derivatives propagates order-zero compatibility to every common order.",
+      "limits": "This is a product theorem for specified inputs. The identification of these inputs for a physical pair, flux assembly and the nonlinear branch are separate steps.",
+      "related": [
+        "dfm.finance.cir-square-root-energy-jet",
+        "dfm.finance.cir-uniform-scalar-jet-fibre-products"
+      ]
     }
   ],
   "open_questions": [

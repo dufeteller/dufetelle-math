@@ -86,6 +86,8 @@ import Foundations.Analysis.ContinuousBandMixedProducts
 import Foundations.Analysis.ContinuousBandMixedProductRepresentatives
 import Foundations.Analysis.BochnerSquareSectionNorm
 import Foundations.Analysis.WeakVectorPriceJetProductTests
+import Foundations.Analysis.BochnerSquareSections
+import Foundations.Analysis.BochnerPriceJetProduct
 import Foundations.Analysis.BinomialPriceProductBudget
 import Foundations.Analysis.ContinuousTimeBandProducts
 import Foundations.Analysis.ContinuousScalarPriceJetProduct
@@ -99,6 +101,8 @@ import Foundations.Analysis.WeightedPriceBochnerBandTrace
 import Foundations.Analysis.UniformScalarPriceTimeRepresentative
 import Foundations.Analysis.WeightedPriceSobolevBand
 import Foundations.Analysis.WeightedHilbertPriceSobolevBand
+import Foundations.Analysis.BochnerHilbertPriceBand
+import Foundations.Analysis.WeakPriceJetMap
 import Foundations.Analysis.ContinuousWeightedHilbertPriceBand
 import Foundations.Analysis.ClassEvolutionOrbitEquation
 import Foundations.Analysis.WeakFiniteJetGraph
