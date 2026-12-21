@@ -5325,6 +5325,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalBochnerFluxIncrement`
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Bounded linear factor moments of the two-weight physical energy jet
+
+`dfm.finance.cir-paired-linear-moment` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate and time horizon, locally finite energy measures and physical order n. The smooth factor profile ψ and horizontal profile ψx are square integrable under the gamma law and satisfy ψx √m = ψ almost everywhere.
+
+**Conclusion.** One bounded real-linear operator sends the paired state to the scalar time jet of order s = n + 1 and realizes the factor pairing through s at every date and localization center. Its norm is at most max(A, (s + 2) max(A,D)), where A and D are the gamma L² norms of ψ and ψx.
+
+**Formal proof.** Use the light coordinates and pivot compatibility of the physical pair to assemble the scalar jet, including the square-time derivative of order s + 1. Its order-zero continuous traces determine the entire jet. Linearity of the observed moment and the uniform bound give the continuous linear operator.
+
+**Scope.** This projection is defined on a positive time horizon. The bound is independent of its length. It concerns gamma moments of the relative physical state.
+
+Lean declaration `DufetelleMath.MathematicalFinance.hasCIRPairedMoment_of_profile`
+after `import DufetelleMath.MathematicalFinance.CIRPairedMomentLinear`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPairedMomentLinear.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### CIR Gårding estimates at the compensated Gaussian reference
 
 `dfm.finance.cir-compensated-gaussian-garding` · Level B · Certified
@@ -6240,6 +6257,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPhysicalIn
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussianProduct_fluxBalance`
 after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianProductCurrent`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianProductCurrent.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Joint analytic price and covariance multipliers of the market and physical CIR state
+
+`dfm.finance.cir-physical-moment-expansion` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate and horizon, locally finite energy measures and s = n + 1 ≥ 2. Market inputs belong to the uniform scalar time algebra and states to the compatible two-weight physical energy jet.
+
+**Conclusion.** Two bounded linear projections give πu and π(mu) through all price coordinates up to s. The quotient (1 + h)(1 + πu)/(1 + π(mu)) and its positive square root are analytic near zero, with linear parts h + πu − π(mu) and half of it. One ball supports the pointwise identities, positivity and both quadratic and two-point remainder bounds. Each perturbed relative moment lies in [1/2, 3/2] under the explicit common norm condition.
+
+**Formal proof.** Use the profiles 1 and m with their exact gamma moments. Compose the three-variable scalar expansion with the market projection and the two physical moment operators. Track the rescaling between the uniform scalar norm and the algebra norm in the pullback estimates.
+
+**Scope.** The expansion concerns the scalar multipliers. Analyticity of the full physical source, a nonlinear fixed point and positivity of a probability law require separate arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPairedEnergyJet_relativeExpansion`
+after `import DufetelleMath.MathematicalFinance.CIRPhysicalMomentExpansion`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalMomentExpansion.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

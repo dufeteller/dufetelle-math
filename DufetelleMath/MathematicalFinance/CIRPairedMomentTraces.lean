@@ -46,7 +46,9 @@ noncomputable abbrev cirScalarMomentStructure (n : ℕ) :=
 noncomputable def cirScalarMomentRead (n : ℕ) (j : ℤ) (t : Dates) (k : Fin (n+1+1)) (u : Y[n]) : W[j] :=
   ((u.val j).val.1 t).val k
 
-private abbrev momentLinearProperty {X Y ι Θ κ : Type} {W : ι → Type}
+/-- Continuous linear realization of the prescribed family of scalar observations.
+The two normed structures are passed as dependent pairs. -/
+def HasBoundedLinearMomentTraces {X Y ι Θ κ : Type} {W : ι → Type}
     (σ : Σ G : NormedAddCommGroup X, @NormedSpace ℝ X _ G.toSeminormedAddCommGroup)
     (δ : Σ G : NormedAddCommGroup Y, @NormedSpace ℝ Y _ G.toSeminormedAddCommGroup)
     (p : ∀ j, Θ → κ → Y → W j) (a : ∀ j, Θ → κ → X → W j) (K : ℝ) : Prop :=
@@ -64,7 +66,7 @@ noncomputable def cirPairedMomentTrace (n : ℕ) {ψ : ℝ → ℝ} (hψ : MemLp
 /-- A bounded linear operator into the uniform scalar jet with the prescribed
 physical moment at every order, date and localization center. -/
 def HasCIRPairedMoment (n : ℕ) {ψ : ℝ → ℝ} (hψ : MemLp ψ 2 γ) (K : ℝ) : Prop :=
-  @momentLinearProperty _ _ ℤ Dates (Fin (n+1+1)) (fun j => W[j])
+  @HasBoundedLinearMomentTraces _ _ ℤ Dates (Fin (n+1+1)) (fun j => W[j])
     N[n] (cirScalarMomentStructure hT n)
     (cirScalarMomentRead hT n)
     (cirPairedMomentTrace hν hr hT n hψ) K

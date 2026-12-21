@@ -11998,6 +11998,56 @@
       "related": [
         "dfm.finance.cir-price-covariance-source"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-paired-linear-moment",
+      "title": "Bounded linear factor moments of the two-weight physical energy jet",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.hasCIRPairedMoment_of_profile",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPairedMomentLinear",
+      "keywords": [
+        "CIR",
+        "moment",
+        "two weights",
+        "continuous trace",
+        "weak derivative"
+      ],
+      "hypotheses": "Shape ν > 1, positive rate and time horizon, locally finite energy measures and physical order n. The smooth factor profile ψ and horizontal profile ψx are square integrable under the gamma law and satisfy ψx √m = ψ almost everywhere.",
+      "conclusion": "One bounded real-linear operator sends the paired state to the scalar time jet of order s = n + 1 and realizes the factor pairing through s at every date and localization center. Its norm is at most max(A, (s + 2) max(A,D)), where A and D are the gamma L² norms of ψ and ψx.",
+      "proof": "Use the light coordinates and pivot compatibility of the physical pair to assemble the scalar jet, including the square-time derivative of order s + 1. Its order-zero continuous traces determine the entire jet. Linearity of the observed moment and the uniform bound give the continuous linear operator.",
+      "limits": "This projection is defined on a positive time horizon. The bound is independent of its length. It concerns gamma moments of the relative physical state.",
+      "related": [
+        "dfm.finance.cir-paired-moment-jet"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-physical-moment-expansion",
+      "title": "Joint analytic price and covariance multipliers of the market and physical CIR state",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirPairedEnergyJet_relativeExpansion",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPhysicalMomentExpansion",
+      "keywords": [
+        "CIR",
+        "analyticity",
+        "relative moments",
+        "price multiplier",
+        "quadratic remainder"
+      ],
+      "hypotheses": "Shape ν > 1, positive rate and horizon, locally finite energy measures and s = n + 1 ≥ 2. Market inputs belong to the uniform scalar time algebra and states to the compatible two-weight physical energy jet.",
+      "conclusion": "Two bounded linear projections give πu and π(mu) through all price coordinates up to s. The quotient (1 + h)(1 + πu)/(1 + π(mu)) and its positive square root are analytic near zero, with linear parts h + πu − π(mu) and half of it. One ball supports the pointwise identities, positivity and both quadratic and two-point remainder bounds. Each perturbed relative moment lies in [1/2, 3/2] under the explicit common norm condition.",
+      "proof": "Use the profiles 1 and m with their exact gamma moments. Compose the three-variable scalar expansion with the market projection and the two physical moment operators. Track the rescaling between the uniform scalar norm and the algebra norm in the pullback estimates.",
+      "limits": "The expansion concerns the scalar multipliers. Analyticity of the full physical source, a nonlinear fixed point and positivity of a probability law require separate arguments.",
+      "related": [
+        "dfm.finance.cir-paired-linear-moment",
+        "dfm.finance.cir-stationary-reference-sources",
+        "dfm.finance.cir-gaussian-reference-sources"
+      ]
     }
   ],
   "open_questions": [
