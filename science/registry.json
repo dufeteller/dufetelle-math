@@ -11802,6 +11802,55 @@
         "dfm.finance.cir-two-weight-weak-product",
         "dfm.finance.cir-uniform-scalar-time-algebra"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-joint-pivot-product",
+      "title": "Physical joint pivot realization of the two-weight CIR product",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirPairedEnergyJet_scalarPivotProduct",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPhysicalPivotProduct",
+      "keywords": [
+        "CIR",
+        "two weights",
+        "factor sections",
+        "weak derivative",
+        "physical tests"
+      ],
+      "hypotheses": "Shape ν > 1, positive rate, nonnegative horizon, locally finite energy measures, order n ≥ 2, scalar multiplier of order s = n + 1 and a paired physical energy jet of order n.",
+      "conclusion": "The product of the multiplier by √y times the state has price jets in the joint price-factor pivots through s + 1 and s, with the original section bounds. All compact interior tests hold at common dates. The physical representatives agree across centers and between weights at all shared orders.",
+      "proof": "Invert the isometry of factor sections in square time. Use scalar pairings of sections to identify the strong derivative of price translations and hence all interior weak tests. Reconstruct the two jets and transfer the changes of center and factor measure.",
+      "limits": "The result concerns the product before application of the first-order source operators.",
+      "related": [
+        "dfm.finance.cir-physical-two-weight-product"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-first-order-product-source",
+      "title": "First-order normalized source terms from two-weight CIR products",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.HasCIRTwoWeightFibreProduct.exists_source",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRFirstOrderProductSource",
+      "keywords": [
+        "CIR",
+        "price derivative",
+        "flux",
+        "two weights",
+        "measurable coefficient"
+      ],
+      "hypotheses": "Compatible Hilbert-valued product jets of light order n + 2 and heavy order n + 1, a bounded factor observation and measurable coefficients b and c with uniformly bounded classical price jets through n + 1.",
+      "conclusion": "The source b ∂x + c applied to the product has compatible section jets through n + 1 and n. Their budgets are explicit and use only the derivatives of the coefficients through the output order. At each center the values agree almost everywhere with the first two Leibniz coordinates in the indicated expression.",
+      "proof": "Truncate and differentiate both weak jets. Apply mixed Bochner multiplication with the binomial bounds. Check order-zero agreement and recover the other orders by uniqueness of the weak derivatives. Add the two normalized components of the expression.",
+      "limits": "The coefficients are inputs to this estimate. Substitution of the price and covariance coefficients and the nonlinear fixed point require further arguments.",
+      "related": [
+        "dfm.finance.cir-joint-pivot-product",
+        "dfm.finance.cir-two-weight-weak-product"
+      ]
     }
   ],
   "open_questions": [

@@ -87,6 +87,7 @@ import Foundations.Analysis.ContinuousBandMixedProductRepresentatives
 import Foundations.Analysis.BochnerSquareSectionNorm
 import Foundations.Analysis.WeakVectorPriceJetProductTests
 import Foundations.Analysis.BochnerSquareSections
+import Foundations.Analysis.MeasurablePriceJetMultiplier
 import Foundations.Analysis.BochnerPriceJetProduct
 import Foundations.Analysis.BinomialPriceProductBudget
 import Foundations.Analysis.ContinuousTimeBandProducts

@@ -5954,6 +5954,23 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformScalarBoundedEvaluatio
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### First-order normalized source terms from two-weight CIR products
+
+`dfm.finance.cir-first-order-product-source` · Level B · Certified
+
+**Hypotheses.** Compatible Hilbert-valued product jets of light order n + 2 and heavy order n + 1, a bounded factor observation and measurable coefficients b and c with uniformly bounded classical price jets through n + 1.
+
+**Conclusion.** The source b ∂x + c applied to the product has compatible section jets through n + 1 and n. Their budgets are explicit and use only the derivatives of the coefficients through the output order. At each center the values agree almost everywhere with the first two Leibniz coordinates in the indicated expression.
+
+**Formal proof.** Truncate and differentiate both weak jets. Apply mixed Bochner multiplication with the binomial bounds. Check order-zero agreement and recover the other orders by uniqueness of the weak derivatives. Add the two normalized components of the expression.
+
+**Scope.** The coefficients are inputs to this estimate. Substitution of the price and covariance coefficients and the nonlinear fixed point require further arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.HasCIRTwoWeightFibreProduct.exists_source`
+after `import DufetelleMath.MathematicalFinance.CIRFirstOrderProductSource`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFirstOrderProductSource.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Fixed-pivot inverse on the full physical CIR graph
 
 `dfm.finance.cir-full-fixed-pivot-inverse` · Level B · Certified
@@ -6495,6 +6512,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPointwisePhysicalInverse`. [L
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirLinearizedSpatialForm_integral`
 after `import DufetelleMath.MathematicalFinance.CIRLinearizedSpatialForm`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLinearizedSpatialForm.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Physical joint pivot realization of the two-weight CIR product
+
+`dfm.finance.cir-joint-pivot-product` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate, nonnegative horizon, locally finite energy measures, order n ≥ 2, scalar multiplier of order s = n + 1 and a paired physical energy jet of order n.
+
+**Conclusion.** The product of the multiplier by √y times the state has price jets in the joint price-factor pivots through s + 1 and s, with the original section bounds. All compact interior tests hold at common dates. The physical representatives agree across centers and between weights at all shared orders.
+
+**Formal proof.** Invert the isometry of factor sections in square time. Use scalar pairings of sections to identify the strong derivative of price translations and hence all interior weak tests. Reconstruct the two jets and transfer the changes of center and factor measure.
+
+**Scope.** The result concerns the product before application of the first-order source operators.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPairedEnergyJet_scalarPivotProduct`
+after `import DufetelleMath.MathematicalFinance.CIRPhysicalPivotProduct`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalPivotProduct.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
