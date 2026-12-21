@@ -383,7 +383,11 @@ Les [deux branches de marché](../DufetelleMath/MathematicalFinance/CIRPositiveM
 
 La [tolérance de perturbation](../DufetelleMath/MathematicalFinance/CIRLightTolerance.lean) est choisie sur la bande de centre zéro avant les rayons, puis la durée. Le [transport des traces](../DufetelleMath/MathematicalFinance/CIRPivotTransfer.lean) étend la conclusion aux autres bandes et au poids lourd. Les seuils de variance sont les minima des seuils de l’inverse et de la forme locale, indépendants de l’ordre. Le cas stationnaire conserve la continuité temporelle à chaque prix et une durée initiale positive. Le cas compensé couvre tout l’horizon fixé. Les rayons sont communs aux sous-intervalles initiaux de durée positive.
 
-Restent à établir la masse un, le passage au générateur physique et à la loi faible, puis les prix marqués et leur adjoint.
+Les [lois physiques des deux branches](../DufetelleMath/MathematicalFinance/CIRMassMarketBranches.lean) sont des probabilités à chaque date, y compris aux deux extrémités. La [trace initiale](../DufetelleMath/MathematicalFinance/CIRPhysicalProbability.lean) restitue le produit de référence. La perturbation u est intégrable et d’intégrale nulle sous le produit à la date considérée. La preuve ne suppose aucune annulation de la marginale en prix.
+
+Le [test de masse](../DufetelleMath/MathematicalFinance/CIRMassReferences.lean) est le quotient de la densité de prix par le poids central. Les flux s’annulent contre ce test. Dans le cas compensé, sa dérivée temporelle annule la réaction. La [règle de dérivation du couplage](../Foundations/Analysis/PivotConservation.lean) donne la conservation sur la trace continue. Les rayons, les durées et les seuils des branches positives restent inchangés.
+
+Restent à établir l’intégrabilité en espace-temps, l’équation marginale, le passage au générateur physique et à la loi faible, puis les prix marqués et leur adjoint.
 
 **Portée du §19.1.** La continuité en temps à chaque prix suffit dans la version stationnaire de l’inverse. Elle couvre par exemple la corrélation sin(tx)/2 sur tout horizon fini. Pour t positif, sa distance uniforme au profil nul vaut 1/2, ce qui exclut la continuité à l’origine en norme uniforme. Les résultats d’inversion concernent le linéarisé à trace nulle. Il reste à établir la branche calibrée non linéaire et ses conclusions financières dans les espaces physiques du manuscrit.
 

@@ -48,6 +48,8 @@ import Foundations.Analysis.EvolutionDenseClassTransfer
 import Foundations.Analysis.EvolutionMatchedHeavyClass
 import Foundations.Analysis.ZeroTracePivotContinuity
 import Foundations.Analysis.ZeroTracePivotTraceMap
+import Foundations.Analysis.DualTest
+import Foundations.Analysis.PivotConservation
 import Foundations.Analysis.ZeroTracePivotObservationClosure
 import Foundations.Analysis.ContinuousClosedSubmoduleTimeLift
 import Foundations.Analysis.ClosedSubmoduleBochnerLift

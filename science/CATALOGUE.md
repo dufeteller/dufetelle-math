@@ -8028,6 +8028,40 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalPairedSolveUnique`. [
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Unit physical mass for the analytic compensated CIR market branch
+
+`dfm.finance.cir-compensated-market-probability` · Level B · Certified
+
+**Hypotheses.** Positive horizon, shape ν > 1, positive rate and volatility of volatility, b > 1, positive reference variance below the common compensated cutoff, n ≥ 2. The compensated correlation stays fixed. The scalar market domain is continuous in time with price regularity W^{n+3,∞}.
+
+**Conclusion.** At every date on every positive initial interval, the analytic branch defines a probability with density 1 + u relative to the current compensated price and gamma product. The perturbation is integrable with integral zero. At time zero the measure is the unperturbed product.
+
+**Formal proof.** Test the light equation against the ratio of the current Gaussian price density to the central band weight. Its time derivative cancels the reaction in the dual pairing and both fluxes vanish against this test. Use the continuous trace and nonnegativity of the market branch.
+
+**Scope.** These are one-time probabilities. Identification with a weak diffusion law and the marked price problem remain separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_probabilityMarketBranch`
+after `import DufetelleMath.MathematicalFinance.CIRMassMarketBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMassMarketBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Unit physical mass on the stationary reference CIR market branch
+
+`dfm.finance.cir-stationary-market-probability` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate and volatility of volatility, b > 1, positive horizon, s ≥ 4. Correlation is continuous in time at each price, bounded by r < 1 with bounded price derivatives through s + 3. Positive reference variance below the common stationary cutoff.
+
+**Conclusion.** For a common positive duration and market ball, the physical law starts at the reference product and is a probability at every date on each shorter positive interval. The relative perturbation is integrable with mean zero under the product reference.
+
+**Formal proof.** The stationary price density divided by the central weight cancels the price score. The factor derivative and the reaction vanish. Zero initial trace gives zero mass pairing throughout, then nonnegativity gives normalization.
+
+**Scope.** No vanishing price marginal of the perturbation is assumed. The scalar evolution, weak path law and marked prices require further results.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_probabilityMarketBranch`
+after `import DufetelleMath.MathematicalFinance.CIRMassMarketBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMassMarketBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Unit-band Sobolev estimate for the normalized CIR moment
 
 `dfm.finance.cir-normalized-moment-unit-band-sobolev` · Level B · Certified
