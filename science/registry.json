@@ -12498,6 +12498,55 @@
         "dfm.finance.cir-stationary-market-probability",
         "dfm.finance.cir-compensated-market-projection"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-light-generator-adjoint",
+      "title": "Adjoint of the closed light CIR form against physical tests",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirLocalSpatialForm_generator",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRLocalSpatialGenerator",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "closed form",
+        "integration by parts",
+        "generator"
+      ],
+      "hypotheses": "Shape ν > 1, positive rate, light localization band. A is C¹, C is continuous and F is smooth. The coefficient profile matches A, C and the logarithmic derivative of the reference ratio F. The test is smooth with compact support on the full plane and its lift represents F times the test. D represents the reaction times the lifted test.",
+      "conclusion": "For every state in the closed energy graph the local form on the lifted test equals minus the pairing with the physical generator multiplied by F, plus the pivot pairing with D.",
+      "proof": "Apply price and factor integration by parts on the closed graph, collect the mixed and diagonal derivatives and cancel the localization score against the derivative of F.",
+      "limits": "This identity concerns the spatial form. No evolution in time is assumed.",
+      "related": [
+        "dfm.finance.cir-compensated-market-projection",
+        "dfm.finance.cir-stationary-market-projection"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-light-generator-forward",
+      "title": "Forward equation for a physical trace of the normalized light evolution",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirGeneratorEquation_forward",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRGeneratorForward",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "forward equation",
+        "physical trace",
+        "moving test"
+      ],
+      "hypotheses": "Positive horizon, shape ν > 1, positive rate. A moving reference ratio with its time derivative, the graph unit, a zero-trace evolution satisfying the normalized variational equation almost everywhere, and the corresponding nonnegative physical measure trace.",
+      "conclusion": "For every smooth compactly supported test on the whole plane the physical generator integral is integrable in time and its integral up to any date equals the change of the test expectation since time zero.",
+      "proof": "Pair the equation with the moving lift. The time derivative of the reference cancels the reaction term of the adjoint. Use the continuous pivot trace to identify both endpoints, and change measure almost everywhere in time for the generator.",
+      "limits": "The statement assumes a normalized evolution. Instantiation for each market branch and realization on path space are separate steps.",
+      "related": [
+        "dfm.finance.cir-light-generator-adjoint"
+      ]
     }
   ],
   "open_questions": [

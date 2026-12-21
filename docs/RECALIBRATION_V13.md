@@ -391,7 +391,9 @@ La [projection physique de la variance](../DufetelleMath/MathematicalFinance/CIR
 
 La [courbe de lois](../DufetelleMath/MathematicalFinance/CIRSpaceTimeLaw.lean) est continue au sens faible et sur tout ensemble borélien. Ses moments absolus du facteur de chaque ordre entier sont continus, y compris aux extrémités. Le [noyau de probabilités](../DufetelleMath/MathematicalFinance/CIRPhysicalLawKernel.lean) associe à une date la loi à cette date. Les [deux dérives et trois entrées de covariance](../DufetelleMath/MathematicalFinance/CIRSpaceTimeCoefficients.lean) sont intégrables à chaque date et en espace-temps pour toute mesure de temps finie.
 
-Restent à établir les équations faibles du générateur et de la marginale, la loi de diffusion, puis les prix marqués et leur adjoint.
+Le [calcul de l’adjoint spatial](../DufetelleMath/MathematicalFinance/CIRLocalSpatialGenerator.lean) sur le graphe léger fermé accepte les tests lisses à support compact du plan entier, y compris ceux qui rencontrent y = 0. Dans le [bilan temporel](../DufetelleMath/MathematicalFinance/CIRGeneratorBalance.lean), la dérivée du rapport de référence compense le terme de réaction. Pour une évolution normalisée vérifiant ces identités et ayant la trace physique requise, [l’équation faible du générateur](../DufetelleMath/MathematicalFinance/CIRGeneratorForward.lean) vaut à chaque date de l’intervalle fermé.
+
+Restent à appliquer cette identité aux deux branches, à établir l’équation marginale et la loi de diffusion, puis à traiter les prix marqués et leur adjoint.
 
 **Portée du §19.1.** La continuité en temps à chaque prix suffit dans la version stationnaire de l’inverse. Elle couvre par exemple la corrélation sin(tx)/2 sur tout horizon fini. Pour t positif, sa distance uniforme au profil nul vaut 1/2, ce qui exclut la continuité à l’origine en norme uniforme. Les résultats d’inversion concernent le linéarisé à trace nulle. Il reste à établir la branche calibrée non linéaire et ses conclusions financières dans les espaces physiques du manuscrit.
 

@@ -67,6 +67,35 @@ private theorem ac_dual_test {a : ℝ → V →L[ℝ] ℝ} {p : ℝ → V} {T C 
       exact ((a s-a t).le_opNorm _).trans
         (mul_le_mul_of_nonneg_left ((hM s hs).trans (le_abs_self M)) (norm_nonneg _))
 
+/-- Integrating the derivative of a moving dual pairing. A bound on the
+pairing with a fixed dual value suffices for absolute continuity. -/
+theorem dual_test_balance {a : ℝ → V →L[ℝ] ℝ} {p : ℝ → V} {T C : ℝ} (b : ℝ → ℝ)
+    (hT : 0 ≤ T) (ha : AbsolutelyContinuousOnInterval a 0 T)
+    (hp : ContinuousOn p (Icc 0 T))
+    (h : ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ‖a t (p s) - a t (p t)‖ ≤ C * ‖s-t‖)
+    (hd : ∀ᵐ t ∂volume.restrict (Ioo 0 T), ∃ w : V →L[ℝ] ℝ, HasDerivAt a w t ∧
+        HasDerivAt (fun s => a t (p s)) (b t - w (p t)) t) :
+    IntegrableOn b (Ioc 0 T) ∧ ∀ t ∈ Icc 0 T, a t (p t) - a 0 (p 0) = ∫ s in Ioc 0 t, b s := by
+  let q := fun t => a t (p t)
+  have hc : AbsolutelyContinuousOnInterval q 0 T := ac_dual_test hT ha hp h
+  have he : deriv q =ᵐ[volume.restrict (Ioo 0 T)] b := by
+    filter_upwards [hd,ae_restrict_mem measurableSet_Ioo] with s hs hs'
+    obtain ⟨w,hw,hw'⟩ := hs
+    have hcp := hp.continuousAt (mem_of_superset (isOpen_Ioo.mem_nhds hs') Ioo_subset_Icc_self)
+    exact (dual_test_deriv hw hcp hw').deriv.trans (add_sub_cancel _ _)
+  rw [restrict_Ioo_eq_restrict_Ioc] at he
+  refine ⟨((intervalIntegrable_iff_integrableOn_Ioc_of_le hT).mp
+    hc.intervalIntegrable_deriv).congr he,?_⟩
+  intro t ht
+  have hi : AbsolutelyContinuousOnInterval q 0 t :=
+    hc.mono (by
+      rw [uIcc_of_le ht.1,uIcc_of_le hT]
+      exact Icc_subset_Icc_right ht.2)
+  rw [← show q t - q 0 = a t (p t) - a 0 (p 0) from rfl,
+    ← hi.integral_deriv_eq_sub,intervalIntegral.integral_of_le ht.1]
+  exact integral_congr_ae (he.filter_mono (ae_mono (Measure.restrict_mono
+    (Ioc_subset_Ioc_right ht.2) le_rfl)))
+
 /-- A conserved pairing with a moving test. The test is continuous in
 the energy space. Only the pairing against the state at a fixed date
 requires a time derivative. -/
@@ -78,21 +107,8 @@ theorem dual_test_constant_of_cancellation {a : ℝ → V →L[ℝ] ℝ} {p : �
         HasDerivAt (fun s => a t (p s)) (-w (p t)) t)
     (t : ℝ) (ht : t ∈ Icc 0 T) :
     a t (p t) = a 0 (p 0) := by
-  let q := fun t => a t (p t)
-  have hc : AbsolutelyContinuousOnInterval q 0 t :=
-    (ac_dual_test hT ha hp h).mono (by
-      rw [uIcc_of_le ht.1,uIcc_of_le hT]
-      exact Icc_subset_Icc_right ht.2)
-  have he : deriv q =ᵐ[volume.restrict (Ioo 0 T)] fun _ => 0 := by
-    filter_upwards [hd,ae_restrict_mem measurableSet_Ioo] with s hs hs'
-    obtain ⟨w,hw,hw'⟩ := hs
-    have hcp := hp.continuousAt (mem_of_superset (isOpen_Ioo.mem_nhds hs') Ioo_subset_Icc_self)
-    exact (dual_test_deriv hw hcp hw').deriv.trans (add_neg_cancel _)
-  rw [restrict_Ioo_eq_restrict_Ioc] at he
-  have hi := hc.integral_deriv_eq_sub
-  rw [intervalIntegral.integral_of_le ht.1,
-    integral_congr_ae (he.filter_mono (ae_mono (Measure.restrict_mono
-      (Ioc_subset_Ioc_right ht.2) le_rfl))),integral_zero] at hi
-  exact sub_eq_zero.mp hi.symm
+  have hi := (dual_test_balance (fun _ => 0) hT ha hp h (by simpa only [zero_sub] using hd)).2 t ht
+  rw [integral_zero] at hi
+  exact sub_eq_zero.mp hi
 
 end DufetelleMath.Analysis

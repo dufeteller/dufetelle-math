@@ -5104,6 +5104,23 @@ after `import DufetelleMath.MathematicalFinance.HestonFibreHierarchy`. [Lean sou
 Lean declaration `DufetelleMath.MathematicalFinance.MarketInformation.midpoint_minimax`
 after `import DufetelleMath.MathematicalFinance.MarketInformation`. [Lean source](../DufetelleMath/MathematicalFinance/MarketInformation.lean)
 
+### Adjoint of the closed light CIR form against physical tests
+
+`dfm.finance.cir-light-generator-adjoint` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate, light localization band. A is C¹, C is continuous and F is smooth. The coefficient profile matches A, C and the logarithmic derivative of the reference ratio F. The test is smooth with compact support on the full plane and its lift represents F times the test. D represents the reaction times the lifted test.
+
+**Conclusion.** For every state in the closed energy graph the local form on the lifted test equals minus the pairing with the physical generator multiplied by F, plus the pivot pairing with D.
+
+**Formal proof.** Apply price and factor integration by parts on the closed graph, collect the mixed and diagonal derivatives and cancel the localization score against the derivative of F.
+
+**Scope.** This identity concerns the spatial form. No evolution in time is assumed.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirLocalSpatialForm_generator`
+after `import DufetelleMath.MathematicalFinance.CIRLocalSpatialGenerator`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLocalSpatialGenerator.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Affine horizontal transport bound in the closed physical CIR graph
 
 `dfm.finance.cir-closed-affine-transport-bound` · Level B · Certified
@@ -6104,6 +6121,23 @@ after `import DufetelleMath.MathematicalFinance.CIRUncenteredTimeInverse`. [Lean
 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCenteredEvolutionEquiv`
 after `import DufetelleMath.MathematicalFinance.CIRCenteredTimeInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCenteredTimeInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Forward equation for a physical trace of the normalized light evolution
+
+`dfm.finance.cir-light-generator-forward` · Level B · Certified
+
+**Hypotheses.** Positive horizon, shape ν > 1, positive rate. A moving reference ratio with its time derivative, the graph unit, a zero-trace evolution satisfying the normalized variational equation almost everywhere, and the corresponding nonnegative physical measure trace.
+
+**Conclusion.** For every smooth compactly supported test on the whole plane the physical generator integral is integrable in time and its integral up to any date equals the change of the test expectation since time zero.
+
+**Formal proof.** Pair the equation with the moving lift. The time derivative of the reference cancels the reaction term of the adjoint. Use the continuous pivot trace to identify both endpoints, and change measure almost everywhere in time for the generator.
+
+**Scope.** The statement assumes a normalized evolution. Instantiation for each market branch and realization on path space are separate steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirGeneratorEquation_forward`
+after `import DufetelleMath.MathematicalFinance.CIRGeneratorForward`. [Lean source](../DufetelleMath/MathematicalFinance/CIRGeneratorForward.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
