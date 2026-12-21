@@ -7280,6 +7280,23 @@ after `import DufetelleMath.MathematicalFinance.PointStartGaussianTrace`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### The heavy order-zero flux determines the full physical source jet
+
+`dfm.finance.cir-flux-jet-uniqueness` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate, locally finite energy measures and two members of the paired flux space at order n with equal heavy order-zero data at all localization centers.
+
+**Conclusion.** The two sources agree in every coordinate, including the additional light derivative of order n + 1.
+
+**Formal proof.** Each weak derivative is the norm derivative of the translated Bochner flux. Uniqueness of this derivative propagates equality along the finite jet. Restriction from heavy to light gives the order-zero equality at the other weight.
+
+**Scope.** Equality is required for the order-zero flux pairs themselves. Equality of their divergences is a different condition.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPairedFluxJet_ext_heavy_zero`
+after `import DufetelleMath.MathematicalFinance.CIRWeakFluxJetExt`. [Lean source](../DufetelleMath/MathematicalFinance/CIRWeakFluxJetExt.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Time zero extension of CIR flux tests and weight restrictions
 
 `dfm.finance.cir-flux-initial-interval-test-extension` · Level B · Certified
@@ -7549,6 +7566,23 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformCenteredPhysicalPriceJ
 
 Lean declaration `DufetelleMath.MathematicalFinance.norm_cirUnitPriceBandRestriction_le`
 after `import DufetelleMath.MathematicalFinance.CIRUnitPriceBandRestriction`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUnitPriceBandRestriction.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Uniform scalar gamma moment jet of a two-weight physical state
+
+`dfm.finance.cir-paired-moment-jet` · Level B · Certified
+
+**Hypotheses.** Shape ν > 1, positive rate and time horizon, locally finite energy measures and a paired state of order n. The smooth profile ψ and matching horizontal profile ψx are square integrable under the gamma law and satisfy ψx √m = ψ almost everywhere.
+
+**Conclusion.** A scalar time jet of order s = n + 1 realizes the gamma pairing at every date, derivative through s and price center. Its norm is bounded by max(A B, (s + 2) max(A,D) B) with profile norms A,D and paired state norm B.
+
+**Formal proof.** Read the light graph up to order n + 1. Its pivot traces agree across centers and its local weak tests come from the physical price graph. Apply the uniform moment assembly with the paired maximum norm as the common bound.
+
+**Scope.** The result constructs a scalar jet for each state. Bounded linear dependence and analytic composition with the two calibration coordinates are further steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirPairedEnergyJet_scalarMoment`
+after `import DufetelleMath.MathematicalFinance.CIRPairedMomentExistence`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPairedMomentExistence.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

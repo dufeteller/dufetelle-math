@@ -121,6 +121,7 @@ import Foundations.Analysis.WeightedScalarPriceTimeCoordinates
 import Foundations.Analysis.ObservedOrbitJetIntertwining
 import Foundations.Analysis.ObservedOrbitJetLinearity
 import Foundations.Analysis.PairedJetLinearity
+import Foundations.Analysis.ObservedBilinear
 import Foundations.Analysis.StrongLimitInverses
 import Foundations.Analysis.StrongTransposeLimit
 import Foundations.Analysis.ZeroTraceStrongMultiplierLimit
