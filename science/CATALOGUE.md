@@ -1945,6 +1945,23 @@ after `import LSV.Calibration.CIR.LayerObstruction`. [Lean source](../LSV/Calibr
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Uniform energy from localized estimates and transfer of the time derivative
+
+`dfm.calibration.cir-dynamic-sum` · Level B · Certified
+
+**Hypotheses.** A signed initial energy inequality, a regular quotient budget, a telescoping pairing, the localized density, flux and source estimates, and the weak transfer identity with a split logarithm.
+
+**Conclusion.** The energies are uniformly bounded. The exponent choice works for p > 2 with flux factor B and for p > 1 with flux factor √B.
+
+**Formal proof.** Normalize the four integrated costs and prove a localized product estimate. Choose a resolution with a small additional power of the inverse bin size, sum two geometric sequences and absorb the sublinear power and the small multiple of the energy.
+
+**Scope.** This establishes the summation step in §10.4. The estimates and the weak transfer identity are inputs here. It does not derive them for the approximating laws from (M).
+
+Lean declaration `LSV.Calibration.CIR.Dynamic.Tuning.uniform_of_estimates`
+after `import LSV.Calibration.CIR.DynamicReduction`. [Lean source](../LSV/Calibration/CIR/DynamicReduction.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Uniform integrability of the approximating factor marginals
 
 `dfm.calibration.cir-first-tail` · Level B · Certified

@@ -51,6 +51,8 @@
   price target, bounded conditional energies and exact gamma integrals.
   Prove Proposition 4 with exact Gaussian and gamma marginals, weighted
   energy, failure of all three comparison tests and a joint moment jump.
+  Derive the two-index summation and absorption in §10.4 from the
+  localized estimates and transfer identity, including the dispersion variant.
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale
   kernel comparison, dyadic score estimates, normalized coefficients,
   penalized conditional entropy and comparison at a fixed law.

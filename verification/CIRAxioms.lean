@@ -597,3 +597,18 @@ example : ¬ Coupling.Compensation 1 ∧ ¬ Coupling.MassBound 1 ∧
   exact ⟨h.compensated,h.boundary,h.price,h.evolution⟩
 
 end CIRClient
+
+#print axioms LSV.Calibration.CIR.Dynamic.Tuning.uniform_of_estimates
+#print axioms LSV.Calibration.CIR.Dynamic.dispersion
+
+namespace CIRClient
+
+example {ξ p : ℝ} (hξ : 0 < ξ) (hp : 2 < p) :
+    Nonempty (Dynamic.Tuning p 1 ξ) :=
+  Dynamic.tuning (by norm_num) (by linarith) hξ
+
+example {ξ p : ℝ} (hξ : 0 < ξ) (hp : 1 < p) :
+    Nonempty (Dynamic.Tuning p (1/2) ξ) :=
+  Dynamic.tuning le_rfl (by linarith) hξ
+
+end CIRClient

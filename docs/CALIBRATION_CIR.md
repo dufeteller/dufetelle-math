@@ -148,6 +148,11 @@ open LSV.Calibration.CIR
 #check Coupling.Obstruction
 #check Coupling.uniform_cost
 #check Coupling.no_evolution
+#check Dynamic.tuning
+#check Dynamic.Tuning.regular_budget
+#check Dynamic.dispersion
+#check Dynamic.Tuning.pairing
+#check Dynamic.Tuning.uniform_of_estimates
 ~~~
 
 ## Le bord du demi-axe
@@ -606,9 +611,17 @@ Les trois échecs concernent le même compact $[1/2,1]\times[-1,1]$.
 
 Enfin, une [fonction test lisse à support compact](../LSV/Calibration/CIR/CouplingObservation.lean) détecte un [saut du moment joint à $t=15/16$](../LSV/Calibration/CIR/CouplingEvolution.lean), même après modification sur un ensemble de dates de mesure nulle. La famille ne résout donc pas l’équation jointe. Cette distinction est essentielle pour la portée du contre-exemple.
 
+## Sommation du critère dynamique (§10.4 et §10.6)
+
+[**Dynamic.Tuning.uniform_of_estimates**](../LSV/Calibration/CIR/DynamicReduction.lean) donne $\sup_k N_k<\infty$ à partir de l’inégalité signée (10.1), d’un budget pour le terme régulier et des estimations locales avec l’identité de transfert. L’énoncé précise les entrées analytiques à démontrer pour les lois approchées.
+
+La [borne du quotient régulier](../LSV/Calibration/CIR/DynamicRegular.lean) utilise le second moment et le moment inverse de $L$. Sous (10.16), [Dynamic.dispersion](../LSV/Calibration/CIR/DynamicDispersion.lean) donne $M/L\le1+cM$ et $E_{\widehat u}w^2\le2cL$. Pour la partie singulière, le [contrôle de la masse d’un niveau](../LSV/Calibration/CIR/DynamicBudget.lean) et l’[inégalité de produit](../LSV/Calibration/CIR/DynamicPair.lean) permettent de tester (10.11) et (10.12) contre les dérivées de (10.9). La [somme des quatre contributions](../LSV/Calibration/CIR/DynamicTransfer.lean) donne (10.15).
+
+Pour le facteur de flux $B^w$, on choisit $p_*>2w$ avec $w=1$ ou $w=1/2$. La [résolution](../LSV/Calibration/CIR/DynamicScale.lean) est $\ell=c(r/B)^{1/2+\eta}$. Ainsi $\ell\sqrt{B/r}=c(r/B)^\eta$. Les [exposants](../LSV/Calibration/CIR/DynamicExponents.lean) donnent une série sommable dans les deux indices, indépendamment du nombre de niveaux actifs. La [sommation](../LSV/Calibration/CIR/DynamicSeries.lean) précède l’[absorption](../LSV/Calibration/CIR/DynamicSummation.lean) de la puissance sous-linéaire de $N$. Le seul télescopage exigé concerne les sommes signées.
+
 ## Portée et vérification
 
-Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les trois propositions du §9 sont démontrées. Le théorème 4 et les lemmes 6 et 7 du §10 restent à traiter. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les trois propositions du §9 sont démontrées. Pour le théorème 4, la sommation est établie sous les estimations locales. Les lemmes 6 et 7, la déduction des entrées de la sommation à partir des lois régularisées sous (M) et le passage à la limite du §10.5 restent à établir. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible et la réalisation forte sous (T) et sous 2(ii) depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
 

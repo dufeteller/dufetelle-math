@@ -2271,6 +2271,30 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-dynamic-sum",
+      "title": "Uniform energy from localized estimates and transfer of the time derivative",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Dynamic.Tuning.uniform_of_estimates",
+      "import_module": "LSV.Calibration.CIR.DynamicReduction",
+      "keywords": [
+        "CIR",
+        "dyadic summation",
+        "conditional dispersion",
+        "energy absorption"
+      ],
+      "status": "certified",
+      "hypotheses": "A signed initial energy inequality, a regular quotient budget, a telescoping pairing, the localized density, flux and source estimates, and the weak transfer identity with a split logarithm.",
+      "conclusion": "The energies are uniformly bounded. The exponent choice works for p > 2 with flux factor B and for p > 1 with flux factor √B.",
+      "proof": "Normalize the four integrated costs and prove a localized product estimate. Choose a resolution with a small additional power of the inverse bin size, sum two geometric sequences and absorb the sublinear power and the small multiple of the energy.",
+      "limits": "This establishes the summation step in §10.4. The estimates and the weak transfer identity are inputs here. It does not derive them for the approximating laws from (M).",
+      "related": [
+        "dfm.calibration.cir-price-term",
+        "dfm.calibration.cir-two-marginals"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

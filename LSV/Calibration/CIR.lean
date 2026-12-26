@@ -34,6 +34,7 @@ import LSV.Calibration.CIR.StrongHolder
 import LSV.Calibration.CIR.WaveObstruction
 import LSV.Calibration.CIR.LayerObstruction
 import LSV.Calibration.CIR.CouplingTheorem
+import LSV.Calibration.CIR.DynamicReduction
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line
