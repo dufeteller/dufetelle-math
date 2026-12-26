@@ -416,6 +416,99 @@
       "guide": "docs/CALIBRATION_V5.md"
     },
     {
+      "id": "dfm.calibration.compactness",
+      "title": "Strong convergence of the V5 joint densities",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.Sequence.compactness",
+      "import_module": "LSV.Calibration.V5.StrongDensity",
+      "keywords": [
+        "tightness",
+        "strong convergence",
+        "weak derivatives",
+        "variable correlation"
+      ],
+      "status": "certified",
+      "hypotheses": "A V5 approximation sequence on a countable core of smooth compactly supported tests.",
+      "conclusion": "One subsequence converges narrowly at every date to a continuous curve with the prescribed initial and price laws. Its densities converge strongly in space-time L¹.",
+      "proof": "Use confinement, the uniform time modulus for moments and a countable extraction. Control spatial smoothing errors through the score powers of the zero extensions.",
+      "limits": "Identification of the generator is a separate step.",
+      "related": [
+        "dfm.calibration.global-moment-evolution"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
+      "id": "dfm.calibration.plane-equation",
+      "title": "Calibrated plane equation with a variable correlation gap",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.equation_exists",
+      "import_module": "LSV.Calibration.V5.Equation",
+      "keywords": [
+        "Fokker–Planck equation",
+        "conditional variance",
+        "strong convergence",
+        "nonlinear fluxes"
+      ],
+      "status": "certified",
+      "hypotheses": "V5 target, potential, directions, bounds and initial law, with a coupled scalar price law satisfying its equation and ScoreData.",
+      "conclusion": "A continuous curve of probability measures and a nonnegative Borel density solve the calibrated equation at every date for all smooth ambient tests of compact support.",
+      "proof": "Pass all four currents through the same strong limit, recover the Borel quotient and extend the balance by density of test jets.",
+      "limits": "The scalar score estimate is an input. Superposition and realization by Brownian drivers are separate.",
+      "related": [
+        "dfm.calibration.compactness"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
+      "id": "dfm.calibration.plane-smooth",
+      "title": "Joint plane law and price calibration for smooth targets",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.equation_exists_smooth",
+      "import_module": "LSV.Calibration.V5.Physical",
+      "keywords": [
+        "singular initial law",
+        "Fokker–Planck",
+        "price marginal",
+        "correlation gap"
+      ],
+      "status": "certified",
+      "hypotheses": "V5 inputs with the additional bounded derivative condition SecondDerivative on the price target.",
+      "conclusion": "Existence of the scalar price law and a calibrated solution on the plane with that price projection at every date and constant exponential price moment.",
+      "proof": "Construct the scalar realization and the integrated score input, then apply the calibrated plane equation theorem.",
+      "limits": "This does not cover price targets with corners. No uniform gap or quadratic moment of the factor is imposed.",
+      "related": [
+        "dfm.calibration.plane-equation",
+        "dfm.calibration.global-smooth-scalar"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
+      "id": "dfm.calibration.physical-conditional",
+      "title": "Restoration of the physical variance on a realized curve",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.Equation.physical_conditional",
+      "import_module": "LSV.Calibration.V5.Physical",
+      "keywords": [
+        "conditional expectation",
+        "scale",
+        "relative variance",
+        "calibration"
+      ],
+      "status": "certified",
+      "hypotheses": "An Equation solution, the scale integrability condition (9) and a measurable family of observations with the prescribed laws almost everywhere in time.",
+      "conclusion": "The physical variance and restored denominator are integrable at almost every date. The denominator equals the conditional expectation given the price coordinate.",
+      "proof": "Use the cylinder moment of order h, disintegrate in time and apply Hölder and conditional expectation under the observed law.",
+      "limits": "The result applies to any realization and does not construct its driving noises.",
+      "related": [
+        "dfm.calibration.plane-equation"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

@@ -208,5 +208,23 @@ theorem global_moments :
 
 #print axioms global_moments
 
+/-- The selected plane law and the physical scale on the same example. -/
+theorem joint :
+    ∃ (Q : ℝ → ProbabilityMeasure ℝ) (p : Interval.Cylinder → ℝ)
+      (ν : ℝ → ProbabilityMeasure (ℝ × ℝ)),
+      Equation (target hT) (control hT) initialLaw Q p ν ∧
+      (control hT).ScaleIntegrable Q ∧ Measurable ((model hT).physical p) ∧
+      ∀ z, 0 < (model hT).physical p z := by
+  have hμ : (pot hT).Initial initialLaw := initial hT
+  obtain ⟨Q,p,ν,_,E,_⟩ := equation_exists_smooth (target hT) (second hT) (control hT) hμ
+  exact ⟨Q,p,ν,E,admissible_scale hT Q,E.physical_borel⟩
+
+#print axioms joint
+#print axioms Sequence.compactness
+#print axioms DensityLimit.generator_fluxes
+#print axioms equation_exists
+#print axioms equation_exists_smooth
+#print axioms Equation.physical_conditional
+
 end
 end ConstantPriceTest

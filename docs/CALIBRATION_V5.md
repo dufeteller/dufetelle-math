@@ -23,6 +23,11 @@ open LSV.Calibration.V5
 #check finite_rank_global
 #check finite_rank_global_smooth
 #check ScoreData.uniform_powers
+#check Sequence.compactness
+#check DensityLimit.generator_fluxes
+#check equation_exists
+#check equation_exists_smooth
+#check Equation.physical_conditional
 #check relative_existence
 #check calibrated_strong_rescaling
 ~~~
@@ -39,6 +44,8 @@ L’import [Analysis](../LSV/Calibration/V5/Analysis.lean) suffit pour les estim
 | Évolution locale et lemme 3 | [finite_rank_local](../LSV/Calibration/V5/LocalExistence.lean), [Start.entry](../LSV/Calibration/V5/InitialEnergy.lean) | Courbe scalaire construite sous (H), solution de (40) sur un intervalle positif et borne (41) pour la valeur optimale sous les hypothèses V5 |
 | Énergie, (43) et (45) | [Band.evolution](../LSV/Calibration/V5/EnergyEvolution.lean), [Stage.energy_rate_average](../LSV/Calibration/V5/EnergyRate.lean) | Identité intégrale sur toute bande de résolution et calcul de la production sous l’identité faible du score |
 | (47) et prolongement | [Bounds.integrated_dissipation](../LSV/Calibration/V5/IntegratedRate.lean), [finite_rank_global](../LSV/Calibration/V5/Global.lean), [finite_rank_global_smooth](../LSV/Calibration/V5/ScoredCoupling.lean) | Borne uniforme et existence globale à chaque rang avec le score scalaire requis, construit en particulier sous SecondDerivative |
+| Compacité et équation du plan | [Sequence.compactness](../LSV/Calibration/V5/StrongDensity.lean), [equation_exists](../LSV/Calibration/V5/Equation.lean), [equation_exists_smooth](../LSV/Calibration/V5/Physical.lean) | Un seul choix de densité et de courbe pour tous les tests, sous le même contrôle scalaire que ci-dessus |
+| (9) et (12) | [Equation.physical_conditional](../LSV/Calibration/V5/Physical.lean) | Identification du moment physique pour toute réalisation des lois marginales, sous (9) |
 | Théorème 1 | [relative_existence et calibrated_weak_rescaling](../LSV/Calibration/V5/Existence.lean) | Existence sous les hypothèses supplémentaires de [Reduction](../LSV/Calibration/V5/Reduction.lean), restauration du moment physique |
 | Lemme 4 | [log_value et log_slope](../LSV/Calibration/V5/LogSlope.lean), [Selected.log_regular](../LSV/Autonomous/Selection.lean) | Inégalités conditionnelles pondérées, passage à la limite sur la classe normalisée couverte |
 | Corollaire 1 | [calibrated_strong_rescaling](../LSV/Calibration/V5/Existence.lean), [oscillation_limit](../LSV/Calibration/V5/Comparison.lean) | Même loi et même application forte pour les échelles admissibles. L’estimation de convolution de la V5 est prouvée séparément |
@@ -332,6 +339,16 @@ $$
 
 Les deux racines convergent dans $L^2$. Cela suffit pour passer à la limite dans l’équation de Fokker–Planck sur le plan, par densité des tests et intégrabilité des coefficients. La convergence porte sur les produits avec la densité et ne demande aucune minoration uniforme de $\bar M_n$.
 
+### Résultats Lean sur la limite
+
+[sequence_exists](../LSV/Calibration/V5/Sequence.lean) résout les systèmes sur les préfixes d’une famille dénombrable avec $\varepsilon_n=1/(n+1)$. Le seuil de $L$ est indépendant de l’exposant. [Tests.exists_core](../LSV/Calibration/V5/TestCore.lean) construit une famille dense en contrôlant les six composantes du jet et leurs normes uniformes. Pour chaque test et chaque $\delta>0$, [Bounds.generator_bound](../LSV/Calibration/V5/ActionBound.lean) borne la vitesse conditionnelle par $K_\delta+\delta\int uR$. Le premier terme utilise la normalisation exacte de la variance. Le second s’intègre par (47).
+
+[Sequence.narrow_limit](../LSV/Calibration/V5/Extraction.lean) donne une extraction commune à toutes les dates, y compris zéro. [Sequence.score_budget](../LSV/Calibration/V5/RankScores.lean) identifie la borne itérée (50) sur le cylindre. [Sequence.weak_price et Sequence.weak_factor](../LSV/Calibration/V5/WeakSlices.lean) portent sur les prolongements par zéro. Le contrôle des déplacements spatiaux s’obtient directement à partir de la variation de $p_n$ et d’un seul exposant $2h/(1+h)$. [Sequence.compactness](../LSV/Calibration/V5/StrongDensity.lean) en déduit la convergence forte dans $L^1$, puis [Sequence.limit_slices](../LSV/Calibration/V5/LimitCurve.lean) identifie presque toute section avec la courbe continue.
+
+[Sequence.confinement_budget](../LSV/Calibration/V5/Confinement.lean) et [DensityLimit.generator_fluxes](../LSV/Calibration/V5/FluxLimit.lean) donnent la convergence forte simultanée des quatre produits du générateur. [Sequence.current_rate](../LSV/Calibration/V5/RankCurrent.lean) identifie le champ fini avec leur intégrale. [Sequence.Limit.equation](../LSV/Calibration/V5/Equation.lean) établit l’équation du plan pour tout test ambiant à support compact et toute date. La notation Lean `scalarModel` sert ici à réutiliser les mesures définies par $T$ et $I$. Les coefficients de l’opérateur sont ceux de la V5.
+
+[equation_exists](../LSV/Calibration/V5/Equation.lean) demande les données scalaires `ScoreData`, un couplage initial et l’équation scalaire. [equation_exists_smooth](../LSV/Calibration/V5/Physical.lean) les construit avec l’hypothèse supplémentaire `SecondDerivative`. [Equation.physical_conditional](../LSV/Calibration/V5/Physical.lean) donne (12) sous (9) pour tout processus qui réalise ces marginales presque partout en temps. Le test `ConstantPriceTest.joint` de [l’audit](../verification/V5Axioms.lean) applique ce résultat d’existence sur le plan au facteur de la remarque 2 avec $a=1$.
+
 ## Superposition, restauration et preuve forte
 
 La covariance du couple a pour déterminant $A\eta^2(1-\rho^2)>0$ dans $O$. Le manuscrit prolonge dérive et covariance par zéro hors de $O$. La superposition de l’équation du plan fournit une loi de chemins continus de marginales prescrites. En localisant les tests coordonnées, leurs carrés et leur produit, on identifie les parties martingales et les crochets. Appliquer Itô à $e^{-C_U t}U(t,Y_t)$ jusqu’à sortie d’un sous-niveau borne la probabilité d’atteindre le niveau $N$ par $e^{C_U T}\mathbb E U(0,Y_0)/N$. Après exhaustion, le facteur reste dans $I$ même aux dates aléatoires.
@@ -412,7 +429,7 @@ Avec $X_0=0$ et $Y_0$ de densité $y^{-2}\mathbf 1_{\{y\ge1\}}$, le moment de $U
 - `calibrated_strong_rescaling` ajoute `Interval.Autonomous` et `Interval.FactorUnique`. Le choix de l’application forte précède celui de l’échelle. `Scale.admissible_of_bounded` suffit pour une échelle bornée même si elle tend vers zéro.
 - `relative_existence` part de la variance physique V5. La réduction construit elle-même le modèle normalisé et son ancrage. `Restored.physical` fournit directement la formule conditionnelle avec la variance initiale $V$. `AdditionalBounds` demande encore une corrélation uniformément séparée de $\pm1$, une minoration $U\ge1+c y^2$ et le contrôle exponentiel des dérivées et de $R$ pour tout exposant positif. `SecondDerivative` impose les deux dérivées spatiales faibles bornées de la cible. La condition (9) est fournie pour toute réalisation de la cible scalaire. Le cas borné se déduit de `Bounds.scaleIntegrable_of_bounded`. Aucune solution faible jointe n’est fournie en entrée.
 
-Les étapes à généraliser pour enlever ces hypothèses sont la borne (15) pour le score sous la seule hypothèse (H), la compacité à partir des bornes uniformes à rang fini, la superposition et le transfert à la loi forte sous les seules bornes pondérées. Les estimations isolées prouvées ici n’impliquent pas à elles seules cette chaîne complète.
+Les étapes à généraliser pour enlever ces hypothèses sont la borne (15) pour le score sous la seule hypothèse (H), la régularité des racines et du logarithme pour la nouvelle loi limite, la superposition et le transfert à la loi forte sous les seules bornes pondérées. Les estimations isolées prouvées ici n’impliquent pas à elles seules cette chaîne complète.
 
 ## Vérification locale
 

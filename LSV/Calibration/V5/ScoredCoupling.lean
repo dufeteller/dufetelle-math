@@ -19,7 +19,7 @@ noncomputable section
 variable {d : Data} {P : Potential d} {D : Directions d} {ι : Type} [Fintype ι]
 
 
-/-- Embedding used only to access the scalar law API. The auxiliary
+/-- Embedding used for the scalar law API and the geometry of the cylinder. The auxiliary
 factor is constant and does not enter the finite systems. -/
 def Data.scalarModel (d : Data) : Interval.Model where
   T := d.T

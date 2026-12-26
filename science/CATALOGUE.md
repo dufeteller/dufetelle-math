@@ -636,6 +636,23 @@ after `import LSV.Calibration.V5.Existence`. [Lean source](../LSV/Calibration/V5
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Calibrated plane equation with a variable correlation gap
+
+`dfm.calibration.plane-equation` · Level B · Certified
+
+**Hypotheses.** V5 target, potential, directions, bounds and initial law, with a coupled scalar price law satisfying its equation and ScoreData.
+
+**Conclusion.** A continuous curve of probability measures and a nonnegative Borel density solve the calibrated equation at every date for all smooth ambient tests of compact support.
+
+**Formal proof.** Pass all four currents through the same strong limit, recover the Borel quotient and extend the balance by density of test jets.
+
+**Scope.** The scalar score estimate is an input. Superposition and realization by Brownian drivers are separate.
+
+Lean declaration `LSV.Calibration.V5.equation_exists`
+after `import LSV.Calibration.V5.Equation`. [Lean source](../LSV/Calibration/V5/Equation.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
 ### Entry bound for conditional entropy with a singular initial law
 
 `dfm.calibration.singular-initial-energy` · Level B · Certified
@@ -701,6 +718,23 @@ after `import LSV.Calibration.V5.ScoredCoupling`. [Lean source](../LSV/Calibrati
 
 Lean declaration `LSV.Calibration.V5.Bounds.integrated_dissipation`
 after `import LSV.Calibration.V5.IntegratedRate`. [Lean source](../LSV/Calibration/V5/IntegratedRate.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Joint plane law and price calibration for smooth targets
+
+`dfm.calibration.plane-smooth` · Level B · Certified
+
+**Hypotheses.** V5 inputs with the additional bounded derivative condition SecondDerivative on the price target.
+
+**Conclusion.** Existence of the scalar price law and a calibrated solution on the plane with that price projection at every date and constant exponential price moment.
+
+**Formal proof.** Construct the scalar realization and the integrated score input, then apply the calibrated plane equation theorem.
+
+**Scope.** This does not cover price targets with corners. No uniform gap or quadratic moment of the factor is imposed.
+
+Lean declaration `LSV.Calibration.V5.equation_exists_smooth`
+after `import LSV.Calibration.V5.Physical`. [Lean source](../LSV/Calibration/V5/Physical.lean)
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
@@ -805,6 +839,40 @@ Lean declaration `LSV.Interval.Multiplicative.calibrated_existence`
 after `import LSV.Autonomous.Application`. [Lean source](../LSV/Autonomous/Application.lean)
 
 [Related Lean applications](../docs/EXISTENCE_FORTE.md)
+
+### Restoration of the physical variance on a realized curve
+
+`dfm.calibration.physical-conditional` · Level B · Certified
+
+**Hypotheses.** An Equation solution, the scale integrability condition (9) and a measurable family of observations with the prescribed laws almost everywhere in time.
+
+**Conclusion.** The physical variance and restored denominator are integrable at almost every date. The denominator equals the conditional expectation given the price coordinate.
+
+**Formal proof.** Use the cylinder moment of order h, disintegrate in time and apply Hölder and conditional expectation under the observed law.
+
+**Scope.** The result applies to any realization and does not construct its driving noises.
+
+Lean declaration `LSV.Calibration.V5.Equation.physical_conditional`
+after `import LSV.Calibration.V5.Physical`. [Lean source](../LSV/Calibration/V5/Physical.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Strong convergence of the V5 joint densities
+
+`dfm.calibration.compactness` · Level B · Certified
+
+**Hypotheses.** A V5 approximation sequence on a countable core of smooth compactly supported tests.
+
+**Conclusion.** One subsequence converges narrowly at every date to a continuous curve with the prescribed initial and price laws. Its densities converge strongly in space-time L¹.
+
+**Formal proof.** Use confinement, the uniform time modulus for moments and a countable extraction. Control spatial smoothing errors through the score powers of the zero extensions.
+
+**Scope.** Identification of the generator is a separate step.
+
+Lean declaration `LSV.Calibration.V5.Sequence.compactness`
+after `import LSV.Calibration.V5.StrongDensity`. [Lean source](../LSV/Calibration/V5/StrongDensity.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
 
 ### Weighted coefficient control under the conditional factor law
 
