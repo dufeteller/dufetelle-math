@@ -2497,6 +2497,81 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-dynamic-gradient",
+      "title": "Price derivative of log mass ratios (10.3)",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Quadratic.Construction.estimate_three",
+      "import_module": "LSV.Calibration.CIR.DynamicGradient",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "weighted moments",
+        "price sections",
+        "calibration"
+      ],
+      "status": "certified",
+      "hypotheses": "Selected quadratic construction, positive CIR index and an arbitrary dyadic scale. Integrability of the regular cost in (10.2) is used for the section derivative identity.",
+      "conclusion": "The derivative of the logarithmic ratio is bounded by an index-dependent constant times the square root of X divided by the product of the radius and the biased mass.",
+      "proof": "Apply the bounded multiplier projection twice. An integrating factor gives the weak logarithmic chain rule from local integrability of the quotient.",
+      "limits": "The estimates hold almost everywhere. The Borel versions may differ from their absolutely continuous representatives.",
+      "related": [
+        "dfm.calibration.cir-dynamic-quotient",
+        "dfm.calibration.cir-dynamic-separation"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-dynamic-compensation",
+      "title": "Consecutive smooth conditional masses (10.4)",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Quadratic.Construction.estimate_four",
+      "import_module": "LSV.Calibration.CIR.DynamicProfiles",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "vertical energy",
+        "boundary",
+        "conditional mass"
+      ],
+      "status": "certified",
+      "hypotheses": "A quadratic construction on the closed half-line with strictly positive CIR index.",
+      "conclusion": "For consecutive dyadic radii, the absolute mass difference is bounded both by a constant times the square root of r(1+I) times the conditional boundary mass under that root, and by a constant times the product of the larger-scale truncated mass and the boundary mass.",
+      "proof": "An explicit primitive cancels the leading power. Integrate the vertical flux by parts with vanishing endpoint errors, then use Cauchy–Schwarz and comparability.",
+      "limits": "The initial multiplier y/(1+y) uses boundary mass one. No uniform inverse moment is assumed.",
+      "related": [
+        "dfm.calibration.cir-dynamic-gradient",
+        "dfm.calibration.cir-initial-inequality"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-dynamic-telescope",
+      "title": "Telescoping of the singular temporal pairing",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Quadratic.Construction.telescope",
+      "import_module": "LSV.Calibration.CIR.DynamicTelescope",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "temporal score",
+        "dyadic scales",
+        "conditional mass"
+      ],
+      "status": "certified",
+      "hypotheses": "A fixed selected quadratic law satisfying (M) with exponent at least one.",
+      "conclusion": "The partial sums of the signed contributions from adjacent scales tend to the pairing of the temporal score with log(1/L).",
+      "proof": "Control the logarithmic ratios by a square-integrable majorant, identify the pointwise limit, then telescope the finite sums.",
+      "limits": "Convergence is for each fixed law. Uniform estimates on the sum require the localized evolution.",
+      "related": [
+        "dfm.calibration.cir-dynamic-compensation",
+        "dfm.calibration.cir-dynamic-sum"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

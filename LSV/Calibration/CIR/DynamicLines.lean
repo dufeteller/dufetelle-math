@@ -57,9 +57,9 @@ theorem lines : ∀ᵐ t ∂Fisher.times D.T, ∀ᵐ y ∂ray,
   · exact (hy a (mem_univ _) b (mem_univ _) hab).ac
   exact (hy b (mem_univ _) a (mem_univ _) hab).ac.mono (by rw [uIcc_comm])
 
-theorem local_cost (i : Axis) :
-    ∀ᵐ t ∂Fisher.times D.T, LocallyIntegrable (fun x => U.energy.row i (t,x)) volume := by
-  have hi := (U.F.paid_transfer _).1.mp (U.energy.row_integral i).1
+theorem local_paid {f : Field} (hf : Integrable f U.law) :
+    ∀ᵐ t ∂Fisher.times D.T, LocallyIntegrable (fun x => f (t,x)) volume := by
+  have hi := (U.F.paid_transfer _).1.mp hf
   have hh := (Fisher.density_transfer U.F.q U.F.equation.1 _).1.mp hi
   filter_upwards [hh.prod_right_ae,ae_restrict_mem measurableSet_Ioc] with t ht hs
   have hp (x : ℝ) : 0 < U.F.q.q (t,x)*t^U.F.m :=
@@ -67,8 +67,12 @@ theorem local_cost (i : Axis) :
   have hc : Continuous (fun x => (U.F.q.q (t,x)*t^U.F.m)⁻¹) :=
     ((U.F.q.continuous _ hs).mul continuous_const).inv₀ (fun x => (hp x).ne')
   refine (ht.locallyIntegrable.mul_continuous hc).congr (ae_of_all _ fun x => ?_)
-  change U.F.q.q (t,x)*(t^U.F.m*U.energy.row i (t,x)) * (U.F.q.q (t,x)*t^U.F.m)⁻¹ = _
+  change U.F.q.q (t,x)*(t^U.F.m*f (t,x)) * (U.F.q.q (t,x)*t^U.F.m)⁻¹ = _
   rw [← mul_assoc,mul_right_comm,mul_inv_cancel₀ (hp x).ne',one_mul]
+
+theorem local_cost (i : Axis) :
+    ∀ᵐ t ∂Fisher.times D.T, LocallyIntegrable (fun x => U.energy.row i (t,x)) volume :=
+  U.local_paid (U.energy.row_integral i).1
 
 end Quadratic.Construction
 end

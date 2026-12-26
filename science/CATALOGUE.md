@@ -874,6 +874,23 @@ after `import LSV.Calibration.CIR.Partition`. [Lean source](../LSV/Calibration/C
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Consecutive smooth conditional masses (10.4)
+
+`dfm.calibration.cir-dynamic-compensation` · Level B · Certified
+
+**Hypotheses.** A quadratic construction on the closed half-line with strictly positive CIR index.
+
+**Conclusion.** For consecutive dyadic radii, the absolute mass difference is bounded both by a constant times the square root of r(1+I) times the conditional boundary mass under that root, and by a constant times the product of the larger-scale truncated mass and the boundary mass.
+
+**Formal proof.** An explicit primitive cancels the leading power. Integrate the vertical flux by parts with vanishing endpoint errors, then use Cauchy–Schwarz and comparability.
+
+**Scope.** The initial multiplier y/(1+y) uses boundary mass one. No uniform inverse moment is assumed.
+
+Lean declaration `LSV.Calibration.CIR.Quadratic.Construction.estimate_four`
+after `import LSV.Calibration.CIR.DynamicProfiles`. [Lean source](../LSV/Calibration/CIR/DynamicProfiles.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Control of the lower boundary layer on positive time strips
 
 `dfm.calibration.cir-low-mass` · Level B · Certified
@@ -1554,6 +1571,23 @@ after `import LSV.Autonomous.Application`. [Lean source](../LSV/Autonomous/Appli
 
 [Related Lean applications](../docs/EXISTENCE_FORTE.md)
 
+### Price derivative of log mass ratios (10.3)
+
+`dfm.calibration.cir-dynamic-gradient` · Level B · Certified
+
+**Hypotheses.** Selected quadratic construction, positive CIR index and an arbitrary dyadic scale. Integrability of the regular cost in (10.2) is used for the section derivative identity.
+
+**Conclusion.** The derivative of the logarithmic ratio is bounded by an index-dependent constant times the square root of X divided by the product of the radius and the biased mass.
+
+**Formal proof.** Apply the bounded multiplier projection twice. An integrating factor gives the weak logarithmic chain rule from local integrability of the quotient.
+
+**Scope.** The estimates hold almost everywhere. The Borel versions may differ from their absolutely continuous representatives.
+
+Lean declaration `LSV.Calibration.CIR.Quadratic.Construction.estimate_three`
+after `import LSV.Calibration.CIR.DynamicGradient`. [Lean source](../LSV/Calibration/CIR/DynamicGradient.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Quadratic mean oscillation with spatially Lipschitz diffusion
 
 `dfm.calibration.parabolic-bmo` · Level B · Certified
@@ -1927,6 +1961,23 @@ Lean declaration `LSV.Calibration.V5.Sequence.plane_sobolev`
 after `import LSV.Calibration.V5.Sobolev`. [Lean source](../LSV/Calibration/V5/Sobolev.lean)
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Telescoping of the singular temporal pairing
+
+`dfm.calibration.cir-dynamic-telescope` · Level B · Certified
+
+**Hypotheses.** A fixed selected quadratic law satisfying (M) with exponent at least one.
+
+**Conclusion.** The partial sums of the signed contributions from adjacent scales tend to the pairing of the temporal score with log(1/L).
+
+**Formal proof.** Control the logarithmic ratios by a square-integrable majorant, identify the pointwise limit, then telescope the finite sums.
+
+**Scope.** Convergence is for each fixed law. Uniform estimates on the sum require the localized evolution.
+
+Lean declaration `LSV.Calibration.CIR.Quadratic.Construction.telescope`
+after `import LSV.Calibration.CIR.DynamicTelescope`. [Lean source](../LSV/Calibration/CIR/DynamicTelescope.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
 
 ### Temporal price score from a bounded weak second spatial derivative
 

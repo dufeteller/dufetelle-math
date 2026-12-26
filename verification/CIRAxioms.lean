@@ -658,3 +658,11 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.section_derivative
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.log_parts
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.uniform_regular
+#print axioms LSV.Calibration.CIR.SmoothCut.identity
+#print axioms LSV.Calibration.CIR.SmoothCut.estimate_four
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_three
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_four
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.log_ratio
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.H_square
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.telescope
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_ten
