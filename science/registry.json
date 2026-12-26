@@ -2622,6 +2622,83 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-dynamic-flow",
+      "title": "The localized conditional flux estimate (10.12)",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Quadratic.Construction.estimate_twelve",
+      "import_module": "LSV.Calibration.CIR.DynamicFlowJump",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "weighted moments",
+        "localization",
+        "flux"
+      ],
+      "status": "certified",
+      "hypotheses": "Quadratic construction with a strictly positive CIR index, and a bin in a dyadic boundary layer.",
+      "conclusion": "The normalized flux increment satisfies the localized bound with one power of the bin level, a boundary weight and a square-integrable energy scale.",
+      "proof": "Center the biased multiplier, control its derivative by the localized root norm, then compare the two logarithmic coefficients at adjacent radii.",
+      "limits": "This estimates the expression for the current. The weak mass evolution is a separate identity.",
+      "related": [
+        "dfm.calibration.cir-dynamic-boundary",
+        "dfm.calibration.cir-dynamic-density"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-dynamic-source",
+      "title": "The source integral in the layer summation (10.13)",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Quadratic.Construction.estimate_thirteen",
+      "import_module": "LSV.Calibration.CIR.DynamicSource",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "source",
+        "vertical derivative",
+        "conditional mass"
+      ],
+      "status": "certified",
+      "hypotheses": "The common weighted integral of one plus the two energies and the regular quotient is at most K times the energy.",
+      "conclusion": "The normalized source has weighted absolute integral bounded by a constant times the logarithmic scale, the square root of the bin level divided by the radius under the root, and the total energy.",
+      "proof": "Integrate the factor generator by parts in the relative vertical profile, then cancel the projected mass in the product of the flux and the log gradient.",
+      "limits": "The identity between these expressions and the distributional time derivative is separate.",
+      "related": [
+        "dfm.calibration.cir-dynamic-flow",
+        "dfm.calibration.cir-dynamic-gradient"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-dynamic-estimates",
+      "title": "Uniform localized estimates for the constructed fields",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Quadratic.Construction.uniform_estimates",
+      "import_module": "LSV.Calibration.CIR.DynamicEstimates",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "inverse moment",
+        "localized estimates",
+        "dyadic scales"
+      ],
+      "status": "certified",
+      "hypotheses": "Common ellipticity and price Lipschitz bounds, finite second moment of the initial factor, tuning with inverse exponent greater than two and a sufficiently large time power. The selected laws satisfy (M).",
+      "conclusion": "One constant gives all six bounds needed in the layer estimates, for every target regularization and both dyadic indices.",
+      "proof": "Combine the common energy budget, ordinary and biased small ball probabilities, the inverse moment budget and (10.11) through (10.13).",
+      "limits": "The transfer identity against smooth errors and compactness in the target index are distinct steps.",
+      "related": [
+        "dfm.calibration.cir-dynamic-sum",
+        "dfm.calibration.cir-dynamic-density",
+        "dfm.calibration.cir-dynamic-flow",
+        "dfm.calibration.cir-dynamic-source"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

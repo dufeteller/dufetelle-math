@@ -671,3 +671,8 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.double_telescope
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.scale_budget
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_eleven
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.flow_six
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.reaction_six
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_twelve
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_thirteen
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.uniform_estimates

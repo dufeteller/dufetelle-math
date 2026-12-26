@@ -185,6 +185,11 @@ open LSV.Calibration.CIR
 #check Bin.partition
 #check Quadratic.Construction.double_telescope
 #check Quadratic.Construction.estimate_eleven
+#check Quadratic.Construction.flow_six
+#check Quadratic.Construction.reaction_six
+#check Quadratic.Construction.estimate_twelve
+#check Quadratic.Construction.estimate_thirteen
+#check Quadratic.Construction.uniform_estimates
 ~~~
 
 ## Le bord du demi-axe
@@ -735,9 +740,20 @@ En effet, [les deux masses](../LSV/Calibration/CIR/DynamicBiased.lean) sont majo
 
 Pour chaque rayon, la [partition lisse](../LSV/Calibration/CIR/BinPartition.lean) est une différence de transitions translatées, avec le premier intervalle prolongé vers la gauche. La [somme finie](../LSV/Calibration/CIR/DynamicBins.lean) reconstitue exactement l’incrément du logarithme, puis la somme sur les rayons converge vers $A$. Sur le [support actif](../LSV/Calibration/CIR/DynamicSupport.lean), $B^p\le (3C_\nu)^p L^{-p}$. La [borne (10.11)](../LSV/Calibration/CIR/DynamicDensity.lean) porte sur $D_{r,B}/q$ avec la majorante commune $\sqrt{1+I+X+J^2}$. Sa norme au carré est contrôlée par $C N$ sous (10.2).
 
+## Flux et sources des couches (§10.2 et §10.4)
+
+Le [flux normalisé](../LSV/Calibration/CIR/DynamicFlow.lean) est construit avec $Z_r=\int\theta_r h^2\,dy$ et la [dérivée centrée](../LSV/Calibration/CIR/DynamicCentered.lean) $2\int(\theta_r-1)hh_x\,dy$. Sa distance à $J/2$ est contrôlée par le [poids de bord](../LSV/Calibration/CIR/DynamicFlowError.lean). La [source normalisée](../LSV/Calibration/CIR/DynamicReaction.lean) est l’espérance conditionnelle du générateur CIR appliqué à $\theta_r$. Une [intégration en facteur](../LSV/Calibration/CIR/SmoothWork.lean) contre le profil donne l’expression en score vertical. Ces deux champs vérifient (10.6).
+
+Pour la différence entre rayons consécutifs, on contrôle les [variations des coefficients](../LSV/Calibration/CIR/DynamicCoefficients.lean) de la règle de chaîne en fonction des masses conditionnelles. On en déduit [la borne de flux (10.12)](../LSV/Calibration/CIR/DynamicFlowJump.lean). Dans la source, la [compensation du dénominateur](../LSV/Calibration/CIR/DynamicCancellation.lean) donne, en notant $F_r$ le flux avant division par $q$,
+$$
+ \left|\frac{F_r-B_r F_1}{q}\,\partial_x\log B_r\right|
+ \le C\sqrt{B_r/r}\left(1+I+X+(1+J^2)M/L\right).
+$$
+La [borne intégrée (10.13)](../LSV/Calibration/CIR/DynamicSource.lean) en résulte pour la différence des sources. Le [théorème uniforme](../LSV/Calibration/CIR/DynamicEstimates.lean) réunit les six estimations de la sommation sous (M), pour toute la famille de cibles et tous les indices. Ces inégalités portent sur les expressions explicites de (10.5) et (10.7). Pour les utiliser dans le transfert de la dérivée, il faut encore vérifier l’équation en distributions de ces champs.
+
 ## Portée et vérification
 
-Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les trois propositions du §9 sont démontrées. Pour le théorème 4, la construction quadratique, (10.1) et la séparation du terme régulier sous (M) sont établies uniformément sur les cibles régularisées. La sommation est démontrée sous les estimations locales. Le lemme 6 est établi sous ses hypothèses locales et le lemme 7 uniformément pour les densités classiques des cibles lisses. Les bornes (10.2) à (10.4), le double télescopage et (10.10) à (10.11) sont démontrés. Il reste à établir les autres entrées de la sommation à partir des lois régularisées sous (M), puis le passage à la limite du §10.5. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les trois propositions du §9 sont démontrées. Pour le théorème 4, la construction quadratique, (10.1) et la séparation du terme régulier sous (M) sont établies uniformément sur les cibles régularisées. La sommation est démontrée sous les estimations locales. Le lemme 6 est établi sous ses hypothèses locales et le lemme 7 uniformément pour les densités classiques des cibles lisses. Les bornes (10.2) à (10.4), (10.6), le double télescopage et les estimations (10.10) à (10.13) sont démontrés. Il reste à relier les champs à la dérivée en temps des masses, à justifier le transfert sur ces lois et à établir le passage à la limite du §10.5. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible et la réalisation forte sous (T) et sous 2(ii) depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
 

@@ -2030,6 +2030,40 @@ after `import LSV.Calibration.CIR.ReferenceSpatial`. [Lean source](../LSV/Calibr
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### The localized conditional flux estimate (10.12)
+
+`dfm.calibration.cir-dynamic-flow` · Level B · Certified
+
+**Hypotheses.** Quadratic construction with a strictly positive CIR index, and a bin in a dyadic boundary layer.
+
+**Conclusion.** The normalized flux increment satisfies the localized bound with one power of the bin level, a boundary weight and a square-integrable energy scale.
+
+**Formal proof.** Center the biased multiplier, control its derivative by the localized root norm, then compare the two logarithmic coefficients at adjacent radii.
+
+**Scope.** This estimates the expression for the current. The weak mass evolution is a separate identity.
+
+Lean declaration `LSV.Calibration.CIR.Quadratic.Construction.estimate_twelve`
+after `import LSV.Calibration.CIR.DynamicFlowJump`. [Lean source](../LSV/Calibration/CIR/DynamicFlowJump.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### The source integral in the layer summation (10.13)
+
+`dfm.calibration.cir-dynamic-source` · Level B · Certified
+
+**Hypotheses.** The common weighted integral of one plus the two energies and the regular quotient is at most K times the energy.
+
+**Conclusion.** The normalized source has weighted absolute integral bounded by a constant times the logarithmic scale, the square root of the bin level divided by the radius under the root, and the total energy.
+
+**Formal proof.** Integrate the factor generator by parts in the relative vertical profile, then cancel the projected mass in the product of the flux and the log gradient.
+
+**Scope.** The identity between these expressions and the distributional time derivative is separate.
+
+Lean declaration `LSV.Calibration.CIR.Quadratic.Construction.estimate_thirteen`
+after `import LSV.Calibration.CIR.DynamicSource`. [Lean source](../LSV/Calibration/CIR/DynamicSource.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Time evolution of the finite-rank CIR calibration energy
 
 `dfm.calibration.cir-energy-identity` · Level B · Certified
@@ -2146,6 +2180,23 @@ after `import LSV.Calibration.CIR.DynamicReduction`. [Lean source](../LSV/Calibr
 
 Lean declaration `LSV.Calibration.CIR.Sequence.first_tail`
 after `import LSV.Calibration.CIR.Tail`. [Lean source](../LSV/Calibration/CIR/Tail.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### Uniform localized estimates for the constructed fields
+
+`dfm.calibration.cir-dynamic-estimates` · Level B · Certified
+
+**Hypotheses.** Common ellipticity and price Lipschitz bounds, finite second moment of the initial factor, tuning with inverse exponent greater than two and a sufficiently large time power. The selected laws satisfy (M).
+
+**Conclusion.** One constant gives all six bounds needed in the layer estimates, for every target regularization and both dyadic indices.
+
+**Formal proof.** Combine the common energy budget, ordinary and biased small ball probabilities, the inverse moment budget and (10.11) through (10.13).
+
+**Scope.** The transfer identity against smooth errors and compactness in the target index are distinct steps.
+
+Lean declaration `LSV.Calibration.CIR.Quadratic.Construction.uniform_estimates`
+after `import LSV.Calibration.CIR.DynamicEstimates`. [Lean source](../LSV/Calibration/CIR/DynamicEstimates.lean)
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
