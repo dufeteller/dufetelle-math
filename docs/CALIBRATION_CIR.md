@@ -190,6 +190,10 @@ open LSV.Calibration.CIR
 #check Quadratic.Construction.estimate_twelve
 #check Quadratic.Construction.estimate_thirteen
 #check Quadratic.Construction.uniform_estimates
+#check Quadratic.Construction.terms
+#check Quadratic.Construction.data
+#check Quadratic.Construction.estimate_eight
+#check Quadratic.Construction.chain_budget
 ~~~
 
 ## Le bord du demi-axe
@@ -751,9 +755,15 @@ $$
 $$
 La [borne intégrée (10.13)](../LSV/Calibration/CIR/DynamicSource.lean) en résulte pour la différence des sources. Le [théorème uniforme](../LSV/Calibration/CIR/DynamicEstimates.lean) réunit les six estimations de la sommation sous (M), pour toute la famille de cibles et tous les indices. Ces inégalités portent sur les expressions explicites de (10.5) et (10.7). Pour les utiliser dans le transfert de la dérivée, il faut encore vérifier l’équation en distributions de ces champs.
 
+## Budgets locaux pour la règle de chaîne
+
+Pour $0<c<d\le T$, [terms](../LSV/Calibration/CIR/DynamicTerms.lean) donne l’intégrabilité de $P_r,F_r,R_r$ sur $[c,d]\times\mathbb R$. L’hypothèse utilisée est l’intégrabilité de $(1+J^2)M/L$ sous la loi pondérée, obtenue en (10.2). Les [représentants](../LSV/Calibration/CIR/DynamicRepresentatives.lean) de $B_r$ et $S_1$ résultent de l’intégration des dérivées logarithmiques avec une constante mesurable. Cela donne des sections continues pour presque toute date et une version mesurable sur le produit.
+
+Dans [anchor_cost](../LSV/Calibration/CIR/ChainAnchor.lean), on fixe le point $z$ et on applique Cauchy–Schwarz à la dérivée de $x\mapsto\sqrt{S_1(x)}(B_r(x)-B_r(z))$. La [majoration](../LSV/Calibration/CIR/DynamicAnchor.lean) du carré de cette dérivée par $C_r X$ ne fait intervenir aucune dérivée de $P_1$. L’estimation [estimate_eight](../LSV/Calibration/CIR/DynamicEight.lean) donne l’intégrabilité locale de $F_r^2/S_1$, par la borne de $q$ et le contrôle de l’énergie. Ainsi **chain_budget** vérifie les deux budgets du lemme 6 avec le même majorant des accroissements pour les flux $F_r$ et $F_1$.
+
 ## Portée et vérification
 
-Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les trois propositions du §9 sont démontrées. Pour le théorème 4, la construction quadratique, (10.1) et la séparation du terme régulier sous (M) sont établies uniformément sur les cibles régularisées. La sommation est démontrée sous les estimations locales. Le lemme 6 est établi sous ses hypothèses locales et le lemme 7 uniformément pour les densités classiques des cibles lisses. Les bornes (10.2) à (10.4), (10.6), le double télescopage et les estimations (10.10) à (10.13) sont démontrés. Il reste à relier les champs à la dérivée en temps des masses, à justifier le transfert sur ces lois et à établir le passage à la limite du §10.5. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les trois propositions du §9 sont démontrées. Pour le théorème 4, la construction quadratique, (10.1) et la séparation du terme régulier sous (M) sont établies uniformément sur les cibles régularisées. La sommation est démontrée sous les estimations locales. Le lemme 6 est établi sous ses hypothèses locales et le lemme 7 uniformément pour les densités classiques des cibles lisses. Les bornes (10.2) à (10.4), (10.6), (10.8), le double télescopage et les estimations (10.10) à (10.13) sont démontrés. Il reste à relier les champs à la dérivée en temps des masses, à justifier le transfert sur ces lois et à établir le passage à la limite du §10.5. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible et la réalisation forte sous (T) et sous 2(ii) depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
 

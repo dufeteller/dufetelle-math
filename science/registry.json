@@ -2699,6 +2699,31 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-dynamic-eight",
+      "title": "Weighted local flux and increment controls for the CIR masses",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Quadratic.Construction.chain_budget",
+      "import_module": "LSV.Calibration.CIR.DynamicEight",
+      "keywords": [
+        "CIR",
+        "chain rule",
+        "local energy",
+        "logarithmic derivative"
+      ],
+      "status": "certified",
+      "hypotheses": "A quadratic construction, integrable weighted quotient (10.2), positive time slab and compact price window.",
+      "conclusion": "The continuous ratio and reference weight satisfy the local increment condition with a single energy majorant and the normalized flux is locally square integrable for every fixed layer.",
+      "proof": "Anchor the difference at one endpoint, differentiate after multiplying by the square root of the reference weight, and use the log derivative estimates. Transfer the flux bound (10.8) to the rectangle by the local price bounds.",
+      "limits": "Constants for this local argument may depend on the layer and rectangle. The time balance is separate.",
+      "related": [
+        "dfm.calibration.cir-dynamic-estimates",
+        "dfm.calibration.cir-chain-rule",
+        "dfm.calibration.cir-dynamic-gradient"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

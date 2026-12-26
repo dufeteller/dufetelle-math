@@ -676,3 +676,6 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_twelve
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_thirteen
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.uniform_estimates
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_eight
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.data
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.chain_budget

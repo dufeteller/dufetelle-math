@@ -71,6 +71,7 @@
   log partition and localize the density increments as in (10.11).
   Prove (10.6), (10.12) and (10.13) for the explicit fluxes and sources
   and obtain all six layer estimates uniformly under (M).
+  Prove the local budgets of Lemma 6, including (10.8), on the constructed laws.
   Derive the two-index summation and absorption in §10.4 from the
   localized estimates and transfer identity, including the dispersion variant.
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale

@@ -43,6 +43,7 @@ import LSV.Calibration.CIR.DynamicSeparation
 import LSV.Calibration.CIR.DynamicTelescope
 import LSV.Calibration.CIR.DynamicDensity
 import LSV.Calibration.CIR.DynamicEstimates
+import LSV.Calibration.CIR.DynamicEight
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line

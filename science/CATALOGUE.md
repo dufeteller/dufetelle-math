@@ -2421,6 +2421,23 @@ after `import LSV.Calibration.CIR.DynamicQuotient`. [Lean source](../LSV/Calibra
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Weighted local flux and increment controls for the CIR masses
+
+`dfm.calibration.cir-dynamic-eight` · Level B · Certified
+
+**Hypotheses.** A quadratic construction, integrable weighted quotient (10.2), positive time slab and compact price window.
+
+**Conclusion.** The continuous ratio and reference weight satisfy the local increment condition with a single energy majorant and the normalized flux is locally square integrable for every fixed layer.
+
+**Formal proof.** Anchor the difference at one endpoint, differentiate after multiplying by the square root of the reference weight, and use the log derivative estimates. Transfer the flux bound (10.8) to the rectangle by the local price bounds.
+
+**Scope.** Constants for this local argument may depend on the layer and rectangle. The time balance is separate.
+
+Lean declaration `LSV.Calibration.CIR.Quadratic.Construction.chain_budget`
+after `import LSV.Calibration.CIR.DynamicEight`. [Lean source](../LSV/Calibration/CIR/DynamicEight.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ## Open questions
 
 ### Unrestricted nonlinear uniqueness on the whole state space
