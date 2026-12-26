@@ -1044,6 +1044,23 @@ after `import LSV.Calibration.CIR.WaveObstruction`. [Lean source](../LSV/Calibra
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Failure of three comparison criteria with both marginal laws prescribed
+
+`dfm.calibration.cir-two-marginals` · Level B · Certified
+
+**Hypotheses.** The CIR index lies in (0,1]. The local variance is one, correlation zero and the stationary gamma rate one.
+
+**Conclusion.** An explicit joint density has the Gaussian price and stationary gamma factor marginals, bounded conditional mean above and away from zero, all marginal powers of order greater than minus the index, finite entropy and weighted root energy. Conditions (C), (8.5) and (8.1) all fail.
+
+**Formal proof.** Center a localized price oscillation under its Gaussian law and couple it with a narrower gamma law. Integrate the two physical root costs. A sine test on contracting rectangles gives a uniform positive lower bound for the approximation cost.
+
+**Scope.** A smooth compact test detects a jump in the joint moments even up to time null sets. The auxiliary family therefore does not solve the joint equation.
+
+Lean declaration `LSV.Calibration.CIR.Coupling.proposition_four`
+after `import LSV.Calibration.CIR.CouplingTheorem`. [Lean source](../LSV/Calibration/CIR/CouplingTheorem.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Fixed-law CIR comparison by approximation, Lemma 5
 
 `dfm.calibration.cir-comparison` · Level B · Certified

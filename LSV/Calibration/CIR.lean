@@ -33,6 +33,7 @@ import LSV.Calibration.CIR.TaylorBands
 import LSV.Calibration.CIR.StrongHolder
 import LSV.Calibration.CIR.WaveObstruction
 import LSV.Calibration.CIR.LayerObstruction
+import LSV.Calibration.CIR.CouplingTheorem
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line

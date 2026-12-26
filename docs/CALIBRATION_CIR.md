@@ -144,6 +144,10 @@ open LSV.Calibration.CIR
 #check Wave.proposition_three
 #check Wave.Controlled
 #check Wave.priceTerm
+#check Coupling.proposition_four
+#check Coupling.Obstruction
+#check Coupling.uniform_cost
+#check Coupling.no_evolution
 ~~~
 
 ## Le bord du demi-axe
@@ -584,9 +588,27 @@ u_n=\pi e^{-d}\left(1+\frac{e^d-1}{\delta^\nu(1-\delta)}\phi_\delta\right)
 $$
 Cette [identité exacte](../LSV/Calibration/CIR/LayerLaw.lean) évite un développement asymptotique du logarithme. La compensation $(\alpha/\delta)^2\delta^{\nu+1}=1$ borne [l’énergie](../LSV/Calibration/CIR/LayerEnergy.lean). La [preuve de divergence](../LSV/Calibration/CIR/LayerDivergence.lean) utilise [le flux $G=\partial_x(aq)+aq$ et la vraie moyenne](../LSV/Calibration/CIR/LayerPrice.lean). Aucune équation d’évolution jointe n’est imposée à cette suite. Cela limite les estimations disponibles à partir des seules énergies spatiales et des moments.
 
+## Deux marginales exactes et trois critères en défaut (proposition 4)
+
+[**Coupling.proposition_four**](../LSV/Calibration/CIR/CouplingTheorem.lean) construit explicitement, pour $0<\nu\le1$, une famille satisfaisant (1.3) et les bornes de moments, avec $\nu/2\le M\le 2\nu$. La variance locale est unitaire et la corrélation nulle. La [densité gamma stationnaire](../LSV/Calibration/CIR/CouplingGamma.lean) $\pi$ a pour taux un et pour forme $\nu$. À toute date, [les deux marginales](../LSV/Calibration/CIR/CouplingLaw.lean) sont exactement $\pi$ et la gaussienne de moyenne $-t/2$ et de variance $1+t$. Les moments d’ordre $p>-\nu$ sont calculés explicitement.
+
+La preuve localise les oscillations en temps près de $1$. Pour $15/16<t<1$, posons $s=1-t$ et $\delta=s^2$. Une coupure lisse $\xi$ vaut un sur $[-1/2,1/2]$ et s’annule hors de $[-1,1]$. On définit
+$$
+f(t,x)=\xi(x/(2\delta))^2(2+\sin(x/s^3)),\qquad
+c=(f-Q_tf)/64,\qquad u=(1-c)\pi+c\pi_\delta ,
+$$
+où $\pi_\delta$ est la loi de $\delta Y$ pour $Y$ de densité $\pi$. Aux autres dates, $u=\pi$. Le [centrage](../LSV/Calibration/CIR/CouplingCentre.lean) préserve la marginale du facteur. Même lorsque $c$ est négatif, la [minoration de la densité relative](../LSV/Calibration/CIR/CouplingRatio.lean) tient jusqu’à $\nu=1$. Après [dérivation des racines](../LSV/Calibration/CIR/CouplingRoots.lean), le surcoût horizontal est au plus d’ordre $1/\delta$ sur une bande de longueur $4\delta$. L’[énergie](../LSV/Calibration/CIR/CouplingIntegrated.lean) et l’[entropie absolue](../LSV/Calibration/CIR/CouplingEntropy.lean) intégrées en prix sont donc uniformément bornées.
+
+Les trois échecs concernent le même compact $[1/2,1]\times[-1,1]$.
+
+* Sur un rectangle de volume $2d^3$, pour $r=8(1+\mathrm{bonus}(\nu))d^2$ assez petit, l’erreur compensée est au moins $1/512$. Cela [exclut (C) sur toute suite et (8.5) pour tout exposant positif](../LSV/Calibration/CIR/CouplingMass.lean).
+* Un [test sinusoïdal](../LSV/Calibration/CIR/CouplingTest.lean) donne une minoration de la forme $c_\nu d^3\le C_\nu U+256d^6 V$ pour toute approximation absolument continue en prix. Le [choix de $d^3$ proportionnel à $1/(1+V)$](../LSV/Calibration/CIR/CouplingObstruction.lean) donne une borne strictement positive sur $U(1+V)$, ce qui exclut (8.1).
+
+Enfin, une [fonction test lisse à support compact](../LSV/Calibration/CIR/CouplingObservation.lean) détecte un [saut du moment joint à $t=15/16$](../LSV/Calibration/CIR/CouplingEvolution.lean), même après modification sur un ensemble de dates de mesure nulle. La famille ne résout donc pas l’équation jointe. Cette distinction est essentielle pour la portée du contre-exemple.
+
 ## Portée et vérification
 
-Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. La proposition 4 du §9 et le théorème 4 restent à traiter. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les trois propositions du §9 sont démontrées. Le théorème 4 et les lemmes 6 et 7 du §10 restent à traiter. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible et la réalisation forte sous (T) et sous 2(ii) depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
 

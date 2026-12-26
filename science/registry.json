@@ -2246,6 +2246,31 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-two-marginals",
+      "title": "Failure of three comparison criteria with both marginal laws prescribed",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Coupling.proposition_four",
+      "import_module": "LSV.Calibration.CIR.CouplingTheorem",
+      "keywords": [
+        "CIR",
+        "exact marginals",
+        "weighted energy",
+        "approximation obstruction"
+      ],
+      "status": "certified",
+      "hypotheses": "The CIR index lies in (0,1]. The local variance is one, correlation zero and the stationary gamma rate one.",
+      "conclusion": "An explicit joint density has the Gaussian price and stationary gamma factor marginals, bounded conditional mean above and away from zero, all marginal powers of order greater than minus the index, finite entropy and weighted root energy. Conditions (C), (8.5) and (8.1) all fail.",
+      "proof": "Center a localized price oscillation under its Gaussian law and couple it with a narrower gamma law. Integrate the two physical root costs. A sine test on contracting rectangles gives a uniform positive lower bound for the approximation cost.",
+      "limits": "A smooth compact test detects a jump in the joint moments even up to time null sets. The auxiliary family therefore does not solve the joint equation.",
+      "related": [
+        "dfm.calibration.cir-price-term",
+        "dfm.calibration.cir-strong-weighted",
+        "dfm.calibration.cir-strong-compensated"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

@@ -586,3 +586,14 @@ example :
   exact ⟨a,q,B,U,hu,hp,hd 2 (by norm_num)⟩
 
 end CIRClient
+
+#print axioms LSV.Calibration.CIR.Coupling.proposition_four
+
+namespace CIRClient
+
+example : ¬ Coupling.Compensation 1 ∧ ¬ Coupling.MassBound 1 ∧
+    ¬ Coupling.Approximable 1 ∧ ¬ Coupling.ContinuousMoments 1 := by
+  have h := Coupling.proposition_four (ν := 1) ⟨one_pos,le_rfl⟩
+  exact ⟨h.compensated,h.boundary,h.price,h.evolution⟩
+
+end CIRClient

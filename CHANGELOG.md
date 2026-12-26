@@ -49,6 +49,8 @@
   derivative on a fixed interior box, for every exponent below one.
   Prove Proposition 3 for all nonnegative real time powers with a single
   price target, bounded conditional energies and exact gamma integrals.
+  Prove Proposition 4 with exact Gaussian and gamma marginals, weighted
+  energy, failure of all three comparison tests and a joint moment jump.
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale
   kernel comparison, dyadic score estimates, normalized coefficients,
   penalized conditional entropy and comparison at a fixed law.
