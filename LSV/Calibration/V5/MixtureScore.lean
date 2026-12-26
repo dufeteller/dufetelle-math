@@ -89,13 +89,14 @@ theorem measurable_momentCost (ha : Measurable a) (hQ : Continuous Q) (p δ : �
       (contDiff_infty_iff_deriv.mp (scalarScaledBump_smooth δ)).2.continuous.measurable
       (fun _ => 1) measurable_const)).lintegral_prod_right'
 
-theorem Elliptic.mixed_score (H : Elliptic a T) (hT : 0 < T) (hp : 1 < p) :
-    ∃ K : ℝ, 0 < K ∧ ∀ {Q : ℝ → ProbabilityMeasure ℝ}, PriceEquation a T Q →
+theorem Elliptic.uniform_mixed_score (A : Elliptic a T) (hT : 0 < T) (hp : 1 < p) :
+    ∃ K : ℝ, 0 < K ∧ ∀ {a : Field} (H : Elliptic a T), A.SameBounds H →
+      ∀ {Q : ℝ → ProbabilityMeasure ℝ}, PriceEquation a T Q →
       ∀ τ > 0, 2*τ ≤ T → ∃ e : ℝ, 0 < e ∧ ∀ δ ∈ Ioc (0:ℝ) e,
       (∫⁻ t in Ioc τ (2*τ), momentCost a Q p δ t) ≤ ENNReal.ofReal (K*τ^(1-p/2)) := by
-  obtain ⟨K,hK,h⟩ := H.dirac_score hT hp
+  obtain ⟨K,hK,h⟩ := A.uniform_dirac_score hT hp
   refine ⟨K,hK,?_⟩
-  intro Q hQ τ hτ ht
+  intro a H heq Q hQ τ hτ ht
   let R := √τ
   have hr : 0 < R := sqrt_pos.mpr hτ
   have hsq : R^2 = τ := sq_sqrt hτ.le
@@ -103,7 +104,7 @@ theorem Elliptic.mixed_score (H : Elliptic a T) (hT : 0 < T) (hp : 1 < p) :
     rw [hsq,Real.rpow_sub hτ,Real.rpow_one]
     unfold R
     rw [Real.sqrt_eq_rpow,← Real.rpow_mul hτ.le,one_div,inv_mul_eq_div]
-  obtain ⟨e,he,h'⟩ := h R hr (by rwa [hsq])
+  obtain ⟨e,he,h'⟩ := h H heq R hr (by rwa [hsq])
   refine ⟨e,he,?_⟩
   intro δ hδ
   let S := band R ×ˢ (univ : Set ℝ)
@@ -133,6 +134,13 @@ theorem Elliptic.mixed_score (H : Elliptic a T) (hT : 0 < T) (hp : 1 < p) :
   rw [lintegral_lintegral_swap (f := G) hg.aemeasurable] at hw
   refine hw.trans ((lintegral_mono (μ := (Q 0 : Measure ℝ)) (h' δ hδ)).trans_eq ?_)
   rw [lintegral_const,measure_univ,mul_one]
+
+theorem Elliptic.mixed_score (H : Elliptic a T) (hT : 0 < T) (hp : 1 < p) :
+    ∃ K : ℝ, 0 < K ∧ ∀ {Q : ℝ → ProbabilityMeasure ℝ}, PriceEquation a T Q →
+      ∀ τ > 0, 2*τ ≤ T → ∃ e : ℝ, 0 < e ∧ ∀ δ ∈ Ioc (0:ℝ) e,
+      (∫⁻ t in Ioc τ (2*τ), momentCost a Q p δ t) ≤ ENNReal.ofReal (K*τ^(1-p/2)) := by
+  obtain ⟨K,hK,h⟩ := H.uniform_mixed_score hT hp
+  exact ⟨K,hK,h H H.same⟩
 
 end
 end LSV.Calibration.V5

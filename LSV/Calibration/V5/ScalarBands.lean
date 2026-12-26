@@ -87,16 +87,18 @@ theorem band_sqrt {K : ℝ} {f : ℝ → ℝ} {E : ℝ → ℝ≥0∞}
 def scorePower (q : PriceDensity T Q) (p t : ℝ) :=
   ∫ x, |q.score (t,x)|^p ∂(Q t : Measure ℝ)
 
-theorem Elliptic.scores (H : Elliptic a T) (hT : 0 < T) (hp : 1 ≤ p) :
-    ∃ K : ℝ, 0 < K ∧ ∀ {Q : ℝ → ProbabilityMeasure ℝ}, PriceEquation a T Q →
+theorem Elliptic.uniform_scores (A : Elliptic a T) (hT : 0 < T) (hp : 1 ≤ p) :
+    ∃ K : ℝ, 0 < K ∧ ∀ {a : Field} (H : Elliptic a T), A.SameBounds H →
+      ∀ {Q : ℝ → ProbabilityMeasure ℝ}, PriceEquation a T Q →
       ∀ q : PriceDensity T Q, ScoreBands T p K (scorePower q p) ∧
         ∀ᵐ t ∂volume.restrict (Icc 0 T), SectionDerivative univ
           (fun x => q.q (t,x)) (fun x => q.q (t,x)*q.score (t,x)) ∧
           Integrable (fun x => |q.score (t,x)|^p) (Q t : Measure ℝ) := by
   have hp' : 1 < p*2 := by linarith
-  obtain ⟨K,hK,h⟩ := H.fatou hT hp'
+  obtain ⟨K,hK,hu₁⟩ := A.uniform_fatou hT hp'
   refine ⟨√K,by positivity,?_⟩
-  intro Q hQ q
+  intro a H heq Q hQ q
+  have h := hu₁ H heq hQ
   let E := limitCost a Q (p*2)
   have hm := limitCost_measurable H.measurable hQ.1 (p*2)
   have hf : Measurable (fun z => |q.score z|^p) :=
@@ -122,10 +124,19 @@ theorem Elliptic.scores (H : Elliptic a T) (hT : 0 < T) (hp : 1 ≤ p) :
     simp only [SectionDerivative,Measure.restrict_univ,mem_univ,forall_const]
     exact ⟨_,Filter.EventuallyEq.rfl,ha,hd⟩
   refine ⟨band_sqrt hm (scalar_narrow_pairing_measurable Q hQ.1 _ hf).measurable hK
-    (h hQ) (fun t ht he => (hx t ht he).2.2),?_⟩
+    h (fun t ht he => (hx t ht he).2.2),?_⟩
   have hh := finite_on_bands hT hm (fun τ hτ ht =>
-    ne_top_of_le_ne_top ENNReal.ofReal_ne_top (h hQ τ hτ ht))
+    ne_top_of_le_ne_top ENNReal.ofReal_ne_top (h τ hτ ht))
   exact hh.mono fun t ht => ⟨(hx t ht.1 ht.2).1,(hx t ht.1 ht.2).2.1⟩
+
+theorem Elliptic.scores (H : Elliptic a T) (hT : 0 < T) (hp : 1 ≤ p) :
+    ∃ K : ℝ, 0 < K ∧ ∀ {Q : ℝ → ProbabilityMeasure ℝ}, PriceEquation a T Q →
+      ∀ q : PriceDensity T Q, ScoreBands T p K (scorePower q p) ∧
+        ∀ᵐ t ∂volume.restrict (Icc 0 T), SectionDerivative univ
+          (fun x => q.q (t,x)) (fun x => q.q (t,x)*q.score (t,x)) ∧
+          Integrable (fun x => |q.score (t,x)|^p) (Q t : Measure ℝ) := by
+  obtain ⟨K,hK,h⟩ := H.uniform_scores hT hp
+  exact ⟨K,hK,h H H.same⟩
 
 end
 end LSV.Calibration.V5

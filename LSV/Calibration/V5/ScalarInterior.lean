@@ -113,18 +113,28 @@ theorem flow_control (hQ : PriceEquation a T Q)
   unfold factor
   linarith
 
+
+/-- Coefficients sharing the same ellipticity and spatial Lipschitz bounds. -/
+def SameBounds {a' : Field} (G : Elliptic a' T) :=
+  G.lo = H.lo ∧ G.hi = H.hi ∧ G.K = H.K
+
+theorem same : H.SameBounds H := ⟨rfl,rfl,rfl⟩
+
 include H in
-theorem scalar_interior (hT : 0 < T) (hp : 1 ≤ p) :
-    ∃ D : ℝ, 0 < D ∧ ∀ {Q : ℝ → ProbabilityMeasure ℝ} {q : Field} {δ r B : ℝ} {z : Pt},
-      PriceEquation a T Q → (∀ t ∈ Ioc 0 T, SliceLaw (Q t) (fun y => q (t,y))) →
+theorem uniform_interior (hT : 0 < T) (hp : 1 ≤ p) :
+    ∃ D : ℝ, 0 < D ∧ ∀ {a₁ : Field} (A : Elliptic a₁ T), H.SameBounds A →
+      ∀ {Q : ℝ → ProbabilityMeasure ℝ} {q : Field} {δ r B : ℝ} {z : Pt},
+      PriceEquation a₁ T Q → (∀ t ∈ Ioc 0 T, SliceLaw (Q t) (fun y => q (t,y))) →
       0 < δ → δ ≤ r → 0 < r → z.1-r^2 > 0 → z.1 ≤ T → 0 < B →
       (∀ t ∈ Icc (z.1-r^2) z.1, ∀ x, |x-z.2| ≤ 2*r → q (t,x) ≤ B) →
       (∫ w in rect z (r/4), |slope Q δ w|^p) ≤ D*r^3*(B/r)^p := by
   obtain ⟨C,hC,h⟩ := interior_gradient (half_pos H.positive) (H.hi/2) ((H.K:ℝ)*√T) hp
   have hf := zero_lt_one.trans_le (H.factor_one hT.le)
   refine ⟨C*H.factor^p,by positivity,?_⟩
-  intro Q q δ r B z hQ hl hδ hδ' hr ht ht' hB hb
-  obtain ⟨U,A,hg,hu⟩ := H.flow_control hQ hl hδ hδ' hr ht ht' hB hb
+  intro a₁ A he Q q δ r B z hQ hl hδ hδ' hr ht ht' hB hb
+  obtain ⟨U,W,hg,hu⟩ := A.flow_control hQ hl hδ hδ' hr ht ht' hB hb
+  have heq : A.factor = H.factor := by unfold factor fee; rw [he.2.1,he.2.2]
+  rw [he.1,he.2.1,he.2.2,heq] at hu
   have hh := h hu (mul_pos hB hf)
   have hc : Continuous (slope Q δ) :=
     plain_continuous hQ.1 (contDiff_infty_iff_deriv.mp (scalarScaledBump_smooth δ)).2
@@ -137,6 +147,16 @@ theorem scalar_interior (hT : 0 < T) (hp : 1 ≤ p) :
   rw [show r/4 = r*(1/4) by ring,zoom_integral z hr (by norm_num : (0:ℝ) < 1/4) hs,
     Real.div_rpow hB.le hr.le,← mul_div_assoc,le_div_iff₀ (rpow_pos_of_pos hr p)]
   linarith only [mul_le_mul_of_nonneg_left hh (pow_nonneg hr.le 3)]
+
+include H in
+theorem scalar_interior (hT : 0 < T) (hp : 1 ≤ p) :
+    ∃ D : ℝ, 0 < D ∧ ∀ {Q : ℝ → ProbabilityMeasure ℝ} {q : Field} {δ r B : ℝ} {z : Pt},
+      PriceEquation a T Q → (∀ t ∈ Ioc 0 T, SliceLaw (Q t) (fun y => q (t,y))) →
+      0 < δ → δ ≤ r → 0 < r → z.1-r^2 > 0 → z.1 ≤ T → 0 < B →
+      (∀ t ∈ Icc (z.1-r^2) z.1, ∀ x, |x-z.2| ≤ 2*r → q (t,x) ≤ B) →
+      (∫ w in rect z (r/4), |slope Q δ w|^p) ≤ D*r^3*(B/r)^p := by
+  obtain ⟨D,hD,h⟩ := H.uniform_interior hT hp
+  exact ⟨D,hD,h H H.same⟩
 
 end Elliptic
 end

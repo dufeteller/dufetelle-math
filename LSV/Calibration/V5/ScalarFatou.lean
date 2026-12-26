@@ -34,18 +34,26 @@ theorem limitCost_measurable (ha : Measurable a) (hQ : Continuous Q) (p : ℝ) :
     Measurable (limitCost a Q p) :=
   Measurable.liminf (fun n => measurable_momentCost ha hQ p (mesh n))
 
-theorem Elliptic.fatou (H : Elliptic a T) (hT : 0 < T) (hp : 1 < p) :
-    ∃ K : ℝ, 0 < K ∧ ∀ {Q : ℝ → ProbabilityMeasure ℝ}, PriceEquation a T Q →
+theorem Elliptic.uniform_fatou (A : Elliptic a T) (hT : 0 < T) (hp : 1 < p) :
+    ∃ K : ℝ, 0 < K ∧ ∀ {a : Field} (H : Elliptic a T), A.SameBounds H →
+      ∀ {Q : ℝ → ProbabilityMeasure ℝ}, PriceEquation a T Q →
       ∀ τ > 0, 2*τ ≤ T →
       (∫⁻ t in Ioc τ (2*τ), limitCost a Q p t) ≤ ENNReal.ofReal (K*τ^(1-p/2)) := by
-  obtain ⟨K,hK,h⟩ := H.mixed_score hT hp
+  obtain ⟨K,hK,h⟩ := A.uniform_mixed_score hT hp
   refine ⟨K,hK,?_⟩
-  intro Q hQ τ hτ ht
-  obtain ⟨e,he,h'⟩ := h hQ τ hτ ht
+  intro a H heq Q hQ τ hτ ht
+  obtain ⟨e,he,h'⟩ := h H heq hQ τ hτ ht
   refine (lintegral_liminf_le (μ := volume.restrict (Ioc τ (2*τ))) (u := atTop)
     (fun n => (measurable_momentCost H.measurable hQ.1 p (mesh n)))).trans ?_
   exact liminf_le_of_frequently_le' ((mesh_limit.eventually (gt_mem_nhds he)).mono
     fun n hn => h' _ ⟨mesh_pos n,hn.le⟩).frequently
+
+theorem Elliptic.fatou (H : Elliptic a T) (hT : 0 < T) (hp : 1 < p) :
+    ∃ K : ℝ, 0 < K ∧ ∀ {Q : ℝ → ProbabilityMeasure ℝ}, PriceEquation a T Q →
+      ∀ τ > 0, 2*τ ≤ T →
+      (∫⁻ t in Ioc τ (2*τ), limitCost a Q p t) ≤ ENNReal.ofReal (K*τ^(1-p/2)) := by
+  obtain ⟨K,hK,h⟩ := H.uniform_fatou hT hp
+  exact ⟨K,hK,h H H.same⟩
 
 theorem slope_test_limit (Q : ℝ → ProbabilityMeasure ℝ) (t : ℝ) (f : lineTests) :
     Tendsto (fun n => |∫ y, slope Q (mesh n) (t,y) * f.val y|) atTop

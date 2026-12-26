@@ -2345,6 +2345,31 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-log-family",
+      "title": "Uniform logarithmic approximation over smooth price targets",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.LogApprox.uniform",
+      "import_module": "LSV.Calibration.CIR.LogFamily",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "weighted score",
+        "price density",
+        "uniform constants"
+      ],
+      "status": "certified",
+      "hypotheses": "Classical positive price densities solving the scalar equation for smooth targets with the same ellipticity and price Lipschitz bounds, on a fixed time horizon. P > 2 and ε ≥ 0.",
+      "conclusion": "For some integer N at least 4P, every time weight exponent m ≥ N/2 gives a common approximation bound at all resolutions. The bound is independent of the chosen smooth coefficient and the initial law.",
+      "proof": "Use uniform Gaussian transition and interior estimates to make the V5 dyadic score constant uniform. Sum the weighted masses and moments and apply the spatial log approximation.",
+      "limits": "The classical scalar equation is required on the open positive-time strip. This does not establish smoothness for a general Borel coefficient.",
+      "related": [
+        "dfm.calibration.cir-log-approximation",
+        "dfm.calibration.cir-dynamic-sum"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

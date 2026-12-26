@@ -643,3 +643,6 @@ example {K : ℝ} (hk : 0 ≤ K) :
   lemma_seven (by norm_num) le_rfl (by norm_num) hk
 
 end CIRClient
+
+#print axioms LSV.Calibration.CIR.LogApprox.uniform
+#print axioms LSV.Calibration.CIR.LogApprox.uniform_split

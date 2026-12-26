@@ -39,14 +39,13 @@ theorem grad_measurable (ha : Measurable a) (δ : ℝ) :
       (hd.comp (measurable_fst.snd.snd.sub measurable_snd))
   exact hm.stronglyMeasurable.integral_prod_right'.measurable
 
-theorem Elliptic.dirac_score (H : Elliptic a T) (hT : 0 < T) {p : ℝ} (hp : 1 < p) :
-    ∃ K : ℝ, 0 < K ∧ ∀ R : ℝ, 0 < R → 2*R^2 ≤ T → ∃ e : ℝ, 0 < e ∧
+theorem Elliptic.uniform_dirac_score (A : Elliptic a T) (hT : 0 < T) {p : ℝ} (hp : 1 < p) :
+    ∃ K : ℝ, 0 < K ∧ ∀ {a : Field} (H : Elliptic a T), A.SameBounds H →
+      ∀ R : ℝ, 0 < R → 2*R^2 ≤ T → ∃ e : ℝ, 0 < e ∧
       ∀ δ ∈ Ioc (0:ℝ) e, ∀ x : ℝ,
       (∫⁻ w in band R ×ˢ univ, scoreCost p (start a x) (kernelGrad a δ x) w) ≤
         ENNReal.ofReal (K*(R^2/R^p)) := by
-  obtain ⟨c,C,G⟩ := H.transitions hT
-  have hc := G.hc
-  have hC := G.hC
+  obtain ⟨c,C,hc,hC,hG⟩ := A.uniform_transitions hT
   have hp' := zero_lt_one.trans hp
   have hu : 0 < 1/p := by positivity
   obtain ⟨θ,hθ',hθ₁⟩ := exists_between (by linarith : 1-1/p < 1)
@@ -54,11 +53,12 @@ theorem Elliptic.dirac_score (H : Elliptic a T) (hT : 0 < T) {p : ℝ} (hp : 1 <
   let γ := p-(p-1)/θ
   have hγ : 0 < γ := tail_exponent hp hθ'
   obtain ⟨d,L,hd,hd',hL,h⟩ := comparison_window hc hC hθ hθ₁
-  obtain ⟨D,hD,hi⟩ := H.scalar_interior hT hp.le
+  obtain ⟨D,hD,hI⟩ := A.uniform_interior hT hp.le
   let J := rate D d p L θ
   have hJ : 0 < J := by unfold J rate; positivity
   refine ⟨J*bellMass c C γ*(1+(d/4)^2)/(2*(d/4)^3),by unfold bellMass; positivity,?_⟩
-  intro R hR hT'
+  intro a H heq R hR hT'
+  have G := hG H heq
   have hr := mul_pos hd hR
   refine ⟨d*R,hr,?_⟩
   intro δ hδ x
@@ -82,9 +82,17 @@ theorem Elliptic.dirac_score (H : Elliptic a T) (hT : 0 < T) {p : ℝ} (hp : 1 <
   have ht : 0 < z.1-(d*R)^2 := by
     have hh := mul_le_mul_of_nonneg_right hd' hR.le
     nlinarith [hz.1]
-  refine hi hQ hq hδ.1 hδ.2 hr ht (hz.2.trans hT') (div_pos hB hR) ?_
+  refine hI H heq hQ hq hδ.1 hδ.2 hr ht (hz.2.trans hT') (div_pos hB hR) ?_
   intro t ht' y hy
   exact hb (t,y) ⟨ht',by linarith [(abs_le.mp hy).1],by linarith [(abs_le.mp hy).2]⟩
+
+theorem Elliptic.dirac_score (H : Elliptic a T) (hT : 0 < T) {p : ℝ} (hp : 1 < p) :
+    ∃ K : ℝ, 0 < K ∧ ∀ R : ℝ, 0 < R → 2*R^2 ≤ T → ∃ e : ℝ, 0 < e ∧
+      ∀ δ ∈ Ioc (0:ℝ) e, ∀ x : ℝ,
+      (∫⁻ w in band R ×ˢ univ, scoreCost p (start a x) (kernelGrad a δ x) w) ≤
+        ENNReal.ofReal (K*(R^2/R^p)) := by
+  obtain ⟨K,hK,h⟩ := H.uniform_dirac_score hT hp
+  exact ⟨K,hK,h H H.same⟩
 
 end
 end LSV.Calibration.V5

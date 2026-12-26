@@ -159,6 +159,8 @@ open LSV.Calibration.CIR
 #check Chain.lemma_six
 #check LogApprox.lemma_seven
 #check LogApprox.dynamic_split
+#check LogApprox.uniform
+#check LogApprox.uniform_split
 ~~~
 
 ## Le bord du demi-axe
@@ -642,9 +644,13 @@ La preuve emploie une autre approximation. On lisse en espace aux rayons $\ell 2
 
 La [borne par quatre intervalles](../LSV/Calibration/CIR/LogCover.lean) contrôle les moyennes rapportées à la masse locale, même si la densité tend vers zéro. L’[équation en flux](../LSV/Calibration/CIR/LogEquation.lean) et une [inégalité de Young](../LSV/Calibration/CIR/LogYoung.lean) donnent les dérivées à rayon fixé. Un [grand écart](../LSV/Calibration/CIR/LogSignal.lean) impose un grand coût local du score. Cette implication permet de [sommer les dérivées](../LSV/Calibration/CIR/LogRates.lean) sous une [majorante intégrable](../LSV/Calibration/CIR/LogEnvelope.lean).
 
+### Uniformité par rapport à la régularisation
+
+Le [théorème uniforme](../LSV/Calibration/CIR/LogFamily.lean) prend comme entrées des cibles lisses de mêmes bornes dans (H), leurs densités classiques et l’équation du prix. Il fournit un entier $N\ge4P$. Pour chaque $m\ge N/2$, la même constante vaut pour toutes ces cibles et toutes les lois initiales. Le [flux est celui de l’équation du prix](../LSV/Calibration/CIR/LogPriceFlow.lean), $G=((a_x+a)q+aq_x)/2$. Le moment nécessaire est déduit de la [sommation sur les bandes](../LSV/Calibration/CIR/LogBands.lean) pour le [poids temporel $t^m$](../LSV/Calibration/CIR/LogWeight.lean). La [preuve du score de la V5](../LSV/Calibration/V5/ScalarBands.lean) rend désormais explicite la dépendance commune en les constantes de (H), depuis les [bornes de transition](../LSV/Calibration/V5/ScalarTransition.lean) et l’[estimation intérieure](../LSV/Calibration/V5/ScalarInterior.lean).
+
 ## Portée et vérification
 
-Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les trois propositions du §9 sont démontrées. Pour le théorème 4, la sommation est établie sous les estimations locales. Le lemme 6 est établi sous ses hypothèses locales et le lemme 7 sous le contrôle des moments scalaires. La déduction des entrées de la sommation à partir des lois régularisées sous (M) et le passage à la limite du §10.5 restent à établir. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les trois propositions du §9 sont démontrées. Pour le théorème 4, la sommation est établie sous les estimations locales. Le lemme 6 est établi sous ses hypothèses locales et le lemme 7 uniformément pour les densités classiques des cibles lisses. La déduction des entrées de la sommation à partir des lois régularisées sous (M) et le passage à la limite du §10.5 restent à établir. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible et la réalisation forte sous (T) et sous 2(ii) depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
 

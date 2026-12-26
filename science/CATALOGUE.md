@@ -2013,6 +2013,23 @@ after `import LSV.Calibration.CIR.Tail`. [Lean source](../LSV/Calibration/CIR/Ta
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Uniform logarithmic approximation over smooth price targets
+
+`dfm.calibration.cir-log-family` · Level B · Certified
+
+**Hypotheses.** Classical positive price densities solving the scalar equation for smooth targets with the same ellipticity and price Lipschitz bounds, on a fixed time horizon. P > 2 and ε ≥ 0.
+
+**Conclusion.** For some integer N at least 4P, every time weight exponent m ≥ N/2 gives a common approximation bound at all resolutions. The bound is independent of the chosen smooth coefficient and the initial law.
+
+**Formal proof.** Use uniform Gaussian transition and interior estimates to make the V5 dyadic score constant uniform. Sum the weighted masses and moments and apply the spatial log approximation.
+
+**Scope.** The classical scalar equation is required on the open positive-time strip. This does not establish smoothness for a general Borel coefficient.
+
+Lean declaration `LSV.Calibration.CIR.LogApprox.uniform`
+after `import LSV.Calibration.CIR.LogFamily`. [Lean source](../LSV/Calibration/CIR/LogFamily.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Uniform price-flux costs for zero-mean tests
 
 `dfm.calibration.cir-flux-bands` · Level B · Certified

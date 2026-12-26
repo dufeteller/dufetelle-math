@@ -290,3 +290,5 @@ theorem corner_strong.{u} {T : ℝ} (hT : 0 < T) :
 
 #print axioms LSV.Calibration.V5.quartic_scale
 #print axioms LSV.Calibration.V5.graph_singular
+
+#print axioms LSV.Calibration.V5.Elliptic.uniform_scores

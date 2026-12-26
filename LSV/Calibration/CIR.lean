@@ -36,7 +36,7 @@ import LSV.Calibration.CIR.LayerObstruction
 import LSV.Calibration.CIR.CouplingTheorem
 import LSV.Calibration.CIR.DynamicReduction
 import LSV.Calibration.CIR.ChainLog
-import LSV.Calibration.CIR.LogApproximation
+import LSV.Calibration.CIR.LogFamily
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line

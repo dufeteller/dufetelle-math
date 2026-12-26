@@ -55,6 +55,9 @@
   a weighted weak limit for both flux terms.
   Construct a smooth dyadic approximation of log q in Lemma 7 under
   the weighted high score and flux moment, with time cost of order 1/l.
+  Derive the moment and all constants uniformly for smooth targets with
+  the same ellipticity and price Lipschitz bounds, including an explicit
+  sufficient time power.
   Derive the two-index summation and absorption in §10.4 from the
   localized estimates and transfer identity, including the dispersion variant.
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale

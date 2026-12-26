@@ -34,14 +34,66 @@ structure Transitions (a : Field) (T c C : ℝ) : Prop where
   laws : ∀ x, ∃ Q : ℝ → ProbabilityMeasure ℝ, PriceEquation a T Q ∧
     ∀ t ∈ Ioc 0 T, SliceLaw (Q t) (fun y => start a x (t,y))
 
-theorem Elliptic.transitions (H : Elliptic a T) (hT : 0 < T) :
-    ∃ c C : ℝ, Transitions a T c C := by
-  obtain ⟨hm,_,hl,hk,b,D,B,V,hb,hD,hB,hV,hu,hd⟩ := H.kernel hT.le
+
+private theorem uniform_lower {r κ : ℝ} (hr : 0 < r) (hk : 0 < κ) (T δ : ℝ) :
+    ∃ b D : ℝ, 0 < b ∧ 0 < D ∧ ∀ {P : ℝ → ℝ → ℝ → ℝ → ℝ},
+      ScalarKernelQuantitativeHypotheses P T δ r κ →
+      ∀ s t x y, 0 ≤ s → s < t → t ≤ T →
+        b/√(t-s)*exp (-D*|x-y|^2/(t-s)) ≤ P s t x y := by
+  let γ := min 1 (κ*r/2)
+  let d := -4*log γ/r^2
+  have hp : 0 < γ := lt_min one_pos (by positivity)
+  have hl := log_nonpos hp.le (min_le_left _ _)
+  have hd : 0 ≤ d := div_nonneg (by linarith) (sq_nonneg _)
+  refine ⟨κ*exp (log γ*(1+T/δ)),d+1,by positivity,by positivity,?_⟩
+  intro P G s t x y hs hst ht
+  have hu := sub_pos.mpr hst
+  apply le_trans _ (G.global_exponential_lower s t x y hs hst ht)
+  rw [mul_div_right_comm,mul_assoc,← Real.exp_add]
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  apply Real.exp_le_exp.mpr
+  change _ ≤ log γ * _
+  have he : log γ*(1+T/δ+4*|x-y|^2/(r^2*(t-s))) =
+      log γ*(1+T/δ)+ -d*|x-y|^2/(t-s) := by
+    unfold d
+    simp only [div_eq_mul_inv,mul_inv_rev]
+    ring
+  rw [he]
+  gcongr
+  linarith
+
+theorem Elliptic.hi_pos (H : Elliptic a T) (hT : 0 ≤ T) : 0 < H.hi :=
+  H.positive.trans_le ((H.bounds 0 ⟨le_rfl,hT⟩ 0).1.trans (H.bounds 0 ⟨le_rfl,hT⟩ 0).2)
+
+/-- The Gaussian comparison constants apply simultaneously to a whole family. -/
+theorem Elliptic.uniform_transitions (A : Elliptic a T) (hT : 0 < T) :
+    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ {a : Field} (H : Elliptic a T),
+      A.SameBounds H → Transitions a T c C := by
+  let V := 4*A.hi
+  let B := scalarFrozenLeadingBudget A.lo A.hi T *
+    gaussianTimeGlobalBudget (scalarFrozenDefectBudget A.lo A.hi T A.K) T
+  have hV : 0 < V := mul_pos (by norm_num) (A.hi_pos hT.le)
+  have hB : 0 ≤ B := mul_nonneg (scalarFrozenLeadingBudget_nonneg _ _ _)
+    (gaussianTimeGlobalBudget_pos _ _).le
+  obtain ⟨b,D,hb,hD,h⟩ := uniform_lower one_pos
+    (half_pos (scalarFrozenNearDiagonalConstant_pos A.lo A.hi T 1 (A.hi_pos hT.le))) T
+    (scalarSignedNearDiagonalTime A.lo A.hi T 1 A.K)
   let c := min b (1/(2*V))
   let C := max D (B / √(2*π*V))
   have hc : 0 < c := by unfold c; positivity
   have hC : 0 < C := lt_max_of_lt_left hD
-  refine ⟨c,C,hc,hC,?_,?_,?_⟩
+  refine ⟨c,C,hc,hC,?_⟩
+  intro a H he
+  obtain ⟨hm,_,hl,hk,_⟩ := H.kernel hT.le
+  have hu := scalarSignedParametrix_global_gaussian_bound a H.measurable H.lo H.hi T
+    H.positive (H.hi_pos hT.le) H.bounds H.K H.lip
+  have hw := scalarSignedParametrix_quantitative_chaining a H.measurable H.lo H.hi T
+    H.positive (H.hi_pos hT.le) H.bounds H.K H.lip
+    (fun s t hs hst ht x y => ((hl s t hs hst ht x).2.2 y).le) hk
+  rw [he.1,he.2.1,he.2.2] at hu hw
+  have hd := h hw
+  change HasGaussianKernelBound (scalarSignedParametrix a) T V 1 B at hu
+  refine ⟨hc,hC,?_,?_,?_⟩
   · intro s t x y hs hst ht
     have hp := sub_pos.mpr hst
     have hc' : c ≤ b := min_le_left _ _
@@ -69,6 +121,11 @@ theorem Elliptic.transitions (H : Elliptic a T) (hT : 0 < T) :
   exact ⟨Q,hQ,fun t ht =>
     ⟨hm.comp ((measurable_const.prodMk measurable_const).prodMk (measurable_const.prodMk measurable_id)),
       (hl 0 t le_rfl ht.1 ht.2 x).2.2,(hh _ ht).2.2.2⟩⟩
+
+theorem Elliptic.transitions (H : Elliptic a T) (hT : 0 < T) :
+    ∃ c C : ℝ, Transitions a T c C := by
+  obtain ⟨c,C,_,_,h⟩ := H.uniform_transitions hT
+  exact ⟨c,C,h H H.same⟩
 
 variable {c C R : ℝ}
 

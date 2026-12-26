@@ -14,6 +14,7 @@ open LSV.Calibration.V5
 #check Target.scalar_proposition
 #check Target.unique_prices
 #check Elliptic.scores
+#check Elliptic.uniform_scores
 #check weak_existence
 #check strong_existence
 #check Logarithmic.strong
@@ -52,7 +53,7 @@ L’import [Analysis](../LSV/Calibration/V5/Analysis.lean) suffit pour les estim
 | Résultat V5 | Preuve Lean sur cette branche | Portée |
 | --- | --- | --- |
 | Proposition 1, densité | [Target.price_density](../LSV/Calibration/V5/JointDensity.lean), [Elliptic.kernel](../LSV/Calibration/V5/ScalarKernel.lean) | Sous (H), densité continue et positive, bornes du mélange gaussien, minoration sur les bandes compactes et conservation de l’espérance du prix |
-| Proposition 1, (15) et (26) | [Target.scalar_proposition](../LSV/Calibration/V5/ScalarProposition.lean), [Elliptic.scores](../LSV/Calibration/V5/ScalarBands.lean), [ScoreBands](../LSV/Calibration/V5/ScoreBands.lean) | Dérivée faible et estimation dyadique sous (H) avec constante indépendante de la loi initiale, puis sommation |
+| Proposition 1, (15) et (26) | [Target.scalar_proposition](../LSV/Calibration/V5/ScalarProposition.lean), [Elliptic.scores](../LSV/Calibration/V5/ScalarBands.lean), [ScoreBands](../LSV/Calibration/V5/ScoreBands.lean) | Dérivée faible et estimation dyadique sous (H) avec constante indépendante de la loi initiale et commune aux cibles de mêmes bornes, puis sommation |
 | Lemme 1 | [multiscale_comparison](../LSV/Calibration/V5/Multiscale.lean) | Comparaison uniforme sous les bornes gaussiennes et la composition des noyaux |
 | Lemme 2 | [Bounds.coefficient_control](../LSV/Calibration/V5/Coefficients.lean) | Version conditionnelle de (30) pour toute loi de facteur admissible, avant intégration en prix |
 | Proposition 2 | [Problem.gap et Problem.optimality](../LSV/Calibration/V5/Optimality.lean), [Stage.optimality](../LSV/Calibration/V5/Gibbs.lean), [Stage.continuous_solution](../LSV/Calibration/V5/Continuity.lean) | Identité exacte, deux optimiseurs uniques, énergie et continuité pour une réalisation continue de la cible |
