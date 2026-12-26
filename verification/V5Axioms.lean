@@ -226,5 +226,19 @@ theorem joint :
 #print axioms equation_exists_smooth
 #print axioms Equation.physical_conditional
 
+/-- The nonuniform correlation example with the constant scalar target now
+reaches both Itô equations and the whole range of (14). -/
+theorem paths :
+    ∃ (Q : ℝ → ProbabilityMeasure ℝ)
+      (S : Solution (target hT) (control hT) initialLaw Q), S.Calibrated :=
+  weak_smooth (target hT) (second hT) (control hT) (initial hT)
+    (fun Z _ => admissible_scale hT Z.Q)
+
+#print axioms paths
+#print axioms weak_of_score
+#print axioms weak_smooth
+#print axioms Solution.density
+#print axioms Sequence.plane_sobolev
+
 end
 end ConstantPriceTest

@@ -509,6 +509,78 @@
       "guide": "docs/CALIBRATION_V5.md"
     },
     {
+      "id": "dfm.calibration.sobolev-v5",
+      "title": "Subcritical joint density regularity with a variable correlation gap",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.Sequence.plane_sobolev",
+      "import_module": "LSV.Calibration.V5.Sobolev",
+      "keywords": [
+        "Sobolev",
+        "root gradient",
+        "weak derivative",
+        "zero extension"
+      ],
+      "status": "certified",
+      "hypotheses": "A sequence of corrected V5 moment solutions, a strong density limit satisfying the plane equation, positive lower time and an allowed exponent r.",
+      "conclusion": "The zero extension and its r-th root satisfy both space-time Sobolev estimates in (14).",
+      "proof": "Bound the root derivatives on each strip, use strong convergence of densities, and close the weak derivative identities.",
+      "limits": "The critical endpoint is excluded.",
+      "related": [
+        "dfm.calibration.compactness",
+        "dfm.calibration.plane-equation"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
+      "id": "dfm.calibration.weak-score",
+      "title": "Calibrated path law for a scalar price curve with score estimates",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.weak_of_score",
+      "import_module": "LSV.Calibration.V5.WeakSolution",
+      "keywords": [
+        "Itô equation",
+        "conditional variance",
+        "non-exit",
+        "correlated Brownian motions"
+      ],
+      "status": "certified",
+      "hypotheses": "V5 factor bounds, initial law and scalar coupling satisfying the price equation with constant exponential moment, ScoreData and scale condition (9).",
+      "conclusion": "A single continuous law realizes the calibrated Itô equations, simultaneous non-exit, the true price martingale and both estimates in (14).",
+      "proof": "Pass to the density limit and apply time-changed superposition. Control the log potential on past events and reconstruct both Brownian drivers.",
+      "limits": "Requires the scalar score input for the selected curve.",
+      "related": [
+        "dfm.calibration.physical-conditional",
+        "dfm.calibration.sobolev-v5"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
+      "id": "dfm.calibration.weak-smooth",
+      "title": "Calibrated weak existence with a smooth scalar target and variable correlation gap",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.weak_smooth",
+      "import_module": "LSV.Calibration.V5.WeakSolution",
+      "keywords": [
+        "calibration",
+        "weak solution",
+        "relative variance",
+        "variable gap"
+      ],
+      "status": "certified",
+      "hypotheses": "V5 data with SecondDerivative for the scalar target and (9) for the corresponding scalar couplings.",
+      "conclusion": "Existence of a calibrated weak solution with all the path, marginal and Sobolev conclusions of Theorem 1.",
+      "proof": "Construct the scalar score and initial coupling, then use weak existence with prescribed scalar score estimates.",
+      "limits": "The assumption on the second derivative excludes the corner in Remark 2.",
+      "related": [
+        "dfm.calibration.weak-score",
+        "dfm.calibration.plane-smooth"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

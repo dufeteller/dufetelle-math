@@ -636,6 +636,23 @@ after `import LSV.Calibration.V5.Existence`. [Lean source](../LSV/Calibration/V5
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Calibrated path law for a scalar price curve with score estimates
+
+`dfm.calibration.weak-score` · Level B · Certified
+
+**Hypotheses.** V5 factor bounds, initial law and scalar coupling satisfying the price equation with constant exponential moment, ScoreData and scale condition (9).
+
+**Conclusion.** A single continuous law realizes the calibrated Itô equations, simultaneous non-exit, the true price martingale and both estimates in (14).
+
+**Formal proof.** Pass to the density limit and apply time-changed superposition. Control the log potential on past events and reconstruct both Brownian drivers.
+
+**Scope.** Requires the scalar score input for the selected curve.
+
+Lean declaration `LSV.Calibration.V5.weak_of_score`
+after `import LSV.Calibration.V5.WeakSolution`. [Lean source](../LSV/Calibration/V5/WeakSolution.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
 ### Calibrated plane equation with a variable correlation gap
 
 `dfm.calibration.plane-equation` · Level B · Certified
@@ -650,6 +667,23 @@ after `import LSV.Calibration.V5.Existence`. [Lean source](../LSV/Calibration/V5
 
 Lean declaration `LSV.Calibration.V5.equation_exists`
 after `import LSV.Calibration.V5.Equation`. [Lean source](../LSV/Calibration/V5/Equation.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Calibrated weak existence with a smooth scalar target and variable correlation gap
+
+`dfm.calibration.weak-smooth` · Level B · Certified
+
+**Hypotheses.** V5 data with SecondDerivative for the scalar target and (9) for the corresponding scalar couplings.
+
+**Conclusion.** Existence of a calibrated weak solution with all the path, marginal and Sobolev conclusions of Theorem 1.
+
+**Formal proof.** Construct the scalar score and initial coupling, then use weak existence with prescribed scalar score estimates.
+
+**Scope.** The assumption on the second derivative excludes the corner in Remark 2.
+
+Lean declaration `LSV.Calibration.V5.weak_smooth`
+after `import LSV.Calibration.V5.WeakSolution`. [Lean source](../LSV/Calibration/V5/WeakSolution.lean)
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
@@ -871,6 +905,23 @@ after `import LSV.Calibration.V5.Physical`. [Lean source](../LSV/Calibration/V5/
 
 Lean declaration `LSV.Calibration.V5.Sequence.compactness`
 after `import LSV.Calibration.V5.StrongDensity`. [Lean source](../LSV/Calibration/V5/StrongDensity.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Subcritical joint density regularity with a variable correlation gap
+
+`dfm.calibration.sobolev-v5` · Level B · Certified
+
+**Hypotheses.** A sequence of corrected V5 moment solutions, a strong density limit satisfying the plane equation, positive lower time and an allowed exponent r.
+
+**Conclusion.** The zero extension and its r-th root satisfy both space-time Sobolev estimates in (14).
+
+**Formal proof.** Bound the root derivatives on each strip, use strong convergence of densities, and close the weak derivative identities.
+
+**Scope.** The critical endpoint is excluded.
+
+Lean declaration `LSV.Calibration.V5.Sequence.plane_sobolev`
+after `import LSV.Calibration.V5.Sobolev`. [Lean source](../LSV/Calibration/V5/Sobolev.lean)
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 

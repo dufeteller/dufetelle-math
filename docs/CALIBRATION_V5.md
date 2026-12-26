@@ -2,7 +2,7 @@
 
 Ce guide suit la numérotation de la V5 de *Existence faible et calibration exacte des modèles de volatilité locale stochastique — Existence forte pour un facteur autonome*. Il présente les résultats du manuscrit et indique la portée des preuves Lean. Les guides de la [preuve directe](PREUVE_DIRECTE.md) et de [l’existence forte](EXISTENCE_FORTE.md) conservent leur numérotation antérieure.
 
-**Résultat d’existence vérifié sur cette branche.** Une seule loi sélectionnée par la construction sur un intervalle ouvert convient simultanément à toutes les échelles de variance boréliennes positives admissibles en prix. Le modèle normalisé doit encore satisfaire les hypothèses de cette construction. On peut donc enlever l’ancrage et la régularité en prix de la variance physique commune. La généralité complète du théorème 1 et du corollaire 1 de la V5 reste ouverte dans Lean.
+**Existence faible sur les chemins.** [weak_smooth](../LSV/Calibration/V5/WeakSolution.lean) donne les conclusions (i) à (iii) du théorème 1 avec les hypothèses V5 sur le facteur, la corrélation et la variance physique. La cible scalaire conserve une hypothèse supplémentaire de dérivée seconde bornée. [weak_of_score](../LSV/Calibration/V5/WeakSolution.lean) permet de remplacer cette hypothèse par les estimations de score sur la courbe scalaire. La preuve forte ci-dessous utilise encore la réduction à la classe 2.3.
 
 ## Utilisation
 
@@ -27,6 +27,10 @@ open LSV.Calibration.V5
 #check DensityLimit.generator_fluxes
 #check equation_exists
 #check equation_exists_smooth
+#check weak_of_score
+#check weak_smooth
+#check Solution.density
+#check Sequence.plane_sobolev
 #check Equation.physical_conditional
 #check relative_existence
 #check calibrated_strong_rescaling
@@ -46,7 +50,8 @@ L’import [Analysis](../LSV/Calibration/V5/Analysis.lean) suffit pour les estim
 | (47) et prolongement | [Bounds.integrated_dissipation](../LSV/Calibration/V5/IntegratedRate.lean), [finite_rank_global](../LSV/Calibration/V5/Global.lean), [finite_rank_global_smooth](../LSV/Calibration/V5/ScoredCoupling.lean) | Borne uniforme et existence globale à chaque rang avec le score scalaire requis, construit en particulier sous SecondDerivative |
 | Compacité et équation du plan | [Sequence.compactness](../LSV/Calibration/V5/StrongDensity.lean), [equation_exists](../LSV/Calibration/V5/Equation.lean), [equation_exists_smooth](../LSV/Calibration/V5/Physical.lean) | Un seul choix de densité et de courbe pour tous les tests, sous le même contrôle scalaire que ci-dessus |
 | (9) et (12) | [Equation.physical_conditional](../LSV/Calibration/V5/Physical.lean) | Identification du moment physique pour toute réalisation des lois marginales, sous (9) |
-| Théorème 1 | [relative_existence et calibrated_weak_rescaling](../LSV/Calibration/V5/Existence.lean) | Existence sous les hypothèses supplémentaires de [Reduction](../LSV/Calibration/V5/Reduction.lean), restauration du moment physique |
+| (13) et (14) | [Equation.superposition](../LSV/Calibration/V5/PathLaw.lean), [nonexit](../LSV/Calibration/V5/PathConfinement.lean), [sde](../LSV/Calibration/V5/PathSDE.lean), [Sequence.plane_sobolev](../LSV/Calibration/V5/Sobolev.lean) | Reconstruction de la loi sur les chemins et régularité des prolongements par zéro |
+| Théorème 1 | [weak_of_score et weak_smooth](../LSV/Calibration/V5/WeakSolution.lean) | Même loi pour toutes les conclusions sous le contrôle du score ou sous SecondDerivative |
 | Lemme 4 | [log_value et log_slope](../LSV/Calibration/V5/LogSlope.lean), [Selected.log_regular](../LSV/Autonomous/Selection.lean) | Inégalités conditionnelles pondérées, passage à la limite sur la classe normalisée couverte |
 | Corollaire 1 | [calibrated_strong_rescaling](../LSV/Calibration/V5/Existence.lean), [oscillation_limit](../LSV/Calibration/V5/Comparison.lean) | Même loi et même application forte pour les échelles admissibles. L’estimation de convolution de la V5 est prouvée séparément |
 | Remarques 1 et 2 | [Multiplicative](../LSV/Autonomous/Application.lean), [Logarithmic](../LSV/Calibration/V5/Logarithmic.lean) | Modèle multiplicatif antérieur, vérifications analytiques du cas logarithmique |
@@ -355,6 +360,8 @@ La covariance du couple a pour déterminant $A\eta^2(1-\rho^2)>0$ dans $O$. Le m
 
 Les parties martingales divisées au sens stochastique par $\sqrt A$ et $\eta$ donnent les deux bruits par la caractérisation de Lévy. Les crochets valent $t$ et le crochet croisé $\int_0^t\rho_s\,ds$. La formule du produit et les seconds moments browniens donnent la vraie martingale de (13). La projection $F$ fixe toutes les marginales de prix par la construction de la courbe. Le prix est une martingale locale positive dont les espérances sont constantes, car les marginales sont celles de la cible à variance bornée.
 
+Dans Lean, [la preuve de non-sortie](../LSV/Calibration/V5/MaximalBarrier.lean) utilise des troncatures lisses de $\log U$, après soustraction du plateau. Les tests pondérés par un événement du passé donnent le contrôle maximal sur tout le trajet. L’évaluation en un point intérieur hors de l’intervalle permet ensuite de reconstruire les bruits avec des variances diagonales strictement positives sur l’espace canonique. Cette modification disparaît sur les trajectoires retenues. [Solution](../LSV/Calibration/V5/WeakSolution.lean) réunit les propriétés de cette même loi. [ConstantPriceTest.paths](../verification/V5Axioms.lean) illustre la construction pour la remarque 2 avec la cible remplacée par $a=1$.
+
 **Restauration physique.** Par (11), $\bar V$ a un moment d’ordre $h$ sous l’occupation. Presque tout temps donne donc une section $L^h$. Appliquer Hölder avec (9) à cette date, puis sortir le facteur mesurable en $X_t$ de l’espérance conditionnelle, donne
 
 $$
@@ -425,11 +432,12 @@ Avec $X_0=0$ et $Y_0$ de densité $y^{-2}\mathbf 1_{\{y\ge1\}}$, le moment de $U
 
 ## Portée exacte de l’API d’existence
 
+- `weak_smooth` construit la solution de (13) et les trois propriétés du théorème 1 pour la cible de classe `SecondDerivative`. La condition (9) porte sur les couplages scalaires vérifiant l’équation de prix. `weak_of_score` travaille directement sur un tel couplage muni de `ScoreData`. Les deux résultats acceptent un écart de corrélation variable et une croissance logarithmique du potentiel.
 - `calibrated_weak_rescaling` conserve les données `Interval.Target`, `Interval.Bounds` et `Interval.Potential.Initial` de la classe 2.3 pour la variance de base. Une seule solution sélectionnée fonctionne pour tout `Scale` satisfaisant (9) sur sa cible. `Restored` fournit le dénominateur borélien positif, l’égalité ponctuelle du coefficient et l’identité conditionnelle sur chaque réalisation de cette loi.
 - `calibrated_strong_rescaling` ajoute `Interval.Autonomous` et `Interval.FactorUnique`. Le choix de l’application forte précède celui de l’échelle. `Scale.admissible_of_bounded` suffit pour une échelle bornée même si elle tend vers zéro.
 - `relative_existence` part de la variance physique V5. La réduction construit elle-même le modèle normalisé et son ancrage. `Restored.physical` fournit directement la formule conditionnelle avec la variance initiale $V$. `AdditionalBounds` demande encore une corrélation uniformément séparée de $\pm1$, une minoration $U\ge1+c y^2$ et le contrôle exponentiel des dérivées et de $R$ pour tout exposant positif. `SecondDerivative` impose les deux dérivées spatiales faibles bornées de la cible. La condition (9) est fournie pour toute réalisation de la cible scalaire. Le cas borné se déduit de `Bounds.scaleIntegrable_of_bounded`. Aucune solution faible jointe n’est fournie en entrée.
 
-Les étapes à généraliser pour enlever ces hypothèses sont la borne (15) pour le score sous la seule hypothèse (H), la régularité des racines et du logarithme pour la nouvelle loi limite, la superposition et le transfert à la loi forte sous les seules bornes pondérées. Les estimations isolées prouvées ici n’impliquent pas à elles seules cette chaîne complète.
+La généralisation au seul (H) demande encore de construire la borne de score (15). Pour le corollaire 1, il faut établir la régularité du logarithme pour la nouvelle loi limite puis transférer cette loi aux bruits prescrits sous les seules bornes pondérées.
 
 ## Vérification locale
 
