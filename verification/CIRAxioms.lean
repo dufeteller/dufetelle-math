@@ -570,3 +570,19 @@ example :
   exact ⟨a,q,Q,h,h₁,h₂,h₃,h₄⟩
 
 end CIRClient
+
+#print axioms LSV.Calibration.CIR.Wave.proposition_three
+
+namespace CIRClient
+open Filter
+
+example :
+    ∃ (a q : ℝ × ℝ → ℝ) (B : ℝ) (U : ℕ → ℝ × ℝ → ℝ → ℝ),
+      (∀ n, Wave.Controlled (1/2) B (U n)) ∧
+      (∀ n, ∀ t ∈ Set.Icc (0:ℝ) 1, Wave.JointLaw q (U n) t) ∧
+      Tendsto (fun n => Wave.priceTerm a q (U n) 2) atTop atTop := by
+  obtain ⟨a,q,_,B,U,_,_,_,hu,hp,hd⟩ :=
+    Wave.proposition_three (ν := (1/2:ℝ)) (by constructor <;> norm_num)
+  exact ⟨a,q,B,U,hu,hp,hd 2 (by norm_num)⟩
+
+end CIRClient

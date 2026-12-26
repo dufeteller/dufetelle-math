@@ -2222,6 +2222,30 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-price-term",
+      "title": "Unbounded price term at fixed target despite uniform unweighted energy",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Wave.proposition_three",
+      "import_module": "LSV.Calibration.CIR.LayerObstruction",
+      "keywords": [
+        "CIR",
+        "spatial energy",
+        "conditional entropy",
+        "price flux"
+      ],
+      "status": "certified",
+      "hypotheses": "The CIR index ν lies strictly between zero and one.",
+      "conclusion": "One uniformly elliptic Lipschitz target and one sequence of joint densities with its price marginal have uniformly bounded conditional moments, entropy and unweighted root energy. The price term tends to positive infinity for each nonnegative real time exponent.",
+      "proof": "Center an exponential layer under the size-biased gamma law. Its true mean has an explicit logarithm. Pair its gradient with the spatial flux of a Gaussian perturbation and use a positive lower bound for the average squared cosine.",
+      "limits": "The densities are auxiliary sections. The construction imposes no joint evolution and gives no conclusion against existence of solutions.",
+      "related": [
+        "dfm.calibration.cir-no-time-measure",
+        "dfm.calibration.cir-strong-holder"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

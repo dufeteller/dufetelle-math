@@ -32,6 +32,7 @@ import LSV.Calibration.CIR.StrongFlux
 import LSV.Calibration.CIR.TaylorBands
 import LSV.Calibration.CIR.StrongHolder
 import LSV.Calibration.CIR.WaveObstruction
+import LSV.Calibration.CIR.LayerObstruction
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line

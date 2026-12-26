@@ -141,6 +141,9 @@ open LSV.Calibration.CIR
 #check Wave.Frequency.equation
 #check Wave.Frequency.action_lower
 #check Wave.proposition_two
+#check Wave.proposition_three
+#check Wave.Controlled
+#check Wave.priceTerm
 ~~~
 
 ## Le bord du demi-axe
@@ -563,9 +566,27 @@ avec une coupure égale à un sur $[-1,1]$. Il est nul pour $u=0$. En notant $D=
 
 Sur $[1/4,3/4]\times[-1,1]$, les [tests](../LSV/Calibration/CIR/WaveProbe.lean) ont une norme uniforme au plus un. Leur action sur $DH$ après dérivation temporelle du test est [minorée par $1/(36r)-C$](../LSV/Calibration/CIR/WaveBlowup.lean) lorsque $r$ tend vers zéro. La partie gaussienne donne une contribution bornée. Cela exclut toute représentation locale par une différence de deux mesures finies. L’obstruction porte sur la régularité de la référence et reste compatible avec le théorème 2(ii).
 
+## Le terme de prix peut diverger à énergie bornée (proposition 3)
+
+[**Wave.proposition_three**](../LSV/Calibration/CIR/LayerObstruction.lean) donne, pour chaque $0<\nu<1$, une seule cible et une seule suite $p_n=q u_n$. Les densités jointes sont normalisées et ont la bonne marginale de prix à chaque date. Les [bornes conditionnelles](../LSV/Calibration/CIR/LayerSections.lean) sur les moments positifs, l’entropie absolue relative au poids $y^{\nu-1}$ et les deux termes de (1.4) sont uniformes en $n,t,x$. Pourtant pour chaque $m\ge 0$ réel, y compris les exposants $m\ge 2$ de la proposition, on a
+$$
+-\frac12\int_0^1 t^m\int_{\mathbb R} G\,\partial_x\log M_n\,dx\,dt\longrightarrow+\infty .
+$$
+
+La preuve reprend la cible oscillante de la proposition 2 avec $b=0$ et un ordre de fréquence $k$ tel que $k(1-\nu)\ge4$. À l’échelle $r=1/(n+16)$, on pose $\delta=r^k$, $\alpha=\delta^{(1-\nu)/2}$ et $d=(\alpha\delta^\nu/8)\,\mathrm{probe}_r$. La fonction
+$$
+\phi_\delta(y)=e^{-(1/\delta-1)y}-\delta^{\nu+1}
+$$
+a une [intégrale nulle contre $y\pi(y)$](../LSV/Calibration/CIR/LayerGamma.lean) pour $\pi$ gamma de forme $\nu$ et de taux un. Son intégrale contre $\pi$ vaut $\delta^\nu(1-\delta)$. Ainsi
+$$
+u_n=\pi e^{-d}\left(1+\frac{e^d-1}{\delta^\nu(1-\delta)}\phi_\delta\right)
+\quad\text{et}\quad M_n=\nu e^{-d}.
+$$
+Cette [identité exacte](../LSV/Calibration/CIR/LayerLaw.lean) évite un développement asymptotique du logarithme. La compensation $(\alpha/\delta)^2\delta^{\nu+1}=1$ borne [l’énergie](../LSV/Calibration/CIR/LayerEnergy.lean). La [preuve de divergence](../LSV/Calibration/CIR/LayerDivergence.lean) utilise [le flux $G=\partial_x(aq)+aq$ et la vraie moyenne](../LSV/Calibration/CIR/LayerPrice.lean). Aucune équation d’évolution jointe n’est imposée à cette suite. Cela limite les estimations disponibles à partir des seules énergies spatiales et des moments.
+
 ## Portée et vérification
 
-Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les propositions 3 et 4 du §9 et le théorème 4 restent à traiter. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. La proposition 4 du §9 et le théorème 4 restent à traiter. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible et la réalisation forte sous (T) et sous 2(ii) depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
 

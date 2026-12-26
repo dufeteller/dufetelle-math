@@ -1911,6 +1911,23 @@ after `import LSV.Calibration.CIR.TemporalTransport`. [Lean source](../LSV/Calib
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Unbounded price term at fixed target despite uniform unweighted energy
+
+`dfm.calibration.cir-price-term` · Level B · Certified
+
+**Hypotheses.** The CIR index ν lies strictly between zero and one.
+
+**Conclusion.** One uniformly elliptic Lipschitz target and one sequence of joint densities with its price marginal have uniformly bounded conditional moments, entropy and unweighted root energy. The price term tends to positive infinity for each nonnegative real time exponent.
+
+**Formal proof.** Center an exponential layer under the size-biased gamma law. Its true mean has an explicit logarithm. Pair its gradient with the spatial flux of a Gaussian perturbation and use a positive lower bound for the average squared cosine.
+
+**Scope.** The densities are auxiliary sections. The construction imposes no joint evolution and gives no conclusion against existence of solutions.
+
+Lean declaration `LSV.Calibration.CIR.Wave.proposition_three`
+after `import LSV.Calibration.CIR.LayerObstruction`. [Lean source](../LSV/Calibration/CIR/LayerObstruction.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Uniform integrability of the approximating factor marginals
 
 `dfm.calibration.cir-first-tail` · Level B · Certified

@@ -47,6 +47,8 @@
   for every uniformly Hölder spatial derivative of order in (1/2,1).
   Prove Proposition 2 by a Gaussian perturbation with a singular time
   derivative on a fixed interior box, for every exponent below one.
+  Prove Proposition 3 for all nonnegative real time powers with a single
+  price target, bounded conditional energies and exact gamma integrals.
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale
   kernel comparison, dyadic score estimates, normalized coefficients,
   penalized conditional entropy and comparison at a fixed law.
