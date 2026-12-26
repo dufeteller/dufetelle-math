@@ -16,6 +16,8 @@ open LSV.Calibration.CIR
 #check Profile.compensated_approx
 #check Profile.integrated_error
 #check Potential.choose_exponents
+#check weighted_potential
+#check plain_potential
 #check Slice.root
 #check Slice.optimality
 #check Stage.corrected_unique
@@ -65,6 +67,21 @@ $$
  b_r^2=\int_0^\infty \frac{\chi_r}y\,\frac{yu}M\,dy.
 $$
 [EdgeLimit](../LSV/Calibration/CIR/EdgeLimit.lean) démontre que le coût intégré est $o(r)$ pour toute famille de sections dont l’énergie verticale est intégrable et dont les pertes sont mesurables. Le poids de prix peut être inclus dans la mesure des sections.
+
+## Potentiels de la section 4.1
+
+[weighted_potential](../LSV/Calibration/CIR/WeightedGrowth.lean) donne, à partir de la seule hypothèse de moment du théorème 1 et du support du facteur, les exposants $\alpha,j$ et un potentiel intégrable. Pour $U=2+(1+y)^b-y^{1-\alpha}$, les [dérivées](../LSV/Calibration/CIR/Weighted.lean) et [l’estimation (4.2)](../LSV/Calibration/CIR/Lyapunov.lean) sont vérifiées pour tout $y>0$
+$
+  L_Y U \le C-c(y^{-\alpha}+y^b),\qquad c>0.
+$
+Le coefficient du terme singulier est $-\sigma^2(1-\alpha)(\nu-\alpha)/2$. Le choix $\alpha<\min(\nu,1)$ le rend strictement négatif. Le contrôle par $1+y^b$ vaut aussi au bord.
+
+[plain_potential](../LSV/Calibration/CIR/Plain.lean) construit le potentiel de (4.3) pour toute loi initiale dont le facteur non négatif est intégrable. On choisit des [seuils séparés](../LSV/Calibration/CIR/Scales.lean) $R_{n+1}>2R_n$ et on intègre une [transition lisse](../LSV/Calibration/CIR/Ramp.lean) de zéro à un sur chaque intervalle $[R_n,2R_n]$. La [série](../LSV/Calibration/CIR/Series.lean) est localement finie. Le [coût initial](../LSV/Calibration/CIR/TailCost.lean) satisfait $\mu_0 U\le 2+\mathbb E Y_0$. Le potentiel est lisse et surlinéaire. Les [bornes de croissance](../LSV/Calibration/CIR/PlainGrowth.lean) et la séparation des intervalles donnent
+$
+ 1\le U'(y)\le 2+\frac{\log(1+y)}{\log 2},\qquad
+ \sup_{y\ge0}|yU''(y)|<\infty,\qquad \sup_{y\ge0} L_Y U(y)<\infty .
+$
+Ce choix dépend de la loi initiale et convient simultanément pour tout triplet de paramètres CIR strictement positifs.
 
 ## Normalisation et problème dual
 

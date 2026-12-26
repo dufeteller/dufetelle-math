@@ -1080,6 +1080,54 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-weighted-potential",
+      "title": "Weighted CIR potential with two-sided drift control",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.weighted_potential",
+      "import_module": "LSV.Calibration.CIR.WeightedGrowth",
+      "keywords": [
+        "CIR",
+        "Lyapunov",
+        "moment threshold",
+        "weighted entropy"
+      ],
+      "status": "certified",
+      "hypotheses": "Positive CIR parameters, nonnegative initial factor and finite moment of order b strictly above 1 + 1/min(ν,1).",
+      "conclusion": "One choice of α and j gives a superlinear integrable potential, a negative drift at both ends and the required sublinear exponent.",
+      "proof": "Compute the power generator exactly. The singular negative coefficient is proportional to (1−α)(ν−α) and the negative polynomial drift controls the other end.",
+      "limits": "This is a sufficient moment hypothesis for the potential. Necessity for calibration is not asserted.",
+      "related": [
+        "dfm.calibration.cir-global-moments",
+        "dfm.calibration.cir-plain-potential"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-plain-potential",
+      "title": "Smooth superlinear CIR potential from a first moment",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.plain_potential",
+      "import_module": "LSV.Calibration.CIR.Plain",
+      "keywords": [
+        "CIR",
+        "de la Vallée Poussin",
+        "first moment",
+        "plain entropy"
+      ],
+      "status": "certified",
+      "hypotheses": "A probability measure on the closed half-plane with integrable second coordinate.",
+      "conclusion": "There is a smooth superlinear potential with expectation at most two plus the initial first moment, logarithmic slope bound, bounded rescaled curvature and bounded-above CIR generator for every positive parameter triple.",
+      "proof": "Choose separated cutoffs by dominated convergence. Integrate a locally finite sum of smooth transitions and use disjointness of their derivative supports.",
+      "limits": "The construction depends on the initial law and has no uniform polynomial growth from below of degree greater than one.",
+      "related": [
+        "dfm.calibration.cir-global-moments",
+        "dfm.calibration.cir-weighted-potential"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

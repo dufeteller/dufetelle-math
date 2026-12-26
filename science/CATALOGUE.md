@@ -1180,6 +1180,23 @@ after `import LSV.Calibration.V5.Physical`. [Lean source](../LSV/Calibration/V5/
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Smooth superlinear CIR potential from a first moment
+
+`dfm.calibration.cir-plain-potential` · Level B · Certified
+
+**Hypotheses.** A probability measure on the closed half-plane with integrable second coordinate.
+
+**Conclusion.** There is a smooth superlinear potential with expectation at most two plus the initial first moment, logarithmic slope bound, bounded rescaled curvature and bounded-above CIR generator for every positive parameter triple.
+
+**Formal proof.** Choose separated cutoffs by dominated convergence. Integrate a locally finite sum of smooth transitions and use disjointness of their derivative supports.
+
+**Scope.** The construction depends on the initial law and has no uniform polynomial growth from below of degree greater than one.
+
+Lean declaration `LSV.Calibration.CIR.plain_potential`
+after `import LSV.Calibration.CIR.Plain`. [Lean source](../LSV/Calibration/CIR/Plain.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Strong calibration for the selected V5 law with given scalar score
 
 `dfm.calibration.strong-score` · Level B · Certified
@@ -1279,6 +1296,23 @@ after `import LSV.Calibration.V5.Sobolev`. [Lean source](../LSV/Calibration/V5/S
 
 Lean declaration `LSV.Calibration.CIR.Slice.optimality`
 after `import LSV.Calibration.CIR.Optimality`. [Lean source](../LSV/Calibration/CIR/Optimality.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### Weighted CIR potential with two-sided drift control
+
+`dfm.calibration.cir-weighted-potential` · Level B · Certified
+
+**Hypotheses.** Positive CIR parameters, nonnegative initial factor and finite moment of order b strictly above 1 + 1/min(ν,1).
+
+**Conclusion.** One choice of α and j gives a superlinear integrable potential, a negative drift at both ends and the required sublinear exponent.
+
+**Formal proof.** Compute the power generator exactly. The singular negative coefficient is proportional to (1−α)(ν−α) and the negative polynomial drift controls the other end.
+
+**Scope.** This is a sufficient moment hypothesis for the potential. Necessity for calibration is not asserted.
+
+Lean declaration `LSV.Calibration.CIR.weighted_potential`
+after `import LSV.Calibration.CIR.WeightedGrowth`. [Lean source](../LSV/Calibration/CIR/WeightedGrowth.lean)
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 

@@ -122,3 +122,26 @@ example (D : Market) (φ : Fin 3 → smoothCompactTests) :
   exact ⟨Z,hZ,u,hu,h₀,he⟩
 
 end CIRClient
+
+#print axioms LSV.Calibration.CIR.Weighted.derivatives
+#print axioms LSV.Calibration.CIR.Weighted.lyapunov
+#print axioms LSV.Calibration.CIR.weighted_potential
+#print axioms LSV.Calibration.CIR.plain_potential
+
+namespace CIRClient
+
+example (μ : ProbabilityMeasure (ℝ × ℝ))
+    (hy : ∀ᵐ w ∂(μ : Measure (ℝ × ℝ)), 0 ≤ w.2)
+    (hi : Integrable Prod.snd (μ : Measure (ℝ × ℝ))) :
+    ∃ U : Potential, U.mode = Mode.plain ∧ U.Initial μ ∧
+      (∫ w, U.U w.2 ∂(μ : Measure (ℝ × ℝ))) ≤ 2 + ∫ w, w.2 ∂(μ : Measure (ℝ × ℝ)) := by
+  obtain ⟨S,hS,hb,_⟩ := plain_potential hy hi
+  exact ⟨S.potential,rfl,hS,hb⟩
+
+example : ∃ C c : ℝ, 0 < c ∧ ∀ y > 0,
+    accessible.generator y (Weighted.first (2/5) 4 y) (Weighted.second (2/5) 4 y) ≤
+      C - c*Weighted.R (2/5) 4 y :=
+  Weighted.lyapunov accessible (by norm_num) (by norm_num [Parameters.ν,accessible])
+    (by norm_num)
+
+end CIRClient

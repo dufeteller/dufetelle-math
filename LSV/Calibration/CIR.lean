@@ -1,6 +1,8 @@
 import LSV.Calibration.CIR.SmallBall
 import LSV.Calibration.CIR.EdgeLimit
 import LSV.Calibration.CIR.Global
+import LSV.Calibration.CIR.Plain
+import LSV.Calibration.CIR.WeightedGrowth
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line

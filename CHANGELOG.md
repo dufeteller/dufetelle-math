@@ -6,6 +6,8 @@
   moment threshold, the trace obstruction, conditional mass compensation
   and the weighted and unweighted variational normalizations. Prove the
   full-horizon corrected moment equations, energy and initial bound.
+  Construct both Lyapunov potentials, including the smooth superlinear
+  construction for an integrable initial factor.
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale
   kernel comparison, dyadic score estimates, normalized coefficients,
   penalized conditional entropy and comparison at a fixed law.
