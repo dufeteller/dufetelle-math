@@ -183,6 +183,11 @@ import Foundations.Analysis.PivotActionEquation
 import Foundations.Analysis.MeasurablePivotForm
 import Foundations.Analysis.BoundedPivotAction
 import Foundations.Analysis.AffinePivotFamily
+import Foundations.Analysis.AnalyticPriceDiscs
+import Foundations.Analysis.FixedMarkedPrice
+import Foundations.Analysis.PivotActionTrace
+import Foundations.Analysis.PivotActionBalance
+import Foundations.Analysis.PivotActionRestriction
 import Foundations.Analysis.InitialPivotTracePerturbation
 import Foundations.Analysis.InitialPivotTraceCorrectionIdentity
 import Foundations.Analysis.AnalyticDensePivotPropagation

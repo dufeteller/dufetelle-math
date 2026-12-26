@@ -12795,6 +12795,106 @@
         "dfm.finance.cir-stationary-market-forward",
         "dfm.finance.cir-compensated-forward-increments"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-compensated-marked-forward",
+      "title": "Marked variational adjoints on the compensated CIR forward branch",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirCompensatedGaussian_markedForwardBranch",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMarkedForwardBranches",
+      "keywords": [
+        "CIR",
+        "Gaussian compensation",
+        "signed marks",
+        "adjoint",
+        "market sensitivities"
+      ],
+      "hypotheses": "Positive horizon, shape ν > 1, positive rate and volatility of volatility, b > 1 and positive variance below the compensated local cap. Finite jet index n ≥ 2.",
+      "conclusion": "The analytic increments of the calibrated forward branch give variational propagators for finite schedules with bounded signed Borel marks on each initial subinterval. For analytic initial pivot data and continuous linear terminal observations, the market response is analytic on the open ball, with a reverse derivative formula and a local quadratic remainder. Positive marks preserve positivity.",
+      "proof": "Use the common smallness tolerance of the frozen light forms for all dates. Evaluate the two analytic increments and the first price derivative in the band and apply the marked propagation theorem.",
+      "limits": "The conclusion concerns variational propagation in the central light band. Identification with a diffusion expectation and a quantitative complex radius are separate.",
+      "related": [
+        "dfm.finance.cir-compensated-forward-increments",
+        "dfm.finance.cir-frozen-marked-adjoint"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-stationary-marked-forward",
+      "title": "Marked variational adjoints on the stationary CIR forward branch",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirPointwiseStationary_markedForwardBranch",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMarkedForwardBranches",
+      "keywords": [
+        "CIR",
+        "stationary reference",
+        "pointwise correlation",
+        "signed marks",
+        "adjoint"
+      ],
+      "hypotheses": "Positive horizon, shape ν > 1, positive rate and volatility of volatility, b > 1 and positive variance below the stationary local cap. Order s ≥ 4, pointwise continuous correlation in time with absolute bound strictly below one and uniformly bounded spatial derivatives through s+3.",
+      "conclusion": "On one common positive duration and market ball, the calibrated stationary forward branch realizes an analytic variational response for each finite schedule of bounded signed Borel marks, analytic initial pivot data and a continuous linear terminal observation. It admits the reverse derivative formula and a local quadratic remainder, with positivity for positive schedules.",
+      "proof": "Choose a common perturbation tolerance from the stationary forms and use the small-duration analytic increment family. The measurable date evaluations give the required representation of the frozen actions along the same solution.",
+      "limits": "The duration and radius may depend on s. The variance threshold does not. A probabilistic representation and the explicit price bound require separate proofs.",
+      "related": [
+        "dfm.finance.cir-stationary-forward-increments",
+        "dfm.finance.cir-compensated-marked-forward"
+      ]
+    },
+    {
+      "id": "dfm.analysis.fixed-marked-price-cauchy",
+      "title": "Common directional discs and the half-ball error of a marked price",
+      "domain": "analysis",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.Analysis.IsFixedMarkedPriceAt.cauchy",
+      "import_module": "Foundations.Analysis.FixedMarkedPrice",
+      "keywords": [
+        "Cauchy estimate",
+        "adjoint",
+        "analytic price",
+        "signed marks",
+        "Fréchet derivative"
+      ],
+      "hypotheses": "A real normed parameter space and a fixed initial state in a real Hilbert space. The marked variational price satisfies the fixed-data adjoint identity and is analytic at the market.",
+      "conclusion": "One positive radius r and price bound P work on the closed complex discs of every real direction of norm at most one. For every real increment of norm at most r/2 the error after the adjoint term is bounded by 2P times its squared norm divided by r².",
+      "proof": "Majorize the directional Taylor coefficients by the norms of the real multilinear coefficients. Identify the first derivative on each complex disc and apply the Cauchy estimate with the normalized real increment.",
+      "limits": "The radius and common majorant are existential. This gives no numerical calibration for an observed surface.",
+      "related": [
+        "dfm.finance.cir-compensated-marked-forward",
+        "dfm.finance.cir-stationary-marked-forward"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-pivot-mass-balance",
+      "title": "Physical mass conservation for signed CIR pivot data",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirPivotAction_massBalance",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPivotMassBalance",
+      "keywords": [
+        "CIR",
+        "pivot",
+        "mass conservation",
+        "signed densities",
+        "moving reference"
+      ],
+      "hypotheses": "Gamma shape above one, positive rate, moving reference ratio with controlled derivatives, a variational propagation and the local generator equation almost everywhere along the chosen state.",
+      "conclusion": "The physical mass pairing of the continuous trace equals its initial value at every date. The initial density can be any signed element of the central light pivot.",
+      "proof": "Lift the primitive in the energy dual to all dates, pair against the moving mass test and cancel its derivative against the reaction. The corrected spatial gradient vanishes.",
+      "limits": "A mark can change the total mass. The identity applies between successive observations.",
+      "related": [
+        "dfm.finance.cir-compensated-marked-forward",
+        "dfm.finance.cir-stationary-marked-forward"
+      ]
     }
   ],
   "open_questions": [

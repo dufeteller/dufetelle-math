@@ -906,6 +906,23 @@ after `import Foundations.Analysis.ChebyshevLobattoPhysicalTensorTail`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Common directional discs and the half-ball error of a marked price
+
+`dfm.analysis.fixed-marked-price-cauchy` · Level B · Certified
+
+**Hypotheses.** A real normed parameter space and a fixed initial state in a real Hilbert space. The marked variational price satisfies the fixed-data adjoint identity and is analytic at the market.
+
+**Conclusion.** One positive radius r and price bound P work on the closed complex discs of every real direction of norm at most one. For every real increment of norm at most r/2 the error after the adjoint term is bounded by 2P times its squared norm divided by r².
+
+**Formal proof.** Majorize the directional Taylor coefficients by the norms of the real multilinear coefficients. Identify the first derivative on each complex disc and apply the Cauchy estimate with the normalized real increment.
+
+**Scope.** The radius and common majorant are existential. This gives no numerical calibration for an observed surface.
+
+Lean declaration `DufetelleMath.Analysis.IsFixedMarkedPriceAt.cauchy`
+after `import Foundations.Analysis.FixedMarkedPrice`. [Lean source](../Foundations/Analysis/FixedMarkedPrice.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Complete weighted scalar price jets with strong and square-time coordinates
 
 `dfm.analysis.weighted-scalar-price-time-jet` · Level B · Certified
@@ -6651,6 +6668,40 @@ after `import DufetelleMath.MathematicalFinance.CIRFullLightEvolutionPriceCenter
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Marked variational adjoints on the compensated CIR forward branch
+
+`dfm.finance.cir-compensated-marked-forward` · Level B · Certified
+
+**Hypotheses.** Positive horizon, shape ν > 1, positive rate and volatility of volatility, b > 1 and positive variance below the compensated local cap. Finite jet index n ≥ 2.
+
+**Conclusion.** The analytic increments of the calibrated forward branch give variational propagators for finite schedules with bounded signed Borel marks on each initial subinterval. For analytic initial pivot data and continuous linear terminal observations, the market response is analytic on the open ball, with a reverse derivative formula and a local quadratic remainder. Positive marks preserve positivity.
+
+**Formal proof.** Use the common smallness tolerance of the frozen light forms for all dates. Evaluate the two analytic increments and the first price derivative in the band and apply the marked propagation theorem.
+
+**Scope.** The conclusion concerns variational propagation in the central light band. Identification with a diffusion expectation and a quantitative complex radius are separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_markedForwardBranch`
+after `import DufetelleMath.MathematicalFinance.CIRMarkedForwardBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMarkedForwardBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Marked variational adjoints on the stationary CIR forward branch
+
+`dfm.finance.cir-stationary-marked-forward` · Level B · Certified
+
+**Hypotheses.** Positive horizon, shape ν > 1, positive rate and volatility of volatility, b > 1 and positive variance below the stationary local cap. Order s ≥ 4, pointwise continuous correlation in time with absolute bound strictly below one and uniformly bounded spatial derivatives through s+3.
+
+**Conclusion.** On one common positive duration and market ball, the calibrated stationary forward branch realizes an analytic variational response for each finite schedule of bounded signed Borel marks, analytic initial pivot data and a continuous linear terminal observation. It admits the reverse derivative formula and a local quadratic remainder, with positivity for positive schedules.
+
+**Formal proof.** Choose a common perturbation tolerance from the stationary forms and use the small-duration analytic increment family. The measurable date evaluations give the required representation of the frozen actions along the same solution.
+
+**Scope.** The duration and radius may depend on s. The variance threshold does not. A probabilistic representation and the explicit price bound require separate proofs.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_markedForwardBranch`
+after `import DufetelleMath.MathematicalFinance.CIRMarkedForwardBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMarkedForwardBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Matched gamma time profiles of the relative variance perturbation
 
 `dfm.finance.cir-variance-marked-gamma-time-paths` · Level B · Certified
@@ -6920,6 +6971,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalPivotProduct`. [Lean 
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirPhysicalPairedSolve_equations`
 after `import DufetelleMath.MathematicalFinance.CIRPhysicalPairedSolveEquations`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalPairedSolveEquations.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Physical mass conservation for signed CIR pivot data
+
+`dfm.finance.cir-pivot-mass-balance` · Level B · Certified
+
+**Hypotheses.** Gamma shape above one, positive rate, moving reference ratio with controlled derivatives, a variational propagation and the local generator equation almost everywhere along the chosen state.
+
+**Conclusion.** The physical mass pairing of the continuous trace equals its initial value at every date. The initial density can be any signed element of the central light pivot.
+
+**Formal proof.** Lift the primitive in the energy dual to all dates, pair against the moving mass test and cancel its derivative against the reaction. The corrected spatial gradient vanishes.
+
+**Scope.** A mark can change the total mass. The identity applies between successive observations.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPivotAction_massBalance`
+after `import DufetelleMath.MathematicalFinance.CIRPivotMassBalance`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPivotMassBalance.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
