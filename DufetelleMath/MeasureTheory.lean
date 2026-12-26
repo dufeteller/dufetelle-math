@@ -4,6 +4,7 @@ import Foundations.MeasureTheory.BarycentricWeights
 import Foundations.MeasureTheory.HalfOpenCellIntegral
 import Foundations.MeasureTheory.L2FibreIntegral
 import Foundations.MeasureTheory.ProductL2Sections
+import Foundations.MeasureTheory.ParametricL2Multiplier
 import Foundations.MeasureTheory.ProductL2Curry
 import Foundations.MeasureTheory.ProductL2SectionIsometry
 import Foundations.MeasureTheory.ProductL2SectionEquiv

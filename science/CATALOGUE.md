@@ -8198,6 +8198,40 @@ after `import DufetelleMath.MathematicalFinance.CIRWeakFluxJetExt`. [Lean source
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Threshold reset put on the compensated Gaussian CIR branch
+
+`dfm.finance.cir-compensated-calibrated-reset` · Level B · Certified
+
+**Hypotheses.** Positive horizon, shape ν above one, positive rate and volatility of volatility, b above one, positive variance below the order-independent frozen cap and finite jet index n ≥ 2.
+
+**Conclusion.** On the original calibrated branch the threshold reset put has an analytic path expectation at each interior market point for all ordered dates and all real thresholds. Its derivative pairs the change of each propagation with the frozen other argument. The half-ball remainder is bounded by 2P times the squared market norm divided by the squared radius.
+
+**Formal proof.** The terminal digital cuts the light pivot to a set of mass at most exp(u). Integrate its bounded bilinear pairing with the contractive reset mark. Identify the pairing with the physical expectation and differentiate the two analytic propagations.
+
+**Scope.** The price radius and bound are existential and may depend on the market, schedule and threshold. The initial density is the calibrated reference.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_calibratedReset`
+after `import DufetelleMath.MathematicalFinance.CIRResetBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRResetBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Threshold reset put on the stationary CIR branch
+
+`dfm.finance.cir-stationary-calibrated-reset` · Level B · Certified
+
+**Hypotheses.** Positive horizon, shape ν above one, positive rate and volatility of volatility, b above one, positive variance below the stationary cap, order s ≥ 4, pointwise time continuity of correlation, strict uniform bound below one in absolute value and bounded price derivatives through order s+3.
+
+**Conclusion.** On the original calibrated branch the threshold reset put has an analytic path expectation at each interior market point for all ordered dates and all real thresholds. Its derivative pairs the change of each propagation with the frozen other argument. The half-ball remainder is bounded by 2P times the squared market norm divided by the squared radius.
+
+**Formal proof.** The terminal digital cuts the light pivot to a set of mass at most exp(u). Integrate its bounded bilinear pairing with the contractive reset mark. Identify the pairing with the physical expectation and differentiate the two analytic propagations.
+
+**Scope.** The duration can depend on the order. The price radius and bound are existential and may depend on the market, schedule and threshold. The initial density is the calibrated reference.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_calibratedReset`
+after `import DufetelleMath.MathematicalFinance.CIRResetBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRResetBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Time zero extension of CIR flux tests and weight restrictions
 
 `dfm.finance.cir-flux-initial-interval-test-extension` · Level B · Certified
