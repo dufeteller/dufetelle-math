@@ -111,6 +111,9 @@ open LSV.Calibration.CIR
 #check strong_time_score
 #check Sequence.Limit.MassCompensation
 #check Sequence.Limit.WeakSolution.strong_compensated
+#check Sequence.Limit.ConditionalDecay
+#check Sequence.Limit.WeakSolution.strong_weighted
+#check Sequence.Limit.BoundaryProfile.compensation
 ~~~
 
 ## Le bord du demi-axe
@@ -441,9 +444,19 @@ Le segment est pris sans orientation. [SlopeDecay](../LSV/Calibration/CIR/SlopeD
 - [**strong_time_score**](../LSV/Calibration/CIR/StrongTimeScore.lean) établit le théorème 2(i) sous (T), avec $\rho$ lipschitzienne en prix et $\mathbb E[e^{X_0}+Y_0]<\infty$. La même loi vérifie (1.4), l’unicité à entrées communes et la réalisation forte, pour chaque convention admissible. La preuve utilise le [produit des deux estimations](../LSV/Calibration/CIR/PlainCuts.lean).
 - [**WeakSolution.strong_compensated**](../LSV/Calibration/CIR/MassCompensation.lean) établit le critère du théorème 3(i) pour les lois construites. Sur chaque bande, il suffit d’une suite de rayons tendant vers zéro avec $\int_S q|1-\int\chi_r u|^2\le C_S r^2$. La suite peut changer avec la bande.
 
+## Masse conditionnelle au seuil critique (§8.3)
+
+[**WeakSolution.strong_weighted**](../LSV/Calibration/CIR/WeightedCriteria.lean) autorise un choix différent sur chaque bande entre (C) et la borne conditionnelle (8.5), de puissance $\lambda\ge 2/3$. La preuve de (ii) prend $d_n=2^{-n}$ et $r_n=d_n^3$. À ces rayons, [CriticalScale](../LSV/Calibration/CIR/CriticalScale.lean) ramène tous les exposants admis à la borne $C d_n^2$.
+
+- [CriticalLoss](../LSV/Calibration/CIR/CriticalLoss.lean) donne une perte intégrée en $O(d_n^4)$ et une masse retenue au moins égale à $1/2$ pour $n$ assez grand.
+- [TruncatedInverse](../LSV/Calibration/CIR/TruncatedInverse.lean) donne $\int_{y\ge r_n} u/y\le 8C/d_n$. La [différence des carrés](../LSV/Calibration/CIR/CriticalPairing.lean) permet alors de majorer les différences de $b_{r_n}$ en ne payant qu’une partie de l’énergie horizontale.
+- Le [poids](../LSV/Calibration/CIR/CriticalGate.lean) $\mathbf 1_{y\ge r_n}r_n/(1+y)$ est dominé par $w_*$ et tend vers zéro. [CriticalMotion](../LSV/Calibration/CIR/CriticalMotion.lean) en déduit $d_n^4 V_n\to0$, ce qui suffit aussi à l’égalité $\lambda=2/3$.
+
+Enfin, [BoundaryProfile.compensation](../LSV/Calibration/CIR/RelativeProfile.lean) déduit (C) d’un développement $|v-v_0|\le A(t,x)y^\gamma$ avec $\nu+\gamma\ge 1$ et $A$ de carré intégrable contre $q$. La [compensation exacte de la puissance](../LSV/Calibration/CIR/PowerCancellation.lean) élimine le terme de trace, même lorsque celui-ci varie d’une section à l’autre.
+
 ## Portée et vérification
 
-Les théorèmes 1 et 2(i) sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3(i) sont démontrés pour les lois construites. Les autres critères de régularité, les exemples du §9 et le théorème 4 restent à traiter. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Les théorèmes 1 et 2(i) sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les autres critères de régularité, les exemples du §9 et le théorème 4 restent à traiter. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible et la réalisation forte sous (T) depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
 

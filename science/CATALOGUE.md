@@ -1639,6 +1639,23 @@ after `import LSV.Calibration.V5.StrongDensity`. [Lean source](../LSV/Calibratio
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Strong realization at the critical conditional mass exponent
+
+`dfm.calibration.cir-strong-weighted` · Level B · Certified
+
+**Hypotheses.** A calibrated limiting law with weighted strip energy and correlation Lipschitz in price. Each strip satisfies either (C) or conditional small-ball decay with exponent at least two thirds.
+
+**Conclusion.** The joint law admits strong realization in both admissible conventions, with uniqueness among copies driven by the same input and having that law.
+
+**Formal proof.** Sum truncated reciprocal moments on geometric shells. Bound increments of the squared compensated norm by a vanishing fraction of the weighted energy to include the endpoint exponent.
+
+**Scope.** The conditional bound is on almost every time and price section. The uniqueness assertion fixes the joint law.
+
+Lean declaration `LSV.Calibration.CIR.Sequence.Limit.WeakSolution.strong_weighted`
+after `import LSV.Calibration.CIR.WeightedCriteria`. [Lean source](../LSV/Calibration/CIR/WeightedCriteria.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Strong realization from a sequence of compensated mass estimates
 
 `dfm.calibration.cir-strong-compensated` · Level B · Certified

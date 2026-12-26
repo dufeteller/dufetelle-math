@@ -433,3 +433,24 @@ example (D : Market) {K : ℝ≥0} (hr : D.Spatial K) {β : ℝ × ℝ → ℝ}
   exact ⟨φ,F,h,Q,hs,hc .factor⟩
 
 end CIRClient
+
+#print axioms LSV.Calibration.CIR.Sequence.Limit.WeakSolution.strong_weighted
+#print axioms LSV.Calibration.CIR.Sequence.Limit.Energy.critical_decay
+
+namespace CIRClient
+
+open scoped NNReal
+open Calibration.CIR.Sequence.Limit
+example (D : Market) {K : ℝ≥0} (hr : D.Spatial K) {φ : ℕ → smoothCompactTests}
+    (F : Calibration.CIR.Sequence D accessible atZero φ) (h : F.Limit) {Q}
+    (hs : h.WeakSolution Q) (he : RootEnergy D accessible F.q.q h.p 2 .weighted F.K)
+    (hd : ∀ S : Strip D, ∃ C ≥ 0, ∀ᵐ z ∂S.area, ∀ s ∈ Set.Ioo (0:ℝ) 1,
+      h.smallMass z s ≤ C*s^((2:ℝ)/3)) :
+    Calibration.CIR.Sequence.Limit.Unique.{0} h Q .factor ∧ StronglyRealizable.{0} h Q .factor := by
+  refine hs.strong_weighted hr he.strip ?_ .factor
+  intro S
+  obtain ⟨C,hc,h⟩ := hd S
+  exact Or.inr ⟨C,2/3,hc,le_rfl,h⟩
+
+end CIRClient
+#print axioms LSV.Calibration.CIR.Sequence.Limit.BoundaryProfile.compensation
