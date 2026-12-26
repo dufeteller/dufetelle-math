@@ -6600,6 +6600,40 @@ after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianProductCur
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Interior martingale law on the compensated CIR market branch
+
+`dfm.finance.cir-compensated-interior-branch` · Level B · Certified
+
+**Hypotheses.** Positive horizon, shape ν above one, positive rate and volatility of volatility, b above one, positive variance below the compensated cap, finite jet index n ≥ 2.
+
+**Conclusion.** The same continuous probability law used for signed path prices and their adjoint has a strictly positive factor simultaneously at all dates. Every smooth compact planar generator test yields a continuous martingale in the natural filtration. The generator uses the calibrated increments of the analytic physical state.
+
+**Formal proof.** A compact logarithmic barrier has vanishing upper drift after normalization. Remove the price cutoff, bound stopped expectations on finite grids and use a countable dense set and continuity. For the martingale identity use Fubini under each restricted history, then extend the finite cylinder identities to the natural filtration.
+
+**Scope.** The full horizon is allowed. Uniqueness of the frozen law and its identification with the calibrated forward marginals require separate arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_interiorBranch`
+after `import DufetelleMath.MathematicalFinance.CIRInteriorBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRInteriorBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Interior martingale law on the stationary CIR market branch
+
+`dfm.finance.cir-stationary-interior-branch` · Level B · Certified
+
+**Hypotheses.** Positive horizon, shape ν above one, positive rate and volatility of volatility, b above one and positive variance below the stationary cap. Order s ≥ 4, pointwise time continuity of correlation, strict uniform bound below one in absolute value and bounded price derivatives through order s+3.
+
+**Conclusion.** The same continuous probability law used for signed path prices and their adjoint has a strictly positive factor simultaneously at all dates. Every smooth compact planar generator test yields a continuous martingale in the natural filtration. The generator uses the calibrated increments of the analytic physical state.
+
+**Formal proof.** A compact logarithmic barrier has vanishing upper drift after normalization. Remove the price cutoff, bound stopped expectations on finite grids and use a countable dense set and continuity. For the martingale identity use Fubini under each restricted history, then extend the finite cylinder identities to the natural filtration.
+
+**Scope.** The duration and market radius may depend on the order. The variance cap remains unchanged. Uniqueness of the frozen law and its identification with the calibrated forward marginals require separate arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_interiorBranch`
+after `import DufetelleMath.MathematicalFinance.CIRInteriorBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRInteriorBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Joint analytic expansion of the two physical CIR fluxes in the paired source norm
 
 `dfm.finance.cir-physical-flux-expansion` · Level B · Certified

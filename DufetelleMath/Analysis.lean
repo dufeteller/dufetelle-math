@@ -191,6 +191,7 @@ import Foundations.Analysis.PivotActionRestriction
 import Foundations.Analysis.PivotTerminalComposition
 import Foundations.Analysis.DyadicContinuity
 import Foundations.Analysis.LocalMarkedPrice
+import Foundations.Analysis.FactorBarrier
 import Foundations.Analysis.InitialPivotTracePerturbation
 import Foundations.Analysis.InitialPivotTraceCorrectionIdentity
 import Foundations.Analysis.AnalyticDensePivotPropagation

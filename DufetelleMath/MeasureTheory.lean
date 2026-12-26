@@ -38,6 +38,8 @@ import Foundations.MeasureTheory.TransitionExpectation
 import Foundations.MeasureTheory.SignedHistory
 import Foundations.MeasureTheory.SignedPropagation
 import Foundations.MeasureTheory.SignedExpectation
+import Foundations.MeasureTheory.GridBarrier
+import Foundations.MeasureTheory.ContinuousBarrier
 import Foundations.MeasureTheory.ProductL2TensorAdjoint
 import Foundations.MeasureTheory.ProductL2FactorPairingBilinear
 import Foundations.MeasureTheory.FactorPairingProfileIncrement

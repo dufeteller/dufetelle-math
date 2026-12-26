@@ -13242,6 +13242,56 @@
         "dfm.finance.cir-stationary-path-branch",
         "dfm.finance.cir-continuous-path-law"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-compensated-interior-branch",
+      "title": "Interior martingale law on the compensated CIR market branch",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirCompensatedGaussian_interiorBranch",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRInteriorBranches",
+      "keywords": [
+        "CIR",
+        "Gaussian compensation",
+        "martingale problem",
+        "boundary nonattainment",
+        "signed marks"
+      ],
+      "hypotheses": "Positive horizon, shape ν above one, positive rate and volatility of volatility, b above one, positive variance below the compensated cap, finite jet index n ≥ 2.",
+      "conclusion": "The same continuous probability law used for signed path prices and their adjoint has a strictly positive factor simultaneously at all dates. Every smooth compact planar generator test yields a continuous martingale in the natural filtration. The generator uses the calibrated increments of the analytic physical state.",
+      "proof": "A compact logarithmic barrier has vanishing upper drift after normalization. Remove the price cutoff, bound stopped expectations on finite grids and use a countable dense set and continuity. For the martingale identity use Fubini under each restricted history, then extend the finite cylinder identities to the natural filtration.",
+      "limits": "The full horizon is allowed. Uniqueness of the frozen law and its identification with the calibrated forward marginals require separate arguments.",
+      "related": [
+        "dfm.finance.cir-compensated-expected-branch",
+        "dfm.finance.cir-continuous-path-law"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-stationary-interior-branch",
+      "title": "Interior martingale law on the stationary CIR market branch",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirPointwiseStationary_interiorBranch",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRInteriorBranches",
+      "keywords": [
+        "CIR",
+        "stationary reference",
+        "martingale problem",
+        "pointwise correlation",
+        "signed marks"
+      ],
+      "hypotheses": "Positive horizon, shape ν above one, positive rate and volatility of volatility, b above one and positive variance below the stationary cap. Order s ≥ 4, pointwise time continuity of correlation, strict uniform bound below one in absolute value and bounded price derivatives through order s+3.",
+      "conclusion": "The same continuous probability law used for signed path prices and their adjoint has a strictly positive factor simultaneously at all dates. Every smooth compact planar generator test yields a continuous martingale in the natural filtration. The generator uses the calibrated increments of the analytic physical state.",
+      "proof": "A compact logarithmic barrier has vanishing upper drift after normalization. Remove the price cutoff, bound stopped expectations on finite grids and use a countable dense set and continuity. For the martingale identity use Fubini under each restricted history, then extend the finite cylinder identities to the natural filtration.",
+      "limits": "The duration and market radius may depend on the order. The variance cap remains unchanged. Uniqueness of the frozen law and its identification with the calibrated forward marginals require separate arguments.",
+      "related": [
+        "dfm.finance.cir-stationary-expected-branch",
+        "dfm.finance.cir-continuous-path-law"
+      ]
     }
   ],
   "open_questions": [
