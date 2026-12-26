@@ -17,6 +17,7 @@ import LSV.Calibration.CIR.LowMass
 import LSV.Calibration.CIR.StripTranslation
 import LSV.Calibration.CIR.LimitCurve
 import LSV.Calibration.CIR.Equation
+import LSV.Calibration.CIR.WeakExistence
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line

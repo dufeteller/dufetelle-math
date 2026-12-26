@@ -1694,6 +1694,54 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-weak-weighted",
+      "title": "Weak calibration for CIR without the Feller condition",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.weak_weighted",
+      "import_module": "LSV.Calibration.CIR.WeakExistence",
+      "keywords": [
+        "CIR",
+        "weak existence",
+        "calibration",
+        "martingale"
+      ],
+      "status": "certified",
+      "hypotheses": "An elliptic spatially Lipschitz price target, bounded Borel correlation strictly inside the unit interval, a nonnegative initial factor of moment order b > 1 + 1/min(ν,1) and integrable initial exponential price.",
+      "conclusion": "There is a continuous weak solution with the prescribed initial and price laws, exact conditional mean, a true exponential martingale, zero boundary occupation and a spacetime density.",
+      "proof": "Apply superposition to the selected curve, identify the occupation measure and reconstruct both correlated Brownian motions using auxiliary coefficients on a set of zero occupation.",
+      "limits": "The path may hit zero. This statement gives properties (a) through (d), without a strong realization.",
+      "related": [
+        "dfm.calibration.cir-integrated-equation",
+        "dfm.calibration.cir-weighted-uniform"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-weak-plain",
+      "title": "Weak calibration for an integrable CIR factor under the time score condition",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.weak_plain",
+      "import_module": "LSV.Calibration.CIR.WeakExistence",
+      "keywords": [
+        "CIR",
+        "weak existence",
+        "temporal score",
+        "first moment"
+      ],
+      "status": "certified",
+      "hypotheses": "The elliptic target and spatial correlation hypotheses, condition (T), nonnegative integrable initial factor and integrable initial exponential price.",
+      "conclusion": "For every integer m ≥ 2, an unweighted approximation sequence has a limit supporting an exactly calibrated weak solution.",
+      "proof": "Use the unweighted energy estimate, common compactness, superposition and the physical conditional mean.",
+      "limits": "Uses the temporal score condition. The alternative spatial regularity criterion and strong realization require separate arguments.",
+      "related": [
+        "dfm.calibration.cir-weak-weighted",
+        "dfm.calibration.cir-plain-uniform"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

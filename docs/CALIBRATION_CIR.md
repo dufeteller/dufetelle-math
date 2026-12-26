@@ -82,6 +82,14 @@ open LSV.Calibration.CIR
 #check Sequence.Limit.generator_fluxes
 #check Sequence.Limit.effective_fluxes
 #check Sequence.Limit.balance
+#check Sequence.Limit.superposition
+#check Sequence.Limit.PathLaw.nonnegative
+#check Sequence.Limit.PathLaw.positive_ae
+#check Sequence.Limit.PathLaw.sde
+#check Sequence.Limit.process_moment
+#check Sequence.Limit.WeakSolution
+#check weak_weighted
+#check weak_plain
 ~~~
 
 ## Le bord du demi-axe
@@ -329,11 +337,26 @@ dans $L^1$. [Sequence.Limit.generator_fluxes](../LSV/Calibration/CIR/FluxLimit.l
 
 L’[identité à rang fini](../LSV/Calibration/CIR/RankCurrent.lean) donne l’[équation sur le cœur de tests](../LSV/Calibration/CIR/CoreEquation.lean) à toute date. Les [coefficients intégrables](../LSV/Calibration/CIR/Occupation.lean) permettent ensuite de passer à la limite sur les six composantes du jet des tests. [Sequence.Limit.balance](../LSV/Calibration/CIR/Equation.lean) établit (7.2) pour tout test lisse à support compact du plan, y compris les tests qui ne s’annulent pas sur le bord.
 
+## Superposition et calibration faible (§7.4)
+
+Le [changement de temps](../LSV/Calibration/CIR/Clock.lean) normalise les quatre coefficients intégrés. La [covariance](../LSV/Calibration/CIR/Changed.lean) est positive au sens large jusque sur le bord. La [superposition](../LSV/Calibration/CIR/PathLaw.lean) donne une loi de trajectoires continues résolvant le problème de martingales pour les coefficients physiques.
+
+Les [deux propriétés du bord](../LSV/Calibration/CIR/PathOccupation.lean) ont des justifications différentes. Les lois à date fixée sont portées par le demi-plan fermé. La continuité et un ensemble dénombrable dense de dates donnent $Y_t\ge 0$ simultanément. La densité d’occupation donne $Y_t>0$ pour presque tout temps le long de presque toute trajectoire. Les contacts avec zéro restent possibles.
+
+La [reconstruction brownienne](../LSV/Calibration/CIR/PathSDE.lean) utilise des variances auxiliaires strictement positives hors de $y>0$. Le remplacement est invisible dans les intégrales en temps. Les [équations d’Itô](../LSV/Calibration/CIR/StochasticEquation.lean) finales utilisent les coefficients physiques et la corrélation $\rho(t,X_t)$. La [moyenne conditionnelle](../LSV/Calibration/CIR/Conditioning.lean) est identifiée pour toute réalisation de la courbe. L’[exponentielle du prix](../LSV/Calibration/CIR/PathPrice.lean) est une vraie martingale par la conservation de son espérance issue de la loi scalaire.
+
+[WeakSolution](../LSV/Calibration/CIR/WeakSolution.lean) rassemble les propriétés (a) à (d) du §1.2. Les deux [théorèmes d’existence faible](../LSV/Calibration/CIR/WeakExistence.lean) supposent $E[\exp X_0]<\infty$ et $Y_0\ge0$ presque sûrement.
+
+- **weak_weighted** suppose $E[Y_0^b]<\infty$ pour $b>1+1/\min(\nu,1)$, avec une corrélation borélienne uniformément séparée de $\pm1$.
+- **weak_plain** suppose $E[Y_0]<\infty$, la condition spatiale sur la corrélation et (T).
+
+Les deux résultats conservent la suite d’approximation et sa limite dans leur conclusion, pour étudier les énergies de la loi ainsi sélectionnée.
+
 ## Portée et vérification
 
-Ces résultats établissent des propriétés nécessaires de la loi du facteur et la partie verticale de la comparaison. L’évolution à rang fini est globale et vérifie (4.5) et (4.6). La borne (5.3) est uniforme en rang. Sous (T), il en va de même de (6.7). La convergence étroite et la convergence forte des densités des §7.1 et 7.2 sont établies. Les flux convergent et (7.2) est établie. Le critère spatial alternatif (6.3) et les bornes sur les dérivées des racines à la limite restent à établir. L’occupation nulle ne signifie pas que les trajectoires évitent zéro. Le chapitre ne déduit pas encore les théorèmes d’existence 1 et 2, ni les critères 3 et 4. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Ces résultats établissent des propriétés nécessaires de la loi du facteur et la partie verticale de la comparaison. L’évolution à rang fini est globale et vérifie (4.5) et (4.6). La borne (5.3) est uniforme en rang. Sous (T), il en va de même de (6.7). La convergence étroite et la convergence forte des densités des §7.1 et 7.2 sont établies. Les flux convergent et (7.2) est établie. Le critère spatial alternatif (6.3) et les bornes sur les dérivées des racines à la limite restent à établir. L’occupation nulle ne signifie pas que les trajectoires évitent zéro. Les propriétés (a) à (d) sont prouvées pour les deux constructions ci-dessus. Il reste à établir (1.3) et (1.4) sur la densité limite, la réalisation forte et les critères 3 et 4. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
-Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests et les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang depuis $(0,0)$ et les dépendances axiomatiques de chaque déclaration.
+Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
 
 ~~~sh
 lake build LSV.Calibration.CIR

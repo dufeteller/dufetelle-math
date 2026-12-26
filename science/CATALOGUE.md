@@ -1656,6 +1656,40 @@ after `import LSV.Calibration.CIR.Optimality`. [Lean source](../LSV/Calibration/
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Weak calibration for CIR without the Feller condition
+
+`dfm.calibration.cir-weak-weighted` · Level B · Certified
+
+**Hypotheses.** An elliptic spatially Lipschitz price target, bounded Borel correlation strictly inside the unit interval, a nonnegative initial factor of moment order b > 1 + 1/min(ν,1) and integrable initial exponential price.
+
+**Conclusion.** There is a continuous weak solution with the prescribed initial and price laws, exact conditional mean, a true exponential martingale, zero boundary occupation and a spacetime density.
+
+**Formal proof.** Apply superposition to the selected curve, identify the occupation measure and reconstruct both correlated Brownian motions using auxiliary coefficients on a set of zero occupation.
+
+**Scope.** The path may hit zero. This statement gives properties (a) through (d), without a strong realization.
+
+Lean declaration `LSV.Calibration.CIR.weak_weighted`
+after `import LSV.Calibration.CIR.WeakExistence`. [Lean source](../LSV/Calibration/CIR/WeakExistence.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### Weak calibration for an integrable CIR factor under the time score condition
+
+`dfm.calibration.cir-weak-plain` · Level B · Certified
+
+**Hypotheses.** The elliptic target and spatial correlation hypotheses, condition (T), nonnegative integrable initial factor and integrable initial exponential price.
+
+**Conclusion.** For every integer m ≥ 2, an unweighted approximation sequence has a limit supporting an exactly calibrated weak solution.
+
+**Formal proof.** Use the unweighted energy estimate, common compactness, superposition and the physical conditional mean.
+
+**Scope.** Uses the temporal score condition. The alternative spatial regularity criterion and strong realization require separate arguments.
+
+Lean declaration `LSV.Calibration.CIR.weak_plain`
+after `import LSV.Calibration.CIR.WeakExistence`. [Lean source](../LSV/Calibration/CIR/WeakExistence.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Weighted CIR potential with two-sided drift control
 
 `dfm.calibration.cir-weighted-potential` · Level B · Certified

@@ -379,3 +379,21 @@ example (D : Market) {φ : ℕ → smoothCompactTests}
   exact (hd n).2
 
 end CIRClient
+
+#print axioms LSV.Calibration.CIR.weak_weighted
+#print axioms LSV.Calibration.CIR.weak_plain
+
+namespace CIRClient
+
+example (D : Market) :
+    ∃ (φ : ℕ → smoothCompactTests) (F : Calibration.CIR.Sequence D accessible atZero φ)
+      (h : F.Limit), ∃ L, h.WeakSolution L := by
+  have he : (atZero : Measure (ℝ × ℝ)) = Measure.dirac (0,0) := rfl
+  obtain ⟨φ,_,F,_,_,_,h,L,hL⟩ := weak_weighted D accessible (μ := atZero) (b := 4)
+    (by norm_num [accessible,Parameters.ν])
+    (by rw [he]; exact integrable_dirac (by simp))
+    (zero_initial weighted.U).1
+    (by rw [he]; exact integrable_dirac (by simp))
+  exact ⟨φ,F,h,L,hL⟩
+
+end CIRClient
