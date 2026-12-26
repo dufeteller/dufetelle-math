@@ -1352,6 +1352,80 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-vertical-parts",
+      "title": "Half-line integration by parts for CIR conditional densities",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Stage.vertical_parts",
+      "import_module": "LSV.Calibration.CIR.VerticalParts",
+      "keywords": [
+        "CIR",
+        "vertical score",
+        "integration by parts",
+        "boundary"
+      ],
+      "status": "certified",
+      "hypotheses": "A finite-rank reconstruction and a twice differentiable potential with polynomial bounds. A differentiable scalar test and its derivative grow polynomially in the admissible radius.",
+      "conclusion": "The average of (ν + yg)f + yf′ is zero, where g is the actual vertical derivative of the logarithmic density relative to the CIR speed power.",
+      "proof": "Obtain polynomial envelopes for the Gibbs density. Differentiate yu and take compact interval endpoints along sequences where the primitive tends to zero.",
+      "limits": "The growth radius allows inverse powers at zero only for the weighted scheme.",
+      "related": [
+        "dfm.calibration.cir-partition",
+        "dfm.calibration.cir-plain-potential",
+        "dfm.calibration.cir-weighted-potential"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-production",
+      "title": "Factor and mixed terms of CIR entropy production",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Stage.weighted_production",
+      "import_module": "LSV.Calibration.CIR.Production",
+      "keywords": [
+        "CIR",
+        "entropy",
+        "vertical dissipation",
+        "mixed derivative"
+      ],
+      "status": "certified",
+      "hypotheses": "Finite rank with a polynomially controlled barrier, at any positive temperature and any price.",
+      "conclusion": "The entropy generator splits into its pure price average, a vertical Fisher term with explicit weight corrections, and two mixed terms for the centered score and the boundary mass.",
+      "proof": "Integrate the factor derivative twice, then the mixed derivative once, retaining the correlation outside the conditional integral.",
+      "limits": "The estimates for the correction and entropy terms are separate from this equality.",
+      "related": [
+        "dfm.calibration.cir-vertical-parts",
+        "dfm.calibration.cir-energy-identity",
+        "dfm.calibration.cir-weighted-price"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-mean-cost",
+      "title": "Logarithmic mean and time score estimate without a weight",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Stage.time_score_cost",
+      "import_module": "LSV.Calibration.CIR.MeanCost",
+      "keywords": [
+        "CIR",
+        "conditional mean",
+        "time score",
+        "vertical energy"
+      ],
+      "status": "certified",
+      "hypotheses": "Plain reconstruction with a polynomially controlled barrier and positive CIR parameters. The scalar multiplier is arbitrary and the absorption coefficient is positive.",
+      "conclusion": "The absolute product of the multiplier and log M is bounded by an arbitrary fraction of the vertical Fisher energy and explicit terms in M and the squared multiplier.",
+      "proof": "Use the exact vertical score mean and Cauchy–Schwarz to bound the inverse mean, compare squared log with M and its inverse, then complete a square.",
+      "limits": "Pointwise estimate before integration against the price law.",
+      "related": [
+        "dfm.calibration.cir-vertical-parts",
+        "dfm.calibration.cir-plain-price"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

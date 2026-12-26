@@ -236,3 +236,32 @@ example (D : Market) (μ : ProbabilityMeasure (ℝ × ℝ)) (B : ℝ × ℝ → 
   exact (hs _ A rfl t v).2.2
 
 end CIRClient
+
+#print axioms LSV.Calibration.CIR.Variation.polynomial_envelope
+#print axioms LSV.Calibration.CIR.Stage.vertical_parts
+#print axioms LSV.Calibration.CIR.Stage.factor_formula
+#print axioms LSV.Calibration.CIR.Stage.weighted_production
+#print axioms LSV.Calibration.CIR.Stage.plain_production
+#print axioms LSV.Calibration.CIR.Stage.absorb_cross
+#print axioms LSV.Calibration.CIR.Stage.absorb_edge
+#print axioms LSV.Calibration.CIR.Stage.time_score_cost
+
+namespace CIRClient
+
+example (w : Inputs (Fin 1)) :
+    weighted.cross w boundaryBarrier ^ 2 ≤
+      weighted.M w * weighted.X w * weighted.I w boundaryBarrier :=
+  weighted.cross_bound w boundaryBarrier
+    (Weighted.polynomial accessible (α := 2/5) (b := 4) (by norm_num)
+      (by norm_num [accessible,Parameters.ν]) (by norm_num))
+
+example (S : Plain.Scales) (φ : Fin 3 → smoothCompactTests) (w : Inputs (Fin 3)) :
+    let A : Stage (Fin 3) := ⟨accessible,S.potential,φ⟩
+    (A.M w)⁻¹ ≤ 4*A.I w (S.barrier accessible) := by
+  intro A
+  have he := A.inverse_cost w (S.barrier accessible) (S.polynomial accessible) rfl
+  have hh : A.P.ν = 1/2 := by norm_num [A,accessible,Parameters.ν]
+  rw [hh] at he
+  exact he.trans_eq (by ring)
+
+end CIRClient

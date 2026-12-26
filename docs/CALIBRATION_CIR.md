@@ -39,6 +39,11 @@ open LSV.Calibration.CIR
 #check Score.plain_price
 #check Score.TimeScore.flux_derivative
 #check Score.TimeScore.price
+#check Stage.vertical_parts
+#check Stage.weighted_production
+#check Stage.plain_production
+#check Stage.absorb_cross
+#check Stage.time_score_cost
 ~~~
 
 ## Le bord du demi-axe
@@ -184,6 +189,27 @@ $$
  =-\tfrac12 Q_t[aX]+Q_t[B\log M].
 $$
 Le terme signé à droite est celui du §6.1 avant la majoration de Young. L’existence d’un score temporel sous d’autres hypothèses sur la cible est une question distincte.
+
+## Facteur et corrélation aux §§5.2 et 6.1
+
+La [domination polynomiale](../LSV/Calibration/CIR/RadiusEnvelope.lean) porte sur les puissances entières de $\max(1+y,1/w)$. Elle autorise les singularités des [dérivées du potentiel pondéré](../LSV/Calibration/CIR/PotentialGrowth.lean) en zéro. Pour $w=1$, elle demande un contrôle borné près de zéro.
+
+Le [score vertical](../LSV/Calibration/CIR/VerticalScore.lean) est $g=\partial_y\ell$. La formule $(yu)'=(\nu+yg)u$ et des extrémités choisies par intégrabilité donnent [Stage.vertical_parts](../LSV/Calibration/CIR/VerticalParts.lean)
+$$
+ E_u[(\nu+yg)F+yF']=0.
+$$
+Ainsi, on peut intégrer deux fois le terme du facteur. [Stage.correction_identity](../LSV/Calibration/CIR/FactorCorrection.lean) remplace $-E_u[yw'g\ell]$ par $E_u[(\nu w'+yw'')(\ell-1)]$. Pour la contribution mixte, [Stage.mixed_formula](../LSV/Calibration/CIR/MixedWork.lean) donne
+$$
+ E_u[y\partial_{xy}(w\ell)]
+ = -E_u[ywgH]-d_w\bigl(\nu L+E_u[yw']\bigr).
+$$
+Quand $w=1$, le centrage vaut $-\partial_x\log M$ et la correction de masse vaut $\nu$. Dans ce cas, la contribution du facteur est $-\sigma^2 I/2+\kappa\nu$. Les [deux décompositions](../LSV/Calibration/CIR/Production.lean) s’appliquent directement au générateur de (4.6).
+
+[Stage.cross_bound](../LSV/Calibration/CIR/CrossBound.lean) donne $|E_u[ywgH]|^2\le M X_w I_w$. La [majoration du terme mixte](../LSV/Calibration/CIR/MixedBound.lean) utilise la borne de $|\rho|$ et, pour le poids dégénéré, une fraction arbitraire de $a Z_w$. Les [estimations de (6.1)](../LSV/Calibration/CIR/MeanCost.lean) donnent sans poids
+$$
+ M^{-1}\le I/\nu^2,\qquad (\log M)^2\le 4(M+I/\nu^2),\qquad
+ |B\log M|\le \epsilon I+\epsilon\nu^2 M+B^2/(\epsilon\nu^2).
+$$
 
 ## Portée et vérification
 

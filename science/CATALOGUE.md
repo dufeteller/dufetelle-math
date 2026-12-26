@@ -857,6 +857,23 @@ after `import LSV.Calibration.V5.Theorem`. [Lean source](../LSV/Calibration/V5/T
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Factor and mixed terms of CIR entropy production
+
+`dfm.calibration.cir-production` · Level B · Certified
+
+**Hypotheses.** Finite rank with a polynomially controlled barrier, at any positive temperature and any price.
+
+**Conclusion.** The entropy generator splits into its pure price average, a vertical Fisher term with explicit weight corrections, and two mixed terms for the centered score and the boundary mass.
+
+**Formal proof.** Integrate the factor derivative twice, then the mixed derivative once, retaining the correlation outside the conditional integral.
+
+**Scope.** The estimates for the correction and entropy terms are separate from this equality.
+
+Lean declaration `LSV.Calibration.CIR.Stage.weighted_production`
+after `import LSV.Calibration.CIR.Production`. [Lean source](../LSV/Calibration/CIR/Production.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Global corrected moment evolution for CIR on the closed half-line
 
 `dfm.calibration.cir-global-moments` · Level B · Certified
@@ -907,6 +924,23 @@ Lean declaration `LSV.Calibration.V5.finite_rank_global_smooth`
 after `import LSV.Calibration.V5.ScoredCoupling`. [Lean source](../LSV/Calibration/V5/ScoredCoupling.lean)
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Half-line integration by parts for CIR conditional densities
+
+`dfm.calibration.cir-vertical-parts` · Level B · Certified
+
+**Hypotheses.** A finite-rank reconstruction and a twice differentiable potential with polynomial bounds. A differentiable scalar test and its derivative grow polynomially in the admissible radius.
+
+**Conclusion.** The average of (ν + yg)f + yf′ is zero, where g is the actual vertical derivative of the logarithmic density relative to the CIR speed power.
+
+**Formal proof.** Obtain polynomial envelopes for the Gibbs density. Differentiate yu and take compact interval endpoints along sequences where the primitive tends to zero.
+
+**Scope.** The growth radius allows inverse powers at zero only for the weighted scheme.
+
+Lean declaration `LSV.Calibration.CIR.Stage.vertical_parts`
+after `import LSV.Calibration.CIR.VerticalParts`. [Lean source](../LSV/Calibration/CIR/VerticalParts.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
 
 ### Integrable moments of the scaled scalar price flux
 
@@ -1060,6 +1094,23 @@ Lean declaration `LSV.Calibration.V5.finite_rank_local`
 after `import LSV.Calibration.V5.LocalExistence`. [Lean source](../LSV/Calibration/V5/LocalExistence.lean)
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Logarithmic mean and time score estimate without a weight
+
+`dfm.calibration.cir-mean-cost` · Level B · Certified
+
+**Hypotheses.** Plain reconstruction with a polynomially controlled barrier and positive CIR parameters. The scalar multiplier is arbitrary and the absorption coefficient is positive.
+
+**Conclusion.** The absolute product of the multiplier and log M is bounded by an arbitrary fraction of the vertical Fisher energy and explicit terms in M and the squared multiplier.
+
+**Formal proof.** Use the exact vertical score mean and Cauchy–Schwarz to bound the inverse mean, compare squared log with M and its inverse, then complete a square.
+
+**Scope.** Pointwise estimate before integration against the price law.
+
+Lean declaration `LSV.Calibration.CIR.Stage.time_score_cost`
+after `import LSV.Calibration.CIR.MeanCost`. [Lean source](../LSV/Calibration/CIR/MeanCost.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
 
 ### Logarithmic potential, singular initial law and nonuniform correlation
 

@@ -10,6 +10,7 @@ import LSV.Calibration.CIR.EnergyIdentity
 import LSV.Calibration.CIR.PlainBarrier
 import LSV.Calibration.CIR.WeightedBarrier
 import LSV.Calibration.CIR.TimePrice
+import LSV.Calibration.CIR.MeanCost
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line
