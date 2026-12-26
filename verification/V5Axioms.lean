@@ -84,3 +84,28 @@ theorem discontinuous_rescaling {d : Interval.Model} {P : Interval.Potential d}
   exact ⟨S,hs,hg,h _ (Logarithmic.scale.admissible_of_bounded Logarithmic.scale_bound S)⟩
 
 #print axioms discontinuous_rescaling
+
+#print axioms LSV.Calibration.V5.finite_rank_local
+#print axioms LSV.Calibration.V5.Stage.generator_eq
+#print axioms LSV.Calibration.V5.Stage.Projection.entry
+#print axioms LSV.Calibration.V5.scalar_path
+#print axioms LSV.Calibration.V5.bounded_evolution
+
+/-- Exercise the finite system outside the class with a uniform gap and
+a quadratic Lyapunov function, on the actual initial measure of Remark 2. -/
+theorem logarithmic_local {T : ℝ} (hT : 0 < T) {ι : Type} [Fintype ι]
+    (φ : ι → smoothCompactTests) (L ε : ℝ)
+    (hL : ((Logarithmic.potential hT).rate + 4*(Logarithmic.potential hT).alpha)*T^2 ≤ L)
+    (hε : 0 < ε) :
+    let d := Logarithmic.data hT
+    let A := finiteStage (Logarithmic.potential hT) φ L hL
+    ∃ (Z : Coupling d Logarithmic.initialLaw (PriceSpace d))
+      (J : A.Projection Z ε) (m : ℝ → ι → ℝ) (b : ℝ),
+      PriceEquation d.a T Z.Q ∧ 0 < b ∧ b ≤ T ∧ Continuous m ∧
+      m 0 = A.initial Logarithmic.initialLaw ∧ J.Solves φ m b := by
+  obtain ⟨Z,hZ,h⟩ := finite_rank_local (Logarithmic.target hT)
+    (Logarithmic.bounds hT) (Logarithmic.initial hT)
+  obtain ⟨J,m,b,hb,hm,h₀,he,_⟩ := h ι φ L hL ε hε
+  exact ⟨Z,J,m,b,hZ,hb.1,hb.2,hm,h₀,he⟩
+
+#print axioms logarithmic_local

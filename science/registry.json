@@ -294,6 +294,31 @@
       "guide": "docs/CALIBRATION_V5.md"
     },
     {
+      "id": "dfm.calibration.local-moment-evolution",
+      "title": "Local evolution of corrected moments from singular initial data",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.finite_rank_local",
+      "import_module": "LSV.Calibration.V5.LocalExistence",
+      "keywords": [
+        "Carathéodory equation",
+        "Lipschitz scalar target",
+        "conditional generator",
+        "initial energy",
+        "finite rank"
+      ],
+      "status": "certified",
+      "hypotheses": "V5 target, potential, directional bounds and initial measure. Each family of smooth compact tests has a positive penalty and a sufficiently large Lyapunov coefficient.",
+      "conclusion": "One continuous scalar process coupled to the joint initial data gives a local continuous solution of the corrected moment equation at every finite rank, with the upper entry bound for its optimal value.",
+      "proof": "Pass the scalar generator to the Euler limit. Use a uniform bound on conditional Lyapunov averages down to zero, then remove the delay in the clipped integral equation by compactness.",
+      "limits": "The duration may depend on the rank. Extending the estimates to the entire horizon requires a dissipation argument.",
+      "related": [
+        "dfm.calibration.penalized-conditional-entropy",
+        "dfm.calibration.singular-initial-energy"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

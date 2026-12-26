@@ -670,6 +670,23 @@ after `import LSV.Autonomous.Selection`. [Lean source](../LSV/Autonomous/Selecti
 
 [Related Lean applications](../docs/EXISTENCE_FORTE.md)
 
+### Local evolution of corrected moments from singular initial data
+
+`dfm.calibration.local-moment-evolution` · Level B · Certified
+
+**Hypotheses.** V5 target, potential, directional bounds and initial measure. Each family of smooth compact tests has a positive penalty and a sufficiently large Lyapunov coefficient.
+
+**Conclusion.** One continuous scalar process coupled to the joint initial data gives a local continuous solution of the corrected moment equation at every finite rank, with the upper entry bound for its optimal value.
+
+**Formal proof.** Pass the scalar generator to the Euler limit. Use a uniform bound on conditional Lyapunov averages down to zero, then remove the delay in the clipped integral equation by compactness.
+
+**Scope.** The duration may depend on the rank. Extending the estimates to the entire horizon requires a dissipation argument.
+
+Lean declaration `LSV.Calibration.V5.finite_rank_local`
+after `import LSV.Calibration.V5.LocalExistence`. [Lean source](../LSV/Calibration/V5/LocalExistence.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
 ### Multiscale comparison for Gaussian transition kernels
 
 `dfm.calibration.multiscale-kernel-comparison` · Level B · Certified

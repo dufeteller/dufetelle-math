@@ -9,19 +9,39 @@ namespace LSV
 noncomputable section
 namespace OriginalLSVCoefficientValues
 
-section OriginalRegularity
+/-- The extension is spatially Lipschitz outside one null set of dates.
+No weak derivative of the coefficient occurs in the path estimate. -/
+theorem scalar_path_action_continuous_of_lipschitz (d : OriginalLSVCoefficientValues) (hT : 0≤d.T)
+    (C : ℝ≥0) (hLe : ∀ᵐ s ∂volume,
+      LipschitzWith C (fun x=>extendedFactorDiffusion d.T d.amin d.a (s,x)))
+    (g : ℝ → ℝ) (B : ℝ) (Kg : ℝ≥0) (hgB : ∀ x,|g x|≤B) (hgLip : LipschitzWith Kg g)
+    (t : ℝ) (ht : 0≤t) :
+    Continuous (scalarPathAction (extendedFactorDiffusion d.T d.amin d.a) g d.T hT t) := by
+  have haB : ∀ sx,|extendedFactorDiffusion d.T d.amin d.a sx|≤d.amax := by
+    intro sx
+    have he := local_variance_time_extension_bounds d.T d.amin d.amax
+      d.amin_le_amax d.a d.a_bounds sx
+    rw [abs_of_nonneg (d.amin_pos.le.trans he.1)]
+    exact he.2
+  have hA : 0≤d.amax := d.amin_pos.le.trans d.amin_le_amax
+  have hB : 0≤B := (abs_nonneg (g 0)).trans (hgB 0)
+  apply LipschitzWith.continuous (K:=⟨t/2*((C:ℝ)*B+d.amax*(Kg:ℝ)),by positivity⟩)
+  apply LipschitzWith.of_dist_le_mul
+  intro z w
+  exact scalarPathAction_dist_bound _
+    (extendedFactorDiffusion_measurable d.T d.amin d.a d.a_measurable)
+    g d.amax B C Kg haB hgB hgLip d.T hT t ht
+    (hLe.filter_mono (ae_restrict_le (s:=Ioc 0 t))) z w
+
+section Lipschitz
 variable (d : OriginalLSVCoefficientValues) (hT : 0<d.T)
-  (D DD : ℝ × ℝ → ℝ) (K : ℝ) (hK : 0≤K) (hD : Measurable D) (hDD : Measurable DD)
-  (hb : ∀ᵐ z ∂volume.restrict {z : ℝ × ℝ | z.1∈Icc 0 d.T},|D z|+|DD z|≤K)
-  (hsec : ∀ᵐ t ∂volume.restrict (Icc 0 d.T),
-    HasWeakScalarDerivative (fun x=>d.a (t,x)) (fun x=>D (t,x)) ∧
-    HasWeakScalarDerivative (fun x=>D (t,x)) (fun x=>DD (t,x)))
-  (hc : ∀ᵐ t ∂volume.restrict (Icc 0 d.T),Continuous (fun x=>d.a (t,x)))
-include hK hD hDD hb hsec hc
+  (L : ℝ≥0) (hL : ∀ᵐ t ∂volume,LipschitzWith L
+    (fun x=>extendedFactorDiffusion d.T d.amin d.a (t,x)))
+include hL
 
 /-- The complete compact-test residual vanishes under the actual Euler path
 laws. The generator integral uses the original Borel-in-time coefficient. -/
-theorem scalarEuler_generator_residual_tendsto
+theorem scalarEuler_generator_residual_tendsto_of_lipschitz
     (μ₀ : ProbabilityMeasure ℝ) (t : Icc (0:ℝ) d.T)
     (φ : ℝ → ℝ) (hφ : ContDiff ℝ 3 φ) (B₀ B₂ B₃ Bg : ℝ)
     (hB₀ : ∀ x,|φ x|≤B₀) (hB₂ : ∀ x,|iteratedDeriv 2 φ x|≤B₂)
@@ -34,7 +54,6 @@ theorem scalarEuler_generator_residual_tendsto
         (fun x=>iteratedDeriv 2 φ x-deriv φ x) d.T hT.le t z
       ∂(d.scalarEulerContinuousLaw (n+1) (d.scalarEulerMesh n) μ₀ : Measure C(Icc (0:ℝ) d.T,ℝ)))
       atTop (𝓝 0) := by
-  obtain ⟨L,hL⟩ := d.original_scalar_extended_lipschitz D DD K hK hD hDD hb hsec hc
   let g := fun x=>iteratedDeriv 2 φ x-deriv φ x
   let a := extendedFactorDiffusion d.T d.amin d.a
   let C₀ := 48*Real.exp (d.amax/2*(1+Real.sqrt d.T))
@@ -52,7 +71,7 @@ theorem scalarEuler_generator_residual_tendsto
       (((L:ℝ)*Bg+d.amax*(Kg:ℝ))/2)
     simpa [EA] using (d.scalarEulerMesh_tendsto_zero.const_mul (d.amax*Bg/2)).add he
   have hAc (u : Icc (0:ℝ) d.T) : Continuous (scalarPathAction a g d.T hT.le u) :=
-    d.original_scalar_path_action_continuous hT.le D DD K hK hD hDD hb hsec hc
+    d.scalar_path_action_continuous_of_lipschitz hT.le L hL
       g Bg Kg hgB hgLip u u.2.1
   have hAm : Measurable a := extendedFactorDiffusion_measurable d.T d.amin d.a d.a_measurable
   have haB (sx : ℝ × ℝ) : |a sx|≤d.amax := by
@@ -130,7 +149,7 @@ theorem scalarEuler_generator_residual_tendsto
 
 /-- The same subsequential Euler limit satisfies the generator identity.
 The identity is proved from the discrete transitions, not assumed of P. -/
-theorem scalarEuler_limit_generator_identity
+theorem scalarEuler_limit_generator_identity_of_lipschitz
     (μ₀ : ProbabilityMeasure ℝ) (σ : ℕ → ℕ) (hσ : StrictMono σ)
     (P : ProbabilityMeasure C(Icc (0:ℝ) d.T,ℝ))
     (hp : Tendsto (fun n=>d.scalarEulerContinuousLaw (σ n+1) (d.scalarEulerMesh (σ n)) μ₀) atTop (𝓝 P))
@@ -149,7 +168,7 @@ theorem scalarEuler_limit_generator_identity
   let a := extendedFactorDiffusion d.T d.amin d.a
   let f : C(Icc (0:ℝ) d.T,ℝ) → ℝ := fun z=>φ (z t)-φ (z ⟨0,⟨le_rfl,hT.le⟩⟩)-
     scalarPathAction a g d.T hT.le t z
-  have hA := d.original_scalar_path_action_continuous hT.le D DD K hK hD hDD hb hsec hc
+  have hA := d.scalar_path_action_continuous_of_lipschitz hT.le L hL
     g Bg Kg hgB hgLip t t.2.1
   have hφc := hφ.continuous
   have hfc : Continuous f := by dsimp [f]; fun_prop
@@ -169,11 +188,11 @@ theorem scalarEuler_limit_generator_identity
       change |f z-f w|≤2*C
       exact (abs_sub _ _).trans (by linarith [hfb z,hfb w]))
   have hlim := (ProbabilityMeasure.continuous_integral_boundedContinuousFunction F).continuousAt.tendsto.comp hp
-  have hz := (d.scalarEuler_generator_residual_tendsto hT D DD K hK hD hDD hb hsec hc
+  have hz := (d.scalarEuler_generator_residual_tendsto_of_lipschitz hT L hL
     μ₀ t φ hφ B₀ B₂ B₃ Bg hB₀ hB₂ hB₃ hgB Kφ Kg hφLip hgLip).comp hσ.tendsto_atTop
   exact tendsto_nhds_unique hlim hz
 
-end OriginalRegularity
+end Lipschitz
 
 theorem smooth_compact_test_lipschitz (φ : ℝ → ℝ) (hφ : ContDiff ℝ ∞ φ)
     (hk : HasCompactSupport φ) : ∃ Kφ : ℝ≥0,LipschitzWith Kφ φ := by
@@ -183,19 +202,15 @@ theorem smooth_compact_test_lipschitz (φ : ℝ → ℝ) (hφ : ContDiff ℝ ∞
   apply NNReal.coe_le_coe.mp
   exact (hB x).trans (le_max_left B 0)
 
-section OriginalRegularity
+section Lipschitz
 variable (d : OriginalLSVCoefficientValues) (hT : 0<d.T)
-  (D DD : ℝ × ℝ → ℝ) (K : ℝ) (hK : 0≤K) (hD : Measurable D) (hDD : Measurable DD)
-  (hb : ∀ᵐ z ∂volume.restrict {z : ℝ × ℝ | z.1∈Icc 0 d.T},|D z|+|DD z|≤K)
-  (hsec : ∀ᵐ t ∂volume.restrict (Icc 0 d.T),
-    HasWeakScalarDerivative (fun x=>d.a (t,x)) (fun x=>D (t,x)) ∧
-    HasWeakScalarDerivative (fun x=>D (t,x)) (fun x=>DD (t,x)))
-  (hc : ∀ᵐ t ∂volume.restrict (Icc 0 d.T),Continuous (fun x=>d.a (t,x)))
-include hK hD hDD hb hsec hc
+  (L : ℝ≥0) (hL : ∀ᵐ t ∂volume,LipschitzWith L
+    (fun x=>extendedFactorDiffusion d.T d.amin d.a (t,x)))
+include hL
 
 /-- The ordinary compact smooth tests of the book are admissible: every
 auxiliary test bound and Lipschitz constant is derived here. -/
-theorem scalarEuler_limit_compact_test_identity
+theorem scalarEuler_limit_compact_test_identity_of_lipschitz
     (μ₀ : ProbabilityMeasure ℝ) (σ : ℕ → ℕ) (hσ : StrictMono σ)
     (P : ProbabilityMeasure C(Icc (0:ℝ) d.T,ℝ))
     (hp : Tendsto (fun n=>d.scalarEulerContinuousLaw (σ n+1) (d.scalarEulerMesh (σ n)) μ₀) atTop (𝓝 P))
@@ -216,7 +231,7 @@ theorem scalarEuler_limit_compact_test_identity
   obtain ⟨Bg,hBg⟩ := hgc.continuous.bounded_above_of_compact_support hgk
   obtain ⟨Kφ,hKφ⟩ := smooth_compact_test_lipschitz φ hφ hk
   obtain ⟨Kg,hKg⟩ := smooth_compact_test_lipschitz g hgc hgk
-  have he := d.scalarEuler_limit_generator_identity hT D DD K hK hD hDD hb hsec hc μ₀ σ hσ P hp t
+  have he := d.scalarEuler_limit_generator_identity_of_lipschitz hT L hL μ₀ σ hσ P hp t
     φ (hφ.of_le (by simp)) B₀ B₂ B₃ Bg
     (fun x=>by simpa only [Real.norm_eq_abs] using hB₀ x)
     (fun x=>by simpa [iteratedDeriv_succ,Real.norm_eq_abs] using hB₂ x)
@@ -227,7 +242,7 @@ theorem scalarEuler_limit_compact_test_identity
 
 /-- Existence of a continuous-path probability satisfying all the scalar
 generator identities, from the original coefficients and any initial law. -/
-theorem scalarEuler_exists_fokkerPlanck_path_law (μ₀ : ProbabilityMeasure ℝ) :
+theorem scalarEuler_exists_fokkerPlanck_path_law_of_lipschitz (μ₀ : ProbabilityMeasure ℝ) :
     ∃ P : ProbabilityMeasure C(Icc (0:ℝ) d.T,ℝ),∃ σ : ℕ → ℕ,
       StrictMono σ ∧
       Tendsto (fun n=>d.scalarEulerContinuousLaw (σ n+1) (d.scalarEulerMesh (σ n)) μ₀) atTop (𝓝 P) ∧
@@ -239,7 +254,78 @@ theorem scalarEuler_exists_fokkerPlanck_path_law (μ₀ : ProbabilityMeasure ℝ
         ∂(P : Measure C(Icc (0:ℝ) d.T,ℝ)))=0 := by
   obtain ⟨P,σ,hσ,hp,h0,-⟩ := d.scalarEuler_exists_continuous_path_limit hT μ₀
   exact ⟨P,σ,hσ,hp,h0,fun t φ hφ hk=>
-    d.scalarEuler_limit_compact_test_identity hT D DD K hK hD hDD hb hsec hc μ₀ σ hσ P hp t φ hφ hk⟩
+    d.scalarEuler_limit_compact_test_identity_of_lipschitz hT L hL μ₀ σ hσ P hp t φ hφ hk⟩
+
+end Lipschitz
+
+section OriginalRegularity
+variable (d : OriginalLSVCoefficientValues) (hT : 0<d.T)
+  (D DD : ℝ × ℝ → ℝ) (K : ℝ) (hK : 0≤K) (hD : Measurable D) (hDD : Measurable DD)
+  (hb : ∀ᵐ z ∂volume.restrict {z : ℝ × ℝ | z.1∈Icc 0 d.T},|D z|+|DD z|≤K)
+  (hsec : ∀ᵐ t ∂volume.restrict (Icc 0 d.T),
+    HasWeakScalarDerivative (fun x=>d.a (t,x)) (fun x=>D (t,x)) ∧
+    HasWeakScalarDerivative (fun x=>D (t,x)) (fun x=>DD (t,x)))
+  (hc : ∀ᵐ t ∂volume.restrict (Icc 0 d.T),Continuous (fun x=>d.a (t,x)))
+include hK hD hDD hb hsec hc
+
+theorem scalarEuler_generator_residual_tendsto
+    (μ₀ : ProbabilityMeasure ℝ) (t : Icc (0:ℝ) d.T)
+    (φ : ℝ → ℝ) (hφ : ContDiff ℝ 3 φ) (B₀ B₂ B₃ Bg : ℝ)
+    (hB₀ : ∀ x,|φ x|≤B₀) (hB₂ : ∀ x,|iteratedDeriv 2 φ x|≤B₂)
+    (hB₃ : ∀ x,|iteratedDeriv 3 φ x|≤B₃)
+    (hgB : ∀ x,|iteratedDeriv 2 φ x-deriv φ x|≤Bg)
+    (Kφ Kg : ℝ≥0) (hφLip : LipschitzWith Kφ φ)
+    (hgLip : LipschitzWith Kg (fun x=>iteratedDeriv 2 φ x-deriv φ x)) :
+    Tendsto (fun n=>∫ z,φ (z t)-φ (z ⟨0,⟨le_rfl,hT.le⟩⟩)-
+      scalarPathAction (extendedFactorDiffusion d.T d.amin d.a)
+        (fun x=>iteratedDeriv 2 φ x-deriv φ x) d.T hT.le t z
+      ∂(d.scalarEulerContinuousLaw (n+1) (d.scalarEulerMesh n) μ₀ : Measure C(Icc (0:ℝ) d.T,ℝ)))
+      atTop (𝓝 0) := by
+  obtain ⟨L,hL⟩ := d.original_scalar_extended_lipschitz D DD K hK hD hDD hb hsec hc
+  exact d.scalarEuler_generator_residual_tendsto_of_lipschitz hT L hL μ₀ t φ hφ B₀ B₂ B₃ Bg hB₀ hB₂ hB₃ hgB Kφ Kg hφLip hgLip
+
+theorem scalarEuler_limit_generator_identity
+    (μ₀ : ProbabilityMeasure ℝ) (σ : ℕ → ℕ) (hσ : StrictMono σ)
+    (P : ProbabilityMeasure C(Icc (0:ℝ) d.T,ℝ))
+    (hp : Tendsto (fun n=>d.scalarEulerContinuousLaw (σ n+1) (d.scalarEulerMesh (σ n)) μ₀) atTop (𝓝 P))
+    (t : Icc (0:ℝ) d.T)
+    (φ : ℝ → ℝ) (hφ : ContDiff ℝ 3 φ) (B₀ B₂ B₃ Bg : ℝ)
+    (hB₀ : ∀ x,|φ x|≤B₀) (hB₂ : ∀ x,|iteratedDeriv 2 φ x|≤B₂)
+    (hB₃ : ∀ x,|iteratedDeriv 3 φ x|≤B₃)
+    (hgB : ∀ x,|iteratedDeriv 2 φ x-deriv φ x|≤Bg)
+    (Kφ Kg : ℝ≥0) (hφLip : LipschitzWith Kφ φ)
+    (hgLip : LipschitzWith Kg (fun x=>iteratedDeriv 2 φ x-deriv φ x)) :
+    (∫ z,φ (z t)-φ (z ⟨0,⟨le_rfl,hT.le⟩⟩)-
+      scalarPathAction (extendedFactorDiffusion d.T d.amin d.a)
+        (fun x=>iteratedDeriv 2 φ x-deriv φ x) d.T hT.le t z
+      ∂(P : Measure C(Icc (0:ℝ) d.T,ℝ)))=0 := by
+  obtain ⟨L,hL⟩ := d.original_scalar_extended_lipschitz D DD K hK hD hDD hb hsec hc
+  exact d.scalarEuler_limit_generator_identity_of_lipschitz hT L hL μ₀ σ hσ P hp t φ hφ B₀ B₂ B₃ Bg hB₀ hB₂ hB₃ hgB Kφ Kg hφLip hgLip
+
+theorem scalarEuler_limit_compact_test_identity
+    (μ₀ : ProbabilityMeasure ℝ) (σ : ℕ → ℕ) (hσ : StrictMono σ)
+    (P : ProbabilityMeasure C(Icc (0:ℝ) d.T,ℝ))
+    (hp : Tendsto (fun n=>d.scalarEulerContinuousLaw (σ n+1) (d.scalarEulerMesh (σ n)) μ₀) atTop (𝓝 P))
+    (t : Icc (0:ℝ) d.T) (φ : ℝ → ℝ) (hφ : ContDiff ℝ ∞ φ) (hk : HasCompactSupport φ) :
+    (∫ z,φ (z t)-φ (z ⟨0,⟨le_rfl,hT.le⟩⟩)-
+      scalarPathAction (extendedFactorDiffusion d.T d.amin d.a)
+        (fun x=>deriv (deriv φ) x-deriv φ x) d.T hT.le t z
+      ∂(P : Measure C(Icc (0:ℝ) d.T,ℝ)))=0 := by
+  obtain ⟨L,hL⟩ := d.original_scalar_extended_lipschitz D DD K hK hD hDD hb hsec hc
+  exact d.scalarEuler_limit_compact_test_identity_of_lipschitz hT L hL μ₀ σ hσ P hp t φ hφ hk
+
+theorem scalarEuler_exists_fokkerPlanck_path_law (μ₀ : ProbabilityMeasure ℝ) :
+    ∃ P : ProbabilityMeasure C(Icc (0:ℝ) d.T,ℝ),∃ σ : ℕ → ℕ,
+      StrictMono σ ∧
+      Tendsto (fun n=>d.scalarEulerContinuousLaw (σ n+1) (d.scalarEulerMesh (σ n)) μ₀) atTop (𝓝 P) ∧
+      P.map (fun z=>z ⟨0,⟨le_rfl,hT.le⟩⟩)=μ₀ ∧
+      ∀ (t : Icc (0:ℝ) d.T) (φ : ℝ → ℝ),ContDiff ℝ ∞ φ → HasCompactSupport φ →
+      (∫ z,φ (z t)-φ (z ⟨0,⟨le_rfl,hT.le⟩⟩)-
+        scalarPathAction (extendedFactorDiffusion d.T d.amin d.a)
+          (fun x=>deriv (deriv φ) x-deriv φ x) d.T hT.le t z
+        ∂(P : Measure C(Icc (0:ℝ) d.T,ℝ)))=0 := by
+  obtain ⟨L,hL⟩ := d.original_scalar_extended_lipschitz D DD K hK hD hDD hb hsec hc
+  exact d.scalarEuler_exists_fokkerPlanck_path_law_of_lipschitz hT L hL μ₀
 
 end OriginalRegularity
 end OriginalLSVCoefficientValues

@@ -16,6 +16,7 @@ open LSV.Calibration.V5
 #check Stage.optimality
 #check Stage.continuous_solution
 #check Start.entry
+#check finite_rank_local
 #check relative_existence
 #check calibrated_strong_rescaling
 ~~~
@@ -28,7 +29,7 @@ L’import [Analysis](../LSV/Calibration/V5/Analysis.lean) suffit pour les estim
 | Lemme 1 | [multiscale_comparison](../LSV/Calibration/V5/Multiscale.lean) | Comparaison uniforme sous les bornes gaussiennes et la composition des noyaux |
 | Lemme 2 | [Bounds.coefficient_control](../LSV/Calibration/V5/Coefficients.lean) | Version conditionnelle de (30) pour toute loi de facteur admissible, avant intégration en prix |
 | Proposition 2 | [Problem.gap et Problem.optimality](../LSV/Calibration/V5/Optimality.lean), [Stage.optimality](../LSV/Calibration/V5/Gibbs.lean), [Stage.continuous_solution](../LSV/Calibration/V5/Continuity.lean) | Identité exacte, deux optimiseurs uniques, énergie et continuité pour une réalisation continue de la cible |
-| Lemme 3 | [Start.entry](../LSV/Calibration/V5/InitialEnergy.lean) | Borne séquentielle (41) avec couplage des marginales au départ et convergence des moments |
+| Évolution locale et lemme 3 | [finite_rank_local](../LSV/Calibration/V5/LocalExistence.lean), [Start.entry](../LSV/Calibration/V5/InitialEnergy.lean) | Courbe scalaire construite sous (H), solution de (40) sur un intervalle positif et borne (41) pour la valeur optimale sous les hypothèses V5 |
 | Théorème 1 | [relative_existence et calibrated_weak_rescaling](../LSV/Calibration/V5/Existence.lean) | Existence sous les hypothèses supplémentaires de [Reduction](../LSV/Calibration/V5/Reduction.lean), restauration du moment physique |
 | Lemme 4 | [log_value et log_slope](../LSV/Calibration/V5/LogSlope.lean), [Selected.log_regular](../LSV/Autonomous/Selection.lean) | Inégalités conditionnelles pondérées, passage à la limite sur la classe normalisée couverte |
 | Corollaire 1 | [calibrated_strong_rescaling](../LSV/Calibration/V5/Existence.lean), [oscillation_limit](../LSV/Calibration/V5/Comparison.lean) | Même loi et même application forte pour les échelles admissibles. L’estimation de convolution de la V5 est prouvée séparément |
@@ -234,6 +235,10 @@ $$
 
 Le générateur emploie la variance $aw$, la covariance $\rho\eta\sqrt{aw}$ et la dérive $(-aw/2,b)$. La continuité en $m$ tient à la convergence dominée à temps fixé et à la masse fixée du flux. Pour les tests à support compact, les coefficients de facteur sont bornés localement par (6) et (10). La masse de $F$ contrôle le terme en prix et Cauchy–Schwarz le terme mixte. L’existence locale de Carathéodory part des moments initiaux même si aucune densité ne les réalise.
 
+La preuve Lean de [finite_rank_local](../LSV/Calibration/V5/LocalExistence.lean) choisit la courbe scalaire avant le rang. [ScalarPath](../LSV/Calibration/V5/ScalarPath.lean) obtient son équation faible par la méthode d’Euler sous (H). La désintégration de la loi initiale fournit le couplage. [Stage.envelope](../LSV/Calibration/V5/Tail.lean) contrôle $uR$ uniformément en temps et en prix sur toute boule de paramètres. Sur les grands niveaux de $U$, la borne inférieure de la fonction de partition laisse assez de décroissance pour appliquer (5) et (6). Ailleurs, on utilise la masse unitaire. [Stage.generator_eq](../LSV/Calibration/V5/Generator.lean) identifie le champ avec la moyenne du générateur sur la loi conditionnelle.
+
+[bounded_evolution](../LSV/Calibration/V5/Evolution.lean) construit les trajectoires en évaluant le champ au vecteur retardé, puis fait tendre le retard vers zéro par compacité. [Projection.clipped](../LSV/Calibration/V5/MomentEquation.lean) donne l’équation exacte sur chaque intervalle où la troncature est inactive. Le temps local peut dépendre du rang. Le client `logarithmic_local` applique ce résultat à la loi singulière de la remarque 2.
+
 Pour toute solution locale,
 
 $$
@@ -359,7 +364,7 @@ Avec $X_0=0$ et $Y_0$ de densité $y^{-2}\mathbf 1_{\{y\ge1\}}$, le moment de $U
 - `calibrated_strong_rescaling` ajoute `Interval.Autonomous` et `Interval.FactorUnique`. Le choix de l’application forte précède celui de l’échelle. `Scale.admissible_of_bounded` suffit pour une échelle bornée même si elle tend vers zéro.
 - `relative_existence` part de la variance physique V5. La réduction construit elle-même le modèle normalisé et son ancrage. `Restored.physical` fournit directement la formule conditionnelle avec la variance initiale $V$. `AdditionalBounds` demande encore une corrélation uniformément séparée de $\pm1$, une minoration $U\ge1+c y^2$ et le contrôle exponentiel des dérivées et de $R$ pour tout exposant positif. `SecondDerivative` impose les deux dérivées spatiales faibles bornées de la cible. La condition (9) est fournie pour toute réalisation de la cible scalaire. Le cas borné se déduit de `Bounds.scaleIntegrable_of_bounded`. Aucune solution faible jointe n’est fournie en entrée.
 
-Les étapes à généraliser pour enlever ces hypothèses sont la régularité scalaire sous (H), l’assemblage de l’évolution et des intégrations par parties avec le seul majorant de (6), puis la compacité, la superposition et le transfert à la loi forte sous les seules bornes pondérées. Les estimations isolées prouvées ici n’impliquent pas à elles seules cette chaîne complète.
+Les étapes à généraliser pour enlever ces hypothèses sont la régularité scalaire sous (H), le prolongement global de l’évolution locale par dissipation et intégrations par parties avec le seul majorant de (6), puis la compacité, la superposition et le transfert à la loi forte sous les seules bornes pondérées. Les estimations isolées prouvées ici n’impliquent pas à elles seules cette chaîne complète.
 
 ## Vérification locale
 
