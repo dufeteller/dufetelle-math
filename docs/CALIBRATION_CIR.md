@@ -64,6 +64,10 @@ open LSV.Calibration.CIR
 #check Sequence.narrow_limit
 #check Sequence.strip_budget
 #check Sequence.lowMass_strip
+#check Slice.recovery
+#check Stage.root_translation
+#check Sequence.strip_translation
+#check Sequence.price_shift_small
 ~~~
 
 ## Le bord du demi-axe
@@ -271,6 +275,22 @@ $
  \int_\tau^T Q_t\left[\int_0^r u_n(t,x,y)\,dy\right]dt\le C_\tau r^\alpha.
 $
 Cette dernière estimation est intégrée en temps. Elle ne donne pas une borne conditionnelle uniforme en $(t,x)$ pour le théorème 3.
+
+## Translations en prix des densités conditionnelles (§7.2)
+
+Si $M_x\le M_z$, avec les indices désignant ici les prix des deux sections, [Slice.recovery](../LSV/Calibration/CIR/Recovery.lean) donne
+$
+ \|u_x-u_z\|_1 \le 2\int_0^r u_x(y)\,dy+
+ \frac{4M_x}{r}\|h_x-h_z\|_{L^2([r,\infty))},\qquad h_x(y)=\sqrt{yu_x(y)/M_x}.
+$
+Seule la partie positive de la différence est à majorer, car les deux masses valent un. Sur $y\ge r$, elle est contrôlée par la différence des carrés. [Le passage aux racines](../LSV/Calibration/CIR/RootDistance.lean) utilise Cauchy–Schwarz.
+
+[Stage.root_translation](../LSV/Calibration/CIR/RootTranslation.lean) borne le carré de la translation de $h$ intégrée sur un intervalle de prix par $d^2/(4w(r))$ fois l’intégrale de $X_w$ sur l’intervalle agrandi. On [tronque les grandes moyennes](../LSV/Calibration/CIR/RemoveLarge.lean) au seuil $L$ et on applique la [minoration de la densité scalaire](../LSV/Calibration/CIR/RemoveDensity.lean) sur le compact. Pour $0\le d\le1$, [Sequence.strip_translation](../LSV/Calibration/CIR/StripTranslation.lean) donne ainsi une borne de la forme
+$
+ \int_\tau^T \int_{-R}^R \|u_n(t,x+d,\cdot)-u_n(t,x,\cdot)\|_1\,dx\,dt
+ \le C_{\tau,R}(r^\alpha+1/L)+C_{\tau,R,r} Ld.
+$
+Le choix $L=1/r$ et la continuité en $d$ à $r$ fixé donnent `Sequence.price_shift_small`, uniformément en rang.
 
 ## Portée et vérification
 

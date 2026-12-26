@@ -357,3 +357,22 @@ example (D : Market) :
     (F.lowMass_strip n (τ := D.T/2) ⟨half_pos D.pos,by linarith [D.pos]⟩ hr).2⟩
 
 end CIRClient
+
+#print axioms LSV.Calibration.CIR.Slice.recovery
+#print axioms LSV.Calibration.CIR.Stage.root_translation
+#print axioms LSV.Calibration.CIR.Sequence.strip_translation
+#print axioms LSV.Calibration.CIR.Sequence.price_shift_small
+
+namespace CIRClient
+
+open Filter
+open scoped Topology
+example (D : Market) {φ : ℕ → smoothCompactTests}
+    (F : Calibration.CIR.Sequence D accessible atZero φ) {ε : ℝ} (he : 0 < ε) :
+    ∀ᶠ d in 𝓝[≥] (0:ℝ), ∀ n : ℕ,
+      (∫ s in Set.Icc (D.T/2) D.T, F.window n 2 d s) < ε := by
+  filter_upwards [F.price_shift_small (τ := D.T/2) (R := 2)
+    ⟨half_pos D.pos,by linarith [D.pos]⟩ (by norm_num) he] with d hd n
+  exact (hd n).2
+
+end CIRClient

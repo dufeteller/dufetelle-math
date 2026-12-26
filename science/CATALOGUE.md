@@ -1112,6 +1112,23 @@ after `import LSV.Calibration.V5.LocalExistence`. [Lean source](../LSV/Calibrati
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Local price translations of conditional CIR densities without a second moment
+
+`dfm.calibration.cir-price-translation` · Level B · Certified
+
+**Hypotheses.** A weighted or plain sequence, positive initial strip date and bounded price window.
+
+**Conclusion.** The integrated L¹ distance of conditional densities at x and x+d tends to zero as d decreases to zero, uniformly in rank.
+
+**Formal proof.** Order the two means, estimate positive differences through size-biased roots, then truncate large means. The square of the root increment has an integrated bound quadratic in d.
+
+**Scope.** This is a local conditional estimate. The full density also includes the scalar price law.
+
+Lean declaration `LSV.Calibration.CIR.Sequence.price_shift_small`
+after `import LSV.Calibration.CIR.StripTranslation`. [Lean source](../LSV/Calibration/CIR/StripTranslation.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Logarithmic mean and time score estimate without a weight
 
 `dfm.calibration.cir-mean-cost` · Level B · Certified

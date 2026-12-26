@@ -1596,6 +1596,31 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-price-translation",
+      "title": "Local price translations of conditional CIR densities without a second moment",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Sequence.price_shift_small",
+      "import_module": "LSV.Calibration.CIR.StripTranslation",
+      "keywords": [
+        "CIR",
+        "compactness",
+        "size bias",
+        "price translations"
+      ],
+      "status": "certified",
+      "hypotheses": "A weighted or plain sequence, positive initial strip date and bounded price window.",
+      "conclusion": "The integrated L¹ distance of conditional densities at x and x+d tends to zero as d decreases to zero, uniformly in rank.",
+      "proof": "Order the two means, estimate positive differences through size-biased roots, then truncate large means. The square of the root increment has an integrated bound quadratic in d.",
+      "limits": "This is a local conditional estimate. The full density also includes the scalar price law.",
+      "related": [
+        "dfm.calibration.cir-low-mass",
+        "dfm.calibration.cir-root-energy",
+        "dfm.calibration.cir-first-tail"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",
