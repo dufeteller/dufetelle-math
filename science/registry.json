@@ -1742,6 +1742,54 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-weak-existence",
+      "title": "CIR calibration with weighted root derivatives, Theorem 1",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.weak_existence",
+      "import_module": "LSV.Calibration.CIR.WeakEnergy",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "weighted energy",
+        "weak existence"
+      ],
+      "status": "certified",
+      "hypotheses": "Positive CIR parameters, elliptic Lipschitz target, bounded Borel correlation with a strict uniform gap, nonnegative initial factor of moment order b > 1 + 1/min(ν,1), integrable initial price.",
+      "conclusion": "A calibrated weak solution on the closed half-line with the two weighted root derivative bounds (1.3).",
+      "proof": "Identify the weak limits of the weighted gradients by interior integration by parts on the strong density subsequence.",
+      "limits": "The derivatives are interior derivatives of two different roots. Paths may touch zero.",
+      "related": [
+        "dfm.calibration.cir-weak-weighted",
+        "dfm.calibration.cir-strong-density"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-time-score-energy",
+      "title": "CIR calibration with unweighted strip energy under the temporal score condition",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.weak_time_score",
+      "import_module": "LSV.Calibration.CIR.WeakEnergy",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "weak derivatives",
+        "temporal score"
+      ],
+      "status": "certified",
+      "hypotheses": "Spatially Lipschitz correlation with a uniform gap, elliptic Lipschitz target satisfying (T), nonnegative integrable initial factor and integrable initial price.",
+      "conclusion": "A calibrated weak solution with both unweighted root bounds (1.4) on every positive time strip.",
+      "proof": "Pass the gradients to the limit with a time power at least two and remove that power on strips.",
+      "limits": "This is the weak existence and regularity assertion of Theorem 2(i).",
+      "related": [
+        "dfm.calibration.cir-weak-plain",
+        "dfm.calibration.cir-weak-existence"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

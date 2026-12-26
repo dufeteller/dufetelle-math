@@ -90,6 +90,10 @@ open LSV.Calibration.CIR
 #check Sequence.Limit.WeakSolution
 #check weak_weighted
 #check weak_plain
+#check Probe.smooth
+#check Sequence.Limit.root_energy
+#check weak_existence
+#check weak_time_score
 ~~~
 
 ## Le bord du demi-axe
@@ -352,9 +356,23 @@ La [reconstruction brownienne](../LSV/Calibration/CIR/PathSDE.lean) utilise des 
 
 Les deux résultats conservent la suite d’approximation et sa limite dans leur conclusion, pour étudier les énergies de la loi ainsi sélectionnée.
 
+## Les deux dérivées à la limite
+
+Le [théorème 1 et la partie faible du théorème 2(i)](../LSV/Calibration/CIR/WeakEnergy.lean) associent les bornes à **la même loi** que celle de la solution calibrée. Les champs sont définis sur $0<t\le T,\ y>0$. Pour $u=p/q$, leurs racines sont $h=\sqrt{yu/M}$ et $\sqrt v=\sqrt{u/y^{\nu-1}}$. Les deux intégrales contrôlées sont
+
+$
+4\int t^m q\,w\,|\partial_x h|^2\,dt\,dx\,dy,\qquad
+4\int t^m q\,w\,y^\nu|\partial_y\sqrt v|^2\,dt\,dx\,dy.
+$
+
+- **weak_existence** donne (1.3) pour $m=2$, $w=y/(1+y)$, sous les hypothèses du théorème 1.
+- **weak_time_score** donne ces bornes pour $w=1$ et tout entier $m\ge 2$ sous (T). Sur $t\ge\delta>0$, [StripEnergy](../LSV/Calibration/CIR/StripEnergy.lean) retire $t^m$ et donne (1.4).
+
+La [convergence forte des racines](../LSV/Calibration/CIR/RootConvergence.lean) utilise la convergence des densités et celle des densités biaisées par le facteur. Les [gradients multipliés par la racine du poids](../LSV/Calibration/CIR/GradientLimit.lean) convergent faiblement dans $L^2$ le long d’un ultrafiltre. Sur les supports compacts intérieurs, le poids est minoré strictement. On peut donc tester la limite après division par sa racine. [RootEnergy](../LSV/Calibration/CIR/RootEnergy.lean) identifie les deux dérivées par intégration par parties. La classe de tests inclut [toutes les fonctions lisses à support compact intérieur](../LSV/Calibration/CIR/SmoothProbe.lean). Aucune dérivée de la densité prolongée par zéro n’intervient.
+
 ## Portée et vérification
 
-Ces résultats établissent des propriétés nécessaires de la loi du facteur et la partie verticale de la comparaison. L’évolution à rang fini est globale et vérifie (4.5) et (4.6). La borne (5.3) est uniforme en rang. Sous (T), il en va de même de (6.7). La convergence étroite et la convergence forte des densités des §7.1 et 7.2 sont établies. Les flux convergent et (7.2) est établie. Le critère spatial alternatif (6.3) et les bornes sur les dérivées des racines à la limite restent à établir. L’occupation nulle ne signifie pas que les trajectoires évitent zéro. Les propriétés (a) à (d) sont prouvées pour les deux constructions ci-dessus. Il reste à établir (1.3) et (1.4) sur la densité limite, la réalisation forte et les critères 3 et 4. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Le théorème 1 et la partie faible du théorème 2(i) sont établis, y compris les estimations (1.3) et (1.4). Restent à établir la réalisation forte, les autres critères de régularité, les exemples du §9 et le théorème 4. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
 

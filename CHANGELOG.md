@@ -23,6 +23,8 @@
   the generator fluxes to the limit and prove (7.2) for all ambient tests.
   Construct a calibrated weak solution by superposition and Brownian
   reconstruction in both regimes, allowing zero initial factor.
+  Prove Theorem 1 and the weak part of Theorem 2(i), including both
+  distributional root derivative bounds (1.3) and (1.4).
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale
   kernel comparison, dyadic score estimates, normalized coefficients,
   penalized conditional entropy and comparison at a fixed law.

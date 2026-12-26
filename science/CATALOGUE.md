@@ -687,6 +687,40 @@ after `import LSV.Calibration.CIR.FluxLimit`. [Lean source](../LSV/Calibration/C
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### CIR calibration with unweighted strip energy under the temporal score condition
+
+`dfm.calibration.cir-time-score-energy` · Level B · Certified
+
+**Hypotheses.** Spatially Lipschitz correlation with a uniform gap, elliptic Lipschitz target satisfying (T), nonnegative integrable initial factor and integrable initial price.
+
+**Conclusion.** A calibrated weak solution with both unweighted root bounds (1.4) on every positive time strip.
+
+**Formal proof.** Pass the gradients to the limit with a time power at least two and remove that power on strips.
+
+**Scope.** This is the weak existence and regularity assertion of Theorem 2(i).
+
+Lean declaration `LSV.Calibration.CIR.weak_time_score`
+after `import LSV.Calibration.CIR.WeakEnergy`. [Lean source](../LSV/Calibration/CIR/WeakEnergy.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### CIR calibration with weighted root derivatives, Theorem 1
+
+`dfm.calibration.cir-weak-existence` · Level B · Certified
+
+**Hypotheses.** Positive CIR parameters, elliptic Lipschitz target, bounded Borel correlation with a strict uniform gap, nonnegative initial factor of moment order b > 1 + 1/min(ν,1), integrable initial price.
+
+**Conclusion.** A calibrated weak solution on the closed half-line with the two weighted root derivative bounds (1.3).
+
+**Formal proof.** Identify the weak limits of the weighted gradients by interior integration by parts on the strong density subsequence.
+
+**Scope.** The derivatives are interior derivatives of two different roots. Paths may touch zero.
+
+Lean declaration `LSV.Calibration.CIR.weak_existence`
+after `import LSV.Calibration.CIR.WeakEnergy`. [Lean source](../LSV/Calibration/CIR/WeakEnergy.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### CIR integrated equation for ambient tests
 
 `dfm.calibration.cir-integrated-equation` · Level B · Certified
