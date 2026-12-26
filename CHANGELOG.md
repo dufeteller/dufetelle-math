@@ -73,6 +73,7 @@
   and obtain all six layer estimates uniformly under (M).
   Prove the local budgets of Lemma 6, including (10.8), on the constructed laws.
   Derive (10.5) from the joint equation and apply Lemma 6 to obtain (10.7).
+  Test the adjacent density, flux and source increments in each bin.
   Derive the two-index summation and absorption in §10.4 from the
   localized estimates and transfer identity, including the dispersion variant.
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale

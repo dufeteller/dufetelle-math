@@ -1724,6 +1724,23 @@ after `import LSV.Calibration.CIR.TimePrice`. [Lean source](../LSV/Calibration/C
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Signed weak equation for adjacent CIR layers in each logarithmic bin
+
+`dfm.calibration.cir-dynamic-increment` · Level B · Certified
+
+**Hypotheses.** The quotient of (10.2) is integrable. The differentiable test has bounded spatial support, bounded derivatives and zero time endpoints on an interior slab.
+
+**Conclusion.** The signed weak pairing of the density, flux and source increments of (10.11)–(10.13) is integrable and vanishes.
+
+**Formal proof.** Differentiate both coefficients on the canonical sections. Establish integrability before collecting the two cross terms and subtract the two localized identities.
+
+**Scope.** The test has spatial cutoff and the time interval stays away from zero.
+
+Lean declaration `LSV.Calibration.CIR.Quadratic.Construction.adjacent_balance`
+after `import LSV.Calibration.CIR.DynamicIncrement`. [Lean source](../LSV/Calibration/CIR/DynamicIncrement.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Simultaneous narrow convergence on the closed half-plane
 
 `dfm.calibration.cir-narrow-limit` · Level B · Certified

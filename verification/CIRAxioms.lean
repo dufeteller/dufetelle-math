@@ -683,3 +683,5 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.balance_five
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.equations
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.chain_seven
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.localized_action
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.adjacent_balance

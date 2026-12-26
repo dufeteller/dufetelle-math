@@ -198,6 +198,8 @@ open LSV.Calibration.CIR
 #check Quadratic.Construction.balance_five
 #check Quadratic.Construction.equations
 #check Quadratic.Construction.chain_seven
+#check Quadratic.Construction.localized_action
+#check Quadratic.Construction.adjacent_balance
 ~~~
 
 ## Le bord du demi-axe
@@ -775,7 +777,22 @@ Pour chaque test $u$, [balance_five](../LSV/Calibration/CIR/DynamicBalance.lean)
 $$
 \frac{d}{dt}\int u P_r=\int u R_r-\int u' F_r.
 $$
-La [comparaison des deux masses](../LSV/Calibration/CIR/DynamicTrace.lean) après lissage vaut à chaque date, même si la densité jointe n’est identifiée que presque partout. Les [équations et la règle de chaîne](../LSV/Calibration/CIR/DynamicEquations.lean) en découlent pour toute fonction lisse de $\log B_r$ et les tests du lemme 6. La dérivée spatiale porte encore sur le produit du test et du coefficient.
+La [comparaison des deux masses](../LSV/Calibration/CIR/DynamicTrace.lean) après lissage vaut à chaque date, même si la densité jointe n’est identifiée que presque partout. Les [équations et la règle de chaîne](../LSV/Calibration/CIR/DynamicEquations.lean) en découlent pour toute fonction lisse de $\log B_r$ et les tests du lemme 6. Dans cette formulation, la dérivée spatiale porte sur le produit du test et du coefficient.
+
+## Identité signée pour deux échelles voisines
+
+Le [calcul des coefficients](../LSV/Calibration/CIR/DynamicWitness.lean) donne, en notant $\kappa_f=f'+f''$ évalué en $\log B_r$,
+$$
+\partial_x\alpha=\kappa_f\partial_x\log B_r,\qquad
+\partial_x\gamma=-B_r\kappa_f\partial_x\log B_r.
+$$
+Ici $\gamma$ désigne le second coefficient du lemme 6 pour le distinguer du score temporel. Les [produits avec les flux](../LSV/Calibration/CIR/DynamicProduct.lean) sont intégrables séparément à échelle fixée. Le [regroupement](../LSV/Calibration/CIR/DynamicAction.lean) conserve la différence $F_r-B_r F_1$ dans la source.
+
+Pour les champs normalisés $D,F,R$ des estimations (10.11) à (10.13), [adjacent_balance](../LSV/Calibration/CIR/DynamicIncrement.lean) établit, sur chaque bande intérieure et pour les tests du type [Pulse](../LSV/Calibration/CIR/ChainPulse.lean),
+$$
+\iint q\,\bigl((\partial_t\psi)D+\psi R-(\partial_x\psi)F\bigr)\,dx\,dt=0.
+$$
+Les trois champs sont aussi intégrables sous $t^m q\,dt\,dx$ sur tout l’horizon.
 
 ## Portée et vérification
 

@@ -2749,6 +2749,30 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-dynamic-increment",
+      "title": "Signed weak equation for adjacent CIR layers in each logarithmic bin",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Quadratic.Construction.adjacent_balance",
+      "import_module": "LSV.Calibration.CIR.DynamicIncrement",
+      "keywords": [
+        "CIR",
+        "weak equation",
+        "flux cancellation",
+        "dyadic localization"
+      ],
+      "status": "certified",
+      "hypotheses": "The quotient of (10.2) is integrable. The differentiable test has bounded spatial support, bounded derivatives and zero time endpoints on an interior slab.",
+      "conclusion": "The signed weak pairing of the density, flux and source increments of (10.11)–(10.13) is integrable and vanishes.",
+      "proof": "Differentiate both coefficients on the canonical sections. Establish integrability before collecting the two cross terms and subtract the two localized identities.",
+      "limits": "The test has spatial cutoff and the time interval stays away from zero.",
+      "related": [
+        "dfm.calibration.cir-dynamic-equations",
+        "dfm.calibration.cir-dynamic-estimates"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

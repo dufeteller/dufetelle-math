@@ -45,6 +45,7 @@ import LSV.Calibration.CIR.DynamicDensity
 import LSV.Calibration.CIR.DynamicEstimates
 import LSV.Calibration.CIR.DynamicEight
 import LSV.Calibration.CIR.DynamicEquations
+import LSV.Calibration.CIR.DynamicIncrement
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line
