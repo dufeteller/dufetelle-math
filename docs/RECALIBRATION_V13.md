@@ -415,7 +415,9 @@ Les théorèmes `cirCompensatedGaussian_markedForwardBranch` et `cirPointwiseSta
 
 Dans la bande centrale, `IsCIRBandStep.mass` et `cirBandSteps_generator` appliquent les bilans au propagateur entre deux dates pour toute densité initiale signée du pivot. Ils utilisent les identités logarithmiques de la référence et la régularité des champs scalaires. La masse est celle de la référence produit à chaque extrémité. L’intégrale temporelle du générateur s’écrit dans la coordonnée décalée de l’intervalle. Les tests lisses à support compact peuvent toucher le bord en facteur.
 
-Restent à spécialiser ces identités aux profils des deux branches, à construire la loi de diffusion et à prouver son unicité, puis à identifier les prix variationnels avec les espérances marquées.
+Les théorèmes `cirCompensatedGaussian_pricingBranch` et `cirPointwiseStationary_pricingBranch` appliquent ces bilans aux deux branches analytiques. La référence compensée conserve tout l’horizon et la référence stationnaire garde une durée commune positive. Sur chaque intervalle admissible, le même couple d’incréments observés donne l’adjoint signé et la famille positive des opérateurs. La densité relative initiale peut être signée et de carré intégrable. La masse physique se conserve entre les dates et le générateur utilise les coefficients recalibrés. La preuve stationnaire utilise la continuité ponctuelle en temps de la corrélation.
+
+Restent à construire la loi sur les trajectoires, à prouver son unicité et à identifier les prix variationnels avec les espérances des produits de marques.
 
 **Portée du §19.1.** La continuité en temps à chaque prix suffit dans la version stationnaire de l’inverse. Elle couvre par exemple la corrélation sin(tx)/2 sur tout horizon fini. Pour t positif, sa distance uniforme au profil nul vaut 1/2, ce qui exclut la continuité à l’origine en norme uniforme. Les résultats d’inversion concernent le linéarisé à trace nulle. Il reste à établir la branche calibrée non linéaire et ses conclusions financières dans les espaces physiques du manuscrit.
 

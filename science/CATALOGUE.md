@@ -7076,6 +7076,40 @@ after `import DufetelleMath.MathematicalFinance.CIRFrozenJetPropagation`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Positive pricing evolution on the compensated CIR market branch
+
+`dfm.finance.cir-compensated-pricing-branch` · Level B · Certified
+
+**Hypotheses.** Positive horizon, shape ν above one, positive rate and volatility of volatility, b above one, positive variance below the compensated cap, finite jet index n ≥ 2.
+
+**Conclusion.** One market radius works on all positive initial subintervals. Each market on the open ball carries the signed variational adjoint and a positive evolution on the light pivot. It composes across dates and obeys the actual mass and generator identities between any two dates. The scalar fields are the analytic increments of the calibrated state.
+
+**Formal proof.** Match the spatial and temporal scores of the compensated density with the light form and the reaction. Apply continuous differentiability of the observed scalar jets and the interval evolution theorem.
+
+**Scope.** A transition operator on densities is obtained. Path-space realization and identification with the diffusion expectation require additional arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_pricingBranch`
+after `import DufetelleMath.MathematicalFinance.CIRPricingBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPricingBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Positive pricing evolution on the stationary CIR market branch
+
+`dfm.finance.cir-stationary-pricing-branch` · Level B · Certified
+
+**Hypotheses.** Positive horizon, shape ν above one, positive rate and volatility of volatility, b above one and positive variance below the stationary cap. Order s ≥ 4, pointwise time continuity of correlation, strict uniform bound below one in absolute value and bounded price derivatives through order s+3.
+
+**Conclusion.** One market ball and one positive duration work on all shorter initial intervals. Each market in the open ball carries the signed variational adjoint and the consistent positive evolution on the light pivot. Transitions preserve signed mass and solve the generator equation with the fields of the calibrated branch.
+
+**Formal proof.** Use the stationary density ratio with zero time derivative and the covariance slices from the pointwise reference. The continuously differentiable scalar evaluation gives the price derivative in the horizontal flux. Apply the same evolution theorem at each market.
+
+**Scope.** The duration and market radius may depend on the order. The variance cap remains unchanged. Identification of marked prices on path space is separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_pricingBranch`
+after `import DufetelleMath.MathematicalFinance.CIRPricingBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPricingBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Positive propagation from measurable frozen CIR coefficients
 
 `dfm.finance.cir-positive-measurable-propagation` · Level B · Certified
