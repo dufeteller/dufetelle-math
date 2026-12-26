@@ -13342,6 +13342,56 @@
         "dfm.finance.cir-stationary-interior-branch",
         "dfm.finance.cir-continuous-path-law"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-compensated-frozen-branch",
+      "title": "Unique frozen diffusion on the compensated CIR market branch",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirCompensatedGaussian_frozenBranch",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRFrozenBranches",
+      "keywords": [
+        "CIR",
+        "Gaussian compensation",
+        "calibration",
+        "correlated Brownian motion",
+        "weak uniqueness"
+      ],
+      "hypotheses": "Positive horizon, shape ν above one, positive rate and volatility of volatility, b above one, positive variance below the order-independent minimum of the local cap and the correlation cap, finite jet index n ≥ 2.",
+      "conclusion": "One correlation is fixed across all market perturbations. The path law used for signed product prices and their adjoints carries an SDE realization with correlated Brownian motions and the calibrated forward marginals. IsCIRFrozenLaw.unique identifies the law of every positive weak solution with those prescribed coefficients and initial joint distribution.",
+      "proof": "Transfer the physical first moment to the path occupation. Extend only the variance coefficients off the positive domain and reconstruct the correlated noise on the path law. Restore the original integrands, rotate the correlated pair, realize two solutions over common inputs and use triangular pathwise uniqueness.",
+      "limits": "The full horizon is allowed. The uniqueness statement compares positive solutions of the fixed SDE.",
+      "related": [
+        "dfm.finance.cir-compensated-joint-branch",
+        "dfm.finance.cir-continuous-path-law"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-stationary-frozen-branch",
+      "title": "Unique frozen diffusion on the stationary CIR market branch",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirPointwiseStationary_frozenBranch",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRFrozenBranches",
+      "keywords": [
+        "CIR",
+        "stationary reference",
+        "calibration",
+        "pointwise correlation",
+        "signed marks"
+      ],
+      "hypotheses": "Positive horizon, shape ν above one, positive rate and volatility of volatility, b above one and positive variance below the stationary cap. Order s ≥ 4, pointwise time continuity of correlation, strict uniform bound below one in absolute value and bounded price derivatives through order s+3.",
+      "conclusion": "One correlation is fixed across all market perturbations. The path law used for signed product prices and their adjoints carries an SDE realization with correlated Brownian motions and the calibrated forward marginals. IsCIRFrozenLaw.unique identifies the law of every positive weak solution with those prescribed coefficients and initial joint distribution.",
+      "proof": "Transfer the physical first moment to the path occupation. Extend only the variance coefficients off the positive domain and reconstruct the correlated noise on the path law. Restore the original integrands, rotate the correlated pair, realize two solutions over common inputs and use triangular pathwise uniqueness.",
+      "limits": "The duration and market radius may depend on the order. The variance cap remains unchanged. The uniqueness statement compares positive solutions of the fixed SDE.",
+      "related": [
+        "dfm.finance.cir-stationary-joint-branch",
+        "dfm.finance.cir-continuous-path-law"
+      ]
     }
   ],
   "open_questions": [

@@ -8606,6 +8606,40 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryInitialPriceUniform
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Unique frozen diffusion on the compensated CIR market branch
+
+`dfm.finance.cir-compensated-frozen-branch` · Level B · Certified
+
+**Hypotheses.** Positive horizon, shape ν above one, positive rate and volatility of volatility, b above one, positive variance below the order-independent minimum of the local cap and the correlation cap, finite jet index n ≥ 2.
+
+**Conclusion.** One correlation is fixed across all market perturbations. The path law used for signed product prices and their adjoints carries an SDE realization with correlated Brownian motions and the calibrated forward marginals. IsCIRFrozenLaw.unique identifies the law of every positive weak solution with those prescribed coefficients and initial joint distribution.
+
+**Formal proof.** Transfer the physical first moment to the path occupation. Extend only the variance coefficients off the positive domain and reconstruct the correlated noise on the path law. Restore the original integrands, rotate the correlated pair, realize two solutions over common inputs and use triangular pathwise uniqueness.
+
+**Scope.** The full horizon is allowed. The uniqueness statement compares positive solutions of the fixed SDE.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_frozenBranch`
+after `import DufetelleMath.MathematicalFinance.CIRFrozenBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFrozenBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Unique frozen diffusion on the stationary CIR market branch
+
+`dfm.finance.cir-stationary-frozen-branch` · Level B · Certified
+
+**Hypotheses.** Positive horizon, shape ν above one, positive rate and volatility of volatility, b above one and positive variance below the stationary cap. Order s ≥ 4, pointwise time continuity of correlation, strict uniform bound below one in absolute value and bounded price derivatives through order s+3.
+
+**Conclusion.** One correlation is fixed across all market perturbations. The path law used for signed product prices and their adjoints carries an SDE realization with correlated Brownian motions and the calibrated forward marginals. IsCIRFrozenLaw.unique identifies the law of every positive weak solution with those prescribed coefficients and initial joint distribution.
+
+**Formal proof.** Transfer the physical first moment to the path occupation. Extend only the variance coefficients off the positive domain and reconstruct the correlated noise on the path law. Restore the original integrands, rotate the correlated pair, realize two solutions over common inputs and use triangular pathwise uniqueness.
+
+**Scope.** The duration and market radius may depend on the order. The variance cap remains unchanged. The uniqueness statement compares positive solutions of the fixed SDE.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_frozenBranch`
+after `import DufetelleMath.MathematicalFinance.CIRFrozenBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFrozenBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Unique positive evolution for all finite CIR marking schedules
 
 `dfm.finance.cir-band-evolution` · Level B · Certified
