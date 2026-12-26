@@ -840,6 +840,23 @@ after `import LSV.Calibration.V5.WeakSolution`. [Lean source](../LSV/Calibration
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Common lower-tail estimate in the dynamic criterion
+
+`dfm.calibration.cir-dynamic-boundary` · Level B · Certified
+
+**Hypotheses.** Quadratic construction with time exponent m at least the CIR index.
+
+**Conclusion.** The squared boundary weight has weighted integral bounded by a common constant times r to the power min(1/2,ν/2).
+
+**Formal proof.** Use the Laplace transform of the actual factor and compare ordinary and size-biased conditional masses to a larger lower tail.
+
+**Scope.** The constant depends on the CIR parameters, horizon and time power.
+
+Lean declaration `LSV.Calibration.CIR.Quadratic.Construction.boundary_budget`
+after `import LSV.Calibration.CIR.DynamicBoundary`. [Lean source](../LSV/Calibration/CIR/DynamicBoundary.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Compensated endpoint cost on a price strip
 
 `dfm.calibration.cir-vertical-loss` · Level B · Certified
@@ -1381,6 +1398,23 @@ after `import LSV.Calibration.V5.LocalExistence`. [Lean source](../LSV/Calibrati
 
 Lean declaration `LSV.Calibration.CIR.Sequence.price_shift_small`
 after `import LSV.Calibration.CIR.StripTranslation`. [Lean source](../LSV/Calibration/CIR/StripTranslation.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### Localized density estimate (10.11)
+
+`dfm.calibration.cir-dynamic-density` · Level B · Certified
+
+**Hypotheses.** Quadratic construction with positive CIR index. The pointwise statement allows any nonnegative inverse exponent.
+
+**Conclusion.** The localized increment of L_r f_B(log B_r) satisfies (10.11) and vanishes outside the inverse-moment level set.
+
+**Formal proof.** A smooth dyadic partition has common derivative bounds. Compare adjacent logarithms with the weighted mass difference, then use vertical compensation.
+
+**Scope.** The actual inverse moment budget uses (M). The localized flux and source require separate estimates.
+
+Lean declaration `LSV.Calibration.CIR.Quadratic.Construction.estimate_eleven`
+after `import LSV.Calibration.CIR.DynamicDensity`. [Lean source](../LSV/Calibration/CIR/DynamicDensity.lean)
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 

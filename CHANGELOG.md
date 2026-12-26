@@ -67,6 +67,8 @@
   law and absorb the signed log(M/L) term uniformly by integration by parts.
   Construct smooth compensated cutoffs, derive (10.3) and (10.4) on the
   physical sections, telescope the singular term and prove (10.10).
+  Bound the ordinary and biased boundary masses, construct the dyadic
+  log partition and localize the density increments as in (10.11).
   Derive the two-index summation and absorption in §10.4 from the
   localized estimates and transfer identity, including the dispersion variant.
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale

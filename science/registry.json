@@ -2572,6 +2572,56 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-dynamic-boundary",
+      "title": "Common lower-tail estimate in the dynamic criterion",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Quadratic.Construction.boundary_budget",
+      "import_module": "LSV.Calibration.CIR.DynamicBoundary",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "weighted moments",
+        "small ball",
+        "conditional law"
+      ],
+      "status": "certified",
+      "hypotheses": "Quadratic construction with time exponent m at least the CIR index.",
+      "conclusion": "The squared boundary weight has weighted integral bounded by a common constant times r to the power min(1/2,ν/2).",
+      "proof": "Use the Laplace transform of the actual factor and compare ordinary and size-biased conditional masses to a larger lower tail.",
+      "limits": "The constant depends on the CIR parameters, horizon and time power.",
+      "related": [
+        "dfm.calibration.cir-factor-transition",
+        "dfm.calibration.cir-dynamic-compensation"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-dynamic-density",
+      "title": "Localized density estimate (10.11)",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Quadratic.Construction.estimate_eleven",
+      "import_module": "LSV.Calibration.CIR.DynamicDensity",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "dyadic scales",
+        "conditional mass",
+        "calibration"
+      ],
+      "status": "certified",
+      "hypotheses": "Quadratic construction with positive CIR index. The pointwise statement allows any nonnegative inverse exponent.",
+      "conclusion": "The localized increment of L_r f_B(log B_r) satisfies (10.11) and vanishes outside the inverse-moment level set.",
+      "proof": "A smooth dyadic partition has common derivative bounds. Compare adjacent logarithms with the weighted mass difference, then use vertical compensation.",
+      "limits": "The actual inverse moment budget uses (M). The localized flux and source require separate estimates.",
+      "related": [
+        "dfm.calibration.cir-dynamic-telescope",
+        "dfm.calibration.cir-dynamic-boundary"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",
