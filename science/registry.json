@@ -13192,6 +13192,56 @@
         "dfm.finance.cir-stationary-pricing-branch",
         "dfm.finance.cir-continuous-path-law"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-compensated-expected-branch",
+      "title": "Signed path prices on the compensated CIR market branch",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirCompensatedGaussian_expectedBranch",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRExpectedBranches",
+      "keywords": [
+        "CIR",
+        "Gaussian compensation",
+        "path expectations",
+        "adjoint derivative",
+        "signed marks"
+      ],
+      "hypotheses": "Positive horizon, shape ν above one, positive rate and volatility of volatility, b above one, positive variance below the compensated cap, finite jet index n ≥ 2.",
+      "conclusion": "One law per market prices every ordered finite product of signed Borel observations essentially bounded on the light pivot. The path expectation is real analytic on the open ball. Its derivative is the marked adjoint. For a common directional disc of radius r and price bound P at the given market and grid, the remainder on the closed half-ball is at most 2P times the squared market norm divided by r squared.",
+      "proof": "Represent signed histories by pivot densities, use kernel composition and identify the physical terminal functional. Choose a continuous realization for each market independently of the observations. Local equality transfers the adjoint, then Cauchy estimates give the remainder.",
+      "limits": "The full horizon is allowed. The radius in the remainder estimate may depend on the observations and the market. Boundary nonattainment and uniqueness in law are separate.",
+      "related": [
+        "dfm.finance.cir-compensated-path-branch",
+        "dfm.finance.cir-continuous-path-law"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-stationary-expected-branch",
+      "title": "Signed path prices on the stationary CIR market branch",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirPointwiseStationary_expectedBranch",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRExpectedBranches",
+      "keywords": [
+        "CIR",
+        "stationary reference",
+        "path expectations",
+        "pointwise correlation",
+        "signed marks"
+      ],
+      "hypotheses": "Positive horizon, shape ν above one, positive rate and volatility of volatility, b above one and positive variance below the stationary cap. Order s ≥ 4, pointwise time continuity of correlation, strict uniform bound below one in absolute value and bounded price derivatives through order s+3.",
+      "conclusion": "One law per market prices every ordered finite product of signed Borel observations essentially bounded on the light pivot. The path expectation is real analytic on the open ball. Its derivative is the marked adjoint. For a common directional disc of radius r and price bound P at the given market and grid, the remainder on the closed half-ball is at most 2P times the squared market norm divided by r squared.",
+      "proof": "Represent signed histories by pivot densities, use kernel composition and identify the physical terminal functional. Choose a continuous realization for each market independently of the observations. Local equality transfers the adjoint, then Cauchy estimates give the remainder.",
+      "limits": "The duration and market radius may depend on the order. The variance cap remains unchanged. Boundary nonattainment and uniqueness in law are separate.",
+      "related": [
+        "dfm.finance.cir-stationary-path-branch",
+        "dfm.finance.cir-continuous-path-law"
+      ]
     }
   ],
   "open_questions": [

@@ -33,6 +33,11 @@ import Foundations.MeasureTheory.IntegralFeedback
 import Foundations.MeasureTheory.FourthSimpleEstimate
 import Foundations.MeasureTheory.FourthEventEstimate
 import Foundations.MeasureTheory.ContinuousPathLift
+import Foundations.MeasureTheory.SignedKernelTest
+import Foundations.MeasureTheory.TransitionExpectation
+import Foundations.MeasureTheory.SignedHistory
+import Foundations.MeasureTheory.SignedPropagation
+import Foundations.MeasureTheory.SignedExpectation
 import Foundations.MeasureTheory.ProductL2TensorAdjoint
 import Foundations.MeasureTheory.ProductL2FactorPairingBilinear
 import Foundations.MeasureTheory.FactorPairingProfileIncrement

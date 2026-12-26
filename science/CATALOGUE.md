@@ -7807,6 +7807,40 @@ after `import DufetelleMath.MathematicalFinance.CIRLightFluxDecomposition`. [Lea
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Signed path prices on the compensated CIR market branch
+
+`dfm.finance.cir-compensated-expected-branch` · Level B · Certified
+
+**Hypotheses.** Positive horizon, shape ν above one, positive rate and volatility of volatility, b above one, positive variance below the compensated cap, finite jet index n ≥ 2.
+
+**Conclusion.** One law per market prices every ordered finite product of signed Borel observations essentially bounded on the light pivot. The path expectation is real analytic on the open ball. Its derivative is the marked adjoint. For a common directional disc of radius r and price bound P at the given market and grid, the remainder on the closed half-ball is at most 2P times the squared market norm divided by r squared.
+
+**Formal proof.** Represent signed histories by pivot densities, use kernel composition and identify the physical terminal functional. Choose a continuous realization for each market independently of the observations. Local equality transfers the adjoint, then Cauchy estimates give the remainder.
+
+**Scope.** The full horizon is allowed. The radius in the remainder estimate may depend on the observations and the market. Boundary nonattainment and uniqueness in law are separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_expectedBranch`
+after `import DufetelleMath.MathematicalFinance.CIRExpectedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRExpectedBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Signed path prices on the stationary CIR market branch
+
+`dfm.finance.cir-stationary-expected-branch` · Level B · Certified
+
+**Hypotheses.** Positive horizon, shape ν above one, positive rate and volatility of volatility, b above one and positive variance below the stationary cap. Order s ≥ 4, pointwise time continuity of correlation, strict uniform bound below one in absolute value and bounded price derivatives through order s+3.
+
+**Conclusion.** One law per market prices every ordered finite product of signed Borel observations essentially bounded on the light pivot. The path expectation is real analytic on the open ball. Its derivative is the marked adjoint. For a common directional disc of radius r and price bound P at the given market and grid, the remainder on the closed half-ball is at most 2P times the squared market norm divided by r squared.
+
+**Formal proof.** Represent signed histories by pivot densities, use kernel composition and identify the physical terminal functional. Choose a continuous realization for each market independently of the observations. Local equality transfers the adjoint, then Cauchy estimates give the remainder.
+
+**Scope.** The duration and market radius may depend on the order. The variance cap remains unchanged. Boundary nonattainment and uniqueness in law are separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_expectedBranch`
+after `import DufetelleMath.MathematicalFinance.CIRExpectedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRExpectedBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Smooth interior approximation in the CIR factor energy
 
 `dfm.finance.cir-factor-cutoff-energy` · Level B · Certified
