@@ -2057,6 +2057,53 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-lemma-four",
+      "title": "Absorption of the dyadic flux pairing at fixed rank",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Flux.lemma_four",
+      "import_module": "LSV.Calibration.CIR.FluxEstimate",
+      "keywords": [
+        "CIR",
+        "flux approximation",
+        "entropy",
+        "spatial regularity"
+      ],
+      "status": "certified",
+      "hypotheses": "Plain entropy, polynomial barrier and dyadic flux approximation (6.3) with p > 2 and s > 1/2 + 1/p.",
+      "conclusion": "Each positive tolerance gives a single integrable remainder controlling the price pairing at almost every date for every rank and dual parameter.",
+      "proof": "Use a compensated rational cutoff, interpolate two reciprocal bounds, integrate the approximating flux by parts and sum scales before passing to the exact logarithmic mean.",
+      "limits": "This estimate assumes the dyadic flux bounds.",
+      "related": [
+        "dfm.calibration.cir-strong-flux"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-strong-flux",
+      "title": "Strong calibration under the dyadic flux criterion",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.strong_flux",
+      "import_module": "LSV.Calibration.CIR.StrongFlux",
+      "keywords": [
+        "CIR",
+        "price flux",
+        "strong solution",
+        "calibration"
+      ],
+      "status": "certified",
+      "hypotheses": "Lipschitz correlation, integrable initial asset and nonnegative integrable initial factor, with the canonical price flux satisfying (6.3) for an integer power at least two.",
+      "conclusion": "A selected calibrated law satisfies (1.4) and admits fixed-law comparison and strong realization in every admissible convention.",
+      "proof": "Absorb the signed term with Lemma 4, obtain the full uniform unweighted bound (6.7), then use strong compactness, section energies and comparison.",
+      "limits": "The conversion from spatial Hölder control to (6.3) is a distinct step.",
+      "related": [
+        "dfm.calibration.cir-lemma-four",
+        "dfm.calibration.cir-comparison"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

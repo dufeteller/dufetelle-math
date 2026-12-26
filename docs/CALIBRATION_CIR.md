@@ -124,6 +124,13 @@ open LSV.Calibration.CIR
 #check Fisher.lemma_three
 #check Fisher.stationary
 #check strong_regular
+#check Stage.massR_cost
+#check Stage.truncation_estimates
+#check Stage.motion_cost
+#check Flux.lemma_four
+#check Flux.Criterion
+#check flux_uniform
+#check strong_flux
 ~~~
 
 ## Le bord du demi-axe
@@ -169,16 +176,16 @@ $$
 ## Potentiels de la section 4.1
 
 [weighted_potential](../LSV/Calibration/CIR/WeightedGrowth.lean) donne, à partir de la seule hypothèse de moment du théorème 1 et du support du facteur, les exposants $\alpha,j$ et un potentiel intégrable. Pour $U=2+(1+y)^b-y^{1-\alpha}$, les [dérivées](../LSV/Calibration/CIR/Weighted.lean) et [l’estimation (4.2)](../LSV/Calibration/CIR/Lyapunov.lean) sont vérifiées pour tout $y>0$
-$
+$$
   L_Y U \le C-c(y^{-\alpha}+y^b),\qquad c>0.
-$
+$$
 Le coefficient du terme singulier est $-\sigma^2(1-\alpha)(\nu-\alpha)/2$. Le choix $\alpha<\min(\nu,1)$ le rend strictement négatif. Le contrôle par $1+y^b$ vaut aussi au bord.
 
 [plain_potential](../LSV/Calibration/CIR/Plain.lean) construit le potentiel de (4.3) pour toute loi initiale dont le facteur non négatif est intégrable. On choisit des [seuils séparés](../LSV/Calibration/CIR/Scales.lean) $R_{n+1}>2R_n$ et on intègre une [transition lisse](../LSV/Calibration/CIR/Ramp.lean) de zéro à un sur chaque intervalle $[R_n,2R_n]$. La [série](../LSV/Calibration/CIR/Series.lean) est localement finie. Le [coût initial](../LSV/Calibration/CIR/TailCost.lean) satisfait $\mu_0 U\le 2+\mathbb E Y_0$. Le potentiel est lisse et surlinéaire. Les [bornes de croissance](../LSV/Calibration/CIR/PlainGrowth.lean) et la séparation des intervalles donnent
-$
+$$
  1\le U'(y)\le 2+\frac{\log(1+y)}{\log 2},\qquad
  \sup_{y\ge0}|yU''(y)|<\infty,\qquad \sup_{y\ge0} L_Y U(y)<\infty .
-$
+$$
 Ce choix dépend de la loi initiale et convient simultanément pour tout triplet de paramètres CIR strictement positifs.
 
 ## Normalisation et problème dual
@@ -186,9 +193,9 @@ Ce choix dépend de la loi initiale et convient simultanément pour tout triplet
 La notation Lean $\tau$ correspond à $\lambda(t)$ et $F$ à $\zeta\cdot\phi-U$. Le [choix des exposants](../LSV/Calibration/CIR/Potential.lean) construit $\alpha$ et $j$ à partir de $b>1+1/\min(\nu,1)$, avec la stricte sous-linéarité requise en (5.2). Pour le poids $w_*=y/(1+y)$, on prend $U=2+(1+y)^b-y^{1-\alpha}$. Pour le poids unité, la normalisation accepte toute fonction continue sur le demi-axe fermé satisfaisant $U\ge1+y$.
 
 [Slice.root](../LSV/Calibration/CIR/Partition.lean) donne l’unique solution admissible de (4.4)
-$
+$$
  \int_0^\infty w(y)y^{\nu-1}\exp\left(\frac{F(y)-\Psi}{\tau w(y)}\right)\,dy=1.
-$
+$$
 Sous le poids $w_*$, [Threshold](../LSV/Calibration/CIR/Threshold.lean) minore l’intégrande au seuil $F(0)$ par $B/y$ sur $(0,1]$ avec $B>0$. Fatou puis la stricte décroissance imposent $\Psi>F(0)$. Le [facteur $L$](../LSV/Calibration/CIR/Gibbs.lean) rend la densité $u$ de masse un et satisfait $L=E_u w$. [Slice.optimality](../LSV/Calibration/CIR/Optimality.lean) prouve l’identité d’écart et le cas d’égalité pour toute concurrente non négative de masse un à gain net intégrable.
 
 [Stage](../LSV/Calibration/CIR/Stage.lean) instancie ce résultat pour toute famille finie de tests lisses ambiants. La [domination locale](../LSV/Calibration/CIR/Variation.lean) fournit la [continuité](../LSV/Calibration/CIR/ContinuousPartition.lean) de $\Psi$, de $L$ et des moyennes à croissance au plus linéaire. Les [plans d’appui](../LSV/Calibration/CIR/Tangent.lean) intégrés donnent la monotonie des [moments](../LSV/Calibration/CIR/Moments.lean). Le résultat [Stage.maximum](../LSV/Calibration/CIR/Projection.lean) identifie l’unique maximiseur par $d=p\phi+\varepsilon\zeta$ et minore la perte duale par $\varepsilon\|\zeta-\zeta_*\|_2^2/2$. [Stage.moving_optimizer](../LSV/Calibration/CIR/Moving.lean) démontre sa continuité pour une température positive, un vecteur de moments continu et une réalisation continue de la loi de prix.
@@ -196,10 +203,10 @@ Sous le poids $w_*$, [Threshold](../LSV/Calibration/CIR/Threshold.lean) minore l
 ## Dérivées de la normalisation
 
 [Stage.regularity](../LSV/Calibration/CIR/Curvature.lean) vérifie la continuité conjointe de l’entropie et des deux dérivées spatiales pour $\tau>0$. Le long d’une courbe de température dérivable, [la dérivée temporelle](../LSV/Calibration/CIR/Thermal.lean) à paramètre dual fixé est $-\tau' E_u[w\log(v/L)]$. Pour une direction duale $e$ et $D=e\cdot\phi$, la [première variation](../LSV/Calibration/CIR/Lines.lean) et la [hessienne](../LSV/Calibration/CIR/Hessian.lean) donnent
-$
+$$
  \partial_e\Psi=E_uD,\qquad
  \partial_e^2\Psi=E_u\!\left[\frac{(D-E_uD)^2}{\tau w}\right].
-$
+$$
 Les [deux plans d’appui](../LSV/Calibration/CIR/Differential.lean) encadrent le taux d’accroissement et convergent vers la même valeur. Pour dériver une seconde fois, on utilise la [domination locale](../LSV/Calibration/CIR/Suppression.lean) de la densité non normalisée divisée par $(\tau w)^n$ pour tout entier $n$. Elle découle de la marge disponible entre $\Psi$ et un seuil admissible inférieur. Cette domination justifie la [dérivation des intégrales](../LSV/Calibration/CIR/Differentiation.lean) puis la [dérivation de la normalisation](../LSV/Calibration/CIR/NormalizedDerivative.lean).
 
 ## Évolution des moments et énergie
@@ -207,23 +214,23 @@ Les [deux plans d’appui](../LSV/Calibration/CIR/Differential.lean) encadrent l
 Le [marché](../LSV/Calibration/CIR/Model.lean) vérifie (H) et admet une corrélation borélienne uniformément séparée de $\pm1$. Les coefficients restreints à $y>0$ permettent de réutiliser la construction du prix de référence de la V5. La loi initiale reste portée par le demi-plan fermé.
 
 [Stage.generator_eq](../LSV/Calibration/CIR/Action.lean) identifie le champ de moments à l’intégrale du générateur
-$
+$$
  \frac{ay}{2M}(\partial_{xx}-\partial_x)+L_Y+\rho\sigma y\sqrt{a/M}\,\partial_{xy}.
-$
+$$
 La [moyenne pondérée par $y$](../LSV/Calibration/CIR/SizeBias.lean) vaut $\widehat E f=E_u(yf)/M$. La partie prix est donc bornée par $a$ fois la norme du test dérivé. Le terme mixte se contrôle grâce à
-$
+$$
  \sqrt{aM}\,|\widehat E f| \le a\|f\|_\infty+\|yf\|_\infty .
-$
+$$
 Le support compact des tests et de leurs dérivées donne ainsi une [borne globale du générateur](../LSV/Calibration/CIR/Uniform.lean) indépendante de la température et du vecteur dual. Elle dépend du test.
 
 [finite_rank_global](../LSV/Calibration/CIR/Global.lean) résout directement l’équation intégrale des moments corrigés sur $[0,T]$. Le même couplage scalaire convient pour toutes les familles finies de tests, y compris les tests qui traversent le bord. La température est $t^m$ avec $m$ entier strictement positif. Les puissances $m\ge2$ utilisées dans le texte sont donc admises.
 
 [Stage.optimized_energy](../LSV/Calibration/CIR/Energy.lean) établit (4.5). Dans le code, `potential` est la demi-espérance conditionnelle de $U$ et `cost` son espérance totale après multiplication par deux. Avec $\tau\le S$, la constante dans la minoration ne dépend que de $S$ et $\nu$
-$
+$$
  H_n=\tau E+\int pU+\tfrac{\varepsilon}{2}|\zeta|^2
  \ge \tfrac12\int pU + \tfrac{\varepsilon}{2}|\zeta|^2
      -S\int_0^\infty y^{\nu-1}e^{-y/(2S)}\,dy .
-$
+$$
 La [borne d’entrée](../LSV/Calibration/CIR/Entry.lean) donne $\limsup_{t\downarrow0}H_n(t)\le\mu_0 U$ dès que $\mu_0 U$ est finie. Le [contrôle local](../LSV/Calibration/CIR/Trial.lean) choisit un intervalle strictement positif à droite du facteur initial, même lorsque celui-ci vaut zéro. Une moitié de la pénalisation absorbe la variation des moments.
 
 ## Bilan d’énergie à rang fini
@@ -241,20 +248,20 @@ Le même théorème fournit l’identité intégrée entre les deux extrémités
 ## Flux de prix et centrages
 
 Pour la même densité de prix $q$ à tous les exposants, [Score](../LSV/Calibration/CIR/Score.lean) construit $J=a_x+a+aS$, avec $S=q_x/q$, et vérifie $(aq)_x=qJ-aq$ au sens faible. Les estimations dyadiques de la V5 donnent (3.5) pour tout réel $p\ge1$
-$
+$$
  \int_0^T t^p Q_t\bigl(|S|^p+|J|^p\bigr)\,dt<\infty .
-$
+$$
 
 Avec $w=y/(1+y)$, [Center.identities](../LSV/Calibration/CIR/Center.lean) donne les trois identités de (5.1) pour tout $H$ centré sous la probabilité de densité $yu/M$ et satisfaisant les conditions d’intégrabilité indiquées. Pour $d_w=E_u(wH)/L$, [PriceSquare](../LSV/Calibration/CIR/PriceSquare.lean) identifie le carré supplémentaire $Z_w=(L/M)d_w^2$ dans l’expression obtenue après intégration par parties. Le prix contribue alors pour $-a(X_w+Z_w)/2+Jd_w/2$. [Recenter](../LSV/Calibration/CIR/Recenter.lean) identifie $H$ à la dérivée logarithmique de $yu/M$ sur les fibres reconstruites. [ActualCenter](../LSV/Calibration/CIR/ActualCenter.lean) vérifie $\partial_x\ell=H-d_w$ et $X_w=4\int w|\partial_x h|^2\,dy$. La [dérivée d’une moyenne sous la loi de densité $yu/M$](../LSV/Calibration/CIR/BiasedProbe.lean) donne un [courant de classe $C^1$ à support compact](../LSV/Calibration/CIR/PriceProbe.lean). [Score.weighted_price](../LSV/Calibration/CIR/PriceParts.lean) justifie ainsi l’intégration par parties pour la contribution en prix de (4.6).
 
 [Score.weighted_source](../LSV/Calibration/CIR/WeightedSource.lean) vérifie (5.2) pour toutes les reconstructions de rang fini, avec un ensemble de dates exceptionnelles commun. Pour $1<j<b\alpha/(1+\alpha)$ et $k=j/(j-1)$, la [perspective de Hölder](../LSV/Calibration/CIR/Perspective.lean) appliquée à $u$ et $yu$ avec densité de référence $wu$ donne
-$
+$$
  (M/L)^j\le (2^b\cdot 2)^{j/b}(1+E_u R)^{j(1+1/\alpha)/b}.
-$
+$$
 Dans le code, `Slice.total` désigne $1+E_u R$. La [continuité des moments](../LSV/Calibration/CIR/Powers.lean) et le [support compact des tests](../LSV/Calibration/CIR/RadialCost.lean) assurent son intégrabilité à chaque température positive. L’exposant strictement inférieur à un permet [d’absorber](../LSV/Calibration/CIR/Absorption.lean) le quotient avec tout $\varepsilon>0$
-$
+$$
  t^2 Q_t(J^2 M/L) \le \varepsilon Q_t(E_u R)+C_\varepsilon+Q_t(|tJ|^{2k}).
-$
+$$
 Les deux derniers termes sont intégrables en temps, indépendamment du rang et du vecteur dual.
 
 ## Contribution en prix sans poids
@@ -294,10 +301,10 @@ $$
 ## Borne uniforme pondérée (5.3)
 
 [weighted_uniform](../LSV/Calibration/CIR/WeightedUniform.lean) part de $Y_0\ge 0$ et $E[Y_0^b]<\infty$ avec $b>1+1/\min(\nu,1)$. Le théorème choisit un seul couplage des prix, un exposant $\alpha$ et une constante $K$. Pour chaque famille finie de tests et chaque pénalisation $\varepsilon>0$, il fournit une solution de l’équation des moments sur $[0,T]$. Elle vérifie, pour tout $0<t\le T$,
-$
+$$
  Q_t(E_u U)+\varepsilon|\zeta(t)|^2+
  \int_0^T Q_s[1+E_u R+s^2(X_w+Z_w+I_w)]\,ds \le K.
-$
+$$
 Le premier bloc est `Scheme.stock` et l’intégrande en temps est `Scheme.weightedDrain`. L’unité supplémentaire vient de `Slice.total`. La régularité spatiale de $\rho$ n’intervient pas.
 
 1. La [borne sur $yu$](../LSV/Calibration/CIR/DensityHeight.lean), la [majoration des logarithmes](../LSV/Calibration/CIR/EntropyBound.lean) et [Young](../LSV/Calibration/CIR/EntropyAbsorption.lean) contrôlent la dérivée de la température. Dans le cas sans poids, [Stage.fractional_moment](../LSV/Calibration/CIR/SmallMoment.lean) donne $(\nu-\alpha)E_u[y^{-\alpha}]\le\sqrt{(1+M)I}$ pour $0<\alpha<\min(\nu,1/2)$.
@@ -307,17 +314,17 @@ Le premier bloc est `Scheme.stock` et l’intégrande en temps est `Scheme.weigh
 ## Borne sans poids sous (T)
 
 L’hypothèse spatiale sur la corrélation intervient dans [Market.Spatial](../LSV/Calibration/CIR/Correlation.lean). La fonction $r=\rho\sqrt a$ est lipschitzienne en prix. Le [flux corrélé](../LSV/Calibration/CIR/MixedPrice.lean) vérifie $(qr)_x=q(r_x+rS)$ au sens faible, où $S=q_x/q$. Une [intégration par parties](../LSV/Calibration/CIR/MixedIntegration.lean) donne
-$
+$$
  \sigma\nu Q_t[rM^{-1/2}\partial_x\log M]
  = 2\sigma\nu Q_t[(r_x+rS)M^{-1/2}].
-$
+$$
 La borne $1/M\le I/\nu^2$ absorbe ce dernier terme. Le terme signé du prix admet [deux représentations](../LSV/Calibration/CIR/PriceReaction.lean), $-Q_t[J\partial_x\log M]/2$ et, sous (T), $Q_t[B\log M]$. Pour chaque entier $m\ge 2$, [Stage.signed_budget](../LSV/Calibration/CIR/SignedBudget.lean) prouve (6.2) avec des constantes indépendantes de $B$.
 
 [Stage.temporal_budget](../LSV/Calibration/CIR/TimeAbsorption.lean) utilise ensuite (6.1). Les deux [scores quadratiques](../LSV/Calibration/CIR/ScoreSquare.lean) sont intégrables en temps après multiplication par $t^m$. Le théorème [plain_uniform](../LSV/Calibration/CIR/PlainUniform.lean) établit (6.7) pour tout facteur initial non négatif intégrable et sous (T). Il fixe le couplage et le potentiel superlinéaire avant $m$, puis la constante avant le rang et la pénalisation. Pour chaque famille de tests, la solution vérifie
-$
+$$
  Q_t(E_u U)+\varepsilon|\zeta(t)|^2+
  \int_0^T s^m Q_s[I+X]\,ds \le K_m,\qquad 0<t\le T.
-$
+$$
 
 ## Convergence étroite à toutes les dates (§7.1)
 
@@ -327,25 +334,25 @@ Pour chaque famille dénombrable de tests, [Sequence.weighted_exists et Sequence
 - Les [accroissements des moments corrigés](../LSV/Calibration/CIR/Increments.lean) sont bornés par une constante propre au test multipliée par la durée. L’écart au vrai moment est au plus $\sqrt{\varepsilon_n K}$.
 - La [tension sur le demi-plan fermé](../LSV/Calibration/CIR/Tightness.lean) et le cœur de tests de la V5 donnent [Sequence.narrow_limit](../LSV/Calibration/CIR/Extraction.lean). Une même sous-suite converge à toute date vers une courbe étroitement continue $\mu_t$ avec la loi initiale et les premières marginales $Q_t$.
 - [Sequence.strip_budget](../LSV/Calibration/CIR/StripBound.lean) borne l’intégrale sur $[\tau,T]$ du moment d’ordre $-\alpha$ et des deux énergies $X_w+I_w$. Dans le régime sans poids, $w=1$ et $0<\alpha<\min(\nu,1/2)$. [Sequence.lowMass_strip](../LSV/Calibration/CIR/LowMass.lean) en déduit
-$
+$$
  \int_\tau^T Q_t\left[\int_0^r u_n(t,x,y)\,dy\right]dt\le C_\tau r^\alpha.
-$
+$$
 Cette dernière estimation est intégrée en temps. Elle ne donne pas une borne conditionnelle uniforme en $(t,x)$ pour le théorème 3.
 
 ## Translations en prix des densités conditionnelles (§7.2)
 
 Si $M_x\le M_z$, avec les indices désignant ici les prix des deux sections, [Slice.recovery](../LSV/Calibration/CIR/Recovery.lean) donne
-$
+$$
  \|u_x-u_z\|_1 \le 2\int_0^r u_x(y)\,dy+
  \frac{4M_x}{r}\|h_x-h_z\|_{L^2([r,\infty))},\qquad h_x(y)=\sqrt{yu_x(y)/M_x}.
-$
+$$
 Seule la partie positive de la différence est à majorer, car les deux masses valent un. Sur $y\ge r$, elle est contrôlée par la différence des carrés. [Le passage aux racines](../LSV/Calibration/CIR/RootDistance.lean) utilise Cauchy–Schwarz.
 
 [Stage.root_translation](../LSV/Calibration/CIR/RootTranslation.lean) borne le carré de la translation de $h$ intégrée sur un intervalle de prix par $d^2/(4w(r))$ fois l’intégrale de $X_w$ sur l’intervalle agrandi. On [tronque les grandes moyennes](../LSV/Calibration/CIR/RemoveLarge.lean) au seuil $L$ et on applique la [minoration de la densité scalaire](../LSV/Calibration/CIR/RemoveDensity.lean) sur le compact. Pour $0\le d\le1$, [Sequence.strip_translation](../LSV/Calibration/CIR/StripTranslation.lean) donne ainsi une borne de la forme
-$
+$$
  \int_\tau^T \int_{-R}^R \|u_n(t,x+d,\cdot)-u_n(t,x,\cdot)\|_1\,dx\,dt
  \le C_{\tau,R}(r^\alpha+1/L)+C_{\tau,R,r} Ld.
-$
+$$
 Le choix $L=1/r$ et la continuité en $d$ à $r$ fixé donnent `Sequence.price_shift_small`, uniformément en rang.
 
 ## Convergence forte des densités conjointes (§7.2)
@@ -362,11 +369,11 @@ Le choix $L=1/r$ et la continuité en $d$ à $r$ fixé donnent `Sequence.price_s
 Le [contrôle du potentiel](../LSV/Calibration/CIR/Confinement.lean) passe à la limite par Fatou. Pour tout multiplicateur borélien $c$ à croissance au plus linéaire en $y$, la superlinéarité donne $|c|\le K_\delta+\delta |U|$ sur $y>0$. En appliquant cette borne à $|p_n-p|$, [Sequence.Limit.linear_limit](../LSV/Calibration/CIR/LinearLimit.lean) prouve $cp_n\to cp$ dans $L^1$. Cela couvre $yp_n$, la dérive du CIR et sa variance.
 
 [Physical.mean](../LSV/Calibration/CIR/Physical.lean) vaut le quotient $\int yp\,dy/\int p\,dy$ lorsqu’il est strictement positif et vaut un ailleurs. [Sequence.Limit.identify](../LSV/Calibration/CIR/MeanLimit.lean) identifie ce quotient à $\int yp\,dy/q$ presque partout. Les premiers moments convergent dans $L^1(dt\,dx)$ et les moyennes conditionnelles convergent presque partout après extraction. Le facteur constant de normalisation de la V5 s’annule dans le flux. On obtient donc
-$
+$$
  F_n \longrightarrow F=yp/M,\qquad
  p_n A_n\longrightarrow a F,\qquad
  p_n\,\rho\sigma\sqrt{A_n y}\longrightarrow \rho\sigma\sqrt{aF}\sqrt{yp}
-$
+$$
 dans $L^1$. [Sequence.Limit.generator_fluxes](../LSV/Calibration/CIR/FluxLimit.lean) utilise la convergence des produits de racines pour le dernier terme. Aucune minoration uniforme de $M_n$ n’intervient.
 
 L’[identité à rang fini](../LSV/Calibration/CIR/RankCurrent.lean) donne l’[équation sur le cœur de tests](../LSV/Calibration/CIR/CoreEquation.lean) à toute date. Les [coefficients intégrables](../LSV/Calibration/CIR/Occupation.lean) permettent ensuite de passer à la limite sur les six composantes du jet des tests. [Sequence.Limit.balance](../LSV/Calibration/CIR/Equation.lean) établit (7.2) pour tout test lisse à support compact du plan, y compris les tests qui ne s’annulent pas sur le bord.
@@ -390,10 +397,10 @@ Les deux résultats conservent la suite d’approximation et sa limite dans leur
 
 Le [théorème 1 et la partie faible du théorème 2(i)](../LSV/Calibration/CIR/WeakEnergy.lean) associent les bornes à **la même loi** que celle de la solution calibrée. Les champs sont définis sur $0<t\le T,\ y>0$. Pour $u=p/q$, leurs racines sont $h=\sqrt{yu/M}$ et $\sqrt v=\sqrt{u/y^{\nu-1}}$. Les deux intégrales contrôlées sont
 
-$
+$$
 4\int t^m q\,w\,|\partial_x h|^2\,dt\,dx\,dy,\qquad
 4\int t^m q\,w\,y^\nu|\partial_y\sqrt v|^2\,dt\,dx\,dy.
-$
+$$
 
 - **weak_existence** donne (1.3) pour $m=2$, $w=y/(1+y)$, sous les hypothèses du théorème 1.
 - **weak_time_score** donne ces bornes pour $w=1$ et tout entier $m\ge 2$ sous (T). Sur $t\ge\delta>0$, [StripEnergy](../LSV/Calibration/CIR/StripEnergy.lean) retire $t^m$ et donne (1.4).
@@ -417,9 +424,9 @@ Pour une loi de trajectoires fixée, [Unique](../LSV/Calibration/CIR/Transfer.le
 
 [**comparison**](../LSV/Calibration/CIR/Criterion.lean) donne l’unicité à loi fixée et la réalisation forte sous (8.1), pour chaque convention. Sur chaque bande $S=[\delta,T]\times[-K,K]$, **Criterion** fournit une suite de fonctions boréliennes $A_j$ à deux composantes, absolument continues en prix pour presque toute date. Avec $B_j=\partial_x A_j$, les intégrales finies requises sont
 
-$
+$$
 U_j = \int_S qM |C-A_j|^2,\qquad V_j = \int_S |B_j|^2,\qquad U_j(1+V_j)\longrightarrow0.
-$
+$$
 
 Le carré de la norme est la somme des deux carrés. La [forme en différences](../LSV/Calibration/CIR/Approximation.lean) sépare les erreurs aux extrémités de l’intégrale sur le segment des deux prix. Elle peut aussi s’appliquer directement avec des représentants définis presque partout.
 
@@ -436,18 +443,18 @@ Sur presque toute section $(t,x)$, la [densité conditionnelle](../LSV/Calibrati
 
 Sous (1.4), [Energy.profiles](../LSV/Calibration/CIR/FibreProfile.lean) construit les profils du lemme 1 avec cette densité et cette moyenne. Leur énergie est exactement l’intégrale de $4y^\nu|\partial_y\sqrt v|^2$. [Energy.loss_limit](../LSV/Calibration/CIR/VerticalLoss.lean) en déduit par convergence dominée, sur toute bande $S$,
 
-$
+$$
 \int_S qM(M^{-1/2}-b_r)^2\,dt\,dx=o(r).
-$
+$$
 
 ## Réalisation forte sous (T) ou sous (C)
 
 Le [contrôle des différences de racines](../LSV/Calibration/CIR/RootIncrement.lean) s’applique simultanément à toutes les paires de bons prix d’une même date. Par contraction de la norme dans $L^2$, [Energy.control](../LSV/Calibration/CIR/CutMotion.lean) établit la forme intégrée de (8.4),
 
-$
+$$
 |b_r(t,x)-b_r(t,z)|^2 \le |x-z|
 \int_{[x,z]}\!\!\int_0^\infty \frac{\chi_r(y)}{y}|\partial_x h(t,u,y)|^2\,dy\,du.
-$
+$$
 
 Le segment est pris sans orientation. [SlopeDecay](../LSV/Calibration/CIR/SlopeDecay.lean) montre que l’intégrale sur la bande du terme de pente, multipliée par $r$ sous (1.4) ou par $r^2$ sous (1.3), tend vers zéro. Le [produit par le préfacteur](../LSV/Calibration/CIR/CutProduct.lean) ajoute au plus un terme en $1/r$. [SmallCuts.approximation](../LSV/Calibration/CIR/CutComparison.lean) donne alors la forme en différences du critère du lemme 5.
 
@@ -485,16 +492,30 @@ Enfin, [BoundaryProfile.compensation](../LSV/Calibration/CIR/RelativeProfile.lea
 [**Fisher.lemma_three**](../LSV/Calibration/CIR/TemporalTransport.lean) donne (T) sous chacune des deux hypothèses du lemme 3. La [condition temporelle](../LSV/Calibration/CIR/WeakDates.lean) demande une borne uniforme sur la dérivée faible en temps pour presque tout prix. [CommonDates](../LSV/Calibration/CIR/CommonDates.lean) construit un représentant conjointement lipschitzien. Il coïncide avec la cible pour tout prix hors d’un seul ensemble négligeable de dates.
 
 Pour le multiplicateur $a$, la [règle du produit](../LSV/Calibration/CIR/MovingVelocity.lean) prend la forme
-$
+$$
 \partial_t(aq)*k = [q(a_t-Ja_x/2)]*k + [qJa/2]*k'.
-$
+$$
 Le passage aux [tests mobiles](../LSV/Calibration/CIR/MovingFlux.lean) utilise la [convergence forte des flux signés](../LSV/Calibration/CIR/SignedSmoothing.lean) et la [convergence aux extrémités](../LSV/Calibration/CIR/SignedEndpoint.lean), y compris pour un prix initial sans densité. Le [commutateur](../LSV/Calibration/CIR/MovingDefect.lean) fait intervenir $a(t,y)-a(t,x)$ contre la dérivée du noyau. La borne lipschitzienne spatiale suffit.
 
 [**strong_regular**](../LSV/Calibration/CIR/Corollary.lean) donne le corollaire 1 avec la disjonction exacte des deux hypothèses. Le client vérifie aussi la cible $1+\min(|x|,1)$, en partant de $(0,0)$ avec $\nu=1/2$. La dérivée temporelle est alors nulle.
 
+## Critère de flux (6.3) et lemme 4
+
+[**Flux.lemma_four**](../LSV/Calibration/CIR/FluxEstimate.lean) donne une version locale en temps. Une même fonction intégrable majore le reste pour presque toute date et pour tous les rangs, tous les tests et tous les paramètres duaux. Son intégrale sur l’horizon fournit la constante commune à tous les intervalles du lemme. Dans [Flux.Approximation](../LSV/Calibration/CIR/FluxApproximation.lean), les champs $U_n$ et $V_n$ représentent respectivement $G_{r_n}/q$ et $\partial_x G_{r_n}/q$ pour $r_n=2^{-n}$.
+
+La preuve emploie la [coupure rationnelle](../LSV/Calibration/CIR/RationalCut.lean)
+$$
+\chi_r(y)=\frac{y}{r+y}+\frac{yr}{\nu(r+y)^2}.
+$$
+Elle vérifie $0\le \chi_r\le(1+1/\nu)\min(1,y/r)$. L’[intégration par parties verticale](../LSV/Calibration/CIR/TruncatedMean.lean) avec $r/(r+y)$ donne $(L_r-1)^2\le rI/\nu^2$. Pour $F_r=\log M-\log(L_r+rM)$, [TruncatedEnergy](../LSV/Calibration/CIR/TruncatedEnergy.lean) contrôle l’erreur (6.4) et la dérivée par les deux bornes sur $M/(L_r+rM)$. La [majoration ponctuelle](../LSV/Calibration/CIR/FluxYoung.lean) combine ces bornes avec la puissance $p$ du défaut de flux. Elle remplit le rôle de (6.5).
+
+[FluxPair](../LSV/Calibration/CIR/FluxPair.lean) teste deux échelles voisines contre le même flux régularisé. Après soustraction, les [coefficients sommables](../LSV/Calibration/CIR/FluxScale.lean) sont d’ordre $(1+n)2^{-n(s-1/2-1/p)}$. La [limite des dérivées](../LSV/Calibration/CIR/TruncatedLimit.lean) identifie le télescopage à rang fixé.
+
+[**flux_uniform**](../LSV/Calibration/CIR/FluxUniform.lean) en déduit (6.7) sous (6.3). [**strong_flux**](../LSV/Calibration/CIR/StrongFlux.lean) fournit la loi calibrée, (1.4), la comparaison à loi fixée et la réalisation forte.
+
 ## Portée et vérification
 
-Les théorèmes 1 et 2(i) sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Le théorème 2(ii), les exemples du §9 et le théorème 4 restent à traiter. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Les théorèmes 1 et 2(i) sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Le passage de la régularité höldérienne à (6.3) dans le théorème 2(ii), les exemples du §9 et le théorème 4 restent à traiter. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible et la réalisation forte sous (T) depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
 

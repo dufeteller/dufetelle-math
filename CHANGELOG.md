@@ -39,6 +39,8 @@
   the weighted fourth moment of the scalar price score.
   Identify the distributional time derivative and prove Corollary 1
   for both weak derivative criteria, including time-dependent probes.
+  Prove Lemma 4 and derive (6.7), unweighted strip energy and strong
+  realization under the dyadic flux criterion (6.3).
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale
   kernel comparison, dyadic score estimates, normalized coefficients,
   penalized conditional entropy and comparison at a fixed law.

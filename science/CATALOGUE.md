@@ -636,6 +636,23 @@ after `import LSV.Calibration.V5.Existence`. [Lean source](../LSV/Calibration/V5
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Absorption of the dyadic flux pairing at fixed rank
+
+`dfm.calibration.cir-lemma-four` · Level B · Certified
+
+**Hypotheses.** Plain entropy, polynomial barrier and dyadic flux approximation (6.3) with p > 2 and s > 1/2 + 1/p.
+
+**Conclusion.** Each positive tolerance gives a single integrable remainder controlling the price pairing at almost every date for every rank and dual parameter.
+
+**Formal proof.** Use a compensated rational cutoff, interpolate two reciprocal bounds, integrate the approximating flux by parts and sum scales before passing to the exact logarithmic mean.
+
+**Scope.** This estimate assumes the dyadic flux bounds.
+
+Lean declaration `LSV.Calibration.CIR.Flux.lemma_four`
+after `import LSV.Calibration.CIR.FluxEstimate`. [Lean source](../LSV/Calibration/CIR/FluxEstimate.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Absorption of the weighted CIR price source
 
 `dfm.calibration.cir-weighted-source` · Level B · Certified
@@ -1638,6 +1655,23 @@ Lean declaration `LSV.Calibration.V5.strong_of_score`
 after `import LSV.Calibration.V5.StrongSolution`. [Lean source](../LSV/Calibration/V5/StrongSolution.lean)
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Strong calibration under the dyadic flux criterion
+
+`dfm.calibration.cir-strong-flux` · Level B · Certified
+
+**Hypotheses.** Lipschitz correlation, integrable initial asset and nonnegative integrable initial factor, with the canonical price flux satisfying (6.3) for an integer power at least two.
+
+**Conclusion.** A selected calibrated law satisfies (1.4) and admits fixed-law comparison and strong realization in every admissible convention.
+
+**Formal proof.** Absorb the signed term with Lemma 4, obtain the full uniform unweighted bound (6.7), then use strong compactness, section energies and comparison.
+
+**Scope.** The conversion from spatial Hölder control to (6.3) is a distinct step.
+
+Lean declaration `LSV.Calibration.CIR.strong_flux`
+after `import LSV.Calibration.CIR.StrongFlux`. [Lean source](../LSV/Calibration/CIR/StrongFlux.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
 
 ### Strong calibration with a smooth target and a variable correlation gap
 

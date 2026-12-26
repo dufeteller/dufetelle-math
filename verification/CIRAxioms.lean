@@ -512,3 +512,24 @@ example :
   exact ⟨φ,F,h,Q,hs,(hc .factor).2⟩
 
 end CIRClient
+
+#print axioms LSV.Calibration.CIR.Flux.lemma_four
+#print axioms LSV.Calibration.CIR.strong_flux
+
+namespace CIRClient
+
+open scoped NNReal
+example (D : Market) {K : ℝ≥0} (hr : D.Spatial K) {m : ℕ} (hm : 2 ≤ m)
+    (hg : Flux.Criterion D accessible atZero m) :
+    ∃ (φ : ℕ → smoothCompactTests) (F : Calibration.CIR.Sequence D accessible atZero φ)
+      (h : F.Limit), ∃ Q, h.WeakSolution Q ∧
+        StripEnergy D accessible F.q.q h.p .plain ∧
+        Calibration.CIR.Sequence.Limit.StronglyRealizable.{0} h Q .factor := by
+  have he : (atZero : Measure (ℝ × ℝ)) = Measure.dirac (0,0) := rfl
+  obtain ⟨φ,_,F,_,_,h,Q,hs,_,hd,hc⟩ := strong_flux.{0} D accessible hr
+    (by rw [he]; exact integrable_dirac (by simp))
+    (zero_initial weighted.U).1
+    (by rw [he]; exact integrable_dirac (by simp)) hm hg
+  exact ⟨φ,F,h,Q,hs,hd,(hc .factor).2⟩
+
+end CIRClient
