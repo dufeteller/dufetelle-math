@@ -454,3 +454,4 @@ example (D : Market) {K : ℝ≥0} (hr : D.Spatial K) {φ : ℕ → smoothCompac
 
 end CIRClient
 #print axioms LSV.Calibration.CIR.Sequence.Limit.BoundaryProfile.compensation
+#print axioms LSV.Calibration.CIR.Fisher.uniform

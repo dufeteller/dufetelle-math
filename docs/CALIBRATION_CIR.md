@@ -114,6 +114,9 @@ open LSV.Calibration.CIR
 #check Sequence.Limit.ConditionalDecay
 #check Sequence.Limit.WeakSolution.strong_weighted
 #check Sequence.Limit.BoundaryProfile.compensation
+#check Fisher.powers
+#check Fisher.Regular.budget
+#check Fisher.uniform
 ~~~
 
 ## Le bord du demi-axe
@@ -453,6 +456,16 @@ Le segment est pris sans orientation. [SlopeDecay](../LSV/Calibration/CIR/SlopeD
 - Le [poids](../LSV/Calibration/CIR/CriticalGate.lean) $\mathbf 1_{y\ge r_n}r_n/(1+y)$ est dominé par $w_*$ et tend vers zéro. [CriticalMotion](../LSV/Calibration/CIR/CriticalMotion.lean) en déduit $d_n^4 V_n\to0$, ce qui suffit aussi à l’égalité $\lambda=2/3$.
 
 Enfin, [BoundaryProfile.compensation](../LSV/Calibration/CIR/RelativeProfile.lean) déduit (C) d’un développement $|v-v_0|\le A(t,x)y^\gamma$ avec $\nu+\gamma\ge 1$ et $A$ de carré intégrable contre $q$. La [compensation exacte de la puissance](../LSV/Calibration/CIR/PowerCancellation.lean) élimine le terme de trace, même lorsque celui-ci varie d’une section à l’autre.
+
+## Estimation régularisée pour le lemme 3
+
+[**Fisher.uniform**](../LSV/Calibration/CIR/FisherUniform.lean) donne une borne indépendante du rayon spatial $\delta$ et du décalage $\epsilon>0$ du dénominateur, pour une équation régularisée satisfaisant **Controlled**. Cette étape utilise les moments de la V5 au lieu d’estimations locales sur des rectangles.
+
+- [ScoreSummability](../LSV/Calibration/CIR/ScoreSummability.lean) somme les bandes dyadiques dès que $b+1-j/2>0$. En particulier, $\int q |S|$ et $\int t^2 q |S|^4$ sont finis.
+- Pour $p$ lissé, $X=p_x$ et $V=p_t$, [FisherTime](../LSV/Calibration/CIR/FisherTime.lean) et [FisherParts](../LSV/Calibration/CIR/FisherParts.lean) intègrent la variation de $t^2 X^2/(2(p+\epsilon))$. Le terme initial est nul et le terme terminal est positif.
+- Le [noyau normalisé](../LSV/Calibration/CIR/SquaredBump.lean) est le carré d’une fonction lisse à support compact. La [majoration de sa dérivée](../LSV/Calibration/CIR/Shell.lean) donne $(x k_\delta'(x))^2 \le k_\delta(x) L_\delta(x)$ avec $\int L_\delta$ indépendant de $\delta$. Les [bornes de Cauchy](../LSV/Calibration/CIR/ShellEstimates.lean) et [FisherTotal](../LSV/Calibration/CIR/FisherTotal.lean) contrôlent les erreurs linéaires de l’équation en fonction des moments précédents.
+
+**Controlled** précise les inégalités à vérifier pour chaque coefficient. La borne régularisée seule ne donne pas (T).
 
 ## Portée et vérification
 

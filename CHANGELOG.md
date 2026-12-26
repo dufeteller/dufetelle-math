@@ -35,6 +35,8 @@
   criterion of Theorem 3(i) for compensated masses along a sequence.
   Prove the conditional criterion of Theorem 3(ii) including the critical
   exponent and the sufficient boundary profile condition.
+  Bound regularized time scores from linear commutator estimates and
+  the weighted fourth moment of the scalar price score.
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale
   kernel comparison, dyadic score estimates, normalized coefficients,
   penalized conditional entropy and comparison at a fixed law.
