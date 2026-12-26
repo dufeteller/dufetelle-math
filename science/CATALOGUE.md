@@ -5274,6 +5274,23 @@ after `import DufetelleMath.MathematicalFinance.PerturbedCIRBoundary`. [Lean sou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analytic CIR calibration and marked prices on the compensated horizon
+
+`dfm.finance.cir-compensated-calibrated-diffusions` · Level B · Certified
+
+**Hypotheses.** Positive horizon, shape ν above one, positive rate and volatility of volatility, b above one, positive variance below the order-independent minimum of the local cap and the correlation cap, finite jet index n ≥ 2.
+
+**Conclusion.** One state radius and one market radius work on every admissible initial interval. The analytic solution is locally unique in the energy fixed point formulation. The same state yields a positive weak diffusion with exact variance projection. For all finite grids the expected signed products have a continuous adjoint and a quadratic remainder on the local half-ball.
+
+**Formal proof.** Pin the analytic state to every fixed point in the uniqueness ball. Retain the identification through marked propagation, continuous realization, the physical marginal identity and the correlated SDE reconstruction. Propagate the price differential backwards and bound the remainder on uniform complex directional discs.
+
+**Scope.** The full horizon is allowed. Frozen uniqueness in law concerns positive weak solutions. The analytic price bounds are existential.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_calibratedDiffusions`
+after `import DufetelleMath.MathematicalFinance.CIRDiffusionBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRDiffusionBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic CIR mixed flux profiles and their quadratic remainder
 
 `dfm.finance.cir-mixed-relative-flux-remainder` · Level B · Certified
@@ -6784,6 +6801,23 @@ after `import DufetelleMath.MathematicalFinance.CIRFrozenRelativeGarding`. [Lean
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirLocalSpatialForm_garding_of_recalibration_profile`
 after `import DufetelleMath.MathematicalFinance.CIRFrozenCalibrationProfileGarding`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFrozenCalibrationProfileGarding.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Local analytic CIR calibration and marked prices at fixed correlation
+
+`dfm.finance.cir-stationary-calibrated-diffusions` · Level B · Certified
+
+**Hypotheses.** Positive horizon, shape ν above one, positive rate and volatility of volatility, b above one and positive variance below the stationary cap. Order s ≥ 4, pointwise time continuity of correlation, strict uniform bound below one in absolute value and bounded price derivatives through order s+3.
+
+**Conclusion.** One state radius and one market radius work on every admissible initial interval. The analytic solution is locally unique in the energy fixed point formulation. The same state yields a positive weak diffusion with exact variance projection. For all finite grids the expected signed products have a continuous adjoint and a quadratic remainder on the local half-ball.
+
+**Formal proof.** Pin the analytic state to every fixed point in the uniqueness ball. Retain the identification through marked propagation, continuous realization, the physical marginal identity and the correlated SDE reconstruction. Propagate the price differential backwards and bound the remainder on uniform complex directional discs.
+
+**Scope.** The duration and market radius may depend on the order. The variance cap remains unchanged. Frozen uniqueness in law concerns positive weak solutions. The analytic price bounds are existential.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_calibratedDiffusions`
+after `import DufetelleMath.MathematicalFinance.CIRDiffusionBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRDiffusionBranches.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
