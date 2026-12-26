@@ -533,3 +533,24 @@ example (D : Market) {K : ℝ≥0} (hr : D.Spatial K) {m : ℕ} (hm : 2 ≤ m)
   exact ⟨φ,F,h,Q,hs,hd,(hc .factor).2⟩
 
 end CIRClient
+
+#print axioms LSV.Calibration.CIR.Morrey.approximation
+#print axioms LSV.Calibration.CIR.strong_holder
+
+namespace CIRClient
+
+open scoped NNReal
+example (D : Market) {K : ℝ≥0} (hr : D.Spatial K) {s : ℝ}
+    (hs : s ∈ Set.Ioo (1/2:ℝ) 1) (ha : Morrey.SpatialHolder D.T D.a s) :
+    ∃ (φ : ℕ → smoothCompactTests) (F : Calibration.CIR.Sequence D accessible atZero φ)
+      (h : F.Limit), ∃ Q, h.WeakSolution Q ∧
+        StripEnergy D accessible F.q.q h.p .plain ∧
+        Calibration.CIR.Sequence.Limit.StronglyRealizable.{0} h Q .factor := by
+  have he : (atZero : Measure (ℝ × ℝ)) = Measure.dirac (0,0) := rfl
+  obtain ⟨_,_,_,φ,_,F,_,_,h,Q,hq,_,hd,hc⟩ := strong_holder.{0} D accessible hr
+    (by rw [he]; exact integrable_dirac (by simp))
+    (zero_initial weighted.U).1
+    (by rw [he]; exact integrable_dirac (by simp)) hs ha
+  exact ⟨φ,F,h,Q,hq,hd,(hc .factor).2⟩
+
+end CIRClient

@@ -134,6 +134,10 @@ open LSV.Calibration.CIR
 #check Morrey.local_modulus
 #check Morrey.representative
 #check Morrey.bands
+#check Morrey.pair_bounds
+#check Morrey.approximation
+#check Morrey.criterion
+#check strong_holder
 ~~~
 
 ## Le bord du demi-axe
@@ -534,11 +538,21 @@ $$
 $$
 Ici $G=(aq)_x+aq$, compris dans la convolution au sens des distributions. La [borne depuis un point](../LSV/Calibration/CIR/TaylorDirac.lean) puis le [mélange](../LSV/Calibration/CIR/TaylorMix.lean) rendent $d$ et $J$ indépendants de la bande et de la loi initiale.
 
+## Construction de (6.3) et théorème 2(ii)
+
+[**Morrey.pair_bounds**](../LSV/Calibration/CIR/RelativeBands.lean) applique la borne précédente à la différence de deux noyaux à des échelles consécutives et à la dérivée d’un noyau multipliée par son rayon. Les [deux profils](../LSV/Calibration/CIR/TestProfiles.lean) ont des constantes indépendantes du rayon. Pour $r_n=2^{-n}$, le rayon physique sur la bande $(\tau,2\tau]$ vaut $d\sqrt{\tau}\,r_n/8$.
+
+La [convexité](../LSV/Calibration/CIR/TaylorConvex.lean) intervient à chaque étape du télescopage avec le coefficient $2^{-s}$. La [convergence forte dans $L^1$](../LSV/Calibration/CIR/SignedSmoothing.lean) reste valable pour toute suite de rayons positifs de limite nulle. Elle identifie une [sous-suite convergente presque partout](../LSV/Calibration/CIR/TrueLimit.lean), ce qui permet d’appliquer Fatou au reste normalisé.
+
+[**Morrey.approximation**](../LSV/Calibration/CIR/HolderCriterion.lean) choisit $p=m$ entier, $m>2$, avec $1/2+1/m<s$. Sur chaque bande, le [coût pondéré par $t^m$](../LSV/Calibration/CIR/RelativeBlock.lean) des deux termes de (6.3) est au plus $B\tau$. On peut donc [réunir les bandes](../LSV/Calibration/CIR/RelativeMerge.lean) avec une borne indépendante de $n$. Les jonctions temporelles ne contribuent pas à la dérivée en prix.
+
+[**strong_holder**](../LSV/Calibration/CIR/StrongHolder.lean) établit le théorème 2(ii) pour une loi initiale jointe avec $\mathbb E[e^{X_0}+Y_0]<\infty$ et $Y_0\ge0$. Les hypothèses sur la corrélation sont celles de la comparaison forte. On obtient (1.4) et la réalisation forte à loi fixée dans chaque convention admissible. L’hypothèse (T) n’intervient pas.
+
 ## Portée et vérification
 
-Les théorèmes 1 et 2(i) sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Le passage de la régularité höldérienne à (6.3) dans le théorème 2(ii), les exemples du §9 et le théorème 4 restent à traiter. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les exemples du §9 et le théorème 4 restent à traiter. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
-Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible et la réalisation forte sous (T) depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
+Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible et la réalisation forte sous (T) et sous 2(ii) depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
 
 ~~~sh
 lake build LSV.Calibration.CIR

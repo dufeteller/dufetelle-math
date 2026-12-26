@@ -43,6 +43,8 @@
   realization under the dyadic flux criterion (6.3).
   Derive spatial Hölder control on price cylinders and uniform fractional
   flux estimates for zero-mean tests on every positive time band.
+  Prove Theorem 2(ii) by constructing (6.3) at dyadic spatial scales
+  for every uniformly Hölder spatial derivative of order in (1/2,1).
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale
   kernel comparison, dyadic score estimates, normalized coefficients,
   penalized conditional entropy and comparison at a fixed law.

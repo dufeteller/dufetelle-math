@@ -2149,6 +2149,55 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-holder-criterion",
+      "title": "Dyadic regularity of the price flux under Theorem 2(ii)",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Morrey.approximation",
+      "import_module": "LSV.Calibration.CIR.HolderCriterion",
+      "keywords": [
+        "spatial Hölder regularity",
+        "dyadic approximation",
+        "time weights"
+      ],
+      "status": "certified",
+      "hypotheses": "The spatial derivative of the scalar variance is uniformly s-Hölder for almost every date, 1/2 < s < 1. The integer m satisfies 2 < m and 1/2 + 1/m < s.",
+      "conclusion": "The actual price flux has an approximation satisfying (6.3) with exponent p = m and an integrable common time budget.",
+      "proof": "Test differences and scaled derivatives of a smooth compact kernel. Convexity controls the dyadic tails. Identify the limit in L1 and sum the weighted error and derivative budgets on disjoint time bands.",
+      "limits": "The construction only specifies spatial derivatives across the separate time bands. It requires no differentiability in time.",
+      "related": [
+        "dfm.calibration.cir-flux-bands",
+        "dfm.calibration.cir-lemma-four",
+        "dfm.calibration.cir-strong-holder"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-strong-holder",
+      "title": "Strong calibration for a spatially Hölder variance derivative",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.strong_holder",
+      "import_module": "LSV.Calibration.CIR.StrongHolder",
+      "keywords": [
+        "CIR boundary",
+        "LSV calibration",
+        "strong solution",
+        "Hölder coefficient"
+      ],
+      "status": "certified",
+      "hypotheses": "The CIR parameters are positive and the correlation is spatially Lipschitz and uniformly separated from ±1. The variance satisfies (H) and Theorem 2(ii). The initial law has nonnegative factor, finite first factor moment and finite exponential price moment.",
+      "conclusion": "There is a calibrated weak law with unweighted strip energy (1.4) and an adapted strong realization, with pathwise uniqueness for that law in each admissible Brownian convention.",
+      "proof": "Construct the flux approximation with an integer exponent above the regularity threshold and apply the flux criterion. This does not require the time score or a Feller condition.",
+      "limits": "Uniqueness is for a fixed calibrated law. No uniqueness of the nonlinear law is asserted.",
+      "related": [
+        "dfm.calibration.cir-holder-criterion",
+        "dfm.calibration.cir-strong-flux",
+        "dfm.calibration.cir-strong-regular"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

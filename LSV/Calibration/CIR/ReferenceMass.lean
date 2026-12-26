@@ -46,18 +46,25 @@ theorem smooth_integrable (hQ : Continuous Q) (h : Multiplier T b) (hδ : 0 < δ
   (average_integral hQ (kernel_smooth _).continuous.measurable
     (kernel_integrable hδ) h.bound.meas (h.bound.integrable measurable_id)).1
 
-theorem smooth_convergence (hQ : Continuous Q) (h : Multiplier T b) :
-    Tendsto (fun n => ∫ z, |smoothed Q b (mesh n) z - exactDensity q b z| ∂plane T)
+theorem smooth_convergence_at {ρ : ℕ → ℝ} (hρ : ∀ n, 0 < ρ n)
+    (hr : Tendsto ρ atTop (𝓝 0))
+    (hQ : Continuous Q) (h : Multiplier T b) :
+    Tendsto (fun n => ∫ z, |smoothed Q b (ρ n) z - exactDensity q b z| ∂plane T)
       atTop (𝓝 0) := by
-  refine equal_mass (fun n => smooth_integrable hQ h (mesh_pos n)) (exact_integrable q hQ h)
-    (fun n => ae_of_all _ (h.positive (mesh_pos n) Q)) (exact_positive q h) ?_ ?_
+  refine equal_mass (fun n => smooth_integrable hQ h (hρ n)) (exact_integrable q hQ h)
+    (fun n => ae_of_all _ (h.positive (hρ n) Q)) (exact_positive q h) ?_ ?_
   · intro n
     have hh := (average_integral (T := T) hQ (kernel_smooth _).continuous.measurable
-      (kernel_integrable (mesh_pos n)) h.bound.meas (h.bound.integrable measurable_id)).2
-    rw [kernel_mass (mesh_pos n),one_mul,(density_transfer q hQ b).2] at hh
+      (kernel_integrable (hρ n)) h.bound.meas (h.bound.integrable measurable_id)).2
+    rw [kernel_mass (hρ n),one_mul,(density_transfer q hQ b).2] at hh
     exact hh
   filter_upwards [dates T] with z hz
-  exact smooth_limit q h hz z.2
+  exact smooth_limit_at q hρ hr h hz z.2
+
+theorem smooth_convergence (hQ : Continuous Q) (h : Multiplier T b) :
+    Tendsto (fun n => ∫ z, |smoothed Q b (mesh n) z - exactDensity q b z| ∂plane T)
+      atTop (𝓝 0) :=
+  smooth_convergence_at q mesh_pos mesh_limit hQ h
 
 end Fisher
 

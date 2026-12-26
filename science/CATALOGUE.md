@@ -908,6 +908,23 @@ after `import LSV.Calibration.CIR.Hessian`. [Lean source](../LSV/Calibration/CIR
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Dyadic regularity of the price flux under Theorem 2(ii)
+
+`dfm.calibration.cir-holder-criterion` · Level B · Certified
+
+**Hypotheses.** The spatial derivative of the scalar variance is uniformly s-Hölder for almost every date, 1/2 < s < 1. The integer m satisfies 2 < m and 1/2 + 1/m < s.
+
+**Conclusion.** The actual price flux has an approximation satisfying (6.3) with exponent p = m and an integrable common time budget.
+
+**Formal proof.** Test differences and scaled derivatives of a smooth compact kernel. Convexity controls the dyadic tails. Identify the limit in L1 and sum the weighted error and derivative budgets on disjoint time bands.
+
+**Scope.** The construction only specifies spatial derivatives across the separate time bands. It requires no differentiability in time.
+
+Lean declaration `LSV.Calibration.CIR.Morrey.approximation`
+after `import LSV.Calibration.CIR.HolderCriterion`. [Lean source](../LSV/Calibration/CIR/HolderCriterion.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Dyadic score bounds for a Lipschitz local variance
 
 `dfm.calibration.lipschitz-score` · Level B · Certified
@@ -1653,6 +1670,23 @@ after `import LSV.Calibration.CIR.Corollary`. [Lean source](../LSV/Calibration/C
 
 Lean declaration `LSV.Calibration.CIR.strong_second`
 after `import LSV.Calibration.CIR.StrongSecond`. [Lean source](../LSV/Calibration/CIR/StrongSecond.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### Strong calibration for a spatially Hölder variance derivative
+
+`dfm.calibration.cir-strong-holder` · Level B · Certified
+
+**Hypotheses.** The CIR parameters are positive and the correlation is spatially Lipschitz and uniformly separated from ±1. The variance satisfies (H) and Theorem 2(ii). The initial law has nonnegative factor, finite first factor moment and finite exponential price moment.
+
+**Conclusion.** There is a calibrated weak law with unweighted strip energy (1.4) and an adapted strong realization, with pathwise uniqueness for that law in each admissible Brownian convention.
+
+**Formal proof.** Construct the flux approximation with an integer exponent above the regularity threshold and apply the flux criterion. This does not require the time score or a Feller condition.
+
+**Scope.** Uniqueness is for a fixed calibrated law. No uniqueness of the nonlinear law is asserted.
+
+Lean declaration `LSV.Calibration.CIR.strong_holder`
+after `import LSV.Calibration.CIR.StrongHolder`. [Lean source](../LSV/Calibration/CIR/StrongHolder.lean)
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
