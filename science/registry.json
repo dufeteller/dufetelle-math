@@ -2724,6 +2724,31 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-dynamic-equations",
+      "title": "Actual CIR layer balances and the homogeneous chain rule",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Quadratic.Construction.chain_seven",
+      "import_module": "LSV.Calibration.CIR.DynamicEquations",
+      "keywords": [
+        "CIR",
+        "weak equation",
+        "homogeneous chain rule",
+        "conditional density"
+      ],
+      "status": "certified",
+      "hypotheses": "A quadratic construction with the weighted quotient in (10.2) integrable, a positive time slab and compactly supported test satisfying the time and space conditions of Lemma 6.",
+      "conclusion": "The two tested actions in (10.7) sum to zero at every layer, for any smooth function of the logarithmic mass ratio.",
+      "proof": "Remove the joint cutoffs in the tensor generator, disintegrate, integrate by parts in price on the weighted biased moment, and apply Lemma 6 to the resulting absolutely continuous traces.",
+      "limits": "The test derivative in the flux acts on the entire product. Noncompact tests require a limiting argument.",
+      "related": [
+        "dfm.calibration.cir-dynamic-eight",
+        "dfm.calibration.cir-chain-rule",
+        "dfm.calibration.cir-dynamic-estimates"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

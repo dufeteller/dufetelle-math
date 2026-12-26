@@ -670,6 +670,23 @@ after `import LSV.Calibration.CIR.WeightedSource`. [Lean source](../LSV/Calibrat
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Actual CIR layer balances and the homogeneous chain rule
+
+`dfm.calibration.cir-dynamic-equations` · Level B · Certified
+
+**Hypotheses.** A quadratic construction with the weighted quotient in (10.2) integrable, a positive time slab and compactly supported test satisfying the time and space conditions of Lemma 6.
+
+**Conclusion.** The two tested actions in (10.7) sum to zero at every layer, for any smooth function of the logarithmic mass ratio.
+
+**Formal proof.** Remove the joint cutoffs in the tensor generator, disintegrate, integrate by parts in price on the weighted biased moment, and apply Lemma 6 to the resulting absolutely continuous traces.
+
+**Scope.** The test derivative in the flux acts on the entire product. Noncompact tests require a limiting argument.
+
+Lean declaration `LSV.Calibration.CIR.Quadratic.Construction.chain_seven`
+after `import LSV.Calibration.CIR.DynamicEquations`. [Lean source](../LSV/Calibration/CIR/DynamicEquations.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Adjacent-interval compensation of the conditional CIR mass
 
 `dfm.calibration.cir-compensation` · Level B · Certified
