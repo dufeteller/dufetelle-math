@@ -755,6 +755,23 @@ after `import LSV.Calibration.V5.ScalarBands`. [Lean source](../LSV/Calibration/
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Energy and potential cost of corrected CIR moments
+
+`dfm.calibration.cir-energy` · Level B · Certified
+
+**Hypotheses.** A finite family of ambient tests, a price law, positive penalty and temperature bounded above.
+
+**Conclusion.** The optimized value equals the weighted entropy times temperature plus expected potential and quadratic penalty. It controls half the potential plus the entire penalty up to a rank-independent constant.
+
+**Formal proof.** Integrate the log partition identity and dominate the negative part by an integrable gamma envelope.
+
+**Scope.** Static bound at the optimizer. Time differentiation is separate.
+
+Lean declaration `LSV.Calibration.CIR.Stage.optimized_energy`
+after `import LSV.Calibration.CIR.Energy`. [Lean source](../LSV/Calibration/CIR/Energy.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Entry bound for conditional entropy with a singular initial law
 
 `dfm.calibration.singular-initial-energy` · Level B · Certified
@@ -805,6 +822,23 @@ Lean declaration `LSV.Calibration.V5.weak_existence`
 after `import LSV.Calibration.V5.Theorem`. [Lean source](../LSV/Calibration/V5/Theorem.lean)
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Global corrected moment evolution for CIR on the closed half-line
+
+`dfm.calibration.cir-global-moments` · Level B · Certified
+
+**Hypotheses.** Positive CIR parameters, elliptic spatially Lipschitz target, bounded Borel correlation strictly inside the unit interval and a law supported on the closed half-plane with integrable potential.
+
+**Conclusion.** One scalar law supplies the corrected moment equations for every finite family of smooth compact tests. Solutions exist on the full horizon and their optimized energy has upper limit at most the initial expected potential.
+
+**Formal proof.** Use compact support to bound the conditional generator, solve the bounded evolution and localize the partition on positive subintervals approaching the initial factor.
+
+**Scope.** The generator bound depends on the test family. Existence of a joint calibrated path law requires passing to the limit.
+
+Lean declaration `LSV.Calibration.CIR.finite_rank_global`
+after `import LSV.Calibration.CIR.Global`. [Lean source](../LSV/Calibration/CIR/Global.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
 
 ### Global corrected moment systems under the scalar score estimate
 

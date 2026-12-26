@@ -21,6 +21,9 @@ open LSV.Calibration.CIR
 #check Stage.corrected_unique
 #check Stage.maximum
 #check Stage.moving_optimizer
+#check Stage.generator_eq
+#check Stage.optimized_energy
+#check finite_rank_global
 ~~~
 
 ## Le bord du demi-axe
@@ -75,11 +78,35 @@ Sous le poids $w_*$, [Threshold](../LSV/Calibration/CIR/Threshold.lean) minore l
 
 [Stage](../LSV/Calibration/CIR/Stage.lean) instancie ce résultat pour toute famille finie de tests lisses ambiants. La [domination locale](../LSV/Calibration/CIR/Variation.lean) fournit la [continuité](../LSV/Calibration/CIR/ContinuousPartition.lean) de $\Psi$, de $L$ et des moyennes à croissance au plus linéaire. Les [plans d’appui](../LSV/Calibration/CIR/Tangent.lean) intégrés donnent la monotonie des [moments](../LSV/Calibration/CIR/Moments.lean). Le résultat [Stage.maximum](../LSV/Calibration/CIR/Projection.lean) identifie l’unique maximiseur par $d=p\phi+\varepsilon\zeta$ et minore la perte duale par $\varepsilon\|\zeta-\zeta_*\|_2^2/2$. [Stage.moving_optimizer](../LSV/Calibration/CIR/Moving.lean) démontre sa continuité pour une température positive, un vecteur de moments continu et une réalisation continue de la loi de prix.
 
+## Évolution des moments et énergie
+
+Le [marché](../LSV/Calibration/CIR/Model.lean) vérifie (H) et admet une corrélation borélienne uniformément séparée de $\pm1$. Les coefficients restreints à $y>0$ permettent de réutiliser la construction du prix de référence de la V5. La loi initiale reste portée par le demi-plan fermé.
+
+[Stage.generator_eq](../LSV/Calibration/CIR/Action.lean) identifie le champ de moments à l’intégrale du générateur
+$
+ \frac{ay}{2M}(\partial_{xx}-\partial_x)+L_Y+\rho\sigma y\sqrt{a/M}\,\partial_{xy}.
+$
+La [moyenne pondérée par $y$](../LSV/Calibration/CIR/SizeBias.lean) vaut $\widehat E f=E_u(yf)/M$. La partie prix est donc bornée par $a$ fois la norme du test dérivé. Le terme mixte se contrôle grâce à
+$
+ \sqrt{aM}\,|\widehat E f| \le a\|f\|_\infty+\|yf\|_\infty .
+$
+Le support compact des tests et de leurs dérivées donne ainsi une [borne globale du générateur](../LSV/Calibration/CIR/Uniform.lean) indépendante de la température et du vecteur dual. Elle dépend du test.
+
+[finite_rank_global](../LSV/Calibration/CIR/Global.lean) résout directement l’équation intégrale des moments corrigés sur $[0,T]$. Le même couplage scalaire convient pour toutes les familles finies de tests, y compris les tests qui traversent le bord. La température est $t^m$ avec $m$ entier strictement positif. Les puissances $m\ge2$ utilisées dans le texte sont donc admises.
+
+[Stage.optimized_energy](../LSV/Calibration/CIR/Energy.lean) établit (4.5). Dans le code, `potential` est la demi-espérance conditionnelle de $U$ et `cost` son espérance totale après multiplication par deux. Avec $\tau\le S$, la constante dans la minoration ne dépend que de $S$ et $\nu$
+$
+ H_n=\tau E+\int pU+\tfrac{\varepsilon}{2}|\zeta|^2
+ \ge \tfrac12\int pU + \tfrac{\varepsilon}{2}|\zeta|^2
+     -S\int_0^\infty y^{\nu-1}e^{-y/(2S)}\,dy .
+$
+La [borne d’entrée](../LSV/Calibration/CIR/Entry.lean) donne $\limsup_{t\downarrow0}H_n(t)\le\mu_0 U$ dès que $\mu_0 U$ est finie. Le [contrôle local](../LSV/Calibration/CIR/Trial.lean) choisit un intervalle strictement positif à droite du facteur initial, même lorsque celui-ci vaut zéro. Une moitié de la pénalisation absorbe la variation des moments.
+
 ## Portée et vérification
 
-Ces résultats établissent des propriétés nécessaires de la loi du facteur et la partie verticale de la comparaison. L’optimisation à rang fini est vérifiée à vecteur de moments donné. L’occupation nulle ne signifie pas que les trajectoires évitent zéro. Le chapitre ne déduit pas encore les théorèmes d’existence 1 et 2, ni les critères 3 et 4. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Ces résultats établissent des propriétés nécessaires de la loi du facteur et la partie verticale de la comparaison. L’évolution à rang fini est globale. La dérivation temporelle de (4.6), les estimations de dissipation uniformes en rang et le passage à la limite restent à établir. L’occupation nulle ne signifie pas que les trajectoires évitent zéro. Le chapitre ne déduit pas encore les théorèmes d’existence 1 et 2, ni les critères 3 et 4. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
-Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation et les dépendances axiomatiques de chaque déclaration.
+Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests depuis $(0,0)$ et les dépendances axiomatiques de chaque déclaration.
 
 ~~~sh
 lake build LSV.Calibration.CIR

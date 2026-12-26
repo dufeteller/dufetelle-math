@@ -91,3 +91,34 @@ example (Q : ProbabilityMeasure ℝ) (t : Set.Ioi (0:ℝ)) (m : Fin 1 → ℝ) {
   weighted.corrected_unique Q t m hε
 
 end CIRClient
+
+#print axioms LSV.Calibration.CIR.Stage.generator_eq
+#print axioms LSV.Calibration.CIR.Stage.optimized_energy
+#print axioms LSV.Calibration.CIR.Stage.entry
+#print axioms LSV.Calibration.CIR.finite_rank_local
+#print axioms LSV.Calibration.CIR.finite_rank_global
+
+namespace CIRClient
+
+noncomputable def atZero : ProbabilityMeasure (ℝ × ℝ) :=
+  ⟨Measure.dirac (0,0), by infer_instance⟩
+
+theorem zero_initial (U : Potential) : U.Initial atZero := by
+  have he : (atZero : Measure (ℝ × ℝ)) = Measure.dirac (0,0) := rfl
+  rw [Potential.Initial,he]
+  exact ⟨by simp,integrable_dirac (by simp)⟩
+
+set_option maxHeartbeats 850000 in
+example (D : Market) (φ : Fin 3 → smoothCompactTests) :
+    ∃ Z : Calibration.V5.Coupling (D.data accessible) atZero
+        (Calibration.V5.PriceSpace (D.data accessible)),
+      Calibration.V5.PriceEquation D.a D.T Z.Q ∧
+      let A : Stage (Fin 3) := ⟨accessible,weighted.U,φ⟩
+      let J : Scheme (Fin 3) _ atZero := ⟨A,D,2,by norm_num,1/3,by norm_num,Z⟩
+      ∃ u : ℝ → Fin 3 → ℝ, Continuous u ∧ u 0 = A.initial atZero ∧ J.Solves u D.T := by
+  obtain ⟨Z,hZ,h⟩ := finite_rank_global D accessible atZero
+  have hi := zero_initial weighted.U
+  obtain ⟨u,hu,h₀,he,_⟩ := h (Fin 3) φ weighted.U hi 2 (by norm_num) (1/3) (by norm_num)
+  exact ⟨Z,hZ,u,hu,h₀,he⟩
+
+end CIRClient

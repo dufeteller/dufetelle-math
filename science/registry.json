@@ -1032,6 +1032,54 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-energy",
+      "title": "Energy and potential cost of corrected CIR moments",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Stage.optimized_energy",
+      "import_module": "LSV.Calibration.CIR.Energy",
+      "keywords": [
+        "CIR",
+        "entropy",
+        "coercivity",
+        "penalty"
+      ],
+      "status": "certified",
+      "hypotheses": "A finite family of ambient tests, a price law, positive penalty and temperature bounded above.",
+      "conclusion": "The optimized value equals the weighted entropy times temperature plus expected potential and quadratic penalty. It controls half the potential plus the entire penalty up to a rank-independent constant.",
+      "proof": "Integrate the log partition identity and dominate the negative part by an integrable gamma envelope.",
+      "limits": "Static bound at the optimizer. Time differentiation is separate.",
+      "related": [
+        "dfm.calibration.cir-projection",
+        "dfm.calibration.cir-global-moments"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-global-moments",
+      "title": "Global corrected moment evolution for CIR on the closed half-line",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.finite_rank_global",
+      "import_module": "LSV.Calibration.CIR.Global",
+      "keywords": [
+        "CIR",
+        "calibration",
+        "moment equation",
+        "Gibbs"
+      ],
+      "status": "certified",
+      "hypotheses": "Positive CIR parameters, elliptic spatially Lipschitz target, bounded Borel correlation strictly inside the unit interval and a law supported on the closed half-plane with integrable potential.",
+      "conclusion": "One scalar law supplies the corrected moment equations for every finite family of smooth compact tests. Solutions exist on the full horizon and their optimized energy has upper limit at most the initial expected potential.",
+      "proof": "Use compact support to bound the conditional generator, solve the bounded evolution and localize the partition on positive subintervals approaching the initial factor.",
+      "limits": "The generator bound depends on the test family. Existence of a joint calibrated path law requires passing to the limit.",
+      "related": [
+        "dfm.calibration.cir-energy",
+        "dfm.calibration.cir-projection"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",
