@@ -45,15 +45,20 @@ namespace Limit
 variable {F} (L : F.Limit)
 
 
-theorem root_energy : RootEnergy D P F.q.q L.p F.m F.U.mode F.K := by
+theorem root_energy_of_spend {K : ℝ} (hk : 0 < K)
+    (hs : ∀ n, (∫ t in Ioc 0 D.T, F.spend (L.σ n) t) ≤ K) :
+    RootEnergy D P F.q.q L.p F.m F.U.mode K := by
   intro i
-  obtain ⟨G,hm,hi,hb,hl⟩ := L.gradient_limit i
+  obtain ⟨G,hm,hi,hb,hl⟩ := L.gradient_limit_of_spend i hk hs
   refine ⟨G,⟨hm,fun g => ?_⟩,hi,hb⟩
   obtain ⟨hj,hj',hu⟩ := hl g.f g.left
   obtain ⟨hk,hk',hv⟩ := L.root_pairing i g.right
   refine ⟨hj',hk',tendsto_nhds_unique hu ?_⟩
   exact (hv.neg.mono_left (Ultrafilter.of_le atTop)).congr' (Eventually.of_forall fun n =>
     (g.parts P (F.root_derivatives (L.σ n) i) (hj n) (hk n)).symm)
+
+theorem root_energy : RootEnergy D P F.q.q L.p F.m F.U.mode F.K :=
+  L.root_energy_of_spend F.bound_pos (fun _ => (F.split_bound _ D.terminal).2.2)
 
 end Limit
 

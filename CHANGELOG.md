@@ -58,6 +58,8 @@
   Derive the moment and all constants uniformly for smooth targets with
   the same ellipticity and price Lipschitz bounds, including an explicit
   sufficient time power.
+  Pass (6.2) to the physical gradients, retaining the signed temporal
+  pairing in (10.1) with arbitrarily small slack and explicit fixed costs.
   Derive the two-index summation and absorption in §10.4 from the
   localized estimates and transfer identity, including the dispersion variant.
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale

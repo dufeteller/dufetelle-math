@@ -37,6 +37,7 @@ import LSV.Calibration.CIR.CouplingTheorem
 import LSV.Calibration.CIR.DynamicReduction
 import LSV.Calibration.CIR.ChainLog
 import LSV.Calibration.CIR.LogFamily
+import LSV.Calibration.CIR.SignedInequality
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line

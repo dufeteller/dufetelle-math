@@ -161,6 +161,9 @@ open LSV.Calibration.CIR
 #check LogApprox.dynamic_split
 #check LogApprox.uniform
 #check LogApprox.uniform_split
+#check Sequence.Limit.signed_extraction
+#check Sequence.signed_balance
+#check Sequence.Limit.signed_energy
 ~~~
 
 ## Le bord du demi-axe
@@ -648,9 +651,21 @@ La [borne par quatre intervalles](../LSV/Calibration/CIR/LogCover.lean) contrôl
 
 Le [théorème uniforme](../LSV/Calibration/CIR/LogFamily.lean) prend comme entrées des cibles lisses de mêmes bornes dans (H), leurs densités classiques et l’équation du prix. Il fournit un entier $N\ge4P$. Pour chaque $m\ge N/2$, la même constante vaut pour toutes ces cibles et toutes les lois initiales. Le [flux est celui de l’équation du prix](../LSV/Calibration/CIR/LogPriceFlow.lean), $G=((a_x+a)q+aq_x)/2$. Le moment nécessaire est déduit de la [sommation sur les bandes](../LSV/Calibration/CIR/LogBands.lean) pour le [poids temporel $t^m$](../LSV/Calibration/CIR/LogWeight.lean). La [preuve du score de la V5](../LSV/Calibration/V5/ScalarBands.lean) rend désormais explicite la dépendance commune en les constantes de (H), depuis les [bornes de transition](../LSV/Calibration/V5/ScalarTransition.lean) et l’[estimation intérieure](../LSV/Calibration/V5/ScalarInterior.lean).
 
+## Bilan signé après la limite en rang (§10.1)
+
+Pour chaque cible fixée, [**Sequence.Limit.signed_energy**](../LSV/Calibration/CIR/SignedInequality.lean) donne, pour tout $\varepsilon>0$, deux dérivées faibles telles que
+$$
+ \delta(N-1)\le C_{\mathrm{fixe}}
+  + c_{\mathrm{chaleur}}\int q M\,dt\,dx
+  + \int \beta\log M\,dQ + \varepsilon.
+$$
+Ici $\delta>0$ est choisi avec $4\delta$ au plus égal à la constante de coercivité. Les [coûts fixes](../LSV/Calibration/CIR/SignedBalance.lean) incluent la donnée initiale, la minoration de l’énergie et le carré du score **spatial**. Le [bilan terminal](../LSV/Calibration/CIR/SignedHorizon.lean) garde le signe de la source.
+
+La [mesure pondérée](../LSV/Calibration/CIR/SignedLaw.lean) est exactement $dQ=t^m q\,dt\,dx$. La [borne logarithmique](../LSV/Calibration/CIR/SignedLog.lean) et la [convergence contre tout test de carré intégrable](../LSV/Calibration/CIR/SignedLimit.lean) permettent de passer à la limite contre $\beta$ [sur une sous-suite](../LSV/Calibration/CIR/SignedExtraction.lean). La norme de $\beta$ ne figure pas dans le membre de droite. Le [coût total](../LSV/Calibration/CIR/SignedEnergy.lean) vaut $N=1+\int(X+I)\,dQ$. La [nouvelle extraction](../LSV/Calibration/CIR/SignedTail.lean) conserve la densité et toute la courbe de lois.
+
 ## Portée et vérification
 
-Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les trois propositions du §9 sont démontrées. Pour le théorème 4, la sommation est établie sous les estimations locales. Le lemme 6 est établi sous ses hypothèses locales et le lemme 7 uniformément pour les densités classiques des cibles lisses. La déduction des entrées de la sommation à partir des lois régularisées sous (M) et le passage à la limite du §10.5 restent à établir. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les trois propositions du §9 sont démontrées. Pour le théorème 4, le bilan signé est établi à cible fixée et la sommation sous les estimations locales. Le lemme 6 est établi sous ses hypothèses locales et le lemme 7 uniformément pour les densités classiques des cibles lisses. La déduction des entrées de la sommation à partir des lois régularisées sous (M) et le passage à la limite du §10.5 restent à établir. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible et la réalisation forte sous (T) et sous 2(ii) depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
 

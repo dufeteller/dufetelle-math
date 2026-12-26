@@ -26,11 +26,12 @@ namespace Limit
 variable {F} (L : F.Limit)
 
 
-theorem gradient_limit (i : Axis) :
+theorem gradient_limit_of_spend (i : Axis) {K : ℝ} (hk : 0 < K)
+    (hs : ∀ n, (∫ t in Ioc 0 D.T, F.spend (L.σ n) t) ≤ K) :
     let a := i.weight P F.q.q F.m F.U.mode
     ∃ G : Cylinder → ℝ, Measurable G ∧
       Integrable (fun z => a z*G z^2) (D.model P).cylinder ∧
-      (∫ z, a z*G z^2 ∂(D.model P).cylinder) ≤ F.K ∧
+      (∫ z, a z*G z^2 ∂(D.model P).cylinder) ≤ K ∧
       ∀ f : Cylinder → ℝ, Interior D f →
         (∀ n, Integrable (fun z => F.gradient (L.σ n) i z * f z) (D.model P).cylinder) ∧
         Integrable (fun z => G z*f z) (D.model P).cylinder ∧
@@ -38,7 +39,7 @@ theorem gradient_limit (i : Axis) :
           (Ultrafilter.of atTop : Ultrafilter ℕ) (𝓝 (∫ z, G z*f z ∂(D.model P).cylinder)) := by
   intro a
   obtain ⟨H,hm,hi,hb,hl⟩ := square_limit (g := fun n => F.scaled (L.σ n) i)
-    F.bound_pos (fun _ => F.gradient_budget _ _)
+    hk (fun n => ⟨(F.gradient_budget _ _).1,(F.gradient_spending _ _).2.trans (hs n)⟩)
   let G (z) := H z/√(a z)
   have hp : ∀ᵐ z ∂(D.model P).cylinder, 0 < a z :=
     (ae_interior D P).mono fun _ hz => F.weight_pos i ⟨_,hz.1⟩ _ hz.2
@@ -62,6 +63,18 @@ theorem gradient_limit (i : Axis) :
     (square_product hi hg).congr he₂,?_⟩
   rw [← integral_congr_ae he₂]
   exact (hl g hg).congr' (Eventually.of_forall fun _ => integral_congr_ae (he₁ _))
+
+theorem gradient_limit (i : Axis) :
+    let a := i.weight P F.q.q F.m F.U.mode
+    ∃ G : Cylinder → ℝ, Measurable G ∧
+      Integrable (fun z => a z*G z^2) (D.model P).cylinder ∧
+      (∫ z, a z*G z^2 ∂(D.model P).cylinder) ≤ F.K ∧
+      ∀ f : Cylinder → ℝ, Interior D f →
+        (∀ n, Integrable (fun z => F.gradient (L.σ n) i z * f z) (D.model P).cylinder) ∧
+        Integrable (fun z => G z*f z) (D.model P).cylinder ∧
+        Tendsto (fun n => ∫ z, F.gradient (L.σ n) i z*f z ∂(D.model P).cylinder)
+          (Ultrafilter.of atTop : Ultrafilter ℕ) (𝓝 (∫ z, G z*f z ∂(D.model P).cylinder)) :=
+  L.gradient_limit_of_spend i F.bound_pos (fun _ => (F.split_bound _ D.terminal).2.2)
 
 end Limit
 

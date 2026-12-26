@@ -1571,6 +1571,23 @@ after `import LSV.Calibration.V5.Physical`. [Lean source](../LSV/Calibration/V5/
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Signed energy estimate for the limiting CIR gradients
+
+`dfm.calibration.cir-signed-energy` · Level B · Certified
+
+**Hypotheses.** A limit of the plain finite-rank construction under (T), spatial correlation control, a drift upper bound for the barrier and a positive coercivity margin.
+
+**Conclusion.** For arbitrarily small positive slack there are weak gradients of both physical roots. Their total weighted cost times the margin is bounded by the fixed costs, a first moment and the signed temporal pairing with log M.
+
+**Formal proof.** Integrate (6.2) with the signed source up to the terminal date. Identify the weak limit of the rank logarithms by a quadratic bound and almost everywhere convergence. Extract both gradients from the tail spending bound.
+
+**Scope.** The bound keeps the integral of the spatial score and the first moment explicit. Uniformity over smooth targets requires controlling those terms and the signed pairing.
+
+Lean declaration `LSV.Calibration.CIR.Sequence.Limit.signed_energy`
+after `import LSV.Calibration.CIR.SignedInequality`. [Lean source](../LSV/Calibration/CIR/SignedInequality.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Signed entropy inequality for unweighted CIR calibration
 
 `dfm.calibration.cir-signed-budget` · Level B · Certified

@@ -43,9 +43,9 @@ theorem gradient_slice (n : ℕ) (i : Axis) (t : D.Time) :
   rw [Model.spatialMass,integral_prod _ hj,F.spend_eq,← he]
   exact integral_mono hj.integral_prod_left hi hb
 
-theorem gradient_budget (n : ℕ) (i : Axis) :
+theorem gradient_spending (n : ℕ) (i : Axis) :
     MemLp (F.scaled n i) 2 (D.model P).cylinder ∧
-    (∫ z, F.scaled n i z^2 ∂(D.model P).cylinder) ≤ F.K := by
+    (∫ z, F.scaled n i z^2 ∂(D.model P).cylinder) ≤ ∫ t in Ioc 0 D.T, F.spend n t := by
   have he : (D.model P).clock = volume.restrict (Ioc 0 D.T) :=
     (Measure.restrict_congr_set Ioc_ae_eq_Icc).symm
   have hi : Integrable (F.spend n) (D.model P).clock := by
@@ -56,7 +56,12 @@ theorem gradient_budget (n : ℕ) (i : Axis) :
   refine ⟨(memLp_two_iff_integrable_sq (F.scaled_measurable n i).aestronglyMeasurable).mpr hj,
     hb.trans ?_⟩
   rw [he]
-  exact (F.split_bound n D.terminal).2.2
+
+theorem gradient_budget (n : ℕ) (i : Axis) :
+    MemLp (F.scaled n i) 2 (D.model P).cylinder ∧
+    (∫ z, F.scaled n i z^2 ∂(D.model P).cylinder) ≤ F.K := by
+  obtain ⟨hi,hb⟩ := F.gradient_spending n i
+  exact ⟨hi,hb.trans (F.split_bound n D.terminal).2.2⟩
 
 end Sequence
 
