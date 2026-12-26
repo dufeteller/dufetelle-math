@@ -612,3 +612,18 @@ example {ξ p : ℝ} (hξ : 0 < ξ) (hp : 1 < p) :
   Dynamic.tuning le_rfl (by linarith) hξ
 
 end CIRClient
+
+#print axioms LSV.Calibration.CIR.Chain.lemma_six
+
+namespace CIRClient
+
+open LSV.Calibration.CIR.Chain
+
+example {a b : ℝ} (ha : 0 < a) :
+    ∃ M, Shape a b M (fun z => z * Real.log z) (fun z => Real.log z + 1) (fun z => -z) := by
+  have he : Chain.first id = fun z => Real.log z + 1 := by funext z; simp [Chain.first]
+  have hh : Chain.second id = fun z => -z := by funext z; simp [Chain.second]
+  rw [← he, ← hh]
+  exact (Chain.log_shape ha contDiff_id b).1
+
+end CIRClient

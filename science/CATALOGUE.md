@@ -1146,6 +1146,23 @@ after `import LSV.Calibration.CIR.VerticalParts`. [Lean source](../LSV/Calibrati
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Homogeneous chain rule for the truncated masses (Lemma 6)
+
+`dfm.calibration.cir-chain-rule` · Level B · Certified
+
+**Hypotheses.** Two integrable mass equations tested by spatial mollifiers on an interior time slab. The denominator is positive almost everywhere. The ratio has continuous sections, compact positive range and a weighted energy increment bound. Both fluxes have finite local inverse-weight square cost.
+
+**Conclusion.** The distributional identity (10.7) holds for each smooth function of the logarithmic ratio, with the spatial derivative acting on the products of test and coefficients.
+
+**Formal proof.** The homogeneous lift is Lipschitz even at the cone vertex. Commute a spatial convolution onto the test. Uniform weighted square bounds give weak convergence of its slopes by interval testing, followed by dominated convergence in time.
+
+**Scope.** The mass equations and the bounds entering the chain rule must be verified for the particular choice of cutoff. No derivative of the denominator is required.
+
+Lean declaration `LSV.Calibration.CIR.Chain.lemma_six`
+after `import LSV.Calibration.CIR.ChainLog`. [Lean source](../LSV/Calibration/CIR/ChainLog.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Integrable moments of the scaled scalar price flux
 
 `dfm.calibration.cir-price-flux` · Level B · Certified

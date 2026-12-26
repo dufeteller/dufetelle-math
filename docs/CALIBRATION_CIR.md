@@ -153,6 +153,10 @@ open LSV.Calibration.CIR
 #check Dynamic.dispersion
 #check Dynamic.Tuning.pairing
 #check Dynamic.Tuning.uniform_of_estimates
+#check Chain.weak_slopes
+#check Chain.flux_limit
+#check Chain.Equations.chain
+#check Chain.lemma_six
 ~~~
 
 ## Le bord du demi-axe
@@ -619,9 +623,18 @@ La [borne du quotient régulier](../LSV/Calibration/CIR/DynamicRegular.lean) uti
 
 Pour le facteur de flux $B^w$, on choisit $p_*>2w$ avec $w=1$ ou $w=1/2$. La [résolution](../LSV/Calibration/CIR/DynamicScale.lean) est $\ell=c(r/B)^{1/2+\eta}$. Ainsi $\ell\sqrt{B/r}=c(r/B)^\eta$. Les [exposants](../LSV/Calibration/CIR/DynamicExponents.lean) donnent une série sommable dans les deux indices, indépendamment du nombre de niveaux actifs. La [sommation](../LSV/Calibration/CIR/DynamicSeries.lean) précède l’[absorption](../LSV/Calibration/CIR/DynamicSummation.lean) de la puissance sous-linéaire de $N$. Le seul télescopage exigé concerne les sommes signées.
 
+## Règle de chaîne homogène (§10.2, lemme 6)
+
+Le [lemme 6](../LSV/Calibration/CIR/ChainLog.lean) donne (10.7) sous la forme intégrée. Pour $P=P_r$, $Q=P_1$ et $B=P/Q$, le coefficient du terme en temps est
+$P\alpha(B)+Q\beta(B)=P f(\log B)$, où $\alpha(z)=f(\log z)+f'(\log z)$ et $\beta(z)=-z f'(\log z)$. Le flux $F_r$ est apparié avec $-\partial_x(\psi\alpha(B))$ et $F_1$ avec $-\partial_x(\psi\beta(B))$. Cette écriture conserve les deux termes de produit de (10.7).
+
+Les [équations des deux masses](../LSV/Calibration/CIR/ChainRule.lean) sont testées contre des bosses en prix. Les [représentants en temps](../LSV/Calibration/CIR/ChainTime.lean) peuvent s’annuler ensemble. Le [prolongement homogène](../LSV/Calibration/CIR/ChainCone.lean) reste lipschitzien au sommet du cône. Sur chaque section, le [rapport des moyennes](../LSV/Calibration/CIR/ChainRatio.lean) reste dans l’intervalle des valeurs du rapport. Les [hypothèses locales](../LSV/Calibration/CIR/ChainConvergence.lean) regroupent le contrôle des accroissements de $B$ par une énergie intégrable, la positivité continue du poids $S_1$ en prix et le coût $\int F_i^2/S_1$ sur le compact élargi.
+
+La démonstration remplace la différence de moyennes du texte par une [convolution adjointe](../LSV/Calibration/CIR/ChainAdjoint.lean). La [borne pondérée](../LSV/Calibration/CIR/ChainCost.lean) utilise la longueur des fenêtres et Fubini. On identifie ensuite la [limite faible des dérivées](../LSV/Calibration/CIR/ChainLimit.lean) en testant sur des intervalles. La minoration de $S_1$ sur une section suffit à cette étape. La [domination en temps](../LSV/Calibration/CIR/ChainFlux.lean) utilise le coût pondéré, sans minimum uniforme ni dérivée de $P_1$.
+
 ## Portée et vérification
 
-Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les trois propositions du §9 sont démontrées. Pour le théorème 4, la sommation est établie sous les estimations locales. Les lemmes 6 et 7, la déduction des entrées de la sommation à partir des lois régularisées sous (M) et le passage à la limite du §10.5 restent à établir. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les trois propositions du §9 sont démontrées. Pour le théorème 4, la sommation est établie sous les estimations locales. Le lemme 6 est établi sous ses hypothèses locales. Le lemme 7, la déduction des entrées de la sommation à partir des lois régularisées sous (M) et le passage à la limite du §10.5 restent à établir. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible et la réalisation forte sous (T) et sous 2(ii) depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
 

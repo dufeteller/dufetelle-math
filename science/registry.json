@@ -2295,6 +2295,31 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-chain-rule",
+      "title": "Homogeneous chain rule for the truncated masses (Lemma 6)",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Chain.lemma_six",
+      "import_module": "LSV.Calibration.CIR.ChainLog",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "flux",
+        "chain rule",
+        "weak derivative"
+      ],
+      "status": "certified",
+      "hypotheses": "Two integrable mass equations tested by spatial mollifiers on an interior time slab. The denominator is positive almost everywhere. The ratio has continuous sections, compact positive range and a weighted energy increment bound. Both fluxes have finite local inverse-weight square cost.",
+      "conclusion": "The distributional identity (10.7) holds for each smooth function of the logarithmic ratio, with the spatial derivative acting on the products of test and coefficients.",
+      "proof": "The homogeneous lift is Lipschitz even at the cone vertex. Commute a spatial convolution onto the test. Uniform weighted square bounds give weak convergence of its slopes by interval testing, followed by dominated convergence in time.",
+      "limits": "The mass equations and the bounds entering the chain rule must be verified for the particular choice of cutoff. No derivative of the denominator is required.",
+      "related": [
+        "dfm.calibration.cir-dynamic-sum",
+        "dfm.calibration.cir-price-flux"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",
