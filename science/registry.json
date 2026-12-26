@@ -726,6 +726,125 @@
       "guide": "docs/CALIBRATION_V5.md"
     },
     {
+      "id": "dfm.calibration.lipschitz-score",
+      "title": "Dyadic score bounds for a Lipschitz local variance",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.Elliptic.scores",
+      "import_module": "LSV.Calibration.V5.ScalarBands",
+      "keywords": [
+        "V5",
+        "price density",
+        "score",
+        "dyadic estimates"
+      ],
+      "status": "certified",
+      "hypotheses": "Bounded, uniformly elliptic local variance, Borel in time and Lipschitz in space. Positive horizon and finite real exponent at least one.",
+      "conclusion": "Uniform dyadic score bounds and integrable powers on almost every slice, with the weak derivative identified. The constant precedes the choice of the marginal curve.",
+      "proof": "Apply interior gradient bounds to spatial mollifications. Compensate Gaussian tails on a moving cover and pass through mixtures and Fatou.",
+      "limits": "The score identity holds for almost every positive time.",
+      "related": [
+        "dfm.calibration.interior-gradient",
+        "dfm.calibration.lipschitz-price-density"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
+      "id": "dfm.calibration.weak-v5",
+      "title": "Exact weak calibration with relative variance and a variable correlation gap",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.weak_existence",
+      "import_module": "LSV.Calibration.V5.Theorem",
+      "keywords": [
+        "V5",
+        "LSV",
+        "exact calibration",
+        "weak existence"
+      ],
+      "status": "certified",
+      "hypotheses": "V5 target, potential and initial integrability, directional and weighted coefficient estimates. The scale moment holds on the uniquely determined scalar curve.",
+      "conclusion": "One selected continuous path law satisfies the SDE, true price martingale, exact physical calibration and the full range of density estimates.",
+      "proof": "Construct the scalar score under (H), solve the penalized moment systems, pass to the joint equation and its path law and restore the physical mean.",
+      "limits": "Existence does not imply uniqueness of the nonlinear law.",
+      "related": [
+        "dfm.calibration.lipschitz-score",
+        "dfm.calibration.weak-score",
+        "dfm.calibration.strong-v5"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
+      "id": "dfm.calibration.strong-v5",
+      "title": "Strong realization under the V5 assumptions",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.strong_existence",
+      "import_module": "LSV.Calibration.V5.Theorem",
+      "keywords": [
+        "V5",
+        "LSV",
+        "strong solution",
+        "autonomous factor"
+      ],
+      "status": "certified",
+      "hypotheses": "Hypotheses for V5 weak existence, factor autonomy and pathwise factor uniqueness at the given marginal.",
+      "conclusion": "The same selected calibrated law has a strong realization on each prescribed input space.",
+      "proof": "Use the normalized log moment, pointwise rotation, conditional comparison and a common measurable decoder.",
+      "limits": "Uniqueness for solutions with other nonlinear laws is outside the conclusion.",
+      "related": [
+        "dfm.calibration.weak-v5",
+        "dfm.calibration.strong-score"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
+      "id": "dfm.calibration.logarithmic-v5",
+      "title": "Logarithmic potential, singular initial law and nonuniform correlation",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.Logarithmic.strong",
+      "import_module": "LSV.Calibration.V5.ExampleStrong",
+      "keywords": [
+        "V5",
+        "LSV",
+        "logarithmic potential",
+        "singular law"
+      ],
+      "status": "certified",
+      "hypotheses": "Any positive horizon. The coefficients and initial distribution are those of Remark 2.",
+      "conclusion": "Exact calibration and strong realization with the original nonsmooth price target and infinite initial second factor moment.",
+      "proof": "Localize both factors on compact subsets of the positive half-line, prove uniqueness and apply the V5 theorem.",
+      "limits": "The admissible Sobolev range is open at four thirds.",
+      "related": [
+        "dfm.calibration.strong-v5"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
+      "id": "dfm.calibration.multiplicative-v5",
+      "title": "Multiplicative factor under a spatially Lipschitz price target",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.Multiplicative.existence",
+      "import_module": "LSV.Calibration.V5.MultiplicativeTheorem",
+      "keywords": [
+        "V5",
+        "multiplicative volatility",
+        "positive factor"
+      ],
+      "status": "certified",
+      "hypotheses": "Positive multiplicative factor with mean reversion, uniform correlation gap and finite direct and inverse moments of order m greater than two.",
+      "conclusion": "Weak calibration with Sobolev range up to 2m/(m+2) and strong realization for time-only correlation.",
+      "proof": "Transfer polynomial estimates through constant-scale normalization. Apply the V5 theorem and the multiplicative factor comparison.",
+      "limits": "Price-dependent correlation receives the weak conclusion.",
+      "related": [
+        "dfm.calibration.strong-v5",
+        "dfm.calibration.multiplicative-factor"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

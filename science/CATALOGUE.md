@@ -687,6 +687,23 @@ after `import LSV.Calibration.V5.WeakSolution`. [Lean source](../LSV/Calibration
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Dyadic score bounds for a Lipschitz local variance
+
+`dfm.calibration.lipschitz-score` · Level B · Certified
+
+**Hypotheses.** Bounded, uniformly elliptic local variance, Borel in time and Lipschitz in space. Positive horizon and finite real exponent at least one.
+
+**Conclusion.** Uniform dyadic score bounds and integrable powers on almost every slice, with the weak derivative identified. The constant precedes the choice of the marginal curve.
+
+**Formal proof.** Apply interior gradient bounds to spatial mollifications. Compensate Gaussian tails on a moving cover and pass through mixtures and Fatou.
+
+**Scope.** The score identity holds for almost every positive time.
+
+Lean declaration `LSV.Calibration.V5.Elliptic.scores`
+after `import LSV.Calibration.V5.ScalarBands`. [Lean source](../LSV/Calibration/V5/ScalarBands.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
 ### Entry bound for conditional entropy with a singular initial law
 
 `dfm.calibration.singular-initial-energy` · Level B · Certified
@@ -701,6 +718,23 @@ after `import LSV.Calibration.V5.WeakSolution`. [Lean source](../LSV/Calibration
 
 Lean declaration `LSV.Calibration.V5.Start.entry`
 after `import LSV.Calibration.V5.InitialEnergy`. [Lean source](../LSV/Calibration/V5/InitialEnergy.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Exact weak calibration with relative variance and a variable correlation gap
+
+`dfm.calibration.weak-v5` · Level B · Certified
+
+**Hypotheses.** V5 target, potential and initial integrability, directional and weighted coefficient estimates. The scale moment holds on the uniquely determined scalar curve.
+
+**Conclusion.** One selected continuous path law satisfies the SDE, true price martingale, exact physical calibration and the full range of density estimates.
+
+**Formal proof.** Construct the scalar score under (H), solve the penalized moment systems, pass to the joint equation and its path law and restore the physical mean.
+
+**Scope.** Existence does not imply uniqueness of the nonlinear law.
+
+Lean declaration `LSV.Calibration.V5.weak_existence`
+after `import LSV.Calibration.V5.Theorem`. [Lean source](../LSV/Calibration/V5/Theorem.lean)
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
@@ -857,6 +891,40 @@ after `import LSV.Calibration.V5.LocalExistence`. [Lean source](../LSV/Calibrati
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Logarithmic potential, singular initial law and nonuniform correlation
+
+`dfm.calibration.logarithmic-v5` · Level B · Certified
+
+**Hypotheses.** Any positive horizon. The coefficients and initial distribution are those of Remark 2.
+
+**Conclusion.** Exact calibration and strong realization with the original nonsmooth price target and infinite initial second factor moment.
+
+**Formal proof.** Localize both factors on compact subsets of the positive half-line, prove uniqueness and apply the V5 theorem.
+
+**Scope.** The admissible Sobolev range is open at four thirds.
+
+Lean declaration `LSV.Calibration.V5.Logarithmic.strong`
+after `import LSV.Calibration.V5.ExampleStrong`. [Lean source](../LSV/Calibration/V5/ExampleStrong.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Multiplicative factor under a spatially Lipschitz price target
+
+`dfm.calibration.multiplicative-v5` · Level B · Certified
+
+**Hypotheses.** Positive multiplicative factor with mean reversion, uniform correlation gap and finite direct and inverse moments of order m greater than two.
+
+**Conclusion.** Weak calibration with Sobolev range up to 2m/(m+2) and strong realization for time-only correlation.
+
+**Formal proof.** Transfer polynomial estimates through constant-scale normalization. Apply the V5 theorem and the multiplicative factor comparison.
+
+**Scope.** Price-dependent correlation receives the weak conclusion.
+
+Lean declaration `LSV.Calibration.V5.Multiplicative.existence`
+after `import LSV.Calibration.V5.MultiplicativeTheorem`. [Lean source](../LSV/Calibration/V5/MultiplicativeTheorem.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
 ### Multiscale comparison for Gaussian transition kernels
 
 `dfm.calibration.multiscale-kernel-comparison` · Level B · Certified
@@ -1007,6 +1075,23 @@ after `import LSV.Calibration.V5.StrongSolution`. [Lean source](../LSV/Calibrati
 
 Lean declaration `LSV.Calibration.V5.Sequence.compactness`
 after `import LSV.Calibration.V5.StrongDensity`. [Lean source](../LSV/Calibration/V5/StrongDensity.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Strong realization under the V5 assumptions
+
+`dfm.calibration.strong-v5` · Level B · Certified
+
+**Hypotheses.** Hypotheses for V5 weak existence, factor autonomy and pathwise factor uniqueness at the given marginal.
+
+**Conclusion.** The same selected calibrated law has a strong realization on each prescribed input space.
+
+**Formal proof.** Use the normalized log moment, pointwise rotation, conditional comparison and a common measurable decoder.
+
+**Scope.** Uniqueness for solutions with other nonlinear laws is outside the conclusion.
+
+Lean declaration `LSV.Calibration.V5.strong_existence`
+after `import LSV.Calibration.V5.Theorem`. [Lean source](../LSV/Calibration/V5/Theorem.lean)
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 

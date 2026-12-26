@@ -1,3 +1,7 @@
+import LSV.Calibration.V5.Obstructions
+import LSV.Calibration.V5.ExampleStrong
+import LSV.Calibration.V5.MultiplicativeTheorem
+import LSV.Calibration.V5.Theorem
 import LSV.Calibration.V5.Analysis
 import LSV.Calibration.V5.LocalExistence
 import LSV.Calibration.V5.ScoredCoupling
@@ -15,7 +19,7 @@ import LSV.Calibration.V5.Existence
 # LSV calibration with relative variance and a variable correlation gap
 
 The finite-rank construction, path law and Sobolev estimates use the V5 data.
-The scalar score estimate currently uses a second derivative in price.
+The scalar score estimate uses spatial Lipschitz continuity under (H).
 The price-first rotation requires only pointwise strict correlation.
 See docs/CALIBRATION_V5.md for the precise scope of each declaration.
 -/

@@ -30,6 +30,17 @@ structure GaussianFlow (v : ℝ → ℝ → ℝ) (K : ℝ → ℝ → ℝ → �
     c / sqrt (s-t) * exp (-C * (y-x)^2 / (s-t)) ≤ K s x t y ∧
     K s x t y ≤ C / sqrt (s-t) * exp (-c * (y-x)^2 / (s-t))
 
+structure GaussianWindow (v : ℝ → ℝ → ℝ) (K : ℝ → ℝ → ℝ → ℝ → ℝ) (c C B T : ℝ) : Prop where
+  lower_pos : 0 < c
+  upper_pos : 0 < C
+  bound_pos : 0 < B
+  values : ∀ t ∈ Icc (1/4 : ℝ) T, ∀ y, v t y ∈ Ioc 0 B
+  compose : ∀ t ∈ Icc (1/4 : ℝ) T, ∀ s ∈ Ioc t T, ∀ x,
+    Integrable (fun y => K s x t y * v t y) ∧ (∫ y, K s x t y * v t y) = v s x
+  bounds : ∀ t ∈ Icc (1/4 : ℝ) T, ∀ s ∈ Ioc t T, ∀ x y,
+    c / sqrt (s-t) * exp (-C * (y-x)^2 / (s-t)) ≤ K s x t y ∧
+    K s x t y ≤ C / sqrt (s-t) * exp (-c * (y-x)^2 / (s-t))
+
 private theorem gaussian_mass {b r : ℝ} (hb : 0 < b) (hr : 0 < r) (x : ℝ) :
     let G := fun y : ℝ => (sqrt r)⁻¹ * exp (-b * ((y-x)^2 / r))
     Integrable G ∧ (∫ y, G y) = sqrt (π / b) := by
@@ -125,19 +136,19 @@ private theorem shifted_upper {r d : ℝ} (hc : 0 < c) (hC : 0 < C) (hr : 0 < r)
   field_simp
   nlinarith only [sq_nonneg (y+ x-2*z)]
 
-private theorem GaussianFlow.next (H : GaussianFlow v K c C B)
-    {s r z t M p : ℝ} (hs : s ∈ Icc (3/4 : ℝ) (9/4)) (hr : 0 < r) (hr' : r ≤ 1/2)
-    (ht : t ∈ Icc (1/4 : ℝ) 3) (hd : r/2 ≤ t-(s-r)) (hd' : t-(s-r) ≤ 2*r)
+private theorem GaussianWindow.next {T : ℝ} (H : GaussianWindow v K c C B T)
+    {s r z t M p : ℝ} (hs : s ∈ Icc (3/4 : ℝ) T) (hr : 0 < r) (hr' : r ≤ 1/2)
+    (ht : t ∈ Icc (1/4 : ℝ) T) (hd : r/2 ≤ t-(s-r)) (hd' : t-(s-r) ≤ 2*r)
     (x : ℝ) (hm : 0 < M)
     (hp : ∀ y, v (s-r) y ≤ M * (v s x)^(1-p) * exp (c/16*((y-x)^2/r))) :
     v t z ≤ (2*C/c + 2*C*M*sqrt (π/(c/16))) *
       (v s x)^(1-p*(C/(C+c/16))) * exp (8*(c/16)*((z-x)^2/r)) := by
   have hc := H.lower_pos
   have hC := H.upper_pos
-  have hs' : s ∈ Icc (1/4 : ℝ) 3 := ⟨by linarith [hs.1],by linarith [hs.2]⟩
-  have hu : s-r ∈ Icc (1/4 : ℝ) 3 := ⟨by linarith [hs.1],by linarith [hs.2]⟩
-  have hx : s ∈ Ioc (s-r) 3 := ⟨by linarith,hs'.2⟩
-  have hz : t ∈ Ioc (s-r) 3 := ⟨by linarith,ht.2⟩
+  have hs' : s ∈ Icc (1/4 : ℝ) T := ⟨by linarith [hs.1],by linarith [hs.2]⟩
+  have hu : s-r ∈ Icc (1/4 : ℝ) T := ⟨by linarith [hs.1],by linarith [hs.2]⟩
+  have hx : s ∈ Ioc (s-r) T := ⟨by linarith,hs'.2⟩
+  have hz : t ∈ Ioc (s-r) T := ⟨by linarith,ht.2⟩
   obtain ⟨hi,he⟩ := H.compose _ hu _ hx x
   obtain ⟨hj,he'⟩ := H.compose _ hu _ hz z
   rw [← he']
@@ -155,14 +166,14 @@ private theorem radius_bounds (n : ℕ) : radius n ∈ Ioc (0:ℝ) (1/2) := by
   exact ⟨by positivity, mul_le_of_le_one_right (by norm_num)
     (pow_le_one₀ (by norm_num) (by norm_num))⟩
 
-private theorem envelopes (hc : 0 < c) (hC : 0 < C) (hB : 0 < B) (n : ℕ) :
-    ∃ M : ℝ, 0 < M ∧ ∀ v K, GaussianFlow v K c C B →
-    ∀ s ∈ Icc (3/4 : ℝ) (9/4), ∀ x y, v (s-radius n) y ≤
+private theorem envelopes (T : ℝ) (hc : 0 < c) (hC : 0 < C) (hB : 0 < B) (n : ℕ) :
+    ∃ M : ℝ, 0 < M ∧ ∀ v K, GaussianWindow v K c C B T →
+    ∀ s ∈ Icc (3/4 : ℝ) T, ∀ x y, v (s-radius n) y ≤
       M * (v s x)^(1-(C/(C+c/16))^n) * exp (c/16*((y-x)^2/radius n)) := by
   induction n with
   | zero =>
     refine ⟨B,hB,fun v K H s hs x y => ?_⟩
-    have hu : s-radius 0 ∈ Icc (1/4 : ℝ) 3 := by
+    have hu : s-radius 0 ∈ Icc (1/4 : ℝ) T := by
       simp only [radius,pow_zero,mul_one,mem_Icc]
       constructor <;> linarith [hs.1,hs.2]
     rw [pow_zero,sub_self,rpow_zero,mul_one]
@@ -173,7 +184,7 @@ private theorem envelopes (hc : 0 < c) (hC : 0 < C) (hB : 0 < B) (n : ℕ) :
     refine ⟨2*C/c + 2*C*M*sqrt (π/(c/16)),by positivity,fun v K H s hs x y => ?_⟩
     obtain ⟨hr,hr'⟩ := radius_bounds n
     have he : radius (n+1) = radius n / 8 := by unfold radius; rw [pow_succ]; ring
-    have hu : s-radius (n+1) ∈ Icc (1/4 : ℝ) 3 :=
+    have hu : s-radius (n+1) ∈ Icc (1/4 : ℝ) T :=
       ⟨by linarith [hs.1],by linarith [hs.2]⟩
     rw [pow_succ,show c/16 * ((y-x)^2 / radius (n+1)) =
       8*(c/16)*((y-x)^2/radius n) by rw [he]; ring]
@@ -181,17 +192,17 @@ private theorem envelopes (hc : 0 < c) (hC : 0 < C) (hB : 0 < B) (n : ℕ) :
 
 /-- Lemma 1, with constants uniform over every flow satisfying the same
 two Gaussian estimates and the same strip bound. -/
-theorem multiscale_comparison (hc : 0 < c) (hC : 0 < C) (hB : 0 < B)
+theorem window_comparison (T : ℝ) (hc : 0 < c) (hC : 0 < C) (hB : 0 < B)
     {θ : ℝ} (hθ : 0 < θ) (hθ' : θ < 1) :
-    ∃ ε L : ℝ, 0 < ε ∧ 0 < L ∧ ∀ v K, GaussianFlow v K c C B →
-      ∀ s ∈ Icc (3/4 : ℝ) (9/4), ∀ t ∈ Icc (3/4 : ℝ) (9/4), ∀ x z : ℝ,
+    ∃ ε L : ℝ, 0 < ε ∧ 0 < L ∧ ∀ v K, GaussianWindow v K c C B T →
+      ∀ s ∈ Icc (3/4 : ℝ) T, ∀ t ∈ Icc (3/4 : ℝ) T, ∀ x z : ℝ,
       |s-t| ≤ ε^2 → |x-z| ≤ ε → v t z ≤ L * (v s x)^θ := by
   let q := C / (C+c/16)
   have hq : 0 < q := by unfold q; positivity
   have hq' : q < 1 := (div_lt_one (by positivity : 0 < C+c/16)).mpr (by linarith)
   obtain ⟨n,hn⟩ := (tendsto_pow_atTop_nhds_zero_of_lt_one hq.le hq').eventually
     (gt_mem_nhds (sub_pos.mpr hθ')) |>.exists
-  obtain ⟨M,hm,h⟩ := envelopes hc hC hB n
+  obtain ⟨M,hm,h⟩ := envelopes T hc hC hB n
   let r := radius n
   obtain ⟨hr,hr'⟩ := radius_bounds n
   have hr₀ : 0 < r := hr
@@ -200,7 +211,7 @@ theorem multiscale_comparison (hc : 0 < c) (hC : 0 < C) (hB : 0 < B)
   refine ⟨sqrt (r/2),max B (L*exp (c/4)),by positivity,lt_max_of_lt_left hB,
     fun v K H s hs t ht x z htime hspace => ?_⟩
   rw [sq_sqrt (by positivity)] at htime
-  have ht' : t ∈ Icc (1/4 : ℝ) 3 := ⟨by linarith [ht.1],by linarith [ht.2]⟩
+  have ht' : t ∈ Icc (1/4 : ℝ) T := ⟨by linarith [ht.1],by linarith [ht.2]⟩
   have hv := (H.values s ⟨by linarith [hs.1],by linarith [hs.2]⟩ x).1
   rcases le_total 1 (v s x) with hv'|hv'
   · exact (H.values _ ht' z).2.trans ((le_max_left _ _).trans
@@ -220,6 +231,18 @@ theorem multiscale_comparison (hc : 0 < c) (hC : 0 < C) (hB : 0 < B)
   exact mul_le_mul
     ((mul_le_mul_of_nonneg_left (exp_le_exp.mpr he') hl.le).trans (le_max_right _ _))
     (rpow_le_rpow_of_exponent_ge hv hv' hp) (by positivity) (le_trans hB.le (le_max_left _ _))
+
+/-- Lemma 1, with constants uniform over every flow satisfying the same
+two Gaussian estimates and the same strip bound. -/
+theorem multiscale_comparison (hc : 0 < c) (hC : 0 < C) (hB : 0 < B)
+    {θ : ℝ} (hθ : 0 < θ) (hθ' : θ < 1) :
+    ∃ ε L : ℝ, 0 < ε ∧ 0 < L ∧ ∀ v K, GaussianFlow v K c C B →
+      ∀ s ∈ Icc (3/4 : ℝ) (9/4), ∀ t ∈ Icc (3/4 : ℝ) (9/4), ∀ x z : ℝ,
+      |s-t| ≤ ε^2 → |x-z| ≤ ε → v t z ≤ L * (v s x)^θ := by
+  obtain ⟨ε,L,hε,hL,h⟩ := window_comparison 3 hc hC hB hθ hθ'
+  refine ⟨ε,L,hε,hL,fun v K H s hs t ht => ?_⟩
+  exact h v K ⟨hc,hC,hB,H.values,H.compose,H.bounds⟩ s ⟨hs.1,by linarith [hs.2]⟩
+    t ⟨ht.1,by linarith [ht.2]⟩
 
 end
 end LSV.Calibration.V5

@@ -64,7 +64,9 @@ private def planarCoordinateDifference (i : ℝ × ℝ → ℝ) (hi : Continuous
     (X Y : Ω → VectorPath d.T) (ξ : Ω) : C(Icc (0 : ℝ) d.T, ℝ) :=
   ⟨fun t => i (X ξ t)-i (Y ξ t), (hi.comp (X ξ).continuous).sub (hi.comp (Y ξ).continuous)⟩
 
-private theorem HasTwoDriverCoordinate.stopped_difference
+/-- Stopped difference for two solutions with pathwise integrable drifts.
+No bound on the drift outside the localization domain is needed. -/
+theorem HasTwoDriverCoordinate.stopped_difference_of_integrable
     (hc : relativeCompletedFiltration μ ℱ = ℱ)
     (c : TwoDriverScalarCoefficients) (i : ℝ × ℝ → ℝ) (hi : Continuous i)
     (X Y : Ω → VectorPath d.T)
@@ -75,8 +77,10 @@ private theorem HasTwoDriverCoordinate.stopped_difference
     (hUV : Martingale (fun t ξ => U t ξ * V t ξ) ℱ μ)
     (hX : d.HasTwoDriverCoordinate hT.le c i μ ℱ X U V)
     (hY : d.HasTwoDriverCoordinate hT.le c i μ ℱ Y U V)
-    (hDb : ∀ S : VectorPath d.T, IntegrableOn
-      (fun r => c.drift (r,S (scalarTimeClamp d.T hT.le r))) (Ioc 0 d.T))
+    (hDX : ∀ᵐ ξ ∂μ, IntegrableOn
+      (fun r => c.drift (r,X ξ (scalarTimeClamp d.T hT.le r))) (Ioc 0 d.T))
+    (hDY : ∀ᵐ ξ ∂μ, IntegrableOn
+      (fun r => c.drift (r,Y ξ (scalarTimeClamp d.T hT.le r))) (Ioc 0 d.T))
     (τ : Ω → Icc (0 : ℝ) d.T)
     (hτ : IsStoppingTime ℱ (fun ξ => (τ ξ : WithTop (Icc (0 : ℝ) d.T))))
     (R A : ℝ) (hR : 0 ≤ R) (hA : 0 ≤ A)
@@ -111,10 +115,10 @@ private theorem HasTwoDriverCoordinate.stopped_difference
   obtain ⟨J₂,K₂,hJ₂,hK₂,hEY⟩ := hY
   have hEZ : ∀ᵐ ξ ∂μ, ∀ t, Z ξ t = Z ξ ⟨0,le_rfl,hT.le⟩+
       ((J₁ ξ t-J₂ ξ t)+(K₁ ξ t-K₂ ξ t)) + ∫ r in Ioc 0 t.val,b r ξ := by
-    filter_upwards [hEX,hEY] with ξ hX hY t
+    filter_upwards [hEX,hEY,hDX,hDY] with ξ hX hY hdx hdy t
     have ht : Ioc 0 t.val ⊆ Ioc 0 d.T := Ioc_subset_Ioc_right t.2.2
     dsimp only [Z,planarCoordinateDifference,ContinuousMap.coe_mk,b]
-    rw [integral_sub ((hDb (X ξ)).mono_set ht) ((hDb (Y ξ)).mono_set ht), hX t, hY t]
+    rw [integral_sub (hdx.mono_set ht) (hdy.mono_set ht), hX t, hY t]
     unfold planarPathCoefficientIntegral
     ring
   have hprogX := adapted_path_coefficient_progressive ℱ X hXa
@@ -195,13 +199,15 @@ theorem planar_pathwise_unique_of_local_one_sided
       exact ⟨hp _ _ (hl.2.2.1 _ hx), hp _ _ (hl.2.2.1 _ hy)⟩
     have hfst (z : ℝ × ℝ) : |z.1| ≤ ‖z‖ := norm_fst_le z
     have hsnd (z : ℝ × ℝ) : |z.2| ≤ ‖z‖ := norm_snd_le z
-    obtain ⟨P,hP,hPg⟩ := HasTwoDriverCoordinate.stopped_difference (hT := hT)
+    obtain ⟨P,hP,hPg⟩ := HasTwoDriverCoordinate.stopped_difference_of_integrable (hT := hT)
       hc p Prod.fst continuous_fst X Y hXa hYa U V hU hV hUc hVc hUV hXp hYp
-      (hreg.integrable_drift hT.le p (fun _ _ _ h => h.1)) τ hτ (2*R) A (by positivity) hA (hS _ hfst)
+      (ae_of_all _ fun ξ => (hreg.integrable_drift hT.le p (fun _ _ _ h => h.1)) (X ξ))
+      (ae_of_all _ fun ξ => (hreg.integrable_drift hT.le p (fun _ _ _ h => h.1)) (Y ξ)) τ hτ (2*R) A (by positivity) hA (hS _ hfst)
       (hcoeff p (fun _ _ h => h.1))
-    obtain ⟨F,hF,hFg⟩ := HasTwoDriverCoordinate.stopped_difference (hT := hT)
+    obtain ⟨F,hF,hFg⟩ := HasTwoDriverCoordinate.stopped_difference_of_integrable (hT := hT)
       hc f Prod.snd continuous_snd X Y hXa hYa U V hU hV hUc hVc hUV hXf hYf
-      (hreg.integrable_drift hT.le f (fun _ _ _ h => h.2)) τ hτ (2*R) A (by positivity) hA (hS _ hsnd)
+      (ae_of_all _ fun ξ => (hreg.integrable_drift hT.le f (fun _ _ _ h => h.2)) (X ξ))
+      (ae_of_all _ fun ξ => (hreg.integrable_drift hT.le f (fun _ _ _ h => h.2)) (Y ξ)) τ hτ (2*R) A (by positivity) hA (hS _ hsnd)
       (hcoeff f (fun _ _ h => h.2))
     let k (r : ℝ) := 2*L r+(L r)^2+2*ell r
     have hk : IntegrableOn k (Ioc 0 d.T) :=

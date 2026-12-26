@@ -2,7 +2,7 @@
 
 Ce guide suit la numérotation de la V5 de *Existence faible et calibration exacte des modèles de volatilité locale stochastique — Existence forte pour un facteur autonome*. Il présente les résultats du manuscrit et indique la portée des preuves Lean. Les guides de la [preuve directe](PREUVE_DIRECTE.md) et de [l’existence forte](EXISTENCE_FORTE.md) conservent leur numérotation antérieure.
 
-**Existence faible sur les chemins.** [weak_smooth](../LSV/Calibration/V5/WeakSolution.lean) donne les conclusions (i) à (iii) du théorème 1 avec les hypothèses V5 sur le facteur, la corrélation et la variance physique. La cible scalaire conserve une hypothèse supplémentaire de dérivée seconde bornée. [weak_of_score](../LSV/Calibration/V5/WeakSolution.lean) permet de remplacer cette hypothèse par les estimations de score sur la courbe scalaire. [strong_smooth et strong_of_score](../LSV/Calibration/V5/StrongSolution.lean) réalisent cette même loi sur les bases prescrites du corollaire 1.
+**Théorème 1 et corollaire 1.** [weak_existence et strong_existence](../LSV/Calibration/V5/Theorem.lean) construisent une loi faible exactement calibrée sous (H), (L) et (C), puis une réalisation forte de la même loi sous les hypothèses du corollaire. La cible est borélienne en temps et lipschitzienne en espace. L’estimation de score de la proposition 1 est déduite de (H).
 
 ## Utilisation
 
@@ -11,6 +11,13 @@ import LSV.Calibration.V5
 
 open LSV.Calibration.V5
 
+#check Target.scalar_proposition
+#check Target.unique_prices
+#check Elliptic.scores
+#check weak_existence
+#check strong_existence
+#check Logarithmic.strong
+#check Multiplicative.existence
 #check Target.price_density
 #check multiscale_comparison
 #check Bounds.coefficient_control
@@ -40,25 +47,25 @@ open LSV.Calibration.V5
 #check calibrated_strong_rescaling
 ~~~
 
-L’import [Analysis](../LSV/Calibration/V5/Analysis.lean) suffit pour les estimations et la reconstruction à rang fini. [Existence](../LSV/Calibration/V5/Existence.lean) donne les résultats sur les trajectoires. Le [client de vérification](../verification/V5Axioms.lean) utilise le multiplicateur discontinu de la remarque 2 avec une loi de la classe antérieure.
+L’import [Analysis](../LSV/Calibration/V5/Analysis.lean) suffit pour les estimations et la reconstruction à rang fini. [Theorem](../LSV/Calibration/V5/Theorem.lean) donne les deux théorèmes d’existence. Le [client de vérification](../verification/V5Axioms.lean) applique `Logarithmic.strong` aux données de la remarque 2.
 
 | Résultat V5 | Preuve Lean sur cette branche | Portée |
 | --- | --- | --- |
 | Proposition 1, densité | [Target.price_density](../LSV/Calibration/V5/JointDensity.lean), [Elliptic.kernel](../LSV/Calibration/V5/ScalarKernel.lean) | Sous (H), densité continue et positive, bornes du mélange gaussien, minoration sur les bandes compactes et conservation de l’espérance du prix |
-| Proposition 1, (15) et (26) | [Scalar](../LSV/Calibration/V5/Scalar.lean), [ScoreCover](../LSV/Calibration/V5/ScoreCover.lean), [ScoreBands](../LSV/Calibration/V5/ScoreBands.lean) | (15) pour les cibles de la classe antérieure, compensation pour une estimation locale donnée, (26) à partir des bandes |
+| Proposition 1, (15) et (26) | [Target.scalar_proposition](../LSV/Calibration/V5/ScalarProposition.lean), [Elliptic.scores](../LSV/Calibration/V5/ScalarBands.lean), [ScoreBands](../LSV/Calibration/V5/ScoreBands.lean) | Dérivée faible et estimation dyadique sous (H) avec constante indépendante de la loi initiale, puis sommation |
 | Lemme 1 | [multiscale_comparison](../LSV/Calibration/V5/Multiscale.lean) | Comparaison uniforme sous les bornes gaussiennes et la composition des noyaux |
 | Lemme 2 | [Bounds.coefficient_control](../LSV/Calibration/V5/Coefficients.lean) | Version conditionnelle de (30) pour toute loi de facteur admissible, avant intégration en prix |
 | Proposition 2 | [Problem.gap et Problem.optimality](../LSV/Calibration/V5/Optimality.lean), [Stage.optimality](../LSV/Calibration/V5/Gibbs.lean), [Stage.continuous_solution](../LSV/Calibration/V5/Continuity.lean) | Identité exacte, deux optimiseurs uniques, énergie et continuité pour une réalisation continue de la cible |
 | Évolution locale et lemme 3 | [finite_rank_local](../LSV/Calibration/V5/LocalExistence.lean), [Start.entry](../LSV/Calibration/V5/InitialEnergy.lean) | Courbe scalaire construite sous (H), solution de (40) sur un intervalle positif et borne (41) pour la valeur optimale sous les hypothèses V5 |
 | Énergie, (43) et (45) | [Band.evolution](../LSV/Calibration/V5/EnergyEvolution.lean), [Stage.energy_rate_average](../LSV/Calibration/V5/EnergyRate.lean) | Identité intégrale sur toute bande de résolution et calcul de la production sous l’identité faible du score |
-| (47) et prolongement | [Bounds.integrated_dissipation](../LSV/Calibration/V5/IntegratedRate.lean), [finite_rank_global](../LSV/Calibration/V5/Global.lean), [finite_rank_global_smooth](../LSV/Calibration/V5/ScoredCoupling.lean) | Borne uniforme et existence globale à chaque rang avec le score scalaire requis, construit en particulier sous SecondDerivative |
+| (47) et prolongement | [Bounds.integrated_dissipation](../LSV/Calibration/V5/IntegratedRate.lean), [finite_rank_global](../LSV/Calibration/V5/Global.lean), [Target.score_data](../LSV/Calibration/V5/ScalarProposition.lean) | Borne uniforme et existence globale à chaque rang avec le score construit sous (H) |
 | Compacité et équation du plan | [Sequence.compactness](../LSV/Calibration/V5/StrongDensity.lean), [equation_exists](../LSV/Calibration/V5/Equation.lean), [equation_exists_smooth](../LSV/Calibration/V5/Physical.lean) | Un seul choix de densité et de courbe pour tous les tests, sous le même contrôle scalaire que ci-dessus |
 | (9) et (12) | [Equation.physical_conditional](../LSV/Calibration/V5/Physical.lean) | Identification du moment physique pour toute réalisation des lois marginales, sous (9) |
 | (13) et (14) | [Equation.superposition](../LSV/Calibration/V5/PathLaw.lean), [nonexit](../LSV/Calibration/V5/PathConfinement.lean), [sde](../LSV/Calibration/V5/PathSDE.lean), [Sequence.plane_sobolev](../LSV/Calibration/V5/Sobolev.lean) | Reconstruction de la loi sur les chemins et régularité des prolongements par zéro |
-| Théorème 1 | [weak_of_score et weak_smooth](../LSV/Calibration/V5/WeakSolution.lean) | Même loi pour toutes les conclusions sous le contrôle du score ou sous SecondDerivative |
+| Théorème 1 | [weak_existence](../LSV/Calibration/V5/Theorem.lean) | Même loi pour toutes les conclusions sous (H), (L) et (C) |
 | Lemme 4 | [Sequence.Limit.log_regular](../LSV/Calibration/V5/LogRegularity.lean), [Selected](../LSV/Calibration/V5/Selection.lean) | Dérivée faible du logarithme sur les bandes pour la loi limite du théorème 1 |
-| Corollaire 1 | [strong_of_score et strong_smooth](../LSV/Calibration/V5/StrongSolution.lean) | Même loi, calibration physique et application borélienne commune à toutes les bases prescrites |
-| Remarques 1 et 2 | [Multiplicative](../LSV/Autonomous/Application.lean), [Logarithmic](../LSV/Calibration/V5/Logarithmic.lean) | Modèle multiplicatif antérieur, vérifications analytiques du cas logarithmique |
+| Corollaire 1 | [strong_existence](../LSV/Calibration/V5/Theorem.lean) | Même loi, calibration physique et application borélienne commune à toutes les bases prescrites |
+| Remarques 1 et 2 | [Multiplicative.existence](../LSV/Calibration/V5/MultiplicativeTheorem.lean), [Logarithmic.strong](../LSV/Calibration/V5/ExampleStrong.lean) | Applications de la V5, y compris les conditions d’unicité du facteur |
 
 ## Données et conditions (H), (L), (C)
 
@@ -195,7 +202,7 @@ $$
 
 `score_cover` prouve cette compensation et la sommation sur un recouvrement dénombrable. La décroissance gaussienne des hauteurs sur la grille donne une somme finie. Le retour aux variables initiales produit $\tau^{1-j/2}$. Pour mélanger les départs, on teste la dérivée contre une fonction lisse, applique Hölder puis la concavité de la puissance $1/j'$. La convergence des lois sur les tests bornés passe cette inégalité à la limite. La dualité $L^{j'}$ représente la dérivée sur chaque bande. L’unicité comme mesure signée recolle les représentants. Des tests séparés et une famille dénombrable dense en norme $C^1$ donnent la dérivée sur presque toute section. Cauchy–Schwarz donne $j=1$ à partir de $j=2$.
 
-Enfin la somme sur les bandes dyadiques donne $\int_0^T t^j Q_t(|S|^j)\,dt<\infty$ et $\int_\delta^T Q_t(|S|^j)\,dt<\infty$ pour $\delta>0$ (26). `ScoreBands.summation` utilise uniquement (15). `scalar_score_bands` vérifie (15) pour la cible de la version 2.3. La construction du noyau sous (H) et l’estimation intérieure sont vérifiées. Il reste à appliquer celle-ci aux régularisations du noyau puis à transférer les bornes au score du mélange.
+Enfin la somme sur les bandes dyadiques donne $\int_0^T t^j Q_t(|S|^j)\,dt<\infty$ et $\int_\delta^T Q_t(|S|^j)\,dt<\infty$ pour $\delta>0$ (26). `ScoreBands.summation` utilise uniquement (15). [Elliptic.scalar_interior](../LSV/Calibration/V5/ScalarInterior.lean) contrôle les régularisations du noyau par la borne intérieure. [Elliptic.dirac_score](../LSV/Calibration/V5/DiracScore.lean) combine le recouvrement mobile et la compensation. [MixtureScore](../LSV/Calibration/V5/MixtureScore.lean) passe aux lois initiales arbitraires par Hölder. Les tests de dérivée et [le passage à la limite par Fatou](../LSV/Calibration/V5/ScalarFatou.lean) donnent le score de la densité elle-même.
 
 ## Reconstruction conditionnelle, lemme 2 et proposition 2
 
@@ -327,7 +334,7 @@ $$
 \le C.
 $$
 
-La constante ne dépend ni du rang ni de la pénalité. [finite_rank_global_smooth](../LSV/Calibration/V5/ScoredCoupling.lean) construit également la loi scalaire et son score sous l’hypothèse supplémentaire de dérivée seconde bornée de la cible. Le test Lean `ConstantPriceTest.global_moments` garde les coefficients du facteur, la variance physique, la corrélation et la loi singulière de la remarque 2 avec $a\equiv1$. La cible à angle de la remarque 2 est vérifiée séparément pour la densité scalaire et la résolution locale.
+La constante ne dépend ni du rang ni de la pénalité. [finite_rank_global_smooth](../LSV/Calibration/V5/ScoredCoupling.lean) construit également la loi scalaire et son score sous l’hypothèse supplémentaire de dérivée seconde bornée de la cible. Le test Lean `ConstantPriceTest.global_moments` garde les coefficients du facteur, la variance physique, la corrélation et la loi singulière de la remarque 2 avec $a\equiv1$. Le test `corner_strong` vérifie la réalisation forte avec la cible à angle du manuscrit.
 
 ### Puissances des scores
 
@@ -417,7 +424,7 @@ $$
 +\big(s(s-1)\sigma^2/2-s\kappa\big)y^s
 $$
 
-donne pour $s=-m$ un terme dominant négatif au voisinage de zéro. L’échelle est constante, $\ell=0$, $k=3\sigma\rho/2$, $|d|\le C(1+y^{-1})$. La borne $(y/z)^\beta\le(y^{2\beta}+z^{-2\beta})/2$ et $2\beta<m$ donnent les puissances. Le seuil vaut $2m/(m+2)$. Une corrélation déterministe en temps donne l’autonomie et l’unicité du facteur. Pour une corrélation dépendant du prix, le résultat faible subsiste. [Application](../LSV/Autonomous/Application.lean) fournit ce cas dans la classe de cibles antérieure.
+donne pour $s=-m$ un terme dominant négatif au voisinage de zéro. L’échelle est constante, $\ell=0$, $k=3\sigma\rho/2$, $|d|\le C(1+y^{-1})$. La borne $(y/z)^\beta\le(y^{2\beta}+z^{-2\beta})/2$ et $2\beta<m$ donnent les puissances. Le seuil vaut $2m/(m+2)$. Une corrélation déterministe en temps donne l’autonomie et l’unicité du facteur. Pour une corrélation dépendant du prix, le résultat faible subsiste. [Multiplicative.existence](../LSV/Calibration/V5/MultiplicativeTheorem.lean) reprend les bornes polynomiales et la comparaison du facteur de la [preuve antérieure](../LSV/Autonomous/Application.lean) pour appliquer la V5 sous (H).
 
 **Remarque 2.** Sur le même intervalle, prendre $a=1+\min(|x|,1)$, $b=2/y$, $\eta=1$ et
 
@@ -436,19 +443,22 @@ $$
 
 Dans cet exemple, $U$ diverge aux deux bords et $e^{-U}\le e^{-1}/(1+y^2)$. À zéro, $R$ et les dérivées sont au plus d’ordre $y^{-2}$, absorbé par $e^{2U}$. Pour $\alpha<2$, $R e^{-\alpha U}$ diverge à ce bord. Le multiplicateur discontinu disparaît de $\bar V$. Le facteur oscillant est compris entre $3/2$ et $5/2$, ses dérivées premières sont bornées par $1/2$, donc $c_V$ est borné et $|\ell|\le2/3$. De $\rho'=y/((1+y^2)D_0^{3/2})$ et $k=\rho'+(\rho/2)\partial_y\log\bar V$ résulte $|k|\le2$. On a $\omega^{-\beta}=D_0^{\beta/2}\le R$ pour $1<\beta<2$. Ainsi $\beta_*=2$ convient. Les coefficients du facteur sont localement lipschitziens à l’intérieur.
 
-Avec $X_0=0$ et $Y_0$ de densité $y^{-2}\mathbf 1_{\{y\ge1\}}$, le moment de $U$ est fini par intégrabilité de $(1+\log y)y^{-2}$ à l’infini et le second moment est infini. [ExampleInitial](../LSV/Calibration/V5/ExampleInitial.lean) construit cette loi jointe, vérifie la condition initiale (5) et démontre la divergence du second moment. La dérivée seconde distributionnelle de $a$ est $2\delta_0-\delta_{-1}-\delta_1$. Le manuscrit conclut à l’existence faible et forte et à (14) pour $1<r<4/3$. **Cette application complète reste hors de la portée de `relative_existence`.**
+Avec $X_0=0$ et $Y_0$ de densité $y^{-2}\mathbf 1_{\{y\ge1\}}$, le moment de $U$ est fini par intégrabilité de $(1+\log y)y^{-2}$ à l’infini et le second moment est infini. [ExampleInitial](../LSV/Calibration/V5/ExampleInitial.lean) construit cette loi jointe, vérifie la condition initiale (5) et démontre la divergence du second moment. La dérivée seconde distributionnelle de $a$ est $2\delta_0-\delta_{-1}-\delta_1$. [Logarithmic.strong](../LSV/Calibration/V5/ExampleStrong.lean) démontre l’existence faible et forte avec (14) pour $1<r<4/3$. La [comparaison sur des compacts](../LSV/Calibration/V5/OpenComparison.lean) s’applique malgré la singularité en zéro.
 
-**Deux obstructions.** Si $a=\eta=1$, $b=\rho=0$, $I=\mathbb R$, $U=R=1+y^2$ et le départ est nul, $V=e^{x^4}$ donne $\bar V=1$. Son intégrale sous la cible gaussienne est pourtant infinie à toute date positive. Les seuls rapports ne garantissent donc pas (i). Avec $V=1$ et $\rho=1$, les bruits coïncident et $Y_t=X_t+t/2$. L’occupation est portée par une surface de mesure nulle, ce qui empêche (iii).
+**Deux obstructions.** Si $a=\eta=1$, $b=\rho=0$, $I=\mathbb R$, $U=R=1+y^2$ et le départ est nul, $V=e^{x^4}$ donne $\bar V=1$. Son intégrale sous la cible gaussienne est pourtant infinie à toute date positive. Les seuls rapports ne garantissent donc pas (i). Avec $V=1$ et $\rho=1$, les bruits coïncident et $Y_t=X_t+t/2$. L’occupation est portée par une surface de mesure nulle, ce qui empêche (iii). [Obstructions](../LSV/Calibration/V5/Obstructions.lean) établit la divergence gaussienne et la singularité de toute mesure non nulle portée par ce graphe.
 
 ## Portée exacte de l’API d’existence
 
-- `weak_smooth` construit la solution de (13) et les trois propriétés du théorème 1 pour la cible de classe `SecondDerivative`. La condition (9) porte sur les couplages scalaires vérifiant l’équation de prix. `weak_of_score` travaille directement sur un tel couplage muni de `ScoreData`. Les deux résultats acceptent un écart de corrélation variable et une croissance logarithmique du potentiel.
+- `Target.prices` fixe la marginale à partir du départ. `Target.unique_prices` prouve l’unicité de cette courbe parmi les solutions de l’équation scalaire sur $[0,T]$. `select` construit la loi jointe avant le test (9). `weak_existence` demande (9) uniquement sur cette courbe pour identifier le moment physique. `strong_existence` ajoute l’autonomie et l’unicité trajectorielle du facteur pour la marginale initiale donnée.
+
+Les interfaces spécialisées suivantes restent disponibles.
+
 - `calibrated_weak_rescaling` conserve les données `Interval.Target`, `Interval.Bounds` et `Interval.Potential.Initial` de la classe 2.3 pour la variance de base. Une seule solution sélectionnée fonctionne pour tout `Scale` satisfaisant (9) sur sa cible. `Restored` fournit le dénominateur borélien positif, l’égalité ponctuelle du coefficient et l’identité conditionnelle sur chaque réalisation de cette loi.
 - `strong_smooth` et `strong_of_score` ajoutent `Autonomous d` et `FactorUnique d μ` pour la marginale initiale considérée. La rotation des bruits accepte une corrélation arbitrairement proche des extrémités.
 - `calibrated_strong_rescaling` ajoute `Interval.Autonomous` et `Interval.FactorUnique`. Le choix de l’application forte précède celui de l’échelle. `Scale.admissible_of_bounded` suffit pour une échelle bornée même si elle tend vers zéro.
 - `relative_existence` part de la variance physique V5. La réduction construit elle-même le modèle normalisé et son ancrage. `Restored.physical` fournit directement la formule conditionnelle avec la variance initiale $V$. `AdditionalBounds` demande encore une corrélation uniformément séparée de $\pm1$, une minoration $U\ge1+c y^2$ et le contrôle exponentiel des dérivées et de $R$ pour tout exposant positif. `SecondDerivative` impose les deux dérivées spatiales faibles bornées de la cible. La condition (9) est fournie pour toute réalisation de la cible scalaire. Le cas borné se déduit de `Bounds.scaleIntegrable_of_bounded`. Aucune solution faible jointe n’est fournie en entrée.
 
-La généralisation au seul (H) demande encore de construire la borne de score (15).
+La preuve directe de `weak_existence` utilise `Target.score_data` et ne passe pas par la réduction `relative_existence`.
 
 ## Vérification locale
 

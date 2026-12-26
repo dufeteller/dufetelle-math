@@ -27,7 +27,7 @@ theorem tail_exponent {j θ : ℝ} (hj : 1 < j) (ht : 1-1/j < θ) :
   rw [mul_sub,mul_one,mul_one_div_cancel hp.ne'] at h
   exact h
 
-private theorem compensation {j θ b L u : ℝ} (hj : 1 < j) (ht : 0 < θ)
+theorem score_compensation {j θ b L u : ℝ} (hj : 1 < j) (ht : 0 < θ)
     (hb : 0 < b) (hL : 0 < L) (hu : 0 < u) (h : b ≤ L * u^θ) (g : ℝ) :
     |g|^j / u^(j-1) ≤ (L/b)^((j-1)/θ) * |g|^j := by
   let k := (j-1)/θ
@@ -76,7 +76,7 @@ theorem score_cover {c C B j θ : ℝ} (hc : 0 < c) (hC : 0 < C) (hB : 0 < B)
   have hh : ∀ w ∈ Q i, |g w|^j / v w.1 w.2 ^ (j-1) ≤ (L/b)^k * |g w|^j := by
     intro w hw
     obtain ⟨hs,hz⟩ := hQ i w hw
-    apply compensation hj hθ hb hL (H.values _ (hi hs) _).1
+    apply score_compensation hj hθ hb hL (H.values _ (hi hs) _).1
     apply csSup_le ((hn i).image _)
     rintro _ ⟨z,hzu,rfl⟩
     exact h v K H _ hs _ (htU i z hzu) _ _ (hz z hzu).1 (hz z hzu).2

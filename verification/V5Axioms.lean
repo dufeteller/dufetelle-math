@@ -29,6 +29,10 @@ run_cmd do
 open MeasureTheory LSV LSV.Calibration.V5
 set_option autoImplicit false
 
+#print axioms LSV.Calibration.V5.Elliptic.scores
+#print axioms LSV.Calibration.V5.Target.scalar_proposition
+#print axioms LSV.Calibration.V5.weak_existence
+#print axioms LSV.Calibration.V5.strong_existence
 #print axioms LSV.Calibration.V5.Bounds.normalized_powers
 #print axioms LSV.Calibration.V5.multiscale_comparison
 #print axioms LSV.Calibration.V5.score_cover
@@ -268,3 +272,21 @@ example {m M L B : ℝ} (hm : 0 < m) :
       (∫ w in Parabolic.cylinder (1/4), |U.g w|^(6:ℝ)) ≤ D*B^(6:ℝ) := by
   obtain ⟨D,hD,H⟩ := Parabolic.interior_gradient hm M L (by norm_num : (1:ℝ) ≤ 6)
   exact ⟨D,hD,fun h => H h⟩
+
+#print axioms LSV.Calibration.V5.Multiplicative.existence
+#print axioms LSV.Calibration.V5.LocalFactorBounds.unique
+#print axioms LSV.Calibration.V5.Logarithmic.strong
+
+open LSV.Calibration.V5.Logarithmic in
+theorem corner_strong.{u} {T : ℝ} (hT : 0 < T) :
+    ∃ S : Solution (target hT) (bounds hT) initialLaw ((target hT).prices initialLaw),
+      S.Calibrated ∧ StronglyRealizable.{u} S ∧
+        ∀ δ r : ℝ, 0 < δ → 1 < r → r < 4/3 →
+          Interval.Sobolev (data hT).scalarModel ((data hT).scalarModel.extended S.p) δ r := by
+  obtain ⟨S,_,he,hs⟩ := Logarithmic.strong.{u} hT
+  exact ⟨S,he,hs,fun _ _ hδ hr hr' => S.regular hδ ((exponents hT).mpr ⟨hr,hr'⟩)⟩
+
+#print axioms corner_strong
+
+#print axioms LSV.Calibration.V5.quartic_scale
+#print axioms LSV.Calibration.V5.graph_singular
