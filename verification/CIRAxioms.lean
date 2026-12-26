@@ -326,3 +326,34 @@ example (D : Market) {K : ℝ≥0} (hr : D.Spatial K) {β : ℝ × ℝ → ℝ}
   exact ⟨u,hs,hb⟩
 
 end CIRClient
+
+#print axioms LSV.Calibration.CIR.Stage.joint_fst
+#print axioms LSV.Calibration.CIR.Stage.joint_potential
+#print axioms LSV.Calibration.CIR.Sequence.weighted_exists
+#print axioms LSV.Calibration.CIR.Sequence.plain_exists
+#print axioms LSV.Calibration.CIR.Sequence.first_tail
+#print axioms LSV.Calibration.CIR.Sequence.narrow_limit
+#print axioms LSV.Calibration.CIR.Sequence.strip_budget
+#print axioms LSV.Calibration.CIR.Sequence.lowMass_strip
+
+namespace CIRClient
+
+open scoped Topology
+open Filter
+set_option maxHeartbeats 850000 in
+example (D : Market) :
+    ∃ (φ : ℕ → smoothCompactTests) (F : Calibration.CIR.Sequence D accessible atZero φ)
+      (σ : ℕ → ℕ) (ν : ℝ → ProbabilityMeasure (ℝ × ℝ)), StrictMono σ ∧
+      ContinuousOn ν (Set.Icc 0 D.T) ∧ ν 0 = atZero ∧
+      (∀ t, Tendsto (fun n => F.law (σ n) t) atTop (𝓝 (ν t))) ∧
+      ∀ n : ℕ, ∀ r > 0, (∫ s in Set.Icc (D.T/2) D.T, F.lowMass n r s) ≤
+        r^F.α * F.stripCap (D.T/2) := by
+  obtain ⟨φ,hφ⟩ := Calibration.V5.Tests.exists_core
+  obtain ⟨F,_,_,_⟩ := Calibration.CIR.Sequence.weighted_exists D accessible φ (b := 4)
+    (by norm_num [accessible,Parameters.ν]) (zero_initial weighted.U).1
+    (by change Integrable _ (Measure.dirac ((0,0) : ℝ × ℝ)); exact integrable_dirac (by simp))
+  obtain ⟨σ,hσ,ν,hc,h₀,_,_,hn⟩ := F.narrow_limit hφ
+  exact ⟨φ,F,σ,ν,hσ,hc,h₀,hn,fun n _ hr =>
+    (F.lowMass_strip n (τ := D.T/2) ⟨half_pos D.pos,by linarith [D.pos]⟩ hr).2⟩
+
+end CIRClient

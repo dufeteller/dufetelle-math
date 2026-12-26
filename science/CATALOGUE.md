@@ -738,6 +738,23 @@ after `import LSV.Calibration.CIR.Partition`. [Lean source](../LSV/Calibration/C
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Control of the lower boundary layer on positive time strips
+
+`dfm.calibration.cir-low-mass` · Level B · Certified
+
+**Hypotheses.** Either sequence of finite-rank laws, a positive strip start and a positive radius.
+
+**Conclusion.** Integrated conditional mass below r is bounded uniformly in rank by the strip constant times r raised to a positive exponent.
+
+**Formal proof.** Control a negative moment directly by the weighted Lyapunov cost or through the unweighted Fisher information, then integrate the sectional bound.
+
+**Scope.** The strip constant depends on the distance from the initial date.
+
+Lean declaration `LSV.Calibration.CIR.Sequence.lowMass_strip`
+after `import LSV.Calibration.CIR.LowMass`. [Lean source](../LSV/Calibration/CIR/LowMass.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Corrected moments for a finite CIR family with either entropy
 
 `dfm.calibration.cir-projection` · Level B · Certified
@@ -1333,6 +1350,23 @@ after `import LSV.Calibration.CIR.TimePrice`. [Lean source](../LSV/Calibration/C
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Simultaneous narrow convergence on the closed half-plane
+
+`dfm.calibration.cir-narrow-limit` · Level B · Certified
+
+**Hypotheses.** A common countable separating test core and a sequence from either uniform estimate.
+
+**Conclusion.** One strict subsequence converges at every date to a narrowly continuous curve on the closed half-plane with the initial joint law and prescribed price marginals.
+
+**Formal proof.** Use tightness, the rank-dependent penalty error and Lipschitz bounds for each corrected moment. Extract at rational times, then use separation on a compact set of laws.
+
+**Scope.** Narrow convergence does not itself identify the calibrated flux.
+
+Lean declaration `LSV.Calibration.CIR.Sequence.narrow_limit`
+after `import LSV.Calibration.CIR.Extraction`. [Lean source](../LSV/Calibration/CIR/Extraction.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Smooth superlinear CIR potential from a first moment
 
 `dfm.calibration.cir-plain-potential` · Level B · Certified
@@ -1483,6 +1517,23 @@ after `import LSV.Calibration.V5.Sobolev`. [Lean source](../LSV/Calibration/V5/S
 
 Lean declaration `LSV.Calibration.CIR.Scheme.energy_identity`
 after `import LSV.Calibration.CIR.EnergyIdentity`. [Lean source](../LSV/Calibration/CIR/EnergyIdentity.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### Uniform integrability of the approximating factor marginals
+
+`dfm.calibration.cir-first-tail` · Level B · Certified
+
+**Hypotheses.** A sequence of corrected moment solutions with a superlinear potential and the uniform budget of either regime.
+
+**Conclusion.** Above a sufficiently high threshold the first moment tail is arbitrarily small at every date and rank, as in (7.1).
+
+**Formal proof.** Use the ratio U(y)/y at infinity and compare the potential expectation to the larger of the initial and finite-rank bounds.
+
+**Scope.** A uniform bound on the first moment alone would be insufficient.
+
+Lean declaration `LSV.Calibration.CIR.Sequence.first_tail`
+after `import LSV.Calibration.CIR.Tail`. [Lean source](../LSV/Calibration/CIR/Tail.lean)
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 

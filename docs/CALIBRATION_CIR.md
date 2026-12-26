@@ -57,6 +57,13 @@ open LSV.Calibration.CIR
 #check Stage.signed_budget
 #check Stage.temporal_budget
 #check plain_uniform
+#check Stage.joint_integral
+#check Sequence.weighted_exists
+#check Sequence.plain_exists
+#check Sequence.first_tail
+#check Sequence.narrow_limit
+#check Sequence.strip_budget
+#check Sequence.lowMass_strip
 ~~~
 
 ## Le bord du demi-axe
@@ -252,9 +259,22 @@ $
  \int_0^T s^m Q_s[I+X]\,ds \le K_m,\qquad 0<t\le T.
 $
 
+## Convergence étroite à toutes les dates (§7.1)
+
+Pour chaque famille dénombrable de tests, [Sequence.weighted_exists et Sequence.plain_exists](../LSV/Calibration/CIR/Sequence.lean) construisent les approximations de rang $n+1$ avec $\varepsilon_n=1/(n+1)$. À date positive, la [loi jointe](../LSV/Calibration/CIR/Joint.lean) a pour mesure $Q_t(dx)u_n(t,x,y)\,dy$ sur $y>0$. À la date initiale on conserve $\mu_0$, même lorsqu’elle charge le bord. La [désintégration du potentiel](../LSV/Calibration/CIR/JointCost.lean) identifie son espérance à la quantité contrôlée par (5.3) ou (6.7).
+
+- [Sequence.first_tail](../LSV/Calibration/CIR/Tail.lean) prouve (7.1) uniformément en rang et en date, en utilisant $U(y)/y\to\infty$.
+- Les [accroissements des moments corrigés](../LSV/Calibration/CIR/Increments.lean) sont bornés par une constante propre au test multipliée par la durée. L’écart au vrai moment est au plus $\sqrt{\varepsilon_n K}$.
+- La [tension sur le demi-plan fermé](../LSV/Calibration/CIR/Tightness.lean) et le cœur de tests de la V5 donnent [Sequence.narrow_limit](../LSV/Calibration/CIR/Extraction.lean). Une même sous-suite converge à toute date vers une courbe étroitement continue $\mu_t$ avec la loi initiale et les premières marginales $Q_t$.
+- [Sequence.strip_budget](../LSV/Calibration/CIR/StripBound.lean) borne l’intégrale sur $[\tau,T]$ du moment d’ordre $-\alpha$ et des deux énergies $X_w+I_w$. Dans le régime sans poids, $w=1$ et $0<\alpha<\min(\nu,1/2)$. [Sequence.lowMass_strip](../LSV/Calibration/CIR/LowMass.lean) en déduit
+$
+ \int_\tau^T Q_t\left[\int_0^r u_n(t,x,y)\,dy\right]dt\le C_\tau r^\alpha.
+$
+Cette dernière estimation est intégrée en temps. Elle ne donne pas une borne conditionnelle uniforme en $(t,x)$ pour le théorème 3.
+
 ## Portée et vérification
 
-Ces résultats établissent des propriétés nécessaires de la loi du facteur et la partie verticale de la comparaison. L’évolution à rang fini est globale et vérifie (4.5) et (4.6). La borne (5.3) est uniforme en rang. Sous (T), il en va de même de (6.7). Le critère spatial alternatif (6.3) et le passage à la limite restent à établir. L’occupation nulle ne signifie pas que les trajectoires évitent zéro. Le chapitre ne déduit pas encore les théorèmes d’existence 1 et 2, ni les critères 3 et 4. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Ces résultats établissent des propriétés nécessaires de la loi du facteur et la partie verticale de la comparaison. L’évolution à rang fini est globale et vérifie (4.5) et (4.6). La borne (5.3) est uniforme en rang. Sous (T), il en va de même de (6.7). La convergence étroite du §7.1 est établie. Le critère spatial alternatif (6.3), la convergence forte des densités et le passage aux flux restent à établir. L’occupation nulle ne signifie pas que les trajectoires évitent zéro. Le chapitre ne déduit pas encore les théorèmes d’existence 1 et 2, ni les critères 3 et 4. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests et les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang depuis $(0,0)$ et les dépendances axiomatiques de chaque déclaration.
 

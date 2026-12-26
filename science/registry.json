@@ -1526,6 +1526,76 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-first-tail",
+      "title": "Uniform integrability of the approximating factor marginals",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Sequence.first_tail",
+      "import_module": "LSV.Calibration.CIR.Tail",
+      "keywords": [
+        "CIR",
+        "uniform integrability",
+        "first moment"
+      ],
+      "status": "certified",
+      "hypotheses": "A sequence of corrected moment solutions with a superlinear potential and the uniform budget of either regime.",
+      "conclusion": "Above a sufficiently high threshold the first moment tail is arbitrarily small at every date and rank, as in (7.1).",
+      "proof": "Use the ratio U(y)/y at infinity and compare the potential expectation to the larger of the initial and finite-rank bounds.",
+      "limits": "A uniform bound on the first moment alone would be insufficient.",
+      "related": [
+        "dfm.calibration.cir-plain-uniform",
+        "dfm.calibration.cir-weighted-uniform"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-narrow-limit",
+      "title": "Simultaneous narrow convergence on the closed half-plane",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Sequence.narrow_limit",
+      "import_module": "LSV.Calibration.CIR.Extraction",
+      "keywords": [
+        "CIR",
+        "compactness",
+        "Prokhorov",
+        "narrow convergence"
+      ],
+      "status": "certified",
+      "hypotheses": "A common countable separating test core and a sequence from either uniform estimate.",
+      "conclusion": "One strict subsequence converges at every date to a narrowly continuous curve on the closed half-plane with the initial joint law and prescribed price marginals.",
+      "proof": "Use tightness, the rank-dependent penalty error and Lipschitz bounds for each corrected moment. Extract at rational times, then use separation on a compact set of laws.",
+      "limits": "Narrow convergence does not itself identify the calibrated flux.",
+      "related": [
+        "dfm.calibration.cir-first-tail",
+        "dfm.calibration.cir-global-moments"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-low-mass",
+      "title": "Control of the lower boundary layer on positive time strips",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Sequence.lowMass_strip",
+      "import_module": "LSV.Calibration.CIR.LowMass",
+      "keywords": [
+        "CIR",
+        "boundary mass",
+        "Fisher information"
+      ],
+      "status": "certified",
+      "hypotheses": "Either sequence of finite-rank laws, a positive strip start and a positive radius.",
+      "conclusion": "Integrated conditional mass below r is bounded uniformly in rank by the strip constant times r raised to a positive exponent.",
+      "proof": "Control a negative moment directly by the weighted Lyapunov cost or through the unweighted Fisher information, then integrate the sectional bound.",
+      "limits": "The strip constant depends on the distance from the initial date.",
+      "related": [
+        "dfm.calibration.cir-fractional-moment",
+        "dfm.calibration.cir-narrow-limit"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

@@ -15,6 +15,8 @@
   with a common constant for all penalty parameters and test families.
   Derive the signed inequality (6.2) and the uniform unweighted bound
   (6.7) under the temporal score condition for every integer power at least two.
+  Construct joint laws, extract a common narrow limit at all dates and
+  prove the uniform tail and lower boundary layer estimates of Section 7.1.
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale
   kernel comparison, dyadic score estimates, normalized coefficients,
   penalized conditional entropy and comparison at a fixed law.
