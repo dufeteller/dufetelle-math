@@ -47,10 +47,12 @@ structure Selected (S : CalibratedSolution A B μ) : Prop where
 
 open Direct Clock
 
-/-- Lemma 3 together with the whole weak-existence conclusion. -/
-theorem calibrated_weak_existence_log (A : Target d) (B : Bounds P D)
+/-- The selected weak law also retains the order-h moment of the variance.
+This estimate permits restoring an unbounded price-dependent factor. -/
+theorem calibrated_weak_existence_log_moment (A : Target d) (B : Bounds P D)
     (μ : ProbabilityMeasure (ℝ × ℝ)) (hμ : P.Initial μ) :
-    ∃ S : CalibratedSolution A B μ, Selected S := by
+    ∃ S : CalibratedSolution A B μ, Selected S ∧
+      Integrable (fun w => |d.V w|^B.h) (d.occupation S.p) := by
   obtain ⟨Z,hZ⟩ := A.realization_strip μ hμ.scalar_exp
   obtain ⟨L,hL,hd⟩ := B.plane_dissipation A
   obtain ⟨φ,⟨J⟩⟩ := PlaneTest.complete_family d
@@ -72,15 +74,29 @@ theorem calibrated_weak_existence_log (A : Target d) (B : Bounds P D)
     filter_upwards [Measure.quasiMeasurePreserving_fst.ae d.ae_clock] with w hw
     exact hσ.tendsto_atTop.eventually
       ((S.eventually_calibrated Z.density w.1 hw).mono fun _ hh => hh.2 w.2))
+  obtain ⟨N,_,hN⟩ := B.variance_growth
+  have hV : Integrable (fun w => |d.V w|^B.h) (d.occupation u) := by
+    refine ((H'.occupation_R hu h₀).const_mul N).mono'
+      ((continuous_abs.measurable.comp d.mV).pow_const B.h).aestronglyMeasurable ?_
+    filter_upwards [d.occupation_domain u] with w hw
+    rw [Real.norm_of_nonneg (Real.rpow_nonneg (abs_nonneg _) _)]
+    exact hN w hw
   refine ⟨⟨Z,R,u,hu,h₀,?_,W,hn,Hlaw.coefficients,h.denominator,Hlaw.exact_moment,
     Hlaw.projected,Hlaw.true_price hμ,Hlaw.occupation.trans (d.occupation_extended hu),?_,
     fun _ hδ _ ha => S.plane_sobolev Z ha.1 hδ (S.score_budget Z ha hM) hσ H' h⟩,
-    hproj,fun _ hδ _ hk _ ha => S.log_regular ha hδ hk hZ hM hσ.tendsto_atTop H' hu⟩
+    ⟨hproj,fun _ hδ _ hk _ ha => S.log_regular ha hδ hk hZ hM hσ.tendsto_atTop H' hu⟩,hV⟩
   · rw [Hlaw.marginal]
     exact congrArg (fun ν : ProbabilityMeasure (ℝ × ℝ) => (ν : Measure (ℝ × ℝ))) h.initial
   filter_upwards [h.density] with t ht
   intro ht'
   exact (Hlaw.marginal ⟨t,ht'⟩).trans (ht.trans (d.sliceLaw_extended u t))
+
+/-- Lemma 3 together with the whole weak-existence conclusion. -/
+theorem calibrated_weak_existence_log (A : Target d) (B : Bounds P D)
+    (μ : ProbabilityMeasure (ℝ × ℝ)) (hμ : P.Initial μ) :
+    ∃ S : CalibratedSolution A B μ, Selected S := by
+  obtain ⟨S,hs,_⟩ := calibrated_weak_existence_log_moment A B μ hμ
+  exact ⟨S,hs⟩
 
 end
 end LSV.Interval

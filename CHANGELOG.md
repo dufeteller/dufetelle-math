@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale
+  kernel comparison, dyadic score estimates, normalized coefficients,
+  penalized conditional entropy and comparison at a fixed law.
+- Restore the physical conditional moment for a measurable price scale.
+  The existence theorems use the 2.3 assumptions on the normalized
+  model. The earlier theorem signatures remain available.
+
 ## 2.3.0 — 2026-12-20
 
 - Add a [second proof of calibrated weak existence](docs/PREUVE_DIRECTE.md)

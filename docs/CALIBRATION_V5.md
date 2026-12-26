@@ -1,0 +1,372 @@
+# Calibration LSV par variance relative
+
+Ce guide suit la numérotation de la V5 de *Existence faible et calibration exacte des modèles de volatilité locale stochastique — Existence forte pour un facteur autonome*. Il présente les résultats du manuscrit et indique la portée des preuves Lean. Les guides de la [preuve directe](PREUVE_DIRECTE.md) et de [l’existence forte](EXISTENCE_FORTE.md) conservent leur numérotation antérieure.
+
+**Résultat d’existence vérifié sur cette branche.** Une seule loi sélectionnée par la construction sur un intervalle ouvert convient simultanément à toutes les échelles de variance boréliennes positives admissibles en prix. Le modèle normalisé doit encore satisfaire les hypothèses de cette construction. On peut donc enlever l’ancrage et la régularité en prix de la variance physique commune. La généralité complète du théorème 1 et du corollaire 1 de la V5 reste ouverte dans Lean.
+
+## Utilisation
+
+~~~lean
+import LSV.Calibration.V5
+
+open LSV.Calibration.V5
+
+#check multiscale_comparison
+#check Bounds.coefficient_control
+#check Stage.optimality
+#check Stage.continuous_solution
+#check Start.entry
+#check relative_existence
+#check calibrated_strong_rescaling
+~~~
+
+L’import [Analysis](../LSV/Calibration/V5/Analysis.lean) suffit pour les estimations et la reconstruction à rang fini. [Existence](../LSV/Calibration/V5/Existence.lean) donne les résultats sur les trajectoires. Le [client de vérification](../verification/V5Axioms.lean) utilise le multiplicateur discontinu de la remarque 2 avec une loi de la classe antérieure.
+
+| Résultat V5 | Preuve Lean sur cette branche | Portée |
+| --- | --- | --- |
+| Proposition 1, (15) et (26) | [Scalar](../LSV/Calibration/V5/Scalar.lean), [ScoreCover](../LSV/Calibration/V5/ScoreCover.lean), [ScoreBands](../LSV/Calibration/V5/ScoreBands.lean) | (15) pour les cibles de la classe antérieure, compensation pour une estimation locale donnée, (26) à partir des bandes |
+| Lemme 1 | [multiscale_comparison](../LSV/Calibration/V5/Multiscale.lean) | Comparaison uniforme sous les bornes gaussiennes et la composition des noyaux |
+| Lemme 2 | [Bounds.coefficient_control](../LSV/Calibration/V5/Coefficients.lean) | Version conditionnelle de (30) pour toute loi de facteur admissible, avant intégration en prix |
+| Proposition 2 | [Problem.gap et Problem.optimality](../LSV/Calibration/V5/Optimality.lean), [Stage.optimality](../LSV/Calibration/V5/Gibbs.lean), [Stage.continuous_solution](../LSV/Calibration/V5/Continuity.lean) | Identité exacte, deux optimiseurs uniques, énergie et continuité pour une réalisation continue de la cible |
+| Lemme 3 | [Start.entry](../LSV/Calibration/V5/InitialEnergy.lean) | Borne séquentielle (41) avec couplage des marginales au départ et convergence des moments |
+| Théorème 1 | [relative_existence et calibrated_weak_rescaling](../LSV/Calibration/V5/Existence.lean) | Existence sous les hypothèses supplémentaires de [Reduction](../LSV/Calibration/V5/Reduction.lean), restauration du moment physique |
+| Lemme 4 | [log_value et log_slope](../LSV/Calibration/V5/LogSlope.lean), [Selected.log_regular](../LSV/Autonomous/Selection.lean) | Inégalités conditionnelles pondérées, passage à la limite sur la classe normalisée couverte |
+| Corollaire 1 | [calibrated_strong_rescaling](../LSV/Calibration/V5/Existence.lean), [oscillation_limit](../LSV/Calibration/V5/Comparison.lean) | Même loi et même application forte pour les échelles admissibles. L’estimation de convolution de la V5 est prouvée séparément |
+| Remarques 1 et 2 | [Multiplicative](../LSV/Autonomous/Application.lean), [Logarithmic](../LSV/Calibration/V5/Logarithmic.lean) | Modèle multiplicatif antérieur, vérifications analytiques du cas logarithmique |
+
+## Données et conditions (H), (L), (C)
+
+On fixe $T>0$, un intervalle ouvert non vide $I$, le domaine $O=\mathbb R\times I$ et une loi jointe $\mu_0$ sur $O$. Les champs sont boréliens. Dans [Hypotheses](../LSV/Calibration/V5/Hypotheses.lean), les fonctions sont prolongées à l’espace ambiant et les contraintes portent sur le domaine physique.
+
+**Cible (H).** La variance $a(t,x)$ est comprise entre $a_->0$ et $a_+<\infty$ et lipschitzienne en $x$ uniformément en $t$. On note $Q_t$ la loi de la solution de
+
+$$
+dZ_t=-\tfrac12a(t,Z_t)\,dt+\sqrt{a(t,Z_t)}\,dW_t^0,\qquad Z_0\sim\mu_0^X,
+$$
+
+avec bruit indépendant du départ. Le générateur est $\mathcal L_t^0=\tfrac12 a(\partial_{xx}-\partial_x)$. Le champ `Target` de la V5 se limite aux bornes de (2).
+
+**Potentiel (L).** Pour $U\in C^{1,2}([0,T]\times I)$, $1\le U\le R$ et
+
+$$
+\mathcal A U=U_t+bU_y+\tfrac12\eta^2 U_{yy}\le C_U U-R.
+$$
+
+Les sous-niveaux du minimum temporel de $U$ sont compacts dans $I$. On exige $\int(e^x+U(0,y))\,d\mu_0<\infty$. Pour un $\lambda_0>0$, $G_0(y)=\exp(-\lambda_0\min_t U(t,y))$ est intégrable sur $I$. Il suffit de fournir un majorant intégrable commun dans `Potential`. Enfin, pour **un** $\alpha>0$,
+
+$$
+\mathcal B=1+R+U+|U_t|+|U_y|+|U_{yy}|\le C_\alpha e^{\alpha U}.
+$$
+
+**Coefficients (C).** À $(t,x)$ fixé, $V,\eta>0$, $\omega(y)=1-|\rho(y)|>0$ et $P(y,z)=V(y)/V(z)$. Il existe $1<h<\beta_* \le \infty$ tels que pour $1<\beta<\beta_*$,
+
+$$
+(\omega(y)\eta(y)^2)^{-\beta}
++\left(\frac{P(y,z)}{\omega(z)}\right)^\beta
+\le C_\beta\big(R(t,y)+R(t,z)\big). \tag{7}
+$$
+
+Pour un segment $J_*\Subset I$ de longueur positive, on pose
+
+$$
+c_V(t,x)=\exp\left(\frac{1}{|J_*|}\int_{J_*}\log V(t,x,z)\,dz\right),
+\qquad \bar V=V/c_V. \tag{8}
+$$
+
+Avec $h'=h/(h-1)$, la condition (9) est $c_V(t,\cdot)\in L^{h'}(Q_t)$ pour presque tout $t$. Elle n’impose aucune norme en temps. Les sections de $\log\bar V$ en $x$, de $\eta^2$ et de $\rho\eta\sqrt{\bar V}$ en $y$ admettent presque partout des représentants localement absolument continus. On utilise les versions boréliennes
+
+$$
+\ell=\partial_x\log\bar V,\qquad
+d=\frac{b-\partial_y(\eta^2)/2}{\eta},\qquad
+k=\frac{\partial_y(\rho\eta\sqrt{\bar V})}{\sqrt{\bar V}}.
+$$
+
+La borne restante est
+
+$$
+(|b|+\eta^2)^h+\frac{d^2+k^2+P(y,z)\ell^2}{\omega(y)}
+\le C\big(R(t,y)+R(t,z)\big). \tag{10}
+$$
+
+Les bornes de valeurs sont ponctuelles. Pour la partie différentielle, un seul ensemble exceptionnel en $(t,x,y)$ convient à **tous** les $z$. On peut donc poser $z=y$. Les deux tirages de $\omega$ dans (7) et (10) jouent des rôles différents.
+
+**Normalisation.** Sur $J_*$, la continuité de $U$ et (6) bornent $R$. L’inégalité (7) appliquée dans les deux sens y borne les rapports. À $(t,x)$ fixé, cela borne l’oscillation de $\log V$ et justifie la moyenne. On encadre la moyenne du logarithme par deux valeurs du logarithme sur le segment. En comparant chaque $y$ à ces deux points, on obtient
+
+$$
+\bar V^\beta+\bar V^{-\beta}\le C_\beta R. \tag{11}
+$$
+
+[Normalization](../LSV/Calibration/V5/Normalization.lean) justifie l’intégrabilité et cet encadrement sans sélectionner de point mesurable dépendant du prix. Les rapports et la diffusion effective sont invariants par multiplication commune. Pour $M=c_V\bar M$, on a $V/M=\bar V/\bar M$ partout, y compris sur les sections exceptionnelles lorsque les dénominateurs sont prolongés de façon cohérente.
+
+## Théorème 1 et corollaire 1 du manuscrit
+
+Sous (H), (L), (C), le théorème 1 donne une loi sur les chemins continus de départ $\mu_0$, un moment strictement positif borélien $M$ et deux browniens $W,B$ pour la filtration naturelle complétée. Le facteur reste dans $I$ simultanément à toute date. Avec $A=aV/M$,
+
+$$
+dX_t=-\tfrac12 A_t\,dt+\sqrt{A_t}\,dW_t,\qquad
+dY_t=b_t\,dt+\eta_t\,dB_t,\qquad d\langle W,B\rangle_t=\rho_t\,dt. \tag{13}
+$$
+
+Les identités intégrales valent simultanément à toutes les dates presque sûrement. La dérive et la covariance sont intégrables en temps et en espérance et $W_tB_t-\int_0^t\rho_s\,ds$ est une vraie martingale. Une **même loi** satisfait les trois conclusions suivantes.
+
+1. Pour presque tout $t$, $V_t$ est intégrable et $M(t,X_t)=\mathbb E[V_t\mid X_t]$ presque sûrement.
+2. Pour **tout** $t\in[0,T]$, la loi de $X_t$ est $Q_t$. Le prix $e^{X_t}$ est une vraie martingale.
+3. La mesure d’occupation $dt\,\mathcal L(X_t,Y_t)$ a une densité $p$. Pour son prolongement par zéro hors de $O$, tout $0<\delta<T$ et tout $1<r<r_*$,
+
+$$
+p^{1/r}\in L^r(\delta,T;W^{1,r}(\mathbb R^2)),\qquad
+p\in L^r(\delta,T;W^{1,1}(\mathbb R^2)). \tag{14}
+$$
+
+Le seuil vaut $r_*=2\beta_* /(1+\beta_*)$ pour $\beta_*<\infty$ et $2$ sinon. `Bounds.Allows` exprime la même condition par $1<r<2$ et $r/(2-r)<\beta_*$. Le cas critique est exclu.
+
+Si $b,\eta,\rho$ sont indépendants du prix, on prescrit deux browniens indépendants $W,W^\perp$ indépendants du départ et on pose $dB=\rho\,dW+\sqrt{1-\rho^2}\,dW^\perp$. Le corollaire 1 suppose l’unicité trajectorielle de l’équation du facteur dans $I$ pour ces deux bruits, y compris dans une filtration commune plus grande où ils restent browniens. On obtient une solution forte adaptée à la filtration complétée du départ et des bruits, de **la loi de chemins sélectionnée** au théorème 1. L’unicité entre lois non linéaires distinctes ne découle pas de ce résultat.
+
+## Proposition 1 et lemme 1 du manuscrit
+
+Pour $t>0$, $Q_t(dx)=q(t,x)\,dx$. La version de $q$ est continue en $(t,x)$, strictement positive, majorée par $C_T/\sqrt t$ et minorée strictement sur les bandes compactes à temps positif. Pour presque tout $t$, $q(t,\cdot)\in W^{1,1}(\mathbb R)$ et $q_x=S q$ pour un seul champ borélien $S$. Pour tout $1\le j<\infty$,
+
+$$
+\int_\tau^{2\tau} Q_t(|S|^j)\,dt\le C_{j,T}\tau^{1-j/2},\qquad 0<2\tau\le T. \tag{15}
+$$
+
+La constante ne dépend pas de la loi initiale. La preuve du manuscrit régularise $a$ en conservant ses trois bornes, couple les diffusions puis utilise les bornes gaussiennes et la régularité intérieure pour identifier une densité continue aux dates positives. Une masse initiale positive sur un compact suffit à la minoration locale du mélange.
+
+**Comparaison.** À l’échelle $t=\tau s$, $\xi=z+\sqrt\tau\,x$, on considère la densité rescalée $v$. Le lemme 1 donne pour tout $0<\theta<1$ des constantes $\varepsilon,L>0$ uniformes en la régularisation, le départ et l’échelle telles que
+
+$$
+v(t,z)\le L v(s,x)^\theta
+\quad\text{si}\quad s,t\in[3/4,9/4],\quad
+|s-t|\le\varepsilon^2,\quad |x-z|\le\varepsilon.
+$$
+
+La preuve Lean de `multiscale_comparison` utilise la composition et les deux bornes du noyau de `GaussianFlow`. Partant de $V_0=v(s,x)\le1$, elle propage une enveloppe $M V_0^{1-p}\exp(b|y-x|^2/r)$ à la date $s-r$. À chaque réduction du rayon temporel par huit, la minoration gaussienne contrôle la partie proche grâce à la masse revenant en $(s,x)$. La majoration gaussienne contrôle la queue. En équilibrant les puissances on remplace $p$ par $pC/(C+b)$ avec $b=c/16$. Après un nombre fini d’étapes $1-p\ge\theta$. La borne uniforme suffit pour $V_0>1$.
+
+**Gradient et passage à la limite.** Sur un rectangle $Q$ et son agrandissement $Q'$, $b_Q=\sup_{Q'}v\le L(\inf_Q v)^\theta$. Dans l’équation en divergence $v_s=\partial_x(A v_x+Bv)$, une coupure $\chi$ donne
+
+$$
+(\chi v)_s-\partial_x(A(\chi v)_x)=
+\partial_x((\chi B-2A\chi_x)v)+(\chi_s+\partial_x(A\chi_x)-B\chi_x)v.
+$$
+
+Après retournement temporel, l’estimation de Krylov citée au §3.3 de la V5 donne $\int_Q |v_x|^j\le D b_Q^j$. Seule la dérivée de $A$ apparaît hors divergence. Pour $j>1$, choisir $1-1/j<\theta<1$ rend $\gamma=j-(j-1)/\theta$ strictement positif. Alors
+
+$$
+\int_Q |v_x|^j/v^{j-1}\le D L^{(j-1)/\theta} b_Q^\gamma .
+$$
+
+`score_cover` prouve cette compensation et la sommation sur un recouvrement dénombrable. La décroissance gaussienne des hauteurs sur la grille donne une somme finie. Le retour aux variables initiales produit $\tau^{1-j/2}$. Pour mélanger les départs, on teste la dérivée contre une fonction lisse, applique Hölder puis la concavité de la puissance $1/j'$. La convergence des lois sur les tests bornés passe cette inégalité à la limite. La dualité $L^{j'}$ représente la dérivée sur chaque bande. L’unicité comme mesure signée recolle les représentants. Des tests séparés et une famille dénombrable dense en norme $C^1$ donnent la dérivée sur presque toute section. Cauchy–Schwarz donne $j=1$ à partir de $j=2$.
+
+Enfin la somme sur les bandes dyadiques donne $\int_0^T t^j Q_t(|S|^j)\,dt<\infty$ et $\int_\delta^T Q_t(|S|^j)\,dt<\infty$ pour $\delta>0$ (26). `ScoreBands.summation` utilise uniquement (15). `scalar_score_bands` vérifie (15) pour la cible de la version 2.3. La construction du noyau et de son gradient sous la seule hypothèse (H), en particulier l’estimation de Krylov ci-dessus, reste à étendre en Lean.
+
+## Reconstruction conditionnelle, lemme 2 et proposition 2
+
+À temps positif, écrire $p=q u$ avec $\int_Iu(x,y)\,dy=1$. Pour chaque prix, on introduit
+
+$$
+\bar M=E_u\bar V,\quad w=\bar V/\bar M,\quad
+\widehat u=wu,\quad F=wp=q\widehat u.
+$$
+
+Ainsi $p$ et $F$ ont tous deux pour marginale $q$. La première égalité fixe la calibration. La seconde fixe la masse du flux même quand $\bar M$ est petit.
+
+**Lemme 2.** Pour $1<\beta<\beta_*$ et $\int pR<\infty$,
+
+$$
+\int p\left[
+(\omega w)^{-\beta}+(\omega\eta^2)^{-\beta}
++\bar V^\beta+\bar V^{-\beta}
++\frac{d^2+k^2+w\ell^2}{\omega}+(|b|+\eta^2)^h
+\right]\le C_\beta\int pR. \tag{30}
+$$
+
+En effet $\bar M^\beta\le E_u\bar V^\beta$ par Jensen. Avec deux tirages indépendants $y,z$ sous $u$, la borne sur $(\omega w)^{-\beta}$ utilise $[P(z,y)/\omega(y)]^\beta$, d’où l’ordre des variables dans (7). Pour $w\ell^2/\omega$, utiliser $\bar M^{-1}\le E_u(\bar V^{-1})$ puis (10) avec $P(y,z)$. Les autres termes viennent directement de (7), (10) et (11). `Bounds.coefficient_control` établit la positivité du moment, la masse unitaire de $w$, l’intégrabilité et la majoration avant l’intégration contre $Q_t$.
+
+**Famille exponentielle.** Soient $\phi=(\phi_i)_{1\le i\le n}$ des tests bornés continus, $m(p)=\int p\phi$, $\varepsilon>0$, $z=\theta\cdot\phi$. L’entropie conditionnelle est $E(p)=\int p\log u$. On prend
+
+$$
+\Psi(t,x,\theta)=t^2\log\int_I e^{(z-LU)/t^2}\,dy,\quad
+u_\theta=e^{(z-LU-\Psi)/t^2},\qquad p_\theta=q u_\theta .
+$$
+
+Le manuscrit choisit $L/(2T^2)>\lambda_0+4\alpha$ et augmente ensuite $L$ pour l’absorption. Pour $0\le j\le4$ et $\lambda\ge\lambda_0+4\alpha$, $\mathcal B^j e^{-\lambda U}\le C G_0$ par (6). C’est `Potential.dominated_fourth` dans [Dissipation](../LSV/Calibration/V5/Dissipation.lean). La minoration de l’intégrale de partition sur $J_*$ est uniforme en prix à rang fixé et loin de zéro. Dans `Stage`, la mesure de référence est $Q_t(dx)\,dy$ et la densité optimisée est donc $u$. Cette convention incorpore $q$ dans la mesure.
+
+**Dualité exacte.** Pour des moments prescrits $m$, les deux objectifs sont
+
+$$
+\mathcal P(p)=t^2 E(p)+L\int pU+\frac{|m-m(p)|^2}{2\varepsilon},
+\qquad
+\mathcal D(\theta)=\theta\cdot m-Q_t\Psi-\frac{\varepsilon}{2}|\theta|^2 .
+$$
+
+En insérant $\log u_\theta$ et en complétant le carré, on trouve
+
+$$
+\mathcal P(p)-\mathcal D(\theta)=t^2\int p\log(u/u_\theta)
++\frac{|m-m(p)-\varepsilon\theta|^2}{2\varepsilon}. \tag{G}
+$$
+
+L’intégrande d’entropie peut être corrigé par $u_\theta-u$ dont l’intégrale est nulle. Il est alors positif et ne s’annule que pour $u=u_\theta$. Cette preuve autorise les densités nulles sur un ensemble de mesure positive. L’admissibilité abstraite de `Problem` demande entre autres les intégrales des fonctions de partition prescrites par la marginale. `Stage.prescribed` démontre, pour le candidat optimal, l’identité contre **toute** observable intégrable du prix.
+
+La monotonie de $\theta\mapsto m(p_\theta)$ résulte des deux inégalités d’entropie croisées. La correction $\varepsilon\theta$ assure l’unicité. Continuité et bornitude du moment brut donnent la surjectivité de la somme par [MomentInverse](../LSV/Interval/MomentInverse.lean). L’unique paramètre vérifie
+
+$$
+m=m(p_\theta)+\varepsilon\theta,\qquad
+\varepsilon|\theta|\le |m|+\|\phi\|_\infty. \tag{37–38}
+$$
+
+Le carré et l’entropie de (G) s’annulent ensemble. Ceci donne l’unique optimum dual et l’unique densité primale à égalité presque partout près, ainsi que
+
+$$
+H_n=\mathcal P(p_\theta)=\mathcal D(\theta)
+=t^2 E(p_\theta)+L\int p_\theta U+\frac{\varepsilon}{2}|\theta|^2. \tag{39}
+$$
+
+Dans Lean, le carré de pénalisation est la somme des carrés. Pour (38), `Stage.optimality` donne la borne coordonnée avec la norme sup du type fonction et le vecteur des normes des tests. La formulation euclidienne du manuscrit découle de (37) par l’inégalité triangulaire. Les tests peuvent être liés. Pour la continuité en temps et en $m$, on fige l’optimiseur au point limite. L’inégalité d’inversion de la somme monotone contrôle l’écart des optimiseurs par l’erreur du moment corrigé à ce paramètre fixe. La convergence dominée, d’abord en $y$ puis sur les chemins scalaires continus, annule cette erreur.
+
+## Évolution et entrée à l’origine, lemme 3
+
+Le manuscrit prend $\varepsilon_n=1/n$ et les premiers éléments d’une famille dénombrable de tests réguliers à support compact du plan, dense sur chaque compact avec leurs dérivées jusqu’à l’ordre deux. Les restrictions peuvent toucher le bord de $O$. Le vecteur corrigé satisfait
+
+$$
+m(0)=\mu_0\phi,\qquad m'(t)=\int p_{\theta(t,m(t))}\mathcal L_{p_{\theta(t,m(t))}}\phi. \tag{40}
+$$
+
+Le générateur emploie la variance $aw$, la covariance $\rho\eta\sqrt{aw}$ et la dérive $(-aw/2,b)$. La continuité en $m$ tient à la convergence dominée à temps fixé et à la masse fixée du flux. Pour les tests à support compact, les coefficients de facteur sont bornés localement par (6) et (10). La masse de $F$ contrôle le terme en prix et Cauchy–Schwarz le terme mixte. L’existence locale de Carathéodory part des moments initiaux même si aucune densité ne les réalise.
+
+Pour toute solution locale,
+
+$$
+\limsup_{t\downarrow0}H_n(t,m(t))\le L\int U(0,y)\,d\mu_0. \tag{41}
+$$
+
+La preuve séquentielle `Start.entry` fonctionne pour des paramètres duaux arbitraires. La moitié de la pénalité absorbe le coût du remplacement de $m(t)$ par $m(0)$, qui tend vers zéro à rang fixé. Coupler le prix scalaire au départ et restreindre l’intégrale exponentielle à un petit intervalle autour de $Y_0$ donne une borne par le maximum local de $LU$ et de l’erreur quadratique sur les tests, moins $t^2$ fois le logarithme de la longueur. La continuité puis la réduction de cet intervalle donnent la limite ponctuelle. Un intervalle intérieur fixe donne un majorant uniforme pour intégrer. Aucune borne préalable sur $\theta$ au départ n’est utilisée.
+
+## Dissipation et compacité du manuscrit
+
+Sur une bande à temps positif, encadrer les accroissements de la valeur duale en figeant tour à tour les deux optimiseurs aux extrémités. Leur continuité et la domination des dérivées à paramètre fixé donnent la dérivée de la valeur sans dériver l’optimiseur. Appliquer l’équation scalaire à $\Psi$ puis (40) à $z$ donne
+
+$$
+H_n'=2tE(p)+t^2\int p\,\mathcal L_p\log u+L\int p\,\mathcal A U. \tag{43}
+$$
+
+Poser $f=\partial_x\log u$, $g=\partial_y\log u$, $H=f-E_{\widehat u}f$, $J_a=a_x+a+aS$, $D=(\sqrt{aw}H,\eta g)$ et $\mathcal D_\omega=\int p\,\omega |D|^2$. Les deux centrages donnent $E_u f=0$, $E_{\widehat u}H=0$. L’intégration par parties en prix porte sur $aF$, celle du facteur sur $p\eta^2$, celle du terme mixte sur $p\rho\eta\sqrt{\bar V}$ en $y$. La domination exponentielle et la fuite de $U$ aux bords annulent les termes de bord. On obtient
+
+$$
+\int p\mathcal L_p\log u
+=-\tfrac12\int p(D_1^2+2\rho D_1D_2+D_2^2)
++\int p\,D\cdot\left(\frac{J_a}{2\sqrt{aw}}-\frac{\sqrt{aw}}2\ell-k,\ d\right). \tag{45}
+$$
+
+La petite valeur propre $\omega$ reste **dans** l’intégrale. `weighted_dissipation` laisse un quart de la dissipation en contrôlant les erreurs par (30) et $(1+S^2)/(\omega w)$. `scalar_error` applique Young avec $h,h'$ après multiplication par $t^2$. Il reste la source commune $F_a(t)=t^{2h'} Q_t[(1+S^2)^{h'}]$, intégrable par (26). Pour absorber $2tE$, utiliser $E_u\log u\le\|u\|_\infty\le E_u|g|$ puis `entropy_absorption`. Un unique choix de $L$ suffisamment grand donne
+
+$$
+H_n'+\int pR+\tfrac18 t^2\mathcal D_\omega
+\le LC_U\int pU+C_1 F_a(t). \tag{47}
+$$
+
+[`Stage.coercivity`](../LSV/Calibration/V5/Coercivity.lean) prouve la borne (B) pour les densités admissibles. L’entropie relative au poids $e^{-\lambda_0 U}$ minore $H_n$ par $\tfrac L2\int pU+\tfrac{\varepsilon_n}2|\theta|^2-C_T$. Ajouter $1+C_T+C_1\int_t^T F_a$ à l’énergie permet d’appliquer Grönwall à partir de (41). La borne obtenue prolonge chaque système et contrôle uniformément $\sup_t\int p_n U$, $\sup_t\varepsilon_n|\theta_n|^2$, $\int p_nR$ et $\int_0^T t^2\mathcal D_\omega(p_n)\,dt$. En particulier $\varepsilon_n\theta_n$ tend uniformément vers zéro.
+
+**Retrait des poids et limite.** Les sous-niveaux de $U$ et la tension des $Q_t$ donnent la tension des lois jointes. Les moments corrigés sont équicontinus par les bornes précédentes et Hölder. Une extraction diagonale donne une courbe étroitement continue issue de $\mu_0$. Pour $\beta=r/(2-r)<\beta_*$, `unweighted_scores` utilise $|s|^r\le v s^2+v^{-\beta}$ avec $v=\omega w$ ou $\omega\eta^2$. Les termes inverses sont précisément ceux du lemme 2. Comme $f=H-E_uH$, Jensen et (26) contrôlent le score complet $(S+f,g)$ sur les bandes positives.
+
+Pour $v_n=p_n^{1/r}$, $\nabla v_n=v_n(S+f,g)/r$. Les traces nulles en $y$ permettent le prolongement par zéro. La borne $L^r$ des gradients des racines donne par Hölder celle de $\nabla p_n$ dans $L^r_tL^1_{x,y}$. Lisser seulement en espace permet d’abord de passer à la limite sur les tests. Les translations sont contrôlées uniformément par le gradient. Retirer le lissage, utiliser la tension dans les queues et la masse sur $(0,\delta)$ donne $p_n\to p$ dans $L^1$. L’inégalité $|s^{1/r}-t^{1/r}|^r\le |s-t|$ puis la fermeture faible du gradient donnent (14), en utilisant le même $p$ pour chaque exposant.
+
+**Quotient.** Fatou contrôle $\int pR$. Pour $c=b,\eta^2,\bar V$, la borne de moment d’ordre $h>1$ permet de tronquer $c$ uniformément, puis de passer à la limite dans $cp_n$ dans $L^1$. Extraire de sorte que $N_n=\int\bar V p_n\,dy$ converge presque partout vers $N$. Poser $\bar M=N/q$ lorsque $t>0$ et $0<N<\infty$, et $1$ ailleurs. La convergence presque partout de $F_n$ vers $F$ et leur masse commune $T$ donnent la convergence $L^1$ par Scheffé. Pour le terme mixte, écrire
+
+$$
+\rho\eta\sqrt{aw_n}p_n=\rho\sqrt a\sqrt{F_n}\sqrt{\eta^2p_n}.
+$$
+
+Les deux racines convergent dans $L^2$. Cela suffit pour passer à la limite dans l’équation de Fokker–Planck sur le plan, par densité des tests et intégrabilité des coefficients. La convergence porte sur les produits avec la densité et ne demande aucune minoration uniforme de $\bar M_n$.
+
+## Superposition, restauration et preuve forte
+
+La covariance du couple a pour déterminant $A\eta^2(1-\rho^2)>0$ dans $O$. Le manuscrit prolonge dérive et covariance par zéro hors de $O$. La superposition de l’équation du plan fournit une loi de chemins continus de marginales prescrites. En localisant les tests coordonnées, leurs carrés et leur produit, on identifie les parties martingales et les crochets. Appliquer Itô à $e^{-C_U t}U(t,Y_t)$ jusqu’à sortie d’un sous-niveau borne la probabilité d’atteindre le niveau $N$ par $e^{C_U T}\mathbb E U(0,Y_0)/N$. Après exhaustion, le facteur reste dans $I$ même aux dates aléatoires.
+
+Les parties martingales divisées au sens stochastique par $\sqrt A$ et $\eta$ donnent les deux bruits par la caractérisation de Lévy. Les crochets valent $t$ et le crochet croisé $\int_0^t\rho_s\,ds$. La formule du produit et les seconds moments browniens donnent la vraie martingale de (13). La projection $F$ fixe toutes les marginales de prix par la construction de la courbe. Le prix est une martingale locale positive dont les espérances sont constantes, car les marginales sont celles de la cible à variance bornée.
+
+**Restauration physique.** Par (11), $\bar V$ a un moment d’ordre $h$ sous l’occupation. Presque tout temps donne donc une section $L^h$. Appliquer Hölder avec (9) à cette date, puis sortir le facteur mesurable en $X_t$ de l’espérance conditionnelle, donne
+
+$$
+\mathbb E[V_t\mid X_t]
+=c_V(t,X_t)\mathbb E[\bar V_t\mid X_t]
+=c_V(t,X_t)\bar M(t,X_t)=M(t,X_t).
+$$
+
+[Restoration](../LSV/Calibration/V5/Restoration.lean) vérifie à la fois l’identité et les deux intégrabilités. [Selection](../LSV/Autonomous/Selection.lean) conserve désormais le moment de la variance normalisée de la loi sélectionnée. L’ancien énoncé `calibrated_weak_existence_log` est un corollaire de `calibrated_weak_existence_log_moment` avec la même signature publique.
+
+**Lemme 4.** Pour la loi choisie par la preuve du théorème 1, $\log\bar M\in L^r(\delta,T;W^{1,r}(-K,K))$ pour toute bande positive, tout $K>0$ et $1<r<r_*$. À rang fini, la dérivée de la moyenne et les deux centrages donnent
+
+$$
+\partial_x\log\bar M_n=E_{\widehat u_n}\ell-E_{u_n} H_n .
+$$
+
+Ici $H_n$ dans la dérivée désigne le score centré, distinct de la valeur optimale. Le carré du premier terme est majoré par $E_{u_n}(w_n\ell^2/\omega)$. La puissance $r$ du second est majorée par $E_{u_n}|H_n|^r$. Pour la valeur, Jensen et les puissances positive et négative de $\bar V$ contrôlent $|\log\bar M_n|^r$. La minoration locale de $q$ permet de retirer son poids. La convergence presque partout de $\bar M_n$ identifie la limite par uniformité d’intégrabilité locale et fermeture faible des dérivées. [`strip_log_limit`](../LSV/Calibration/V5/LogLimit.lean) vérifie ce passage pour toute suite de primitives ayant la convergence exponentielle presque partout, un contrôle pondéré uniforme et une minoration locale de la cible. La régularité concerne **le dénominateur normalisé**. Le facteur $c_V$ peut être discontinu.
+
+**Comparaison à loi fixée.** Deux réalisations de la même loi avec le même départ et les mêmes deux bruits ont le même facteur par autonomie et unicité trajectorielle. Pour $P^i=e^{X^i}$, $C^i=P^i\sqrt{A^i}$, la différence de prix $D=P^1-P^2$ satisfait $dD=(C^1-C^2)dW$. Localiser sur $|X^i|<K$ et $Y$ dans un segment compact intérieur. Sur $[\delta,T]$,
+
+$$
+\lambda=x+\tfrac12\log a-\tfrac12\log\bar M,\qquad
+\lambda_x=1+\frac{a_x}{2a}-\tfrac12\partial_x\log\bar M .
+$$
+
+Sur ce segment, (10) avec $z=y$ borne $|\ell|$ par une constante $c_L$. La densité d’occupation rend négligeables les changements de représentants. Étendre $g=|\lambda_x|+c_L/2$ par zéro hors de $[-K,K]$. Si $|D|\le\varepsilon$, alors $|X^1-X^2|\le e^K\varepsilon$. L’intégrale de $g$ sur l’intervalle de rayon $e^K\varepsilon$, tronquée à $1$, donne une fonction $H_\varepsilon$ qui contrôle la différence relative des volatilités. Pour les observables positives, conditionnement et troncature donnent $\mathbb E[A_t^i\psi(X_t^i)]=\int aq\psi\,dx$. Le contrôle du crochet se ramène donc, à une constante locale près, à
+
+$$
+\varepsilon^{-1}\int_\delta^T\!\int H_\varepsilon^2
+\le (2e^K)^r\,\varepsilon^{r-1}\int_\delta^T\!\int |g|^r\longrightarrow0 .
+$$
+
+`oscillation_limit` établit ce passage par Jensen et Tonelli. Appliquer Itô à une régularisation de la valeur absolue de $D$ arrêté, dont la dérivée seconde est concentrée sur cette bande. Envoyer d’abord $\varepsilon$ vers zéro puis $\delta$ vers zéro donne l’égalité des prix arrêtés par continuité et départ commun. L’exhaustion enlève les arrêts.
+
+**Désintégration.** Récupérer $W^\perp$ par orthogonalisation des bruits de la loi faible. Désintégrer la loi jointe des trajectoires et des entrées sachant le départ et les deux bruits. Deux tirages conditionnellement indépendants du noyau préservent la propriété brownienne dans la filtration commune grâce à la compatibilité des passés. La comparaison précédente les rend égaux. Le noyau conditionnel est donc presque partout une masse de Dirac. Son point de support fournit l’application borélienne, adaptée après complétion. Le transfert des identités intégrales donne la solution forte sur chaque base prescrite. La preuve Lean d’existence réutilise [GeneralTheorem](../LSV/Autonomous/GeneralTheorem.lean) et sa comparaison par fonction maximale. Le calcul de convolution ci-dessus est disponible indépendamment.
+
+## Exemples et limites
+
+**Remarque 1.** Sur $I=(0,\infty)$, prendre $V=y$, $\eta=\sigma y$, $b=\kappa(\bar y-y)$ et $|\rho(t,x)|\le\rho_*<1$. Pour $m>2$, choisir $U=R=1+y^m+y^{-m}$, $\beta_*=m/2$ et $1<h<m/2$. L’identité
+
+$$
+\mathcal A y^s=s\kappa\bar y\, y^{s-1}
++\big(s(s-1)\sigma^2/2-s\kappa\big)y^s
+$$
+
+donne pour $s=-m$ un terme dominant négatif au voisinage de zéro. L’échelle est constante, $\ell=0$, $k=3\sigma\rho/2$, $|d|\le C(1+y^{-1})$. La borne $(y/z)^\beta\le(y^{2\beta}+z^{-2\beta})/2$ et $2\beta<m$ donnent les puissances. Le seuil vaut $2m/(m+2)$. Une corrélation déterministe en temps donne l’autonomie et l’unicité du facteur. Pour une corrélation dépendant du prix, le résultat faible subsiste. [Application](../LSV/Autonomous/Application.lean) fournit ce cas dans la classe de cibles antérieure.
+
+**Remarque 2.** Sur le même intervalle, prendre $a=1+\min(|x|,1)$, $b=2/y$, $\eta=1$ et
+
+$$
+D_0=1+\log(1+y^2),\quad U=D_0+\log(1+1/y),\quad R=U+y^{-2},
+\qquad \rho=1-D_0^{-1/2},
+$$
+
+$$
+V=e^{-x^2}(1+\mathbf 1_{\{x>0\}})(2+\tfrac12\sin x\sin y).
+$$
+
+[Logarithmic](../LSV/Calibration/V5/Logarithmic.lean) vérifie $1\le a\le2$, la constante de Lipschitz $1$, les deux dérivées de $U$, $\mathcal AU+R\le8U$, l’intégrabilité de $e^{-U}$, (7), la croissance d’ordre $3/2$ et la partie pondérée de (10) sous les bornes sur $\ell,k$. Il établit aussi $\sup |\rho|=1$ sous forme d’approximation par le bas et l’absence d’ancrage uniforme en prix.
+
+[Example](../LSV/Calibration/V5/Example.lean) construit les données du modèle, la cible et le potentiel de la V5. Il prouve la compacité des sous-niveaux, (6) avec $\alpha=2$ et la condition (9) pour la moyenne géométrique effective et toute marginale de prix. [ExampleBounds](../LSV/Calibration/V5/ExampleBounds.lean) dérive ensuite la moyenne après simplification du facteur discontinu et construit les directions et les bornes (7) et (10) avec $h=3/2$, $\beta_*=2$. Ainsi toutes les conditions sur les coefficients de cet exemple sont instanciées dans Lean.
+
+Dans cet exemple, $U$ diverge aux deux bords et $e^{-U}\le e^{-1}/(1+y^2)$. À zéro, $R$ et les dérivées sont au plus d’ordre $y^{-2}$, absorbé par $e^{2U}$. Pour $\alpha<2$, $R e^{-\alpha U}$ diverge à ce bord. Le multiplicateur discontinu disparaît de $\bar V$. Le facteur oscillant est compris entre $3/2$ et $5/2$, ses dérivées premières sont bornées par $1/2$, donc $c_V$ est borné et $|\ell|\le2/3$. De $\rho'=y/((1+y^2)D_0^{3/2})$ et $k=\rho'+(\rho/2)\partial_y\log\bar V$ résulte $|k|\le2$. On a $\omega^{-\beta}=D_0^{\beta/2}\le R$ pour $1<\beta<2$. Ainsi $\beta_*=2$ convient. Les coefficients du facteur sont localement lipschitziens à l’intérieur.
+
+Avec $X_0=0$ et $Y_0$ de densité $y^{-2}\mathbf 1_{\{y\ge1\}}$, le moment de $U$ est fini par intégrabilité de $(1+\log y)y^{-2}$ à l’infini et le second moment est infini. [ExampleInitial](../LSV/Calibration/V5/ExampleInitial.lean) construit cette loi jointe, vérifie la condition initiale (5) et démontre la divergence du second moment. La dérivée seconde distributionnelle de $a$ est $2\delta_0-\delta_{-1}-\delta_1$. Le manuscrit conclut à l’existence faible et forte et à (14) pour $1<r<4/3$. **Cette application complète reste hors de la portée de `relative_existence`.**
+
+**Deux obstructions.** Si $a=\eta=1$, $b=\rho=0$, $I=\mathbb R$, $U=R=1+y^2$ et le départ est nul, $V=e^{x^4}$ donne $\bar V=1$. Son intégrale sous la cible gaussienne est pourtant infinie à toute date positive. Les seuls rapports ne garantissent donc pas (i). Avec $V=1$ et $\rho=1$, les bruits coïncident et $Y_t=X_t+t/2$. L’occupation est portée par une surface de mesure nulle, ce qui empêche (iii).
+
+## Portée exacte de l’API d’existence
+
+- `calibrated_weak_rescaling` conserve les données `Interval.Target`, `Interval.Bounds` et `Interval.Potential.Initial` de la classe 2.3 pour la variance de base. Une seule solution sélectionnée fonctionne pour tout `Scale` satisfaisant (9) sur sa cible. `Restored` fournit le dénominateur borélien positif, l’égalité ponctuelle du coefficient et l’identité conditionnelle sur chaque réalisation de cette loi.
+- `calibrated_strong_rescaling` ajoute `Interval.Autonomous` et `Interval.FactorUnique`. Le choix de l’application forte précède celui de l’échelle. `Scale.admissible_of_bounded` suffit pour une échelle bornée même si elle tend vers zéro.
+- `relative_existence` part de la variance physique V5. La réduction construit elle-même le modèle normalisé et son ancrage. `Restored.physical` fournit directement la formule conditionnelle avec la variance initiale $V$. `AdditionalBounds` demande encore une corrélation uniformément séparée de $\pm1$, une minoration $U\ge1+c y^2$ et le contrôle exponentiel des dérivées et de $R$ pour tout exposant positif. `SecondDerivative` impose les deux dérivées spatiales faibles bornées de la cible. La condition (9) est fournie pour toute réalisation de la cible scalaire. Le cas borné se déduit de `Bounds.scaleIntegrable_of_bounded`. Aucune solution faible jointe n’est fournie en entrée.
+
+Les étapes à généraliser pour enlever ces hypothèses sont la régularité scalaire sous (H), l’assemblage de l’évolution et des intégrations par parties avec le seul majorant de (6), puis la compacité, la superposition et le transfert à la loi forte sous les seules bornes pondérées. Les estimations isolées prouvées ici n’impliquent pas à elles seules cette chaîne complète.
+
+## Vérification locale
+
+~~~sh
+lake build LSV.Calibration.V5
+lake env lean verification/V5Axioms.lean
+./scripts/verify.sh
+~~~
+
+L’audit visite les déclarations importées sous `LSV.Calibration.V5`, contrôle leurs axiomes transitifs et exécute des exemples d’utilisation. Le catalogue scientifique décrit uniquement les énoncés Lean associés aux identifiants.

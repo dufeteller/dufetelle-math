@@ -12,7 +12,7 @@ for command_name in lean lake python3; do
     exit 1
   }
 done
-for required_file in lean-toolchain LSV.lean verification/HestonAxioms.lean verification/IntervalAxioms.lean verification/CorollaryAxioms.lean verification/DirectAxioms.lean verification/AutonomousAxioms.lean verification/Coexistence.lean verification/DeuxRegimes.lean verification/PositiveFactorAxioms.lean verification/FluxEstimatesAxioms.lean Inspect.lean Verify.lean VendorAudit.lean scripts/check_docs.py scripts/audit_declarations.sh scripts/DeclarationDependencyGraph.lean VerificationImports.lean scripts/MathlibStatementMatches.lean scripts/audit_inventory.py scripts/CheckFoundations.lean scripts/measure_build.py scripts/MainTheoremBaseline.lean scripts/PublicDeclarationBaseline.lean scripts/check_public_baseline.py scripts/check_dependency_versions.py scripts/check_catalogue.py scripts/audit_sources.py scripts/ReadLeanImports.lean verification/audit/main-theorem-baseline.tsv verification/audit/public-declaration-baseline.tsv verification/audit/module-dependency-graph.json Examples.lean Examples/ConstantCoefficients.lean Examples/VariableLocalVariance.lean LSV/OriginalCalibratedWeakExistenceAudit.lean LSV/FormalizedResultsInventoryAudit.lean; do
+for required_file in lean-toolchain LSV.lean verification/HestonAxioms.lean verification/IntervalAxioms.lean verification/CorollaryAxioms.lean verification/DirectAxioms.lean verification/AutonomousAxioms.lean verification/V5Axioms.lean verification/Coexistence.lean verification/DeuxRegimes.lean verification/PositiveFactorAxioms.lean verification/FluxEstimatesAxioms.lean Inspect.lean Verify.lean VendorAudit.lean scripts/check_docs.py scripts/audit_declarations.sh scripts/DeclarationDependencyGraph.lean VerificationImports.lean scripts/MathlibStatementMatches.lean scripts/audit_inventory.py scripts/CheckFoundations.lean scripts/measure_build.py scripts/MainTheoremBaseline.lean scripts/PublicDeclarationBaseline.lean scripts/check_public_baseline.py scripts/check_dependency_versions.py scripts/check_catalogue.py scripts/audit_sources.py scripts/ReadLeanImports.lean verification/audit/main-theorem-baseline.tsv verification/audit/public-declaration-baseline.tsv verification/audit/module-dependency-graph.json Examples.lean Examples/ConstantCoefficients.lean Examples/VariableLocalVariance.lean LSV/OriginalCalibratedWeakExistenceAudit.lean LSV/FormalizedResultsInventoryAudit.lean; do
   [[ -f "$required_file" ]] || {
     printf 'verify: missing project file: %s\n' "$required_file" >&2
     exit 1
@@ -93,6 +93,7 @@ run_logged positive-factor-axioms lake env lean verification/PositiveFactorAxiom
 run_logged interval-axioms lake env lean verification/IntervalAxioms.lean
 run_logged direct-axioms lake env lean verification/DirectAxioms.lean
 run_logged autonomous-axioms lake env lean verification/AutonomousAxioms.lean
+run_logged v5-axioms lake env lean verification/V5Axioms.lean
 run_logged corollary-axioms lake env lean verification/CorollaryAxioms.lean
 run_logged corollary-coexistence lake env lean verification/Coexistence.lean
 run_logged heston-two-regimes lake env lean verification/DeuxRegimes.lean
@@ -114,7 +115,7 @@ root, logs = map(Path, sys.argv[1:])
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 issues, axiom_names, counts = [], set(), {}
 
-for name in ("build", "library-inventory", "foundation-boundary", "examples", "public-declaration-baseline", "signatures", "main-theorem-baseline", "axioms", "vendor-axioms", "main-theorem-axioms", "inventory-axioms", "heston-axioms", "positive-factor-axioms", "interval-axioms", "direct-axioms", "autonomous-axioms", "corollary-axioms", "corollary-coexistence", "heston-two-regimes", "flux-estimates-axioms", "declaration-graph", "docs"):
+for name in ("build", "library-inventory", "foundation-boundary", "examples", "public-declaration-baseline", "signatures", "main-theorem-baseline", "axioms", "vendor-axioms", "main-theorem-axioms", "inventory-axioms", "heston-axioms", "positive-factor-axioms", "interval-axioms", "direct-axioms", "autonomous-axioms", "v5-axioms", "corollary-axioms", "corollary-coexistence", "heston-two-regimes", "flux-estimates-axioms", "declaration-graph", "docs"):
     text = (logs / (name + ".txt")).read_text(encoding="utf-8")
     if re.search(r"warning: [^\n]*declaration uses .?sorry\b", text):
         issues.append(name + ": Lean reported a declaration with a proof hole")
@@ -131,6 +132,7 @@ for source_name, log_name in (
     ("verification/IntervalAxioms.lean", "interval-axioms"),
     ("verification/DirectAxioms.lean", "direct-axioms"),
     ("verification/AutonomousAxioms.lean", "autonomous-axioms"),
+    ("verification/V5Axioms.lean", "v5-axioms"),
     ("verification/CorollaryAxioms.lean", "corollary-axioms"),
 ):
     source = (root / source_name).read_text(encoding="utf-8")

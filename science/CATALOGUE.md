@@ -330,6 +330,23 @@ This result was already indexed in release 1.0.0.
 
 ## Mathematical finance
 
+### Calibrated existence for a price rescaling of the interval model
+
+`dfm.calibration.relative-variance-existence` · Level A · Certified
+
+**Hypotheses.** V5 data satisfy the weighted bounds, the initial moment conditions and sectionwise scale integrability for scalar realizations. AdditionalBounds and SecondDerivative supply the remaining hypotheses of the interval construction.
+
+**Conclusion.** One selected weak solution restores the physical conditional moment and diffusion quotient, with local Sobolev regularity of the normalized log moment. Under autonomy and factor pathwise uniqueness the same law admits a strong realization.
+
+**Formal proof.** Compare relative powers on the normalizing segment. Apply interval existence to the normalized field, retain its occupation moment and use conditional expectation with Hölder on time slices.
+
+**Scope.** The existence proof still requires a uniform correlation gap, quadratic confinement, envelopes at all positive rates and the extra scalar derivative. It gives no uniqueness between nonlinear laws.
+
+Lean declaration `LSV.Calibration.V5.relative_existence`
+after `import LSV.Calibration.V5.Existence`. [Lean source](../LSV/Calibration/V5/Existence.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
 ### Calibrated strong realization for the positive-factor profile
 
 `dfm.calibration.positive-strong-realization` · Level A · Certified
@@ -602,6 +619,40 @@ after `import LSV.Autonomous.GeneralTheorem`. [Lean source](../LSV/Autonomous/Ge
 
 [Related Lean applications](../docs/EXISTENCE_FORTE.md)
 
+### Strong realization shared by admissible price multipliers
+
+`dfm.calibration.simultaneous-strong-rescaling` · Level A · Certified
+
+**Hypotheses.** The base model meets the interval assumptions. The factor coefficients are autonomous and the factor equation has pathwise uniqueness.
+
+**Conclusion.** A single selected law has a strong realization and admits restoration of every positive Borel multiplier with the required sectionwise integrability on its price law.
+
+**Formal proof.** Retain the order-h occupation moment in weak selection, construct the strong map for that law and restore the physical moment on every realization.
+
+**Scope.** The multiplier may be discontinuous. Logarithmic regularity is for the base denominator. Uniqueness is only used at a fixed law.
+
+Lean declaration `LSV.Calibration.V5.calibrated_strong_rescaling`
+after `import LSV.Calibration.V5.Existence`. [Lean source](../LSV/Calibration/V5/Existence.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Entry bound for conditional entropy with a singular initial law
+
+`dfm.calibration.singular-initial-energy` · Level B · Certified
+
+**Hypotheses.** Positive dates approach zero. The price variables converge almost surely to the initial price on a coupling and the prescribed vector tends to the initial test moments. The initial potential is integrable.
+
+**Conclusion.** The dual values eventually lie below the weighted initial potential plus any strictly positive tolerance, for arbitrary dual parameters.
+
+**Formal proof.** Spend half the penalty on the moment error and bound the partition integral on small intervals around the initial factor.
+
+**Scope.** The rank and the positive penalty parameter are fixed when taking the limit at zero.
+
+Lean declaration `LSV.Calibration.V5.Start.entry`
+after `import LSV.Calibration.V5.InitialEnergy`. [Lean source](../LSV/Calibration/V5/InitialEnergy.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
 ### Local Sobolev regularity of the log conditional moment
 
 `dfm.calibration.interval-log-moment` · Level B · Certified
@@ -619,6 +670,40 @@ after `import LSV.Autonomous.Selection`. [Lean source](../LSV/Autonomous/Selecti
 
 [Related Lean applications](../docs/EXISTENCE_FORTE.md)
 
+### Multiscale comparison for Gaussian transition kernels
+
+`dfm.calibration.multiscale-kernel-comparison` · Level B · Certified
+
+**Hypotheses.** A positive bounded profile evolves by a kernel with the composition identity and two Gaussian bounds on the rescaled strip. Fix an exponent strictly between zero and one.
+
+**Conclusion.** At sufficiently small parabolic distance, one profile value is at most a constant times the other raised to the given exponent. Distance and constant are uniform over these flows.
+
+**Formal proof.** Iterate a Gaussian envelope at decreasing radii, balancing the near and far parts of each transition integral.
+
+**Scope.** The comparison uses the kernel bounds as input. A local divergence estimate is still needed to control the gradient.
+
+Lean declaration `LSV.Calibration.V5.multiscale_comparison`
+after `import LSV.Calibration.V5.Multiscale`. [Lean source](../LSV/Calibration/V5/Multiscale.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Optimality of the penalized conditional Gibbs density
+
+`dfm.calibration.penalized-conditional-entropy` · Level B · Certified
+
+**Hypotheses.** Fix a positive time, a probability measure on prices, bounded continuous tests, a positive penalty parameter and a Lyapunov weight large enough for the integrable envelope.
+
+**Conclusion.** For every prescribed vector there is a unique dual optimizer and an almost everywhere unique primal density. Their values agree and the density preserves all integrable price observables.
+
+**Formal proof.** Normalize the exponential family on each fibre. Use the exact relative entropy gap and invert the corrected moment map.
+
+**Scope.** This is a fixed-time statement. The parameter estimate uses the sup norm on vectors. Stage.continuous_solution treats varying times and price laws.
+
+Lean declaration `LSV.Calibration.V5.Stage.optimality`
+after `import LSV.Calibration.V5.Gibbs`. [Lean source](../LSV/Calibration/V5/Gibbs.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
 ### Positive mean-reverting factor with multiplicative volatility
 
 `dfm.calibration.multiplicative-factor` · Level B · Certified
@@ -635,6 +720,23 @@ Lean declaration `LSV.Interval.Multiplicative.calibrated_existence`
 after `import LSV.Autonomous.Application`. [Lean source](../LSV/Autonomous/Application.lean)
 
 [Related Lean applications](../docs/EXISTENCE_FORTE.md)
+
+### Weighted coefficient control under the conditional factor law
+
+`dfm.calibration.relative-coefficient-control` · Level B · Certified
+
+**Hypotheses.** The weighted V5 coefficient bounds hold. The conditional law has a density on the interval and a finite R moment. The power is strictly between one and the threshold.
+
+**Conclusion.** The normalized mean is positive. Its relative weight has mean one and the entire weighted coefficient cost is integrable with expectation bounded by a constant times the R moment.
+
+**Formal proof.** Normalize on a compact segment. Apply Jensen with two factor draws, reversing the draws for the inverse diffusion bound.
+
+**Scope.** The estimate is on a conditional fibre at almost every time and price. Existence of a path law requires further arguments.
+
+Lean declaration `LSV.Calibration.V5.Bounds.coefficient_control`
+after `import LSV.Calibration.V5.Coefficients`. [Lean source](../LSV/Calibration/V5/Coefficients.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
 
 ## Open questions
 

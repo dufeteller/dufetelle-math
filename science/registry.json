@@ -200,6 +200,150 @@
       "guide": "docs/EXISTENCE_FORTE.md"
     },
     {
+      "id": "dfm.calibration.multiscale-kernel-comparison",
+      "title": "Multiscale comparison for Gaussian transition kernels",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.multiscale_comparison",
+      "import_module": "LSV.Calibration.V5.Multiscale",
+      "keywords": [
+        "Gaussian bounds",
+        "multiscale comparison",
+        "scalar score",
+        "parabolic kernel"
+      ],
+      "status": "certified",
+      "hypotheses": "A positive bounded profile evolves by a kernel with the composition identity and two Gaussian bounds on the rescaled strip. Fix an exponent strictly between zero and one.",
+      "conclusion": "At sufficiently small parabolic distance, one profile value is at most a constant times the other raised to the given exponent. Distance and constant are uniform over these flows.",
+      "proof": "Iterate a Gaussian envelope at decreasing radii, balancing the near and far parts of each transition integral.",
+      "limits": "The comparison uses the kernel bounds as input. A local divergence estimate is still needed to control the gradient.",
+      "related": [
+        "dfm.calibration.open-interval-weak-existence"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
+      "id": "dfm.calibration.relative-coefficient-control",
+      "title": "Weighted coefficient control under the conditional factor law",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.Bounds.coefficient_control",
+      "import_module": "LSV.Calibration.V5.Coefficients",
+      "keywords": [
+        "relative variance",
+        "correlation gap",
+        "geometric normalization",
+        "conditional law"
+      ],
+      "status": "certified",
+      "hypotheses": "The weighted V5 coefficient bounds hold. The conditional law has a density on the interval and a finite R moment. The power is strictly between one and the threshold.",
+      "conclusion": "The normalized mean is positive. Its relative weight has mean one and the entire weighted coefficient cost is integrable with expectation bounded by a constant times the R moment.",
+      "proof": "Normalize on a compact segment. Apply Jensen with two factor draws, reversing the draws for the inverse diffusion bound.",
+      "limits": "The estimate is on a conditional fibre at almost every time and price. Existence of a path law requires further arguments.",
+      "related": [
+        "dfm.calibration.relative-variance-existence",
+        "dfm.calibration.interval-log-moment"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
+      "id": "dfm.calibration.penalized-conditional-entropy",
+      "title": "Optimality of the penalized conditional Gibbs density",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.Stage.optimality",
+      "import_module": "LSV.Calibration.V5.Gibbs",
+      "keywords": [
+        "conditional entropy",
+        "Gibbs density",
+        "duality",
+        "corrected moments"
+      ],
+      "status": "certified",
+      "hypotheses": "Fix a positive time, a probability measure on prices, bounded continuous tests, a positive penalty parameter and a Lyapunov weight large enough for the integrable envelope.",
+      "conclusion": "For every prescribed vector there is a unique dual optimizer and an almost everywhere unique primal density. Their values agree and the density preserves all integrable price observables.",
+      "proof": "Normalize the exponential family on each fibre. Use the exact relative entropy gap and invert the corrected moment map.",
+      "limits": "This is a fixed-time statement. The parameter estimate uses the sup norm on vectors. Stage.continuous_solution treats varying times and price laws.",
+      "related": [
+        "dfm.calibration.singular-initial-energy",
+        "dfm.calibration.relative-coefficient-control"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
+      "id": "dfm.calibration.singular-initial-energy",
+      "title": "Entry bound for conditional entropy with a singular initial law",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.Start.entry",
+      "import_module": "LSV.Calibration.V5.InitialEnergy",
+      "keywords": [
+        "entry bound",
+        "initial energy",
+        "singular initial data",
+        "conditional entropy"
+      ],
+      "status": "certified",
+      "hypotheses": "Positive dates approach zero. The price variables converge almost surely to the initial price on a coupling and the prescribed vector tends to the initial test moments. The initial potential is integrable.",
+      "conclusion": "The dual values eventually lie below the weighted initial potential plus any strictly positive tolerance, for arbitrary dual parameters.",
+      "proof": "Spend half the penalty on the moment error and bound the partition integral on small intervals around the initial factor.",
+      "limits": "The rank and the positive penalty parameter are fixed when taking the limit at zero.",
+      "related": [
+        "dfm.calibration.penalized-conditional-entropy"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
+      "id": "dfm.calibration.relative-variance-existence",
+      "title": "Calibrated existence for a price rescaling of the interval model",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "LSV.Calibration.V5.relative_existence",
+      "import_module": "LSV.Calibration.V5.Existence",
+      "keywords": [
+        "relative variance",
+        "measurable scale",
+        "exact calibration",
+        "normalized conditional moment",
+        "strong existence"
+      ],
+      "status": "certified",
+      "hypotheses": "V5 data satisfy the weighted bounds, the initial moment conditions and sectionwise scale integrability for scalar realizations. AdditionalBounds and SecondDerivative supply the remaining hypotheses of the interval construction.",
+      "conclusion": "One selected weak solution restores the physical conditional moment and diffusion quotient, with local Sobolev regularity of the normalized log moment. Under autonomy and factor pathwise uniqueness the same law admits a strong realization.",
+      "proof": "Compare relative powers on the normalizing segment. Apply interval existence to the normalized field, retain its occupation moment and use conditional expectation with Hölder on time slices.",
+      "limits": "The existence proof still requires a uniform correlation gap, quadratic confinement, envelopes at all positive rates and the extra scalar derivative. It gives no uniqueness between nonlinear laws.",
+      "related": [
+        "dfm.calibration.open-interval-weak-existence",
+        "dfm.calibration.relative-coefficient-control",
+        "dfm.calibration.interval-strong-existence"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
+      "id": "dfm.calibration.simultaneous-strong-rescaling",
+      "title": "Strong realization shared by admissible price multipliers",
+      "domain": "mathematical-finance",
+      "tier": "A",
+      "name": "LSV.Calibration.V5.calibrated_strong_rescaling",
+      "import_module": "LSV.Calibration.V5.Existence",
+      "keywords": [
+        "strong realization",
+        "measurable price multiplier",
+        "autonomous factor",
+        "selected law"
+      ],
+      "status": "certified",
+      "hypotheses": "The base model meets the interval assumptions. The factor coefficients are autonomous and the factor equation has pathwise uniqueness.",
+      "conclusion": "A single selected law has a strong realization and admits restoration of every positive Borel multiplier with the required sectionwise integrability on its price law.",
+      "proof": "Retain the order-h occupation moment in weak selection, construct the strong map for that law and restore the physical moment on every realization.",
+      "limits": "The multiplier may be discontinuous. Logarithmic regularity is for the base denominator. Uniqueness is only used at a fixed law.",
+      "related": [
+        "dfm.calibration.relative-variance-existence",
+        "dfm.calibration.interval-strong-existence"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
       "id": "dfm.calibration.multiplicative-factor",
       "title": "Positive mean-reverting factor with multiplicative volatility",
       "domain": "mathematical-finance",
