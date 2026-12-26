@@ -120,6 +120,10 @@ open LSV.Calibration.CIR
 #check Fisher.time_score
 #check Fisher.spatial_score
 #check strong_second
+#check Fisher.temporal_score
+#check Fisher.lemma_three
+#check Fisher.stationary
+#check strong_regular
 ~~~
 
 ## Le bord du demi-axe
@@ -476,9 +480,21 @@ Enfin, [BoundaryProfile.compensation](../LSV/Calibration/CIR/RelativeProfile.lea
 
 [**Fisher.spatial_score**](../LSV/Calibration/CIR/ReferenceSpatial.lean) vérifie ces hypothèses pour le multiplicateur $1$. Une [dérivée seconde faible bornée](../LSV/Calibration/CIR/ReferenceSecond.lean) donne un représentant lipschitzien de $a_x$. La [soustraction du flux au centre du noyau](../LSV/Calibration/CIR/ReferenceDefectBound.lean) permet de contrôler le terme comportant sa dérivée. [**strong_second**](../LSV/Calibration/CIR/StrongSecond.lean) applique ce résultat à la courbe canonique et fournit (1.4) et la réalisation forte avec le seul premier moment du facteur.
 
+## Dérivée temporelle bornée et corollaire 1
+
+[**Fisher.lemma_three**](../LSV/Calibration/CIR/TemporalTransport.lean) donne (T) sous chacune des deux hypothèses du lemme 3. La [condition temporelle](../LSV/Calibration/CIR/WeakDates.lean) demande une borne uniforme sur la dérivée faible en temps pour presque tout prix. [CommonDates](../LSV/Calibration/CIR/CommonDates.lean) construit un représentant conjointement lipschitzien. Il coïncide avec la cible pour tout prix hors d’un seul ensemble négligeable de dates.
+
+Pour le multiplicateur $a$, la [règle du produit](../LSV/Calibration/CIR/MovingVelocity.lean) prend la forme
+$
+\partial_t(aq)*k = [q(a_t-Ja_x/2)]*k + [qJa/2]*k'.
+$
+Le passage aux [tests mobiles](../LSV/Calibration/CIR/MovingFlux.lean) utilise la [convergence forte des flux signés](../LSV/Calibration/CIR/SignedSmoothing.lean) et la [convergence aux extrémités](../LSV/Calibration/CIR/SignedEndpoint.lean), y compris pour un prix initial sans densité. Le [commutateur](../LSV/Calibration/CIR/MovingDefect.lean) fait intervenir $a(t,y)-a(t,x)$ contre la dérivée du noyau. La borne lipschitzienne spatiale suffit.
+
+[**strong_regular**](../LSV/Calibration/CIR/Corollary.lean) donne le corollaire 1 avec la disjonction exacte des deux hypothèses. Le client vérifie aussi la cible $1+\min(|x|,1)$, en partant de $(0,0)$ avec $\nu=1/2$. La dérivée temporelle est alors nulle.
+
 ## Portée et vérification
 
-Les théorèmes 1 et 2(i) sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. La seconde hypothèse du lemme 3, le théorème 2(ii), les exemples du §9 et le théorème 4 restent à traiter. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Les théorèmes 1 et 2(i) sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Le théorème 2(ii), les exemples du §9 et le théorème 4 restent à traiter. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible et la réalisation forte sous (T) depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
 

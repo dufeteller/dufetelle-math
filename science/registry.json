@@ -2009,6 +2009,54 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-lemma-three",
+      "title": "Two weak derivative criteria for the temporal price score",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Fisher.lemma_three",
+      "import_module": "LSV.Calibration.CIR.TemporalTransport",
+      "keywords": [
+        "CIR",
+        "weak time derivative",
+        "scalar price",
+        "logarithmic derivative"
+      ],
+      "status": "certified",
+      "hypotheses": "Scalar price equation with a uniformly elliptic Lipschitz target and either an essentially bounded distributional time derivative or a bounded weak second spatial derivative.",
+      "conclusion": "The temporal price score satisfies (T), including the square estimate with weight t².",
+      "proof": "Construct a common Lipschitz representative from the weak time sections. Test the continuity equation against moving Lipschitz probes, estimate the variance commutator and take a weak limit.",
+      "limits": "No regularity in time is needed in the second spatial derivative case.",
+      "related": [
+        "dfm.calibration.cir-spatial-score",
+        "dfm.calibration.cir-strong-regular"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-strong-regular",
+      "title": "Strong CIR realization under either derivative bound of Corollary 1",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.strong_regular",
+      "import_module": "LSV.Calibration.CIR.Corollary",
+      "keywords": [
+        "CIR",
+        "strong solution",
+        "time derivative",
+        "calibration"
+      ],
+      "status": "certified",
+      "hypotheses": "Lipschitz correlation in price, integrable initial asset, nonnegative integrable initial factor and either of the two weak derivative bounds on the target.",
+      "conclusion": "A calibrated law satisfies (1.4) and admits strong realization in both admissible noise conventions.",
+      "proof": "Apply Lemma 3 to the canonical law and Theorem 2(i) to the resulting score.",
+      "limits": "The price-driven convention requires time-only correlation. Uniqueness concerns two copies of the chosen law.",
+      "related": [
+        "dfm.calibration.cir-lemma-three",
+        "dfm.calibration.cir-strong-time-score"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

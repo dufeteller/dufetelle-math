@@ -1,4 +1,5 @@
 import LSV.Calibration.CIR
+import LSV.Calibration.V5.Logarithmic
 
 /-! Audit all declarations in the new modules and exercise the public API. -/
 open Lean Elab Command
@@ -472,5 +473,42 @@ example (D : Market) {K : ℝ≥0} (hr : D.Spatial K)
     (zero_initial weighted.U).1
     (by rw [he]; exact integrable_dirac (by simp)) ha (m := 2) le_rfl
   exact ⟨φ,F,h,Q,hs,hc .factor⟩
+
+end CIRClient
+
+#print axioms LSV.Calibration.CIR.Fisher.lemma_three
+#print axioms LSV.Calibration.CIR.strong_regular
+
+namespace CIRClient
+
+open Calibration.V5.Logarithmic (a scalar)
+
+noncomputable def corner : Market where
+  T := 1
+  pos := one_pos
+  a z := a z.2
+  H := ⟨1,2,1,one_pos,by unfold a; fun_prop,fun _ _ x => (scalar x x).1,by
+    intro t ht
+    apply LipschitzWith.of_dist_le_mul
+    intro x y
+    simpa only [Real.dist_eq,NNReal.coe_one,one_mul] using (scalar x y).2⟩
+  ρ _ := 0
+  measurable := measurable_const
+  cap := 0
+  strict := zero_lt_one
+  bound := by simp
+
+example :
+    ∃ (φ : ℕ → smoothCompactTests) (F : Calibration.CIR.Sequence corner accessible atZero φ)
+      (h : F.Limit), ∃ Q, h.WeakSolution Q ∧
+        Calibration.CIR.Sequence.Limit.StronglyRealizable.{0} h Q .factor := by
+  have he : (atZero : Measure (ℝ × ℝ)) = Measure.dirac (0,0) := rfl
+  have hr : corner.Spatial 0 := fun _ _ => LipschitzWith.const _
+  obtain ⟨φ,_,F,_,_,h,Q,hs,_,_,hc⟩ := strong_regular.{0} corner accessible hr
+    (by rw [he]; exact integrable_dirac (by simp))
+    (zero_initial weighted.U).1
+    (by rw [he]; exact integrable_dirac (by simp))
+    (Or.inl (Fisher.stationary 1 a)) (m := 2) le_rfl
+  exact ⟨φ,F,h,Q,hs,(hc .factor).2⟩
 
 end CIRClient

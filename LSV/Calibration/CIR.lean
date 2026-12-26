@@ -27,6 +27,7 @@ import LSV.Calibration.CIR.Residual
 import LSV.Calibration.CIR.RelativeProfile
 import LSV.Calibration.CIR.FisherUniform
 import LSV.Calibration.CIR.StrongSecond
+import LSV.Calibration.CIR.Corollary
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line

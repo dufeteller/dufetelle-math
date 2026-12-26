@@ -1588,6 +1588,23 @@ after `import LSV.Calibration.CIR.StrongTimeScore`. [Lean source](../LSV/Calibra
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Strong CIR realization under either derivative bound of Corollary 1
+
+`dfm.calibration.cir-strong-regular` · Level B · Certified
+
+**Hypotheses.** Lipschitz correlation in price, integrable initial asset, nonnegative integrable initial factor and either of the two weak derivative bounds on the target.
+
+**Conclusion.** A calibrated law satisfies (1.4) and admits strong realization in both admissible noise conventions.
+
+**Formal proof.** Apply Lemma 3 to the canonical law and Theorem 2(i) to the resulting score.
+
+**Scope.** The price-driven convention requires time-only correlation. Uniqueness concerns two copies of the chosen law.
+
+Lean declaration `LSV.Calibration.CIR.strong_regular`
+after `import LSV.Calibration.CIR.Corollary`. [Lean source](../LSV/Calibration/CIR/Corollary.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Strong calibrated CIR realization under a spatial second derivative bound
 
 `dfm.calibration.cir-strong-second` · Level B · Certified
@@ -1772,6 +1789,23 @@ after `import LSV.Calibration.CIR.EnergyIdentity`. [Lean source](../LSV/Calibrat
 
 Lean declaration `LSV.Calibration.CIR.Sequence.Limit.WeakSolution.realization`
 after `import LSV.Calibration.CIR.Realization`. [Lean source](../LSV/Calibration/CIR/Realization.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### Two weak derivative criteria for the temporal price score
+
+`dfm.calibration.cir-lemma-three` · Level B · Certified
+
+**Hypotheses.** Scalar price equation with a uniformly elliptic Lipschitz target and either an essentially bounded distributional time derivative or a bounded weak second spatial derivative.
+
+**Conclusion.** The temporal price score satisfies (T), including the square estimate with weight t².
+
+**Formal proof.** Construct a common Lipschitz representative from the weak time sections. Test the continuity equation against moving Lipschitz probes, estimate the variance commutator and take a weak limit.
+
+**Scope.** No regularity in time is needed in the second spatial derivative case.
+
+Lean declaration `LSV.Calibration.CIR.Fisher.lemma_three`
+after `import LSV.Calibration.CIR.TemporalTransport`. [Lean source](../LSV/Calibration/CIR/TemporalTransport.lean)
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
