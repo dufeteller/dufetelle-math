@@ -581,6 +581,102 @@
       "guide": "docs/CALIBRATION_V5.md"
     },
     {
+      "id": "dfm.calibration.log-regular-v5",
+      "title": "Local Sobolev regularity of the normalized conditional log variance",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.Sequence.Limit.log_regular",
+      "import_module": "LSV.Calibration.V5.LogRegularity",
+      "keywords": [
+        "conditional moment",
+        "logarithm",
+        "weak derivative",
+        "compact strip"
+      ],
+      "status": "certified",
+      "hypotheses": "A V5 sequence with finite slice dissipation, a selected limit and a subcritical exponent.",
+      "conclusion": "The logarithm of the normalized conditional mean has a price derivative in the same local Lʳ space on each positive time strip.",
+      "proof": "Estimate the logarithm and the derivative using the relative cost. Pass to the limit through a weighted marginal subsequence and measurable primitives.",
+      "limits": "The common physical scale may be discontinuous.",
+      "related": [
+        "dfm.calibration.sobolev-v5",
+        "dfm.calibration.physical-conditional"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
+      "id": "dfm.calibration.rotation-pointwise",
+      "title": "Orthogonal Brownian rotation with a pointwise correlation gap",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.pointwise_rotation",
+      "import_module": "LSV.Calibration.V5.Rotation",
+      "keywords": [
+        "Brownian motion",
+        "quadratic variation",
+        "orthogonalization",
+        "stochastic integral"
+      ],
+      "status": "certified",
+      "hypotheses": "Continuous Brownian drivers with product compensator given by a progressive correlation of absolute value strictly below one, in a relatively complete filtration.",
+      "conclusion": "A Brownian coordinate orthogonal to the retained driver with joint Gaussian independent increments and the correct covariance with the other driver.",
+      "proof": "Subtract the projection onto the retained driver. Normalize the residual by its own bracket via a finite-energy integral and identify both cross compensators.",
+      "limits": "No uniform lower bound on the gap is required. Perfect correlation is excluded.",
+      "related": [
+        "dfm.calibration.weak-score"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
+      "id": "dfm.calibration.strong-score",
+      "title": "Strong calibration for the selected V5 law with given scalar score",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.strong_of_score",
+      "import_module": "LSV.Calibration.V5.StrongSolution",
+      "keywords": [
+        "strong existence",
+        "autonomous factor",
+        "conditional law",
+        "calibration"
+      ],
+      "status": "certified",
+      "hypotheses": "Inputs of weak_of_score, autonomous factor coefficients and factor pathwise uniqueness for the specified initial factor marginal.",
+      "conclusion": "One measurable solution map realizes the same calibrated law on all prescribed Brownian input spaces in the chosen universe.",
+      "proof": "Apply logarithmic comparison to two conditional copies after price-first rotation. Decode the diagonal conditional law and transfer the equations.",
+      "limits": "The comparison concerns copies of one selected law.",
+      "related": [
+        "dfm.calibration.weak-score",
+        "dfm.calibration.log-regular-v5",
+        "dfm.calibration.rotation-pointwise"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
+      "id": "dfm.calibration.strong-smooth",
+      "title": "Strong calibration with a smooth target and a variable correlation gap",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.strong_smooth",
+      "import_module": "LSV.Calibration.V5.StrongSolution",
+      "keywords": [
+        "strong solution",
+        "Itô equations",
+        "price calibration",
+        "variable correlation"
+      ],
+      "status": "certified",
+      "hypotheses": "V5 factor bounds, SecondDerivative for the scalar target, scale integrability, autonomy and factor pathwise uniqueness for the given initial marginal.",
+      "conclusion": "A weak solution with an exact conditional moment, regularity and a strong realization of that same law.",
+      "proof": "Construct the scored scalar coupling and select a single joint law satisfying Lemma 4, then transfer to the prescribed inputs.",
+      "limits": "A bounded second derivative is still required by the scalar construction.",
+      "related": [
+        "dfm.calibration.strong-score",
+        "dfm.calibration.weak-smooth"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

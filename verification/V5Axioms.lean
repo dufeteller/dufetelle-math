@@ -234,6 +234,20 @@ theorem paths :
   weak_smooth (target hT) (second hT) (control hT) (initial hT)
     (fun Z _ => admissible_scale hT Z.Q)
 
+#print axioms Sequence.Limit.log_regular
+#print axioms selected_smooth
+theorem strong (hu : FactorUnique (model hT) initialLaw) :
+    ∃ (Q : ℝ → ProbabilityMeasure ℝ)
+      (S : Solution (target hT) (control hT) initialLaw Q),
+      Selected S ∧ S.Calibrated ∧ StronglyRealizable.{0} S :=
+  strong_smooth (target hT) (second hT) (control hT) (initial hT)
+    (fun Z _ => admissible_scale hT Z.Q) (fun _ _ _ _ _ => ⟨rfl,rfl,rfl⟩) hu
+
+#print axioms strong
+#print axioms strong_of_score
+#print axioms strong_smooth
+#print axioms pointwise_rotation
+#print axioms Selected.same_law_unique
 #print axioms paths
 #print axioms weak_of_score
 #print axioms weak_smooth

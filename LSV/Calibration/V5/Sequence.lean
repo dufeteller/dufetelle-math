@@ -54,18 +54,19 @@ structure Sequence {Z : Coupling d μ Ω} (H : Target d)
     IntegrableOn ((J n).powers (tests φ n) (m n) r Y.S) (Ioc 0 d.T) ∧
     (∫ s in Ioc 0 d.T, (J n).powers (tests φ n) (m n) r Y.S s) ≤ C
 
-theorem sequence_exists (H : Target d) (Y : ScoreData B Z.Q)
-    (hμ : P.Initial μ) (eq : PriceEquation d.a d.T Z.Q) (φ : ℕ → smoothCompactTests) :
-    Nonempty (Sequence H Y φ) := by
+theorem sequence_exists_large (H : Target d) (Y : ScoreData B Z.Q)
+    (hμ : P.Initial μ) (eq : PriceEquation d.a d.T Z.Q) (φ : ℕ → smoothCompactTests) (L₀ : ℝ) :
+    ∃ F : Sequence H Y φ, L₀ ≤ F.L := by
   obtain ⟨L₁,_,k⟩ := finite_rank_global H B hμ Z eq Y
   obtain ⟨L₂,_,ℓ⟩ := Y.uniform_powers H eq hμ
   obtain ⟨L₃,_,hb⟩ := Y.power_budget H
-  let L := max L₁ (max L₂ L₃)
-  have hl : max L₂ L₃ ≤ L := le_max_right _ _
-  obtain ⟨hL,h⟩ := k L (le_max_left _ _)
+  let L := max L₀ (max L₁ (max L₂ L₃))
+  have hmax : max L₁ (max L₂ L₃) ≤ L := le_max_right _ _
+  have hl : max L₂ L₃ ≤ L := (le_max_right _ _).trans hmax
+  obtain ⟨hL,h⟩ := k L ((le_max_left _ _).trans hmax)
   let A (n : ℕ) := finiteStage P (tests φ n) L hL
   choose J m hm h₀ hs he using fun n => h _ (tests φ n) _ (penalty_pos n)
-  refine ⟨⟨L,hL,eq,hμ,A,fun _ => rfl,fun _ => rfl,J,m,hm,h₀,hs,he,?_,?_⟩⟩
+  refine ⟨⟨L,hL,eq,hμ,A,fun _ => rfl,fun _ => rfl,J,m,hm,h₀,hs,he,?_,?_⟩,le_max_left _ _⟩
   · intro r hr n
     obtain ⟨_,_,hh⟩ := hb hr
     have ha : ∀ᵐ t ∂volume.restrict (Icc 0 d.T), t ∈ Ioc 0 d.T := by
@@ -79,6 +80,12 @@ theorem sequence_exists (H : Target d) (Y : ScoreData B Z.Q)
   obtain ⟨C,hC⟩ := ℓ L ((le_max_left _ _).trans hl) hr
   exact ⟨C,fun n => hC (A n) (tests φ n) rfl rfl _ (penalty_pos n) (J n) (m n)
     (hm n) (h₀ n) (hs n)⟩
+
+theorem sequence_exists (H : Target d) (Y : ScoreData B Z.Q)
+    (hμ : P.Initial μ) (eq : PriceEquation d.a d.T Z.Q) (φ : ℕ → smoothCompactTests) :
+    Nonempty (Sequence H Y φ) := by
+  obtain ⟨F,_⟩ := sequence_exists_large H Y hμ eq φ 0
+  exact ⟨F⟩
 
 namespace Sequence
 variable (F : Sequence H Y φ)

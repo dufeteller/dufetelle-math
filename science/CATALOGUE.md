@@ -806,6 +806,23 @@ after `import LSV.Autonomous.Selection`. [Lean source](../LSV/Autonomous/Selecti
 
 [Related Lean applications](../docs/EXISTENCE_FORTE.md)
 
+### Local Sobolev regularity of the normalized conditional log variance
+
+`dfm.calibration.log-regular-v5` · Level B · Certified
+
+**Hypotheses.** A V5 sequence with finite slice dissipation, a selected limit and a subcritical exponent.
+
+**Conclusion.** The logarithm of the normalized conditional mean has a price derivative in the same local Lʳ space on each positive time strip.
+
+**Formal proof.** Estimate the logarithm and the derivative using the relative cost. Pass to the limit through a weighted marginal subsequence and measurable primitives.
+
+**Scope.** The common physical scale may be discontinuous.
+
+Lean declaration `LSV.Calibration.V5.Sequence.Limit.log_regular`
+after `import LSV.Calibration.V5.LogRegularity`. [Lean source](../LSV/Calibration/V5/LogRegularity.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
 ### Local evolution of corrected moments from singular initial data
 
 `dfm.calibration.local-moment-evolution` · Level B · Certified
@@ -857,6 +874,23 @@ after `import LSV.Calibration.V5.Gibbs`. [Lean source](../LSV/Calibration/V5/Gib
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Orthogonal Brownian rotation with a pointwise correlation gap
+
+`dfm.calibration.rotation-pointwise` · Level B · Certified
+
+**Hypotheses.** Continuous Brownian drivers with product compensator given by a progressive correlation of absolute value strictly below one, in a relatively complete filtration.
+
+**Conclusion.** A Brownian coordinate orthogonal to the retained driver with joint Gaussian independent increments and the correct covariance with the other driver.
+
+**Formal proof.** Subtract the projection onto the retained driver. Normalize the residual by its own bracket via a finite-energy integral and identify both cross compensators.
+
+**Scope.** No uniform lower bound on the gap is required. Perfect correlation is excluded.
+
+Lean declaration `LSV.Calibration.V5.pointwise_rotation`
+after `import LSV.Calibration.V5.Rotation`. [Lean source](../LSV/Calibration/V5/Rotation.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
 ### Positive mean-reverting factor with multiplicative volatility
 
 `dfm.calibration.multiplicative-factor` · Level B · Certified
@@ -888,6 +922,40 @@ after `import LSV.Autonomous.Application`. [Lean source](../LSV/Autonomous/Appli
 
 Lean declaration `LSV.Calibration.V5.Equation.physical_conditional`
 after `import LSV.Calibration.V5.Physical`. [Lean source](../LSV/Calibration/V5/Physical.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Strong calibration for the selected V5 law with given scalar score
+
+`dfm.calibration.strong-score` · Level B · Certified
+
+**Hypotheses.** Inputs of weak_of_score, autonomous factor coefficients and factor pathwise uniqueness for the specified initial factor marginal.
+
+**Conclusion.** One measurable solution map realizes the same calibrated law on all prescribed Brownian input spaces in the chosen universe.
+
+**Formal proof.** Apply logarithmic comparison to two conditional copies after price-first rotation. Decode the diagonal conditional law and transfer the equations.
+
+**Scope.** The comparison concerns copies of one selected law.
+
+Lean declaration `LSV.Calibration.V5.strong_of_score`
+after `import LSV.Calibration.V5.StrongSolution`. [Lean source](../LSV/Calibration/V5/StrongSolution.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Strong calibration with a smooth target and a variable correlation gap
+
+`dfm.calibration.strong-smooth` · Level B · Certified
+
+**Hypotheses.** V5 factor bounds, SecondDerivative for the scalar target, scale integrability, autonomy and factor pathwise uniqueness for the given initial marginal.
+
+**Conclusion.** A weak solution with an exact conditional moment, regularity and a strong realization of that same law.
+
+**Formal proof.** Construct the scored scalar coupling and select a single joint law satisfying Lemma 4, then transfer to the prescribed inputs.
+
+**Scope.** A bounded second derivative is still required by the scalar construction.
+
+Lean declaration `LSV.Calibration.V5.strong_smooth`
+after `import LSV.Calibration.V5.StrongSolution`. [Lean source](../LSV/Calibration/V5/StrongSolution.lean)
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 

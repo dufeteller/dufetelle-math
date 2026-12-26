@@ -2,7 +2,7 @@
 
 Ce guide suit la numérotation de la V5 de *Existence faible et calibration exacte des modèles de volatilité locale stochastique — Existence forte pour un facteur autonome*. Il présente les résultats du manuscrit et indique la portée des preuves Lean. Les guides de la [preuve directe](PREUVE_DIRECTE.md) et de [l’existence forte](EXISTENCE_FORTE.md) conservent leur numérotation antérieure.
 
-**Existence faible sur les chemins.** [weak_smooth](../LSV/Calibration/V5/WeakSolution.lean) donne les conclusions (i) à (iii) du théorème 1 avec les hypothèses V5 sur le facteur, la corrélation et la variance physique. La cible scalaire conserve une hypothèse supplémentaire de dérivée seconde bornée. [weak_of_score](../LSV/Calibration/V5/WeakSolution.lean) permet de remplacer cette hypothèse par les estimations de score sur la courbe scalaire. La preuve forte ci-dessous utilise encore la réduction à la classe 2.3.
+**Existence faible sur les chemins.** [weak_smooth](../LSV/Calibration/V5/WeakSolution.lean) donne les conclusions (i) à (iii) du théorème 1 avec les hypothèses V5 sur le facteur, la corrélation et la variance physique. La cible scalaire conserve une hypothèse supplémentaire de dérivée seconde bornée. [weak_of_score](../LSV/Calibration/V5/WeakSolution.lean) permet de remplacer cette hypothèse par les estimations de score sur la courbe scalaire. [strong_smooth et strong_of_score](../LSV/Calibration/V5/StrongSolution.lean) réalisent cette même loi sur les bases prescrites du corollaire 1.
 
 ## Utilisation
 
@@ -29,6 +29,9 @@ open LSV.Calibration.V5
 #check equation_exists_smooth
 #check weak_of_score
 #check weak_smooth
+#check Sequence.Limit.log_regular
+#check strong_of_score
+#check strong_smooth
 #check Solution.density
 #check Sequence.plane_sobolev
 #check Equation.physical_conditional
@@ -52,8 +55,8 @@ L’import [Analysis](../LSV/Calibration/V5/Analysis.lean) suffit pour les estim
 | (9) et (12) | [Equation.physical_conditional](../LSV/Calibration/V5/Physical.lean) | Identification du moment physique pour toute réalisation des lois marginales, sous (9) |
 | (13) et (14) | [Equation.superposition](../LSV/Calibration/V5/PathLaw.lean), [nonexit](../LSV/Calibration/V5/PathConfinement.lean), [sde](../LSV/Calibration/V5/PathSDE.lean), [Sequence.plane_sobolev](../LSV/Calibration/V5/Sobolev.lean) | Reconstruction de la loi sur les chemins et régularité des prolongements par zéro |
 | Théorème 1 | [weak_of_score et weak_smooth](../LSV/Calibration/V5/WeakSolution.lean) | Même loi pour toutes les conclusions sous le contrôle du score ou sous SecondDerivative |
-| Lemme 4 | [log_value et log_slope](../LSV/Calibration/V5/LogSlope.lean), [Selected.log_regular](../LSV/Autonomous/Selection.lean) | Inégalités conditionnelles pondérées, passage à la limite sur la classe normalisée couverte |
-| Corollaire 1 | [calibrated_strong_rescaling](../LSV/Calibration/V5/Existence.lean), [oscillation_limit](../LSV/Calibration/V5/Comparison.lean) | Même loi et même application forte pour les échelles admissibles. L’estimation de convolution de la V5 est prouvée séparément |
+| Lemme 4 | [Sequence.Limit.log_regular](../LSV/Calibration/V5/LogRegularity.lean), [Selected](../LSV/Calibration/V5/Selection.lean) | Dérivée faible du logarithme sur les bandes pour la loi limite du théorème 1 |
+| Corollaire 1 | [strong_of_score et strong_smooth](../LSV/Calibration/V5/StrongSolution.lean) | Même loi, calibration physique et application borélienne commune à toutes les bases prescrites |
 | Remarques 1 et 2 | [Multiplicative](../LSV/Autonomous/Application.lean), [Logarithmic](../LSV/Calibration/V5/Logarithmic.lean) | Modèle multiplicatif antérieur, vérifications analytiques du cas logarithmique |
 
 ## Données et conditions (H), (L), (C)
@@ -372,7 +375,7 @@ $$
 
 [Restoration](../LSV/Calibration/V5/Restoration.lean) vérifie à la fois l’identité et les deux intégrabilités. [Selection](../LSV/Autonomous/Selection.lean) conserve désormais le moment de la variance normalisée de la loi sélectionnée. L’ancien énoncé `calibrated_weak_existence_log` est un corollaire de `calibrated_weak_existence_log_moment` avec la même signature publique.
 
-**Lemme 4.** Pour la loi choisie par la preuve du théorème 1, $\log\bar M\in L^r(\delta,T;W^{1,r}(-K,K))$ pour toute bande positive, tout $K>0$ et $1<r<r_*$. À rang fini, la dérivée de la moyenne et les deux centrages donnent
+**Lemme 4.** [Sequence.Limit.log_regular](../LSV/Calibration/V5/LogRegularity.lean) établit le résultat sur la limite des approximations à l’aide du [passage à la limite des moyennes](../LSV/Calibration/V5/MeanLimit.lean). Pour la loi choisie par la preuve du théorème 1, $\log\bar M\in L^r(\delta,T;W^{1,r}(-K,K))$ pour toute bande positive, tout $K>0$ et $1<r<r_*$. À rang fini, la dérivée de la moyenne et les deux centrages donnent
 
 $$
 \partial_x\log\bar M_n=E_{\widehat u_n}\ell-E_{u_n} H_n .
@@ -396,7 +399,7 @@ $$
 
 `oscillation_limit` établit ce passage par Jensen et Tonelli. Appliquer Itô à une régularisation de la valeur absolue de $D$ arrêté, dont la dérivée seconde est concentrée sur cette bande. Envoyer d’abord $\varepsilon$ vers zéro puis $\delta$ vers zéro donne l’égalité des prix arrêtés par continuité et départ commun. L’exhaustion enlève les arrêts.
 
-**Désintégration.** Récupérer $W^\perp$ par orthogonalisation des bruits de la loi faible. Désintégrer la loi jointe des trajectoires et des entrées sachant le départ et les deux bruits. Deux tirages conditionnellement indépendants du noyau préservent la propriété brownienne dans la filtration commune grâce à la compatibilité des passés. La comparaison précédente les rend égaux. Le noyau conditionnel est donc presque partout une masse de Dirac. Son point de support fournit l’application borélienne, adaptée après complétion. Le transfert des identités intégrales donne la solution forte sur chaque base prescrite. La preuve Lean d’existence réutilise [GeneralTheorem](../LSV/Autonomous/GeneralTheorem.lean) et sa comparaison par fonction maximale. Le calcul de convolution ci-dessus est disponible indépendamment.
+**Désintégration.** Récupérer $W^\perp$ par orthogonalisation des bruits de la loi faible. Désintégrer la loi jointe des trajectoires et des entrées sachant le départ et les deux bruits. Deux tirages conditionnellement indépendants du noyau préservent la propriété brownienne dans la filtration commune grâce à la compatibilité des passés. La comparaison précédente les rend égaux. Le noyau conditionnel est donc presque partout une masse de Dirac. Son point de support fournit l’application borélienne, adaptée après complétion. Le transfert des identités intégrales donne la solution forte sur chaque base prescrite. [Rotation](../LSV/Calibration/V5/Rotation.lean) utilise le crochet de la martingale résiduelle pour normaliser le bruit sous la seule condition ponctuelle $|\rho|<1$. [Diagonal](../LSV/Calibration/V5/Diagonal.lean) compare les prix par la fonction maximale des dérivées spatiales. [SolutionMap.realizes](../LSV/Calibration/V5/StrongSolution.lean) transfère la loi avec la calibration physique. Le calcul de convolution ci-dessus est disponible indépendamment.
 
 ## Exemples et limites
 
@@ -434,10 +437,11 @@ Avec $X_0=0$ et $Y_0$ de densité $y^{-2}\mathbf 1_{\{y\ge1\}}$, le moment de $U
 
 - `weak_smooth` construit la solution de (13) et les trois propriétés du théorème 1 pour la cible de classe `SecondDerivative`. La condition (9) porte sur les couplages scalaires vérifiant l’équation de prix. `weak_of_score` travaille directement sur un tel couplage muni de `ScoreData`. Les deux résultats acceptent un écart de corrélation variable et une croissance logarithmique du potentiel.
 - `calibrated_weak_rescaling` conserve les données `Interval.Target`, `Interval.Bounds` et `Interval.Potential.Initial` de la classe 2.3 pour la variance de base. Une seule solution sélectionnée fonctionne pour tout `Scale` satisfaisant (9) sur sa cible. `Restored` fournit le dénominateur borélien positif, l’égalité ponctuelle du coefficient et l’identité conditionnelle sur chaque réalisation de cette loi.
+- `strong_smooth` et `strong_of_score` ajoutent `Autonomous d` et `FactorUnique d μ` pour la marginale initiale considérée. La rotation des bruits accepte une corrélation arbitrairement proche des extrémités.
 - `calibrated_strong_rescaling` ajoute `Interval.Autonomous` et `Interval.FactorUnique`. Le choix de l’application forte précède celui de l’échelle. `Scale.admissible_of_bounded` suffit pour une échelle bornée même si elle tend vers zéro.
 - `relative_existence` part de la variance physique V5. La réduction construit elle-même le modèle normalisé et son ancrage. `Restored.physical` fournit directement la formule conditionnelle avec la variance initiale $V$. `AdditionalBounds` demande encore une corrélation uniformément séparée de $\pm1$, une minoration $U\ge1+c y^2$ et le contrôle exponentiel des dérivées et de $R$ pour tout exposant positif. `SecondDerivative` impose les deux dérivées spatiales faibles bornées de la cible. La condition (9) est fournie pour toute réalisation de la cible scalaire. Le cas borné se déduit de `Bounds.scaleIntegrable_of_bounded`. Aucune solution faible jointe n’est fournie en entrée.
 
-La généralisation au seul (H) demande encore de construire la borne de score (15). Pour le corollaire 1, il faut établir la régularité du logarithme pour la nouvelle loi limite puis transférer cette loi aux bruits prescrits sous les seules bornes pondérées.
+La généralisation au seul (H) demande encore de construire la borne de score (15).
 
 ## Vérification locale
 
