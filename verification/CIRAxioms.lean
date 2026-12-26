@@ -64,3 +64,30 @@ example (P : Profile (1/2)) {r : ℝ} (hr : 0 < r) :
   ring
 
 end CIRClient
+
+#print axioms LSV.Calibration.CIR.Potential.choose_exponents
+#print axioms LSV.Calibration.CIR.Slice.root
+#print axioms LSV.Calibration.CIR.Slice.optimality
+#print axioms LSV.Calibration.CIR.Variation.psi
+#print axioms LSV.Calibration.CIR.Stage.corrected_unique
+#print axioms LSV.Calibration.CIR.Stage.maximum
+#print axioms LSV.Calibration.CIR.Stage.moving_optimizer
+
+namespace CIRClient
+
+/-- A rank-one family with a redundant zero test, shape 1/2 and b = 4.
+The weight vanishes at zero and the partition lies strictly above its threshold. -/
+noncomputable def weighted : Stage (Fin 1) :=
+  ⟨accessible,Potential.weighted (α := 2/5) (b := 4) (by norm_num) (by norm_num)
+    (by norm_num),fun _ => 0⟩
+
+example (z : Inputs (Fin 1)) :
+    (weighted.slice z).F 0 < (weighted.slice z).psi ∧
+      (∫ y, (weighted.slice z).u y ∂ray) = 1 :=
+  ⟨(weighted.slice z).admissible rfl,(weighted.slice z).probability⟩
+
+example (Q : ProbabilityMeasure ℝ) (t : Set.Ioi (0:ℝ)) (m : Fin 1 → ℝ) {ε : ℝ} (hε : 0 < ε) :
+    ∃! v, Interval.corrected (weighted.raw Q t) ε v = m :=
+  weighted.corrected_unique Q t m hε
+
+end CIRClient

@@ -15,6 +15,12 @@ open LSV.Calibration.CIR
 #check Profile.compensation
 #check Profile.compensated_approx
 #check Profile.integrated_error
+#check Potential.choose_exponents
+#check Slice.root
+#check Slice.optimality
+#check Stage.corrected_unique
+#check Stage.maximum
+#check Stage.moving_optimizer
 ~~~
 
 ## Le bord du demi-axe
@@ -57,9 +63,21 @@ $$
 $$
 [EdgeLimit](../LSV/Calibration/CIR/EdgeLimit.lean) démontre que le coût intégré est $o(r)$ pour toute famille de sections dont l’énergie verticale est intégrable et dont les pertes sont mesurables. Le poids de prix peut être inclus dans la mesure des sections.
 
+## Normalisation et problème dual
+
+La notation Lean $\tau$ correspond à $\lambda(t)$ et $F$ à $\zeta\cdot\phi-U$. Le [choix des exposants](../LSV/Calibration/CIR/Potential.lean) construit $\alpha$ et $j$ à partir de $b>1+1/\min(\nu,1)$, avec la stricte sous-linéarité requise en (5.2). Pour le poids $w_*=y/(1+y)$, on prend $U=2+(1+y)^b-y^{1-\alpha}$. Pour le poids unité, la normalisation accepte toute fonction continue sur le demi-axe fermé satisfaisant $U\ge1+y$.
+
+[Slice.root](../LSV/Calibration/CIR/Partition.lean) donne l’unique solution admissible de (4.4)
+$
+ \int_0^\infty w(y)y^{\nu-1}\exp\left(\frac{F(y)-\Psi}{\tau w(y)}\right)\,dy=1.
+$
+Sous le poids $w_*$, [Threshold](../LSV/Calibration/CIR/Threshold.lean) minore l’intégrande au seuil $F(0)$ par $B/y$ sur $(0,1]$ avec $B>0$. Fatou puis la stricte décroissance imposent $\Psi>F(0)$. Le [facteur $L$](../LSV/Calibration/CIR/Gibbs.lean) rend la densité $u$ de masse un et satisfait $L=E_u w$. [Slice.optimality](../LSV/Calibration/CIR/Optimality.lean) prouve l’identité d’écart et le cas d’égalité pour toute concurrente non négative de masse un à gain net intégrable.
+
+[Stage](../LSV/Calibration/CIR/Stage.lean) instancie ce résultat pour toute famille finie de tests lisses ambiants. La [domination locale](../LSV/Calibration/CIR/Variation.lean) fournit la [continuité](../LSV/Calibration/CIR/ContinuousPartition.lean) de $\Psi$, de $L$ et des moyennes à croissance au plus linéaire. Les [plans d’appui](../LSV/Calibration/CIR/Tangent.lean) intégrés donnent la monotonie des [moments](../LSV/Calibration/CIR/Moments.lean). Le résultat [Stage.maximum](../LSV/Calibration/CIR/Projection.lean) identifie l’unique maximiseur par $d=p\phi+\varepsilon\zeta$ et minore la perte duale par $\varepsilon\|\zeta-\zeta_*\|_2^2/2$. [Stage.moving_optimizer](../LSV/Calibration/CIR/Moving.lean) démontre sa continuité pour une température positive, un vecteur de moments continu et une réalisation continue de la loi de prix.
+
 ## Portée et vérification
 
-Ces résultats établissent des propriétés nécessaires de la loi du facteur et la partie verticale de la comparaison. L’occupation nulle ne signifie pas que les trajectoires évitent zéro. Le chapitre ne déduit pas encore les théorèmes d’existence 1 et 2, ni les critères 3 et 4. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Ces résultats établissent des propriétés nécessaires de la loi du facteur et la partie verticale de la comparaison. L’optimisation à rang fini est vérifiée à vecteur de moments donné. L’occupation nulle ne signifie pas que les trajectoires évitent zéro. Le chapitre ne déduit pas encore les théorèmes d’existence 1 et 2, ni les critères 3 et 4. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation et les dépendances axiomatiques de chaque déclaration.
 

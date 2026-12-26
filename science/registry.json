@@ -961,6 +961,77 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-partition",
+      "title": "Conditional Gibbs normalization with a vanishing weight",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Slice.root",
+      "import_module": "LSV.Calibration.CIR.Partition",
+      "keywords": [
+        "CIR",
+        "weighted entropy",
+        "partition",
+        "normalization"
+      ],
+      "status": "certified",
+      "hypotheses": "Positive shape and temperature, continuous tilted potential bounded above by a constant minus y. For the vanishing weight a positive fractional power dominates the boundary increment up to a linear error.",
+      "conclusion": "There is a unique admissible log partition. For y/(1+y) it lies strictly above the boundary threshold.",
+      "proof": "Use a power lower bound on the boundary exponential, Fatou, strict decrease, continuity and domination. For unit weight evaluate the partition directly.",
+      "limits": "This is a fixed conditional section at positive temperature.",
+      "related": [
+        "dfm.calibration.cir-gibbs",
+        "dfm.calibration.cir-projection"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-gibbs",
+      "title": "Variational characterization of the two conditional CIR entropies",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Slice.optimality",
+      "import_module": "LSV.Calibration.CIR.Optimality",
+      "keywords": [
+        "CIR",
+        "Gibbs",
+        "entropy",
+        "optimality"
+      ],
+      "status": "certified",
+      "hypotheses": "A conditional slice under either weight. Competitors have unit mass, are nonnegative and have integrable net reward.",
+      "conclusion": "The normalized probability attains the log partition and is the unique maximizer up to null sets.",
+      "proof": "Integrate the relative entropy gap with a zero-mass correction. Recover the multiplier from the unit mass of the original density.",
+      "limits": "Uniqueness concerns the conditional optimization for a fixed dual field.",
+      "related": [
+        "dfm.calibration.cir-partition",
+        "dfm.calibration.cir-projection"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-projection",
+      "title": "Corrected moments for a finite CIR family with either entropy",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Stage.maximum",
+      "import_module": "LSV.Calibration.CIR.Projection",
+      "keywords": [
+        "CIR",
+        "corrected moments",
+        "variational approximation"
+      ],
+      "status": "certified",
+      "hypotheses": "Positive temperature and penalty, arbitrary prescribed price probability, a finite family of smooth compact ambient tests and an admissible potential.",
+      "conclusion": "The corrected moment vector yields the unique dual maximizer with a quadratic gap.",
+      "proof": "Integrate the supporting inequality for the conditional Gibbs optimizer. Invert the monotone moment map after adding the penalty.",
+      "limits": "This determination is at a prescribed moment vector and time.",
+      "related": [
+        "dfm.calibration.cir-partition",
+        "dfm.calibration.cir-gibbs"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

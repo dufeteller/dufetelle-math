@@ -704,6 +704,40 @@ after `import LSV.Calibration.V5.WeakSolution`. [Lean source](../LSV/Calibration
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Conditional Gibbs normalization with a vanishing weight
+
+`dfm.calibration.cir-partition` · Level B · Certified
+
+**Hypotheses.** Positive shape and temperature, continuous tilted potential bounded above by a constant minus y. For the vanishing weight a positive fractional power dominates the boundary increment up to a linear error.
+
+**Conclusion.** There is a unique admissible log partition. For y/(1+y) it lies strictly above the boundary threshold.
+
+**Formal proof.** Use a power lower bound on the boundary exponential, Fatou, strict decrease, continuity and domination. For unit weight evaluate the partition directly.
+
+**Scope.** This is a fixed conditional section at positive temperature.
+
+Lean declaration `LSV.Calibration.CIR.Slice.root`
+after `import LSV.Calibration.CIR.Partition`. [Lean source](../LSV/Calibration/CIR/Partition.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### Corrected moments for a finite CIR family with either entropy
+
+`dfm.calibration.cir-projection` · Level B · Certified
+
+**Hypotheses.** Positive temperature and penalty, arbitrary prescribed price probability, a finite family of smooth compact ambient tests and an admissible potential.
+
+**Conclusion.** The corrected moment vector yields the unique dual maximizer with a quadratic gap.
+
+**Formal proof.** Integrate the supporting inequality for the conditional Gibbs optimizer. Invert the monotone moment map after adding the penalty.
+
+**Scope.** This determination is at a prescribed moment vector and time.
+
+Lean declaration `LSV.Calibration.CIR.Stage.maximum`
+after `import LSV.Calibration.CIR.Projection`. [Lean source](../LSV/Calibration/CIR/Projection.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Dyadic score bounds for a Lipschitz local variance
 
 `dfm.calibration.lipschitz-score` · Level B · Certified
@@ -1196,6 +1230,23 @@ Lean declaration `LSV.Calibration.V5.Sequence.plane_sobolev`
 after `import LSV.Calibration.V5.Sobolev`. [Lean source](../LSV/Calibration/V5/Sobolev.lean)
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Variational characterization of the two conditional CIR entropies
+
+`dfm.calibration.cir-gibbs` · Level B · Certified
+
+**Hypotheses.** A conditional slice under either weight. Competitors have unit mass, are nonnegative and have integrable net reward.
+
+**Conclusion.** The normalized probability attains the log partition and is the unique maximizer up to null sets.
+
+**Formal proof.** Integrate the relative entropy gap with a zero-mass correction. Recover the multiplier from the unit mass of the original density.
+
+**Scope.** Uniqueness concerns the conditional optimization for a fixed dual field.
+
+Lean declaration `LSV.Calibration.CIR.Slice.optimality`
+after `import LSV.Calibration.CIR.Optimality`. [Lean source](../LSV/Calibration/CIR/Optimality.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
 
 ### Weighted coefficient control under the conditional factor law
 
