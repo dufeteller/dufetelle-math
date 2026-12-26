@@ -31,6 +31,8 @@
   stopped price bracket and transfer with the exact conditional mean.
   Recover absolutely continuous root sections and the little-o endpoint
   cost in Section 8.2 for the limiting conditional densities.
+  Prove Theorem 2(i) under the time score condition and the fixed-law
+  criterion of Theorem 3(i) for compensated masses along a sequence.
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale
   kernel comparison, dyadic score estimates, normalized coefficients,
   penalized conditional entropy and comparison at a fixed law.

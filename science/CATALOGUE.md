@@ -1571,6 +1571,23 @@ after `import LSV.Calibration.CIR.TimeDerivative`. [Lean source](../LSV/Calibrat
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Strong CIR calibration under the time score condition
+
+`dfm.calibration.cir-strong-time-score` · Level B · Certified
+
+**Hypotheses.** The bounded elliptic local variance and the correlation are Lipschitz in price, the correlation is uniformly subcritical, the scalar law satisfies (T), the initial price and nonnegative factor are integrable.
+
+**Conclusion.** One calibrated path law has both unweighted root energies and admits a strong realization in every admissible convention. Copies with this law and common inputs coincide.
+
+**Formal proof.** Control compensated price increments by the horizontal energy and the endpoint loss by the vertical energy. Apply the band estimate and the measurable realization theorem.
+
+**Scope.** The uniqueness statement fixes the joint law. The price-first convention requires a time-only correlation.
+
+Lean declaration `LSV.Calibration.CIR.strong_time_score`
+after `import LSV.Calibration.CIR.StrongTimeScore`. [Lean source](../LSV/Calibration/CIR/StrongTimeScore.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Strong calibration for the selected V5 law with given scalar score
 
 `dfm.calibration.strong-score` · Level B · Certified
@@ -1621,6 +1638,23 @@ Lean declaration `LSV.Calibration.V5.Sequence.compactness`
 after `import LSV.Calibration.V5.StrongDensity`. [Lean source](../LSV/Calibration/V5/StrongDensity.lean)
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Strong realization from a sequence of compensated mass estimates
+
+`dfm.calibration.cir-strong-compensated` · Level B · Certified
+
+**Hypotheses.** A calibrated limiting law with weighted strip energy, correlation Lipschitz in price and condition (C) on each strip.
+
+**Conclusion.** Copies with that law and common inputs coincide and there is a strong realization for each admissible convention.
+
+**Formal proof.** The endpoint cost is bounded by the squared compensated mass error. The integrated horizontal cost times the radius squared tends to zero by dominated convergence.
+
+**Scope.** Condition (C) concerns conditional distributions on a sequence of radii and is not inferred from the marginal CIR small-ball estimate.
+
+Lean declaration `LSV.Calibration.CIR.Sequence.Limit.WeakSolution.strong_compensated`
+after `import LSV.Calibration.CIR.MassCompensation`. [Lean source](../LSV/Calibration/CIR/MassCompensation.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
 
 ### Strong realization under the V5 assumptions
 

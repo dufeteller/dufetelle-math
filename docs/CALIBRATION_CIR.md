@@ -105,6 +105,12 @@ open LSV.Calibration.CIR
 #check Sequence.Limit.Energy.profiles
 #check Sequence.Limit.Fibre.loss_bounds
 #check Sequence.Limit.Energy.loss_limit
+#check Sequence.Limit.Energy.control
+#check Sequence.Limit.Energy.slope_decay
+#check Sequence.Limit.WeakSolution.strong_plain
+#check strong_time_score
+#check Sequence.Limit.MassCompensation
+#check Sequence.Limit.WeakSolution.strong_compensated
 ~~~
 
 ## Le bord du demi-axe
@@ -421,11 +427,25 @@ $
 \int_S qM(M^{-1/2}-b_r)^2\,dt\,dx=o(r).
 $
 
+## Réalisation forte sous (T) ou sous (C)
+
+Le [contrôle des différences de racines](../LSV/Calibration/CIR/RootIncrement.lean) s’applique simultanément à toutes les paires de bons prix d’une même date. Par contraction de la norme dans $L^2$, [Energy.control](../LSV/Calibration/CIR/CutMotion.lean) établit la forme intégrée de (8.4),
+
+$
+|b_r(t,x)-b_r(t,z)|^2 \le |x-z|
+\int_{[x,z]}\!\!\int_0^\infty \frac{\chi_r(y)}{y}|\partial_x h(t,u,y)|^2\,dy\,du.
+$
+
+Le segment est pris sans orientation. [SlopeDecay](../LSV/Calibration/CIR/SlopeDecay.lean) montre que l’intégrale sur la bande du terme de pente, multipliée par $r$ sous (1.4) ou par $r^2$ sous (1.3), tend vers zéro. Le [produit par le préfacteur](../LSV/Calibration/CIR/CutProduct.lean) ajoute au plus un terme en $1/r$. [SmallCuts.approximation](../LSV/Calibration/CIR/CutComparison.lean) donne alors la forme en différences du critère du lemme 5.
+
+- [**strong_time_score**](../LSV/Calibration/CIR/StrongTimeScore.lean) établit le théorème 2(i) sous (T), avec $\rho$ lipschitzienne en prix et $\mathbb E[e^{X_0}+Y_0]<\infty$. La même loi vérifie (1.4), l’unicité à entrées communes et la réalisation forte, pour chaque convention admissible. La preuve utilise le [produit des deux estimations](../LSV/Calibration/CIR/PlainCuts.lean).
+- [**WeakSolution.strong_compensated**](../LSV/Calibration/CIR/MassCompensation.lean) établit le critère du théorème 3(i) pour les lois construites. Sur chaque bande, il suffit d’une suite de rayons tendant vers zéro avec $\int_S q|1-\int\chi_r u|^2\le C_S r^2$. La suite peut changer avec la bande.
+
 ## Portée et vérification
 
-Le théorème 1 et la partie faible du théorème 2(i) sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 est démontré pour les lois construites. Il reste à vérifier son critère à partir des énergies, puis à établir les autres critères de régularité, les exemples du §9 et le théorème 4. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Les théorèmes 1 et 2(i) sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3(i) sont démontrés pour les lois construites. Les autres critères de régularité, les exemples du §9 et le théorème 4 restent à traiter. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
-Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
+Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible et la réalisation forte sous (T) depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
 
 ~~~sh
 lake build LSV.Calibration.CIR

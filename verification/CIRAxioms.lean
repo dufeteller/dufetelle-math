@@ -410,3 +410,26 @@ example (D : Market) :
   exact ⟨φ,F,h,L,hL⟩
 
 end CIRClient
+
+#print axioms LSV.Calibration.CIR.Sequence.Limit.cut_contraction
+#print axioms LSV.Calibration.CIR.Sequence.Limit.Energy.slope_decay
+#print axioms LSV.Calibration.CIR.Sequence.Limit.WeakSolution.strong_compensated
+#print axioms LSV.Calibration.CIR.strong_time_score
+
+namespace CIRClient
+
+open scoped NNReal
+example (D : Market) {K : ℝ≥0} (hr : D.Spatial K) {β : ℝ × ℝ → ℝ}
+    (hβ : Score.TimeScore D.T ((D.target accessible).prices atZero) β) :
+    ∃ (φ : ℕ → smoothCompactTests) (F : Calibration.CIR.Sequence D accessible atZero φ)
+      (h : F.Limit), ∃ Q, h.WeakSolution Q ∧
+        Calibration.CIR.Sequence.Limit.Unique.{0} h Q .factor ∧
+        Calibration.CIR.Sequence.Limit.StronglyRealizable.{0} h Q .factor := by
+  have he : (atZero : Measure (ℝ × ℝ)) = Measure.dirac (0,0) := rfl
+  obtain ⟨φ,_,F,_,_,h,Q,hs,_,_,hc⟩ := strong_time_score.{0} D accessible hr
+    (by rw [he]; exact integrable_dirac (by simp))
+    (zero_initial weighted.U).1
+    (by rw [he]; exact integrable_dirac (by simp)) hβ (m := 2) le_rfl
+  exact ⟨φ,F,h,Q,hs,hc .factor⟩
+
+end CIRClient

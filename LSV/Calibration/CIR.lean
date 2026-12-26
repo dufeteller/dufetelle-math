@@ -24,6 +24,7 @@ import LSV.Calibration.CIR.Criterion
 import LSV.Calibration.CIR.SmoothProbe
 import LSV.Calibration.CIR.RootConvergence
 import LSV.Calibration.CIR.Residual
+import LSV.Calibration.CIR.MassCompensation
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line

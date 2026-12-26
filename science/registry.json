@@ -1887,6 +1887,56 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-strong-time-score",
+      "title": "Strong CIR calibration under the time score condition",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.strong_time_score",
+      "import_module": "LSV.Calibration.CIR.StrongTimeScore",
+      "keywords": [
+        "CIR",
+        "LSV calibration",
+        "strong realization",
+        "time score"
+      ],
+      "status": "certified",
+      "hypotheses": "The bounded elliptic local variance and the correlation are Lipschitz in price, the correlation is uniformly subcritical, the scalar law satisfies (T), the initial price and nonnegative factor are integrable.",
+      "conclusion": "One calibrated path law has both unweighted root energies and admits a strong realization in every admissible convention. Copies with this law and common inputs coincide.",
+      "proof": "Control compensated price increments by the horizontal energy and the endpoint loss by the vertical energy. Apply the band estimate and the measurable realization theorem.",
+      "limits": "The uniqueness statement fixes the joint law. The price-first convention requires a time-only correlation.",
+      "related": [
+        "dfm.calibration.cir-time-score-energy",
+        "dfm.calibration.cir-comparison",
+        "dfm.calibration.cir-vertical-loss"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-strong-compensated",
+      "title": "Strong realization from a sequence of compensated mass estimates",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Sequence.Limit.WeakSolution.strong_compensated",
+      "import_module": "LSV.Calibration.CIR.MassCompensation",
+      "keywords": [
+        "CIR",
+        "conditional mass",
+        "weighted energy",
+        "strong realization"
+      ],
+      "status": "certified",
+      "hypotheses": "A calibrated limiting law with weighted strip energy, correlation Lipschitz in price and condition (C) on each strip.",
+      "conclusion": "Copies with that law and common inputs coincide and there is a strong realization for each admissible convention.",
+      "proof": "The endpoint cost is bounded by the squared compensated mass error. The integrated horizontal cost times the radius squared tends to zero by dominated convergence.",
+      "limits": "Condition (C) concerns conditional distributions on a sequence of radii and is not inferred from the marginal CIR small-ball estimate.",
+      "related": [
+        "dfm.calibration.cir-comparison",
+        "dfm.calibration.cir-vertical-loss",
+        "dfm.calibration.cir-strong-time-score"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",
