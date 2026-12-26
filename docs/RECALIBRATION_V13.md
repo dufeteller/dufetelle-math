@@ -427,7 +427,9 @@ Les théorèmes `cirCompensatedGaussian_pricingBranch` et `cirPointwiseStationar
 
 Sous la borne uniforme et la continuité spatiale des deux coefficients, le [retrait des coupures](../DufetelleMath/MathematicalFinance/CIRFourthProjection.lean) donne une borne C |t − s|² du quatrième moment des incréments de chaque coordonnée. On applique le [critère de modification continue](../Foundations/MeasureTheory/MomentContinuity.lean). La [loi sur les trajectoires continues](../DufetelleMath/MathematicalFinance/CIRContinuousPhysicalLaw.lean) redonne la loi sur la tribu produit et conserve donc les identités du générateur après chaque histoire finie.
 
-Restent à relier la loi continue aux coefficients des deux marchés, à justifier l’évitement du bord et l’unicité en loi, puis à identifier les prix variationnels avec les espérances des produits de marques.
+Les [deux branches physiques](../DufetelleMath/MathematicalFinance/CIRPathBranches.lean) vérifient les hypothèses de cette construction. Les représentants continus des incréments observés et la covariance de référence ont les bornes uniformes requises. Pour chaque marché de la boule ouverte, la loi continue part de la loi produit prescrite. Elle réalise les transitions de l’adjoint et les identités intégrées sur toute histoire finie. Le cas gaussien compensé garde l’horizon entier. Le cas stationnaire garde une durée commune positive sous la seule continuité ponctuelle en temps de la corrélation. Les seuils de variance restent ceux de l’inverse.
+
+Restent à justifier l’évitement du bord et l’unicité en loi, puis à identifier les prix variationnels avec les espérances des produits de marques.
 
 **Portée du §19.1.** La continuité en temps à chaque prix suffit dans la version stationnaire de l’inverse. Elle couvre par exemple la corrélation sin(tx)/2 sur tout horizon fini. Pour t positif, sa distance uniforme au profil nul vaut 1/2, ce qui exclut la continuité à l’origine en norme uniforme. Les résultats d’inversion concernent le linéarisé à trace nulle. Il reste à établir la branche calibrée non linéaire et ses conclusions financières dans les espaces physiques du manuscrit.
 

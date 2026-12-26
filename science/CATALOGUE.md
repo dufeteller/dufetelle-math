@@ -5920,6 +5920,40 @@ after `import DufetelleMath.MathematicalFinance.CIRCenteredLawIntegrableCalibrat
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Continuous law on the compensated CIR market branch
+
+`dfm.finance.cir-compensated-path-branch` · Level B · Certified
+
+**Hypotheses.** Positive horizon, shape ν above one, positive rate and volatility of volatility, b above one, positive variance below the compensated cap, finite jet index n ≥ 2.
+
+**Conclusion.** One market radius works on all positive initial subintervals. Each market on the open ball carries the signed variational adjoint and a positive evolution on the light pivot. It composes across dates and obeys the actual mass and generator identities between any two dates. The scalar fields are the analytic increments of the calibrated state. A law on continuous paths realizes all the selected transitions, starts at the given product law and satisfies the integrated generator identities after each finite history.
+
+**Formal proof.** Match the spatial and temporal scores of the compensated density with the light form and the reaction. Use the regular Gaussian reference, the uniform covariance bound and the evaluation and derivative bounds on the observed scalar jets. Apply continuous realization to the interval operators.
+
+**Scope.** Boundary nonattainment, uniqueness in law and equality of signed marked prices with path expectations are separate questions.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_pathBranch`
+after `import DufetelleMath.MathematicalFinance.CIRPathBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPathBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Continuous law on the stationary CIR market branch
+
+`dfm.finance.cir-stationary-path-branch` · Level B · Certified
+
+**Hypotheses.** Positive horizon, shape ν above one, positive rate and volatility of volatility, b above one and positive variance below the stationary cap. Order s ≥ 4, pointwise time continuity of correlation, strict uniform bound below one in absolute value and bounded price derivatives through order s+3.
+
+**Conclusion.** One market ball and one positive duration work on all shorter initial intervals. Each market in the open ball carries the signed variational adjoint and the consistent positive evolution on the light pivot. The continuous price and factor law realizes the selected transitions with the fields of the calibrated branch, including the generator identities after every finite observation history.
+
+**Formal proof.** Use the stationary density ratio with zero time derivative and the covariance slices from the pointwise reference. The uniform bounds of the scalar representatives and of the covariance give the hypotheses for continuous realization.
+
+**Scope.** The duration and market radius may depend on the order. The variance cap remains unchanged. Boundary nonattainment, uniqueness in law and identification of marked prices on path space are separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_pathBranch`
+after `import DufetelleMath.MathematicalFinance.CIRPathBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPathBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Continuous path law for the positive CIR pricing evolution
 
 `dfm.finance.cir-continuous-path-law` · Level B · Certified
