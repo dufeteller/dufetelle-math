@@ -13493,6 +13493,55 @@
         "dfm.finance.cir-stationary-calibrated-diffusions",
         "dfm.finance.cir-compensated-calibrated-reset"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-uniform-joint-marked-factor-jet",
+      "title": "Uniform marked gamma moment for a joint price and factor multiplier",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirUniformMarkedFactorJet",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRUniformMarkedFactorJet",
+      "keywords": [
+        "CIR",
+        "gamma moment",
+        "weak Leibniz rule",
+        "price jets",
+        "weighted energy"
+      ],
+      "hypotheses": "Shape ν above one, positive rate and horizon, either factor weight, bounded joint mark jet with measurable slices, pointwise time continuity and smooth price derivatives on the positive half-plane. The physical state jet has bounded coordinates, the weak price identities and compatible order-zero pivots.",
+      "conclusion": "One scalar price jet represents the marked moment at each center and date. It has s continuous time coordinates in addition to the value and one higher price derivative in square time. The norm bound is max(2^s A, (s+2) 2^(s+1) A), where A is the product of sqrt(1+1/ν), the mark bound and the state bound.",
+      "proof": "Test on the smooth interior core, extend by continuity and identify lower horizontal terms by weak derivatives. Assemble the Leibniz coordinates and use the square root profile on the last energy jet. Transport the order-zero pivot under a change of center.",
+      "limits": "A moment estimate for the specified physical state. The proof does not construct the full perturbed diffusion.",
+      "related": [
+        "dfm.finance.cir-uniform-variable-gamma-state-moment"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-joint-variance-denominator",
+      "title": "Additional relative denominator under a joint variance perturbation",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirJointVarianceDenominator",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRJointVarianceDenominator",
+      "keywords": [
+        "CIR",
+        "relative variance",
+        "calibration",
+        "gamma integral",
+        "two weights"
+      ],
+      "hypotheses": "Positive horizon at most T₀, shape ν above one and positive rate. A perturbation smooth on the positive factor domain with bounded, pointwise time-continuous price derivatives through order s+1. A compatible time-energy jet of the increment with bound B, at either weight.",
+      "conclusion": "The additional term π[m eᵥ(1+u)] with m=λy/ν lies in the uniform scalar time space. On every band its trace equals the gamma integral at every date for almost every price. The explicit estimate uses B plus max(1,sqrt(T₀)) times the square root of the energy mass at center zero.",
+      "proof": "Extend the finite price jet by zero outside the positive domain. Add the equilibrium jet to the increment and apply the uniform marked moment estimate. Absolute continuity and gamma positivity recover the physical integrand.",
+      "limits": "The profile condition (P3) retains its own restriction to variance perturbations independent of price. The remaining flux and solution arguments of Corollary 19.2 are separate.",
+      "related": [
+        "dfm.finance.cir-uniform-joint-marked-factor-jet",
+        "dfm.finance.perturbed-cir-feller-budget"
+      ]
     }
   ],
   "open_questions": [

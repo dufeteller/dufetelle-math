@@ -5189,6 +5189,23 @@ after `import DufetelleMath.MathematicalFinance.HestonFibreHierarchy`. [Lean sou
 Lean declaration `DufetelleMath.MathematicalFinance.MarketInformation.midpoint_minimax`
 after `import DufetelleMath.MathematicalFinance.MarketInformation`. [Lean source](../DufetelleMath/MathematicalFinance/MarketInformation.lean)
 
+### Additional relative denominator under a joint variance perturbation
+
+`dfm.finance.cir-joint-variance-denominator` · Level B · Certified
+
+**Hypotheses.** Positive horizon at most T₀, shape ν above one and positive rate. A perturbation smooth on the positive factor domain with bounded, pointwise time-continuous price derivatives through order s+1. A compatible time-energy jet of the increment with bound B, at either weight.
+
+**Conclusion.** The additional term π[m eᵥ(1+u)] with m=λy/ν lies in the uniform scalar time space. On every band its trace equals the gamma integral at every date for almost every price. The explicit estimate uses B plus max(1,sqrt(T₀)) times the square root of the energy mass at center zero.
+
+**Formal proof.** Extend the finite price jet by zero outside the positive domain. Add the equilibrium jet to the increment and apply the uniform marked moment estimate. Absolute continuity and gamma positivity recover the physical integrand.
+
+**Scope.** The profile condition (P3) retains its own restriction to variance perturbations independent of price. The remaining flux and solution arguments of Corollary 19.2 are separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirJointVarianceDenominator`
+after `import DufetelleMath.MathematicalFinance.CIRJointVarianceDenominator`. [Lean source](../DufetelleMath/MathematicalFinance/CIRJointVarianceDenominator.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Adjoint of a frozen variational price from analytic scalar increments
 
 `dfm.finance.cir-frozen-marked-adjoint` · Level B · Certified
@@ -8382,6 +8399,23 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformFullLightRawPriceJet`.
 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCollectedScalarEvolutionEquiv_uniform_bound`
 after `import DufetelleMath.MathematicalFinance.CIRCollectedScalarUniformInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCollectedScalarUniformInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Uniform marked gamma moment for a joint price and factor multiplier
+
+`dfm.finance.cir-uniform-joint-marked-factor-jet` · Level B · Certified
+
+**Hypotheses.** Shape ν above one, positive rate and horizon, either factor weight, bounded joint mark jet with measurable slices, pointwise time continuity and smooth price derivatives on the positive half-plane. The physical state jet has bounded coordinates, the weak price identities and compatible order-zero pivots.
+
+**Conclusion.** One scalar price jet represents the marked moment at each center and date. It has s continuous time coordinates in addition to the value and one higher price derivative in square time. The norm bound is max(2^s A, (s+2) 2^(s+1) A), where A is the product of sqrt(1+1/ν), the mark bound and the state bound.
+
+**Formal proof.** Test on the smooth interior core, extend by continuity and identify lower horizontal terms by weak derivatives. Assemble the Leibniz coordinates and use the square root profile on the last energy jet. Transport the order-zero pivot under a change of center.
+
+**Scope.** A moment estimate for the specified physical state. The proof does not construct the full perturbed diffusion.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirUniformMarkedFactorJet`
+after `import DufetelleMath.MathematicalFinance.CIRUniformMarkedFactorJet`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformMarkedFactorJet.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

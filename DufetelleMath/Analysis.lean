@@ -88,6 +88,7 @@ import Foundations.Analysis.UniformZeroTraceEvolutionDerivative
 import Foundations.Analysis.ContinuousBandMixedProducts
 import Foundations.Analysis.ContinuousBandMixedProductRepresentatives
 import Foundations.Analysis.BochnerSquareSectionNorm
+import Foundations.Analysis.ContinuousFamilyL2
 import Foundations.Analysis.WeakVectorPriceJetProductTests
 import Foundations.Analysis.BochnerSquareSections
 import Foundations.Analysis.MeasurablePriceJetMultiplier
@@ -115,6 +116,7 @@ import Foundations.Analysis.WeakFiniteJetGraphMap
 import Foundations.Analysis.WeakFiniteJetRestriction
 import Foundations.Analysis.WeightedScalarPriceJet
 import Foundations.Analysis.WeightedScalarPriceTimeAssembly
+import Foundations.Analysis.LeibnizTimeJet
 import Foundations.Analysis.WeightedScalarPriceTimeConstant
 import Foundations.Analysis.WeightedScalarPriceTimeOnly
 import Foundations.Analysis.WeightedScalarSmoothPriceTimeJet
