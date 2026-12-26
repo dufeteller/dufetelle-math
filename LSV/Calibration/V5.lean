@@ -1,5 +1,7 @@
 import LSV.Calibration.V5.Analysis
 import LSV.Calibration.V5.LocalExistence
+import LSV.Calibration.V5.ScoredCoupling
+import LSV.Calibration.V5.PowerEvolution
 import LSV.Calibration.V5.JointDensity
 import LSV.Calibration.V5.Scalar
 import LSV.Calibration.V5.LogLimit

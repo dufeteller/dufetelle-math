@@ -335,10 +335,83 @@
       "hypotheses": "V5 target, potential, directional bounds and initial measure. Each family of smooth compact tests has a positive penalty and a sufficiently large Lyapunov coefficient.",
       "conclusion": "One continuous scalar process coupled to the joint initial data gives a local continuous solution of the corrected moment equation at every finite rank, with the upper entry bound for its optimal value.",
       "proof": "Pass the scalar generator to the Euler limit. Use a uniform bound on conditional Lyapunov averages down to zero, then remove the delay in the clipped integral equation by compactness.",
-      "limits": "The duration may depend on the rank. Extending the estimates to the entire horizon requires a dissipation argument.",
+      "limits": "The time interval can depend on the rank. See the global continuation theorem for the additional scalar input.",
       "related": [
         "dfm.calibration.penalized-conditional-entropy",
         "dfm.calibration.singular-initial-energy"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
+      "id": "dfm.calibration.variable-gap-dissipation",
+      "title": "Integrated entropy dissipation with a variable correlation gap",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.Bounds.integrated_dissipation",
+      "import_module": "LSV.Calibration.V5.IntegratedRate",
+      "keywords": [
+        "conditional entropy",
+        "weighted Fisher information",
+        "Lipschitz target",
+        "integration by parts",
+        "correlation gap"
+      ],
+      "status": "certified",
+      "hypotheses": "V5 data, a scalar price density admitting a weak logarithmic derivative on the date in question and a finite scalar source integral.",
+      "conclusion": "A single threshold for the Lyapunov coefficient yields the price-integrated dissipation estimate at almost every date for all ranks, parameters and smooth compact test families.",
+      "proof": "Compute the derivative of the variance-weighted projection, eliminate the compact price correction and integrate the two vertical derivatives with vanishing traces. Absorb the scalar source at the conjugate exponent.",
+      "limits": "The rate identity along evolving moments is proved separately in Band.evolution.",
+      "related": [
+        "dfm.calibration.local-moment-evolution"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
+      "id": "dfm.calibration.global-moment-evolution",
+      "title": "Global corrected moment systems under the scalar score estimate",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.finite_rank_global",
+      "import_module": "LSV.Calibration.V5.Global",
+      "keywords": [
+        "Galerkin approximation",
+        "uniform energy bound",
+        "singular initial law",
+        "continuation",
+        "conditional variance"
+      ],
+      "status": "certified",
+      "hypotheses": "V5 data, a coupled scalar price process satisfying the weak scalar equation, the price score and its time-integrable source as specified by ScoreData.",
+      "conclusion": "For every sufficiently large Lyapunov coefficient, all finite ranks and all positive penalties admit global solutions. A common bound controls the potential, penalty, confinement and weighted dissipation up to every positive date.",
+      "proof": "Derive the time increment by an envelope argument. Apply the discounted energy inequality with an integrable source, pass to zero using the upper entry bound and exclude the first hitting time of the cutoff.",
+      "limits": "This is a finite-dimensional result. The passage to a joint calibrated path law under these hypotheses is separate.",
+      "related": [
+        "dfm.calibration.variable-gap-dissipation",
+        "dfm.calibration.local-moment-evolution"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
+      "id": "dfm.calibration.global-smooth-scalar",
+      "title": "Global finite-rank construction with a bounded second price derivative",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.finite_rank_global_smooth",
+      "import_module": "LSV.Calibration.V5.ScoredCoupling",
+      "keywords": [
+        "scalar diffusion",
+        "score moments",
+        "variable correlation",
+        "finite rank"
+      ],
+      "status": "certified",
+      "hypotheses": "V5 data and initial law, with bounded first and second weak spatial derivatives of the target as specified by SecondDerivative.",
+      "conclusion": "One scalar process and a common coefficient threshold suffice for all finite systems, including the uniform bounds up to the final date.",
+      "proof": "Construct the scalar process, derive the integrable source from dyadic score bounds and use global continuation for the original V5 factor data.",
+      "limits": "The scalar regularity assumption excludes a target with a corner. No uniform correlation gap or quadratic growth of the potential is imposed.",
+      "related": [
+        "dfm.calibration.global-moment-evolution",
+        "dfm.calibration.lipschitz-price-density"
       ],
       "guide": "docs/CALIBRATION_V5.md"
     },

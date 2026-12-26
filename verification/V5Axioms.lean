@@ -141,3 +141,72 @@ theorem corner_kernel {T : ℝ} (hT : 0 < T) :
   exact H.kernel hT.le
 
 #print axioms corner_kernel
+
+#print axioms LSV.Calibration.V5.Bounds.integrated_dissipation
+#print axioms LSV.Calibration.V5.Band.evolution
+#print axioms LSV.Calibration.V5.Stage.Projection.initial_budget
+#print axioms LSV.Calibration.V5.finite_rank_global
+#print axioms LSV.Calibration.V5.finite_rank_global_smooth
+#print axioms LSV.Calibration.V5.ScoreData.uniform_powers
+
+/- Test the global construction with the factor, scale and singular law
+of Remark 2. Only the price variance is replaced by the constant one. -/
+namespace ConstantPriceTest
+noncomputable section
+
+open Logarithmic
+variable {T : ℝ} (hT : 0 < T)
+
+def model : Data := { data hT with a := fun _ => 1, ma := measurable_const }
+
+def target : Target (model hT) where
+  amin := 1
+  amax := 1
+  K := 0
+  amin_pos := one_pos
+  bounds := fun _ _ _ => ⟨le_rfl,le_rfl⟩
+  lip := by simp [model]
+
+def second : SecondDerivative (model hT) where
+  ax := fun _ => 0
+  axx := fun _ => 0
+  K := 0
+  mx := measurable_const
+  mxx := measurable_const
+  sections := by
+    refine ae_of_all _ fun _ => ⟨?_,?_,ae_of_all _ fun _ => by simp⟩
+    · exact Interval.SectionDerivative.smooth_line contDiff_const fun _ => hasDerivAt_const _ _
+    · exact Interval.SectionDerivative.smooth_line contDiff_const fun _ => hasDerivAt_const _ _
+
+def pot : Potential (model hT) :=
+  let p := potential hT
+  ⟨p.U,p.Ut,p.Uy,p.Uyy,p.R,p.mU,p.mt,p.my,p.myy,p.mR,p.continuous,p.dt,p.dy,p.dyy,p.C,
+    p.C_pos,p.lower,p.upper,p.drift,p.proper,p.rate,p.rate_pos,p.G,p.integrable,p.majorant,
+    p.alpha,p.alpha_pos,p.envelope⟩
+
+def dirs : Directions (model hT) :=
+  let f := directions hT
+  ⟨f.l,f.aY,f.kY,f.ml,f.maY,f.mkY,f.logV,f.factor⟩
+
+def control : Bounds (pot hT) (dirs hT) :=
+  let b := bounds hT
+  ⟨b.h,b.betaMax,b.one_lt,b.lt_max,b.C,b.positive,b.growth,b.entropy,b.powers⟩
+
+theorem global_moments :
+    ∃ (Z : Coupling (model hT) initialLaw (PriceSpace (model hT))) (L : ℝ)
+      (hl : ((pot hT).rate + 4*(pot hT).alpha)*T^2 ≤ L),
+      ∀ (ι : Type) [Fintype ι] (φ : ι → smoothCompactTests) (ε : ℝ), 0 < ε →
+        let A := finiteStage (pot hT) φ L hl
+        ∃ (J : A.Projection Z ε) (m : ℝ → ι → ℝ),
+          Continuous m ∧ m 0 = A.initial initialLaw ∧ J.Solves φ m T := by
+  have hμ : (pot hT).Initial initialLaw := initial hT
+  obtain ⟨Z,_,L,_,_,h⟩ := finite_rank_global_smooth (target hT) (second hT) (control hT) hμ
+  obtain ⟨hl,k⟩ := h L le_rfl
+  refine ⟨Z,L,hl,fun ι inst φ ε hε => ?_⟩
+  obtain ⟨J,m,hm,h₀,he,_⟩ := k ι φ ε hε
+  exact ⟨J,m,hm,h₀,he⟩
+
+#print axioms global_moments
+
+end
+end ConstantPriceTest

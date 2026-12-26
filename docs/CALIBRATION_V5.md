@@ -18,6 +18,11 @@ open LSV.Calibration.V5
 #check Stage.continuous_solution
 #check Start.entry
 #check finite_rank_local
+#check Band.evolution
+#check Bounds.integrated_dissipation
+#check finite_rank_global
+#check finite_rank_global_smooth
+#check ScoreData.uniform_powers
 #check relative_existence
 #check calibrated_strong_rescaling
 ~~~
@@ -32,6 +37,8 @@ L’import [Analysis](../LSV/Calibration/V5/Analysis.lean) suffit pour les estim
 | Lemme 2 | [Bounds.coefficient_control](../LSV/Calibration/V5/Coefficients.lean) | Version conditionnelle de (30) pour toute loi de facteur admissible, avant intégration en prix |
 | Proposition 2 | [Problem.gap et Problem.optimality](../LSV/Calibration/V5/Optimality.lean), [Stage.optimality](../LSV/Calibration/V5/Gibbs.lean), [Stage.continuous_solution](../LSV/Calibration/V5/Continuity.lean) | Identité exacte, deux optimiseurs uniques, énergie et continuité pour une réalisation continue de la cible |
 | Évolution locale et lemme 3 | [finite_rank_local](../LSV/Calibration/V5/LocalExistence.lean), [Start.entry](../LSV/Calibration/V5/InitialEnergy.lean) | Courbe scalaire construite sous (H), solution de (40) sur un intervalle positif et borne (41) pour la valeur optimale sous les hypothèses V5 |
+| Énergie, (43) et (45) | [Band.evolution](../LSV/Calibration/V5/EnergyEvolution.lean), [Stage.energy_rate_average](../LSV/Calibration/V5/EnergyRate.lean) | Identité intégrale sur toute bande de résolution et calcul de la production sous l’identité faible du score |
+| (47) et prolongement | [Bounds.integrated_dissipation](../LSV/Calibration/V5/IntegratedRate.lean), [finite_rank_global](../LSV/Calibration/V5/Global.lean), [finite_rank_global_smooth](../LSV/Calibration/V5/ScoredCoupling.lean) | Borne uniforme et existence globale à chaque rang avec le score scalaire requis, construit en particulier sous SecondDerivative |
 | Théorème 1 | [relative_existence et calibrated_weak_rescaling](../LSV/Calibration/V5/Existence.lean) | Existence sous les hypothèses supplémentaires de [Reduction](../LSV/Calibration/V5/Reduction.lean), restauration du moment physique |
 | Lemme 4 | [log_value et log_slope](../LSV/Calibration/V5/LogSlope.lean), [Selected.log_regular](../LSV/Autonomous/Selection.lean) | Inégalités conditionnelles pondérées, passage à la limite sur la classe normalisée couverte |
 | Corollaire 1 | [calibrated_strong_rescaling](../LSV/Calibration/V5/Existence.lean), [oscillation_limit](../LSV/Calibration/V5/Comparison.lean) | Même loi et même application forte pour les échelles admissibles. L’estimation de convolution de la V5 est prouvée séparément |
@@ -166,7 +173,7 @@ $$
 
 `score_cover` prouve cette compensation et la sommation sur un recouvrement dénombrable. La décroissance gaussienne des hauteurs sur la grille donne une somme finie. Le retour aux variables initiales produit $\tau^{1-j/2}$. Pour mélanger les départs, on teste la dérivée contre une fonction lisse, applique Hölder puis la concavité de la puissance $1/j'$. La convergence des lois sur les tests bornés passe cette inégalité à la limite. La dualité $L^{j'}$ représente la dérivée sur chaque bande. L’unicité comme mesure signée recolle les représentants. Des tests séparés et une famille dénombrable dense en norme $C^1$ donnent la dérivée sur presque toute section. Cauchy–Schwarz donne $j=1$ à partir de $j=2$.
 
-Enfin la somme sur les bandes dyadiques donne $\int_0^T t^j Q_t(|S|^j)\,dt<\infty$ et $\int_\delta^T Q_t(|S|^j)\,dt<\infty$ pour $\delta>0$ (26). `ScoreBands.summation` utilise uniquement (15). `scalar_score_bands` vérifie (15) pour la cible de la version 2.3. La construction du noyau et de son gradient sous la seule hypothèse (H), en particulier l’estimation de Krylov ci-dessus, reste à étendre en Lean.
+Enfin la somme sur les bandes dyadiques donne $\int_0^T t^j Q_t(|S|^j)\,dt<\infty$ et $\int_\delta^T Q_t(|S|^j)\,dt<\infty$ pour $\delta>0$ (26). `ScoreBands.summation` utilise uniquement (15). `scalar_score_bands` vérifie (15) pour la cible de la version 2.3. La construction du noyau sous (H) est vérifiée. Le contrôle de son gradient par la seule hypothèse (H), en particulier l’estimation de Krylov ci-dessus, reste à établir en Lean.
 
 ## Reconstruction conditionnelle, lemme 2 et proposition 2
 
@@ -280,6 +287,39 @@ $$
 
 [`Stage.coercivity`](../LSV/Calibration/V5/Coercivity.lean) prouve la borne (B) pour les densités admissibles. L’entropie relative au poids $e^{-\lambda_0 U}$ minore $H_n$ par $\tfrac L2\int pU+\tfrac{\varepsilon_n}2|\theta|^2-C_T$. Ajouter $1+C_T+C_1\int_t^T F_a$ à l’énergie permet d’appliquer Grönwall à partir de (41). La borne obtenue prolonge chaque système et contrôle uniformément $\sup_t\int p_n U$, $\sup_t\varepsilon_n|\theta_n|^2$, $\int p_nR$ et $\int_0^T t^2\mathcal D_\omega(p_n)\,dt$. En particulier $\varepsilon_n\theta_n$ tend uniformément vers zéro.
 
+### Résultats Lean sur la dissipation et le prolongement
+
+[Band.evolution](../LSV/Calibration/V5/EnergyEvolution.lean) donne l’identité intégrale (43) sur chaque intervalle $[\tau,b]$ de résolution, avec $\tau>0$. À paramètre fixé, [Band.psi_derivative](../LSV/Calibration/V5/Temporal.lean) différencie en temps la partition exponentielle en conservant le taux de (5). [Stage.spatial_test](../LSV/Calibration/V5/Spatial.lean) montre qu’après soustraction d’une constante, la fonction de partition logarithmique est un test lisse à support compact du prix. [Band.frozen_increment](../LSV/Calibration/V5/Frozen.lean) applique l’équation du prix, puis [envelope_along_moments](../LSV/Calibration/V5/Envelope.lean) utilise la maximalité aux deux extrémités. Cette étape accepte une cible lipschitzienne et n’utilise aucun score scalaire.
+
+[Stage.work_identity](../LSV/Calibration/V5/WorkIdentity.lean) justifie les intégrations par parties en $y$. [Grade](../LSV/Calibration/V5/Grade.lean) compte les facteurs à croissance exponentielle dans les produits. [Stage.decays](../LSV/Calibration/V5/WeightedFibre.lean) laisse le taux $\lambda_0$ après absorption de quatre facteurs. [Boundary](../LSV/Calibration/V5/Boundary.lean) choisit des extrémités hors des ensembles exceptionnels. Les tests ambiants peuvent avoir une trace non nulle au bord.
+
+En prix, [Stage.centerings](../LSV/Calibration/V5/Horizontal.lean) vérifie les deux centrages, [Stage.tilted_section](../LSV/Calibration/V5/Shift.lean) dérive le quotient des deux projections et [Target.sections](../LSV/Calibration/V5/PriceParts.lean) construit une version borélienne de $a_x$. À chaque date où $\partial_xq=qS$ au sens faible, [Stage.price_parts](../LSV/Calibration/V5/PriceParts.lean) annule l’intégrale de la dérivée du produit de $qa$ par la différence des deux centrages. [Stage.supply_identity](../LSV/Calibration/V5/EnergyRate.lean) relie ainsi le champ des moments à la production d’entropie de (45).
+
+[Bounds.finite_dissipation](../LSV/Calibration/V5/FibreBudget.lean) prouve l’inégalité conditionnelle en gardant $\omega$ variable. Le seuil sur $L$ précède le temps, le prix, le rang, les tests et les paramètres. [Bounds.integrated_dissipation](../LSV/Calibration/V5/IntegratedRate.lean) donne (47) après intégration en prix sous l’identité faible du score et l’intégrabilité de la source à la date considérée.
+
+[ScoreData](../LSV/Calibration/V5/ScoreRate.lean) regroupe les hypothèses scalaires restantes. [score_data_of_bands](../LSV/Calibration/V5/ScoreSource.lean) utilise (15) au seul ordre $2h'$ avec la dérivée faible et l’intégrabilité par sections. [Stage.Projection.initial_budget](../LSV/Calibration/V5/InitialBudget.lean) applique Grönwall à partir d’une date positive, puis la fait tendre vers zéro avec (41). [finite_rank_global](../LSV/Calibration/V5/Global.lean) exclut le premier instant d’activation de la troncature et donne, pour tout $0<t\le T$,
+
+$$
+\frac L2\int p_n(t)U(t)+\frac{\varepsilon_n}2|\theta_n(t)|^2+
+\int_0^t\left[\int p_n(s)R(s)+\frac{s^2}8\mathcal D_\omega(p_n(s))\right]ds
+\le C.
+$$
+
+La constante ne dépend ni du rang ni de la pénalité. [finite_rank_global_smooth](../LSV/Calibration/V5/ScoredCoupling.lean) construit également la loi scalaire et son score sous l’hypothèse supplémentaire de dérivée seconde bornée de la cible. Le test Lean `ConstantPriceTest.global_moments` garde les coefficients du facteur, la variance physique, la corrélation et la loi singulière de la remarque 2 avec $a\equiv1$. La cible à angle de la remarque 2 est vérifiée séparément pour la densité scalaire et la résolution locale.
+
+### Puissances des scores
+
+[Bounds.fibre_powers](../LSV/Calibration/V5/ScorePowers.lean) applique (30) à $\beta=r/(2-r)$. Le recentrage de $H$ redonne la dérivée de $\log u$ en prix. [ScoreData.power_budget](../LSV/Calibration/V5/ScoreBudget.lean) rajoute le score de la marginale et intègre en prix. [ScoreData.uniform_powers](../LSV/Calibration/V5/PowerEvolution.lean) prouve alors (50) sur tout l’intervalle de temps,
+
+$$
+\int_0^T\int p_n(t,x,y)
+\left(|t(S+\partial_x\log u_n)|^r+|t\partial_y\log u_n|^r\right)\,dx\,dy\,dt\le C_r.
+$$
+
+Le seuil pour $L$ précède le choix de $r$. Pour chaque exposant autorisé, la constante est commune aux rangs, aux tests et aux pénalités. Dans Lean, le membre de gauche est une intégrale itérée sur la loi scalaire et la loi conditionnelle.
+
+### Passage à la limite du manuscrit
+
 **Retrait des poids et limite.** Les sous-niveaux de $U$ et la tension des $Q_t$ donnent la tension des lois jointes. Les moments corrigés sont équicontinus par les bornes précédentes et Hölder. Une extraction diagonale donne une courbe étroitement continue issue de $\mu_0$. Pour $\beta=r/(2-r)<\beta_*$, `unweighted_scores` utilise $|s|^r\le v s^2+v^{-\beta}$ avec $v=\omega w$ ou $\omega\eta^2$. Les termes inverses sont précisément ceux du lemme 2. Comme $f=H-E_uH$, Jensen et (26) contrôlent le score complet $(S+f,g)$ sur les bandes positives.
 
 Pour $v_n=p_n^{1/r}$, $\nabla v_n=v_n(S+f,g)/r$. Les traces nulles en $y$ permettent le prolongement par zéro. La borne $L^r$ des gradients des racines donne par Hölder celle de $\nabla p_n$ dans $L^r_tL^1_{x,y}$. Lisser seulement en espace permet d’abord de passer à la limite sur les tests. Les translations sont contrôlées uniformément par le gradient. Retirer le lissage, utiliser la tension dans les queues et la masse sur $(0,\delta)$ donne $p_n\to p$ dans $L^1$. L’inégalité $|s^{1/r}-t^{1/r}|^r\le |s-t|$ puis la fermeture faible du gradient donnent (14), en utilisant le même $p$ pour chaque exposant.
@@ -372,7 +412,7 @@ Avec $X_0=0$ et $Y_0$ de densité $y^{-2}\mathbf 1_{\{y\ge1\}}$, le moment de $U
 - `calibrated_strong_rescaling` ajoute `Interval.Autonomous` et `Interval.FactorUnique`. Le choix de l’application forte précède celui de l’échelle. `Scale.admissible_of_bounded` suffit pour une échelle bornée même si elle tend vers zéro.
 - `relative_existence` part de la variance physique V5. La réduction construit elle-même le modèle normalisé et son ancrage. `Restored.physical` fournit directement la formule conditionnelle avec la variance initiale $V$. `AdditionalBounds` demande encore une corrélation uniformément séparée de $\pm1$, une minoration $U\ge1+c y^2$ et le contrôle exponentiel des dérivées et de $R$ pour tout exposant positif. `SecondDerivative` impose les deux dérivées spatiales faibles bornées de la cible. La condition (9) est fournie pour toute réalisation de la cible scalaire. Le cas borné se déduit de `Bounds.scaleIntegrable_of_bounded`. Aucune solution faible jointe n’est fournie en entrée.
 
-Les étapes à généraliser pour enlever ces hypothèses sont la borne (15) pour le score sous la seule hypothèse (H), le prolongement global de l’évolution locale par dissipation et intégrations par parties avec le seul majorant de (6), puis la compacité, la superposition et le transfert à la loi forte sous les seules bornes pondérées. Les estimations isolées prouvées ici n’impliquent pas à elles seules cette chaîne complète.
+Les étapes à généraliser pour enlever ces hypothèses sont la borne (15) pour le score sous la seule hypothèse (H), la compacité à partir des bornes uniformes à rang fini, la superposition et le transfert à la loi forte sous les seules bornes pondérées. Les estimations isolées prouvées ici n’impliquent pas à elles seules cette chaîne complète.
 
 ## Vérification locale
 

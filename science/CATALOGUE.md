@@ -653,6 +653,57 @@ after `import LSV.Calibration.V5.InitialEnergy`. [Lean source](../LSV/Calibratio
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Global corrected moment systems under the scalar score estimate
+
+`dfm.calibration.global-moment-evolution` · Level B · Certified
+
+**Hypotheses.** V5 data, a coupled scalar price process satisfying the weak scalar equation, the price score and its time-integrable source as specified by ScoreData.
+
+**Conclusion.** For every sufficiently large Lyapunov coefficient, all finite ranks and all positive penalties admit global solutions. A common bound controls the potential, penalty, confinement and weighted dissipation up to every positive date.
+
+**Formal proof.** Derive the time increment by an envelope argument. Apply the discounted energy inequality with an integrable source, pass to zero using the upper entry bound and exclude the first hitting time of the cutoff.
+
+**Scope.** This is a finite-dimensional result. The passage to a joint calibrated path law under these hypotheses is separate.
+
+Lean declaration `LSV.Calibration.V5.finite_rank_global`
+after `import LSV.Calibration.V5.Global`. [Lean source](../LSV/Calibration/V5/Global.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Global finite-rank construction with a bounded second price derivative
+
+`dfm.calibration.global-smooth-scalar` · Level B · Certified
+
+**Hypotheses.** V5 data and initial law, with bounded first and second weak spatial derivatives of the target as specified by SecondDerivative.
+
+**Conclusion.** One scalar process and a common coefficient threshold suffice for all finite systems, including the uniform bounds up to the final date.
+
+**Formal proof.** Construct the scalar process, derive the integrable source from dyadic score bounds and use global continuation for the original V5 factor data.
+
+**Scope.** The scalar regularity assumption excludes a target with a corner. No uniform correlation gap or quadratic growth of the potential is imposed.
+
+Lean declaration `LSV.Calibration.V5.finite_rank_global_smooth`
+after `import LSV.Calibration.V5.ScoredCoupling`. [Lean source](../LSV/Calibration/V5/ScoredCoupling.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Integrated entropy dissipation with a variable correlation gap
+
+`dfm.calibration.variable-gap-dissipation` · Level B · Certified
+
+**Hypotheses.** V5 data, a scalar price density admitting a weak logarithmic derivative on the date in question and a finite scalar source integral.
+
+**Conclusion.** A single threshold for the Lyapunov coefficient yields the price-integrated dissipation estimate at almost every date for all ranks, parameters and smooth compact test families.
+
+**Formal proof.** Compute the derivative of the variance-weighted projection, eliminate the compact price correction and integrate the two vertical derivatives with vanishing traces. Absorb the scalar source at the conjugate exponent.
+
+**Scope.** The rate identity along evolving moments is proved separately in Band.evolution.
+
+Lean declaration `LSV.Calibration.V5.Bounds.integrated_dissipation`
+after `import LSV.Calibration.V5.IntegratedRate`. [Lean source](../LSV/Calibration/V5/IntegratedRate.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
 ### Jointly continuous scalar density for a spatially Lipschitz target
 
 `dfm.calibration.lipschitz-price-density` · Level B · Certified
@@ -697,7 +748,7 @@ after `import LSV.Autonomous.Selection`. [Lean source](../LSV/Autonomous/Selecti
 
 **Formal proof.** Pass the scalar generator to the Euler limit. Use a uniform bound on conditional Lyapunov averages down to zero, then remove the delay in the clipped integral equation by compactness.
 
-**Scope.** The duration may depend on the rank. Extending the estimates to the entire horizon requires a dissipation argument.
+**Scope.** The time interval can depend on the rank. See the global continuation theorem for the additional scalar input.
 
 Lean declaration `LSV.Calibration.V5.finite_rank_local`
 after `import LSV.Calibration.V5.LocalExistence`. [Lean source](../LSV/Calibration/V5/LocalExistence.lean)
