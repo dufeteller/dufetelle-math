@@ -5580,6 +5580,40 @@ after `import DufetelleMath.MathematicalFinance.CIRHistoryGenerator`. [Lean sour
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Calibrated path marginals on the compensated CIR market branch
+
+`dfm.finance.cir-compensated-joint-branch` · Level B · Certified
+
+**Hypotheses.** Positive horizon, shape ν above one, positive rate and volatility of volatility, b above one, positive variance below the compensated cap, finite jet index n ≥ 2.
+
+**Conclusion.** Every market in the open ball carries a continuous law solving the martingale problem and staying in the interior. Its joint distribution at each date equals the calibrated forward law with density Q times the stationary factor density times the total state. All signed product expectations and their adjoints refer to this same law.
+
+**Formal proof.** The two logarithmic derivatives of a positive reference determine the score and reaction of the physical action. Use uniqueness of the shifted pivot solution on the whole horizon and then restrict its trace. Transport the unit density by the realized kernels. Matching both observed moments identifies the increments used in the original flux decomposition.
+
+**Scope.** The full horizon is allowed. Uniqueness in law for the frozen coefficients remains separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_jointBranch`
+after `import DufetelleMath.MathematicalFinance.CIRJointBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRJointBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Calibrated path marginals on the stationary CIR market branch
+
+`dfm.finance.cir-stationary-joint-branch` · Level B · Certified
+
+**Hypotheses.** Positive horizon, shape ν above one, positive rate and volatility of volatility, b above one and positive variance below the stationary cap. Order s ≥ 4, pointwise time continuity of correlation, strict uniform bound below one in absolute value and bounded price derivatives through order s+3.
+
+**Conclusion.** Every market in the open ball carries a continuous law solving the martingale problem and staying in the interior. Its joint distribution at each date equals the calibrated forward law with density Q times the stationary factor density times the total state. All signed product expectations and their adjoints refer to this same law.
+
+**Formal proof.** The two logarithmic derivatives of a positive reference determine the score and reaction of the physical action. Use uniqueness of the shifted pivot solution on the whole horizon and then restrict its trace. Transport the unit density by the realized kernels. Matching both observed moments identifies the increments used in the original flux decomposition.
+
+**Scope.** The duration and market radius may depend on the order. The variance cap remains unchanged. Uniqueness in law for the frozen coefficients remains separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_jointBranch`
+after `import DufetelleMath.MathematicalFinance.CIRJointBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRJointBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Cancellation of the compensated Gaussian center in the closed energy dual
 
 `dfm.finance.cir-compensated-center-zero` · Level B · Certified
