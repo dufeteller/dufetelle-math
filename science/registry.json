@@ -13094,6 +13094,54 @@
         "dfm.measure-theory.transition-path-law",
         "dfm.finance.cir-pricing-transition-kernels"
       ]
+    },
+    {
+      "id": "dfm.measure-theory.fourth-estimate-event-bounds",
+      "title": "Fourth moment of an increment from eventwise integral estimates",
+      "domain": "measure-theory",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MeasureTheory.fourth_estimate_of_event_bounds",
+      "import_module": "Foundations.MeasureTheory.FourthEventEstimate",
+      "keywords": [
+        "fourth moment",
+        "integral estimate",
+        "simple function",
+        "event restriction"
+      ],
+      "hypotheses": "A probability space, measurable state observations, a bounded real observable and an integrable cost with uniformly bounded expectations. On each initial event and for each deterministic center, the fourth power has an integral identity with feedback coefficient 1/(2h) and cost multiplier K h on the interval of length h.",
+      "conclusion": "The fourth moment of the increment is at most 2 K M h², where M bounds the mean cost. No bound on the observable enters this constant.",
+      "proof": "Sum over a finite partition of the initial observable before taking the supremum of the time-dependent moment. Absorb half the supremum and pass to bounded simple approximations of the initial value by dominated convergence.",
+      "limits": "The eventwise generator estimate and the uniform expected cost must be proved for the model separately.",
+      "related": [
+        "dfm.finance.cir-continuous-path-law"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-continuous-path-law",
+      "title": "Continuous path law for the positive CIR pricing evolution",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.IsCIRPricingEvolution.continuousPathLaw",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRContinuousPhysicalLaw",
+      "keywords": [
+        "CIR",
+        "continuous sample paths",
+        "fourth moment",
+        "physical generator",
+        "Markov transitions"
+      ],
+      "hypotheses": "Positive horizon, shape ν above one, positive rate, regular product reference, CIR pricing evolution and uniformly bounded spatially continuous price and covariance coefficients.",
+      "conclusion": "A probability on continuous price and factor paths starts from the given product law. Its coordinate law has the selected Markov transitions, dominated marginals, positive history densities and the integrated generator identities on every finite observation event.",
+      "proof": "A continuous square density controls the fourth moment of the factor. Test on centered fourth powers of smooth coordinate cutoffs. The interval estimate is uniform in the cutoff and Fatou gives the physical increment bound. Apply the dyadic continuous modification theorem to each coordinate and use finite-dimensional distributions to identify the product law.",
+      "limits": "Identification with the unique law of the frozen diffusion still requires the boundary and uniqueness arguments.",
+      "related": [
+        "dfm.measure-theory.fourth-estimate-event-bounds",
+        "dfm.finance.cir-history-generator"
+      ]
     }
   ],
   "open_questions": [

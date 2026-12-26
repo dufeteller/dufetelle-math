@@ -6,18 +6,17 @@ set_option autoImplicit false
 
 namespace DufetelleMath.MathematicalFinance
 
-/-- Bounded coefficients and bounded first and second derivatives give a
-uniform generator bound with at most linear growth in the factor. -/
-theorem exists_cirPhysicalSpatialGenerator_bound (ν rate ξ M N K : ℝ) (hK : 0 ≤ K) :
-    ∃ B : ℝ, 0 ≤ B ∧ ∀ (A C : ℝ → ℝ) (v : ℝ × ℝ → ℝ) (z : ℝ × ℝ),
+/-- The constant works for every derivative bound K, with explicit linear dependence on K. -/
+theorem exists_cirPhysicalSpatialGenerator_linear_bound (ν rate ξ M N : ℝ) :
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ (K : ℝ), 0 ≤ K → ∀ (A C : ℝ → ℝ) (v : ℝ × ℝ → ℝ) (z : ℝ × ℝ),
       |A z.1| ≤ M → |C z.1| ≤ N →
       |cirPricePartial v z| ≤ K → |cirPricePartial (cirPricePartial v) z| ≤ K →
       |cirFactorPartial (cirPricePartial v) z| ≤ K → |cirFactorPartial v z| ≤ K →
       |cirFactorPartial (cirFactorPartial v) z| ≤ K →
-      ‖cirPhysicalSpatialGenerator ν rate ξ A C v z‖ ≤ B * (1 + |z.2|) := by
-  refine ⟨|rate/ν| * (|M|/2) * (K+K) + |N| * K + |ξ^2/2| * ((|ν|+|rate|)*K + K),
+      ‖cirPhysicalSpatialGenerator ν rate ξ A C v z‖ ≤ B * (1 + |z.2|) * K := by
+  refine ⟨|rate/ν| * (|M|/2) * 2 + |N| + |ξ^2/2| * ((|ν|+|rate|) + 1),
     by positivity, ?_⟩
-  intro A C v z hA hC hx hxx hxy hy hyy
+  intro K hK A C v z hA hC hx hxx hxy hy hyy
   let R := 1 + |z.2|
   have hR : |z.2| ≤ R := le_add_of_nonneg_left zero_le_one
   have hR₁ : 1 ≤ R := le_add_of_nonneg_right (abs_nonneg _)
@@ -48,5 +47,19 @@ theorem exists_cirPhysicalSpatialGenerator_bound (ν rate ξ M N K : ℝ) (hK : 
         rw [abs_mul,abs_mul]
         gcongr
     _ = _ := by unfold R; ring
+
+/-- Bounded coefficients and bounded first and second derivatives give a
+uniform generator bound with at most linear growth in the factor. -/
+theorem exists_cirPhysicalSpatialGenerator_bound (ν rate ξ M N K : ℝ) (hK : 0 ≤ K) :
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ (A C : ℝ → ℝ) (v : ℝ × ℝ → ℝ) (z : ℝ × ℝ),
+      |A z.1| ≤ M → |C z.1| ≤ N →
+      |cirPricePartial v z| ≤ K → |cirPricePartial (cirPricePartial v) z| ≤ K →
+      |cirFactorPartial (cirPricePartial v) z| ≤ K → |cirFactorPartial v z| ≤ K →
+      |cirFactorPartial (cirFactorPartial v) z| ≤ K →
+      ‖cirPhysicalSpatialGenerator ν rate ξ A C v z‖ ≤ B * (1 + |z.2|) := by
+  obtain ⟨B,hB,h⟩ := exists_cirPhysicalSpatialGenerator_linear_bound ν rate ξ M N
+  refine ⟨B*K,mul_nonneg hB hK,fun A C v z ha hc hx hxx hxy hy hyy => ?_⟩
+  rw [mul_right_comm B K]
+  exact h K hK A C v z ha hc hx hxx hxy hy hyy
 
 end DufetelleMath.MathematicalFinance

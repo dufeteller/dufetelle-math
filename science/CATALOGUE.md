@@ -1368,6 +1368,23 @@ after `import Foundations.MeasureTheory.TransitionPathLaw`. [Lean source](../Fou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Fourth moment of an increment from eventwise integral estimates
+
+`dfm.measure-theory.fourth-estimate-event-bounds` · Level B · Certified
+
+**Hypotheses.** A probability space, measurable state observations, a bounded real observable and an integrable cost with uniformly bounded expectations. On each initial event and for each deterministic center, the fourth power has an integral identity with feedback coefficient 1/(2h) and cost multiplier K h on the interval of length h.
+
+**Conclusion.** The fourth moment of the increment is at most 2 K M h², where M bounds the mean cost. No bound on the observable enters this constant.
+
+**Formal proof.** Sum over a finite partition of the initial observable before taking the supremum of the time-dependent moment. Absorb half the supremum and pass to bounded simple approximations of the initial value by dominated convergence.
+
+**Scope.** The eventwise generator estimate and the uniform expected cost must be proved for the model separately.
+
+Lean declaration `DufetelleMath.MeasureTheory.fourth_estimate_of_event_bounds`
+after `import Foundations.MeasureTheory.FourthEventEstimate`. [Lean source](../Foundations/MeasureTheory/FourthEventEstimate.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Markov kernels for a positive conservative evolution of densities in L²
 
 `dfm.measure-theory.positive-l2-kernel-flow` · Level B · Certified
@@ -5900,6 +5917,23 @@ after `import DufetelleMath.MathematicalFinance.CIRTwoWeightFluxPriceSpace`. [Le
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirCenteredRelativeDensity_calibrates_integrableVariance`
 after `import DufetelleMath.MathematicalFinance.CIRCenteredLawIntegrableCalibration`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCenteredLawIntegrableCalibration.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Continuous path law for the positive CIR pricing evolution
+
+`dfm.finance.cir-continuous-path-law` · Level B · Certified
+
+**Hypotheses.** Positive horizon, shape ν above one, positive rate, regular product reference, CIR pricing evolution and uniformly bounded spatially continuous price and covariance coefficients.
+
+**Conclusion.** A probability on continuous price and factor paths starts from the given product law. Its coordinate law has the selected Markov transitions, dominated marginals, positive history densities and the integrated generator identities on every finite observation event.
+
+**Formal proof.** A continuous square density controls the fourth moment of the factor. Test on centered fourth powers of smooth coordinate cutoffs. The interval estimate is uniform in the cutoff and Fatou gives the physical increment bound. Apply the dyadic continuous modification theorem to each coordinate and use finite-dimensional distributions to identify the product law.
+
+**Scope.** Identification with the unique law of the frozen diffusion still requires the boundary and uniqueness arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.IsCIRPricingEvolution.continuousPathLaw`
+after `import DufetelleMath.MathematicalFinance.CIRContinuousPhysicalLaw`. [Lean source](../DufetelleMath/MathematicalFinance/CIRContinuousPhysicalLaw.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
