@@ -687,6 +687,23 @@ after `import LSV.Calibration.CIR.Compensation`. [Lean source](../LSV/Calibratio
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Affine CIR transform of the selected calibrated path law
+
+`dfm.calibration.cir-factor-transition` · Level B · Certified
+
+**Hypotheses.** A calibrated weak solution from a complete test core and a positive time in the horizon.
+
+**Conclusion.** The second projection has the affine CIR transform with the given initial factor law. Its second moment is uniformly bounded in time if the initial second moment is finite.
+
+**Formal proof.** Test the joint equation with spatially truncated exponentials. Differentiate the expected backward exponential along the diagonal using the continuous path law. Bound the second finite difference of the transform and apply Fatou.
+
+**Scope.** The transform is identified separately at each date. The result does not assert uniqueness of the joint process.
+
+Lean declaration `LSV.Calibration.CIR.Sequence.Limit.WeakSolution.factor_transition`
+after `import LSV.Calibration.CIR.FactorTransform`. [Lean source](../LSV/Calibration/CIR/FactorTransform.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### CIR calibration fluxes with a first moment
 
 `dfm.calibration.cir-flux-limit` · Level B · Certified
@@ -2061,6 +2078,23 @@ after `import LSV.Calibration.CIR.LogFamily`. [Lean source](../LSV/Calibration/C
 
 Lean declaration `LSV.Calibration.CIR.Morrey.bands`
 after `import LSV.Calibration.CIR.TaylorBands`. [Lean source](../LSV/Calibration/CIR/TaylorBands.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### Uniform starting inequality for the dynamic CIR criterion
+
+`dfm.calibration.cir-initial-inequality` · Level B · Certified
+
+**Hypotheses.** Spatially Lipschitz correlation, finite exponential price and second factor moments, nonnegative factor, integer power at least two. The targets have common ellipticity and price Lipschitz constants and individually bounded weak second price derivatives.
+
+**Conclusion.** There are two common positive constants. For every such target one obtains a calibrated weak solution and limiting gradients with N bounded by the first constant plus the second times the signed score pairing.
+
+**Formal proof.** Use quadratic confinement, the scalar score bands, the weak limit of the logarithms and the CIR second moment from the Laplace transform.
+
+**Scope.** This is (10.1). Bounding the remaining signed pairing uniformly needs the dynamic argument.
+
+Lean declaration `LSV.Calibration.CIR.Quadratic.uniform`
+after `import LSV.Calibration.CIR.QuadraticConstruction`. [Lean source](../LSV/Calibration/CIR/QuadraticConstruction.lean)
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 

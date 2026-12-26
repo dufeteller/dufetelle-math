@@ -164,6 +164,11 @@ open LSV.Calibration.CIR
 #check Sequence.Limit.signed_extraction
 #check Sequence.signed_balance
 #check Sequence.Limit.signed_energy
+#check Sequence.Limit.WeakSolution.factor_transition
+#check Transition.second
+#check Sequence.Limit.WeakSolution.cylinder_second
+#check Market.initial_inequality
+#check Quadratic.uniform
 ~~~
 
 ## Le bord du demi-axe
@@ -663,9 +668,21 @@ Ici $\delta>0$ est choisi avec $4\delta$ au plus égal à la constante de coerci
 
 La [mesure pondérée](../LSV/Calibration/CIR/SignedLaw.lean) est exactement $dQ=t^m q\,dt\,dx$. La [borne logarithmique](../LSV/Calibration/CIR/SignedLog.lean) et la [convergence contre tout test de carré intégrable](../LSV/Calibration/CIR/SignedLimit.lean) permettent de passer à la limite contre $\beta$ [sur une sous-suite](../LSV/Calibration/CIR/SignedExtraction.lean). La norme de $\beta$ ne figure pas dans le membre de droite. Le [coût total](../LSV/Calibration/CIR/SignedEnergy.lean) vaut $N=1+\int(X+I)\,dQ$. La [nouvelle extraction](../LSV/Calibration/CIR/SignedTail.lean) conserve la densité et toute la courbe de lois.
 
+## Uniformité de (10.1) en la cible
+
+[**Quadratic.uniform**](../LSV/Calibration/CIR/QuadraticConstruction.lean) construit les solutions utilisées au début du §10. Pour $m\ge 2$ entier, les constantes $B,J>0$ sont choisies avant la cible régularisée. On obtient
+$$
+ N_k\le B+J\int \beta_k\log M_k\,dQ_k .
+$$
+Cette écriture distingue les deux constantes pour préserver le signe de l’intégrale. La [construction quadratique](../LSV/Calibration/CIR/QuadraticPotential.lean) emploie $2+y^2$ pour assurer $U(y)\ge 1+y$. La constante ajoutée à $1+y^2$ laisse les dérivées et la loi de Gibbs normalisée inchangées.
+
+La [borne scalaire commune](../LSV/Calibration/CIR/RegularizedTarget.lean) utilise la même ellipticité et la même constante de Lipschitz. La dérivée seconde faible de chaque cible a une borne propre. Celle-ci sert à construire le score en temps. Elle n’entre pas dans [les deux constantes](../LSV/Calibration/CIR/InitialInequality.lean).
+
+La [transformée de Laplace du facteur](../LSV/Calibration/CIR/FactorTransform.lean) découle directement de l’équation jointe des lois construites. On enlève les [coupures spatiales](../LSV/Calibration/CIR/FactorColumns.lean) puis on teste le long de la [diagonale temporelle](../LSV/Calibration/CIR/FactorMoving.lean). La [seconde différence de la transformée](../LSV/Calibration/CIR/FactorSquare.lean) contrôle le second moment sans le supposer fini à temps positif. Les [bornes intégrées](../LSV/Calibration/CIR/FactorBudget.lean) ne dépendent que de la loi initiale, des paramètres CIR et de l’horizon.
+
 ## Portée et vérification
 
-Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les trois propositions du §9 sont démontrées. Pour le théorème 4, le bilan signé est établi à cible fixée et la sommation sous les estimations locales. Le lemme 6 est établi sous ses hypothèses locales et le lemme 7 uniformément pour les densités classiques des cibles lisses. La déduction des entrées de la sommation à partir des lois régularisées sous (M) et le passage à la limite du §10.5 restent à établir. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les trois propositions du §9 sont démontrées. Pour le théorème 4, la construction quadratique et (10.1) sont établies uniformément sur les cibles régularisées, puis la sommation sous les estimations locales. Le lemme 6 est établi sous ses hypothèses locales et le lemme 7 uniformément pour les densités classiques des cibles lisses. La déduction des entrées de la sommation à partir des lois régularisées sous (M) et le passage à la limite du §10.5 restent à établir. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible et la réalisation forte sous (T) et sous 2(ii) depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
 

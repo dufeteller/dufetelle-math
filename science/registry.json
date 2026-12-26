@@ -2396,6 +2396,57 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-factor-transition",
+      "title": "Affine CIR transform of the selected calibrated path law",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Sequence.Limit.WeakSolution.factor_transition",
+      "import_module": "LSV.Calibration.CIR.FactorTransform",
+      "keywords": [
+        "CIR factor",
+        "affine transform",
+        "second moment",
+        "weak solution"
+      ],
+      "status": "certified",
+      "hypotheses": "A calibrated weak solution from a complete test core and a positive time in the horizon.",
+      "conclusion": "The second projection has the affine CIR transform with the given initial factor law. Its second moment is uniformly bounded in time if the initial second moment is finite.",
+      "proof": "Test the joint equation with spatially truncated exponentials. Differentiate the expected backward exponential along the diagonal using the continuous path law. Bound the second finite difference of the transform and apply Fatou.",
+      "limits": "The transform is identified separately at each date. The result does not assert uniqueness of the joint process.",
+      "related": [
+        "dfm.calibration.cir-small-ball",
+        "dfm.calibration.cir-inverse-threshold",
+        "dfm.calibration.cir-weak-plain"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-initial-inequality",
+      "title": "Uniform starting inequality for the dynamic CIR criterion",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Quadratic.uniform",
+      "import_module": "LSV.Calibration.CIR.QuadraticConstruction",
+      "keywords": [
+        "quadratic confinement",
+        "temporal score",
+        "regularization",
+        "dynamic criterion"
+      ],
+      "status": "certified",
+      "hypotheses": "Spatially Lipschitz correlation, finite exponential price and second factor moments, nonnegative factor, integer power at least two. The targets have common ellipticity and price Lipschitz constants and individually bounded weak second price derivatives.",
+      "conclusion": "There are two common positive constants. For every such target one obtains a calibrated weak solution and limiting gradients with N bounded by the first constant plus the second times the signed score pairing.",
+      "proof": "Use quadratic confinement, the scalar score bands, the weak limit of the logarithms and the CIR second moment from the Laplace transform.",
+      "limits": "This is (10.1). Bounding the remaining signed pairing uniformly needs the dynamic argument.",
+      "related": [
+        "dfm.calibration.cir-signed-energy",
+        "dfm.calibration.cir-factor-transition",
+        "dfm.calibration.cir-log-family",
+        "dfm.calibration.cir-dynamic-sum"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",
