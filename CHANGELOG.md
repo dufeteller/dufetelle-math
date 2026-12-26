@@ -7,7 +7,8 @@
   and the weighted and unweighted variational normalizations. Prove the
   full-horizon corrected moment equations, energy and initial bound.
   Construct both Lyapunov potentials, including the smooth superlinear
-  construction for an integrable initial factor.
+  construction for an integrable initial factor. Bound the price flux
+  and absorb the weighted source uniformly over all finite ranks.
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale
   kernel comparison, dyadic score estimates, normalized coefficients,
   penalized conditional entropy and comparison at a fixed law.

@@ -145,3 +145,22 @@ example : ∃ C c : ℝ, 0 < c ∧ ∀ y > 0,
     (by norm_num)
 
 end CIRClient
+
+#print axioms LSV.Calibration.CIR.Score.derivative
+#print axioms LSV.Calibration.CIR.Score.moments
+#print axioms LSV.Calibration.CIR.Center.identities
+#print axioms LSV.Calibration.CIR.Center.price_bound
+#print axioms LSV.Calibration.CIR.Slice.ratio_power
+#print axioms LSV.Calibration.CIR.Score.weighted_source
+
+namespace CIRClient
+
+example (w : Inputs (Fin 1)) :
+    (weighted.slice w).ratio^(11/10:ℝ) ≤
+      ((2:ℝ)^(4:ℝ)*2)^((11/10:ℝ)/4) *
+        (weighted.slice w).total (2/5) 4^((11/10:ℝ)*(1+1/(2/5))/4) := by
+  apply Slice.ratio_power _ rfl (by norm_num) (by norm_num) _ (by norm_num)
+  exact ((weighted.slice w).radial
+    (by norm_num [Stage.slice,weighted,Parameters.ν,accessible]) (by norm_num)).1
+
+end CIRClient

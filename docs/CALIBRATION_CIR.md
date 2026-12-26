@@ -26,6 +26,9 @@ open LSV.Calibration.CIR
 #check Stage.generator_eq
 #check Stage.optimized_energy
 #check finite_rank_global
+#check Score.moments
+#check Center.identities
+#check Score.weighted_source
 ~~~
 
 ## Le bord du demi-axe
@@ -118,6 +121,25 @@ $
      -S\int_0^\infty y^{\nu-1}e^{-y/(2S)}\,dy .
 $
 La [borne d’entrée](../LSV/Calibration/CIR/Entry.lean) donne $\limsup_{t\downarrow0}H_n(t)\le\mu_0 U$ dès que $\mu_0 U$ est finie. Le [contrôle local](../LSV/Calibration/CIR/Trial.lean) choisit un intervalle strictement positif à droite du facteur initial, même lorsque celui-ci vaut zéro. Une moitié de la pénalisation absorbe la variation des moments.
+
+## Flux de prix et centrages
+
+Pour la même densité de prix $q$ à tous les exposants, [Score](../LSV/Calibration/CIR/Score.lean) construit $J=a_x+a+aS$, avec $S=q_x/q$, et vérifie $(aq)_x=qJ-aq$ au sens faible. Les estimations dyadiques de la V5 donnent (3.5) pour tout réel $p\ge1$
+$
+ \int_0^T t^p Q_t\bigl(|S|^p+|J|^p\bigr)\,dt<\infty .
+$
+
+Avec $w=y/(1+y)$, [Center.identities](../LSV/Calibration/CIR/Center.lean) donne les trois identités de (5.1) pour tout $H$ centré sous la probabilité de densité $yu/M$ et satisfaisant les conditions d’intégrabilité indiquées. Pour $d_w=E_u(wH)/L$, [PriceSquare](../LSV/Calibration/CIR/PriceSquare.lean) identifie le carré supplémentaire $Z_w=(L/M)d_w^2$ dans l’expression obtenue après intégration par parties. Le prix contribue alors pour $-a(X_w+Z_w)/2+Jd_w/2$. L’identification de $H$ à la dérivée logarithmique du profil biaisé et l’intégration par parties en prix demandent encore une preuve.
+
+[Score.weighted_source](../LSV/Calibration/CIR/WeightedSource.lean) vérifie (5.2) pour toutes les reconstructions de rang fini, avec un ensemble de dates exceptionnelles commun. Pour $1<j<b\alpha/(1+\alpha)$ et $k=j/(j-1)$, la [perspective de Hölder](../LSV/Calibration/CIR/Perspective.lean) appliquée à $u$ et $yu$ avec densité de référence $wu$ donne
+$
+ (M/L)^j\le (2^b\cdot 2)^{j/b}(1+E_u R)^{j(1+1/\alpha)/b}.
+$
+Dans le code, `Slice.total` désigne $1+E_u R$. La [continuité des moments](../LSV/Calibration/CIR/Powers.lean) et le [support compact des tests](../LSV/Calibration/CIR/RadialCost.lean) assurent son intégrabilité à chaque température positive. L’exposant strictement inférieur à un permet [d’absorber](../LSV/Calibration/CIR/Absorption.lean) le quotient avec tout $\varepsilon>0$
+$
+ t^2 Q_t(J^2 M/L) \le \varepsilon Q_t(E_u R)+C_\varepsilon+Q_t(|tJ|^{2k}).
+$
+Les deux derniers termes sont intégrables en temps, indépendamment du rang et du vecteur dual.
 
 ## Portée et vérification
 

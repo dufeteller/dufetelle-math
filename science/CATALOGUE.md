@@ -636,6 +636,23 @@ after `import LSV.Calibration.V5.Existence`. [Lean source](../LSV/Calibration/V5
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Absorption of the weighted CIR price source
+
+`dfm.calibration.cir-weighted-source` · Level B · Certified
+
+**Hypotheses.** Positive parameters, scalar equation with elliptic Lipschitz target, weight y/(1+y), α below the CIR index and conjugate exponents satisfying j(1+1/α) < b.
+
+**Conclusion.** The price source involving M/L is bounded by an arbitrary positive multiple of the Lyapunov cost plus one integrable time function for all finite ranks and dual vectors.
+
+**Formal proof.** Apply the scalar perspective inequality twice, control the radial moment by gamma domination and absorb the resulting sublinear exponent with Young’s inequality.
+
+**Scope.** The source estimate does not by itself establish the differential energy balance.
+
+Lean declaration `LSV.Calibration.CIR.Score.weighted_source`
+after `import LSV.Calibration.CIR.WeightedSource`. [Lean source](../LSV/Calibration/CIR/WeightedSource.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Adjacent-interval compensation of the conditional CIR mass
 
 `dfm.calibration.cir-compensation` · Level B · Certified
@@ -873,6 +890,23 @@ Lean declaration `LSV.Calibration.V5.finite_rank_global_smooth`
 after `import LSV.Calibration.V5.ScoredCoupling`. [Lean source](../LSV/Calibration/V5/ScoredCoupling.lean)
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Integrable moments of the scaled scalar price flux
+
+`dfm.calibration.cir-price-flux` · Level B · Certified
+
+**Hypotheses.** A bounded elliptic spatially Lipschitz target, its scalar price equation and a compatible price density.
+
+**Conclusion.** For every real p at least one, moments of the scaled score and scaled price flux of order p are integrable over time.
+
+**Formal proof.** Use the V5 dyadic score estimates, the weak product rule and the essential bound on the derivative of the target.
+
+**Scope.** No second spatial derivative of the target is needed. This is a first-order estimate.
+
+Lean declaration `LSV.Calibration.CIR.Score.moments`
+after `import LSV.Calibration.CIR.Score`. [Lean source](../LSV/Calibration/CIR/Score.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
 
 ### Integrated entropy dissipation with a variable correlation gap
 

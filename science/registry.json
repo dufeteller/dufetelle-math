@@ -1128,6 +1128,55 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-price-flux",
+      "title": "Integrable moments of the scaled scalar price flux",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Score.moments",
+      "import_module": "LSV.Calibration.CIR.Score",
+      "keywords": [
+        "CIR",
+        "scalar price",
+        "logarithmic derivative",
+        "dyadic score"
+      ],
+      "status": "certified",
+      "hypotheses": "A bounded elliptic spatially Lipschitz target, its scalar price equation and a compatible price density.",
+      "conclusion": "For every real p at least one, moments of the scaled score and scaled price flux of order p are integrable over time.",
+      "proof": "Use the V5 dyadic score estimates, the weak product rule and the essential bound on the derivative of the target.",
+      "limits": "No second spatial derivative of the target is needed. This is a first-order estimate.",
+      "related": [
+        "dfm.calibration.cir-weighted-source",
+        "dfm.calibration.cir-global-moments"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-weighted-source",
+      "title": "Absorption of the weighted CIR price source",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Score.weighted_source",
+      "import_module": "LSV.Calibration.CIR.WeightedSource",
+      "keywords": [
+        "CIR",
+        "entropy",
+        "weighted dissipation",
+        "price flux"
+      ],
+      "status": "certified",
+      "hypotheses": "Positive parameters, scalar equation with elliptic Lipschitz target, weight y/(1+y), α below the CIR index and conjugate exponents satisfying j(1+1/α) < b.",
+      "conclusion": "The price source involving M/L is bounded by an arbitrary positive multiple of the Lyapunov cost plus one integrable time function for all finite ranks and dual vectors.",
+      "proof": "Apply the scalar perspective inequality twice, control the radial moment by gamma domination and absorb the resulting sublinear exponent with Young’s inequality.",
+      "limits": "The source estimate does not by itself establish the differential energy balance.",
+      "related": [
+        "dfm.calibration.cir-price-flux",
+        "dfm.calibration.cir-weighted-potential",
+        "dfm.calibration.cir-energy"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",
