@@ -1837,6 +1837,31 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-comparison",
+      "title": "Fixed-law CIR comparison by approximation, Lemma 5",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Sequence.Limit.comparison",
+      "import_module": "LSV.Calibration.CIR.Criterion",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "pathwise comparison",
+        "local time",
+        "approximation"
+      ],
+      "status": "certified",
+      "hypotheses": "A calibrated weak solution of the construction and absolutely continuous coefficient approximants on each positive-time strip with finite error U and squared slope V, U(1+V) tending to zero.",
+      "conclusion": "Copies on the same input coincide, and one Borel solution map realizes this path law on every prescribed basis.",
+      "proof": "Price each endpoint error against qM. Bound the central error by integrating moving windows, apply stopped Ito with compactly supported curvature and then decode the diagonal coupling.",
+      "limits": "The criterion is specific to the fixed path law. It does not assert uniqueness among different calibrated laws.",
+      "related": [
+        "dfm.calibration.cir-factor-unique",
+        "dfm.calibration.cir-realization"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

@@ -20,6 +20,7 @@ import LSV.Calibration.CIR.Equation
 import LSV.Calibration.CIR.WeakExistence
 import LSV.Calibration.CIR.WeakEnergy
 import LSV.Calibration.CIR.Realization
+import LSV.Calibration.CIR.Criterion
 import LSV.Calibration.CIR.SmoothProbe
 import LSV.Calibration.CIR.RootConvergence
 

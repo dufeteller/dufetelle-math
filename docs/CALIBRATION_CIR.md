@@ -98,6 +98,9 @@ open LSV.Calibration.CIR
 #check Sequence.Limit.WeakSDE.price_first
 #check Sequence.Limit.WeakSDE.factor_first
 #check Sequence.Limit.WeakSolution.realization
+#check Sequence.Limit.Approximation.strip_charge
+#check Sequence.Limit.comparison
+#check Sequence.Limit.approximation_strong
 ~~~
 
 ## Le bord du demi-axe
@@ -387,9 +390,24 @@ Les [deux conventions](../LSV/Calibration/CIR/Convention.lean) prescrivent l’o
 
 Pour une loi de trajectoires fixée, [Unique](../LSV/Calibration/CIR/Transfer.lean) demande l’égalité de deux copies à entrées communes. Sous cette hypothèse, [WeakSolution.realization](../LSV/Calibration/CIR/Realization.lean) construit une seule application borélienne du départ et des deux trajectoires browniennes. La [duplication conditionnelle](../LSV/Calibration/CIR/Decoder.lean) assure la mesurabilité de son passé après complétion. Le [transfert](../LSV/Calibration/CIR/Realizes.lean) conserve la loi de trajectoires, l’espérance conditionnelle, l’occupation et les marginales. Le [prix reste une vraie martingale](../LSV/Calibration/CIR/TransferredPrice.lean) dans la filtration d’arrivée.
 
+## Comparaison par approximation (lemme 5)
+
+[**comparison**](../LSV/Calibration/CIR/Criterion.lean) donne l’unicité à loi fixée et la réalisation forte sous (8.1), pour chaque convention. Sur chaque bande $S=[\delta,T]\times[-K,K]$, **Criterion** fournit une suite de fonctions boréliennes $A_j$ à deux composantes, absolument continues en prix pour presque toute date. Avec $B_j=\partial_x A_j$, les intégrales finies requises sont
+
+$
+U_j = \int_S qM |C-A_j|^2,\qquad V_j = \int_S |B_j|^2,\qquad U_j(1+V_j)\longrightarrow0.
+$
+
+Le carré de la norme est la somme des deux carrés. La [forme en différences](../LSV/Calibration/CIR/Approximation.lean) sépare les erreurs aux extrémités de l’intégrale sur le segment des deux prix. Elle peut aussi s’appliquer directement avec des représentants définis presque partout.
+
+- [OccupationCost](../LSV/Calibration/CIR/OccupationCost.lean) intègre $yE(t,x)+G(t,x)$ contre la loi jointe et obtient exactement $qME+qG$.
+- [StripWindow](../LSV/Calibration/CIR/StripWindow.lean) majore l’intégrale des fenêtres de rayon $r$ par $2r$ fois celle de la pente au carré. Avec $r=e^K\epsilon$, on obtient (8.2). [StripBand](../LSV/Calibration/CIR/StripBand.lean) choisit une largeur qui équilibre $U/\epsilon$ et $\epsilon V$.
+- Les [tests du crochet](../LSV/Calibration/CIR/BandTest.lean) coïncident avec la valeur absolue hors de la bande. Leur dérivée seconde est majorée en valeur absolue par $C/\epsilon$ et s’annule à l’extérieur. [BandZero](../LSV/Calibration/CIR/BandZero.lean) passe à la limite le long des largeurs choisies, puis à la date initiale.
+- [BandComparison](../LSV/Calibration/CIR/BandComparison.lean) combine le résultat avec la comparaison du facteur et la réalisation sur les entrées prescrites.
+
 ## Portée et vérification
 
-Le théorème 1 et la partie faible du théorème 2(i) sont établis, y compris les estimations (1.3) et (1.4). Restent à déduire l’unicité à loi fixée des estimations d’énergie et à établir les autres critères de régularité, les exemples du §9 et le théorème 4. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Le théorème 1 et la partie faible du théorème 2(i) sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 est démontré pour les lois construites. Il reste à vérifier son critère à partir des énergies, puis à établir les autres critères de régularité, les exemples du §9 et le théorème 4. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
 

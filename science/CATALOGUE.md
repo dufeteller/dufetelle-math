@@ -976,6 +976,23 @@ after `import LSV.Calibration.CIR.Production`. [Lean source](../LSV/Calibration/
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Fixed-law CIR comparison by approximation, Lemma 5
+
+`dfm.calibration.cir-comparison` · Level B · Certified
+
+**Hypotheses.** A calibrated weak solution of the construction and absolutely continuous coefficient approximants on each positive-time strip with finite error U and squared slope V, U(1+V) tending to zero.
+
+**Conclusion.** Copies on the same input coincide, and one Borel solution map realizes this path law on every prescribed basis.
+
+**Formal proof.** Price each endpoint error against qM. Bound the central error by integrating moving windows, apply stopped Ito with compactly supported curvature and then decode the diagonal coupling.
+
+**Scope.** The criterion is specific to the fixed path law. It does not assert uniqueness among different calibrated laws.
+
+Lean declaration `LSV.Calibration.CIR.Sequence.Limit.comparison`
+after `import LSV.Calibration.CIR.Criterion`. [Lean source](../LSV/Calibration/CIR/Criterion.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Global corrected moment evolution for CIR on the closed half-line
 
 `dfm.calibration.cir-global-moments` · Level B · Certified

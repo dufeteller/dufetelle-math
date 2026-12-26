@@ -27,6 +27,8 @@
   distributional root derivative bounds (1.3) and (1.4).
   Prove pathwise comparison for nonnegative CIR factors, both Brownian
   rotations and realization on prescribed inputs from fixed-law uniqueness.
+  Prove Lemma 5 from (8.1) via a shrinking-band estimate on the
+  stopped price bracket and transfer with the exact conditional mean.
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale
   kernel comparison, dyadic score estimates, normalized coefficients,
   penalized conditional entropy and comparison at a fixed law.
