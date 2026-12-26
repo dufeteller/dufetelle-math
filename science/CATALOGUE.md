@@ -755,6 +755,23 @@ after `import LSV.Calibration.CIR.Projection`. [Lean source](../LSV/Calibration/
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Directional Hessian of the CIR log partition
+
+`dfm.calibration.cir-partition-hessian` · Level B · Certified
+
+**Hypotheses.** Finite ambient test family, positive temperature, either weight, arbitrary dual vector and direction.
+
+**Conclusion.** The directional second derivative is the expected squared centered test divided inside the expectation by the temperature times the weight.
+
+**Formal proof.** Differentiate both the unnormalized density and its normalizer. The two centered linear terms vanish upon integration.
+
+**Scope.** The Hessian can vanish on redundant directions. Strict dual optimality uses the quadratic penalty.
+
+Lean declaration `LSV.Calibration.CIR.Stage.psi_hessian`
+after `import LSV.Calibration.CIR.Hessian`. [Lean source](../LSV/Calibration/CIR/Hessian.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Dyadic score bounds for a Lipschitz local variance
 
 `dfm.calibration.lipschitz-score` · Level B · Certified
@@ -1231,6 +1248,23 @@ after `import LSV.Calibration.CIR.Plain`. [Lean source](../LSV/Calibration/CIR/P
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Spatial and thermal derivatives of the normalized CIR partition
+
+`dfm.calibration.cir-partition-derivatives` · Level B · Certified
+
+**Hypotheses.** A finite family of smooth compact ambient tests, either weight, positive temperature and a potential admissible for the normalization.
+
+**Conclusion.** The price derivative, second price derivative and entropy vary continuously with temperature, dual vector and price. Differentiating a temperature path gives minus the temperature derivative times entropy.
+
+**Formal proof.** Squeeze slopes by two supporting planes. Move the threshold by half the local gap to dominate inverse powers of the weight and differentiate the normalized averages.
+
+**Scope.** All differentiability statements are at positive temperature. No uniform bound as the rank increases is asserted.
+
+Lean declaration `LSV.Calibration.CIR.Stage.regularity`
+after `import LSV.Calibration.CIR.Curvature`. [Lean source](../LSV/Calibration/CIR/Curvature.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Strong calibration for the selected V5 law with given scalar score
 
 `dfm.calibration.strong-score` · Level B · Certified
@@ -1366,6 +1400,23 @@ Lean declaration `LSV.Calibration.V5.Bounds.coefficient_control`
 after `import LSV.Calibration.V5.Coefficients`. [Lean source](../LSV/Calibration/V5/Coefficients.lean)
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Weighted energy of the normalized size-biased CIR root
+
+`dfm.calibration.cir-root-energy` · Level B · Certified
+
+**Hypotheses.** A fixed-temperature Gibbs variation with bounded forcing derivative and the weight y/(1+y).
+
+**Conclusion.** The expected centered score square under the weighted size bias equals four times the weighted integral of the squared derivative of the root.
+
+**Formal proof.** Differentiate the probability and its first moment. Subtract the logarithmic derivative of the mean and identify the centering constants.
+
+**Scope.** An identity on finite-rank profiles. Lower semicontinuity under approximation is a further step.
+
+Lean declaration `LSV.Calibration.CIR.Curve.root_energy`
+after `import LSV.Calibration.CIR.ActualCenter`. [Lean source](../LSV/Calibration/CIR/ActualCenter.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
 
 ## Open questions
 

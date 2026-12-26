@@ -1177,6 +1177,79 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-partition-derivatives",
+      "title": "Spatial and thermal derivatives of the normalized CIR partition",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Stage.regularity",
+      "import_module": "LSV.Calibration.CIR.Curvature",
+      "keywords": [
+        "CIR",
+        "Gibbs",
+        "temperature",
+        "second derivative"
+      ],
+      "status": "certified",
+      "hypotheses": "A finite family of smooth compact ambient tests, either weight, positive temperature and a potential admissible for the normalization.",
+      "conclusion": "The price derivative, second price derivative and entropy vary continuously with temperature, dual vector and price. Differentiating a temperature path gives minus the temperature derivative times entropy.",
+      "proof": "Squeeze slopes by two supporting planes. Move the threshold by half the local gap to dominate inverse powers of the weight and differentiate the normalized averages.",
+      "limits": "All differentiability statements are at positive temperature. No uniform bound as the rank increases is asserted.",
+      "related": [
+        "dfm.calibration.cir-gibbs",
+        "dfm.calibration.cir-energy",
+        "dfm.calibration.cir-partition-hessian"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-partition-hessian",
+      "title": "Directional Hessian of the CIR log partition",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Stage.psi_hessian",
+      "import_module": "LSV.Calibration.CIR.Hessian",
+      "keywords": [
+        "CIR",
+        "Hessian",
+        "convexity",
+        "dual direction"
+      ],
+      "status": "certified",
+      "hypotheses": "Finite ambient test family, positive temperature, either weight, arbitrary dual vector and direction.",
+      "conclusion": "The directional second derivative is the expected squared centered test divided inside the expectation by the temperature times the weight.",
+      "proof": "Differentiate both the unnormalized density and its normalizer. The two centered linear terms vanish upon integration.",
+      "limits": "The Hessian can vanish on redundant directions. Strict dual optimality uses the quadratic penalty.",
+      "related": [
+        "dfm.calibration.cir-partition-derivatives",
+        "dfm.calibration.cir-projection"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-root-energy",
+      "title": "Weighted energy of the normalized size-biased CIR root",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Curve.root_energy",
+      "import_module": "LSV.Calibration.CIR.ActualCenter",
+      "keywords": [
+        "CIR",
+        "entropy",
+        "spatial derivative",
+        "centering"
+      ],
+      "status": "certified",
+      "hypotheses": "A fixed-temperature Gibbs variation with bounded forcing derivative and the weight y/(1+y).",
+      "conclusion": "The expected centered score square under the weighted size bias equals four times the weighted integral of the squared derivative of the root.",
+      "proof": "Differentiate the probability and its first moment. Subtract the logarithmic derivative of the mean and identify the centering constants.",
+      "limits": "An identity on finite-rank profiles. Lower semicontinuity under approximation is a further step.",
+      "related": [
+        "dfm.calibration.cir-partition-derivatives",
+        "dfm.calibration.cir-weighted-source"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

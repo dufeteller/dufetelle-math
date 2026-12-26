@@ -5,6 +5,7 @@ import LSV.Calibration.CIR.Plain
 import LSV.Calibration.CIR.WeightedGrowth
 import LSV.Calibration.CIR.WeightedSource
 import LSV.Calibration.CIR.PriceSquare
+import LSV.Calibration.CIR.Curvature
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line

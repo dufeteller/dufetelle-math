@@ -164,3 +164,22 @@ example (w : Inputs (Fin 1)) :
     (by norm_num [Stage.slice,weighted,Parameters.ν,accessible]) (by norm_num)).1
 
 end CIRClient
+
+#print axioms LSV.Calibration.CIR.Variation.inverse_envelope
+#print axioms LSV.Calibration.CIR.Stage.psi_hessian
+#print axioms LSV.Calibration.CIR.Stage.thermal_diff
+#print axioms LSV.Calibration.CIR.Stage.regularity
+#print axioms LSV.Calibration.CIR.Curve.log_biased_diff
+#print axioms LSV.Calibration.CIR.Curve.root_energy
+
+namespace CIRClient
+
+example (t : Set.Ioi (0:ℝ)) (v : Fin 1 → ℝ) (x : ℝ) :
+    let C := weighted.horizontal t v
+    let F := C.center x (by rfl)
+    F.X = ∫ y, 4*(C.S x).mode.w y * (deriv (fun z => C.root z y) x)^2 ∂ray ∧
+      Center.biased (C.S x) (fun y => F.H y*(F.H y-F.d)) = F.X + F.Z := by
+  intro C F
+  exact ⟨C.root_energy x rfl,F.identities.2.2⟩
+
+end CIRClient
