@@ -15,7 +15,8 @@ It writes the local reference below `docbuild/.lake/build/doc`.
   [G0](G0_FORMAL_SCOPE.md) · [Heston–LSV](HESTON_FORMAL_SCOPE.md) ·
   [Positive factors](POSITIVE_FACTOR_FORMAL_SCOPE.md) ·
   [Strong realization on an open interval](EXISTENCE_FORTE.md) ·
-  [Relative variance and weighted estimates (V5)](CALIBRATION_V5.md)
+  [Relative variance and weighted estimates (V5)](CALIBRATION_V5.md) ·
+  [CIR on the closed half-line](CALIBRATION_CIR.md)
 - **Reuse a theorem.** Start with the minimal example and the selected
   results table. The import guide gives the module to use.
   [Minimal Lean example](../README.md#reuse-a-result-in-lean) ·

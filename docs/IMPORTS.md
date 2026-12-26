@@ -19,6 +19,7 @@ The top-level `LSV` remains available for projects that use its broad interface.
 | [V5 weak and strong existence under (H)](CALIBRATION_V5.md) | `LSV.Calibration.V5.Theorem` |
 | [V5 existence for rescaled interval models](CALIBRATION_V5.md) | `LSV.Calibration.V5.Existence` |
 | [Complete V5 interface](CALIBRATION_V5.md) | `LSV.Calibration.V5` |
+| [CIR boundary and mass compensation](CALIBRATION_CIR.md) | `LSV.Calibration.CIR` |
 | [Local log conditional moment](EXISTENCE_FORTE.md) | `LSV.Autonomous.Selection` |
 | [Strong realization on an open interval](EXISTENCE_FORTE.md) | `LSV.Autonomous.GeneralTheorem` |
 | [Positive multiplicative factor](EXISTENCE_FORTE.md) | `LSV.Autonomous.Application` |

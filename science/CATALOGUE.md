@@ -636,6 +636,23 @@ after `import LSV.Calibration.V5.Existence`. [Lean source](../LSV/Calibration/V5
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Adjacent-interval compensation of the conditional CIR mass
+
+`dfm.calibration.cir-compensation` · Level B · Certified
+
+**Hypotheses.** Positive shape, probability profile with finite mean, locally absolutely continuous square root relative to the speed power and finite vertical energy.
+
+**Conclusion.** The squared mass error is bounded by twice the radius divided by the squared index times the vertical energy below twice the radius.
+
+**Formal proof.** Construct the weighted primitive on two intervals, select endpoints using divergence of dy/y and apply Cauchy–Schwarz.
+
+**Scope.** There is no assumed boundary value for the relative density.
+
+Lean declaration `LSV.Calibration.CIR.Profile.compensation`
+after `import LSV.Calibration.CIR.Compensation`. [Lean source](../LSV/Calibration/CIR/Compensation.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Calibrated path law for a scalar price curve with score estimates
 
 `dfm.calibration.weak-score` · Level B · Certified
@@ -720,6 +737,23 @@ Lean declaration `LSV.Calibration.V5.Start.entry`
 after `import LSV.Calibration.V5.InitialEnergy`. [Lean source](../LSV/Calibration/V5/InitialEnergy.lean)
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Exact inverse moment threshold on the closed half-line
+
+`dfm.calibration.cir-inverse-threshold` · Level B · Certified
+
+**Hypotheses.** Positive CIR parameters. The nonnegative factor marginals solve the weak time-dependent generator equation. Positive date and nonnegative exponent p.
+
+**Conclusion.** The negative moment of order p is finite exactly when p is strictly below the CIR index.
+
+**Formal proof.** Backward exponential tests identify the transform. A two-sided Laplace estimate and Fubini with the Mellin kernel give both directions, including equality at the threshold.
+
+**Scope.** This is a property of the marginal equation. It does not construct joint LSV paths.
+
+Lean declaration `LSV.Calibration.CIR.FactorEquation.inverse_moment`
+after `import LSV.Calibration.CIR.SmallBall`. [Lean source](../LSV/Calibration/CIR/SmallBall.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
 
 ### Exact weak calibration with relative variance and a variable correlation gap
 
@@ -840,6 +874,23 @@ after `import LSV.Calibration.V5.JointDensity`. [Lean source](../LSV/Calibration
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Little-o error of the compensated inverse square root
+
+`dfm.calibration.cir-integrated-error` · Level B · Certified
+
+**Hypotheses.** Family of positive-index profiles with integrable unweighted vertical energy and measurable approximation losses.
+
+**Conclusion.** The integrated squared error weighted by the conditional mean is little-o of the radius.
+
+**Formal proof.** Use compensation and dominated convergence of the shrinking energy integral.
+
+**Scope.** This is the error estimate in the comparison argument. The derivative cost requires spatial regularity as well.
+
+Lean declaration `LSV.Calibration.CIR.Profile.integrated_error`
+after `import LSV.Calibration.CIR.EdgeLimit`. [Lean source](../LSV/Calibration/CIR/EdgeLimit.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Local Sobolev regularity of the log conditional moment
 
 `dfm.calibration.interval-log-moment` · Level B · Certified
@@ -941,6 +992,40 @@ Lean declaration `LSV.Calibration.V5.multiscale_comparison`
 after `import LSV.Calibration.V5.Multiscale`. [Lean source](../LSV/Calibration/V5/Multiscale.lean)
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Near-zero probability bound for the CIR factor
+
+`dfm.calibration.cir-small-ball` · Level B · Certified
+
+**Hypotheses.** Positive CIR parameters and nonnegative factor marginals satisfying the weak generator equation on a finite horizon.
+
+**Conclusion.** At positive times the mass below r is bounded by a constant times the minimum of one and (r/t) to the CIR index.
+
+**Formal proof.** Apply the exponential Markov bound to the exact Laplace transform and estimate its scale from below.
+
+**Scope.** Zero occupation time is compatible with hitting zero.
+
+Lean declaration `LSV.Calibration.CIR.FactorEquation.small_ball`
+after `import LSV.Calibration.CIR.SmallBall`. [Lean source](../LSV/Calibration/CIR/SmallBall.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### Obstruction to zero extension in W¹,¹ at index at most one
+
+`dfm.calibration.cir-trace` · Level B · Certified
+
+**Hypotheses.** CIR marginal equation at index at most one, positive time and an integrable nonnegative joint density extended by zero with the prescribed second marginal.
+
+**Conclusion.** No integrable weak vertical derivative exists even for tensor tests.
+
+**Formal proof.** Integrate out price with smooth cutoffs. A bounded continuous zero trace forces the scaled Laplace transform to vanish, contradicting its lower bound.
+
+**Scope.** The obstruction concerns the zero extension across the boundary.
+
+Lean declaration `LSV.Calibration.CIR.FactorEquation.trace`
+after `import LSV.Calibration.CIR.SmallBall`. [Lean source](../LSV/Calibration/CIR/SmallBall.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
 
 ### Optimality of the penalized conditional Gibbs density
 

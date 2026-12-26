@@ -845,6 +845,122 @@
       "guide": "docs/CALIBRATION_V5.md"
     },
     {
+      "id": "dfm.calibration.cir-inverse-threshold",
+      "title": "Exact inverse moment threshold on the closed half-line",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.FactorEquation.inverse_moment",
+      "import_module": "LSV.Calibration.CIR.SmallBall",
+      "keywords": [
+        "CIR",
+        "inverse moment",
+        "Feller index",
+        "Laplace transform"
+      ],
+      "status": "certified",
+      "hypotheses": "Positive CIR parameters. The nonnegative factor marginals solve the weak time-dependent generator equation. Positive date and nonnegative exponent p.",
+      "conclusion": "The negative moment of order p is finite exactly when p is strictly below the CIR index.",
+      "proof": "Backward exponential tests identify the transform. A two-sided Laplace estimate and Fubini with the Mellin kernel give both directions, including equality at the threshold.",
+      "limits": "This is a property of the marginal equation. It does not construct joint LSV paths.",
+      "related": [
+        "dfm.calibration.cir-small-ball",
+        "dfm.calibration.cir-trace"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-small-ball",
+      "title": "Near-zero probability bound for the CIR factor",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.FactorEquation.small_ball",
+      "import_module": "LSV.Calibration.CIR.SmallBall",
+      "keywords": [
+        "CIR",
+        "small ball",
+        "boundary",
+        "occupation"
+      ],
+      "status": "certified",
+      "hypotheses": "Positive CIR parameters and nonnegative factor marginals satisfying the weak generator equation on a finite horizon.",
+      "conclusion": "At positive times the mass below r is bounded by a constant times the minimum of one and (r/t) to the CIR index.",
+      "proof": "Apply the exponential Markov bound to the exact Laplace transform and estimate its scale from below.",
+      "limits": "Zero occupation time is compatible with hitting zero.",
+      "related": [
+        "dfm.calibration.cir-inverse-threshold"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-trace",
+      "title": "Obstruction to zero extension in W¹,¹ at index at most one",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.FactorEquation.trace",
+      "import_module": "LSV.Calibration.CIR.SmallBall",
+      "keywords": [
+        "CIR",
+        "Sobolev",
+        "trace",
+        "Feller threshold"
+      ],
+      "status": "certified",
+      "hypotheses": "CIR marginal equation at index at most one, positive time and an integrable nonnegative joint density extended by zero with the prescribed second marginal.",
+      "conclusion": "No integrable weak vertical derivative exists even for tensor tests.",
+      "proof": "Integrate out price with smooth cutoffs. A bounded continuous zero trace forces the scaled Laplace transform to vanish, contradicting its lower bound.",
+      "limits": "The obstruction concerns the zero extension across the boundary.",
+      "related": [
+        "dfm.calibration.cir-inverse-threshold"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-compensation",
+      "title": "Adjacent-interval compensation of the conditional CIR mass",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Profile.compensation",
+      "import_module": "LSV.Calibration.CIR.Compensation",
+      "keywords": [
+        "CIR",
+        "relative entropy",
+        "compensation",
+        "boundary"
+      ],
+      "status": "certified",
+      "hypotheses": "Positive shape, probability profile with finite mean, locally absolutely continuous square root relative to the speed power and finite vertical energy.",
+      "conclusion": "The squared mass error is bounded by twice the radius divided by the squared index times the vertical energy below twice the radius.",
+      "proof": "Construct the weighted primitive on two intervals, select endpoints using divergence of dy/y and apply Cauchy–Schwarz.",
+      "limits": "There is no assumed boundary value for the relative density.",
+      "related": [
+        "dfm.calibration.cir-integrated-error"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-integrated-error",
+      "title": "Little-o error of the compensated inverse square root",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Profile.integrated_error",
+      "import_module": "LSV.Calibration.CIR.EdgeLimit",
+      "keywords": [
+        "CIR",
+        "approximation",
+        "strong comparison",
+        "energy"
+      ],
+      "status": "certified",
+      "hypotheses": "Family of positive-index profiles with integrable unweighted vertical energy and measurable approximation losses.",
+      "conclusion": "The integrated squared error weighted by the conditional mean is little-o of the radius.",
+      "proof": "Use compensation and dominated convergence of the shrinking energy integral.",
+      "limits": "This is the error estimate in the comparison argument. The derivative cost requires spatial regularity as well.",
+      "related": [
+        "dfm.calibration.cir-compensation"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",
