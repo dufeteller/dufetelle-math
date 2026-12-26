@@ -677,6 +677,55 @@
       "guide": "docs/CALIBRATION_V5.md"
     },
     {
+      "id": "dfm.calibration.parabolic-bmo",
+      "title": "Quadratic mean oscillation with spatially Lipschitz diffusion",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.Parabolic.bmo",
+      "import_module": "LSV.Calibration.V5.MeanOscillation",
+      "keywords": [
+        "parabolic equation",
+        "divergence",
+        "BMO",
+        "Caccioppoli",
+        "Campanato"
+      ],
+      "status": "certified",
+      "hypotheses": "A bounded spatially regularized solution with bounded divergence source on a unit backward cylinder. Diffusion is uniformly elliptic and Lipschitz in the space variable.",
+      "conclusion": "Every interior backward cylinder of radius at most one quarter admits a centering constant with a uniform quadratic mean oscillation bound for the spatial derivative.",
+      "proof": "Combine a weighted energy identity, iterated spatial differences, averaged gradients and freezing in the spatial variable.",
+      "limits": "The constant is uniform in the derivatives of the solution and of the source. It depends on the ellipticity and spatial Lipschitz bounds.",
+      "related": [
+        "dfm.calibration.interior-gradient"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
+      "id": "dfm.calibration.interior-gradient",
+      "title": "Interior gradient estimate at every finite exponent",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.Parabolic.interior_gradient",
+      "import_module": "LSV.Calibration.V5.InteriorGradient",
+      "keywords": [
+        "Krylov",
+        "gradient",
+        "John-Nirenberg",
+        "parabolic equation",
+        "divergence"
+      ],
+      "status": "certified",
+      "hypotheses": "A spatially regularized one-dimensional divergence equation with time-measurable diffusion, uniform ellipticity, spatial Lipschitz control, bounded solution and bounded forcing in divergence form.",
+      "conclusion": "The integral of the p-th power of the spatial derivative on the interior cylinder is bounded by a constant times the p-th power of the joint height for every finite real p at least one.",
+      "proof": "Apply the quadratic BMO estimate and a dyadic excess argument with recentering on children of large quadratic cost.",
+      "limits": "This is a local unweighted estimate. Its use for a score requires compensation of small density values.",
+      "related": [
+        "dfm.calibration.parabolic-bmo",
+        "dfm.calibration.multiscale-kernel-comparison"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

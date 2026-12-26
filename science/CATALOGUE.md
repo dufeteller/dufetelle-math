@@ -755,6 +755,23 @@ after `import LSV.Calibration.V5.IntegratedRate`. [Lean source](../LSV/Calibrati
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Interior gradient estimate at every finite exponent
+
+`dfm.calibration.interior-gradient` · Level B · Certified
+
+**Hypotheses.** A spatially regularized one-dimensional divergence equation with time-measurable diffusion, uniform ellipticity, spatial Lipschitz control, bounded solution and bounded forcing in divergence form.
+
+**Conclusion.** The integral of the p-th power of the spatial derivative on the interior cylinder is bounded by a constant times the p-th power of the joint height for every finite real p at least one.
+
+**Formal proof.** Apply the quadratic BMO estimate and a dyadic excess argument with recentering on children of large quadratic cost.
+
+**Scope.** This is a local unweighted estimate. Its use for a score requires compensation of small density values.
+
+Lean declaration `LSV.Calibration.V5.Parabolic.interior_gradient`
+after `import LSV.Calibration.V5.InteriorGradient`. [Lean source](../LSV/Calibration/V5/InteriorGradient.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
 ### Joint plane law and price calibration for smooth targets
 
 `dfm.calibration.plane-smooth` · Level B · Certified
@@ -907,6 +924,23 @@ Lean declaration `LSV.Interval.Multiplicative.calibrated_existence`
 after `import LSV.Autonomous.Application`. [Lean source](../LSV/Autonomous/Application.lean)
 
 [Related Lean applications](../docs/EXISTENCE_FORTE.md)
+
+### Quadratic mean oscillation with spatially Lipschitz diffusion
+
+`dfm.calibration.parabolic-bmo` · Level B · Certified
+
+**Hypotheses.** A bounded spatially regularized solution with bounded divergence source on a unit backward cylinder. Diffusion is uniformly elliptic and Lipschitz in the space variable.
+
+**Conclusion.** Every interior backward cylinder of radius at most one quarter admits a centering constant with a uniform quadratic mean oscillation bound for the spatial derivative.
+
+**Formal proof.** Combine a weighted energy identity, iterated spatial differences, averaged gradients and freezing in the spatial variable.
+
+**Scope.** The constant is uniform in the derivatives of the solution and of the source. It depends on the ellipticity and spatial Lipschitz bounds.
+
+Lean declaration `LSV.Calibration.V5.Parabolic.bmo`
+after `import LSV.Calibration.V5.MeanOscillation`. [Lean source](../LSV/Calibration/V5/MeanOscillation.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
 
 ### Restoration of the physical variance on a realized curve
 

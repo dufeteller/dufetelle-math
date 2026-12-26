@@ -32,6 +32,11 @@ set_option autoImplicit false
 #print axioms LSV.Calibration.V5.Bounds.normalized_powers
 #print axioms LSV.Calibration.V5.multiscale_comparison
 #print axioms LSV.Calibration.V5.score_cover
+#print axioms LSV.Calibration.V5.Parabolic.Flow.caccioppoli
+#print axioms LSV.Calibration.V5.Parabolic.oscillation_step
+#print axioms LSV.Calibration.V5.Parabolic.bmo
+#print axioms LSV.Calibration.V5.Parabolic.john_nirenberg
+#print axioms LSV.Calibration.V5.Parabolic.interior_gradient
 #print axioms LSV.Calibration.V5.ScoreBands.summation
 #print axioms LSV.Calibration.V5.Bounds.coefficient_control
 #print axioms LSV.Calibration.V5.Problem.gap
@@ -256,3 +261,10 @@ theorem strong (hu : FactorUnique (model hT) initialLaw) :
 
 end
 end ConstantPriceTest
+
+example {m M L B : ℝ} (hm : 0 < m) :
+    ∃ D : ℝ, 0 < D ∧ ∀ {U : Parabolic.Flow} {A : Parabolic.Field},
+      Parabolic.Controlled m M L B U A → 0 < B →
+      (∫ w in Parabolic.cylinder (1/4), |U.g w|^(6:ℝ)) ≤ D*B^(6:ℝ) := by
+  obtain ⟨D,hD,H⟩ := Parabolic.interior_gradient hm M L (by norm_num : (1:ℝ) ≤ 6)
+  exact ⟨D,hD,fun h => H h⟩

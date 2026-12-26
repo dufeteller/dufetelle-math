@@ -28,6 +28,7 @@ open LSV.Calibration.V5
 #check equation_exists
 #check equation_exists_smooth
 #check weak_of_score
+#check Parabolic.interior_gradient
 #check weak_smooth
 #check Sequence.Limit.log_regular
 #check strong_of_score
@@ -186,9 +187,15 @@ $$
 \int_Q |v_x|^j/v^{j-1}\le D L^{(j-1)/\theta} b_Q^\gamma .
 $$
 
+**Estimation intérieure en Lean.** [Parabolic.interior_gradient](../LSV/Calibration/V5/InteriorGradient.lean) donne une preuve directe en dimension un pour l’équation $u_t=\partial_x(Au_x+F)$ régularisée en espace. Sur le cylindre unité, supposons $|u|,|F|\le B$, $m\le A\le M$ et $A$ lipschitzien en espace de constante $L$. Pour tout réel fini $j\ge1$, l’intégrale de $|u_x|^j$ sur le cylindre arrière de rayon $1/4$ est au plus $D(m,M,L,j)B^j$. La constante est indépendante de la régularisation.
+
+1. [Caccioppoli](../LSV/Calibration/V5/Caccioppoli.lean) intègre le carré contre une coupure polynomiale nulle à la date initiale et aux deux bords. La dérivée temporelle est prise presque partout.
+2. On gèle la diffusion en espace. Les [différences spatiales itérées](../LSV/Calibration/V5/HighDifferences.lean) de la dérivée coûtent un facteur $h^{2n}$ en énergie, plus le coût de la force. Pour les [moyennes lissées](../LSV/Calibration/V5/LowOscillation.lean), deux intégrations par parties ramènent la variation en temps au flux. Le choix $n=8$ et du rayon $d^5$ pour une moyenne à l’échelle $d$ donne la [contraction des oscillations](../LSV/Calibration/V5/Campanato.lean).
+3. [SpatialFreezing](../LSV/Calibration/V5/SpatialFreezing.lean) absorbe l’écart de coefficient par le produit de $Lr$ et de la borne locale du gradient. L’itération donne une [borne d’oscillation moyenne quadratique](../LSV/Calibration/V5/MeanOscillation.lean) sur tous les sous-cylindres. [JohnNirenberg](../LSV/Calibration/V5/JohnNirenberg.lean) en déduit tous les moments finis par subdivision en huit rectangles. Un changement de centre lorsque le coût quadratique dépasse le seuil permet de poursuivre la descente jusqu’à contredire la continuité uniforme.
+
 `score_cover` prouve cette compensation et la sommation sur un recouvrement dénombrable. La décroissance gaussienne des hauteurs sur la grille donne une somme finie. Le retour aux variables initiales produit $\tau^{1-j/2}$. Pour mélanger les départs, on teste la dérivée contre une fonction lisse, applique Hölder puis la concavité de la puissance $1/j'$. La convergence des lois sur les tests bornés passe cette inégalité à la limite. La dualité $L^{j'}$ représente la dérivée sur chaque bande. L’unicité comme mesure signée recolle les représentants. Des tests séparés et une famille dénombrable dense en norme $C^1$ donnent la dérivée sur presque toute section. Cauchy–Schwarz donne $j=1$ à partir de $j=2$.
 
-Enfin la somme sur les bandes dyadiques donne $\int_0^T t^j Q_t(|S|^j)\,dt<\infty$ et $\int_\delta^T Q_t(|S|^j)\,dt<\infty$ pour $\delta>0$ (26). `ScoreBands.summation` utilise uniquement (15). `scalar_score_bands` vérifie (15) pour la cible de la version 2.3. La construction du noyau sous (H) est vérifiée. Le contrôle de son gradient par la seule hypothèse (H), en particulier l’estimation de Krylov ci-dessus, reste à établir en Lean.
+Enfin la somme sur les bandes dyadiques donne $\int_0^T t^j Q_t(|S|^j)\,dt<\infty$ et $\int_\delta^T Q_t(|S|^j)\,dt<\infty$ pour $\delta>0$ (26). `ScoreBands.summation` utilise uniquement (15). `scalar_score_bands` vérifie (15) pour la cible de la version 2.3. La construction du noyau sous (H) et l’estimation intérieure sont vérifiées. Il reste à appliquer celle-ci aux régularisations du noyau puis à transférer les bornes au score du mélange.
 
 ## Reconstruction conditionnelle, lemme 2 et proposition 2
 
