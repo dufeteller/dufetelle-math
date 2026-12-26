@@ -138,6 +138,9 @@ open LSV.Calibration.CIR
 #check Morrey.approximation
 #check Morrey.criterion
 #check strong_holder
+#check Wave.Frequency.equation
+#check Wave.Frequency.action_lower
+#check Wave.proposition_two
 ~~~
 
 ## Le bord du demi-axe
@@ -548,9 +551,21 @@ La [convexité](../LSV/Calibration/CIR/TaylorConvex.lean) intervient à chaque �
 
 [**strong_holder**](../LSV/Calibration/CIR/StrongHolder.lean) établit le théorème 2(ii) pour une loi initiale jointe avec $\mathbb E[e^{X_0}+Y_0]<\infty$ et $Y_0\ge0$. Les hypothèses sur la corrélation sont celles de la comparaison forte. On obtient (1.4) et la réalisation forte à loi fixée dans chaque convention admissible. L’hypothèse (T) n’intervient pas.
 
+## Une cible sans dérivée temporelle mesure (proposition 2)
+
+[**Wave.proposition_two**](../LSV/Calibration/CIR/WaveObstruction.lean) construit pour chaque $0\le s<1$ un coefficient vérifiant (H), une loi de prix et ses densités à toutes les dates. Le log-prix initial est normal centré réduit. Pour $s>0$ la dérivée spatiale du coefficient est uniformément $s$-höldérienne.
+
+La construction emploie une onde de fréquence croissante près de $t=1/2$. Pour $u=(t-1/2)_+$, on prend deux entiers $m,b$ tels que $ms\le b\le m-2$. Pour $u>0$, le potentiel est
+$$
+H(t,x)=u^{3m+b}\xi(x)\cos\!\left(x/u^m+u^{1-2m}\right),
+$$
+avec une coupure égale à un sur $[-1,1]$. Il est nul pour $u=0$. En notant $D=\partial_{xx}+\partial_x$ et $q_0$ la [référence gaussienne](../LSV/Calibration/CIR/WaveGaussian.lean), on pose $q=q_0+aDH$ et on définit la variance par le quotient $(q_0+2a\partial_t H)/q$ pour $a>0$ assez petit. La [régularité des deux perturbations](../LSV/Calibration/CIR/WaveFields.lean), la [positivité](../LSV/Calibration/CIR/WavePerturbation.lean) et l’[équation intégrée du prix](../LSV/Calibration/CIR/WaveEquation.lean) sont vérifiées séparément.
+
+Sur $[1/4,3/4]\times[-1,1]$, les [tests](../LSV/Calibration/CIR/WaveProbe.lean) ont une norme uniforme au plus un. Leur action sur $DH$ après dérivation temporelle du test est [minorée par $1/(36r)-C$](../LSV/Calibration/CIR/WaveBlowup.lean) lorsque $r$ tend vers zéro. La partie gaussienne donne une contribution bornée. Cela exclut toute représentation locale par une différence de deux mesures finies. L’obstruction porte sur la régularité de la référence et reste compatible avec le théorème 2(ii).
+
 ## Portée et vérification
 
-Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les exemples du §9 et le théorème 4 restent à traiter. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les propositions 3 et 4 du §9 et le théorème 4 restent à traiter. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible et la réalisation forte sous (T) et sous 2(ii) depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
 

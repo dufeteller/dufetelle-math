@@ -2198,6 +2198,30 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-no-time-measure",
+      "title": "Failure of local finite measure regularity for the time derivative of the price density",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Wave.proposition_two",
+      "import_module": "LSV.Calibration.CIR.WaveObstruction",
+      "keywords": [
+        "counterexample",
+        "Gaussian price density",
+        "time derivative",
+        "spatial regularity"
+      ],
+      "status": "certified",
+      "hypotheses": "The exponent s belongs to [0,1). The initial log price is standard normal.",
+      "conclusion": "There is a uniformly elliptic variance with a uniform spatial Lipschitz bound and, for positive s, a uniformly s-Hölder spatial derivative. The density of its price equation has a distributional time derivative which is not a locally finite measure.",
+      "proof": "Perturb the Gaussian by the forward spatial operator applied to a localized oscillatory potential. Test the perturbation on a fixed interior box by smooth moving waves of sup norm at most one. A positive inverse-width term dominates the uniform remainder.",
+      "limits": "The obstruction concerns regularity of the reference. For s above 1/2 the strong existence theorem still applies.",
+      "related": [
+        "dfm.calibration.cir-strong-holder",
+        "dfm.calibration.cir-lemma-three"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

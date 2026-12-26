@@ -1027,6 +1027,23 @@ after `import LSV.Calibration.CIR.Production`. [Lean source](../LSV/Calibration/
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Failure of local finite measure regularity for the time derivative of the price density
+
+`dfm.calibration.cir-no-time-measure` · Level B · Certified
+
+**Hypotheses.** The exponent s belongs to [0,1). The initial log price is standard normal.
+
+**Conclusion.** There is a uniformly elliptic variance with a uniform spatial Lipschitz bound and, for positive s, a uniformly s-Hölder spatial derivative. The density of its price equation has a distributional time derivative which is not a locally finite measure.
+
+**Formal proof.** Perturb the Gaussian by the forward spatial operator applied to a localized oscillatory potential. Test the perturbation on a fixed interior box by smooth moving waves of sup norm at most one. A positive inverse-width term dominates the uniform remainder.
+
+**Scope.** The obstruction concerns regularity of the reference. For s above 1/2 the strong existence theorem still applies.
+
+Lean declaration `LSV.Calibration.CIR.Wave.proposition_two`
+after `import LSV.Calibration.CIR.WaveObstruction`. [Lean source](../LSV/Calibration/CIR/WaveObstruction.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Fixed-law CIR comparison by approximation, Lemma 5
 
 `dfm.calibration.cir-comparison` · Level B · Certified

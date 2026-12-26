@@ -554,3 +554,19 @@ example (D : Market) {K : ℝ≥0} (hr : D.Spatial K) {s : ℝ}
   exact ⟨φ,F,h,Q,hq,hd,(hc .factor).2⟩
 
 end CIRClient
+
+#print axioms LSV.Calibration.CIR.Wave.proposition_two
+
+namespace CIRClient
+
+example :
+    ∃ (a q : ℝ × ℝ → ℝ) (Q : ℝ → ProbabilityMeasure ℝ),
+      Nonempty (Calibration.V5.Elliptic a 1) ∧ Morrey.SpatialHolder 1 a (3/4) ∧
+      Calibration.V5.PriceEquation a 1 Q ∧
+      (∀ t ∈ Set.Icc (0:ℝ) 1, Calibration.V5.SliceLaw (Q t) (fun x => q (t,x))) ∧
+      ¬ Wave.MeasureDerivative q := by
+  obtain ⟨a,q,Q,h,h₁,h₂,h₃,_,_,h₄⟩ :=
+    Wave.proposition_two (s := (3/4:ℝ)) (by norm_num)
+  exact ⟨a,q,Q,h,h₁,h₂,h₃,h₄⟩
+
+end CIRClient
