@@ -13,6 +13,13 @@ import Foundations.MeasureTheory.RationalCutGrid
 import Foundations.MeasureTheory.MomentErrorBounds
 import Foundations.MeasureTheory.CenteredDensityEnergy
 import Foundations.MeasureTheory.LpTopMultiplierContinuity
+import Foundations.MeasureTheory.BimeasureRatCDF
+import Foundations.MeasureTheory.BimeasureKernel
+import Foundations.MeasureTheory.EventLaws
+import Foundations.MeasureTheory.L2PositiveFunctional
+import Foundations.MeasureTheory.L2TerminalEvent
+import Foundations.MeasureTheory.L2MarkovKernel
+import Foundations.MeasureTheory.L2KernelFlow
 import Foundations.MeasureTheory.ProductL2TensorAdjoint
 import Foundations.MeasureTheory.ProductL2FactorPairingBilinear
 import Foundations.MeasureTheory.FactorPairingProfileIncrement

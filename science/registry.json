@@ -12995,6 +12995,56 @@
         "dfm.finance.cir-stationary-marked-forward",
         "dfm.finance.cir-band-evolution"
       ]
+    },
+    {
+      "id": "dfm.measure-theory.positive-l2-kernel-flow",
+      "title": "Markov kernels for a positive conservative evolution of densities in L²",
+      "domain": "measure-theory",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MeasureTheory.exists_L2KernelFlow",
+      "import_module": "Foundations.MeasureTheory.L2KernelFlow",
+      "keywords": [
+        "Markov kernel",
+        "disintegration",
+        "L²",
+        "positive operator",
+        "Chapman-Kolmogorov"
+      ],
+      "hypotheses": "A linearly ordered clock, a nonempty standard Borel state space, a finite pivot measure and finite time-dependent references dominated by it. Reference integration is continuous on the pivot. The bounded linear evolution preserves positivity and signed mass and satisfies identity and composition.",
+      "conclusion": "One transition family transports every nonnegative pivot density, fixes the diagonal and sends each reference to a law dominated by the next reference. For each ordered triple the kernels compose almost everywhere under the starting reference.",
+      "proof": "Test on indicators and apply Riesz representation. Disintegrate event laws using rational half-lines, Radon–Nikodym derivatives and a measurable Stieltjes construction. Density of the indicator span extends the identity. Uniqueness of kernels on restrictions gives composition.",
+      "limits": "Exceptional starting states may depend on the dates. No simultaneous measurability in the dates is asserted.",
+      "related": [
+        "dfm.finance.cir-pricing-transition-kernels"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-pricing-transition-kernels",
+      "title": "Physical Markov kernels for CIR pricing evolutions",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.IsCIRPricingEvolution.transitionKernels",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPriceKernel",
+      "keywords": [
+        "CIR",
+        "Markov kernel",
+        "pricing",
+        "physical density",
+        "transition law"
+      ],
+      "hypotheses": "Shape ν above one, positive rate, a regular product reference on the pricing horizon and a positive conservative CIR pricing evolution.",
+      "conclusion": "For the same physical time steps as the variational adjoint, a Markov family on price and factor transports all nonnegative initial light densities to the propagated densities against the terminal product references. Composition is valid almost everywhere under the initial reference for each ordered triple.",
+      "proof": "The regular density ratio gives absolute continuity and the light terminal functional. Apply the positive L² representation to the interval operators, using signed mass, identity and composition from the pricing evolution.",
+      "limits": "A law on continuous trajectories and uniqueness of the frozen diffusion still require separate proofs.",
+      "related": [
+        "dfm.measure-theory.positive-l2-kernel-flow",
+        "dfm.finance.cir-compensated-pricing-branch",
+        "dfm.finance.cir-stationary-pricing-branch"
+      ]
     }
   ],
   "open_questions": [

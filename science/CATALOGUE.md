@@ -1351,6 +1351,23 @@ after `import Foundations.Analysis.ZeroTraceSpatialDerivative`. [Lean source](..
 
 ## Measure theory
 
+### Markov kernels for a positive conservative evolution of densities in L²
+
+`dfm.measure-theory.positive-l2-kernel-flow` · Level B · Certified
+
+**Hypotheses.** A linearly ordered clock, a nonempty standard Borel state space, a finite pivot measure and finite time-dependent references dominated by it. Reference integration is continuous on the pivot. The bounded linear evolution preserves positivity and signed mass and satisfies identity and composition.
+
+**Conclusion.** One transition family transports every nonnegative pivot density, fixes the diagonal and sends each reference to a law dominated by the next reference. For each ordered triple the kernels compose almost everywhere under the starting reference.
+
+**Formal proof.** Test on indicators and apply Riesz representation. Disintegrate event laws using rational half-lines, Radon–Nikodym derivatives and a measurable Stieltjes construction. Density of the indicator span extends the identity. Uniqueness of kernels on restrictions gives composition.
+
+**Scope.** Exceptional starting states may depend on the dates. No simultaneous measurability in the dates is asserted.
+
+Lean declaration `DufetelleMath.MeasureTheory.exists_L2KernelFlow`
+after `import Foundations.MeasureTheory.L2KernelFlow`. [Lean source](../Foundations/MeasureTheory/L2KernelFlow.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Product L² to Bochner fibre L² section isometry
 
 `dfm.measure-theory.product-l2-section-isometry` · Level B · Certified
@@ -6937,6 +6954,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPointwisePhysicalInverse`. [L
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirLinearizedSpatialForm_integral`
 after `import DufetelleMath.MathematicalFinance.CIRLinearizedSpatialForm`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLinearizedSpatialForm.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Physical Markov kernels for CIR pricing evolutions
+
+`dfm.finance.cir-pricing-transition-kernels` · Level B · Certified
+
+**Hypotheses.** Shape ν above one, positive rate, a regular product reference on the pricing horizon and a positive conservative CIR pricing evolution.
+
+**Conclusion.** For the same physical time steps as the variational adjoint, a Markov family on price and factor transports all nonnegative initial light densities to the propagated densities against the terminal product references. Composition is valid almost everywhere under the initial reference for each ordered triple.
+
+**Formal proof.** The regular density ratio gives absolute continuity and the light terminal functional. Apply the positive L² representation to the interval operators, using signed mass, identity and composition from the pricing evolution.
+
+**Scope.** A law on continuous trajectories and uniqueness of the frozen diffusion still require separate proofs.
+
+Lean declaration `DufetelleMath.MathematicalFinance.IsCIRPricingEvolution.transitionKernels`
+after `import DufetelleMath.MathematicalFinance.CIRPriceKernel`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPriceKernel.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
