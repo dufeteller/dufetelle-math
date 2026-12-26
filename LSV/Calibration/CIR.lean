@@ -29,6 +29,7 @@ import LSV.Calibration.CIR.FisherUniform
 import LSV.Calibration.CIR.StrongSecond
 import LSV.Calibration.CIR.Corollary
 import LSV.Calibration.CIR.StrongFlux
+import LSV.Calibration.CIR.TaylorBands
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line

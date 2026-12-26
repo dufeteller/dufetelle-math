@@ -2104,6 +2104,51 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-price-modulus",
+      "title": "Interior spatial Hölder control of the scalar price law",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Morrey.local_modulus",
+      "import_module": "LSV.Calibration.CIR.MorreyPrice",
+      "keywords": [
+        "price density",
+        "Hölder estimate",
+        "parabolic regularity"
+      ],
+      "status": "certified",
+      "hypotheses": "The scalar price equation has a uniformly elliptic coefficient, Borel in time and Lipschitz in space. Its continuous spatial density is bounded by B on a larger rectangle.",
+      "conclusion": "At relative distance e at most 1/8 the density changes by at most C B e^s for any fixed 1/2 ≤ s < 1.",
+      "proof": "Use the rectangle identity and interior gradient integrability for the regularized conservation equation. Iterate an oscillation estimate at the top time and pass to the price density.",
+      "limits": "The rectangle must stay at positive times. No time continuity of the spatial derivative is asserted.",
+      "related": [
+        "dfm.calibration.cir-flux-bands"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-flux-bands",
+      "title": "Uniform price-flux costs for zero-mean tests",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Morrey.bands",
+      "import_module": "LSV.Calibration.CIR.TaylorBands",
+      "keywords": [
+        "fractional estimates",
+        "zero-mean kernels",
+        "price flux"
+      ],
+      "status": "certified",
+      "hypotheses": "A uniformly elliptic Lipschitz coefficient has a spatial derivative uniformly s-Hölder, 1/2 < s < 1. The test is smooth, compactly supported, of mean zero and has bounded absolute mass and first absolute derivative moment.",
+      "conclusion": "For every p > 1, each tested half-flux divided by the relative scale to power s has weighted p-cost at most J τ^(1-p/2) on (τ,2τ]. The constants are common to all initial price laws.",
+      "proof": "Cancel Taylor terms, apply the interior divergence estimate on nested rectangles, use Gaussian comparison and integrate over starting points by weighted Hölder.",
+      "limits": "This estimate applies to centered test kernels. The theorem uses a coefficient representative at every date. Morrey.representative obtains one under the almost-everywhere hypothesis.",
+      "related": [
+        "dfm.calibration.cir-price-modulus",
+        "dfm.calibration.cir-lemma-four"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

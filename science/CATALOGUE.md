@@ -1146,6 +1146,23 @@ after `import LSV.Calibration.V5.InteriorGradient`. [Lean source](../LSV/Calibra
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Interior spatial Hölder control of the scalar price law
+
+`dfm.calibration.cir-price-modulus` · Level B · Certified
+
+**Hypotheses.** The scalar price equation has a uniformly elliptic coefficient, Borel in time and Lipschitz in space. Its continuous spatial density is bounded by B on a larger rectangle.
+
+**Conclusion.** At relative distance e at most 1/8 the density changes by at most C B e^s for any fixed 1/2 ≤ s < 1.
+
+**Formal proof.** Use the rectangle identity and interior gradient integrability for the regularized conservation equation. Iterate an oscillation estimate at the top time and pass to the price density.
+
+**Scope.** The rectangle must stay at positive times. No time continuity of the spatial derivative is asserted.
+
+Lean declaration `LSV.Calibration.CIR.Morrey.local_modulus`
+after `import LSV.Calibration.CIR.MorreyPrice`. [Lean source](../LSV/Calibration/CIR/MorreyPrice.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Joint plane law and price calibration for smooth targets
 
 `dfm.calibration.plane-smooth` · Level B · Certified
@@ -1857,6 +1874,23 @@ after `import LSV.Calibration.CIR.TemporalTransport`. [Lean source](../LSV/Calib
 
 Lean declaration `LSV.Calibration.CIR.Sequence.first_tail`
 after `import LSV.Calibration.CIR.Tail`. [Lean source](../LSV/Calibration/CIR/Tail.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### Uniform price-flux costs for zero-mean tests
+
+`dfm.calibration.cir-flux-bands` · Level B · Certified
+
+**Hypotheses.** A uniformly elliptic Lipschitz coefficient has a spatial derivative uniformly s-Hölder, 1/2 < s < 1. The test is smooth, compactly supported, of mean zero and has bounded absolute mass and first absolute derivative moment.
+
+**Conclusion.** For every p > 1, each tested half-flux divided by the relative scale to power s has weighted p-cost at most J τ^(1-p/2) on (τ,2τ]. The constants are common to all initial price laws.
+
+**Formal proof.** Cancel Taylor terms, apply the interior divergence estimate on nested rectangles, use Gaussian comparison and integrate over starting points by weighted Hölder.
+
+**Scope.** This estimate applies to centered test kernels. The theorem uses a coefficient representative at every date. Morrey.representative obtains one under the almost-everywhere hypothesis.
+
+Lean declaration `LSV.Calibration.CIR.Morrey.bands`
+after `import LSV.Calibration.CIR.TaylorBands`. [Lean source](../LSV/Calibration/CIR/TaylorBands.lean)
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 

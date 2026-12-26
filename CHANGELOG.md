@@ -41,6 +41,8 @@
   for both weak derivative criteria, including time-dependent probes.
   Prove Lemma 4 and derive (6.7), unweighted strip energy and strong
   realization under the dyadic flux criterion (6.3).
+  Derive spatial Hölder control on price cylinders and uniform fractional
+  flux estimates for zero-mean tests on every positive time band.
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale
   kernel comparison, dyadic score estimates, normalized coefficients,
   penalized conditional entropy and comparison at a fixed law.

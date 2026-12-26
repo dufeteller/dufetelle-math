@@ -131,6 +131,9 @@ open LSV.Calibration.CIR
 #check Flux.Criterion
 #check flux_uniform
 #check strong_flux
+#check Morrey.local_modulus
+#check Morrey.representative
+#check Morrey.bands
 ~~~
 
 ## Le bord du demi-axe
@@ -512,6 +515,24 @@ Elle vérifie $0\le \chi_r\le(1+1/\nu)\min(1,y/r)$. L’[intégration par partie
 [FluxPair](../LSV/Calibration/CIR/FluxPair.lean) teste deux échelles voisines contre le même flux régularisé. Après soustraction, les [coefficients sommables](../LSV/Calibration/CIR/FluxScale.lean) sont d’ordre $(1+n)2^{-n(s-1/2-1/p)}$. La [limite des dérivées](../LSV/Calibration/CIR/TruncatedLimit.lean) identifie le télescopage à rang fixé.
 
 [**flux_uniform**](../LSV/Calibration/CIR/FluxUniform.lean) en déduit (6.7) sous (6.3). [**strong_flux**](../LSV/Calibration/CIR/StrongFlux.lean) fournit la loi calibrée, (1.4), la comparaison à loi fixée et la réalisation forte.
+
+## Régularité spatiale du prix et tests d’intégrale nulle (§6.3)
+
+[**Morrey.local_modulus**](../LSV/Calibration/CIR/MorreyPrice.lean) donne, pour $1/2\le s<1$, une borne $CB(|x-y|/r)^s$ sur les oscillations de $q$ à la même date. Ici $B$ majore la densité sur le rectangle élargi. La preuve utilise l’[équation intégrée sur un rectangle](../LSV/Calibration/CIR/MorreyRectangle.lean), une [itération sur les distances](../LSV/Calibration/CIR/MorreyIteration.lean) et l’[estimation intérieure de la V5](../LSV/Calibration/V5/InteriorGradient.lean). La date finale du rectangle est incluse.
+
+Sous l’hypothèse 2(ii), [**Morrey.representative**](../LSV/Calibration/CIR/TaylorDates.lean) choisit une version du coefficient dont la dérivée spatiale est höldérienne à toute date. L’équation du prix est préservée. La preuve de l’estimation de flux travaille directement avec des [tests $k$ d’intégrale nulle](../LSV/Calibration/CIR/ZeroTests.lean) vérifiant
+$$
+\int |k|\le K,\qquad \int |x k'(x)|\,dx\le K .
+$$
+La relation $\int xk'(x)\,dx=0$ élimine le terme linéaire du [développement de Taylor](../LSV/Calibration/CIR/TaylorError.lean). Le terme de divergence après changement d’échelle est ainsi borné en norme uniforme.
+
+[**Morrey.bands**](../LSV/Calibration/CIR/TaylorBands.lean) en déduit pour $p>1$ et $0<e\le1/8$, avec $\operatorname{supp}k\subset[-d\sqrt{\tau}e,d\sqrt{\tau}e]$ et $2\tau\le T$,
+$$
+\int_\tau^{2\tau}\!\int_{\mathbb R}
+  \frac{|k*G/(2e^s)|^p}{q^{p-1}}\,dx\,dt
+ \le J\tau^{1-p/2}.
+$$
+Ici $G=(aq)_x+aq$, compris dans la convolution au sens des distributions. La [borne depuis un point](../LSV/Calibration/CIR/TaylorDirac.lean) puis le [mélange](../LSV/Calibration/CIR/TaylorMix.lean) rendent $d$ et $J$ indépendants de la bande et de la loi initiale.
 
 ## Portée et vérification
 
