@@ -653,6 +653,23 @@ after `import LSV.Calibration.V5.InitialEnergy`. [Lean source](../LSV/Calibratio
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Jointly continuous scalar density for a spatially Lipschitz target
+
+`dfm.calibration.lipschitz-price-density` · Level B · Certified
+
+**Hypotheses.** Borel target variance, bounded above and below by positive constants, uniformly Lipschitz in the price variable. The joint initial law satisfies the V5 initial conditions.
+
+**Conclusion.** The constructed scalar curve has a positive jointly continuous density for positive dates with Gaussian mixture bounds, a strict lower bound on each compact strip and constant price expectation.
+
+**Formal proof.** Identify a density by the weak Duhamel formula, then apply the formula again to control its supremum. Restart from Dirac laws and identify the parametrix. Prove continuity using a moving integrable envelope.
+
+**Scope.** The scalar density estimate and the logarithmic derivative estimate are distinct. This theorem does not assert score bounds.
+
+Lean declaration `LSV.Calibration.V5.Target.price_density`
+after `import LSV.Calibration.V5.JointDensity`. [Lean source](../LSV/Calibration/V5/JointDensity.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
 ### Local Sobolev regularity of the log conditional moment
 
 `dfm.calibration.interval-log-moment` · Level B · Certified

@@ -109,3 +109,35 @@ theorem logarithmic_local {T : ℝ} (hT : 0 < T) {ι : Type} [Fintype ι]
   exact ⟨Z,J,m,b,hZ,hb.1,hb.2,hm,h₀,he⟩
 
 #print axioms logarithmic_local
+
+#print axioms LSV.Calibration.V5.PriceEquation.density
+#print axioms LSV.Calibration.V5.Elliptic.score_density
+#print axioms LSV.Calibration.V5.Elliptic.kernel
+#print axioms LSV.Calibration.V5.Target.scalar_law
+#print axioms LSV.Calibration.V5.Target.price_density
+
+/-- A uniformly elliptic Lipschitz target with a corner at zero. -/
+theorem corner_kernel {T : ℝ} (hT : 0 < T) :
+    HasPositiveGaussianScalarKernel (fun z => 1 + min |z.2| 1) T := by
+  let H : Elliptic (fun z => 1 + min |z.2| 1) T := {
+    lo := 1
+    hi := 2
+    K := 1
+    positive := zero_lt_one
+    measurable := by fun_prop
+    bounds := by
+      intro _ _ x
+      exact ⟨le_add_of_nonneg_right (le_min (abs_nonneg _) zero_le_one),
+        by linarith [min_le_right |x| (1:ℝ)]⟩
+    lip := by
+      intro _ _
+      apply LipschitzWith.of_dist_le_mul
+      intro x y
+      simp only [NNReal.coe_one,one_mul,Real.dist_eq,add_sub_add_left_eq_sub]
+      have h := abs_abs_sub_abs_le_abs_sub x y
+      simp only [min_def]
+      split_ifs <;> rw [abs_le] <;> constructor <;>
+        linarith [(abs_le.mp h).1,(abs_le.mp h).2,abs_nonneg (x-y)] }
+  exact H.kernel hT.le
+
+#print axioms corner_kernel

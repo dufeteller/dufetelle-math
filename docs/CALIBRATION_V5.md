@@ -11,6 +11,7 @@ import LSV.Calibration.V5
 
 open LSV.Calibration.V5
 
+#check Target.price_density
 #check multiscale_comparison
 #check Bounds.coefficient_control
 #check Stage.optimality
@@ -25,6 +26,7 @@ L’import [Analysis](../LSV/Calibration/V5/Analysis.lean) suffit pour les estim
 
 | Résultat V5 | Preuve Lean sur cette branche | Portée |
 | --- | --- | --- |
+| Proposition 1, densité | [Target.price_density](../LSV/Calibration/V5/JointDensity.lean), [Elliptic.kernel](../LSV/Calibration/V5/ScalarKernel.lean) | Sous (H), densité continue et positive, bornes du mélange gaussien, minoration sur les bandes compactes et conservation de l’espérance du prix |
 | Proposition 1, (15) et (26) | [Scalar](../LSV/Calibration/V5/Scalar.lean), [ScoreCover](../LSV/Calibration/V5/ScoreCover.lean), [ScoreBands](../LSV/Calibration/V5/ScoreBands.lean) | (15) pour les cibles de la classe antérieure, compensation pour une estimation locale donnée, (26) à partir des bandes |
 | Lemme 1 | [multiscale_comparison](../LSV/Calibration/V5/Multiscale.lean) | Comparaison uniforme sous les bornes gaussiennes et la composition des noyaux |
 | Lemme 2 | [Bounds.coefficient_control](../LSV/Calibration/V5/Coefficients.lean) | Version conditionnelle de (30) pour toute loi de facteur admissible, avant intégration en prix |
@@ -132,6 +134,12 @@ $$
 $$
 
 La constante ne dépend pas de la loi initiale. La preuve du manuscrit régularise $a$ en conservant ses trois bornes, couple les diffusions puis utilise les bornes gaussiennes et la régularité intérieure pour identifier une densité continue aux dates positives. Une masse initiale positive sur un compact suffit à la minoration locale du mélange.
+
+**Preuve Lean sous (H).** [PriceEquation.density](../LSV/Calibration/V5/ScalarDensity.lean) identifie la densité à toute date positive par la formule faible de Duhamel. Le premier terme est un mélange de gaussiennes à coefficient gelé. Le second intègre le défaut du noyau contre les lois antérieures. Les deux sont intégrables en espace, ce qui donne l’égalité des mesures en testant sur des fonctions lisses à support compact.
+
+Pour obtenir une borne uniforme, on applique la formule une seconde fois au défaut lui-même. [Slice.pair](../LSV/Calibration/V5/ScalarSmoothing.lean) combine les deux estimations obtenues en échangeant les rôles des normes $L^1$ et $L^\infty$. [Elliptic.defect_improved](../LSV/Calibration/V5/ScalarBound.lean) en déduit une borne en $s^{-1/4}(t-s)^{-3/4}$. Son intégrale est indépendante de $t$. [Elliptic.restart](../LSV/Calibration/V5/ScalarKernel.lean) applique ce raisonnement à une masse de Dirac à chaque date de départ. Le noyau paramétrix du dépôt fournit alors les bornes bilatérales et la composition.
+
+Pour la continuité conjointe, [continuous_integral_of_moving_bound](../LSV/Calibration/V5/MovingBound.lean) permet à la singularité du majorant de se déplacer avec la date terminale. Le coefficient au départ est évalué à temps fixé et la date d’arrivée n’intervient que dans la variance intégrée. [Target.joint](../LSV/Calibration/V5/JointDensity.lean) identifie ponctuellement les versions continues en espace de la densité. Le client `corner_kernel` vérifie le cas $a(t,x)=1+\min(|x|,1)$.
 
 **Comparaison.** À l’échelle $t=\tau s$, $\xi=z+\sqrt\tau\,x$, on considère la densité rescalée $v$. Le lemme 1 donne pour tout $0<\theta<1$ des constantes $\varepsilon,L>0$ uniformes en la régularisation, le départ et l’échelle telles que
 
@@ -364,7 +372,7 @@ Avec $X_0=0$ et $Y_0$ de densité $y^{-2}\mathbf 1_{\{y\ge1\}}$, le moment de $U
 - `calibrated_strong_rescaling` ajoute `Interval.Autonomous` et `Interval.FactorUnique`. Le choix de l’application forte précède celui de l’échelle. `Scale.admissible_of_bounded` suffit pour une échelle bornée même si elle tend vers zéro.
 - `relative_existence` part de la variance physique V5. La réduction construit elle-même le modèle normalisé et son ancrage. `Restored.physical` fournit directement la formule conditionnelle avec la variance initiale $V$. `AdditionalBounds` demande encore une corrélation uniformément séparée de $\pm1$, une minoration $U\ge1+c y^2$ et le contrôle exponentiel des dérivées et de $R$ pour tout exposant positif. `SecondDerivative` impose les deux dérivées spatiales faibles bornées de la cible. La condition (9) est fournie pour toute réalisation de la cible scalaire. Le cas borné se déduit de `Bounds.scaleIntegrable_of_bounded`. Aucune solution faible jointe n’est fournie en entrée.
 
-Les étapes à généraliser pour enlever ces hypothèses sont la régularité scalaire sous (H), le prolongement global de l’évolution locale par dissipation et intégrations par parties avec le seul majorant de (6), puis la compacité, la superposition et le transfert à la loi forte sous les seules bornes pondérées. Les estimations isolées prouvées ici n’impliquent pas à elles seules cette chaîne complète.
+Les étapes à généraliser pour enlever ces hypothèses sont la borne (15) pour le score sous la seule hypothèse (H), le prolongement global de l’évolution locale par dissipation et intégrations par parties avec le seul majorant de (6), puis la compacité, la superposition et le transfert à la loi forte sous les seules bornes pondérées. Les estimations isolées prouvées ici n’impliquent pas à elles seules cette chaîne complète.
 
 ## Vérification locale
 

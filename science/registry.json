@@ -200,6 +200,30 @@
       "guide": "docs/EXISTENCE_FORTE.md"
     },
     {
+      "id": "dfm.calibration.lipschitz-price-density",
+      "title": "Jointly continuous scalar density for a spatially Lipschitz target",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.Target.price_density",
+      "import_module": "LSV.Calibration.V5.JointDensity",
+      "keywords": [
+        "Duhamel formula",
+        "parametrix",
+        "Gaussian bounds",
+        "Lipschitz target",
+        "singular initial data"
+      ],
+      "status": "certified",
+      "hypotheses": "Borel target variance, bounded above and below by positive constants, uniformly Lipschitz in the price variable. The joint initial law satisfies the V5 initial conditions.",
+      "conclusion": "The constructed scalar curve has a positive jointly continuous density for positive dates with Gaussian mixture bounds, a strict lower bound on each compact strip and constant price expectation.",
+      "proof": "Identify a density by the weak Duhamel formula, then apply the formula again to control its supremum. Restart from Dirac laws and identify the parametrix. Prove continuity using a moving integrable envelope.",
+      "limits": "The scalar density estimate and the logarithmic derivative estimate are distinct. This theorem does not assert score bounds.",
+      "related": [
+        "dfm.calibration.local-moment-evolution"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
       "id": "dfm.calibration.multiscale-kernel-comparison",
       "title": "Multiscale comparison for Gaussian transition kernels",
       "domain": "mathematical-finance",
