@@ -1367,6 +1367,23 @@ after `import LSV.Calibration.V5.Rotation`. [Lean source](../LSV/Calibration/V5/
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Pathwise comparison of two nonnegative CIR factors on the same input
+
+`dfm.calibration.cir-factor-unique` · Level B · Certified
+
+**Hypotheses.** Two adapted continuous solutions of the driven CIR coordinate, nonnegative paths and common initial state and Brownian inputs in either convention.
+
+**Conclusion.** The factors agree at all times almost surely, including through visits to zero.
+
+**Formal proof.** Localize at upper spatial exits and test the difference with smooth approximations of the absolute value. The drift is dissipative and the bracket has the square-root modulus.
+
+**Scope.** This compares only the factor coordinate.
+
+Lean declaration `LSV.Calibration.CIR.factor_unique`
+after `import LSV.Calibration.CIR.FactorComparison`. [Lean source](../LSV/Calibration/CIR/FactorComparison.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Positive mean-reverting factor with multiplicative volatility
 
 `dfm.calibration.multiplicative-factor` · Level B · Certified
@@ -1619,6 +1636,23 @@ after `import LSV.Calibration.V5.Sobolev`. [Lean source](../LSV/Calibration/V5/S
 
 Lean declaration `LSV.Calibration.CIR.Scheme.energy_identity`
 after `import LSV.Calibration.CIR.EnergyIdentity`. [Lean source](../LSV/Calibration/CIR/EnergyIdentity.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### Transfer from fixed-law uniqueness to a strong CIR calibration map
+
+`dfm.calibration.cir-realization` · Level B · Certified
+
+**Hypotheses.** A calibrated weak solution from the construction and uniqueness of coupled copies of its fixed path law in the chosen convention.
+
+**Conclusion.** One Borel map of the initial pair and both Brownian paths realizes the same law on every prescribed basis after relative completion.
+
+**Formal proof.** Rotate, transfer the three two-driver equations, duplicate conditionally on the input and decode the diagonal conditional law.
+
+**Scope.** Uniqueness for the price coordinate is a hypothesis at this step.
+
+Lean declaration `LSV.Calibration.CIR.Sequence.Limit.WeakSolution.realization`
+after `import LSV.Calibration.CIR.Realization`. [Lean source](../LSV/Calibration/CIR/Realization.lean)
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 

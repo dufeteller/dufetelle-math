@@ -380,6 +380,10 @@ example (D : Market) {φ : ℕ → smoothCompactTests}
 
 end CIRClient
 
+#print axioms LSV.Calibration.CIR.factor_unique
+#print axioms LSV.Calibration.CIR.Sequence.Limit.WeakSDE.price_first
+#print axioms LSV.Calibration.CIR.Sequence.Limit.WeakSDE.factor_first
+#print axioms LSV.Calibration.CIR.Sequence.Limit.WeakSolution.realization
 #print axioms LSV.Calibration.CIR.weak_existence
 #print axioms LSV.Calibration.CIR.weak_time_score
 #print axioms LSV.Calibration.CIR.Probe.smooth

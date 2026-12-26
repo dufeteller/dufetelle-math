@@ -94,6 +94,10 @@ open LSV.Calibration.CIR
 #check Sequence.Limit.root_energy
 #check weak_existence
 #check weak_time_score
+#check factor_unique
+#check Sequence.Limit.WeakSDE.price_first
+#check Sequence.Limit.WeakSDE.factor_first
+#check Sequence.Limit.WeakSolution.realization
 ~~~
 
 ## Le bord du demi-axe
@@ -370,9 +374,22 @@ $
 
 La [convergence forte des racines](../LSV/Calibration/CIR/RootConvergence.lean) utilise la convergence des densités et celle des densités biaisées par le facteur. Les [gradients multipliés par la racine du poids](../LSV/Calibration/CIR/GradientLimit.lean) convergent faiblement dans $L^2$ le long d’un ultrafiltre. Sur les supports compacts intérieurs, le poids est minoré strictement. On peut donc tester la limite après division par sa racine. [RootEnergy](../LSV/Calibration/CIR/RootEnergy.lean) identifie les deux dérivées par intégration par parties. La classe de tests inclut [toutes les fonctions lisses à support compact intérieur](../LSV/Calibration/CIR/SmoothProbe.lean). Aucune dérivée de la densité prolongée par zéro n’intervient.
 
+## Bruits et réalisation à loi fixée (§8.1)
+
+Les [deux conventions](../LSV/Calibration/CIR/Convention.lean) prescrivent l’ordre des coordonnées du mouvement brownien bidimensionnel. Les trois équations après rotation sont celles de $X$, $Y$ et $\exp X$. Chacune comporte deux intégrales d’Itô dans la filtration de la base.
+
+| Convention | Hypothèse sur la corrélation | Première coordonnée conservée |
+| --- | --- | --- |
+| [price](../LSV/Calibration/CIR/PriceDrivers.lean) | $\rho(t,x)=\rho(t,0)$ | $W$ |
+| [factor](../LSV/Calibration/CIR/FactorDrivers.lean) | $\rho$ peut dépendre de $x$ | $B_Y$ |
+
+[**factor_unique**](../LSV/Calibration/CIR/FactorComparison.lean) identifie les deux facteurs non négatifs sur la même base. La localisation arrête les trajectoires à la sortie d’une boule. Elle autorise $Y=0$. La [comparaison scalaire](../LSV/Calibration/CIR/ScalarDifference.lean) utilise la dissipativité de la dérive et la borne $\sigma^2|Y^1-Y^2|$ sur la densité de crochet.
+
+Pour une loi de trajectoires fixée, [Unique](../LSV/Calibration/CIR/Transfer.lean) demande l’égalité de deux copies à entrées communes. Sous cette hypothèse, [WeakSolution.realization](../LSV/Calibration/CIR/Realization.lean) construit une seule application borélienne du départ et des deux trajectoires browniennes. La [duplication conditionnelle](../LSV/Calibration/CIR/Decoder.lean) assure la mesurabilité de son passé après complétion. Le [transfert](../LSV/Calibration/CIR/Realizes.lean) conserve la loi de trajectoires, l’espérance conditionnelle, l’occupation et les marginales. Le [prix reste une vraie martingale](../LSV/Calibration/CIR/TransferredPrice.lean) dans la filtration d’arrivée.
+
 ## Portée et vérification
 
-Le théorème 1 et la partie faible du théorème 2(i) sont établis, y compris les estimations (1.3) et (1.4). Restent à établir la réalisation forte, les autres critères de régularité, les exemples du §9 et le théorème 4. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Le théorème 1 et la partie faible du théorème 2(i) sont établis, y compris les estimations (1.3) et (1.4). Restent à déduire l’unicité à loi fixée des estimations d’énergie et à établir les autres critères de régularité, les exemples du §9 et le théorème 4. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
 

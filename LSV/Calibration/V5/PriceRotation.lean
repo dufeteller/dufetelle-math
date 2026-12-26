@@ -15,7 +15,7 @@ open LSV.OriginalLSVCoefficientValues
 
 variable {d : OriginalLSVCoefficientValues} {hT : 0 < d.T}
 
-private theorem brownian_zero_local_integral
+theorem brownian_zero_local_integral
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
     {ℱ : Filtration (Icc (0 : ℝ) d.T) (inferInstance : MeasurableSpace Ω)}
     (hc : relativeCompletedFiltration μ ℱ = ℱ) (W : Icc (0 : ℝ) d.T → Ω → ℝ)

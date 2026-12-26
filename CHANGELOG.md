@@ -25,6 +25,8 @@
   reconstruction in both regimes, allowing zero initial factor.
   Prove Theorem 1 and the weak part of Theorem 2(i), including both
   distributional root derivative bounds (1.3) and (1.4).
+  Prove pathwise comparison for nonnegative CIR factors, both Brownian
+  rotations and realization on prescribed inputs from fixed-law uniqueness.
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale
   kernel comparison, dyadic score estimates, normalized coefficients,
   penalized conditional entropy and comparison at a fixed law.
