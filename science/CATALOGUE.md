@@ -670,6 +670,23 @@ after `import LSV.Calibration.CIR.Compensation`. [Lean source](../LSV/Calibratio
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### CIR joint density compactness without a second moment
+
+`dfm.calibration.cir-strong-density` · Level B · Certified
+
+**Hypotheses.** A CIR approximation sequence with either energy bound and a countable smooth core.
+
+**Conclusion.** A single strict extraction converges narrowly at every date and in spacetime L¹ to a Borel density representing the limit curve almost everywhere in time.
+
+**Formal proof.** Compare truncated common price mass, bound vertical drops away from the boundary, smooth on the plane and apply Scheffé and completeness.
+
+**Scope.** Density identification holds for almost every time. The initial measure may charge zero.
+
+Lean declaration `LSV.Calibration.CIR.Sequence.limit_exists`
+after `import LSV.Calibration.CIR.LimitCurve`. [Lean source](../LSV/Calibration/CIR/LimitCurve.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Calibrated path law for a scalar price curve with score estimates
 
 `dfm.calibration.weak-score` · Level B · Certified

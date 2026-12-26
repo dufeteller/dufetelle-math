@@ -15,6 +15,7 @@ import LSV.Calibration.CIR.WeightedUniform
 import LSV.Calibration.CIR.PlainUniform
 import LSV.Calibration.CIR.LowMass
 import LSV.Calibration.CIR.StripTranslation
+import LSV.Calibration.CIR.LimitCurve
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line

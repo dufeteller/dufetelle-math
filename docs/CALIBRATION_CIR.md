@@ -68,6 +68,14 @@ open LSV.Calibration.CIR
 #check Stage.root_translation
 #check Sequence.strip_translation
 #check Sequence.price_shift_small
+#check Sequence.slice_law
+#check Sequence.price_gap_small
+#check Stage.factor_distance
+#check Sequence.factor_gap_small
+#check Sequence.gap_small
+#check Sequence.smoothing_bound
+#check Sequence.compactness
+#check Sequence.limit_exists
 ~~~
 
 ## Le bord du demi-axe
@@ -292,9 +300,18 @@ $
 $
 Le choix $L=1/r$ et la continuité en $d$ à $r$ fixé donnent `Sequence.price_shift_small`, uniformément en rang.
 
+## Convergence forte des densités conjointes (§7.2)
+
+[Sequence.slice_law](../LSV/Calibration/CIR/DensityLaw.lean) identifie la loi approchée à la densité $p_n=q u_n$ pour chaque date positive. Deux estimations contrôlent son prolongement par zéro.
+
+- En prix, on retient la masse $c=1_{(-R,R]}\min(R,q(t,x),q(t,x+d))$. La [distance des produits](../LSV/Calibration/CIR/OverlapCost.lean) est au plus $q(t,x)+q(t,x+d)-2c+c\|u_n(t,x+d)-u_n(t,x)\|_1$. La [convergence dominée](../LSV/Calibration/CIR/CommonLimit.lean) contrôle la perte de masse et la borne précédente sur les fenêtres donne [Sequence.price_gap_small](../LSV/Calibration/CIR/PriceTranslation.lean).
+- En facteur, la [dérivée sur $y\ge r$](../LSV/Calibration/CIR/FactorSlope.lean) est bornée en valeur absolue par $C_r u_n(1+ywg_n^2)$. En intégrant la partie positive de la différence et en utilisant la conservation de la masse, [Stage.factor_distance](../LSV/Calibration/CIR/FactorSlide.lean) majore la distance par $2(\int_0^r u_n+C_r d(1+I_w))$ pour $d\ge0$. L’estimation reste valable lorsque la trace en zéro est singulière.
+
+[Sequence.gap_small](../LSV/Calibration/CIR/GlobalGap.lean) enlève la bande initiale de largeur $\delta$ au prix de $2\delta$. La [convolution spatiale](../LSV/Calibration/CIR/KernelGap.lean) approche alors uniformément en rang les densités. À rayon fixé, la convergence étroite et la conservation de la masse permettent d’appliquer le lemme de Scheffé. [Sequence.compactness](../LSV/Calibration/CIR/StrongDensity.lean) donne une même sous-suite qui converge étroitement à toutes les dates et fortement dans $L^1(dt\,dx\,dy)$. Enfin, [Sequence.limit_exists](../LSV/Calibration/CIR/LimitCurve.lean) fournit une densité borélienne positive ou nulle et l’égalité $\mu_t=p(t,x,y)\,dx\,dy$ pour presque toute date. Une éventuelle masse initiale en zéro reste permise.
+
 ## Portée et vérification
 
-Ces résultats établissent des propriétés nécessaires de la loi du facteur et la partie verticale de la comparaison. L’évolution à rang fini est globale et vérifie (4.5) et (4.6). La borne (5.3) est uniforme en rang. Sous (T), il en va de même de (6.7). La convergence étroite du §7.1 est établie. Le critère spatial alternatif (6.3), la convergence forte des densités et le passage aux flux restent à établir. L’occupation nulle ne signifie pas que les trajectoires évitent zéro. Le chapitre ne déduit pas encore les théorèmes d’existence 1 et 2, ni les critères 3 et 4. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Ces résultats établissent des propriétés nécessaires de la loi du facteur et la partie verticale de la comparaison. L’évolution à rang fini est globale et vérifie (4.5) et (4.6). La borne (5.3) est uniforme en rang. Sous (T), il en va de même de (6.7). La convergence étroite et la convergence forte des densités des §7.1 et 7.2 sont établies. Le critère spatial alternatif (6.3) et le passage aux flux restent à établir. L’occupation nulle ne signifie pas que les trajectoires évitent zéro. Le chapitre ne déduit pas encore les théorèmes d’existence 1 et 2, ni les critères 3 et 4. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests et les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang depuis $(0,0)$ et les dépendances axiomatiques de chaque déclaration.
 

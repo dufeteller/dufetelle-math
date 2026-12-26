@@ -29,6 +29,7 @@ run_cmd do
 open MeasureTheory LSV LSV.Calibration.CIR
 set_option autoImplicit false
 
+#print axioms LSV.Calibration.CIR.Sequence.limit_exists
 #print axioms LSV.Calibration.CIR.FactorEquation.transition
 #print axioms LSV.Calibration.CIR.FactorEquation.inverse_moment
 #print axioms LSV.Calibration.CIR.FactorEquation.small_ball

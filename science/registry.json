@@ -1621,6 +1621,31 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-strong-density",
+      "title": "CIR joint density compactness without a second moment",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Sequence.limit_exists",
+      "import_module": "LSV.Calibration.CIR.LimitCurve",
+      "keywords": [
+        "CIR",
+        "compactness",
+        "calibration",
+        "L1"
+      ],
+      "status": "certified",
+      "hypotheses": "A CIR approximation sequence with either energy bound and a countable smooth core.",
+      "conclusion": "A single strict extraction converges narrowly at every date and in spacetime L¹ to a Borel density representing the limit curve almost everywhere in time.",
+      "proof": "Compare truncated common price mass, bound vertical drops away from the boundary, smooth on the plane and apply Scheffé and completeness.",
+      "limits": "Density identification holds for almost every time. The initial measure may charge zero.",
+      "related": [
+        "dfm.calibration.cir-price-translation",
+        "dfm.calibration.cir-low-mass",
+        "dfm.calibration.cir-narrow-limit"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",
