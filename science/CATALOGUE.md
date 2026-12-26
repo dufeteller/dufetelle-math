@@ -670,6 +670,40 @@ after `import LSV.Calibration.CIR.Compensation`. [Lean source](../LSV/Calibratio
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### CIR calibration fluxes with a first moment
+
+`dfm.calibration.cir-flux-limit` · Level B · Certified
+
+**Hypotheses.** A limit of a CIR approximation sequence with superlinear confinement.
+
+**Conclusion.** The price, drift, factor and mixed fluxes converge in spacetime L¹ along one extraction.
+
+**Formal proof.** Truncate linear multipliers with the superlinear potential, identify the normalized conditional density and use square-root products for the mixed flux.
+
+**Scope.** This result controls fluxes and does not imply convergence of their derivatives.
+
+Lean declaration `LSV.Calibration.CIR.Sequence.Limit.generator_fluxes`
+after `import LSV.Calibration.CIR.FluxLimit`. [Lean source](../LSV/Calibration/CIR/FluxLimit.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### CIR integrated equation for ambient tests
+
+`dfm.calibration.cir-integrated-equation` · Level B · Certified
+
+**Hypotheses.** A CIR sequence selected for a countable smooth core and its joint limit.
+
+**Conclusion.** Equation (7.2) holds at each date for all compactly supported smooth tests on the plane, including tests nonzero at the boundary.
+
+**Formal proof.** Identify the finite-rank currents, pass to the limit in the corrected moments and approximate the six test components.
+
+**Scope.** This is a statement on the curve of laws before superposition.
+
+Lean declaration `LSV.Calibration.CIR.Sequence.Limit.balance`
+after `import LSV.Calibration.CIR.Equation`. [Lean source](../LSV/Calibration/CIR/Equation.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### CIR joint density compactness without a second moment
 
 `dfm.calibration.cir-strong-density` · Level B · Certified

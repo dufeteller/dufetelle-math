@@ -76,6 +76,12 @@ open LSV.Calibration.CIR
 #check Sequence.smoothing_bound
 #check Sequence.compactness
 #check Sequence.limit_exists
+#check Sequence.Limit.weighted_density
+#check Sequence.Limit.mean_subsequence
+#check Sequence.Limit.tilted_limit
+#check Sequence.Limit.generator_fluxes
+#check Sequence.Limit.effective_fluxes
+#check Sequence.Limit.balance
 ~~~
 
 ## Le bord du demi-axe
@@ -309,9 +315,23 @@ Le choix $L=1/r$ et la continuité en $d$ à $r$ fixé donnent `Sequence.price_s
 
 [Sequence.gap_small](../LSV/Calibration/CIR/GlobalGap.lean) enlève la bande initiale de largeur $\delta$ au prix de $2\delta$. La [convolution spatiale](../LSV/Calibration/CIR/KernelGap.lean) approche alors uniformément en rang les densités. À rayon fixé, la convergence étroite et la conservation de la masse permettent d’appliquer le lemme de Scheffé. [Sequence.compactness](../LSV/Calibration/CIR/StrongDensity.lean) donne une même sous-suite qui converge étroitement à toutes les dates et fortement dans $L^1(dt\,dx\,dy)$. Enfin, [Sequence.limit_exists](../LSV/Calibration/CIR/LimitCurve.lean) fournit une densité borélienne positive ou nulle et l’égalité $\mu_t=p(t,x,y)\,dx\,dy$ pour presque toute date. Une éventuelle masse initiale en zéro reste permise.
 
+## Flux et équation intégrée (§7.3 et §7.4)
+
+Le [contrôle du potentiel](../LSV/Calibration/CIR/Confinement.lean) passe à la limite par Fatou. Pour tout multiplicateur borélien $c$ à croissance au plus linéaire en $y$, la superlinéarité donne $|c|\le K_\delta+\delta |U|$ sur $y>0$. En appliquant cette borne à $|p_n-p|$, [Sequence.Limit.linear_limit](../LSV/Calibration/CIR/LinearLimit.lean) prouve $cp_n\to cp$ dans $L^1$. Cela couvre $yp_n$, la dérive du CIR et sa variance.
+
+[Physical.mean](../LSV/Calibration/CIR/Physical.lean) vaut le quotient $\int yp\,dy/\int p\,dy$ lorsqu’il est strictement positif et vaut un ailleurs. [Sequence.Limit.identify](../LSV/Calibration/CIR/MeanLimit.lean) identifie ce quotient à $\int yp\,dy/q$ presque partout. Les premiers moments convergent dans $L^1(dt\,dx)$ et les moyennes conditionnelles convergent presque partout après extraction. Le facteur constant de normalisation de la V5 s’annule dans le flux. On obtient donc
+$
+ F_n \longrightarrow F=yp/M,\qquad
+ p_n A_n\longrightarrow a F,\qquad
+ p_n\,\rho\sigma\sqrt{A_n y}\longrightarrow \rho\sigma\sqrt{aF}\sqrt{yp}
+$
+dans $L^1$. [Sequence.Limit.generator_fluxes](../LSV/Calibration/CIR/FluxLimit.lean) utilise la convergence des produits de racines pour le dernier terme. Aucune minoration uniforme de $M_n$ n’intervient.
+
+L’[identité à rang fini](../LSV/Calibration/CIR/RankCurrent.lean) donne l’[équation sur le cœur de tests](../LSV/Calibration/CIR/CoreEquation.lean) à toute date. Les [coefficients intégrables](../LSV/Calibration/CIR/Occupation.lean) permettent ensuite de passer à la limite sur les six composantes du jet des tests. [Sequence.Limit.balance](../LSV/Calibration/CIR/Equation.lean) établit (7.2) pour tout test lisse à support compact du plan, y compris les tests qui ne s’annulent pas sur le bord.
+
 ## Portée et vérification
 
-Ces résultats établissent des propriétés nécessaires de la loi du facteur et la partie verticale de la comparaison. L’évolution à rang fini est globale et vérifie (4.5) et (4.6). La borne (5.3) est uniforme en rang. Sous (T), il en va de même de (6.7). La convergence étroite et la convergence forte des densités des §7.1 et 7.2 sont établies. Le critère spatial alternatif (6.3) et le passage aux flux restent à établir. L’occupation nulle ne signifie pas que les trajectoires évitent zéro. Le chapitre ne déduit pas encore les théorèmes d’existence 1 et 2, ni les critères 3 et 4. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Ces résultats établissent des propriétés nécessaires de la loi du facteur et la partie verticale de la comparaison. L’évolution à rang fini est globale et vérifie (4.5) et (4.6). La borne (5.3) est uniforme en rang. Sous (T), il en va de même de (6.7). La convergence étroite et la convergence forte des densités des §7.1 et 7.2 sont établies. Les flux convergent et (7.2) est établie. Le critère spatial alternatif (6.3) et les bornes sur les dérivées des racines à la limite restent à établir. L’occupation nulle ne signifie pas que les trajectoires évitent zéro. Le chapitre ne déduit pas encore les théorèmes d’existence 1 et 2, ni les critères 3 et 4. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests et les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang depuis $(0,0)$ et les dépendances axiomatiques de chaque déclaration.
 

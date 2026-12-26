@@ -1646,6 +1646,54 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-flux-limit",
+      "title": "CIR calibration fluxes with a first moment",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Sequence.Limit.generator_fluxes",
+      "import_module": "LSV.Calibration.CIR.FluxLimit",
+      "keywords": [
+        "CIR",
+        "calibration",
+        "flux",
+        "stability"
+      ],
+      "status": "certified",
+      "hypotheses": "A limit of a CIR approximation sequence with superlinear confinement.",
+      "conclusion": "The price, drift, factor and mixed fluxes converge in spacetime L¹ along one extraction.",
+      "proof": "Truncate linear multipliers with the superlinear potential, identify the normalized conditional density and use square-root products for the mixed flux.",
+      "limits": "This result controls fluxes and does not imply convergence of their derivatives.",
+      "related": [
+        "dfm.calibration.cir-strong-density",
+        "dfm.calibration.cir-first-tail"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-integrated-equation",
+      "title": "CIR integrated equation for ambient tests",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Sequence.Limit.balance",
+      "import_module": "LSV.Calibration.CIR.Equation",
+      "keywords": [
+        "CIR",
+        "calibration",
+        "Fokker-Planck",
+        "equation"
+      ],
+      "status": "certified",
+      "hypotheses": "A CIR sequence selected for a countable smooth core and its joint limit.",
+      "conclusion": "Equation (7.2) holds at each date for all compactly supported smooth tests on the plane, including tests nonzero at the boundary.",
+      "proof": "Identify the finite-rank currents, pass to the limit in the corrected moments and approximate the six test components.",
+      "limits": "This is a statement on the curve of laws before superposition.",
+      "related": [
+        "dfm.calibration.cir-flux-limit",
+        "dfm.calibration.cir-global-moments"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

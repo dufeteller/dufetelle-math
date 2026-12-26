@@ -19,7 +19,8 @@
   prove the uniform tail and lower boundary layer estimates of Section 7.1.
   Bound conditional price translations through size-biased roots
   without requiring a second moment. Prove strong compactness of the
-  joint densities and identify the limit law at almost every date.
+  joint densities and identify the limit law at almost every date. Pass
+  the generator fluxes to the limit and prove (7.2) for all ambient tests.
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale
   kernel comparison, dyadic score estimates, normalized coefficients,
   penalized conditional entropy and comparison at a fixed law.
