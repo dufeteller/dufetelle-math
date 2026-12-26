@@ -42,7 +42,7 @@ results that may be useful to Mathlib.
 | --- | --- | --- |
 | General open interval | One calibrated weak solution for full-state coefficients under a time-dependent Lyapunov bound, with pathwise confinement and two simultaneous Sobolev estimates on the full plane | [Open-interval theorem](docs/OPEN_INTERVAL.md) |
 | Relative variance and weighted calibration (V5) | Exact weak calibration under a spatially Lipschitz target, Sobolev estimates and strong realization at the selected law for an autonomous factor. | [V5 scope and proofs](docs/CALIBRATION_V5.md) |
-| CIR on the closed half-line | Exact inverse moment threshold, trace obstruction, compensated mass and global finite-rank moment evolution. | [CIR results](docs/CALIBRATION_CIR.md) |
+| CIR on the closed half-line | Exact inverse moment threshold, trace obstruction, compensated mass, global moment evolution and weighted dissipation uniform in rank. | [CIR results](docs/CALIBRATION_CIR.md) |
 | Autonomous factor on an open interval | Strong realization of the selected calibrated law for two prescribed Brownian drivers under pathwise uniqueness of the factor equation. The variance may depend on price. | [Strong realization](docs/EXISTENCE_FORTE.md) |
 | G0, with a real-valued factor | Calibrated weak existence, a strictly positive log-price density for positive times, and Sobolev regularity of occupation density roots for $1<r<2$ | [G0 assumptions and conclusions](docs/G0_FORMAL_SCOPE.md) |
 | Heston–LSV, with a positive CIR factor | Calibrated weak existence for the strict Feller ratio $\nu>1$, and Sobolev regularity of occupation density roots for $1<r<2\nu/(1+\nu)$ | [Heston assumptions and conclusions](docs/HESTON_FORMAL_SCOPE.md) |

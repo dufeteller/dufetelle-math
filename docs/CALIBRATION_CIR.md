@@ -44,6 +44,12 @@ open LSV.Calibration.CIR
 #check Stage.plain_production
 #check Stage.absorb_cross
 #check Stage.time_score_cost
+#check Stage.fractional_moment
+#check Stage.plain_young
+#check Stage.weighted_budget
+#check Stage.absorb_source
+#check Scheme.initial_discount
+#check weighted_uniform
 ~~~
 
 ## Le bord du demi-axe
@@ -211,11 +217,24 @@ $$
  |B\log M|\le \epsilon I+\epsilon\nu^2 M+B^2/(\epsilon\nu^2).
 $$
 
+## Borne uniforme pondérée (5.3)
+
+[weighted_uniform](../LSV/Calibration/CIR/WeightedUniform.lean) part de $Y_0\ge 0$ et $E[Y_0^b]<\infty$ avec $b>1+1/\min(\nu,1)$. Le théorème choisit un seul couplage des prix, un exposant $\alpha$ et une constante $K$. Pour chaque famille finie de tests et chaque pénalisation $\varepsilon>0$, il fournit une solution de l’équation des moments sur $[0,T]$. Elle vérifie, pour tout $0<t\le T$,
+$
+ Q_t(E_u U)+\varepsilon|\zeta(t)|^2+
+ \int_0^T Q_s[1+E_u R+s^2(X_w+Z_w+I_w)]\,ds \le K.
+$
+Le premier bloc est `Scheme.stock` et l’intégrande en temps est `Scheme.weightedDrain`. L’unité supplémentaire vient de `Slice.total`. La régularité spatiale de $\rho$ n’intervient pas.
+
+1. La [borne sur $yu$](../LSV/Calibration/CIR/DensityHeight.lean), la [majoration des logarithmes](../LSV/Calibration/CIR/EntropyBound.lean) et [Young](../LSV/Calibration/CIR/EntropyAbsorption.lean) contrôlent la dérivée de la température. Dans le cas sans poids, [Stage.fractional_moment](../LSV/Calibration/CIR/SmallMoment.lean) donne $(\nu-\alpha)E_u[y^{-\alpha}]\le\sqrt{(1+M)I}$ pour $0<\alpha<\min(\nu,1/2)$.
+2. [Stage.weighted_budget](../LSV/Calibration/CIR/WeightedBudget.lean) utilise la marge $1-\rho_*$ et la dérive du potentiel pour absorber les termes mixtes. La [correction en prix](../LSV/Calibration/CIR/AdjustedRate.lean) a une intégrale nulle. [Stage.absorb_source](../LSV/Calibration/CIR/IntegratedLoss.lean) applique (5.2) et prouve aussi l’intégrabilité de la dissipation en prix.
+3. La [mesurabilité conjointe](../LSV/Calibration/CIR/DissipationMeasurable.lean) permet d’intégrer sur les bandes positives. [Scheme.discount](../LSV/Calibration/CIR/Discount.lean) applique le lemme de Grönwall de la V5 à l’énergie décalée de (4.5). [Scheme.initial_discount](../LSV/Calibration/CIR/InitialDiscount.lean) fait tendre la date de départ vers zéro grâce à (4.6). La date d’entrée dépend du rang. La [borne finale](../LSV/Calibration/CIR/Horizon.lean) dépend des données initiales, du marché, du potentiel et de la source intégrée.
+
 ## Portée et vérification
 
-Ces résultats établissent des propriétés nécessaires de la loi du facteur et la partie verticale de la comparaison. L’évolution à rang fini est globale et vérifie (4.5) et (4.6). Les estimations de dissipation uniformes en rang et le passage à la limite restent à établir. L’occupation nulle ne signifie pas que les trajectoires évitent zéro. Le chapitre ne déduit pas encore les théorèmes d’existence 1 et 2, ni les critères 3 et 4. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Ces résultats établissent des propriétés nécessaires de la loi du facteur et la partie verticale de la comparaison. L’évolution à rang fini est globale et vérifie (4.5) et (4.6). La borne (5.3) est uniforme en rang. La dissipation sans poids sur tout l’horizon et le passage à la limite restent à établir. L’occupation nulle ne signifie pas que les trajectoires évitent zéro. Le chapitre ne déduit pas encore les théorèmes d’existence 1 et 2, ni les critères 3 et 4. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
-Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests depuis $(0,0)$ et les dépendances axiomatiques de chaque déclaration.
+Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests et la borne (5.3) à tout rang depuis $(0,0)$ et les dépendances axiomatiques de chaque déclaration.
 
 ~~~sh
 lake build LSV.Calibration.CIR

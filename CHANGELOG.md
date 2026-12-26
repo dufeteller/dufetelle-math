@@ -11,6 +11,8 @@
   and absorb the weighted source uniformly over all finite ranks.
   Differentiate the partition in temperature, price and dual directions
   and identify the weighted energy of the size-biased root.
+  Prove the full weighted bound (5.3) from the initial factor moment,
+  with a common constant for all penalty parameters and test families.
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale
   kernel comparison, dyadic score estimates, normalized coefficients,
   penalized conditional entropy and comparison at a fixed law.

@@ -265,3 +265,35 @@ example (S : Plain.Scales) (φ : Fin 3 → smoothCompactTests) (w : Inputs (Fin 
   exact he.trans_eq (by ring)
 
 end CIRClient
+
+#print axioms LSV.Calibration.CIR.Stage.fractional_moment
+#print axioms LSV.Calibration.CIR.Stage.weighted_young
+#print axioms LSV.Calibration.CIR.Stage.plain_young
+#print axioms LSV.Calibration.CIR.Stage.weighted_budget
+#print axioms LSV.Calibration.CIR.Stage.absorb_source
+#print axioms LSV.Calibration.CIR.Scheme.initial_discount
+#print axioms LSV.Calibration.CIR.weighted_uniform
+
+namespace CIRClient
+
+/- All ranks for a factor starting from zero with shape one half. -/
+set_option maxHeartbeats 850000 in
+example (D : Market) :
+    ∃ (α : ℝ) (hα : 0 < α) (ha : α < min accessible.ν 1) (K : ℝ),
+      let U := Potential.weighted hα (lt_min_iff.mp ha).2 (by norm_num : (2:ℝ) ≤ 4)
+      let B := Weighted.barrier accessible hα ha (by norm_num : (2:ℝ) ≤ 4)
+      ∀ (n : ℕ) (φ : Fin n → smoothCompactTests),
+        ∃ (Z : Calibration.V5.Coupling (D.data accessible) atZero
+          (Calibration.V5.PriceSpace (D.data accessible))) (u : ℝ → Fin n → ℝ),
+          let A : Stage (Fin n) := ⟨accessible,U,φ⟩
+          let J : Scheme (Fin n) _ atZero := ⟨A,D,2,by decide,1/(n+1),by positivity,Z⟩
+          J.Solves u D.T ∧ ∀ t : D.Time, J.stock u t +
+            (∫ s in Set.Ioc 0 D.T, J.weightedDrain u B α 4 s) ≤ K := by
+  obtain ⟨Z,α,hα,ha,_,K,_,_,_,_,h⟩ := weighted_uniform D accessible (μ := atZero) (b := 4)
+    (by norm_num [accessible,Parameters.ν]) (zero_initial weighted.U).1
+    (by change Integrable _ (Measure.dirac ((0,0) : ℝ × ℝ)); exact integrable_dirac (by simp))
+  refine ⟨α,hα,ha,K,fun n φ => ?_⟩
+  obtain ⟨u,_,_,hs,_,hb⟩ := h (Fin n) φ (1/(n+1)) (by positivity)
+  exact ⟨Z,u,hs,hb⟩
+
+end CIRClient

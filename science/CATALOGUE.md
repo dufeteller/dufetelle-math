@@ -1180,6 +1180,23 @@ after `import LSV.Calibration.CIR.SmallBall`. [Lean source](../LSV/Calibration/C
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Negative moments from the unweighted Fisher information
+
+`dfm.calibration.cir-fractional-moment` · Level B · Certified
+
+**Hypotheses.** Plain finite-rank Gibbs density with a polynomially controlled barrier and 0 < α < min(ν,1/2).
+
+**Conclusion.** The negative moment of order α times ν − α is bounded by the square root of (1 + M) I.
+
+**Formal proof.** Integrate the derivative of the density times y to the power 1 − α, then apply Cauchy–Schwarz.
+
+**Scope.** This estimate concerns reconstructed sections before the rank limit.
+
+Lean declaration `LSV.Calibration.CIR.Stage.fractional_moment`
+after `import LSV.Calibration.CIR.SmallMoment`. [Lean source](../LSV/Calibration/CIR/SmallMoment.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Obstruction to zero extension in W¹,¹ at index at most one
 
 `dfm.calibration.cir-trace` · Level B · Certified
@@ -1449,6 +1466,23 @@ after `import LSV.Calibration.V5.Sobolev`. [Lean source](../LSV/Calibration/V5/S
 
 Lean declaration `LSV.Calibration.CIR.Scheme.energy_identity`
 after `import LSV.Calibration.CIR.EnergyIdentity`. [Lean source](../LSV/Calibration/CIR/EnergyIdentity.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### Uniform weighted dissipation up to the initial date without a Feller condition
+
+`dfm.calibration.cir-weighted-uniform` · Level B · Certified
+
+**Hypotheses.** Elliptic Lipschitz price target, bounded Borel correlation with a strict gap, nonnegative initial factor with moment b > 1 + 1/min(ν,1).
+
+**Conclusion.** One scalar coupling and one bound work for every rank, test family and positive penalty in the moment evolution, including the total weighted dissipation in (5.3).
+
+**Formal proof.** Integrate the corrected generator against the price law. Absorb the score source by the Lyapunov penalty and pass to zero in the discounted energy estimate.
+
+**Scope.** The finite-rank solutions still require compactness and identification to yield a calibrated path law.
+
+Lean declaration `LSV.Calibration.CIR.weighted_uniform`
+after `import LSV.Calibration.CIR.WeightedUniform`. [Lean source](../LSV/Calibration/CIR/WeightedUniform.lean)
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 

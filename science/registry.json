@@ -1426,6 +1426,55 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-fractional-moment",
+      "title": "Negative moments from the unweighted Fisher information",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Stage.fractional_moment",
+      "import_module": "LSV.Calibration.CIR.SmallMoment",
+      "keywords": [
+        "CIR",
+        "negative moments",
+        "Fisher information"
+      ],
+      "status": "certified",
+      "hypotheses": "Plain finite-rank Gibbs density with a polynomially controlled barrier and 0 < α < min(ν,1/2).",
+      "conclusion": "The negative moment of order α times ν − α is bounded by the square root of (1 + M) I.",
+      "proof": "Integrate the derivative of the density times y to the power 1 − α, then apply Cauchy–Schwarz.",
+      "limits": "This estimate concerns reconstructed sections before the rank limit.",
+      "related": [
+        "dfm.calibration.cir-mean-cost",
+        "dfm.calibration.cir-vertical-parts"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-weighted-uniform",
+      "title": "Uniform weighted dissipation up to the initial date without a Feller condition",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.weighted_uniform",
+      "import_module": "LSV.Calibration.CIR.WeightedUniform",
+      "keywords": [
+        "CIR",
+        "weighted entropy",
+        "uniform dissipation",
+        "LSV"
+      ],
+      "status": "certified",
+      "hypotheses": "Elliptic Lipschitz price target, bounded Borel correlation with a strict gap, nonnegative initial factor with moment b > 1 + 1/min(ν,1).",
+      "conclusion": "One scalar coupling and one bound work for every rank, test family and positive penalty in the moment evolution, including the total weighted dissipation in (5.3).",
+      "proof": "Integrate the corrected generator against the price law. Absorb the score source by the Lyapunov penalty and pass to zero in the discounted energy estimate.",
+      "limits": "The finite-rank solutions still require compactness and identification to yield a calibrated path law.",
+      "related": [
+        "dfm.calibration.cir-weighted-source",
+        "dfm.calibration.cir-production",
+        "dfm.calibration.cir-energy-identity",
+        "dfm.calibration.cir-global-moments"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

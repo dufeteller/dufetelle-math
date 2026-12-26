@@ -30,6 +30,11 @@ private theorem small_point (hu : Integrable u ray) {J : Set ℝ} (hj : Measurab
   rw [inv_le_iff_one_le_mul₀ hp,mul_comm _ x,← mul_div_assoc,le_div_iff₀ hε,one_mul]
   exact he
 
+theorem near_zero (hu : Integrable u ray) (ha : 0 < a) {ε : ℝ} (hε : 0 < ε) :
+    ∃ x ∈ Ioo (0:ℝ) a, |x * u x| < ε :=
+  small_point hu measurableSet_Ioo (fun _ hx => hx.1)
+    (by rw [intervalIntegral.integrableOn_Ioo_rpow_iff ha]; simp) hε
+
 /-- It suffices to control the increments of the primitive across
 arbitrarily large compact intervals. The boundary values are selected
 using the divergence of dy/y at both ends. -/
