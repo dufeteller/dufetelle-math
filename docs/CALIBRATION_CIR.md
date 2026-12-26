@@ -169,6 +169,11 @@ open LSV.Calibration.CIR
 #check Sequence.Limit.WeakSolution.cylinder_second
 #check Market.initial_inequality
 #check Quadratic.uniform
+#check Quadratic.Construction.estimate_two
+#check Quadratic.Construction.section_derivative
+#check Quadratic.Construction.log_parts
+#check Quadratic.Construction.separate
+#check Quadratic.Construction.uniform_regular
 ~~~
 
 ## Le bord du demi-axe
@@ -680,9 +685,25 @@ La [borne scalaire commune](../LSV/Calibration/CIR/RegularizedTarget.lean) utili
 
 La [transformée de Laplace du facteur](../LSV/Calibration/CIR/FactorTransform.lean) découle directement de l’équation jointe des lois construites. On enlève les [coupures spatiales](../LSV/Calibration/CIR/FactorColumns.lean) puis on teste le long de la [diagonale temporelle](../LSV/Calibration/CIR/FactorMoving.lean). La [seconde différence de la transformée](../LSV/Calibration/CIR/FactorSquare.lean) contrôle le second moment sans le supposer fini à temps positif. Les [bornes intégrées](../LSV/Calibration/CIR/FactorBudget.lean) ne dépendent que de la loi initiale, des paramètres CIR et de l’horizon.
 
+## Séparation des termes logarithmiques (§10.1)
+
+Pour la [loi conditionnelle](../LSV/Calibration/CIR/DynamicFields.lean), on pose $L=E_u[y/(1+y)]$. L’hypothèse (M) est exactement $\int L^{-p}\,dQ\le K N$. Pour $p>2$ et un entier $m$ au moins égal à l’exposant de Hölder choisi dans la sommation, [la borne (10.2)](../LSV/Calibration/CIR/DynamicQuotient.lean) donne
+$$
+ \int (1+J^2) M/L\,dQ\le C N^{1/p}\le\varepsilon N+C_\varepsilon .
+$$
+Ici $J$ est le flux scalaire normalisé, $2q_t=\partial_x(qJ)$. Les constantes dépendent des bornes communes de la cible. La preuve utilise le [second moment de la moyenne](../LSV/Calibration/CIR/DynamicSecond.lean) et les [moments du flux](../LSV/Calibration/CIR/DynamicHigh.lean).
+
+Pour chaque multiplicateur mesurable $0\le b\le B$, la [dérivée en prix](../LSV/Calibration/CIR/DynamicDerivative.lean) de $S_b=\int b h^2\,dy$ est $2\int b h h_x\,dy$ et [son carré](../LSV/Calibration/CIR/DynamicMass.lean) est au plus $B S_b X$. Le choix $b=1/(1+y)$ donne $S_b=L/M$. On teste l’[équation du score](../LSV/Calibration/CIR/DynamicParts.lean) avec $\log(\delta+S_b)$, puis on [retire la régularisation](../LSV/Calibration/CIR/DynamicRemoval.lean). La [séparation](../LSV/Calibration/CIR/DynamicSeparation.lean) donne
+$$
+ \int\beta\log M\,dQ = R-A,\quad
+ R=\tfrac12\int J\frac{\partial_x S_b}{S_b}\,dQ,\quad
+ A=\int\beta\log(1/L)\,dQ .
+$$
+Ainsi $|R|\le\varepsilon N+C_\varepsilon$. La partie $A$ est celle qui fait intervenir les couches du §10.4.
+
 ## Portée et vérification
 
-Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les trois propositions du §9 sont démontrées. Pour le théorème 4, la construction quadratique et (10.1) sont établies uniformément sur les cibles régularisées, puis la sommation sous les estimations locales. Le lemme 6 est établi sous ses hypothèses locales et le lemme 7 uniformément pour les densités classiques des cibles lisses. La déduction des entrées de la sommation à partir des lois régularisées sous (M) et le passage à la limite du §10.5 restent à établir. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les trois propositions du §9 sont démontrées. Pour le théorème 4, la construction quadratique, (10.1) et la séparation du terme régulier sous (M) sont établies uniformément sur les cibles régularisées. La sommation est démontrée sous les estimations locales. Le lemme 6 est établi sous ses hypothèses locales et le lemme 7 uniformément pour les densités classiques des cibles lisses. La déduction des entrées de la sommation à partir des lois régularisées sous (M) et le passage à la limite du §10.5 restent à établir. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible et la réalisation forte sous (T) et sous 2(ii) depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
 

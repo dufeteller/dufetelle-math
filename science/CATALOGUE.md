@@ -2013,6 +2013,23 @@ after `import LSV.Calibration.CIR.LayerObstruction`. [Lean source](../LSV/Calibr
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Uniform absorption of the regular temporal pairing
+
+`dfm.calibration.cir-dynamic-separation` · Level B · Certified
+
+**Hypotheses.** Quadratic constructions under the same conditions as (10.2), including (M).
+
+**Conclusion.** For every positive epsilon, the absolute value of the signed pairing of the temporal score with log(M/L) is bounded by epsilon times the total energy plus a common constant.
+
+**Formal proof.** Project the horizontal derivative of the size-biased root, integrate the regularized logarithm by parts in price and remove the regularization by dominated convergence.
+
+**Scope.** The remaining signed pairing with log(1/L) requires separate control.
+
+Lean declaration `LSV.Calibration.CIR.Quadratic.Construction.uniform_regular`
+after `import LSV.Calibration.CIR.DynamicSeparation`. [Lean source](../LSV/Calibration/CIR/DynamicSeparation.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Uniform energy from localized estimates and transfer of the time derivative
 
 `dfm.calibration.cir-dynamic-sum` · Level B · Certified
@@ -2248,6 +2265,23 @@ after `import LSV.Calibration.V5.Coefficients`. [Lean source](../LSV/Calibration
 
 Lean declaration `LSV.Calibration.CIR.Curve.root_energy`
 after `import LSV.Calibration.CIR.ActualCenter`. [Lean source](../LSV/Calibration/CIR/ActualCenter.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### Weighted estimate for the reciprocal biased mass (10.2)
+
+`dfm.calibration.cir-dynamic-quotient` · Level B · Certified
+
+**Hypotheses.** Common ellipticity and price Lipschitz bounds, a finite initial factor second moment, tuning with inverse exponent p > 2 and a sufficiently large integer time power. The selected laws satisfy (M).
+
+**Conclusion.** For every positive epsilon, the integral of (1+J²)M/L against the weighted price law is bounded by epsilon times the total energy plus a common constant.
+
+**Formal proof.** Use the second CIR moment, conditional Cauchy–Schwarz and the common high moments of the price score. Hölder gives the stronger bound of order N^(1/p).
+
+**Scope.** The inverse moment condition is a hypothesis on the selected laws.
+
+Lean declaration `LSV.Calibration.CIR.Quadratic.Construction.estimate_two`
+after `import LSV.Calibration.CIR.DynamicQuotient`. [Lean source](../LSV/Calibration/CIR/DynamicQuotient.lean)
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 

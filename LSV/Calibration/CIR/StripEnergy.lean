@@ -20,12 +20,13 @@ def StripEnergy (D : Market) (P : Parameters) (q : ℝ × ℝ → ℝ)
     ∀ δ > (0:ℝ), IntegrableOn (fun z => q z.1*(4*i.cost P m z.2)*G z^2)
       {z : Cylinder | δ ≤ z.1.1} (D.model P).cylinder
 
-theorem RootEnergy.strip {D : Market} {P : Parameters} {q : ℝ × ℝ → ℝ}
-    {p : Cylinder → ℝ} {a : ℕ} {m : Mode} {K : ℝ}
-    (h : RootEnergy D P q p a m K) : StripEnergy D P q p m := by
-  intro i
-  obtain ⟨G,hw,hi,_⟩ := h i
-  refine ⟨G,hw,fun δ hδ => ?_⟩
+
+theorem Axis.strip {D : Market} {P : Parameters} {q : ℝ × ℝ → ℝ}
+    {a : ℕ} {m : Mode} {i : Axis} {G : Cylinder → ℝ}
+    (hi : Integrable (fun z => i.weight P q a m z*G z^2) (D.model P).cylinder)
+    (δ : ℝ) (hδ : 0 < δ) :
+    IntegrableOn (fun z => q z.1*(4*i.cost P m z.2)*G z^2)
+      {z : Cylinder | δ ≤ z.1.1} (D.model P).cylinder := by
   let f (z : Cylinder) := z.1.1^a
   let J := {z : Cylinder | δ ≤ z.1.1}
   have hh : MeasurableSet J := (measurable_fst.comp measurable_fst) measurableSet_Ici
@@ -41,6 +42,12 @@ theorem RootEnergy.strip {D : Market} {P : Parameters} {q : ℝ × ℝ → ℝ}
   have hp := pow_pos (hδ.trans_le (show δ ≤ z.1.1 from hz)) a
   dsimp only [Axis.weight,Pi.inv_apply,f]
   field_simp
+theorem RootEnergy.strip {D : Market} {P : Parameters} {q : ℝ × ℝ → ℝ}
+    {p : Cylinder → ℝ} {a : ℕ} {m : Mode} {K : ℝ}
+    (h : RootEnergy D P q p a m K) : StripEnergy D P q p m := by
+  intro i
+  obtain ⟨G,hw,hi,_⟩ := h i
+  exact ⟨G,hw,Axis.strip hi⟩
 
 end
 end LSV.Calibration.CIR

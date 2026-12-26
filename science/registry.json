@@ -2447,6 +2447,56 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-dynamic-quotient",
+      "title": "Weighted estimate for the reciprocal biased mass (10.2)",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Quadratic.Construction.estimate_two",
+      "import_module": "LSV.Calibration.CIR.DynamicQuotient",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "weighted moments",
+        "conditional law",
+        "calibration"
+      ],
+      "status": "certified",
+      "hypotheses": "Common ellipticity and price Lipschitz bounds, a finite initial factor second moment, tuning with inverse exponent p > 2 and a sufficiently large integer time power. The selected laws satisfy (M).",
+      "conclusion": "For every positive epsilon, the integral of (1+J²)M/L against the weighted price law is bounded by epsilon times the total energy plus a common constant.",
+      "proof": "Use the second CIR moment, conditional Cauchy–Schwarz and the common high moments of the price score. Hölder gives the stronger bound of order N^(1/p).",
+      "limits": "The inverse moment condition is a hypothesis on the selected laws.",
+      "related": [
+        "dfm.calibration.cir-initial-inequality",
+        "dfm.calibration.cir-factor-transition"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-dynamic-separation",
+      "title": "Uniform absorption of the regular temporal pairing",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Quadratic.Construction.uniform_regular",
+      "import_module": "LSV.Calibration.CIR.DynamicSeparation",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "weak derivatives",
+        "conditional law",
+        "temporal score"
+      ],
+      "status": "certified",
+      "hypotheses": "Quadratic constructions under the same conditions as (10.2), including (M).",
+      "conclusion": "For every positive epsilon, the absolute value of the signed pairing of the temporal score with log(M/L) is bounded by epsilon times the total energy plus a common constant.",
+      "proof": "Project the horizontal derivative of the size-biased root, integrate the regularized logarithm by parts in price and remove the regularization by dominated convergence.",
+      "limits": "The remaining signed pairing with log(1/L) requires separate control.",
+      "related": [
+        "dfm.calibration.cir-dynamic-quotient",
+        "dfm.calibration.cir-dynamic-sum"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",
