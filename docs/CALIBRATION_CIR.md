@@ -32,6 +32,9 @@ open LSV.Calibration.CIR
 #check Stage.regularity
 #check Stage.psi_hessian
 #check Curve.root_energy
+#check Weighted.barrier
+#check Plain.Scales.barrier
+#check Scheme.energy_identity
 ~~~
 
 ## Le bord du demi-axe
@@ -134,6 +137,18 @@ $
 $
 La [borne d’entrée](../LSV/Calibration/CIR/Entry.lean) donne $\limsup_{t\downarrow0}H_n(t)\le\mu_0 U$ dès que $\mu_0 U$ est finie. Le [contrôle local](../LSV/Calibration/CIR/Trial.lean) choisit un intervalle strictement positif à droite du facteur initial, même lorsque celui-ci vaut zéro. Une moitié de la pénalisation absorbe la variation des moments.
 
+## Bilan d’énergie à rang fini
+
+[Scheme.energy_identity](../LSV/Calibration/CIR/EnergyIdentity.lean) donne l’identité (4.6) sur chaque bande $[s,t]\subset(0,T]$. Pour $p_r(dx,dy)=Q_r(dx)u(r,x,y)\,dy$ et $\ell=\log(u/(L y^{\nu-1}))$, la fonction $H_n$ est absolument continue et vérifie presque partout
+$$
+H_n'(r)=\lambda'(r) E(r)+\lambda(r)\int L_{p_r}(w\ell)\,dp_r + \int L_Y U\,dp_r.
+$$
+Le même théorème fournit l’identité intégrée entre les deux extrémités. Les deux instances [pondérée](../LSV/Calibration/CIR/WeightedBarrier.lean) et [sans poids](../LSV/Calibration/CIR/PlainBarrier.lean) vérifient l’intégrabilité du terme $L_YU$ par une borne en valeur absolue. Dans le premier cas, le contrôle du terme $y^{-\alpha}$ utilise $\alpha<\nu$.
+
+1. [Price.equation](../LSV/Calibration/CIR/ScalarTests.lean) étend l’équation du prix aux tests $C^2$ à support compact par convolution. La [différence](../LSV/Calibration/CIR/Deviation.lean) de la partition et de sa valeur hors du support des tests appartient à cette classe.
+2. [Scheme.frozen_increment](../LSV/Calibration/CIR/Frozen.lean) fait varier la loi du prix et la température à vecteur dual fixé. Les deux inégalités d’optimalité aux extrémités de chaque sous-intervalle donnent [l’évolution de la valeur](../LSV/Calibration/CIR/Envelope.lean) sans dériver le maximiseur.
+3. [Stage.net_eq](../LSV/Calibration/CIR/Supply.lean) utilise la normalisation $\int yu/M=1$. Les [dérivées de $w\ell$](../LSV/Calibration/CIR/EntropyTest.lean) sur le demi-plan ouvert permettent de [séparer les deux générateurs](../LSV/Calibration/CIR/EntropyAction.lean), y compris le terme mixte.
+
 ## Flux de prix et centrages
 
 Pour la même densité de prix $q$ à tous les exposants, [Score](../LSV/Calibration/CIR/Score.lean) construit $J=a_x+a+aS$, avec $S=q_x/q$, et vérifie $(aq)_x=qJ-aq$ au sens faible. Les estimations dyadiques de la V5 donnent (3.5) pour tout réel $p\ge1$
@@ -155,7 +170,7 @@ Les deux derniers termes sont intégrables en temps, indépendamment du rang et 
 
 ## Portée et vérification
 
-Ces résultats établissent des propriétés nécessaires de la loi du facteur et la partie verticale de la comparaison. L’évolution à rang fini est globale. La dérivation temporelle de (4.6), les estimations de dissipation uniformes en rang et le passage à la limite restent à établir. L’occupation nulle ne signifie pas que les trajectoires évitent zéro. Le chapitre ne déduit pas encore les théorèmes d’existence 1 et 2, ni les critères 3 et 4. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Ces résultats établissent des propriétés nécessaires de la loi du facteur et la partie verticale de la comparaison. L’évolution à rang fini est globale et vérifie (4.5) et (4.6). Les estimations de dissipation uniformes en rang et le passage à la limite restent à établir. L’occupation nulle ne signifie pas que les trajectoires évitent zéro. Le chapitre ne déduit pas encore les théorèmes d’existence 1 et 2, ni les critères 3 et 4. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests depuis $(0,0)$ et les dépendances axiomatiques de chaque déclaration.
 

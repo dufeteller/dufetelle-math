@@ -1250,6 +1250,34 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-energy-identity",
+      "title": "Time evolution of the finite-rank CIR calibration energy",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Scheme.energy_identity",
+      "import_module": "LSV.Calibration.CIR.EnergyIdentity",
+      "keywords": [
+        "CIR",
+        "calibration",
+        "energy",
+        "absolute continuity",
+        "entropy"
+      ],
+      "status": "certified",
+      "hypotheses": "A solution of the corrected moments equation with a scalar price coupling satisfying the price equation. The potential is twice differentiable on the open ray and its CIR drift has an integrable power bound.",
+      "conclusion": "On every closed positive time strip the optimal value is absolutely continuous. Its derivative is the temperature rate times entropy, plus temperature times the expected joint generator of the entropy test, plus expected potential drift.",
+      "proof": "Extend the price equation to compact C² tests by convolution. Compare the optimizing values at both endpoints of each time cell. Cancel the conditional size bias and separate the generator terms using the explicit derivatives of the partition.",
+      "limits": "This is the identity at finite rank. Uniform estimates require control of its signed terms.",
+      "related": [
+        "dfm.calibration.cir-global-moments",
+        "dfm.calibration.cir-energy",
+        "dfm.calibration.cir-partition-derivatives",
+        "dfm.calibration.cir-weighted-potential",
+        "dfm.calibration.cir-plain-potential"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

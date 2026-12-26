@@ -1350,6 +1350,23 @@ after `import LSV.Calibration.V5.Sobolev`. [Lean source](../LSV/Calibration/V5/S
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Time evolution of the finite-rank CIR calibration energy
+
+`dfm.calibration.cir-energy-identity` · Level B · Certified
+
+**Hypotheses.** A solution of the corrected moments equation with a scalar price coupling satisfying the price equation. The potential is twice differentiable on the open ray and its CIR drift has an integrable power bound.
+
+**Conclusion.** On every closed positive time strip the optimal value is absolutely continuous. Its derivative is the temperature rate times entropy, plus temperature times the expected joint generator of the entropy test, plus expected potential drift.
+
+**Formal proof.** Extend the price equation to compact C² tests by convolution. Compare the optimizing values at both endpoints of each time cell. Cancel the conditional size bias and separate the generator terms using the explicit derivatives of the partition.
+
+**Scope.** This is the identity at finite rank. Uniform estimates require control of its signed terms.
+
+Lean declaration `LSV.Calibration.CIR.Scheme.energy_identity`
+after `import LSV.Calibration.CIR.EnergyIdentity`. [Lean source](../LSV/Calibration/CIR/EnergyIdentity.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Variational characterization of the two conditional CIR entropies
 
 `dfm.calibration.cir-gibbs` · Level B · Certified

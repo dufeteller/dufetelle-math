@@ -183,3 +183,33 @@ example (t : Set.Ioi (0:ℝ)) (v : Fin 1 → ℝ) (x : ℝ) :
   exact ⟨C.root_energy x rfl,F.identities.2.2⟩
 
 end CIRClient
+
+#print axioms LSV.Calibration.CIR.Price.equation
+#print axioms LSV.Calibration.CIR.Stage.test_dyy
+#print axioms LSV.Calibration.CIR.Stage.average_production
+#print axioms LSV.Calibration.CIR.Weighted.barrier
+#print axioms LSV.Calibration.CIR.Plain.Scales.barrier
+#print axioms LSV.Calibration.CIR.Scheme.energy_identity
+
+namespace CIRClient
+
+noncomputable def boundaryBarrier : Barrier weighted.P weighted.U :=
+  Weighted.barrier accessible (α := 2/5) (b := 4) (by norm_num)
+    (by norm_num [accessible,Parameters.ν]) (by norm_num)
+
+example (D : Market) (Ω : Type) [MeasurableSpace Ω]
+    (Z : Calibration.V5.Coupling (D.data accessible) atZero Ω)
+    (hq : Calibration.V5.PriceEquation D.a D.T Z.Q) :
+    let J : Scheme (Fin 1) Ω atZero := ⟨weighted,D,2,by decide,1,one_pos,Z⟩
+    ∃ u, Continuous u ∧ J.Solves u D.T ∧ ∀ s t : D.Time, s.val ≤ t.val →
+      J.energy u t - J.energy u s =
+        ∫ r in Set.Ioc s.val t.val, J.extend (J.dissipationRate boundaryBarrier u) r := by
+  intro J
+  obtain ⟨u,hu,_,he⟩ := J.global_evolution
+  exact ⟨u,hu,he,fun s t h => (J.energy_increment boundaryBarrier u hq hu he s t h).2⟩
+
+example (S : Plain.Scales) (z : ℝ) (hz : 0 < z) :
+    HasDerivAt S.first ((S.barrier critical).curvature z) z :=
+  (S.barrier critical).second _ hz
+
+end CIRClient
