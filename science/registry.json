@@ -1278,6 +1278,80 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-weighted-price",
+      "title": "Weighted CIR price dissipation under the scalar price law",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Score.weighted_price",
+      "import_module": "LSV.Calibration.CIR.PriceParts",
+      "keywords": [
+        "CIR",
+        "entropy",
+        "weighted dissipation",
+        "price flux"
+      ],
+      "status": "certified",
+      "hypotheses": "A weighted reconstruction at positive temperature and a price section where the weak derivative of aq is qJ minus aq. Such sections have full time measure under the scalar equation.",
+      "conclusion": "The pure price contribution equals the expectation of minus a times the two centered squares over two, plus J times the weighted centering constant over two.",
+      "proof": "Differentiate a size-biased expectation, establish a compact C¹ current, and integrate its product with aq by parts. Apply both centering identities.",
+      "limits": "Only the pure price part of the full generator is evaluated here.",
+      "related": [
+        "dfm.calibration.cir-root-energy",
+        "dfm.calibration.cir-price-flux",
+        "dfm.calibration.cir-energy-identity"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-time-score",
+      "title": "Spatial derivative of the CIR price flux from a distributional time score",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Score.TimeScore.flux_derivative",
+      "import_module": "LSV.Calibration.CIR.TimeDerivative",
+      "keywords": [
+        "CIR",
+        "time score",
+        "weak derivative",
+        "scalar equation"
+      ],
+      "status": "certified",
+      "hypotheses": "A scalar price equation under ellipticity and uniform spatial Lipschitz bounds, and a measurable time score B satisfying the weak tensor test equation and the time-weighted quadratic budget (T).",
+      "conclusion": "On a common full-measure set of dates qJ has weak spatial derivative 2qB.",
+      "proof": "Test the scalar equation in time, identify the two distributional pairings, then pass from testwise statements to all scalar tests by separability.",
+      "limits": "The temporal score is a hypothesis here. The spatial price assumptions alone need not supply it.",
+      "related": [
+        "dfm.calibration.cir-price-flux",
+        "dfm.calibration.cir-global-moments"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-plain-price",
+      "title": "Signed unweighted CIR price contribution under (T)",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Score.TimeScore.price",
+      "import_module": "LSV.Calibration.CIR.TimePrice",
+      "keywords": [
+        "CIR",
+        "entropy",
+        "unweighted dissipation",
+        "time score"
+      ],
+      "status": "certified",
+      "hypotheses": "The scalar price equation and time score condition (T), followed by an arbitrary plain finite-rank reconstruction.",
+      "conclusion": "The integrated price term is minus half the mean of aX plus the mean of B log M, simultaneously for all ranks at almost every date.",
+      "proof": "The first integration by parts identifies the logarithmic mean correction. The second uses the section derivative of qJ and integrable products at infinity.",
+      "limits": "The factor and correlation terms require separate estimates.",
+      "related": [
+        "dfm.calibration.cir-time-score",
+        "dfm.calibration.cir-weighted-price",
+        "dfm.calibration.cir-energy-identity"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

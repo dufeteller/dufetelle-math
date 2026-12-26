@@ -1231,6 +1231,23 @@ after `import LSV.Calibration.V5.Physical`. [Lean source](../LSV/Calibration/V5/
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Signed unweighted CIR price contribution under (T)
+
+`dfm.calibration.cir-plain-price` · Level B · Certified
+
+**Hypotheses.** The scalar price equation and time score condition (T), followed by an arbitrary plain finite-rank reconstruction.
+
+**Conclusion.** The integrated price term is minus half the mean of aX plus the mean of B log M, simultaneously for all ranks at almost every date.
+
+**Formal proof.** The first integration by parts identifies the logarithmic mean correction. The second uses the section derivative of qJ and integrable products at infinity.
+
+**Scope.** The factor and correlation terms require separate estimates.
+
+Lean declaration `LSV.Calibration.CIR.Score.TimeScore.price`
+after `import LSV.Calibration.CIR.TimePrice`. [Lean source](../LSV/Calibration/CIR/TimePrice.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Smooth superlinear CIR potential from a first moment
 
 `dfm.calibration.cir-plain-potential` · Level B · Certified
@@ -1262,6 +1279,23 @@ after `import LSV.Calibration.CIR.Plain`. [Lean source](../LSV/Calibration/CIR/P
 
 Lean declaration `LSV.Calibration.CIR.Stage.regularity`
 after `import LSV.Calibration.CIR.Curvature`. [Lean source](../LSV/Calibration/CIR/Curvature.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### Spatial derivative of the CIR price flux from a distributional time score
+
+`dfm.calibration.cir-time-score` · Level B · Certified
+
+**Hypotheses.** A scalar price equation under ellipticity and uniform spatial Lipschitz bounds, and a measurable time score B satisfying the weak tensor test equation and the time-weighted quadratic budget (T).
+
+**Conclusion.** On a common full-measure set of dates qJ has weak spatial derivative 2qB.
+
+**Formal proof.** Test the scalar equation in time, identify the two distributional pairings, then pass from testwise statements to all scalar tests by separability.
+
+**Scope.** The temporal score is a hypothesis here. The spatial price assumptions alone need not supply it.
+
+Lean declaration `LSV.Calibration.CIR.Score.TimeScore.flux_derivative`
+after `import LSV.Calibration.CIR.TimeDerivative`. [Lean source](../LSV/Calibration/CIR/TimeDerivative.lean)
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
@@ -1398,6 +1432,23 @@ after `import LSV.Calibration.CIR.Optimality`. [Lean source](../LSV/Calibration/
 
 Lean declaration `LSV.Calibration.CIR.weighted_potential`
 after `import LSV.Calibration.CIR.WeightedGrowth`. [Lean source](../LSV/Calibration/CIR/WeightedGrowth.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### Weighted CIR price dissipation under the scalar price law
+
+`dfm.calibration.cir-weighted-price` · Level B · Certified
+
+**Hypotheses.** A weighted reconstruction at positive temperature and a price section where the weak derivative of aq is qJ minus aq. Such sections have full time measure under the scalar equation.
+
+**Conclusion.** The pure price contribution equals the expectation of minus a times the two centered squares over two, plus J times the weighted centering constant over two.
+
+**Formal proof.** Differentiate a size-biased expectation, establish a compact C¹ current, and integrate its product with aq by parts. Apply both centering identities.
+
+**Scope.** Only the pure price part of the full generator is evaluated here.
+
+Lean declaration `LSV.Calibration.CIR.Score.weighted_price`
+after `import LSV.Calibration.CIR.PriceParts`. [Lean source](../LSV/Calibration/CIR/PriceParts.lean)
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 

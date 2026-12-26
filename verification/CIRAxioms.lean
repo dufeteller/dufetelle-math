@@ -213,3 +213,26 @@ example (S : Plain.Scales) (z : ℝ) (hz : 0 < z) :
   (S.barrier critical).second _ hz
 
 end CIRClient
+
+#print axioms LSV.Calibration.CIR.Score.weighted_price
+#print axioms LSV.Calibration.CIR.Score.plain_price
+#print axioms LSV.Calibration.CIR.Score.TimeScore.flux_derivative
+#print axioms LSV.Calibration.CIR.Score.TimeScore.price
+
+namespace CIRClient
+
+example (D : Market) (μ : ProbabilityMeasure (ℝ × ℝ)) (B : ℝ × ℝ → ℝ)
+    (h : Score.TimeScore D.T ((D.target accessible).prices μ) B)
+    (S : Plain.Scales) (φ : Fin 3 → smoothCompactTests) :
+    let Q := (D.target accessible).prices μ
+    let A : Stage (Fin 3) := ⟨accessible,S.potential,φ⟩
+    ∀ᵐ s ∂volume.restrict (Set.Ioc 0 D.T), ∀ (t : Set.Ioi (0:ℝ)) (v : Fin 3 → ℝ),
+      (∫ x, A.pricePart t v (D.a (s,x)) x ∂(Q s : Measure ℝ)) =
+        -(∫ x, D.a (s,x)*(A.horizontal t v).X x ∂(Q s : Measure ℝ))/2 +
+          ∫ x, B (s,x)*A.logMean t v x ∂(Q s : Measure ℝ) := by
+  intro Q A
+  obtain ⟨_,q,hQ⟩ := (D.target accessible).scalar_proposition μ
+  filter_upwards [h.price (D.target accessible) hQ.equation] with s hs t v
+  exact (hs _ A rfl t v).2.2
+
+end CIRClient

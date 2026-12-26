@@ -35,6 +35,10 @@ open LSV.Calibration.CIR
 #check Weighted.barrier
 #check Plain.Scales.barrier
 #check Scheme.energy_identity
+#check Score.weighted_price
+#check Score.plain_price
+#check Score.TimeScore.flux_derivative
+#check Score.TimeScore.price
 ~~~
 
 ## Le bord du demi-axe
@@ -156,7 +160,7 @@ $
  \int_0^T t^p Q_t\bigl(|S|^p+|J|^p\bigr)\,dt<\infty .
 $
 
-Avec $w=y/(1+y)$, [Center.identities](../LSV/Calibration/CIR/Center.lean) donne les trois identités de (5.1) pour tout $H$ centré sous la probabilité de densité $yu/M$ et satisfaisant les conditions d’intégrabilité indiquées. Pour $d_w=E_u(wH)/L$, [PriceSquare](../LSV/Calibration/CIR/PriceSquare.lean) identifie le carré supplémentaire $Z_w=(L/M)d_w^2$ dans l’expression obtenue après intégration par parties. Le prix contribue alors pour $-a(X_w+Z_w)/2+Jd_w/2$. [Recenter](../LSV/Calibration/CIR/Recenter.lean) identifie $H$ à la dérivée logarithmique de $yu/M$ sur les fibres reconstruites. [ActualCenter](../LSV/Calibration/CIR/ActualCenter.lean) vérifie $\partial_x\ell=H-d_w$ et $X_w=4\int w|\partial_x h|^2\,dy$. Il reste à justifier l’intégration par parties en prix pour le bilan global.
+Avec $w=y/(1+y)$, [Center.identities](../LSV/Calibration/CIR/Center.lean) donne les trois identités de (5.1) pour tout $H$ centré sous la probabilité de densité $yu/M$ et satisfaisant les conditions d’intégrabilité indiquées. Pour $d_w=E_u(wH)/L$, [PriceSquare](../LSV/Calibration/CIR/PriceSquare.lean) identifie le carré supplémentaire $Z_w=(L/M)d_w^2$ dans l’expression obtenue après intégration par parties. Le prix contribue alors pour $-a(X_w+Z_w)/2+Jd_w/2$. [Recenter](../LSV/Calibration/CIR/Recenter.lean) identifie $H$ à la dérivée logarithmique de $yu/M$ sur les fibres reconstruites. [ActualCenter](../LSV/Calibration/CIR/ActualCenter.lean) vérifie $\partial_x\ell=H-d_w$ et $X_w=4\int w|\partial_x h|^2\,dy$. La [dérivée d’une moyenne sous la loi de densité $yu/M$](../LSV/Calibration/CIR/BiasedProbe.lean) donne un [courant de classe $C^1$ à support compact](../LSV/Calibration/CIR/PriceProbe.lean). [Score.weighted_price](../LSV/Calibration/CIR/PriceParts.lean) justifie ainsi l’intégration par parties pour la contribution en prix de (4.6).
 
 [Score.weighted_source](../LSV/Calibration/CIR/WeightedSource.lean) vérifie (5.2) pour toutes les reconstructions de rang fini, avec un ensemble de dates exceptionnelles commun. Pour $1<j<b\alpha/(1+\alpha)$ et $k=j/(j-1)$, la [perspective de Hölder](../LSV/Calibration/CIR/Perspective.lean) appliquée à $u$ et $yu$ avec densité de référence $wu$ donne
 $
@@ -167,6 +171,19 @@ $
  t^2 Q_t(J^2 M/L) \le \varepsilon Q_t(E_u R)+C_\varepsilon+Q_t(|tJ|^{2k}).
 $
 Les deux derniers termes sont intégrables en temps, indépendamment du rang et du vecteur dual.
+
+## Contribution en prix sans poids
+
+Pour $w=1$, [le courant](../LSV/Calibration/CIR/PlainCurrent.lean) est $\partial_x\log M$. [Score.plain_price](../LSV/Calibration/CIR/PriceParts.lean) identifie le terme de prix à $-Q_t[a X]/2 - Q_t[J\partial_x\log M]/2$ pour presque toute date.
+
+L’hypothèse [(T)](../LSV/Calibration/CIR/TimeScore.lean) impose $\partial_t Q_t=B Q_t$ sur les produits de tests lisses à support compact et l’intégrabilité de $t^2 Q_t[B^2]$. En testant aussi [l’équation du prix en temps](../LSV/Calibration/CIR/TestTime.lean), on obtient [la dérivée faible spatiale](../LSV/Calibration/CIR/TimeDerivative.lean) de $G=qJ$ sur un ensemble de dates indépendant du test. Elle vaut $2qB$. Pour la seconde intégration par parties, [Score.line_parts](../LSV/Calibration/CIR/LineIntegral.lean) élimine les termes à l’infini par intégrabilité. Les [bornes de $\log M$ et de sa dérivée](../LSV/Calibration/CIR/MeanSections.lean) peuvent dépendre du rang à cette étape.
+
+[Score.TimeScore.price](../LSV/Calibration/CIR/TimePrice.lean) en déduit pour presque toute date et pour tous les rangs
+$$
+ Q_t\left[\int u \frac{ay}{2M}(\partial_{xx}-\partial_x)\ell\,dy\right]
+ =-\tfrac12 Q_t[aX]+Q_t[B\log M].
+$$
+Le terme signé à droite est celui du §6.1 avant la majoration de Young. L’existence d’un score temporel sous d’autres hypothèses sur la cible est une question distincte.
 
 ## Portée et vérification
 
