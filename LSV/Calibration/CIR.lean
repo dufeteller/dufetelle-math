@@ -12,6 +12,7 @@ import LSV.Calibration.CIR.WeightedBarrier
 import LSV.Calibration.CIR.TimePrice
 import LSV.Calibration.CIR.MeanCost
 import LSV.Calibration.CIR.WeightedUniform
+import LSV.Calibration.CIR.PlainUniform
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line

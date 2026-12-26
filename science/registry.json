@@ -1475,6 +1475,57 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-signed-budget",
+      "title": "Signed entropy inequality for unweighted CIR calibration",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Stage.signed_budget",
+      "import_module": "LSV.Calibration.CIR.SignedBudget",
+      "keywords": [
+        "LSV",
+        "CIR",
+        "entropy",
+        "spatial flux"
+      ],
+      "status": "certified",
+      "hypotheses": "Plain reconstruction, Lipschitz correlation, power at least two, a uniform upper bound for the barrier drift and the scalar section conditions.",
+      "conclusion": "Inequality (6.2) holds with constants independent of the reaction, admitting both the spatial flux and time score representations.",
+      "proof": "Differentiate the correlated flux weakly, integrate against the inverse square root of the mean and absorb the resulting terms by the Fisher information.",
+      "limits": "The signed term still needs a bound to obtain uniform control.",
+      "related": [
+        "dfm.calibration.cir-mean-cost",
+        "dfm.calibration.cir-plain-price",
+        "dfm.calibration.cir-time-score"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-plain-uniform",
+      "title": "Unweighted CIR dissipation under the temporal score condition",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.plain_uniform",
+      "import_module": "LSV.Calibration.CIR.PlainUniform",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "unweighted entropy",
+        "temporal score"
+      ],
+      "status": "certified",
+      "hypotheses": "Elliptic Lipschitz price target, spatially Lipschitz correlation with a strict gap, temporal score (T) and integrable nonnegative initial factor.",
+      "conclusion": "A common coupling and smooth superlinear potential yield (6.7) uniformly in rank and penalty for each integer power at least two.",
+      "proof": "Apply the signed inequality, absorb the temporal score term using the inverse-mean estimate, and use the discounted bound with the initial energy estimate.",
+      "limits": "This is the temporal score case. The alternative spatial regularity criterion requires its own argument.",
+      "related": [
+        "dfm.calibration.cir-signed-budget",
+        "dfm.calibration.cir-plain-potential",
+        "dfm.calibration.cir-time-score",
+        "dfm.calibration.cir-weighted-uniform"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

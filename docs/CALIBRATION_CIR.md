@@ -50,6 +50,13 @@ open LSV.Calibration.CIR
 #check Stage.absorb_source
 #check Scheme.initial_discount
 #check weighted_uniform
+#check Market.Spatial
+#check Stage.mixed_integral
+#check Stage.spatial_reaction
+#check Score.TimeScore.reaction
+#check Stage.signed_budget
+#check Stage.temporal_budget
+#check plain_uniform
 ~~~
 
 ## Le bord du demi-axe
@@ -230,11 +237,26 @@ Le premier bloc est `Scheme.stock` et l’intégrande en temps est `Scheme.weigh
 2. [Stage.weighted_budget](../LSV/Calibration/CIR/WeightedBudget.lean) utilise la marge $1-\rho_*$ et la dérive du potentiel pour absorber les termes mixtes. La [correction en prix](../LSV/Calibration/CIR/AdjustedRate.lean) a une intégrale nulle. [Stage.absorb_source](../LSV/Calibration/CIR/IntegratedLoss.lean) applique (5.2) et prouve aussi l’intégrabilité de la dissipation en prix.
 3. La [mesurabilité conjointe](../LSV/Calibration/CIR/DissipationMeasurable.lean) permet d’intégrer sur les bandes positives. [Scheme.discount](../LSV/Calibration/CIR/Discount.lean) applique le lemme de Grönwall de la V5 à l’énergie décalée de (4.5). [Scheme.initial_discount](../LSV/Calibration/CIR/InitialDiscount.lean) fait tendre la date de départ vers zéro grâce à (4.6). La date d’entrée dépend du rang. La [borne finale](../LSV/Calibration/CIR/Horizon.lean) dépend des données initiales, du marché, du potentiel et de la source intégrée.
 
+## Borne sans poids sous (T)
+
+L’hypothèse spatiale sur la corrélation intervient dans [Market.Spatial](../LSV/Calibration/CIR/Correlation.lean). La fonction $r=\rho\sqrt a$ est lipschitzienne en prix. Le [flux corrélé](../LSV/Calibration/CIR/MixedPrice.lean) vérifie $(qr)_x=q(r_x+rS)$ au sens faible, où $S=q_x/q$. Une [intégration par parties](../LSV/Calibration/CIR/MixedIntegration.lean) donne
+$
+ \sigma\nu Q_t[rM^{-1/2}\partial_x\log M]
+ = 2\sigma\nu Q_t[(r_x+rS)M^{-1/2}].
+$
+La borne $1/M\le I/\nu^2$ absorbe ce dernier terme. Le terme signé du prix admet [deux représentations](../LSV/Calibration/CIR/PriceReaction.lean), $-Q_t[J\partial_x\log M]/2$ et, sous (T), $Q_t[B\log M]$. Pour chaque entier $m\ge 2$, [Stage.signed_budget](../LSV/Calibration/CIR/SignedBudget.lean) prouve (6.2) avec des constantes indépendantes de $B$.
+
+[Stage.temporal_budget](../LSV/Calibration/CIR/TimeAbsorption.lean) utilise ensuite (6.1). Les deux [scores quadratiques](../LSV/Calibration/CIR/ScoreSquare.lean) sont intégrables en temps après multiplication par $t^m$. Le théorème [plain_uniform](../LSV/Calibration/CIR/PlainUniform.lean) établit (6.7) pour tout facteur initial non négatif intégrable et sous (T). Il fixe le couplage et le potentiel superlinéaire avant $m$, puis la constante avant le rang et la pénalisation. Pour chaque famille de tests, la solution vérifie
+$
+ Q_t(E_u U)+\varepsilon|\zeta(t)|^2+
+ \int_0^T s^m Q_s[I+X]\,ds \le K_m,\qquad 0<t\le T.
+$
+
 ## Portée et vérification
 
-Ces résultats établissent des propriétés nécessaires de la loi du facteur et la partie verticale de la comparaison. L’évolution à rang fini est globale et vérifie (4.5) et (4.6). La borne (5.3) est uniforme en rang. La dissipation sans poids sur tout l’horizon et le passage à la limite restent à établir. L’occupation nulle ne signifie pas que les trajectoires évitent zéro. Le chapitre ne déduit pas encore les théorèmes d’existence 1 et 2, ni les critères 3 et 4. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Ces résultats établissent des propriétés nécessaires de la loi du facteur et la partie verticale de la comparaison. L’évolution à rang fini est globale et vérifie (4.5) et (4.6). La borne (5.3) est uniforme en rang. Sous (T), il en va de même de (6.7). Le critère spatial alternatif (6.3) et le passage à la limite restent à établir. L’occupation nulle ne signifie pas que les trajectoires évitent zéro. Le chapitre ne déduit pas encore les théorèmes d’existence 1 et 2, ni les critères 3 et 4. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
-Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests et la borne (5.3) à tout rang depuis $(0,0)$ et les dépendances axiomatiques de chaque déclaration.
+Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests et les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang depuis $(0,0)$ et les dépendances axiomatiques de chaque déclaration.
 
 ~~~sh
 lake build LSV.Calibration.CIR

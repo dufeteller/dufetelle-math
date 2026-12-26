@@ -1299,6 +1299,23 @@ after `import LSV.Calibration.V5.Physical`. [Lean source](../LSV/Calibration/V5/
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Signed entropy inequality for unweighted CIR calibration
+
+`dfm.calibration.cir-signed-budget` · Level B · Certified
+
+**Hypotheses.** Plain reconstruction, Lipschitz correlation, power at least two, a uniform upper bound for the barrier drift and the scalar section conditions.
+
+**Conclusion.** Inequality (6.2) holds with constants independent of the reaction, admitting both the spatial flux and time score representations.
+
+**Formal proof.** Differentiate the correlated flux weakly, integrate against the inverse square root of the mean and absorb the resulting terms by the Fisher information.
+
+**Scope.** The signed term still needs a bound to obtain uniform control.
+
+Lean declaration `LSV.Calibration.CIR.Stage.signed_budget`
+after `import LSV.Calibration.CIR.SignedBudget`. [Lean source](../LSV/Calibration/CIR/SignedBudget.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Signed unweighted CIR price contribution under (T)
 
 `dfm.calibration.cir-plain-price` · Level B · Certified
@@ -1483,6 +1500,23 @@ after `import LSV.Calibration.CIR.EnergyIdentity`. [Lean source](../LSV/Calibrat
 
 Lean declaration `LSV.Calibration.CIR.weighted_uniform`
 after `import LSV.Calibration.CIR.WeightedUniform`. [Lean source](../LSV/Calibration/CIR/WeightedUniform.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### Unweighted CIR dissipation under the temporal score condition
+
+`dfm.calibration.cir-plain-uniform` · Level B · Certified
+
+**Hypotheses.** Elliptic Lipschitz price target, spatially Lipschitz correlation with a strict gap, temporal score (T) and integrable nonnegative initial factor.
+
+**Conclusion.** A common coupling and smooth superlinear potential yield (6.7) uniformly in rank and penalty for each integer power at least two.
+
+**Formal proof.** Apply the signed inequality, absorb the temporal score term using the inverse-mean estimate, and use the discounted bound with the initial energy estimate.
+
+**Scope.** This is the temporal score case. The alternative spatial regularity criterion requires its own argument.
+
+Lean declaration `LSV.Calibration.CIR.plain_uniform`
+after `import LSV.Calibration.CIR.PlainUniform`. [Lean source](../LSV/Calibration/CIR/PlainUniform.lean)
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 

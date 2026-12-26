@@ -13,6 +13,8 @@
   and identify the weighted energy of the size-biased root.
   Prove the full weighted bound (5.3) from the initial factor moment,
   with a common constant for all penalty parameters and test families.
+  Derive the signed inequality (6.2) and the uniform unweighted bound
+  (6.7) under the temporal score condition for every integer power at least two.
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale
   kernel comparison, dyadic score estimates, normalized coefficients,
   penalized conditional entropy and comparison at a fixed law.

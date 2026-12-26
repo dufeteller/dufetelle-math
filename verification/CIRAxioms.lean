@@ -297,3 +297,32 @@ example (D : Market) :
   exact ⟨Z,u,hs,hb⟩
 
 end CIRClient
+
+#print axioms LSV.Calibration.CIR.Stage.mixed_integral
+#print axioms LSV.Calibration.CIR.Stage.spatial_reaction
+#print axioms LSV.Calibration.CIR.Stage.signed_budget
+#print axioms LSV.Calibration.CIR.Stage.temporal_budget
+#print axioms LSV.Calibration.CIR.Scheme.plain_horizon
+#print axioms LSV.Calibration.CIR.plain_uniform
+
+namespace CIRClient
+
+open scoped NNReal
+set_option maxHeartbeats 850000 in
+example (D : Market) {K : ℝ≥0} (hr : D.Spatial K) {β : ℝ × ℝ → ℝ}
+    (hβ : Score.TimeScore D.T ((D.target accessible).prices atZero) β) :
+    ∃ (Z : Calibration.V5.Coupling (D.data accessible) atZero
+          (Calibration.V5.PriceSpace (D.data accessible))) (S : Plain.Scales) (L : ℝ),
+      ∀ (n : ℕ) (φ : Fin n → smoothCompactTests),
+        let A : Stage (Fin n) := ⟨accessible,S.potential,φ⟩
+        let J : Scheme (Fin n) _ atZero := ⟨A,D,2,by decide,1/(n+1),by positivity,Z⟩
+        ∃ u : ℝ → Fin n → ℝ, J.Solves u D.T ∧ ∀ t : D.Time, J.stock u t +
+          (∫ s in Set.Ioc 0 D.T, J.plainDrain u (S.barrier accessible) s) ≤ L := by
+  obtain ⟨Z,S,_,_,_,_,h⟩ := plain_uniform D accessible hr (zero_initial weighted.U).1
+    (by change Integrable _ (Measure.dirac ((0,0) : ℝ × ℝ)); exact integrable_dirac (by simp)) hβ
+  obtain ⟨L,_,hh⟩ := h 2 le_rfl
+  refine ⟨Z,S,L,fun n φ => ?_⟩
+  obtain ⟨u,_,_,hs,_,hb⟩ := hh (Fin n) φ (1/(n+1)) (by positivity)
+  exact ⟨u,hs,hb⟩
+
+end CIRClient
