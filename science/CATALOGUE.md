@@ -1351,6 +1351,23 @@ after `import Foundations.Analysis.ZeroTraceSpatialDerivative`. [Lean source](..
 
 ## Measure theory
 
+### Coordinate law of almost everywhere consistent Markov transitions
+
+`dfm.measure-theory.transition-path-law` · Level B · Certified
+
+**Hypotheses.** A linearly ordered clock, a nonempty Polish state space with its Borel structure and probability marginals transported by Markov kernels. For each ordered triple the kernels compose almost everywhere under its first marginal.
+
+**Conclusion.** One probability law on the full product realizes all finite histories. Restricting to any finite family of observations before a terminal date gives the law obtained by the corresponding sequence of restrictions and transitions.
+
+**Formal proof.** Each history produces a measure dominated by the marginal. This permits omission of unobserved grid times. Construct finite laws by appending the greatest date, then extend the projective system by compact approximation of cylinders and the Carathéodory construction.
+
+**Scope.** The path space carries the product sigma algebra. Sample continuity needs a separate estimate.
+
+Lean declaration `DufetelleMath.MeasureTheory.IsConsistentTransitionFamily.exists_pathLaw`
+after `import Foundations.MeasureTheory.TransitionPathLaw`. [Lean source](../Foundations/MeasureTheory/TransitionPathLaw.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Markov kernels for a positive conservative evolution of densities in L²
 
 `dfm.measure-theory.positive-l2-kernel-flow` · Level B · Certified
@@ -5526,6 +5543,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianGarding`. 
 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCenteredEvolutionEquiv_of_continuousCoefficients`
 after `import DufetelleMath.MathematicalFinance.CIRContinuousCoefficientEvolution`. [Lean source](../DufetelleMath/MathematicalFinance/CIRContinuousCoefficientEvolution.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### CIR generator identity after every finite observation history
+
+`dfm.finance.cir-history-generator` · Level B · Certified
+
+**Hypotheses.** Shape ν above one, positive rate, nonnegative horizon, regular product reference, CIR pricing evolution and a path law with the corresponding history densities. IsCIRPricingEvolution.coordinateLaw constructs such a law.
+
+**Conclusion.** After restriction to arbitrary finitely many Borel observations up to and including the starting date, each compact smooth test has expected increment equal to the integrated generator expectation. The integrand is integrable over every ordered date interval.
+
+**Formal proof.** Propagate the nonnegative pivot density of the restricted history. Rewrite physical expectations with respect to the product references and apply the signed evolution equation. The time translation uses the original clock throughout the interval.
+
+**Scope.** This identity on the product space still requires a continuous realization and uniqueness before identifying the frozen diffusion.
+
+Lean declaration `DufetelleMath.MathematicalFinance.HasCIRHistoryEvolution.generator`
+after `import DufetelleMath.MathematicalFinance.CIRHistoryGenerator`. [Lean source](../DufetelleMath/MathematicalFinance/CIRHistoryGenerator.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

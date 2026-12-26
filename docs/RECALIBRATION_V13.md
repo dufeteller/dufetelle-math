@@ -421,7 +421,11 @@ Les théorèmes `cirCompensatedGaussian_pricingBranch` et `cirPointwiseStationar
 
 [IsCIRPricingEvolution.transitionKernels](../DufetelleMath/MathematicalFinance/CIRPriceKernel.lean) applique ce résultat à la référence physique du prix et du facteur. Pour chaque triplet de dates ordonnées, la composition est vraie presque partout pour la référence de départ. Le noyau transporte celle-ci vers une mesure absolument continue par rapport à la référence d’arrivée. La diagonale est l’identité. Le choix du noyau ne suppose aucune régularité commune en temps.
 
-Restent à construire la loi sur les trajectoires, à prouver son unicité et à identifier les prix variationnels avec les espérances des produits de marques.
+**Loi des coordonnées du §19.1.** Pour toute grille finie, la mesure obtenue après restriction aux observations passées est dominée par la marginale au même instant. Cela permet d’éliminer les dates intermédiaires sans imposer de version ponctuelle de l’identité de composition. Le [théorème d’extension](../Foundations/MeasureTheory/ProjectiveExtension.lean) construit ensuite une probabilité sur la tribu produit. La [loi des coordonnées du prix et du facteur](../DufetelleMath/MathematicalFinance/CIRCoordinateLaw.lean) part de la loi produit prescrite. Après toute suite finie d’observations boréliennes jusqu’à s inclus, une seule densité positive du pivot donne toutes les marginales futures par la propagation physique. Ces mesures restreintes satisfont [l’identité intégrée du générateur](../DufetelleMath/MathematicalFinance/CIRHistoryGenerator.lean) contre chaque test lisse à support compact.
+
+Le [critère de modification continue](../Foundations/MeasureTheory/MomentContinuity.lean) est démontré pour une borne du quatrième moment des incréments par C |t − s|². Son application au prix et au facteur nécessite encore cette estimation.
+
+Restent à établir la continuité des trajectoires du CIR gelé, l’unicité en loi et l’identification des prix variationnels avec les espérances des produits de marques.
 
 **Portée du §19.1.** La continuité en temps à chaque prix suffit dans la version stationnaire de l’inverse. Elle couvre par exemple la corrélation sin(tx)/2 sur tout horizon fini. Pour t positif, sa distance uniforme au profil nul vaut 1/2, ce qui exclut la continuité à l’origine en norme uniforme. Les résultats d’inversion concernent le linéarisé à trace nulle. Il reste à établir la branche calibrée non linéaire et ses conclusions financières dans les espaces physiques du manuscrit.
 

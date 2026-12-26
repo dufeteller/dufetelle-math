@@ -20,6 +20,15 @@ import Foundations.MeasureTheory.L2PositiveFunctional
 import Foundations.MeasureTheory.L2TerminalEvent
 import Foundations.MeasureTheory.L2MarkovKernel
 import Foundations.MeasureTheory.L2KernelFlow
+import Foundations.MeasureTheory.ProjectiveExtension
+import Foundations.MeasureTheory.TransitionEvent
+import Foundations.MeasureTheory.AppendTransition
+import Foundations.MeasureTheory.EventProjective
+import Foundations.MeasureTheory.FiniteTransitionLaws
+import Foundations.MeasureTheory.TransitionPathLaw
+import Foundations.MeasureTheory.L2TransitionPath
+import Foundations.MeasureTheory.L2HistoryDensity
+import Foundations.MeasureTheory.MomentContinuity
 import Foundations.MeasureTheory.ProductL2TensorAdjoint
 import Foundations.MeasureTheory.ProductL2FactorPairingBilinear
 import Foundations.MeasureTheory.FactorPairingProfileIncrement
