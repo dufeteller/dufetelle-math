@@ -455,3 +455,22 @@ example (D : Market) {K : ℝ≥0} (hr : D.Spatial K) {φ : ℕ → smoothCompac
 end CIRClient
 #print axioms LSV.Calibration.CIR.Sequence.Limit.BoundaryProfile.compensation
 #print axioms LSV.Calibration.CIR.Fisher.uniform
+
+#print axioms LSV.Calibration.CIR.strong_second
+
+namespace CIRClient
+open scoped NNReal
+example (D : Market) {K : ℝ≥0} (hr : D.Spatial K)
+    (ha : Fisher.SpatialSecond D.T D.a) :
+    ∃ (φ : ℕ → smoothCompactTests) (F : Calibration.CIR.Sequence D accessible atZero φ)
+      (h : F.Limit), ∃ Q, h.WeakSolution Q ∧
+        Calibration.CIR.Sequence.Limit.Unique.{0} h Q .factor ∧
+        Calibration.CIR.Sequence.Limit.StronglyRealizable.{0} h Q .factor := by
+  have he : (atZero : Measure (ℝ × ℝ)) = Measure.dirac (0,0) := rfl
+  obtain ⟨φ,_,F,_,_,h,Q,hs,_,_,hc⟩ := strong_second.{0} D accessible hr
+    (by rw [he]; exact integrable_dirac (by simp))
+    (zero_initial weighted.U).1
+    (by rw [he]; exact integrable_dirac (by simp)) ha (m := 2) le_rfl
+  exact ⟨φ,F,h,Q,hs,hc .factor⟩
+
+end CIRClient

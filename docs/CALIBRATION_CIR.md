@@ -117,6 +117,9 @@ open LSV.Calibration.CIR
 #check Fisher.powers
 #check Fisher.Regular.budget
 #check Fisher.uniform
+#check Fisher.time_score
+#check Fisher.spatial_score
+#check strong_second
 ~~~
 
 ## Le bord du demi-axe
@@ -467,9 +470,15 @@ Enfin, [BoundaryProfile.compensation](../LSV/Calibration/CIR/RelativeProfile.lea
 
 **Controlled** précise les inégalités à vérifier pour chaque coefficient. La borne régularisée seule ne donne pas (T).
 
+## Dérivée spatiale seconde bornée (lemme 3 et corollaire 1)
+
+[**Fisher.time_score**](../LSV/Calibration/CIR/ReferenceCriterion.lean) donne (T) à partir des estimations régularisées pour un multiplicateur positif. La [conservation de la masse](../LSV/Calibration/CIR/ReferenceMass.lean) donne la convergence forte dans $L^1$. Les [tests avec la racine](../LSV/Calibration/CIR/RootTestingLimit.lean) convergent alors dans $L^2$. Leur produit avec la limite faible identifie la dérivée temporelle sur tout l’ouvert.
+
+[**Fisher.spatial_score**](../LSV/Calibration/CIR/ReferenceSpatial.lean) vérifie ces hypothèses pour le multiplicateur $1$. Une [dérivée seconde faible bornée](../LSV/Calibration/CIR/ReferenceSecond.lean) donne un représentant lipschitzien de $a_x$. La [soustraction du flux au centre du noyau](../LSV/Calibration/CIR/ReferenceDefectBound.lean) permet de contrôler le terme comportant sa dérivée. [**strong_second**](../LSV/Calibration/CIR/StrongSecond.lean) applique ce résultat à la courbe canonique et fournit (1.4) et la réalisation forte avec le seul premier moment du facteur.
+
 ## Portée et vérification
 
-Les théorèmes 1 et 2(i) sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les autres critères de régularité, les exemples du §9 et le théorème 4 restent à traiter. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Les théorèmes 1 et 2(i) sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. La seconde hypothèse du lemme 3, le théorème 2(ii), les exemples du §9 et le théorème 4 restent à traiter. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible et la réalisation forte sous (T) depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
 

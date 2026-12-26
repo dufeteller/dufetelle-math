@@ -1962,6 +1962,53 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-spatial-score",
+      "title": "Temporal price score from a bounded weak second spatial derivative",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Fisher.spatial_score",
+      "import_module": "LSV.Calibration.CIR.ReferenceSpatial",
+      "keywords": [
+        "CIR",
+        "scalar price",
+        "time derivative",
+        "Fisher information"
+      ],
+      "status": "certified",
+      "hypotheses": "Uniformly elliptic Lipschitz target, scalar price equation and an essentially bounded weak second derivative in space.",
+      "conclusion": "The time derivative of the price curve is represented by a Borel score square integrable against the time-squared weighted occupation law.",
+      "proof": "Estimate a spatially mollified Fisher information, control the commutator by the Lipschitz representative of the first derivative and identify the weak limit by strong convergence of the density roots.",
+      "limits": "This is a sufficient condition for the temporal score estimate.",
+      "related": [
+        "dfm.calibration.cir-strong-time-score"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-strong-second",
+      "title": "Strong calibrated CIR realization under a spatial second derivative bound",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.strong_second",
+      "import_module": "LSV.Calibration.CIR.StrongSecond",
+      "keywords": [
+        "CIR",
+        "calibration",
+        "weak derivative",
+        "strong realization"
+      ],
+      "status": "certified",
+      "hypotheses": "Market with spatially Lipschitz correlation, bounded weak second derivative of the local variance in price, integrable initial asset and nonnegative integrable initial factor.",
+      "conclusion": "A calibrated law satisfies the unweighted strip estimates and has a strong realization in every admissible convention.",
+      "proof": "Derive the temporal score for the canonical price curve and apply the first case of Theorem 2.",
+      "limits": "Uniqueness is for two realizations of the selected law.",
+      "related": [
+        "dfm.calibration.cir-spatial-score",
+        "dfm.calibration.cir-strong-time-score"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

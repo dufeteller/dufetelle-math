@@ -1588,6 +1588,23 @@ after `import LSV.Calibration.CIR.StrongTimeScore`. [Lean source](../LSV/Calibra
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Strong calibrated CIR realization under a spatial second derivative bound
+
+`dfm.calibration.cir-strong-second` · Level B · Certified
+
+**Hypotheses.** Market with spatially Lipschitz correlation, bounded weak second derivative of the local variance in price, integrable initial asset and nonnegative integrable initial factor.
+
+**Conclusion.** A calibrated law satisfies the unweighted strip estimates and has a strong realization in every admissible convention.
+
+**Formal proof.** Derive the temporal score for the canonical price curve and apply the first case of Theorem 2.
+
+**Scope.** Uniqueness is for two realizations of the selected law.
+
+Lean declaration `LSV.Calibration.CIR.strong_second`
+after `import LSV.Calibration.CIR.StrongSecond`. [Lean source](../LSV/Calibration/CIR/StrongSecond.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Strong calibration for the selected V5 law with given scalar score
 
 `dfm.calibration.strong-score` · Level B · Certified
@@ -1706,6 +1723,23 @@ Lean declaration `LSV.Calibration.V5.Sequence.plane_sobolev`
 after `import LSV.Calibration.V5.Sobolev`. [Lean source](../LSV/Calibration/V5/Sobolev.lean)
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Temporal price score from a bounded weak second spatial derivative
+
+`dfm.calibration.cir-spatial-score` · Level B · Certified
+
+**Hypotheses.** Uniformly elliptic Lipschitz target, scalar price equation and an essentially bounded weak second derivative in space.
+
+**Conclusion.** The time derivative of the price curve is represented by a Borel score square integrable against the time-squared weighted occupation law.
+
+**Formal proof.** Estimate a spatially mollified Fisher information, control the commutator by the Lipschitz representative of the first derivative and identify the weak limit by strong convergence of the density roots.
+
+**Scope.** This is a sufficient condition for the temporal score estimate.
+
+Lean declaration `LSV.Calibration.CIR.Fisher.spatial_score`
+after `import LSV.Calibration.CIR.ReferenceSpatial`. [Lean source](../LSV/Calibration/CIR/ReferenceSpatial.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
 
 ### Time evolution of the finite-rank CIR calibration energy
 
