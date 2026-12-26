@@ -188,6 +188,7 @@ import Foundations.Analysis.FixedMarkedPrice
 import Foundations.Analysis.PivotActionTrace
 import Foundations.Analysis.PivotActionBalance
 import Foundations.Analysis.PivotActionRestriction
+import Foundations.Analysis.PivotTerminalComposition
 import Foundations.Analysis.InitialPivotTracePerturbation
 import Foundations.Analysis.InitialPivotTraceCorrectionIdentity
 import Foundations.Analysis.AnalyticDensePivotPropagation

@@ -6940,6 +6940,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLinearizedSpatialForm`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Physical generator identity between arbitrary CIR fixing dates
+
+`dfm.finance.cir-band-steps-generator` · Level B · Certified
+
+**Hypotheses.** Positive rate, shape ν above one, an ordered interval in the horizon and the central light transitions from its left endpoint. Spatial regularity of the scalar fields, the two logarithmic reference identities and the moving normalized product reference.
+
+**Conclusion.** Every signed square integrable initial relative density satisfies the weak generator identity between the given dates. The generator integral is integrable over the time interval. The test may touch the factor boundary. The companion mass identity holds over the same interval.
+
+**Formal proof.** Identify each shorter terminal step with the continuous trace, translate the reference, prove the local generator equation from the five fields, and apply the moving test identity followed by the change of density at both endpoints.
+
+**Scope.** These are signed integral identities. Constructing the path measure and proving uniqueness for the diffusion remain separate steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirBandSteps_generator`
+after `import DufetelleMath.MathematicalFinance.CIRBandStepsGenerator`. [Lean source](../DufetelleMath/MathematicalFinance/CIRBandStepsGenerator.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Physical joint pivot realization of the two-weight CIR product
 
 `dfm.finance.cir-joint-pivot-product` · Level B · Certified
@@ -8314,6 +8331,23 @@ after `import DufetelleMath.MathematicalFinance.CIRTimePriceFactorLocalization`.
 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirStationaryInitialPriceUniformPairedBudget`
 after `import DufetelleMath.MathematicalFinance.CIRStationaryInitialPriceUniformPairedBudget`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryInitialPriceUniformPairedBudget.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Unique positive evolution for all finite CIR marking schedules
+
+`dfm.finance.cir-band-evolution` · Level B · Certified
+
+**Hypotheses.** Shape ν above one, positive rate, a light band with a marked price adjoint at the given market and a measurable selection of observation times.
+
+**Conclusion.** One family of bounded linear operators agrees with every variational realization on each ordered interval. It is the identity on the diagonal, preserves nonnegativity and composes exactly across intermediate times.
+
+**Formal proof.** Test a single mark equal to one. The five physical fields determine the time form independently of the chosen realization. Restriction of the continuous pivot trace at an intermediate date then gives uniqueness and composition, including zero duration.
+
+**Scope.** These are operators on the pivot of relative densities. A continuous path law and probabilistic transition kernels require separate arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.HasCIRBandPriceAdjoint.evolution`
+after `import DufetelleMath.MathematicalFinance.CIRBandEvolution`. [Lean source](../DufetelleMath/MathematicalFinance/CIRBandEvolution.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

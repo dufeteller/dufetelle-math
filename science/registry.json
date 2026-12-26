@@ -12895,6 +12895,56 @@
         "dfm.finance.cir-compensated-marked-forward",
         "dfm.finance.cir-stationary-marked-forward"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-band-evolution",
+      "title": "Unique positive evolution for all finite CIR marking schedules",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.HasCIRBandPriceAdjoint.evolution",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRBandEvolution",
+      "keywords": [
+        "CIR",
+        "light band",
+        "evolution family",
+        "signed marks",
+        "positivity"
+      ],
+      "hypotheses": "Shape ν above one, positive rate, a light band with a marked price adjoint at the given market and a measurable selection of observation times.",
+      "conclusion": "One family of bounded linear operators agrees with every variational realization on each ordered interval. It is the identity on the diagonal, preserves nonnegativity and composes exactly across intermediate times.",
+      "proof": "Test a single mark equal to one. The five physical fields determine the time form independently of the chosen realization. Restriction of the continuous pivot trace at an intermediate date then gives uniqueness and composition, including zero duration.",
+      "limits": "These are operators on the pivot of relative densities. A continuous path law and probabilistic transition kernels require separate arguments.",
+      "related": [
+        "dfm.finance.cir-compensated-marked-forward",
+        "dfm.finance.cir-stationary-marked-forward"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-band-steps-generator",
+      "title": "Physical generator identity between arbitrary CIR fixing dates",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirBandSteps_generator",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRBandStepsGenerator",
+      "keywords": [
+        "CIR",
+        "weak forward equation",
+        "generator",
+        "signed densities",
+        "moving reference"
+      ],
+      "hypotheses": "Positive rate, shape ν above one, an ordered interval in the horizon and the central light transitions from its left endpoint. Spatial regularity of the scalar fields, the two logarithmic reference identities and the moving normalized product reference.",
+      "conclusion": "Every signed square integrable initial relative density satisfies the weak generator identity between the given dates. The generator integral is integrable over the time interval. The test may touch the factor boundary. The companion mass identity holds over the same interval.",
+      "proof": "Identify each shorter terminal step with the continuous trace, translate the reference, prove the local generator equation from the five fields, and apply the moving test identity followed by the change of density at both endpoints.",
+      "limits": "These are signed integral identities. Constructing the path measure and proving uniqueness for the diffusion remain separate steps.",
+      "related": [
+        "dfm.finance.cir-band-evolution",
+        "dfm.finance.cir-pivot-mass-balance"
+      ]
     }
   ],
   "open_questions": [
