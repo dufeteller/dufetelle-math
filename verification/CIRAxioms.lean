@@ -627,3 +627,19 @@ example {a b : ℝ} (ha : 0 < a) :
   exact (Chain.log_shape ha contDiff_id b).1
 
 end CIRClient
+
+#print axioms LSV.Calibration.CIR.LogApprox.lemma_seven
+#print axioms LSV.Calibration.CIR.LogApprox.dynamic_split
+
+namespace CIRClient
+
+open LSV.Calibration.CIR.LogApprox
+
+example {K : ℝ} (hk : 0 ≤ K) :
+    ∃ B ≥ (2:ℝ), ∀ {I : Set ℝ} {Q G E : ℝ × ℝ → ℝ} {τ : MeasureTheory.Measure ℝ}
+      [MeasureTheory.SFinite τ], LogApprox.Flow I 12 Q G E → (∀ᵐ t ∂τ, t ∈ I) →
+      Dynamic.Budget (LogApprox.plane τ) E K → ∀ l ∈ Set.Ioc (0:ℝ) 1,
+      Resolved (law τ Q) (slab I) 3 0 B l (LogApprox.Flow.target Q) (canonical 12 Q l) :=
+  lemma_seven (by norm_num) le_rfl (by norm_num) hk
+
+end CIRClient

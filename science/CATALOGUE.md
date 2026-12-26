@@ -1622,6 +1622,23 @@ after `import LSV.Calibration.CIR.Extraction`. [Lean source](../LSV/Calibration/
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Smooth approximation of the target logarithm (Lemma 7)
+
+`dfm.calibration.cir-log-approximation` · Level B · Certified
+
+**Hypotheses.** Smooth positive density q, continuous flux G with q_t = G_x, a positive-time weight and a common weighted integral bound on a continuous majorant of q, q |q_x/q|^N and q |G/q|^N, for integer N at least 4P and P > 2.
+
+**Conclusion.** A smooth b at each resolution l in (0,1] satisfies |log q - b| ≤ 2l. The weighted Pth moments of the price derivative of the error and of l times the time derivative of b are uniformly bounded.
+
+**Formal proof.** Retain only large increments of logarithms of successive spatial averages with a smooth cutoff. Four interval cells control the average relative to the local mass. Large increments force high score costs, which sum over the active levels.
+
+**Scope.** The moment bound must be uniform over the price flows under consideration. This is a scalar estimate and does not assume or establish the joint inverse-moment bound (M).
+
+Lean declaration `LSV.Calibration.CIR.LogApprox.lemma_seven`
+after `import LSV.Calibration.CIR.LogApproximation`. [Lean source](../LSV/Calibration/CIR/LogApproximation.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Smooth superlinear CIR potential from a first moment
 
 `dfm.calibration.cir-plain-potential` · Level B · Certified

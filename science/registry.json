@@ -2320,6 +2320,31 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-log-approximation",
+      "title": "Smooth approximation of the target logarithm (Lemma 7)",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.LogApprox.lemma_seven",
+      "import_module": "LSV.Calibration.CIR.LogApproximation",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "weighted score",
+        "log density",
+        "dyadic approximation"
+      ],
+      "status": "certified",
+      "hypotheses": "Smooth positive density q, continuous flux G with q_t = G_x, a positive-time weight and a common weighted integral bound on a continuous majorant of q, q |q_x/q|^N and q |G/q|^N, for integer N at least 4P and P > 2.",
+      "conclusion": "A smooth b at each resolution l in (0,1] satisfies |log q - b| ≤ 2l. The weighted Pth moments of the price derivative of the error and of l times the time derivative of b are uniformly bounded.",
+      "proof": "Retain only large increments of logarithms of successive spatial averages with a smooth cutoff. Four interval cells control the average relative to the local mass. Large increments force high score costs, which sum over the active levels.",
+      "limits": "The moment bound must be uniform over the price flows under consideration. This is a scalar estimate and does not assume or establish the joint inverse-moment bound (M).",
+      "related": [
+        "dfm.calibration.cir-chain-rule",
+        "dfm.calibration.cir-dynamic-sum"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",
