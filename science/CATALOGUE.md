@@ -806,6 +806,23 @@ after `import LSV.Calibration.V5.WeakSolution`. [Lean source](../LSV/Calibration
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Compensated endpoint cost on a price strip
+
+`dfm.calibration.cir-vertical-loss` · Level B · Certified
+
+**Hypotheses.** The limiting conditional density has unweighted vertical root energy on every positive time strip.
+
+**Conclusion.** On each compact price strip away from the initial date the qM-weighted squared error of the compensated inverse root mean is little-o of the cutoff radius.
+
+**Formal proof.** Slice the weak derivative, identify the probability profile on almost every fibre and apply the localized score bound with dominated convergence.
+
+**Scope.** This controls the endpoint cost in (8.1). The price slope requires horizontal energy.
+
+Lean declaration `LSV.Calibration.CIR.Sequence.Limit.Energy.loss_limit`
+after `import LSV.Calibration.CIR.VerticalLoss`. [Lean source](../LSV/Calibration/CIR/VerticalLoss.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Conditional Gibbs normalization with a vanishing weight
 
 `dfm.calibration.cir-partition` · Level B · Certified

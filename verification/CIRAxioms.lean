@@ -29,6 +29,8 @@ run_cmd do
 open MeasureTheory LSV LSV.Calibration.CIR
 set_option autoImplicit false
 
+#print axioms LSV.Calibration.CIR.Sequence.Limit.Energy.loss_limit
+#print axioms LSV.Calibration.CIR.Sequence.Limit.Fibre.loss_bounds
 #print axioms LSV.Calibration.CIR.Sequence.limit_exists
 #print axioms LSV.Calibration.CIR.Sequence.Limit.generator_fluxes
 #print axioms LSV.Calibration.CIR.Sequence.Limit.balance

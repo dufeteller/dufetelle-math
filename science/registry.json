@@ -1862,6 +1862,31 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-vertical-loss",
+      "title": "Compensated endpoint cost on a price strip",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Sequence.Limit.Energy.loss_limit",
+      "import_module": "LSV.Calibration.CIR.VerticalLoss",
+      "keywords": [
+        "CIR",
+        "calibration",
+        "weak derivatives",
+        "compensation"
+      ],
+      "status": "certified",
+      "hypotheses": "The limiting conditional density has unweighted vertical root energy on every positive time strip.",
+      "conclusion": "On each compact price strip away from the initial date the qM-weighted squared error of the compensated inverse root mean is little-o of the cutoff radius.",
+      "proof": "Slice the weak derivative, identify the probability profile on almost every fibre and apply the localized score bound with dominated convergence.",
+      "limits": "This controls the endpoint cost in (8.1). The price slope requires horizontal energy.",
+      "related": [
+        "dfm.calibration.cir-integrated-error",
+        "dfm.calibration.cir-time-score-energy",
+        "dfm.calibration.cir-comparison"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

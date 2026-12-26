@@ -101,6 +101,10 @@ open LSV.Calibration.CIR
 #check Sequence.Limit.Approximation.strip_charge
 #check Sequence.Limit.comparison
 #check Sequence.Limit.approximation_strong
+#check Sequence.Limit.Energy.lines
+#check Sequence.Limit.Energy.profiles
+#check Sequence.Limit.Fibre.loss_bounds
+#check Sequence.Limit.Energy.loss_limit
 ~~~
 
 ## Le bord du demi-axe
@@ -404,6 +408,18 @@ Le carré de la norme est la somme des deux carrés. La [forme en différences](
 - [StripWindow](../LSV/Calibration/CIR/StripWindow.lean) majore l’intégrale des fenêtres de rayon $r$ par $2r$ fois celle de la pente au carré. Avec $r=e^K\epsilon$, on obtient (8.2). [StripBand](../LSV/Calibration/CIR/StripBand.lean) choisit une largeur qui équilibre $U/\epsilon$ et $\epsilon V$.
 - Les [tests du crochet](../LSV/Calibration/CIR/BandTest.lean) coïncident avec la valeur absolue hors de la bande. Leur dérivée seconde est majorée en valeur absolue par $C/\epsilon$ et s’annule à l’extérieur. [BandZero](../LSV/Calibration/CIR/BandZero.lean) passe à la limite le long des largeurs choisies, puis à la date initiale.
 - [BandComparison](../LSV/Calibration/CIR/BandComparison.lean) combine le résultat avec la comparaison du facteur et la réalisation sur les entrées prescrites.
+
+## Compensation sur la loi limite (§8.2)
+
+[Energy.lines](../LSV/Calibration/CIR/RootSections.lean) donne, en prix et en facteur, un représentant absolument continu sur chaque segment intérieur. La preuve teste la dérivée faible sur des produits et utilise une famille dénombrable dense pour obtenir un ensemble de sections indépendant du test. La [constante d’intégration](../LSV/Calibration/CIR/LineRepresentative.lean) est fixée par une moyenne sur $[1,2]$, ce qui rend le représentant mesurable en toutes les variables.
+
+Sur presque toute section $(t,x)$, la [densité conditionnelle](../LSV/Calibration/CIR/PhysicalFibre.lean) est $u=p/q$, sa moyenne est $M$ et $h^2=yu/M$. Pour $b_r^2=\int(\chi_r/y)h^2\,dy$, [Fibre.loss_bounds](../LSV/Calibration/CIR/Residual.lean) donne (8.3) pour les deux énergies.
+
+Sous (1.4), [Energy.profiles](../LSV/Calibration/CIR/FibreProfile.lean) construit les profils du lemme 1 avec cette densité et cette moyenne. Leur énergie est exactement l’intégrale de $4y^\nu|\partial_y\sqrt v|^2$. [Energy.loss_limit](../LSV/Calibration/CIR/VerticalLoss.lean) en déduit par convergence dominée, sur toute bande $S$,
+
+$
+\int_S qM(M^{-1/2}-b_r)^2\,dt\,dx=o(r).
+$
 
 ## Portée et vérification
 
