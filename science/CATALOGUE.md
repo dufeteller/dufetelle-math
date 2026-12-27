@@ -2217,6 +2217,23 @@ after `import LSV.Calibration.CIR.DynamicReduction`. [Lean source](../LSV/Calibr
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Uniform energy under (M) from the weak price equation
+
+`dfm.calibration.cir-weak-price-energy` · Level B · Certified
+
+**Hypotheses.** Fix an inverse moment exponent above two, then a sufficiently large time power. Assume the market bounds, spatial Lipschitz continuity of correlation, finite initial exponential price and second factor moments, and common elliptic and price Lipschitz constants. Impose (M) on the constructions satisfying (10.1).
+
+**Conclusion.** Construct solutions satisfying (10.1) for targets with bounded weak second derivative. For each common constant in (M), bound the energies simultaneously without any classical regularity premise on the price density.
+
+**Formal proof.** Convolve the density, its weak derivatives and half flux on interior strips. A tangent inequality preserves the high moments and shifting the time weight costs at most 2^m. Transfer Lemma 7 back on compact boxes using uniform price convergence and L1 convergence of the time derivatives. Absorb the signed term after the two sums.
+
+**Scope.** The inverse moment condition is conditional. This estimate concerns the regularized laws before extraction.
+
+Lean declaration `LSV.Calibration.CIR.Quadratic.Construction.energy_under_M`
+after `import LSV.Calibration.CIR.InteriorEnergy`. [Lean source](../LSV/Calibration/CIR/InteriorEnergy.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Uniform integrability of the approximating factor marginals
 
 `dfm.calibration.cir-first-tail` · Level B · Certified

@@ -2798,6 +2798,32 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-weak-price-energy",
+      "title": "Uniform energy under (M) from the weak price equation",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Quadratic.Construction.energy_under_M",
+      "import_module": "LSV.Calibration.CIR.InteriorEnergy",
+      "keywords": [
+        "CIR",
+        "weak price equation",
+        "conditional inverse moment",
+        "uniform energy",
+        "logarithmic approximation"
+      ],
+      "status": "certified",
+      "hypotheses": "Fix an inverse moment exponent above two, then a sufficiently large time power. Assume the market bounds, spatial Lipschitz continuity of correlation, finite initial exponential price and second factor moments, and common elliptic and price Lipschitz constants. Impose (M) on the constructions satisfying (10.1).",
+      "conclusion": "Construct solutions satisfying (10.1) for targets with bounded weak second derivative. For each common constant in (M), bound the energies simultaneously without any classical regularity premise on the price density.",
+      "proof": "Convolve the density, its weak derivatives and half flux on interior strips. A tangent inequality preserves the high moments and shifting the time weight costs at most 2^m. Transfer Lemma 7 back on compact boxes using uniform price convergence and L1 convergence of the time derivatives. Absorb the signed term after the two sums.",
+      "limits": "The inverse moment condition is conditional. This estimate concerns the regularized laws before extraction.",
+      "related": [
+        "dfm.calibration.cir-dynamic-energy",
+        "dfm.calibration.cir-dynamic-equations",
+        "dfm.calibration.cir-dynamic-estimates"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",
