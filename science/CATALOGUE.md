@@ -6481,6 +6481,40 @@ after `import DufetelleMath.MathematicalFinance.CIRLightEvolutionDiagonal`. [Lea
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Exact marked variance projection at the compensated Gaussian reference
+
+`dfm.finance.cir-compensated-projected-perturbed-markets` · Level B · Certified
+
+**Hypotheses.** The hypotheses of the compensated probability branch, with positive variance below the same frozen cap and integer order n at least two.
+
+**Conclusion.** At every date of each nonempty initial interval, the realized variance including the joint perturbation is integrable. Its integrals against all bounded Borel price tests agree with the target variance under the actual price marginal. This marginal has density one plus the observed zeroth perturbation relative to the reference.
+
+**Formal proof.** The third scalar observation supplies the joint variance correction integrated against the total density. The normalized first moment and the correction sum to the positive denominator after adding the unit term. Cancel that denominator in the price integral and disintegrate over the physical product reference.
+
+**Scope.** The equality concerns the state laws at each date. Identifying a perturbed diffusion law requires the forward equation and a path construction.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_projectedPerturbedMarkets`
+after `import DufetelleMath.MathematicalFinance.CIRProjectedPerturbedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRProjectedPerturbedBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Exact marked variance projection at the stationary reference
+
+`dfm.finance.cir-stationary-projected-perturbed-markets` · Level B · Certified
+
+**Hypotheses.** The hypotheses of the stationary probability branch, including pointwise time continuity of correlation, bounded price derivatives through order s+3 and s at least four. The local variance cap is unchanged.
+
+**Conclusion.** On each nonempty initial interval of the common positive duration, the analytic perturbed branch realizes the target variance against every bounded measurable price test under its actual marginal at each date. Its probability laws form a continuous curve with finite factor moments of every natural order.
+
+**Formal proof.** Read all three scalar moments on the same continuous trace. Apply the marked projection identity and the continuous square density criterion to that trace.
+
+**Scope.** The state radius is common to the initial intervals. The parameter neighborhood may depend on the interval. Path law and pricing identities remain separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_projectedPerturbedMarkets`
+after `import DufetelleMath.MathematicalFinance.CIRProjectedPerturbedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRProjectedPerturbedBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Exact market verification for a finite path list
 
 `dfm.finance.sparse-two-fixing-market-witness` · Level B · Certified

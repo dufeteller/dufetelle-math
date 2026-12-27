@@ -13987,6 +13987,55 @@
         "dfm.finance.cir-compensated-probability-perturbed-markets",
         "dfm.finance.cir-joint-current-trace"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-compensated-projected-perturbed-markets",
+      "title": "Exact marked variance projection at the compensated Gaussian reference",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirCompensatedGaussian_projectedPerturbedMarkets",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRProjectedPerturbedBranches",
+      "keywords": [
+        "CIR",
+        "variance perturbation",
+        "projection",
+        "Gaussian reference",
+        "price marginal"
+      ],
+      "hypotheses": "The hypotheses of the compensated probability branch, with positive variance below the same frozen cap and integer order n at least two.",
+      "conclusion": "At every date of each nonempty initial interval, the realized variance including the joint perturbation is integrable. Its integrals against all bounded Borel price tests agree with the target variance under the actual price marginal. This marginal has density one plus the observed zeroth perturbation relative to the reference.",
+      "proof": "The third scalar observation supplies the joint variance correction integrated against the total density. The normalized first moment and the correction sum to the positive denominator after adding the unit term. Cancel that denominator in the price integral and disintegrate over the physical product reference.",
+      "limits": "The equality concerns the state laws at each date. Identifying a perturbed diffusion law requires the forward equation and a path construction.",
+      "related": [
+        "dfm.finance.cir-compensated-probability-perturbed-markets"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-stationary-projected-perturbed-markets",
+      "title": "Exact marked variance projection at the stationary reference",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirPointwiseStationary_projectedPerturbedMarkets",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRProjectedPerturbedBranches",
+      "keywords": [
+        "CIR",
+        "stationary reference",
+        "variance perturbation",
+        "projection",
+        "price marginal"
+      ],
+      "hypotheses": "The hypotheses of the stationary probability branch, including pointwise time continuity of correlation, bounded price derivatives through order s+3 and s at least four. The local variance cap is unchanged.",
+      "conclusion": "On each nonempty initial interval of the common positive duration, the analytic perturbed branch realizes the target variance against every bounded measurable price test under its actual marginal at each date. Its probability laws form a continuous curve with finite factor moments of every natural order.",
+      "proof": "Read all three scalar moments on the same continuous trace. Apply the marked projection identity and the continuous square density criterion to that trace.",
+      "limits": "The state radius is common to the initial intervals. The parameter neighborhood may depend on the interval. Path law and pricing identities remain separate.",
+      "related": [
+        "dfm.finance.cir-stationary-probability-perturbed-markets",
+        "dfm.finance.cir-compensated-projected-perturbed-markets"
+      ]
     }
   ],
   "open_questions": [
