@@ -5852,6 +5852,40 @@ after `import DufetelleMath.MathematicalFinance.CIRHistoryGenerator`. [Lean sour
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Calibrated marginals of the compensated Gaussian pricing law
+
+`dfm.finance.cir-compensated-calibrated-forward` · Level B · Certified
+
+**Hypotheses.** Positive price scale below the order-independent frozen Gaussian cap, initial exponent and gamma shape above one, positive rate, volatility and horizon, jet index n at least two.
+
+**Conclusion.** The same continuous law giving all analytic marked prices near the origin has, at every date including both endpoints, the physical marginal of the analytic state solving the joint and projected forward equations.
+
+**Formal proof.** Specialize the total trace transfer to the positive reference density and the moving light reference of this branch. Use the score and covariance jets at the required orders.
+
+**Scope.** The parameter neighborhood can depend on the initial interval. Simultaneous strict positivity along paths and the martingale formulation require further arguments. No uniqueness in law among arbitrary solutions is claimed.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_calibratedForwardMarkets`
+after `import DufetelleMath.MathematicalFinance.CIRCalibratedForwardBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCalibratedForwardBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Calibrated marginals of the pointwise stationary pricing law
+
+`dfm.finance.cir-stationary-calibrated-forward` · Level B · Certified
+
+**Hypotheses.** Positive price scale below the stationary local cap, exponent and gamma shape above one, positive rate, volatility and horizon. Reference correlation strictly bounded away from unit modulus, continuous in time at each price, with bounded spatial derivatives through s+3, s at least four.
+
+**Conclusion.** The same continuous law giving all analytic marked prices near the origin has, at every date including both endpoints, the physical marginal of the analytic state solving the joint and projected forward equations.
+
+**Formal proof.** Specialize the total trace transfer to the positive reference density and the moving light reference of this branch. Use the score and covariance jets at the required orders.
+
+**Scope.** The duration is local, with a parameter neighborhood for each interval. Simultaneous strict positivity along paths and the martingale formulation require further arguments. No uniqueness in law among arbitrary solutions is claimed.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_calibratedForwardMarkets`
+after `import DufetelleMath.MathematicalFinance.CIRCalibratedForwardBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCalibratedForwardBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Calibrated path marginals on the compensated CIR market branch
 
 `dfm.finance.cir-compensated-joint-branch` · Level B · Certified
@@ -7634,6 +7668,23 @@ after `import DufetelleMath.MathematicalFinance.CIRFrozenPivotCriterion`. [Lean 
 
 Lean declaration `DufetelleMath.MathematicalFinance.isCIRFibreJet_of_energy`
 after `import DufetelleMath.MathematicalFinance.CIREnergyFibreSeq`. [Lean source](../DufetelleMath/MathematicalFinance/CIREnergyFibreSeq.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### One analytic realization of the forward equations, the path marginals and the marked prices
+
+`dfm.finance.cir-calibrated-path-transfer` · Level B · Certified
+
+**Hypotheses.** Shape above one, positive rate, locally finite band measures and field order at least two. The path forward market has a positive pricing reference with moving light and regular reference data on every positive initial interval. The score and covariance have bounded jets of the indicated orders for every time measure.
+
+**Conclusion.** One analytic state and scalar pair work with one family of corrections and continuous path laws near the origin. Every evaluation marginal equals the state measure. The joint and projected equations, marked prices and adjoint remainders retain the same witnesses and state radius.
+
+**Formal proof.** Keep the state coordinate when projecting both observations of the analytic map. On the common neighborhood recover the total trace from the signed state and nonnegativity. Identify the marginals of the very law used in the marked price identity.
+
+**Scope.** The parameter neighborhood may depend on the initial interval. Equality of marginal measures alone does not imply uniqueness in law.
+
+Lean declaration `DufetelleMath.MathematicalFinance.HasCIRPathForwardMarkets.calibrated`
+after `import DufetelleMath.MathematicalFinance.CIRCalibratedForwardMarkets`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCalibratedForwardMarkets.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

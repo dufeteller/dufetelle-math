@@ -14814,6 +14814,81 @@
         "dfm.finance.cir-perturbed-total-marginal",
         "dfm.finance.cir-perturbed-jet-path-transfer"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-compensated-calibrated-forward",
+      "title": "Calibrated marginals of the compensated Gaussian pricing law",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirCompensatedGaussian_calibratedForwardMarkets",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRCalibratedForwardBranches",
+      "keywords": [
+        "CIR",
+        "continuous paths",
+        "calibrated marginals",
+        "analytic prices",
+        "compensated"
+      ],
+      "hypotheses": "Positive price scale below the order-independent frozen Gaussian cap, initial exponent and gamma shape above one, positive rate, volatility and horizon, jet index n at least two.",
+      "conclusion": "The same continuous law giving all analytic marked prices near the origin has, at every date including both endpoints, the physical marginal of the analytic state solving the joint and projected forward equations.",
+      "proof": "Specialize the total trace transfer to the positive reference density and the moving light reference of this branch. Use the score and covariance jets at the required orders.",
+      "limits": "The parameter neighborhood can depend on the initial interval. Simultaneous strict positivity along paths and the martingale formulation require further arguments. No uniqueness in law among arbitrary solutions is claimed.",
+      "related": [
+        "dfm.finance.cir-compensated-path-forward",
+        "dfm.finance.cir-calibrated-path-transfer"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-stationary-calibrated-forward",
+      "title": "Calibrated marginals of the pointwise stationary pricing law",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirPointwiseStationary_calibratedForwardMarkets",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRCalibratedForwardBranches",
+      "keywords": [
+        "CIR",
+        "continuous paths",
+        "calibrated marginals",
+        "analytic prices",
+        "stationary"
+      ],
+      "hypotheses": "Positive price scale below the stationary local cap, exponent and gamma shape above one, positive rate, volatility and horizon. Reference correlation strictly bounded away from unit modulus, continuous in time at each price, with bounded spatial derivatives through s+3, s at least four.",
+      "conclusion": "The same continuous law giving all analytic marked prices near the origin has, at every date including both endpoints, the physical marginal of the analytic state solving the joint and projected forward equations.",
+      "proof": "Specialize the total trace transfer to the positive reference density and the moving light reference of this branch. Use the score and covariance jets at the required orders.",
+      "limits": "The duration is local, with a parameter neighborhood for each interval. Simultaneous strict positivity along paths and the martingale formulation require further arguments. No uniqueness in law among arbitrary solutions is claimed.",
+      "related": [
+        "dfm.finance.cir-stationary-path-forward",
+        "dfm.finance.cir-calibrated-path-transfer"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-calibrated-path-transfer",
+      "title": "One analytic realization of the forward equations, the path marginals and the marked prices",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.HasCIRPathForwardMarkets.calibrated",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRCalibratedForwardMarkets",
+      "keywords": [
+        "CIR",
+        "forward state",
+        "marginals",
+        "analytic realization",
+        "path prices"
+      ],
+      "hypotheses": "Shape above one, positive rate, locally finite band measures and field order at least two. The path forward market has a positive pricing reference with moving light and regular reference data on every positive initial interval. The score and covariance have bounded jets of the indicated orders for every time measure.",
+      "conclusion": "One analytic state and scalar pair work with one family of corrections and continuous path laws near the origin. Every evaluation marginal equals the state measure. The joint and projected equations, marked prices and adjoint remainders retain the same witnesses and state radius.",
+      "proof": "Keep the state coordinate when projecting both observations of the analytic map. On the common neighborhood recover the total trace from the signed state and nonnegativity. Identify the marginals of the very law used in the marked price identity.",
+      "limits": "The parameter neighborhood may depend on the initial interval. Equality of marginal measures alone does not imply uniqueness in law.",
+      "related": [
+        "dfm.finance.cir-perturbed-market-marginal",
+        "dfm.finance.cir-perturbed-jet-path-transfer"
+      ]
     }
   ],
   "open_questions": [
