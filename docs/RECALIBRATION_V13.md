@@ -16,8 +16,25 @@ de la source est `5ebc093bc21dbb6727fefad99c170637545e2891624044321872703b5c6f4a
 
 L'[inventaire TSV](RECALIBRATION_V13_INVENTORY.tsv) recense les 58 sections,
 l'annexe A, les 85 énoncés déclarés dans les environnements de théorème,
-proposition, lemme ou corollaire, et les 18 équations numérotées. Les
-renvois entre labels viennent de la source TeX. Le recensement des
+proposition, lemme ou corollaire et les 18 formules de la série (1) à (18).
+Les 19 formules portant un numéro de section figurent dans cet inventaire
+pour huit d’entre elles et dans les [compléments](RECALIBRATION_V13_COMPLEMENTS.tsv)
+pour les onze autres. Les parenthèses distinguent par exemple l’inégalité
+(50.1) du théorème 50.1. Une formule rattachée à une preuve ne vaut pas
+un résultat supplémentaire dans le suivi d’avancement.
+
+Le [contrôle des références](../scripts/check_v13_manuscript.py) requiert
+le PDF identifié ci-dessus et `pdftotext`. Il vérifie l’empreinte, la suite
+des sections dans l’inventaire et les pages des 85 énoncés et des 37
+formules. L’option `--graph` exporte les renvois explicites entre lignes.
+Les dépendances implicites des preuves et la correspondance mathématique
+avec les déclarations Lean exigent une analyse distincte.
+
+```sh
+python3 scripts/check_v13_manuscript.py Recalibration_LSV_V13.pdf --graph renvois-v13.json
+```
+
+Les renvois entre labels viennent de la source TeX. Le recensement des
 algorithmes, contre-exemples et identités non numérotés et leur analyse
 mathématique restent en cours. Les entrées en prose prioritaires sont
 suivies explicitement ci-dessous.
