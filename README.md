@@ -163,6 +163,12 @@ rev = "v2.3.0"
 
 ## Citation and licence
 
+For code reuse, cite Romain Dufetelle, *DufetelleMath*, with the exact release
+or commit used. To identify the paper behind a result, run
+`python3 scripts/math_search.py cite dfm.calibration.weak-v5`.
+See [result citations](science/BIBLIOGRAPHY.md) and
+[download BibTeX](science/DufetelleMath.bib).
+
 [CITATION.cff](CITATION.cff) describes version 2.3.0. Earlier releases have
 their own Zenodo records, including [2.0.0](https://zenodo.org/records/24922730)
 (DOI `10.5281/zenodo.24922730`) and [1.0.0](https://doi.org/10.5281/zenodo.24694796).

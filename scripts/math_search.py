@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 
+from citations import catalogue, citation, references
 from knowledge_index import INDEX, REGISTRY, index_configuration, read_registry, sha256, tokenize
 from library_inventory import ROOT, project_sources, source_digest
 
@@ -62,6 +63,7 @@ def search(db: sqlite3.Connection, query: str, domain: str | None, limit: int,
     return [
         {key: declaration[key] for key in ("name", "scientific_id", "domain", "tier",
                                           "sufficient_import", "status")}
+        | {"citation_dois": references(declaration["name"], declaration["module"])}
         for declaration in map(lambda row: json.loads(row[0]), rows)
     ]
 
@@ -146,7 +148,7 @@ def main() -> None:
     found.add_argument("--domain")
     found.add_argument("--internal", action="store_true")
     found.add_argument("--limit", type=int, default=8)
-    for command in ("signature", "imports", "dependencies", "reverse", "card", "related"):
+    for command in ("cite", "signature", "imports", "dependencies", "reverse", "card", "related"):
         command_parser = subcommands.add_parser(command)
         command_parser.add_argument("name")
         if command in ("dependencies", "reverse"):
@@ -178,12 +180,23 @@ def dispatch(args):
         return read_registry()["open_questions"]
     if command == "examples" and args.name is None:
         return [str(path.relative_to(ROOT)) for path in sorted((ROOT / "Examples").glob("*.lean"))]
+    if command == "cite":
+        # Published results are citable even without a local Lean build.
+        entries = registry_by_id()
+        entry = entries.get(args.name) or next(
+            (row for row in entries.values() if row["name"] == args.name), None)
+        if entry:
+            return citation(entry["name"], entry["import_module"])
+        if args.name in catalogue()["results"]:
+            return citation(args.name, None)
     ensure_current(args.index)
     with closing(open_index(args.index)) as db:
         if command == "search":
             return search(db, args.query, args.domain, max(1, args.limit), args.internal)
         declaration = get(db, args.name)
         name = declaration["name"]
+        if command == "cite":
+            return citation(name, declaration["module"])
         if command == "signature":
             return {key: declaration[key] for key in ("name", "universes", "signature",
                                                       "parameters", "conclusion")}
@@ -198,7 +211,8 @@ def dispatch(args):
         entries = registry_by_id()
         entry = entries.get(declaration["scientific_id"])
         if command == "card":
-            return {"declaration": declaration, "editorial": entry}
+            return {"declaration": declaration, "editorial": entry,
+                    "citations": citation(name, declaration["module"])}
         if command == "related":
             return ([get(db, id_)["name"] for id_ in entry["related"]] if entry
                     else reverse(db, name, 5))

@@ -58,6 +58,7 @@ run_logged scientific-catalogue python3 scripts/render_science_catalogue.py --ch
 run_logged permanent-scientific-ids python3 scripts/check_scientific_ids.py
 run_logged knowledge-index python3 scripts/knowledge_index.py --check-imports
 run_logged knowledge-benchmark python3 scripts/benchmark_knowledge.py
+run_logged citation-links python3 scripts/check_citations.py
 run_logged disciplined-import check_import DufetelleMath.StochasticCalculus.BrownianCharacterization LSV.FiniteHorizonBrownian
 run_logged brownian-compatibility lake env lean verification/BrownianCompatibility.lean
 run_logged foundation-boundary lake env lean scripts/CheckFoundations.lean

@@ -12,6 +12,14 @@ Les quatre versions totalisent **49 résultats numérotés reliés à des preuve
 
 Ce pourcentage mesure la couverture des énoncés numérotés. Les remarques, les exemples et les équations intermédiaires sont hors décompte. La correspondance avec les articles est une lecture mathématique. Lean vérifie les énoncés formels avec leurs hypothèses. Certaines preuves passent par des versions conditionnelles, intégrées ou plus générales, et un résultat peut mobiliser plusieurs déclarations.
 
+## Citer les résultats
+
+Les numéros anglais renvoient à [l’article général, version 1.1](https://doi.org/10.5281/zenodo.25661614)
+et à [l’article CIR, version 1.0](https://doi.org/10.5281/zenodo.25671893).
+Les résultats propres au texte français gardent leur numérotation distincte.
+Pour retrouver la référence à partir d’un nom Lean complet, voir le
+[guide de citation](../science/BIBLIOGRAPHY.md).
+
 ## Modèle général
 
 La numérotation est commune à la V5 et à la version anglaise. Les noms ci-dessous sont relatifs à `LSV.Calibration.V5`. Le [guide V5](CALIBRATION_V5.md) détaille les hypothèses (H), (L) et (C), les conditions d’autonomie et d’unicité du facteur, ainsi que les applications ajoutées dans le texte anglais.

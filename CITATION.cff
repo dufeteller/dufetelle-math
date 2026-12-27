@@ -5,6 +5,8 @@ type: software
 authors:
   - family-names: Dufetelle
     given-names: Romain
+    orcid: "https://orcid.org/0009-0004-3385-5942"
+doi: "10.5281/zenodo.25446612"
 version: "2.3.0"
 date-released: "2026-12-20"
 license: CC-BY-4.0

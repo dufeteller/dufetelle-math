@@ -6,6 +6,23 @@ time. The [scientific registry](../science/registry.json) gives editorial
 scope and permanent result IDs. The compiled Lean environment supplies
 names, signatures, dependencies and axioms.
 
+## Cite results you reuse
+
+Run this command from the repository root. Registered results and the named
+theorems in the [citation map](../science/citations.json) work without a Lean build.
+
+```sh
+python3 scripts/math_search.py cite dfm.calibration.cir-first-weak
+python3 scripts/math_search.py cite LSV.Calibration.V5.strong_existence
+```
+
+Search hits include `citation_dois`. A result card includes `citations`.
+Use the returned `research` DOI and `locator` near a claim that relies on the
+paper. Cite the `software` DOI and the exact checkout for code reuse. Deduplicate
+references by DOI. If no paper is mapped, do not infer one from a keyword.
+The [guide](../science/BIBLIOGRAPHY.md) gives examples and
+[BibTeX entries](../science/DufetelleMath.bib).
+
 ## Retrieve and check
 
 With Lean and Mathlib installed at the repository pins, generate the two
