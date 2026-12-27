@@ -10,6 +10,7 @@
   Prove the positive-moment estimates and the logarithmic reduction
   (56)–(60) of Section 9.3. Control the discarded terms in (65) and
   prove the second telescoping limit (67) for the retained terms.
+  Derive the mass estimates (69)–(72) and the time bound in (76).
 
 - Add [CIR boundary estimates](docs/CALIBRATION_CIR.md), the sharp inverse
   moment threshold, the trace obstruction, conditional mass compensation

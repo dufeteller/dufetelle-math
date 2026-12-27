@@ -852,3 +852,10 @@ example : Nonempty (LSV.Calibration.CIR.Truncated.Orders (1/4) (11/2)) :=
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_sixty_five
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_sixty_seven
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.local_limit
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.absolute_step
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_sixty_nine
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_seventy
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_seventy_one
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.edgeWeight_budget
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_seventy_two
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_seventy_six_time

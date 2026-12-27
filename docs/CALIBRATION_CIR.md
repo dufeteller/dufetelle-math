@@ -279,6 +279,13 @@ open LSV.Calibration.CIR
 #check Quadratic.Construction.estimate_sixty_five
 #check Quadratic.Construction.estimate_sixty_seven
 #check Quadratic.Construction.local_limit
+#check Quadratic.Construction.absolute_step
+#check Quadratic.Construction.estimate_sixty_nine
+#check Quadratic.Construction.estimate_seventy
+#check Quadratic.Construction.estimate_seventy_one
+#check Quadratic.Construction.edgeWeight_budget
+#check Quadratic.Construction.estimate_seventy_two
+#check Quadratic.Construction.estimate_seventy_six_time
 ~~~
 
 ## Le bord du demi-axe
@@ -1012,6 +1019,15 @@ Pour $r=2^{-n}$, la [comparaison (61)](../LSV/Calibration/CIR/CrossingLevels.lea
 * On [construit les produits finis](../LSV/Calibration/CIR/CrossingProduct.lean) dans la variable logarithmique. À chaque étape la différence entre les deux produits successifs, multipliée par $f_r$, et sa dérivée en prix [s’annulent hors de $E_s$](../LSV/Calibration/CIR/CrossingSupport.lean). La [borne (63) par différence](../LSV/Calibration/CIR/CrossingParts.lean) et [l’intégrale (64)](../LSV/Calibration/CIR/CrossingBudget.lean) donnent un facteur sommable $s^{\delta_*/2}$, à un facteur logarithmique près.
 * À $r$ fixé le [produit se stabilise](../LSV/Calibration/CIR/CrossingLimit.lean) presque partout. On passe à la limite contre le score de la cible lisse. [L’estimation (65)](../LSV/Calibration/CIR/CrossingTotal.lean) contrôle la somme des valeurs absolues pour toutes les échelles par $C N^{1-1/(2b)-1/P}$, avec $P$ l’ordre entier de (56). La preuve conserve ici la plus petite puissance de $N$ de (64).
 * Pour la partie conservée, [moving et increment](../LSV/Calibration/CIR/LocalisedMass.lean) représentent $H_s/q$ et $D_s/q$ de (66), avec un zéro initial. Le second télescopage converge vers $\Pi_\infty f_r$ dans $L^2(\mathcal Q)$ conformément à (67). [local_limit](../LSV/Calibration/CIR/LocalisedPair.lean) donne la convergence des couplages à cible fixée. L’estimation uniforme de cette seconde partie reste à établir.
+
+## Taille des incréments localisés dans le théorème 3 anglais
+
+Pour chaque paire $(n,i)$, on prend $r=2^{-n}$ et $s=2^{-(n+i+1)}$. Les indices croissent vers les échelles fines. Les preuves suivantes portent sur les valeurs des incréments. L’équation d’évolution (68) intervient plus tard, pour traiter le reste de l’approximation de $\log q$.
+
+* [Les deux bornes (69)](../LSV/Calibration/CIR/LocalisedStep.lean) comparent la différence des masses à sa taille absolue et à sa taille relative à la plus fine. La première utilise la compensation au bord. Dans la seconde, on applique (57) lorsque $s(1+I)\le1$ et la comparaison des masses voisines ailleurs.
+* [La décomposition (70)](../LSV/Calibration/CIR/LocalisedSplit.lean) sépare le changement de masse de la variation du produit. Le premier incrément utilise directement $\Pi_{r/2}=1$. Sur $E_s$ on a une borne inférieure strictement positive pour $\Delta_s$. On en déduit [la majoration de $|D_s|/q$ dans (71)](../LSV/Calibration/CIR/LocalisedValue.lean) avec le poids $\omega_s=\sqrt{U^0_{2s}}+\mathbf1_{E_s}$. Ce poids est compris entre zéro et deux et son [intégrale quadratique](../LSV/Calibration/CIR/LocalisedWeight.lean) est en $O(s^\nu)$.
+* [La région active](../LSV/Calibration/CIR/LocalisedRatios.lean) impose toutes les coupures jusqu’à $2s$. Sur cette région, (72) donne les deux bornes simultanées sur $L_s/L_j$, pour chaque $s\le j\le r$. En dehors de la région l’incrément est nul.
+* Le [calcul de Hölder à trois facteurs](../LSV/Calibration/CIR/LocalisedHolder.lean) donne [la première ligne de (76)](../LSV/Calibration/CIR/LocalisedTime.lean) pour tout champ $w$ dont $\int(|w|/W)^P\,d\mathcal Q$ est bornée. Avec $w=\partial_t b_l$ et $W=l^{-1-\epsilon_0}$ on obtient $C l^{-1-\epsilon_0}s^{1/2+\nu d}\sqrt N$.
 
 ## Portée et vérification
 
