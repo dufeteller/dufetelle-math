@@ -1979,20 +1979,20 @@ after `import LSV.Calibration.V5.Rotation`. [Lean source](../LSV/Calibration/V5/
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
-### Parabolic interior gradient estimate with divergence forcing in Lp for p ≥ 2
+### Parabolic interior gradient estimate with divergence forcing for every 1 < p < ∞
 
 `dfm.calibration.cir-interior-lp` · Level B · Certified
 
-**Hypotheses.** A regular scalar flow on the unit backward box with elliptic diffusion Lipschitz in space, bounded drift, spatial flux A Zₓ + D Z + F, and real p ≥ 2.
+**Hypotheses.** A regular strip solution of ∂ₜZ = ∂ₓ(A Zₓ + D Z + F) with elliptic A Lipschitz in space and bounded D. The inner region has a fixed size bound and a positive parabolic margin inside a compact outer region, up to the terminal date.
 
-**Conclusion.** The pth power of the interior gradient norm is controlled by a constant times the sum of the pth powers of the solution and forcing norms on the outer box.
+**Conclusion.** For every real p > 1, the interior Lp norm of the spatial derivative is bounded by C times the sum of the outer Lp norms of Z and F. The constant is uniform in the position, solution and coefficients with common bounds.
 
-**Formal proof.** Use Caccioppoli and spatial freezing on every larger window. A disjoint Vitali selection controls the exceptional set. Dyadic descent and integration of the quadratic tails give the result above two, with the energy bound at two.
+**Formal proof.** Use Caccioppoli at two, then Vitali selection and dyadic integration of quadratic tails above two. Below two, solve the adjoint problem for finite cosine tests, integrate by parts and take a norming limit. Parabolic rescaling and subdivision remove the smallness condition on the Lipschitz constant.
 
-**Scope.** Normalized interior windows. The flow has bounded measurable representatives and continuous gradient. The estimate does not depend on their pointwise bounds.
+**Scope.** The strip class has bounded measurable representatives, a continuous gradient and the time identity for the derivative of the flux. The estimate applies to the regular flows used in CIR Lemma 2.
 
-Lean declaration `LSV.Calibration.CIR.InteriorLp.interior_ge_two`
-after `import LSV.Calibration.CIR.InteriorHigh`. [Lean source](../LSV/Calibration/CIR/InteriorHigh.lean)
+Lean declaration `LSV.Calibration.CIR.InteriorLp.estimate_sixteen`
+after `import LSV.Calibration.CIR.InteriorLp`. [Lean source](../LSV/Calibration/CIR/InteriorLp.lean)
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 

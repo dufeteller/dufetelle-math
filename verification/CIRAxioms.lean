@@ -1131,3 +1131,25 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.InteriorLp.Dual.pairing
 #print axioms LSV.Calibration.CIR.InteriorLp.Dual.norm_limit
 #print axioms LSV.Calibration.CIR.InteriorLp.Dual.local_power
+
+namespace CIRClient
+open LSV.Calibration.CIR.InteriorLp
+open LSV.Calibration.V5.Parabolic
+
+/-- Below the energy exponent, on translated rectangles of arbitrary aspect ratio. -/
+theorem gradient_three_halves :
+    ∃ B > (0:ℝ), ∀ (z : Pt) {S : Set Pt} {W : Strip S} {A D F : Field},
+      IsCompact S → panel z (1/8+(1/10)^2) (1/3+1/10) ⊆ S →
+      Local (1/4) 4 20 3 W A D F →
+      lp (panel z (1/8) (1/3)) W.g (3/2) ≤ B*(lp S W.u (3/2) + lp S F (3/2)) := by
+  obtain ⟨B,hB,h⟩ := estimate_sixteen (by norm_num : (0:ℝ) < 1/4) 4 20
+    (by norm_num : (0:ℝ) ≤ 3) (by norm_num : (1:ℝ) < 3/2) (by norm_num : (0:ℝ) < 1)
+    (by norm_num : (0:ℝ) < 1/10)
+  refine ⟨B,hB,?_⟩
+  intro z S W A D F hs he H
+  exact h (rectangles (by norm_num) (by norm_num) hs he) H
+end CIRClient
+#print axioms CIRClient.gradient_three_halves
+#print axioms LSV.Calibration.CIR.InteriorLp.power_estimate
+#print axioms LSV.Calibration.CIR.InteriorLp.interior_all
+#print axioms LSV.Calibration.CIR.InteriorLp.estimate_sixteen

@@ -66,6 +66,7 @@ import LSV.Calibration.CIR.DensityCover
 import LSV.Calibration.CIR.InteriorHigh
 import LSV.Calibration.CIR.DualBudget
 import LSV.Calibration.CIR.DualWindow
+import LSV.Calibration.CIR.InteriorLp
 import LSV.Calibration.CIR.GainScales
 import LSV.Calibration.CIR.GainThreshold
 import LSV.Calibration.CIR.HolderObstruction

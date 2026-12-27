@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Complete CIR Lemma 2, French (3.4) and English (16), for every real
+  p > 1 with constants uniform over translated rectangles. Exercise the
+  result at p = 3/2 in the CIR verification client.
+
 - Prove the low exponent estimate on an interior window under a small
   diffusion Lipschitz bound by duality and approximation of norming tests.
 
