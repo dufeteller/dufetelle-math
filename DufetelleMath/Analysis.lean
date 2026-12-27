@@ -136,6 +136,10 @@ import Foundations.Analysis.DiagonalPairFamily
 import Foundations.Analysis.DenseBilinearExtension
 import Foundations.Analysis.AnalyticSquareIncrement
 import Foundations.Analysis.AnalyticObservedRoot
+import Foundations.Analysis.AnalyticLeibnizAction
+import Foundations.Analysis.IncompleteParameterBranch
+import Foundations.Analysis.QuadraticSlice
+import Foundations.Analysis.AnalyticPerturbationOfQuadratic
 import Foundations.Analysis.LinearRelations
 import Foundations.Analysis.AnalyticFluxCombination
 import Foundations.Analysis.UniformQuadraticBranch

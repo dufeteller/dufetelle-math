@@ -5359,6 +5359,40 @@ after `import DufetelleMath.MathematicalFinance.WeightedBorelMarkedPrice`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analytic continuation of the augmented CIR equations with a marked denominator
+
+`dfm.finance.cir-perturbed-quadratic-system` · Level B · Certified
+
+**Hypotheses.** The state and scalar algebra are complete. The real normed parameter space need not be complete. The original quadratic radius conditions and center bound hold. The marked denominator and source corrections are analytic at each state over the zero parameter and vanish there.
+
+**Conclusion.** The state and two scalar increments solve the perturbed system analytically near zero and are locally unique together. The original small solution is recovered at zero. The equations retain (1+z)(1+kx+m)=(1+h)(1+px) and (1+w)²=1+z.
+
+**Formal proof.** Use the exact preconditioned equation with the market slot shifted by −(1+z)m. On the zero parameter slice the known quadratic solution gives an interior point and a partial derivative within one half of the identity. Contraction in the state and formal analytic inversion yield a local branch.
+
+**Scope.** This is an abstract continuation result. The physical branch, positivity and pricing statements require further identifications.
+
+Lean declaration `DufetelleMath.MathematicalFinance.BanachLSV.exists_analytic_cirPerturbedSystem`
+after `import DufetelleMath.MathematicalFinance.CIRQuadraticPerturbationBranch`. [Lean source](../DufetelleMath/MathematicalFinance/CIRQuadraticPerturbationBranch.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Analytic correction to the normalized price and covariance sources
+
+`dfm.finance.cir-joint-coefficient-correction` · Level B · Certified
+
+**Hypotheses.** Shape ν above one, positive rate and horizon, locally finite physical measures and order n at least two. The reference price score and covariance coefficient have bounded price jets through n+1 and n+2 respectively.
+
+**Conclusion.** For every scalar pair and state the correction is jointly analytic at zero coefficient perturbation. It vanishes there. Its two physical terms use the reference covariance and the unit-correlation covariance. Both retain the underlying pure and product observations at both weights.
+
+**Formal proof.** Use the principal source operators for the terms differentiated on the joint multiplier. Add the terms differentiated on the reference source, then substitute the two analytic increments of the covariance profile.
+
+**Scope.** The scalar inputs and the state are free arguments. The quotient and fixed point must be connected to these sources.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPairedEnergyJet_jointCoefficientCorrection`
+after `import DufetelleMath.MathematicalFinance.CIRJointCoefficientCorrection`. [Lean source](../DufetelleMath/MathematicalFinance/CIRJointCoefficientCorrection.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic covariance increments at arbitrary reference correlation
 
 `dfm.finance.cir-joint-covariance-profile` · Level B · Certified

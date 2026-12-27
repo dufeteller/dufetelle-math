@@ -49,7 +49,9 @@ theorem exists_analyticSquareIncrement [CompleteSpace E] (M : E →L[ℝ] E →L
   rw [hz] at hfa hf₀ he
   exact ⟨f,hfa,hf₀,he⟩
 
-private theorem analyticInverse_zero {F f : E → E} (h₀ : F 0 = 0)
+/-- A local right inverse tending to zero has a convergent expansion at zero
+whenever the derivative there is a continuous linear equivalence. -/
+theorem analyticInverse_zero {F f : E → E} (h₀ : F 0 = 0)
     (ha : AnalyticAt ℝ F 0) {d : E ≃L[ℝ] E} (hd : HasStrictFDerivAt F (d : E →L[ℝ] E) 0)
     (hf : Tendsto f (𝓝 0) (𝓝 0)) (hr : ∀ᶠ x in 𝓝 (0 : E), F (f x) = x) :
     AnalyticAt ℝ f 0 := by
