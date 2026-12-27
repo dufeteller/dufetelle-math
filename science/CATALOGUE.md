@@ -5954,6 +5954,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLocalEvolutionCenterTransport
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Common Feller and correlation margins for normed CIR perturbations
+
+`dfm.finance.cir-perturbed-coefficient-ball` · Level B · Certified
+
+**Hypotheses.** Shape ν above one, positive rate and volatility, reference correlation bound r strictly below one. Set κ = ξ² rate / 2 and θ = ν / rate.
+
+**Conclusion.** One positive radius δ at most one half, independent of order and time horizon, keeps r+δ strictly below one and retains at least half the strict Feller margin. On the coefficient ball it controls volatility, drift, variance and correlation and gives the inverse power generator inequality on the full admissible exponent interval.
+
+**Formal proof.** Intersect the scalar Feller budget with half the available correlation margin. Apply the coordinate estimates in the product supremum norm, then the drift and diffusion comparisons.
+
+**Scope.** These are coefficient and generator bounds. The law and its positivity require an evolution argument.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirPerturbedCoefficientBall`
+after `import DufetelleMath.MathematicalFinance.CIRPerturbedCoefficientBall`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedCoefficientBall.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Compact Galerkin spans of the physical zero-marginal CIR graph
 
 `dfm.finance.cir-physical-centered-galerkin-spans` · Level B · Certified
@@ -6954,6 +6971,23 @@ after `import DufetelleMath.MathematicalFinance.CIRScalarRelativeExpansion`. [Le
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirPairedFluxJet_jointMultiplier`
 after `import DufetelleMath.MathematicalFinance.CIRJointFluxOperator`. [Lean source](../DufetelleMath/MathematicalFinance/CIRJointFluxOperator.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Joint realization of signed CIR perturbations on the weak market domain
+
+`dfm.finance.cir-perturbed-market-branches` · Level B · Certified
+
+**Hypotheses.** Shape above one, positive rate, locally finite physical measures, a family of normalized perturbed branches on positive initial intervals, and the coefficient budget at the chosen reference correlation bound.
+
+**Conclusion.** Each interval admits an analytic map of the weak market and the four coefficient perturbations to the state and two scalar increments. One closed ball supports the signed observations, the marked moment, the pointwise coefficient bounds and the quadratic and Lipschitz remainder estimates. The state radius is common to the initial intervals.
+
+**Formal proof.** Pull back by the linear market embedding. Separate the signed rank term using the original moments and evaluate the extra currents at the full scalar profiles. Restrict the joint realization to the coefficient ball.
+
+**Scope.** The joint parameter radius can depend on the interval. Positivity of the total density, construction of the law and perturbed prices remain separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.HasCIRInitialPerturbedBranches.weakMarket`
+after `import DufetelleMath.MathematicalFinance.CIRPerturbedMarketBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedMarketBranches.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

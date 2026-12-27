@@ -13836,6 +13836,57 @@
         "dfm.finance.cir-compensated-perturbed-branch",
         "dfm.finance.cir-perturbed-quadratic-system"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-perturbed-coefficient-ball",
+      "title": "Common Feller and correlation margins for normed CIR perturbations",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirPerturbedCoefficientBall",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPerturbedCoefficientBall",
+      "keywords": [
+        "CIR",
+        "Feller",
+        "correlation",
+        "variance",
+        "inverse power"
+      ],
+      "hypotheses": "Shape ν above one, positive rate and volatility, reference correlation bound r strictly below one. Set κ = ξ² rate / 2 and θ = ν / rate.",
+      "conclusion": "One positive radius δ at most one half, independent of order and time horizon, keeps r+δ strictly below one and retains at least half the strict Feller margin. On the coefficient ball it controls volatility, drift, variance and correlation and gives the inverse power generator inequality on the full admissible exponent interval.",
+      "proof": "Intersect the scalar Feller budget with half the available correlation margin. Apply the coordinate estimates in the product supremum norm, then the drift and diffusion comparisons.",
+      "limits": "These are coefficient and generator bounds. The law and its positivity require an evolution argument.",
+      "related": [
+        "dfm.finance.cir-compensated-perturbed-branch",
+        "dfm.finance.cir-stationary-perturbed-branch"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-perturbed-market-branches",
+      "title": "Joint realization of signed CIR perturbations on the weak market domain",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.HasCIRInitialPerturbedBranches.weakMarket",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPerturbedMarketBranches",
+      "keywords": [
+        "CIR",
+        "weak market",
+        "two weights",
+        "analyticity",
+        "Taylor remainder"
+      ],
+      "hypotheses": "Shape above one, positive rate, locally finite physical measures, a family of normalized perturbed branches on positive initial intervals, and the coefficient budget at the chosen reference correlation bound.",
+      "conclusion": "Each interval admits an analytic map of the weak market and the four coefficient perturbations to the state and two scalar increments. One closed ball supports the signed observations, the marked moment, the pointwise coefficient bounds and the quadratic and Lipschitz remainder estimates. The state radius is common to the initial intervals.",
+      "proof": "Pull back by the linear market embedding. Separate the signed rank term using the original moments and evaluate the extra currents at the full scalar profiles. Restrict the joint realization to the coefficient ball.",
+      "limits": "The joint parameter radius can depend on the interval. Positivity of the total density, construction of the law and perturbed prices remain separate.",
+      "related": [
+        "dfm.finance.cir-perturbed-coefficient-ball",
+        "dfm.finance.cir-compensated-perturbed-branch",
+        "dfm.finance.cir-stationary-perturbed-branch"
+      ]
     }
   ],
   "open_questions": [
