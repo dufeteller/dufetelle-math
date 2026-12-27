@@ -8657,6 +8657,23 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformScalarPriceTimeReprese
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform small-time estimate for the total vertical CIR perturbation
+
+`dfm.finance.cir-total-vertical-flux` · Level B · Certified
+
+**Hypotheses.** The paired vertical jet assumptions with ε ≤ 1 and arbitrary paired order n. The reference before perturbation has density one in the physical energy coordinates.
+
+**Conclusion.** The paired source has horizontal component zero and vertical component equal to the normalized current on 1+u with its actual weak derivatives. Its norm is at most C ε (√T + ‖u‖), with C = cirTotalVerticalFluxConstant ν rate ξ independent of n, T and the localization centers.
+
+**Formal proof.** Use the constant energy representative in Bochner time to recover the factor √T. Its current has zero weak price derivative. Add the paired fluctuation jet, assemble both source components and estimate the explicit maximum of the two weights.
+
+**Scope.** This bound concerns the additional vertical factor current. It does not assert analytic dependence of the complete calibrated branch.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirTotalVerticalFlux_small`
+after `import DufetelleMath.MathematicalFinance.CIRSmallVerticalFlux`. [Lean source](../DufetelleMath/MathematicalFinance/CIRSmallVerticalFlux.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform stationary local CIR inverse on the physical price path
 
 `dfm.finance.cir-stationary-local-price-path-inverse-budget` · Level B · Certified
@@ -8926,6 +8943,23 @@ after `import DufetelleMath.MathematicalFinance.CIRWeightedHardy`. [Lean source]
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirMovingLightVerticalForm_tail_control`
 after `import DufetelleMath.MathematicalFinance.CIRMovingVerticalFormDiagonal`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingVerticalFormDiagonal.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Vertical factor current on both physical CIR price jets
+
+`dfm.finance.cir-paired-vertical-jet` · Level B · Certified
+
+**Hypotheses.** Shape ν above one, positive rate, T ≥ 0 and locally finite energy measures on both weights. The drift and volatility increments are smooth for positive factors. They and the Euler derivative of the volatility increment are pointwise continuous in time and bounded in absolute value by ε.
+
+**Conclusion.** For any paired order n the normalized vertical current on the fluctuation has compatible weak price jets through n+1 on the light weight and n on the heavy weight. Both budgets are at most cirFactorCurrentBound ν rate ξ ε times the paired energy norm.
+
+**Formal proof.** Restriction between weights and changes of price center preserve the state and both gradients almost everywhere. Apply the bounded physical current at each center to all weak price coordinates, then transport its component formula.
+
+**Scope.** The input is the fluctuation. The equilibrium contribution is treated in the full vertical flux.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirTwoWeightVerticalJet`
+after `import DufetelleMath.MathematicalFinance.CIRPairedVerticalJet`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPairedVerticalJet.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
