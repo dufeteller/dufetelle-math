@@ -7008,6 +7008,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalMomentExpansion`. [Le
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Joint and marginal forward equations for the compensated branch with marked propagators
+
+`dfm.finance.cir-compensated-priced-forward` · Level B · Certified
+
+**Hypotheses.** Positive price scale below the order-independent frozen Gaussian cap, initial exponent and gamma shape above one, positive rate, volatility and horizon, jet index n at least two.
+
+**Conclusion.** On each initial interval up to the full horizon, a single analytic realization provides positive probability states, their marked projection, perturbed rates and generator, both forward equations and the marked variational propagators. The state radius is common to all these intervals.
+
+**Formal proof.** Use the physical compensated reference and its mass balance. Transfer the joint and marginal identities along the same scalar projection used to construct the perturbed adjoint. The compensated correlation bound is one half.
+
+**Scope.** The parameter neighborhood can depend on the initial interval. Stochastic pricing still requires identifying these propagators with the path law.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_pricedForwardMarkets`
+after `import DufetelleMath.MathematicalFinance.CIRPricedForwardBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPricedForwardBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Joint and marginal forward equations for the compensated market branch
 
 `dfm.finance.cir-compensated-market-forward` · Level B · Certified
@@ -7022,6 +7039,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalMomentExpansion`. [Le
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_forwardMarketBranch`
 after `import DufetelleMath.MathematicalFinance.CIRForwardMarketBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRForwardMarketBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Joint and marginal forward equations for the stationary branch with marked propagators
+
+`dfm.finance.cir-stationary-priced-forward` · Level B · Certified
+
+**Hypotheses.** Positive price scale below the stationary local cap, exponent and gamma shape above one, positive rate, volatility and horizon. Reference correlation strictly bounded away from unit modulus, continuous in time at each price, with bounded spatial derivatives through s+3, s at least four.
+
+**Conclusion.** On every positive initial interval of the local duration, the same analytic branch gives a probability state, the marked projection, rates and generator, the joint and marginal forward equations, and marked variational propagators. The state radius is uniform over these intervals.
+
+**Formal proof.** Restrict the reference correlation and use its price jet bounds and mass balance to identify the joint and scalar forward equations for the state already used in the marked adjoint.
+
+**Scope.** The duration is local, with a parameter neighborhood for each interval. The identification with expected prices under a continuous law remains separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_pricedForwardMarkets`
+after `import DufetelleMath.MathematicalFinance.CIRPricedForwardBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPricedForwardBranches.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
@@ -7294,6 +7328,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPricedPerturbedBranches`. [Le
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_pricedPerturbedMarkets`
 after `import DufetelleMath.MathematicalFinance.CIRPricedPerturbedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPricedPerturbedBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Mass and generator identity for the signed evolution of perturbed CIR forms
+
+`dfm.finance.cir-perturbed-pricing-evolution` · Level B · Certified
+
+**Hypotheses.** Gamma shape above one, positive rate and horizon, locally finite central light measure, a unique form adjoint, a band reference and identification of the perturbed equation at each interior date.
+
+**Conclusion.** A single positive linear evolution is uniquely determined by the form steps. It composes on ordered dates and has continuous pivot traces on each subinterval. Every signed pivot datum satisfies the moving mass identity and the integrated perturbed generator identity, with integrable generator pairing.
+
+**Formal proof.** Recover each shifted trace by uniqueness. Test the pivot action with the moving ratio alone and then with its product with a generator probe. Integrate both balances over the time shift and identify the two endpoints.
+
+**Scope.** Uniqueness concerns the form steps. A physical application requires the single-date equation. A continuous path law and its identification with prices require separate arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.HasCIRUniqueFormAdjoint.perturbedEvolution`
+after `import DufetelleMath.MathematicalFinance.CIRPerturbedPricingEvolution`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedPricingEvolution.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

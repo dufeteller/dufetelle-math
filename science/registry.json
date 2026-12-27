@@ -14381,6 +14381,79 @@
         "dfm.finance.cir-physical-perturbed-adjoint",
         "dfm.finance.cir-compensated-priced-perturbations"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-compensated-priced-forward",
+      "title": "Joint and marginal forward equations for the compensated branch with marked propagators",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirCompensatedGaussian_pricedForwardMarkets",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPricedForwardBranches",
+      "keywords": [
+        "CIR",
+        "compensated Gaussian",
+        "analytic branch",
+        "perturbed adjoint",
+        "forward equation"
+      ],
+      "hypotheses": "Positive price scale below the order-independent frozen Gaussian cap, initial exponent and gamma shape above one, positive rate, volatility and horizon, jet index n at least two.",
+      "conclusion": "On each initial interval up to the full horizon, a single analytic realization provides positive probability states, their marked projection, perturbed rates and generator, both forward equations and the marked variational propagators. The state radius is common to all these intervals.",
+      "proof": "Use the physical compensated reference and its mass balance. Transfer the joint and marginal identities along the same scalar projection used to construct the perturbed adjoint. The compensated correlation bound is one half.",
+      "limits": "The parameter neighborhood can depend on the initial interval. Stochastic pricing still requires identifying these propagators with the path law.",
+      "related": [
+        "dfm.finance.cir-compensated-priced-perturbations"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-stationary-priced-forward",
+      "title": "Joint and marginal forward equations for the stationary branch with marked propagators",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirPointwiseStationary_pricedForwardMarkets",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPricedForwardBranches",
+      "keywords": [
+        "CIR",
+        "stationary",
+        "analytic branch",
+        "perturbed adjoint",
+        "forward equation"
+      ],
+      "hypotheses": "Positive price scale below the stationary local cap, exponent and gamma shape above one, positive rate, volatility and horizon. Reference correlation strictly bounded away from unit modulus, continuous in time at each price, with bounded spatial derivatives through s+3, s at least four.",
+      "conclusion": "On every positive initial interval of the local duration, the same analytic branch gives a probability state, the marked projection, rates and generator, the joint and marginal forward equations, and marked variational propagators. The state radius is uniform over these intervals.",
+      "proof": "Restrict the reference correlation and use its price jet bounds and mass balance to identify the joint and scalar forward equations for the state already used in the marked adjoint.",
+      "limits": "The duration is local, with a parameter neighborhood for each interval. The identification with expected prices under a continuous law remains separate.",
+      "related": [
+        "dfm.finance.cir-stationary-priced-perturbations",
+        "dfm.finance.cir-compensated-priced-forward"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-perturbed-pricing-evolution",
+      "title": "Mass and generator identity for the signed evolution of perturbed CIR forms",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.HasCIRUniqueFormAdjoint.perturbedEvolution",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPerturbedPricingEvolution",
+      "keywords": [
+        "CIR",
+        "perturbed adjoint",
+        "signed mass",
+        "evolution",
+        "generator"
+      ],
+      "hypotheses": "Gamma shape above one, positive rate and horizon, locally finite central light measure, a unique form adjoint, a band reference and identification of the perturbed equation at each interior date.",
+      "conclusion": "A single positive linear evolution is uniquely determined by the form steps. It composes on ordered dates and has continuous pivot traces on each subinterval. Every signed pivot datum satisfies the moving mass identity and the integrated perturbed generator identity, with integrable generator pairing.",
+      "proof": "Recover each shifted trace by uniqueness. Test the pivot action with the moving ratio alone and then with its product with a generator probe. Integrate both balances over the time shift and identify the two endpoints.",
+      "limits": "Uniqueness concerns the form steps. A physical application requires the single-date equation. A continuous path law and its identification with prices require separate arguments.",
+      "related": [
+        "dfm.finance.cir-physical-perturbed-adjoint"
+      ]
     }
   ],
   "open_questions": [
