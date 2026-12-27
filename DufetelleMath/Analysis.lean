@@ -201,6 +201,11 @@ import Foundations.Analysis.MeasurablePivotForm
 import Foundations.Analysis.BoundedPivotAction
 import Foundations.Analysis.AffinePivotFamily
 import Foundations.Analysis.LinearPivotFamily
+import Foundations.Analysis.BoundedMeasurableFields
+import Foundations.Analysis.BoundedFieldObservation
+import Foundations.Analysis.AnalyticBoundedFields
+import Foundations.Analysis.CompleteBoundedFields
+import Foundations.Analysis.SmallAnalyticFields
 import Foundations.Analysis.AnalyticPriceDiscs
 import Foundations.Analysis.FixedMarkedPrice
 import Foundations.Analysis.PivotActionTrace

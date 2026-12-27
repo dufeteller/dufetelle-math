@@ -5342,6 +5342,23 @@ after `import DufetelleMath.MathematicalFinance.CompactDupireSurface`. [Lean sou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analytic action of the physical factor current on every selected interval
+
+`dfm.finance.cir-analytic-vertical-action` · Level B · Certified
+
+**Hypotheses.** Light graph with gamma shape above one and positive rate. A measurable selection of dates and an analytic factor perturbation in the space controlling its Euler derivative.
+
+**Conclusion.** One analytic local action has the three physical vertical coefficients at every selected date. The spatial bound is twice the vertical Hardy constant times the norm of the transformed factor direction at the market. It is independent of the schedule.
+
+**Formal proof.** Read the three classes as bounded linear functions of the transformed direction. Compose their time action with the analytic factor square and use the negative-part identity on the closed graph.
+
+**Scope.** A realization of the vertical contribution to the propagator. It needs to be added to the reference and the two other corrections.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirAnalyticVerticalAction`
+after `import DufetelleMath.MathematicalFinance.CIRAnalyticVerticalAction`. [Lean source](../DufetelleMath/MathematicalFinance/CIRAnalyticVerticalAction.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic bounded Borel coupon prices on weighted traces
 
 `dfm.finance.weighted-borel-marked-price` · Level B · Certified
@@ -8705,6 +8722,23 @@ after `import DufetelleMath.MathematicalFinance.CIRScalarJetFibreProducts`. [Lea
 
 Lean declaration `DufetelleMath.MathematicalFinance.isInvertible_cirLightFullEvolution_of_diagonals`
 after `import DufetelleMath.MathematicalFinance.CIRLightEvolutionFromDiagonals`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightEvolutionFromDiagonals.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Uniform analytic price and covariance currents for physical perturbation jets
+
+`dfm.finance.cir-physical-joint-action` · Level B · Certified
+
+**Hypotheses.** Bounded measurable reference score, covariance and corrected price derivative on the light graph. Analytic scalar jet profiles of order at least two and analytic joint directions vanishing at the initial parameter. The price test score has a fixed essential bound.
+
+**Conclusion.** Every sufficiently close market admits an analytic local action with the four exact Leibniz coefficients, including the price derivative of the joint multiplier. A single bound can be made arbitrarily small before choosing the length, measurable clock and test score. The scalar increments need not vanish at the reference.
+
+**Formal proof.** Keep pointwise representatives in the complete algebra of bounded measurable fields. Read the value and first price derivative by bounded linear maps and multiply analytically. Identify each selected spatial class on the whole factor line and apply the bounded current action.
+
+**Scope.** This constructs each joint contribution separately. Combining all contributions with the reference action and establishing the path law and pricing identities require further steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.eventually_cirPhysicalJointAction`
+after `import DufetelleMath.MathematicalFinance.CIRPhysicalJointAction`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalJointAction.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
