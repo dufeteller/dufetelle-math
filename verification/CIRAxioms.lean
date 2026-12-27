@@ -1,4 +1,5 @@
 import LSV.Calibration.CIR
+import LSV.Calibration.V5.CallPrices
 import LSV.Calibration.V5.Logarithmic
 
 /-! Audit all declarations in the new modules and exercise the public API. -/
@@ -1041,3 +1042,43 @@ theorem critical_mass.{u} {D : Market} {P : Parameters} {μ : ProbabilityMeasure
 
 end CIRClient
 #print axioms CIRClient.critical_mass
+
+namespace CIRClient
+
+open LSV.Interval.Clock LSV.Calibration Real Set
+variable {D : Market} {P : Parameters} {μ : ProbabilityMeasure (ℝ × ℝ)}
+  {F : Reference D P μ} {h : F.Curve} {Q : ProbabilityMeasure (Paths D.T)}
+
+/-- In particular, Theorem 1(i) suffices for (E2) even with an accessible boundary. -/
+theorem call_price (hs : h.WeakSolution Q) (t : Icc (0:ℝ) D.T) {K : ℝ} (hk : 0 ≤ K) :
+    Integrable (fun z => max (exp (z t).1 - K) 0) (Q : Measure (Paths D.T)) ∧
+    (∫ z, max (exp (z t).1 - K) 0 ∂(Q : Measure (Paths D.T))) =
+      ∫ x, max (exp x-K) 0 ∂((D.target P).prices μ t : Measure ℝ) := by
+  constructor
+  · refine (hs.true_price.integrable t).mono'
+      ((((ContinuousMap.measurable_eval t).fst.exp.sub measurable_const).max
+        measurable_const).aestronglyMeasurable) (ae_of_all _ fun z => ?_)
+    rw [Real.norm_of_nonneg (le_max_right _ _)]
+    exact max_le (sub_le_self _ hk) (exp_pos _).le
+  rw [← hs.projected t,integral_map (ContinuousMap.measurable_eval t).fst.aemeasurable
+    (show Measurable (fun x => max (exp x-K) 0) by fun_prop).aestronglyMeasurable]
+
+/-- Agreement across the two articles requires the same scalar data only.
+The joint initial distributions and the two factor state spaces may differ. -/
+theorem same_calls (hs : h.WeakSolution Q)
+    {d : V5.Data} {U : V5.Potential d} {E : V5.Directions d} {B : V5.Bounds U E}
+    {H : V5.Target d} {ν : ProbabilityMeasure (ℝ × ℝ)} {R : ℝ → ProbabilityMeasure ℝ}
+    (S : V5.Solution H B ν R) (ht : D.T = d.T) (ha : D.a = d.a)
+    (h₀ : μ.map Prod.fst = ν.map Prod.fst) (t : Icc (0:ℝ) D.T) {K : ℝ} (hk : 0 ≤ K) :
+    (∫ z, max (exp (z t).1 - K) 0 ∂(Q : Measure (Paths D.T))) =
+      S.call ⟨t.val,ht ▸ t.property⟩ K := by
+  have he : V5.PriceEquation D.a D.T R := by rw [ha,ht]; exact S.scalar
+  have hi := ((D.target P).scalar_proposition μ).1
+  have hu := (D.target P).unique_prices (Q := (D.target P).prices μ)
+    (Classical.choose_spec ((D.target P).coupling μ)) he
+    (hi.trans (h₀.trans S.initial_projection.symm)) t.property
+  rw [(call_price hs t hk).2,S.call_price,hu]
+
+end CIRClient
+#print axioms CIRClient.call_price
+#print axioms CIRClient.same_calls

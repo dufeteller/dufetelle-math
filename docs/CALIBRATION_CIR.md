@@ -19,6 +19,16 @@ On suppose le prix initial intégrable, $Y_0\ge0$ et $\nu=2\kappa\theta/\sigma^2
 
 L’[unicité anglaise](../LSV/Calibration/CIR/PrescribedMean.lean) concerne les lois ayant le même champ de moyenne conditionnelle presque partout pour $q(t,x)\,dt\,dx$. Lorsque la corrélation dépend du prix, on prescrit le brownien du facteur et son complément orthogonal. Lorsque la corrélation dépend seulement du temps, on peut aussi prescrire le brownien du prix et son complément.
 
+## Prix des calls européens
+
+Pour toute échéance $t\in[0,T]$ et tout prix d’exercice $K\ge0$, [CIRClient.call_price](../verification/CIRAxioms.lean) vérifie que le paiement est intégrable et que
+
+$$
+\mathbb E[(e^{X_t}-K)_+]=\int_{\mathbb R}(e^x-K)_+\,Q_t(dx).
+$$
+
+Le théorème 1(i) anglais suffit, même si le facteur commence en zéro. [CIRClient.same_calls](../verification/CIRAxioms.lean) compare ce prix à celui de toute [solution V5](CALIBRATION_V5.md) de même horizon, même variance locale cible et même loi initiale du log-prix. Les facteurs et les lois initiales jointes peuvent différer. La preuve utilise l’unicité de la marginale scalaire. Elle ne requiert aucune égalité des moyennes conditionnelles des deux modèles.
+
 ## Utilisation
 
 ~~~lean
@@ -1352,7 +1362,7 @@ Le critère précédent s’applique donc au poids $t f(x) h(s)\sqrt{a_*}$. Les 
 
 ## Portée et vérification
 
-Dans le texte français, les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 s’appliquent à toute loi faible calibrée sous leurs hypothèses respectives. Les trois propositions du §9 sont démontrées. Pour le théorème 4, la construction quadratique, (10.1) et la séparation du terme régulier sous (M) sont établies uniformément sur les cibles régularisées. La sommation et le transfert donnent la borne uniforme en énergie sous (M) à partir de l’équation faible du prix. Le lemme 6 est établi sous ses hypothèses locales et le lemme 7 uniformément pour les densités classiques des cibles lisses. Les bornes (10.2) à (10.8), le double télescopage et les estimations (10.10) à (10.13) sont démontrés. Au §10.5, la convergence étroite, la projection en prix, la convergence forte des densités et le passage dans l’équation jointe sont établis. La borne (1.4) est établie sur la limite. Le théorème 4 est démontré sous (M), y compris la construction sur les trajectoires et la réalisation forte. Sa variante du §10.6 est établie sous (M) et (10.16). Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Dans le texte français, les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 s’appliquent à toute loi faible calibrée sous leurs hypothèses respectives. Les trois propositions du §9 sont démontrées. Pour le théorème 4, la construction quadratique, (10.1) et la séparation du terme régulier sous (M) sont établies uniformément sur les cibles régularisées. La sommation et le transfert donnent la borne uniforme en énergie sous (M) à partir de l’équation faible du prix. Le lemme 6 est établi sous ses hypothèses locales et le lemme 7 uniformément pour les densités classiques des cibles lisses. Les bornes (10.2) à (10.8), le double télescopage et les estimations (10.10) à (10.13) sont démontrés. Au §10.5, la convergence étroite, la projection en prix, la convergence forte des densités et le passage dans l’équation jointe sont établis. La borne (1.4) est établie sur la limite. Le théorème 4 est démontré sous (M), y compris la construction sur les trajectoires et la réalisation forte. Sa variante du §10.6 est établie sous (M) et (10.16). Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4), reprise en (16) du texte anglais pour un second membre seulement dans $L^p$, et la formule de translation (6.6) ne sont pas isolées comme lemmes. La preuve des bornes de flux utilise directement les noyaux centrés. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible et la réalisation forte sous (T) et sous 2(ii) depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
 

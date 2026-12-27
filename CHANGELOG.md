@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Check equality of European call prices across the V5 and closed
+  half-line CIR constructions for the same scalar data, including
+  the first-moment setting of CIR Theorem 1(i).
+
 - Extend French CIR Theorem 3 to any calibrated weak law under its
   weighted energy and boundary hypotheses. Allow either criterion on
   each strip and prove uniqueness at a prescribed conditional mean.
