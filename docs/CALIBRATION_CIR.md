@@ -1,6 +1,25 @@
 # Calibration LSV avec facteur CIR sans condition de Feller
 
-Ce guide suit le manuscrit *Calibration LSV avec facteur CIR sans condition de Feller*. Les preuves de ce chapitre se trouvent dans [LSV/Calibration/CIR](../LSV/Calibration/CIR). Les deux résultats d’existence du manuscrit concernent une loi **jointe**. Les propriétés d’une marginale CIR ou d’une densité conditionnelle ne donnent pas à elles seules cette loi.
+Ce guide rapproche *Calibration LSV avec facteur CIR sans condition de Feller* et *Exact Calibration of Local Stochastic Volatility Models with a CIR Factor*. Les [preuves Lean](../LSV/Calibration/CIR) construisent une loi jointe du log-prix et de la variance. Le cas d’un facteur confiné dans un intervalle ouvert est traité dans le [guide V5](CALIBRATION_V5.md).
+
+## Choisir un résultat d’existence
+
+On suppose le prix initial intégrable, $Y_0\ge0$ et $\nu=2\kappa\theta/\sigma^2>0$. Les hypothèses de base (H) et (R) de la version anglaise autorisent une corrélation borélienne uniformément séparée de $\pm1$. Pour les résultats forts, on ajoute la régularité en prix (R′). Le tableau indique les conditions supplémentaires.
+
+| Texte et résultat | Hypothèse supplémentaire | Conclusion et entrée Lean |
+| --- | --- | --- |
+| Anglais, th. 1(i) | $\mathbb E Y_0<\infty$ | [Existence faible, densité d’occupation et vraie martingale](../LSV/Calibration/CIR/FirstDensity.lean) |
+| Français, th. 1 et anglais, th. 1(ii) | $\mathbb E Y_0^b<\infty$, $b>1+1/\min(1,\nu)$ | [Existence faible avec énergie pondérée](../LSV/Calibration/CIR/WeakEnergy.lean) |
+| Deux textes, th. 2(i) et cor. 1 | Premier moment et condition (T), notamment si $\partial_t a$ ou $\partial_{xx}a$ est bornée | [Réalisation forte et comparaison](../LSV/Calibration/CIR/FixedExistence.lean) |
+| Deux textes, th. 2(ii) | Premier moment et $\partial_x a$ uniformément $s$-höldérienne. Le seuil passe de $s>1/2$ à $s>1/(2+\nu)$, avec $s<1$ | [Gain issu de la marginale CIR](../LSV/Calibration/CIR/GainExistence.lean) |
+| Français, th. 3 | Loi construite avec énergie pondérée et compensation près de zéro | [Réalisation forte de cette loi](../LSV/Calibration/CIR/MassCompensation.lean) |
+| Français, th. 4 | Second moment et estimation uniforme (M) avec $p_*>2$ | [Construction par régularisation](../LSV/Calibration/CIR/TheoremFour.lean) et [variante du §10.6](../LSV/Calibration/CIR/TheoremDispersion.lean) |
+| Anglais, th. 3 | $\mathbb E Y_0^b<\infty$, $b>\max(3,1+1/\nu)$ | [Réalisation forte pour tout indice positif](../LSV/Calibration/CIR/MassExistence.lean) |
+| Anglais, cor. 2 | $\nu>1$, $\mathbb E Y_0^b<\infty$, $b>1$ et $1/b+1/\nu<1$ | [Critère direct de réalisation forte](../LSV/Calibration/CIR/DirectCriterion.lean) |
+
+L’[unicité anglaise](../LSV/Calibration/CIR/PrescribedMean.lean) concerne les lois ayant le même champ de moyenne conditionnelle presque partout pour $q(t,x)\,dt\,dx$. Lorsque la corrélation dépend du prix, on prescrit le brownien du facteur et son complément orthogonal. Lorsque la corrélation dépend seulement du temps, on peut aussi prescrire le brownien du prix et son complément.
+
+## Utilisation
 
 ~~~lean
 import LSV.Calibration.CIR

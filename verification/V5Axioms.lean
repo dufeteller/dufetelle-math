@@ -419,3 +419,19 @@ example (H : CIRLoading.Inputs) (O : CIRLoading.Orders H) (hz : H.g₁ = 0)
           (CIRLoading.density3 S) := by
   obtain ⟨B,hB,S,_,_,_,h⟩ := O.reciprocal_existence.{0} hz A μ hi
   exact ⟨B,S,h,fun _ r hd hr hu => CIRLoading.regular3 S hz hd ((hB r).mpr ⟨hr,hu⟩)⟩
+
+#print axioms LSV.Calibration.V5.CIRLoading.Orders.from_reciprocal
+#print axioms LSV.Calibration.V5.CIRLoading.start3
+#print axioms LSV.Calibration.V5.CIRLoading.Inputs3.coefficients
+#print axioms LSV.Calibration.V5.CIRLoading.Inputs3.deterministic
+#print axioms LSV.Calibration.V5.CIRLoading.on_price_inputs
+
+example (C : CIRLoading.Inputs3) (A : Target (CIRLoading.data C.inputs)) :
+    let μ : ProbabilityMeasure (ℝ × ℝ) := ⟨Measure.dirac (0,1),inferInstance⟩
+    let ν := CIRLoading.toCIR (H := C.inputs) C.hg μ
+    ∃ (O : CIRLoading.Orders C.inputs) (B : Bounds O.potential (CIRLoading.directions C.inputs))
+      (S : Solution A B ν (A.prices ν)),
+      Selected S ∧ S.Calibrated ∧ CIRLoading.StrongPrice3.{0} S ∧ CIRLoading.Strong3.{0} S := by
+  apply C.deterministic.{0} A _ (v := 1) one_pos
+  · exact (ae_dirac_iff (by measurability)).mpr rfl
+  · exact integrable_dirac (by simp)

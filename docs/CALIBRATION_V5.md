@@ -25,6 +25,9 @@ open LSV.Calibration.V5
 #check CIRLoading.Orders.reciprocal_existence
 #check CIRLoading.three_halves
 #check CIRLoading.exact_reciprocal
+#check CIRLoading.Inputs3.deterministic
+#check CIRLoading.Orders.from_reciprocal
+#check CIRLoading.start3
 #check CIRLoading.canonical3
 #check CIRLoading.regular3
 #check CIRLoading.deterministic
@@ -473,6 +476,8 @@ Avec $X_0=0$ et $Y_0$ de densité $y^{-2}\mathbf 1_{\{y\ge1\}}$, le moment de $U
 
 ## Applications du texte anglais
 
+Cette section couvre le §2.5 de *Exact Calibration of Local Stochastic Volatility Models*. Le [guide CIR](CALIBRATION_CIR.md) traite séparément le cas où le facteur peut atteindre zéro.
+
 Le théorème 1 et le corollaire 1 du texte anglais général reposent sur les mêmes conditions (H), (L) et (C). Les applications du §2.5 utilisent les mêmes types de solutions.
 
 ### Prix des calls (E2)
@@ -507,6 +512,12 @@ p_{X,D}(t,x,v)=\frac{g_2^2}{v^2}\,p_{X,Y}(t,x,g_2^2/v).
 $$
 
 La formule vaut pour la loi canonique et pour toute réalisation de cette loi. Sur chaque bande $0<a\le v\le b$, sans restriction sur le prix, [Change.LocalSobolev](../LSV/Calibration/V5/ReciprocalRegularity.lean) fournit des prolongements de la racine dans $L^r_t W^{1,r}$ et de la densité dans $L^r_t W^{1,1}$ après chaque date $\delta>0$. Le [jacobien](../LSV/Calibration/V5/ReciprocalMeasure.lean) intervient dans le transport de la mesure. La dérivée verticale utilise le signe négatif de la dérivée de l’inversion. On le retrouve dans les [tests faibles](../LSV/Calibration/V5/ReciprocalWeak.lean). La [borne des normes](../LSV/Calibration/V5/ReciprocalNorm.lean) dépend de la bande.
+
+#### Partir des paramètres du modèle 3/2
+
+[Inputs3.deterministic](../LSV/Calibration/V5/ThreeHalvesTable.lean) prend directement la dérive $a_3D-b_3D^2$, la diffusion $\sigma_3D^{3/2}$ et la corrélation de rendement $\rho_3$. Pour $a_3,\sigma_3>0$, $b_3>-\sigma_3^2/2$ et $|\rho_3|<1$, toute variance initiale déterministe strictement positive convient. Le prix initial peut être aléatoire et intégrable. Pour une loi initiale jointe aléatoire de $(X_0,D_0)$, [Orders.from_reciprocal](../LSV/Calibration/V5/ThreeHalvesPrice.lean) demande $\mathbb E[e^{X_0}+D_0^{-m}+D_0^p]<\infty$ avec les ordres ci-dessus. La transformation de la loi initiale est inversée par la même application. Le théorème `start3` restitue cette loi exactement.
+
+Les deux conventions réalisent une même loi. Avec [StrongPrice3](../LSV/Calibration/V5/ThreeHalvesPrice.lean), on prescrit $(W,\widehat W^\perp)$ et le [bruit du facteur](../LSV/Calibration/V5/ThreeHalvesPair.lean) est $\widehat B=\rho_3 W+\sqrt{1-\rho_3^2}\widehat W^\perp$. La corrélation du CIR auxiliaire vaut $\rho=-\rho_3$. La [combinaison des intégrales](../LSV/Calibration/V5/ThreeHalvesNoise.lean) est justifiée par leurs crochets et l’unicité de l’intégrale stochastique. Avec [Strong3](../LSV/Calibration/V5/ThreeHalvesTheorem.lean), on prescrit directement le bruit de la variance et son complément.
 
 ### Bergomi à un facteur (§2.5.3)
 

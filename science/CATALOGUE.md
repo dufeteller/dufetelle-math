@@ -2744,6 +2744,23 @@ after `import LSV.Calibration.CIR.DynamicEnergy`. [Lean source](../LSV/Calibrati
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Three-halves calibration in the original model parameters
+
+`dfm.calibration.three-halves-inputs` · Level B · Certified
+
+**Hypotheses.** Spatially Lipschitz target satisfying (H), positive initial variance, integrable initial price, positive a and σ, b > −σ²/2 and absolute return correlation below one.
+
+**Conclusion.** Both Brownian conventions realize one calibrated law for the full three-halves range. The price-first driver of the variance is the prescribed correlated combination.
+
+**Formal proof.** Combine the two actual CIR integrals by their bracket identities and uniqueness, reflect the orthogonal input and use the reciprocal Itô theorem.
+
+**Scope.** The deterministic-start result allows random initial prices. Orders.from_reciprocal gives the random-start statement with the two moment requirements.
+
+Lean declaration `LSV.Calibration.V5.CIRLoading.Inputs3.deterministic`
+after `import LSV.Calibration.V5.ThreeHalvesTable`. [Lean source](../LSV/Calibration/V5/ThreeHalvesTable.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
 ### Three-halves occupation density and local Sobolev regularity
 
 `dfm.calibration.three-halves-density` · Level B · Certified

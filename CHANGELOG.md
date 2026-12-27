@@ -149,6 +149,8 @@
   on prescribed factor-first Brownian inputs, including the sign change.
   Transport the occupation density and both Sobolev estimates locally
   on positive variance strips in the new coordinates.
+  Add the price-first realization and direct three-halves parameters.
+  Include the CIR client and its transitive axiom audit in verify.sh.
 - Prove weak and strong lognormal SABR calibration in §2.5.2 and equality
   of European call prices across calibrated models in (E2).
 

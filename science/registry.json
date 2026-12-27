@@ -3828,6 +3828,30 @@
       "guide": "docs/CALIBRATION_V5.md"
     },
     {
+      "id": "dfm.calibration.three-halves-inputs",
+      "title": "Three-halves calibration in the original model parameters",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.CIRLoading.Inputs3.deterministic",
+      "import_module": "LSV.Calibration.V5.ThreeHalvesTable",
+      "keywords": [
+        "3/2",
+        "price Brownian input",
+        "three-halves",
+        "deterministic start"
+      ],
+      "status": "certified",
+      "hypotheses": "Spatially Lipschitz target satisfying (H), positive initial variance, integrable initial price, positive a and σ, b > −σ²/2 and absolute return correlation below one.",
+      "conclusion": "Both Brownian conventions realize one calibrated law for the full three-halves range. The price-first driver of the variance is the prescribed correlated combination.",
+      "proof": "Combine the two actual CIR integrals by their bracket identities and uniqueness, reflect the orthogonal input and use the reciprocal Itô theorem.",
+      "limits": "The deterministic-start result allows random initial prices. Orders.from_reciprocal gives the random-start statement with the two moment requirements.",
+      "related": [
+        "dfm.calibration.three-halves",
+        "dfm.calibration.three-halves-density"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",
