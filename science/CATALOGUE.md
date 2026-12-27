@@ -1343,7 +1343,7 @@ after `import Foundations.Analysis.DenseInitialPivotEquation`. [Lean source](../
 
 **Scope.** The difference quotient bound is required in the entire time graph.
 
-Lean declaration `Foundations.Analysis.exists_zeroTraceTimeGraph_spatialDerivative_of_differenceBound`
+Lean declaration `DufetelleMath.Analysis.exists_zeroTraceTimeGraph_spatialDerivative_of_differenceBound`
 after `import Foundations.Analysis.ZeroTraceSpatialDerivative`. [Lean source](../Foundations/Analysis/ZeroTraceSpatialDerivative.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)

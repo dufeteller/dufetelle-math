@@ -8683,7 +8683,7 @@
       "title": "Weak spatial derivative in the zero-trace Bochner evolution graph",
       "domain": "analysis",
       "tier": "B",
-      "name": "Foundations.Analysis.exists_zeroTraceTimeGraph_spatialDerivative_of_differenceBound",
+      "name": "DufetelleMath.Analysis.exists_zeroTraceTimeGraph_spatialDerivative_of_differenceBound",
       "import_module": "Foundations.Analysis.ZeroTraceSpatialDerivative",
       "keywords": [
         "Bochner graph",
