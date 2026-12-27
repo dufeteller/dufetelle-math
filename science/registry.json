@@ -13887,6 +13887,56 @@
         "dfm.finance.cir-compensated-perturbed-branch",
         "dfm.finance.cir-stationary-perturbed-branch"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-joint-current-trace",
+      "title": "Physical light-band trace of the joint price and covariance currents",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirJointSourceAction_light",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRJointCurrentTrace",
+      "keywords": [
+        "CIR",
+        "light band",
+        "price derivative",
+        "covariance",
+        "Leibniz rule"
+      ],
+      "hypotheses": "Shape ν above one, positive rate and horizon, locally finite physical measures, bounded reference score and covariance jets, and the joint action of the paired flux operators.",
+      "conclusion": "At almost every date in each light band the value and derivative of each multiplier enter the corresponding channel by the product rule. Both channels act on the total state, including the unit lift.",
+      "proof": "Read the principal pair and differentiated pair separately, identify their sums on the light trace and apply the scalar Leibniz identity pointwise.",
+      "limits": "The result identifies the two horizontal source channels. The vertical factor current uses its own Hardy realization.",
+      "related": [
+        "dfm.finance.cir-joint-coefficient-correction",
+        "dfm.finance.cir-perturbed-market-branches"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-perturbed-evolution-criterion",
+      "title": "Energy and locality criterion with all three perturbation currents",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.hasCIRPerturbedEvolutionAt_of_currents",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPerturbedEvolutionCriterion",
+      "keywords": [
+        "CIR",
+        "Gårding",
+        "negative part",
+        "Hardy",
+        "perturbation"
+      ],
+      "hypotheses": "In one light band the reference local form has the stated Gårding estimate. The two joint coefficient quadruples and the vertical field meet the indicated smallness bounds. The total state satisfies the homogeneous equation with these forms at the date considered.",
+      "conclusion": "The same form in the equation retains one quarter of the input energy margin and satisfies the negative-part identity. The associated time-graph criterion gives nonnegative total pivot traces at every date when the input margin and shift are nonnegative and the pointwise condition holds almost everywhere.",
+      "proof": "Bound each joint divergence by the uniform light load and flux constants. Apply the perturbation inequality twice and add the three locality identities. Choose the resulting forms date by date for the negative-part test.",
+      "limits": "Applying this criterion to the analytic branches still requires realizing the bounded classes and identifying the total equation with these exact coefficients.",
+      "related": [
+        "dfm.finance.cir-joint-current-trace",
+        "dfm.finance.cir-perturbed-coefficient-ball"
+      ]
     }
   ],
   "open_questions": [

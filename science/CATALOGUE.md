@@ -6396,6 +6396,23 @@ after `import DufetelleMath.MathematicalFinance.CIRTimeGraphShiftWeakDerivative`
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Energy and locality criterion with all three perturbation currents
+
+`dfm.finance.cir-perturbed-evolution-criterion` · Level B · Certified
+
+**Hypotheses.** In one light band the reference local form has the stated Gårding estimate. The two joint coefficient quadruples and the vertical field meet the indicated smallness bounds. The total state satisfies the homogeneous equation with these forms at the date considered.
+
+**Conclusion.** The same form in the equation retains one quarter of the input energy margin and satisfies the negative-part identity. The associated time-graph criterion gives nonnegative total pivot traces at every date when the input margin and shift are nonnegative and the pointwise condition holds almost everywhere.
+
+**Formal proof.** Bound each joint divergence by the uniform light load and flux constants. Apply the perturbation inequality twice and add the three locality identities. Choose the resulting forms date by date for the negative-part test.
+
+**Scope.** Applying this criterion to the analytic branches still requires realizing the bounded classes and identifying the total equation with these exact coefficients.
+
+Lean declaration `DufetelleMath.MathematicalFinance.hasCIRPerturbedEvolutionAt_of_currents`
+after `import DufetelleMath.MathematicalFinance.CIRPerturbedEvolutionCriterion`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedEvolutionCriterion.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Energy lift of the centered moment in the light CIR rank current
 
 `dfm.finance.cir-projected-rank-profile` · Level B · Certified
@@ -7430,6 +7447,23 @@ after `import DufetelleMath.MathematicalFinance.CIRBandStepsGenerator`. [Lean so
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirPairedEnergyJet_scalarPivotProduct`
 after `import DufetelleMath.MathematicalFinance.CIRPhysicalPivotProduct`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalPivotProduct.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Physical light-band trace of the joint price and covariance currents
+
+`dfm.finance.cir-joint-current-trace` · Level B · Certified
+
+**Hypotheses.** Shape ν above one, positive rate and horizon, locally finite physical measures, bounded reference score and covariance jets, and the joint action of the paired flux operators.
+
+**Conclusion.** At almost every date in each light band the value and derivative of each multiplier enter the corresponding channel by the product rule. Both channels act on the total state, including the unit lift.
+
+**Formal proof.** Read the principal pair and differentiated pair separately, identify their sums on the light trace and apply the scalar Leibniz identity pointwise.
+
+**Scope.** The result identifies the two horizontal source channels. The vertical factor current uses its own Hardy realization.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirJointSourceAction_light`
+after `import DufetelleMath.MathematicalFinance.CIRJointCurrentTrace`. [Lean source](../DufetelleMath/MathematicalFinance/CIRJointCurrentTrace.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
