@@ -175,7 +175,7 @@ or commit used. To identify the paper behind a result, run
 See [result citations](science/BIBLIOGRAPHY.md) and
 [download BibTeX](science/DufetelleMath.bib).
 
-[CITATION.cff](CITATION.cff) describes version 2.4.0. Earlier releases have
+[CITATION.cff](CITATION.cff) describes [version 2.4.0 on Zenodo](https://doi.org/10.5281/zenodo.25682936). Earlier releases have
 their own Zenodo records, including [2.3.0](https://doi.org/10.5281/zenodo.25446612), [2.0.0](https://zenodo.org/records/24922730)
 (DOI `10.5281/zenodo.24922730`) and [1.0.0](https://doi.org/10.5281/zenodo.24694796).
 Use the [concept DOI](https://doi.org/10.5281/zenodo.24694795) to refer to the project across releases.

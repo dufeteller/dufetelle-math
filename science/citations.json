@@ -48,6 +48,14 @@
       "year": 2026,
       "version": "0.21",
       "bibtex_key": "Dufetelle2026Book"
+    },
+    "release_240": {
+      "title": "DufetelleMath: A Formal Mathematics Library in Lean 4",
+      "doi": "10.5281/zenodo.25682936",
+      "type": "Software",
+      "year": 2026,
+      "version": "2.4.0",
+      "bibtex_key": "Dufetelle2026Release240"
     }
   },
   "results": {

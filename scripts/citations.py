@@ -32,7 +32,8 @@ def citation(name, module):
     if "third_party" in refs:
         return {"name": name, **refs}
     record = {"name": name, "author": data["author"], "orcid": data["orcid"],
-              "software": data["works"]["software"]}
+              "software": data["works"]["software"],
+              "archived_release": data["works"]["release_240"]}
     if "research" in refs:
         link = data["results"][name]
         record["research"] = dict(data["works"][link["work"]], locator=link["locator"])

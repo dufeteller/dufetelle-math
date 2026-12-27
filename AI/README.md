@@ -18,7 +18,7 @@ python3 scripts/math_search.py cite LSV.Calibration.V5.strong_existence
 
 Search hits include `citation_dois`. A result card includes `citations`.
 Use the returned `research` DOI and `locator` near a claim that relies on the
-paper. Cite the `software` DOI and the exact checkout for code reuse. Deduplicate
+paper. Cite the `software` DOI and the exact checkout for code reuse. Use `archived_release` when citing that specific version. Deduplicate
 references by DOI. If no paper is mapped, do not infer one from a keyword.
 The [guide](../science/BIBLIOGRAPHY.md) gives examples and
 [BibTeX entries](../science/DufetelleMath.bib).
