@@ -1128,3 +1128,6 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.InteriorLp.Dual.solve
 #print axioms LSV.Calibration.CIR.InteriorLp.Dual.approximate
 #print axioms LSV.Calibration.CIR.InteriorLp.Dual.bounded_profile
+#print axioms LSV.Calibration.CIR.InteriorLp.Dual.pairing
+#print axioms LSV.Calibration.CIR.InteriorLp.Dual.norm_limit
+#print axioms LSV.Calibration.CIR.InteriorLp.Dual.local_power

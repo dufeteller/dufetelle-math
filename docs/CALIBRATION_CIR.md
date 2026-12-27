@@ -172,6 +172,7 @@ open LSV.Calibration.CIR
 #check InteriorLp.interior_ge_two
 #check InteriorLp.Dual.approximate
 #check InteriorLp.Dual.bounded_profile
+#check InteriorLp.Dual.local_power
 #check Morrey.estimate_six_six
 #check Morrey.uniform_translations
 #check Morrey.approximation
@@ -831,6 +832,8 @@ Sur chaque rectangle élargi, les [extrema](../LSV/Calibration/CIR/DensityExtrem
 La preuve de [l’estimation d’oscillation](../LSV/Calibration/CIR/InteriorSharp.lean) utilise les moyennes quadratiques sur les rectangles plus grands. Le [recouvrement de Vitali](../LSV/Calibration/CIR/InteriorVitali.lean) et la [descente dyadique](../LSV/Calibration/CIR/InteriorDescent.lean) donnent une [inégalité de distribution](../LSV/Calibration/CIR/InteriorDistribution.lean). Son [intégration](../LSV/Calibration/CIR/InteriorAbsorb.lean) traite les exposants strictement supérieurs à deux. Le cas $p=2$ découle de Caccioppoli.
 
 Pour $1<p<2$, l’exposant conjugué $q=p/(p-1)$ est supérieur à deux. [Dual.approximate](../LSV/Calibration/CIR/DualDensity.lean) approche tout test continu par des sommes de cosinus et construit la solution adjointe correspondante, à bord nul. Le coefficient de diffusion gelé peut dépendre mesurablement du temps. [Dual.bounded_profile](../LSV/Calibration/CIR/DualBudget.lean) majore les intégrales de $|V|^q$ et $|V_x|^q$ par celle de la force, avec une constante indépendante du nombre de modes.
+
+La [dualité](../LSV/Calibration/CIR/DualPairing.lean) renverse le temps et multiplie le gradient par un poids polynomial nul au bord. L’intégration par parties en espace utilise une extension lipschitzienne à chaque date. La [limite des tests](../LSV/Calibration/CIR/DualLimit.lean) et l’[absorption](../LSV/Calibration/CIR/DualAbsorb.lean) donnent [Dual.local_power](../LSV/Calibration/CIR/DualWindow.lean) sur une fenêtre où le poids est minoré, sous un seuil de Lipschitz uniforme.
 
 ## Régularité spatiale du prix et tests d’intégrale nulle (§6.3)
 

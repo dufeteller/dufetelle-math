@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Prove the low exponent estimate on an interior window under a small
+  diffusion Lipschitz bound by duality and approximation of norming tests.
+
 - Construct adjoint solutions for dense continuous tests and bound their
   spatial derivatives uniformly in the number of modes for every q > 2.
 
