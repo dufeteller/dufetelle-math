@@ -14282,6 +14282,56 @@
         "dfm.finance.cir-joint-current-action",
         "dfm.finance.cir-analytic-vertical-action"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-form-adjoint-evolution",
+      "title": "Positive evolution from marked adjoints with a unique spatial form",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.HasCIRFormAdjoint.evolution",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRFormEvolution",
+      "keywords": [
+        "CIR",
+        "marked propagator",
+        "positive evolution",
+        "composition",
+        "time shift"
+      ],
+      "hypotheses": "A marked variational adjoint on all measurable fixing schedules on a light energy band. Every represented form at a given date and the given market is unique.",
+      "conclusion": "There is a single positive evolution for every shifted interval of the chosen clock. It has identity on the diagonal, composes exactly and agrees with any terminal operator for the same forms.",
+      "proof": "Use the constant unit mark to deduce positivity on all nonnegative initial densities. Apply variational uniqueness and time translation to independent interval realizations.",
+      "limits": "A statement on the light Hilbert space. Mass and identification of the physical generator need separate arguments.",
+      "related": [
+        "dfm.finance.cir-perturbed-marked-adjoint"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-physical-perturbed-adjoint",
+      "title": "Analytic marked adjoint for simultaneous price, covariance and factor perturbations",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirPhysicalPerturbedAdjoint",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPhysicalPerturbedAdjoint",
+      "keywords": [
+        "CIR",
+        "light band",
+        "marked adjoint",
+        "factor perturbation",
+        "analyticity"
+      ],
+      "hypotheses": "Gamma shape above one, positive rate, a frozen light reference with positive margin and a measurable clock. The score, covariance and spatial covariance derivative are bounded measurable. The observed relative scalar profiles are analytic and within the scalar tolerance near zero. Coefficient perturbations are read by a continuous linear map.",
+      "conclusion": "The relative and additive covariance increments are obtained analytically from the physical perturbations without division by correlation. On one neighborhood every finite signed Borel marking schedule admits the marked adjoint for the full form with unique spatial representatives as forms. Nonnegative schedules preserve positivity.",
+      "proof": "Use the same reference score for the scalar variation and both joint time forms, and include the vertical correction on the same clock. Uniform smallness preserves the local margin. Combine the analytic actions, identify all time forms by their coefficients and substitute the physical covariance profiles.",
+      "limits": "Variational pricing for the observed scalar branch. Stochastic pricing requires identification of the propagator with a physical law on paths.",
+      "related": [
+        "dfm.finance.cir-form-adjoint-evolution",
+        "dfm.finance.cir-physical-joint-action",
+        "dfm.finance.cir-analytic-vertical-action"
+      ]
     }
   ],
   "open_questions": [

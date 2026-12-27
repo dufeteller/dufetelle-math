@@ -5461,6 +5461,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalSourceBranches`. [Lea
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analytic marked adjoint for simultaneous price, covariance and factor perturbations
+
+`dfm.finance.cir-physical-perturbed-adjoint` · Level B · Certified
+
+**Hypotheses.** Gamma shape above one, positive rate, a frozen light reference with positive margin and a measurable clock. The score, covariance and spatial covariance derivative are bounded measurable. The observed relative scalar profiles are analytic and within the scalar tolerance near zero. Coefficient perturbations are read by a continuous linear map.
+
+**Conclusion.** The relative and additive covariance increments are obtained analytically from the physical perturbations without division by correlation. On one neighborhood every finite signed Borel marking schedule admits the marked adjoint for the full form with unique spatial representatives as forms. Nonnegative schedules preserve positivity.
+
+**Formal proof.** Use the same reference score for the scalar variation and both joint time forms, and include the vertical correction on the same clock. Uniform smallness preserves the local margin. Combine the analytic actions, identify all time forms by their coefficients and substitute the physical covariance profiles.
+
+**Scope.** Variational pricing for the observed scalar branch. Stochastic pricing requires identification of the propagator with a physical law on paths.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPhysicalPerturbedAdjoint`
+after `import DufetelleMath.MathematicalFinance.CIRPhysicalPerturbedAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalPerturbedAdjoint.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic marked gamma moment on the physical two-weight state
 
 `dfm.finance.cir-paired-marked-moment` · Level B · Certified
@@ -7685,6 +7702,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCalibratedMarketBranches`. [L
 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirFrozenJetPropagation`
 after `import DufetelleMath.MathematicalFinance.CIRFrozenJetPropagation`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFrozenJetPropagation.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Positive evolution from marked adjoints with a unique spatial form
+
+`dfm.finance.cir-form-adjoint-evolution` · Level B · Certified
+
+**Hypotheses.** A marked variational adjoint on all measurable fixing schedules on a light energy band. Every represented form at a given date and the given market is unique.
+
+**Conclusion.** There is a single positive evolution for every shifted interval of the chosen clock. It has identity on the diagonal, composes exactly and agrees with any terminal operator for the same forms.
+
+**Formal proof.** Use the constant unit mark to deduce positivity on all nonnegative initial densities. Apply variational uniqueness and time translation to independent interval realizations.
+
+**Scope.** A statement on the light Hilbert space. Mass and identification of the physical generator need separate arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.HasCIRFormAdjoint.evolution`
+after `import DufetelleMath.MathematicalFinance.CIRFormEvolution`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFormEvolution.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
