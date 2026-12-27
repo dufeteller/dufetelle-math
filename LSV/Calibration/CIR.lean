@@ -62,6 +62,7 @@ import LSV.Calibration.CIR.GainScales
 import LSV.Calibration.CIR.GainThreshold
 import LSV.Calibration.CIR.HolderObstruction
 import LSV.Calibration.CIR.MomentTelescope
+import LSV.Calibration.CIR.LocalisedPair
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line

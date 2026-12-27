@@ -271,6 +271,14 @@ open LSV.Calibration.CIR
 #check Quadratic.Construction.estimate_fifty_nine
 #check Quadratic.Construction.estimate_sixty
 #check Quadratic.Construction.correction_limit
+#check Truncated.compare_layers
+#check Truncated.Orders.crossing_mass
+#check Quadratic.Construction.estimate_sixty_two
+#check Quadratic.Construction.estimate_sixty_three
+#check Quadratic.Construction.estimate_sixty_four
+#check Quadratic.Construction.estimate_sixty_five
+#check Quadratic.Construction.estimate_sixty_seven
+#check Quadratic.Construction.local_limit
 ~~~
 
 ## Le bord du demi-axe
@@ -996,6 +1004,14 @@ Les résultats suivants préparent l’estimation de l’énergie sans (M). [Tru
 * Pour (57), [le carré du terme de compensation](../LSV/Calibration/CIR/MomentInverse.lean) est contrôlé par $9rL_r I/\nu^2$ pour les coupures fines. La comparaison de deux échelles voisines donne la borne sur $1/L_r$ y compris pour $r=1$. Une [décomposition de la moyenne](../LSV/Calibration/CIR/MomentCut.lean) au seuil $(Z/L_r)^{1/b}$ permet d’utiliser $Z=C_\nu+\int y^b u(y)\,dy$, avec $C_\nu\ge1$ constant.
 * La [loi marginale commune](../LSV/Calibration/CIR/FactorTransfer.lean) borne l’[intégrale de $Z$](../LSV/Calibration/CIR/MomentSupply.lean). La [borne (58)](../LSV/Calibration/CIR/MomentBudget.lean) porte sur $(1+J^2)M/L_r$ à toutes les échelles. Elle donne le [coût de l’échelle initiale (59)](../LSV/Calibration/CIR/MomentCoarse.lean) en $N^{1/2+1/(2b)}$.
 * [La somme des corrections](../LSV/Calibration/CIR/MomentTelescope.lean) $\log(L_{r/2}/L_r)$ converge dans $L^2$ vers $\log(1/L_1)$. Le couplage contre le score converge également à cible fixée. Cette réduction (60) laisse à contrôler la somme uniformément lorsque la régularisation de la cible tend vers zéro.
+
+## Franchissements et double télescopage du théorème 3 anglais
+
+Pour $r=2^{-n}$, la [comparaison (61)](../LSV/Calibration/CIR/CrossingLevels.lean) des masses détermine un écart entier entre indices puis une hauteur de coupure. Sur $E_s$ on compare $L_s$ à la masse prise cet écart plus haut. La [borne (62)](../LSV/Calibration/CIR/CrossingRegion.lean) donne séparément $\mathcal Q(E_s)\le C s N$ et $\mathcal Q(E_s)\le C s^\nu$. La seconde utilise $m\ge\nu$.
+
+* On [construit les produits finis](../LSV/Calibration/CIR/CrossingProduct.lean) dans la variable logarithmique. À chaque étape la différence entre les deux produits successifs, multipliée par $f_r$, et sa dérivée en prix [s’annulent hors de $E_s$](../LSV/Calibration/CIR/CrossingSupport.lean). La [borne (63) par différence](../LSV/Calibration/CIR/CrossingParts.lean) et [l’intégrale (64)](../LSV/Calibration/CIR/CrossingBudget.lean) donnent un facteur sommable $s^{\delta_*/2}$, à un facteur logarithmique près.
+* À $r$ fixé le [produit se stabilise](../LSV/Calibration/CIR/CrossingLimit.lean) presque partout. On passe à la limite contre le score de la cible lisse. [L’estimation (65)](../LSV/Calibration/CIR/CrossingTotal.lean) contrôle la somme des valeurs absolues pour toutes les échelles par $C N^{1-1/(2b)-1/P}$, avec $P$ l’ordre entier de (56). La preuve conserve ici la plus petite puissance de $N$ de (64).
+* Pour la partie conservée, [moving et increment](../LSV/Calibration/CIR/LocalisedMass.lean) représentent $H_s/q$ et $D_s/q$ de (66), avec un zéro initial. Le second télescopage converge vers $\Pi_\infty f_r$ dans $L^2(\mathcal Q)$ conformément à (67). [local_limit](../LSV/Calibration/CIR/LocalisedPair.lean) donne la convergence des couplages à cible fixée. L’estimation uniforme de cette seconde partie reste à établir.
 
 ## Portée et vérification
 

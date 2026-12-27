@@ -8,7 +8,8 @@
   Extend the price pairing obstruction to positive spatial Hölder
   exponents below (1−ν)/2 in English CIR Proposition 6.
   Prove the positive-moment estimates and the logarithmic reduction
-  (56)–(60) of Section 9.3.
+  (56)–(60) of Section 9.3. Control the discarded terms in (65) and
+  prove the second telescoping limit (67) for the retained terms.
 
 - Add [CIR boundary estimates](docs/CALIBRATION_CIR.md), the sharp inverse
   moment threshold, the trace obstruction, conditional mass compensation

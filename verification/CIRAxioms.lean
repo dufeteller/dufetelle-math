@@ -844,3 +844,11 @@ example : Nonempty (LSV.Calibration.CIR.Truncated.Orders (1/4) (11/2)) :=
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_fifty_nine
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_sixty
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.correction_limit
+#print axioms LSV.Calibration.CIR.Truncated.compare_layers
+#print axioms LSV.Calibration.CIR.Truncated.Orders.crossing_mass
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_sixty_two
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_sixty_three
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_sixty_four
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_sixty_five
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_sixty_seven
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.local_limit
