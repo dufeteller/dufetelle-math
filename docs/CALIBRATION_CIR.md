@@ -288,6 +288,7 @@ open LSV.Calibration.CIR
 #check Loading.uniform
 #check Loading.expected_energy
 #check Morrey.lemma_three
+#check Morrey.lemma_three_all
 #check Regularization.Family.smooth_flux
 #check Quadratic.Construction.estimate_seventeen
 #check Gain.choose
@@ -1121,7 +1122,11 @@ Le module [LoadingTransform](../LSV/Calibration/CIR/LoadingTransform.lean) appli
 
 ## Flux du prix et choix des échelles dans le texte anglais sur le CIR
 
-Le [lemme 3](../LSV/Calibration/CIR/GainFields.lean) donne les deux estimations de (17) pour les échelles dyadiques, tout entier $m>1$ et $0<s<1$. Les constantes dépendent des bornes communes sur la cible et sa dérivée spatiale höldérienne. La [construction simultanée](../LSV/Calibration/CIR/GainFamily.lean) fournit des versions boréliennes du flux lissé et de sa dérivée, après division par la densité du prix. [estimate_seventeen](../LSV/Calibration/CIR/GainBudget.lean) contrôle les deux moments d’ordre $m$ pour la mesure $t^m q(t,x)\,dt\,dx$.
+[Morrey.lemma_three_all](../LSV/Calibration/CIR/FluxAllScales.lean) donne les deux estimations du lemme 3 anglais pour **tout** $0<d\le1$, tout réel $P>2$ et tout réel $m\ge P$. La constante est commune aux cibles régularisées, aux lois initiales et aux rayons. Les champs $W,V$ de `AtScale` vérifient $G_d=q W$ et $\partial_x G_d=q V$. Les deux intégrales de (17) sont écrites à la puissance $P$, après division par $d^s$ et $d^{s-1}$ respectivement.
+
+On [choisit](../LSV/Calibration/CIR/FluxInterpolation.lean) un rayon dyadique $r\in[d,2d]$ et un entier $n>P$. Pour chaque erreur normalisée $f$ à cette échelle, l’erreur $g$ à l’échelle demandée vérifie $|g|\le 2|f|$. On intègre $t^m |g|^P\le T^{m-P}2^P(1+|tf|^n)$ contre la [loi d’occupation du prix](../LSV/Calibration/CIR/FluxRealWeight.lean). Cette comparaison couvre aussi $m=P$.
+
+Le [résultat dyadique](../LSV/Calibration/CIR/GainFields.lean) donne les deux estimations de (17) pour les échelles dyadiques, tout entier $m>1$ et $0<s<1$. Les constantes dépendent des bornes communes sur la cible et sa dérivée spatiale höldérienne. La [construction simultanée](../LSV/Calibration/CIR/GainFamily.lean) fournit des versions boréliennes du flux lissé et de sa dérivée, après division par la densité du prix. [estimate_seventeen](../LSV/Calibration/CIR/GainBudget.lean) contrôle les deux moments d’ordre $m$ pour la mesure $t^m q(t,x)\,dt\,dx$.
 
 Si $1/(2+\nu)<s<1$, [Gain.choose](../LSV/Calibration/CIR/GainScales.lean) donne un entier $m>\max(2,\nu)$ et un réel $b$ tels que $bs>\beta$ et $b(1-s)<\eta$, avec $\beta=1/2+\max(1,\nu)/m$ et $\eta=1/2+\nu(1/2-1/m)$. L’échelle de prix d’indice $\lfloor nb\rfloor$ appartient à $[r^b,2r^b]$ pour $r=2^{-n}$. Le client vérifie ce choix pour $\nu=1/2$ et $s=9/20$.
 

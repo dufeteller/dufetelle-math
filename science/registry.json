@@ -3284,6 +3284,30 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-flux-all-scales",
+      "title": "Uniform CIR flux bounds for all smoothing scales and real powers",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Morrey.lemma_three_all",
+      "import_module": "LSV.Calibration.CIR.FluxAllScales",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "flux",
+        "regularity"
+      ],
+      "status": "certified",
+      "hypotheses": "Common ellipticity and regularity bounds and a spatial derivative uniformly Hölder of exponent 0 < s < 1. Real exponents satisfy m ≥ P > 2.",
+      "conclusion": "For every 0 < d ≤ 1 one price flux and its spatial derivative satisfy both bounds of (17) with one constant for the entire family.",
+      "proof": "Choose a dyadic radius in [d,2d]. Compare each normalized error with the corresponding higher moment after multiplication by time. Integrate with the price law.",
+      "limits": "The derivative is a spatial section derivative at almost every time. The bound is integrated against the time-weighted price law.",
+      "related": [
+        "dfm.calibration.cir-uniform-flux",
+        "dfm.calibration.cir-sharp-holder"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.cir-sharp-holder",
       "title": "Strong CIR calibration with a first moment above the improved spatial threshold",
       "domain": "mathematical-finance",

@@ -1082,3 +1082,6 @@ theorem same_calls (hs : h.WeakSolution Q)
 end CIRClient
 #print axioms CIRClient.call_price
 #print axioms CIRClient.same_calls
+#print axioms LSV.Calibration.CIR.Morrey.Whole.interpolate
+#print axioms LSV.Calibration.CIR.Morrey.Smoothed.at_scale
+#print axioms LSV.Calibration.CIR.Morrey.lemma_three_all

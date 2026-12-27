@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Prove English CIR Lemma 3 for all real smoothing scales in (0,1]
+  and all real powers m ≥ P > 2. Both weighted bounds use one flux.
+
 - Check equality of European call prices across the V5 and closed
   half-line CIR constructions for the same scalar data, including
   the first-moment setting of CIR Theorem 1(i).

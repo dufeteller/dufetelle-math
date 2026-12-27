@@ -2846,6 +2846,23 @@ after `import LSV.Calibration.CIR.LayerObstruction`. [Lean source](../LSV/Calibr
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Uniform CIR flux bounds for all smoothing scales and real powers
+
+`dfm.calibration.cir-flux-all-scales` · Level B · Certified
+
+**Hypotheses.** Common ellipticity and regularity bounds and a spatial derivative uniformly Hölder of exponent 0 < s < 1. Real exponents satisfy m ≥ P > 2.
+
+**Conclusion.** For every 0 < d ≤ 1 one price flux and its spatial derivative satisfy both bounds of (17) with one constant for the entire family.
+
+**Formal proof.** Choose a dyadic radius in [d,2d]. Compare each normalized error with the corresponding higher moment after multiplication by time. Integrate with the price law.
+
+**Scope.** The derivative is a spatial section derivative at almost every time. The bound is integrated against the time-weighted price law.
+
+Lean declaration `LSV.Calibration.CIR.Morrey.lemma_three_all`
+after `import LSV.Calibration.CIR.FluxAllScales`. [Lean source](../LSV/Calibration/CIR/FluxAllScales.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Uniform absorption of the regular temporal pairing
 
 `dfm.calibration.cir-dynamic-separation` · Level B · Certified
