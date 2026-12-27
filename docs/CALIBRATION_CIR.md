@@ -355,6 +355,15 @@ open LSV.Calibration.CIR
 #check Compensation.Layer.energy
 #check Compensation.Layer.identity
 #check Compensation.local_compensation
+#check Compensation.Window.cancellation
+#check FirstMoment.Young.gap_section
+#check FirstMoment.Young.equation
+#check FirstMoment.Young.equation_forty_one
+#check FirstMoment.Young.covariance_zero
+#check FirstMoment.Young.concentration
+#check FirstMoment.Young.calibration
+#check FirstMoment.Young.full_forty_one
+#check FirstMoment.Young.equation_forty_two
 ~~~
 
 ## Le bord du demi-axe
@@ -1164,7 +1173,7 @@ La convergence étroite des lois jointes et ces estimations de queues ne suffise
 * [L’identité pondérée](../LSV/Calibration/CIR/RigidityCovariance.lean) donne $G=\frac r{r+s}(S\otimes\alpha+\alpha\otimes S)$. On compare les deux orientations du produit de $r\alpha$ et de $S$, pondéré par $1/(r+s)$. Les marginales sont les mêmes. En testant par la densité de $r\alpha$ par rapport à $r\alpha+S$, on obtient une [intégrale de carré nulle](../LSV/Calibration/CIR/RigidityPair.lean). La [proportionnalité](../LSV/Calibration/CIR/RigidityProduct.lean) entraîne $r\alpha=\alpha(y)S$ puis $G=S\otimes\alpha$.
 * Sous la mesure $m\,d\mathcal Y$, la [variance](../LSV/Calibration/CIR/RigidityConstant.lean) de chaque probabilité $\widehat K(E)$ est nulle. L’égalité des noyaux vaut presque sûrement simultanément sur tous les boréliens. L’[inversion du biais](../LSV/Calibration/CIR/RigidityInverse.lean) utilise l’absence de masse en zéro pour retrouver $K$ et $m$. On conclut $\mathcal Y=\delta_{(\alpha,\alpha(y))}$.
 
-Ce théorème établit la rigidité sous l’hypothèse des covariances. L’extraction dans (38) est démontrée ci-dessous. La preuve de (41) pour cette sous-suite reste nécessaire.
+Ce théorème établit la rigidité sous l’hypothèse des covariances. L’extraction dans (38) est démontrée ci-dessous. La compensation et l’application à cette sous-suite figurent à la fin du §7.8.
 
 ## Extraction de la mesure de Young dans (38)
 
@@ -1179,7 +1188,7 @@ Ce théorème établit la rigidité sous l’hypothèse des covariances. L’ext
 
 Sur l’espace fermé choisi pour (38), la [quantité continue bornée](../LSV/Calibration/CIR/YoungDefect.lean) $\min(1,m-K(|y|\wedge R))$ est positive ou nulle. [Son intégrale sur les graphes](../LSV/Calibration/CIR/YoungControl.lean) est majorée par la queue de premier moment intégrée en temps. Par (37), après passage dans (38) à $R$ fixé, on peut [faire tendre $R$ vers l’infini](../LSV/Calibration/CIR/YoungLoss.lean). La perte est nulle. Comme la marginale CIR est strictement positive à toute date positive presque sûrement, [Young.admissible](../LSV/Calibration/CIR/YoungAdmissible.lean) donne $K((0,\infty))=1$, $m=K(y)$ et $\int m\,d\mathcal Y_z<\infty$ pour $\beta$-presque tout $z$, les deux premières égalités étant $\mathcal Y_z$-presque sûres.
 
-[Young.point_mass et Young.calibrated](../LSV/Calibration/CIR/YoungRigidity.lean) appliquent le §7.8 à cette sous-suite sous l’hypothèse Diagonal. Il reste à établir ces identités de covariance à partir de (40) et (41) pour conclure à l’absence d’oscillations.
+[Young.point_mass et Young.calibrated](../LSV/Calibration/CIR/YoungRigidity.lean) appliquent le §7.8 à cette sous-suite sous l’hypothèse Diagonal. La déduction de ces identités à partir de (40) et (41) est détaillée ci-dessous.
 
 ## Poids mesurables et produits centrés au §7.8
 
@@ -1191,7 +1200,7 @@ Pour $f,g$ continus à support compact, on pose $R_f=K(f)$ et $S_g=K(yg)/m$ aux 
 
 Pour les tests lisses à support compact $u(x)$ et $f(y)$, [Step.equation_forty](../LSV/Calibration/CIR/ProjectionBalance.lean) donne, à chaque date $t\in[0,T]$, la variation de $\mu_t^n(uf)$ entre $0$ et $t$. Elle est égale à l’intégrale sur $(0,t]\times\mathbb R$ contre $\beta$ de
 
-$
+$$
 u R_{L_Y f,n} + (u''-u')\frac a2 S_{f,n} + u'\rho\sigma\sqrt a\,\frac{R_{yf',n}}{\sqrt{m_n}}.
 $$
 
@@ -1213,7 +1222,27 @@ La preuve utilise le noyau de Green spatial $G(x)=|x|/2$. Elle permet de traiter
 2. On prend comme dérivée seconde une bosse normalisée. [La convergence presque partout](../LSV/Calibration/CIR/CompensationSpread.lean) de la convolution et la convergence dominée donnent [l’identité](../LSV/Calibration/CIR/CompensationGreen.lean) $\int VU=-\int F(G*U)-\int H(G'*U)$.
 3. Les noyaux $G$ et $G'$ sont bornés sur les différences de prix du rectangle. L’approximation du saut de $G'$ dans $L^1$ et la borne uniforme sur $U$ permettent de [faire tendre les deux erreurs vers zéro](../LSV/Calibration/CIR/CompensationError.lean).
 
-Il reste à appliquer ce lemme aux bilans centrés de (40) avec les coupures en temps et en prix.
+## Annulation de la covariance et concentration dans (41) et (42)
+
+Pour chaque test $f$ lisse à support compact du facteur, [le bilan centré](../LSV/Calibration/CIR/CenteredBalance.lean) porte sur les écarts entre les intégrales sous la loi approchée et la loi limite. [Les tests sur tout borélien de dates](../LSV/Calibration/CIR/CenteredTesting.lean) et [l’unicité des densités en temps](../LSV/Calibration/CIR/CenteredTraces.lean) identifient ces écarts aux sections spatiales de $U_n=q(R_{f,n}-\langle R_f\rangle)$. Le coefficient de dérivée seconde est $V_n=q(a/2)(S_{f,n}-\langle S_f\rangle)$. [Les bornes](../LSV/Calibration/CIR/CenteredBounds.lean) sont uniformes sur toute bande temporelle séparée de zéro.
+
+Le [bilan avec multiplicateur temporel](../LSV/Calibration/CIR/CompensationBalance.lean) permet de [localiser](../LSV/Calibration/CIR/CompensationLocal.lean) avec $\eta(t)\psi(x)$ à support compact dans la bande ouverte. Les coefficients du bilan de $\eta\psi U_n$ sont
+
+$$
+\eta(\psi F_n+\psi'H_n+\psi''V_n)+\eta'\psi U_n,\qquad
+\eta(\psi H_n+2\psi' V_n),\qquad \eta\psi V_n.
+$$
+
+Les deux traces aux extrémités s’annulent. Les [bornes après localisation](../LSV/Calibration/CIR/CompensationWindow.lean) et la [convergence des tests spatiaux](../LSV/Calibration/CIR/CompensationLimit.lean) donnent $\int(\eta\psi)^2 U_n V_n\to0$. [Young.equation_forty_one](../LSV/Calibration/CIR/CenteredEquation.lean) en déduit que l’intégrale de la covariance contre $(\eta\psi)^2 qa/2$ est nulle pour la mesure $\beta$.
+
+On multiplie chaque coupure par deux autres fonctions lisses. En approchant les indicatrices de rectangles à extrémités rationnelles, on [identifie les parties positive et négative](../LSV/Calibration/CIR/CompensationTests.lean) de la mesure signée. Une [famille dénombrable de coupures](../LSV/Calibration/CIR/CompensationSeparation.lean) recouvre la bande ouverte, où $qa>0$. [Young.covariance_zero, Young.concentration et Young.calibration](../LSV/Calibration/CIR/CenteredConcentration.lean) donnent ainsi, avec le seul premier moment du facteur initial, l’annulation de la covariance puis
+
+$$
+\mathcal Y_z=\delta_{(K(z),M(z))},\qquad
+M(z)=\int y\,K(z,dy)>0,\qquad S(z,dy)=\frac{y}{M(z)}K(z,dy)
+$$
+
+pour $\beta$-presque tout $z$. [Young.full_forty_one et Young.equation_forty_two](../LSV/Calibration/CIR/CenteredIdentity.lean) donnent ensuite (41) pour toute coupure continue à support compact en temps strictement positif et (42) simultanément pour tous les tests. La concentration concerne la sous-suite choisie. Elle n’établit pas l’unicité de la loi non linéaire.
 
 ## Portée et vérification
 

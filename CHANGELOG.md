@@ -20,6 +20,9 @@
   extraction and identification of both marginals with one initial moment.
   Prove the rigidity implication in Section 7.8 from countably many
   diagonal covariance tests, including recovery of the conditional mean.
+  Prove the projected equation (40), the local compensation identity
+  (41) and the covariance identities (42). Deduce concentration of the
+  conditional law and mean along the extracted sequence.
 
 - Add [CIR boundary estimates](docs/CALIBRATION_CIR.md), the sharp inverse
   moment threshold, the trace obstruction, conditional mass compensation

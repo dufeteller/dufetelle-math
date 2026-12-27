@@ -3401,7 +3401,7 @@
       "hypotheses": "A Young limit of the truncated calibrated solutions with integrable initial factor.",
       "conclusion": "Almost every limit state has a strictly positive factor almost surely, a finite first moment and the recorded mean equal to that moment. The barycentre is the joint occupation law and its conditional first moment is integrable.",
       "proof": "Test against products and integrate narrow convergence over time. Clip the deficit of each truncated moment at one. Estimate its integral by the unconditional tail in (37) and pass to the limit twice.",
-      "limits": "Oscillations between admissible states still require the diagonal covariance identities.",
+      "limits": "The subsequent concentration theorem rules out oscillations between admissible states.",
       "related": [
         "dfm.calibration.cir-young-limit",
         "dfm.calibration.cir-covariance-rigidity"
@@ -3476,10 +3476,62 @@
       "hypotheses": "A sequence of bounded localized scalar layers with zero initial and terminal traces, a weak balance tested on every smooth spatial function, uniform bounds on the mass and the two lower-order coefficients, and convergence to zero of the smooth spatial averages almost everywhere.",
       "conclusion": "The integral of the product of the mass and the second-order coefficient tends to zero on the cylinder.",
       "proof": "Pair both slots of a smooth even potential over strictly ordered times. Symmetry and the zero terminal condition cancel the integral. Take the second derivative to an approximate identity, leaving the Green potential and its first derivative as bounded lower-order terms.",
-      "limits": "This gives the local compensation mechanism in (41) for the stated layers. The centered CIR balances must be localized and shown to meet these hypotheses.",
+      "limits": "This gives the local compensation mechanism in (41) for the stated layers. The application to centered CIR balances is given by the ensuing concentration theorem.",
       "related": [
         "dfm.calibration.cir-price-projection-first-moment",
         "dfm.calibration.cir-young-criterion"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-young-concentration",
+      "title": "Concentration of the CIR Young measure at one conditional law and its first moment",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.FirstMoment.Young.concentration",
+      "import_module": "LSV.Calibration.CIR.CenteredConcentration",
+      "keywords": [
+        "CIR",
+        "Young measure",
+        "first moment",
+        "compensated compactness",
+        "conditional law"
+      ],
+      "status": "certified",
+      "hypotheses": "A Young limit of the truncated CIR calibration sequence with integrable initial factor.",
+      "conclusion": "For almost every price-time pair the Young kernel is a Dirac mass. Its law is the barycentre, its mean is the conditional first moment and its size-biased law is identified.",
+      "proof": "Localize the centered scalar equation, apply the even Green kernel identity and determine the covariance on rational rectangles. Apply the countable rigidity criterion.",
+      "limits": "The point is specific to the chosen subsequence. Concentration alone does not give a density of the joint law.",
+      "related": [
+        "dfm.calibration.cir-local-compensation",
+        "dfm.calibration.cir-covariance-rigidity",
+        "dfm.calibration.cir-young-admissible",
+        "dfm.calibration.cir-young-criterion",
+        "dfm.calibration.cir-price-projection-first-moment"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-young-compensation",
+      "title": "CIR compensation identity (41) for arbitrary continuous cutoffs",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.FirstMoment.Young.full_forty_one",
+      "import_module": "LSV.Calibration.CIR.CenteredIdentity",
+      "keywords": [
+        "CIR",
+        "Young measure",
+        "compensation",
+        "weak convergence"
+      ],
+      "status": "certified",
+      "hypotheses": "An extracted Young limit, an integrable initial factor, a smooth compact factor test and a continuous compact cutoff supported at strictly positive dates.",
+      "conclusion": "The space-time integral of the squared cutoff times the product of the two centered projected fields tends to zero.",
+      "proof": "First obtain cancellation for separated cutoffs. After proving concentration, use the weighted covariance limit with the price-density weight of the cutoff.",
+      "limits": "The fields and the centering depend on the chosen subsequence.",
+      "related": [
+        "dfm.calibration.cir-young-concentration",
+        "dfm.calibration.cir-local-compensation"
       ],
       "guide": "docs/CALIBRATION_CIR.md"
     },

@@ -806,6 +806,23 @@ after `import LSV.Calibration.CIR.WeakEnergy`. [Lean source](../LSV/Calibration/
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### CIR compensation identity (41) for arbitrary continuous cutoffs
+
+`dfm.calibration.cir-young-compensation` · Level B · Certified
+
+**Hypotheses.** An extracted Young limit, an integrable initial factor, a smooth compact factor test and a continuous compact cutoff supported at strictly positive dates.
+
+**Conclusion.** The space-time integral of the squared cutoff times the product of the two centered projected fields tends to zero.
+
+**Formal proof.** First obtain cancellation for separated cutoffs. After proving concentration, use the weighted covariance limit with the price-density weight of the cutoff.
+
+**Scope.** The fields and the centering depend on the chosen subsequence.
+
+Lean declaration `LSV.Calibration.CIR.FirstMoment.Young.full_forty_one`
+after `import LSV.Calibration.CIR.CenteredIdentity`. [Lean source](../LSV/Calibration/CIR/CenteredIdentity.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### CIR integrated equation for ambient tests
 
 `dfm.calibration.cir-integrated-equation` · Level B · Certified
@@ -939,6 +956,23 @@ after `import LSV.Calibration.CIR.DynamicBoundary`. [Lean source](../LSV/Calibra
 
 Lean declaration `LSV.Calibration.CIR.Sequence.Limit.Energy.loss_limit`
 after `import LSV.Calibration.CIR.VerticalLoss`. [Lean source](../LSV/Calibration/CIR/VerticalLoss.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### Concentration of the CIR Young measure at one conditional law and its first moment
+
+`dfm.calibration.cir-young-concentration` · Level B · Certified
+
+**Hypotheses.** A Young limit of the truncated CIR calibration sequence with integrable initial factor.
+
+**Conclusion.** For almost every price-time pair the Young kernel is a Dirac mass. Its law is the barycentre, its mean is the conditional first moment and its size-biased law is identified.
+
+**Formal proof.** Localize the centered scalar equation, apply the even Green kernel identity and determine the covariance on rational rectangles. Apply the countable rigidity criterion.
+
+**Scope.** The point is specific to the chosen subsequence. Concentration alone does not give a density of the joint law.
+
+Lean declaration `LSV.Calibration.CIR.FirstMoment.Young.concentration`
+after `import LSV.Calibration.CIR.CenteredConcentration`. [Lean source](../LSV/Calibration/CIR/CenteredConcentration.lean)
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
@@ -1547,7 +1581,7 @@ after `import LSV.Calibration.V5.LogRegularity`. [Lean source](../LSV/Calibratio
 
 **Formal proof.** Pair both slots of a smooth even potential over strictly ordered times. Symmetry and the zero terminal condition cancel the integral. Take the second derivative to an approximate identity, leaving the Green potential and its first derivative as bounded lower-order terms.
 
-**Scope.** This gives the local compensation mechanism in (41) for the stated layers. The centered CIR balances must be localized and shown to meet these hypotheses.
+**Scope.** This gives the local compensation mechanism in (41) for the stated layers. The application to centered CIR balances is given by the ensuing concentration theorem.
 
 Lean declaration `LSV.Calibration.CIR.Compensation.local_compensation`
 after `import LSV.Calibration.CIR.CompensationCompact`. [Lean source](../LSV/Calibration/CIR/CompensationCompact.lean)
@@ -1853,7 +1887,7 @@ after `import LSV.Autonomous.Application`. [Lean source](../LSV/Autonomous/Appli
 
 **Formal proof.** Test against products and integrate narrow convergence over time. Clip the deficit of each truncated moment at one. Estimate its integral by the unconditional tail in (37) and pass to the limit twice.
 
-**Scope.** Oscillations between admissible states still require the diagonal covariance identities.
+**Scope.** The subsequent concentration theorem rules out oscillations between admissible states.
 
 Lean declaration `LSV.Calibration.CIR.FirstMoment.Young.admissible`
 after `import LSV.Calibration.CIR.YoungAdmissible`. [Lean source](../LSV/Calibration/CIR/YoungAdmissible.lean)

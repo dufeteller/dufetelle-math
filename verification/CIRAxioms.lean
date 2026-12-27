@@ -956,3 +956,11 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.Compensation.Layer.energy
 #print axioms LSV.Calibration.CIR.Compensation.Layer.identity
 #print axioms LSV.Calibration.CIR.Compensation.local_compensation
+#print axioms LSV.Calibration.CIR.Compensation.Window.cancellation
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.equation
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.equation_forty_one
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.covariance_zero
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.concentration
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.calibration
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.full_forty_one
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.equation_forty_two
