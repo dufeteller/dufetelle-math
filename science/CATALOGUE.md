@@ -8130,6 +8130,40 @@ after `import DufetelleMath.MathematicalFinance.CIRFactorMomentTimeJet`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Scalar market equation for the perturbed Gaussian reference
+
+`dfm.finance.cir-compensated-marginal-perturbed-markets` · Level B · Certified
+
+**Hypotheses.** The hypotheses of the compensated perturbed forward equation on the full horizon, with the same positive cap and any order n at least two.
+
+**Conclusion.** At every date, the actual log-price marginal of the perturbed state satisfies the integrated scalar Fokker–Planck equation with the prescribed variance a(1+h). The joint equation, the initial product law and the analytic state are preserved.
+
+**Formal proof.** Majorize the compactly truncated generator by the sum of absolute coefficients times the common derivative bound. Integrate first against the state, then against time using the kernel representation. Pass to the limit at every date and apply the marked variance identity.
+
+**Scope.** Only the scalar equation for the actual price marginal is asserted here. The law of the whole path and its pricing consequences require separate arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_marginalPerturbedMarkets`
+after `import DufetelleMath.MathematicalFinance.CIRMarginalPerturbedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMarginalPerturbedBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Scalar market equation under perturbations of the stationary reference
+
+`dfm.finance.cir-stationary-marginal-perturbed-markets` · Level B · Certified
+
+**Hypotheses.** The hypotheses of the pointwise stationary perturbed forward equation, with order s at least four, pointwise continuity in time and the same order-independent cap.
+
+**Conclusion.** On each initial interval of the common local duration the marginal of the analytic state solves the scalar forward equation for the original market input. The projection holds with the actual perturbed variance, including price-dependent factor multipliers.
+
+**Formal proof.** Use the spatial cutoff limit with the measurable generator. The space-time coefficient bound controls the time primitive on every shorter interval. Test the marked projection with the compact log-price derivative and push the price coordinate forward.
+
+**Scope.** The local duration can depend on the order. The scalar weak equation alone does not determine the path-dependent prices.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_marginalPerturbedMarkets`
+after `import DufetelleMath.MathematicalFinance.CIRMarginalPerturbedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMarginalPerturbedBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Scalar multiplication of a physical two-weight CIR energy jet
 
 `dfm.finance.cir-physical-two-weight-product` · Level B · Certified
