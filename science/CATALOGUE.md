@@ -1673,6 +1673,23 @@ after `import LSV.Calibration.CIR.SmallBall`. [Lean source](../LSV/Calibration/C
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### One Borel conditional variance at every integrable date
+
+`dfm.calibration.fixed-date-conditional` · Level B · Certified
+
+**Hypotheses.** A V5 solution, a fixed date in the closed horizon and integrability of the input variance on that date.
+
+**Conclusion.** The same positive Borel function represents the conditional expectation given the price at each such date.
+
+**Formal proof.** Disintegrate the state kernel jointly in time and price and verify the defining conditional expectation integrals. A discounted Lyapunov test supplies the moments for dominated loadings.
+
+**Scope.** The null set can depend on the date. Identification with the coefficient in the equation holds almost everywhere in the scalar occupation measure.
+
+Lean declaration `LSV.Calibration.V5.Solution.fixedMean_conditional`
+after `import LSV.Calibration.V5.DateMean`. [Lean source](../LSV/Calibration/V5/DateMean.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
 ### One-factor Bergomi calibration for a positive Borel forward curve
 
 `dfm.calibration.bergomi` · Level B · Certified

@@ -103,6 +103,8 @@
 - Prove weak and strong existence for the V5 class with a spatially
   Lipschitz target. Include the multiplicative and logarithmic examples,
   the physical conditional moment and the pointwise correlation rotation.
+- Give one Borel conditional variance version at every integrable date,
+  with discounted Lyapunov control and agreement in the occupation measure.
 - Prove §2.5.4 for Jacobi variance with two independent boundary powers
   and the state-dependent correlation of the price and factor.
 - Prove §2.5.3 for one-factor Bergomi with arbitrary finite positive Borel

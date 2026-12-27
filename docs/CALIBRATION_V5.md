@@ -27,6 +27,9 @@ open LSV.Calibration.V5
 #check Bergomi.unleveraged
 #check Jacobi.Orders.existence
 #check Jacobi.deterministic
+#check Solution.moment
+#check Solution.fixedMean_conditional
+#check Solution.fixedMean_agrees
 #check Multiplicative.existence
 #check Target.price_density
 #check multiscale_comparison
@@ -488,6 +491,14 @@ Pour tout $\lambda>2\gamma$, le [potentiel à deux exponentielles](../LSV/Calibr
 [Jacobi.Orders.existence](../LSV/Calibration/V5/JacobiTheorem.lean) donne l’existence faible, la calibration et la réalisation forte sous (H), pour $0\le v_-<\theta<v_+$, $\kappa,\sigma>0$ et $|\rho_J|<1$. Le [modèle](../LSV/Calibration/V5/Jacobi.lean) prend $V=y$, $J=(y-v_-)(v_+-y)/D_J$, $D_J=(\sqrt{v_+}-\sqrt{v_-})^2$ et $\eta=\sigma\sqrt J$. L’identité $D_J(y-J)=(y-\sqrt{v_-v_+})^2$ assure $J\le y$. La corrélation effective $\rho_J\sqrt{J/y}$ intervient dans les [deux composantes du bruit](../LSV/Calibration/V5/JacobiDirections.lean) et dans la comparaison locale. La réalisation forte utilise la convention du théorème général, où le premier brownien pilote le prix. Les identités de rotation sont algébriques.
 
 Pour $\delta_-=y-v_-$, $\delta_+=v_+-y$ et $\chi=(v_+-v_-)/D_J$, les [deux indices](../LSV/Calibration/V5/JacobiOrders.lean) vérifient $\nu_i=2\kappa\delta_i(\theta)/(\sigma^2\chi)>1$. Choisir $0<p_i<\nu_i-1$ et $0<c_i<\sigma^2\chi p_i(\nu_i-1-p_i)/2$. On suppose $Y_0$ intérieur presque sûrement et $\mathbb E[e^{X_0}+U(Y_0)]<\infty$ avec $U=1+\sum_i\delta_i^{-p_i}$. Le [générateur](../LSV/Calibration/V5/JacobiGenerator.lean) contrôle $R=U+\sum_i c_i\delta_i^{-1-p_i}$. Les [fractions simples](../LSV/Calibration/V5/JacobiInverse.lean) donnent $\beta^*=\min_i(1+p_i)$ et la plage usuelle de (14). Les trajectoires restent dans l’intervalle ouvert. [Jacobi.deterministic](../LSV/Calibration/V5/JacobiTheorem.lean) choisit les ordres pour toute valeur initiale intérieure fixée.
+
+### Espérance conditionnelle à date fixée (§2.5.5)
+
+[Solution.moment](../LSV/Calibration/V5/DiscountedMoment.lean) donne, à toute date de $[0,T]$, l’intégrabilité de $U(t,Y_t)$ et la majoration $\mathbb E U(t,Y_t)\le e^{Ct}\mathbb E U(0,Y_0)$. On utilise des [tests à support compact](../LSV/Calibration/V5/DiscountedTest.lean) obtenus par troncature concave du potentiel actualisé. Leur dérive est non positive et le passage à la limite utilise le lemme de Fatou.
+
+[Solution.fixedMean](../LSV/Calibration/V5/DateKernel.lean) est une seule fonction borélienne strictement positive de $(t,x)$. Elle est construite par désintégration du noyau des lois jointes. [fixedMean_conditional](../LSV/Calibration/V5/DateMean.lean) donne $M(t,X_t)=\mathbb E[V(t,X_t,Y_t)\mid X_t]$ à **chaque** date où la variable conditionnée est intégrable. [fixedMean_agrees](../LSV/Calibration/V5/DateMean.lean) donne l’égalité avec la version de l’équation pour $dt\,Q_t(dx)$ presque partout. À zéro, [initial_finite](../LSV/Calibration/V5/DateMean.lean) ramène l’hypothèse à la seule loi initiale. Il n’y a pas d’assertion d’égalité pour toutes les dates sur un même événement de probabilité un.
+
+[ModelDates](../LSV/Calibration/V5/ModelDates.lean) vérifie cette intégrabilité sur tout $[0,T]$ pour Heston, SABR, Bergomi et Jacobi sous les hypothèses initiales de chaque modèle.
 
 ## Portée exacte de l’API d’existence
 

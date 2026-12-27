@@ -3185,6 +3185,32 @@
       "guide": "docs/CALIBRATION_V5.md"
     },
     {
+      "id": "dfm.calibration.fixed-date-conditional",
+      "title": "One Borel conditional variance at every integrable date",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.Solution.fixedMean_conditional",
+      "import_module": "LSV.Calibration.V5.DateMean",
+      "keywords": [
+        "fixed date",
+        "conditional expectation",
+        "disintegration",
+        "calibration"
+      ],
+      "status": "certified",
+      "hypotheses": "A V5 solution, a fixed date in the closed horizon and integrability of the input variance on that date.",
+      "conclusion": "The same positive Borel function represents the conditional expectation given the price at each such date.",
+      "proof": "Disintegrate the state kernel jointly in time and price and verify the defining conditional expectation integrals. A discounted Lyapunov test supplies the moments for dominated loadings.",
+      "limits": "The null set can depend on the date. Identification with the coefficient in the equation holds almost everywhere in the scalar occupation measure.",
+      "related": [
+        "dfm.calibration.strong-v5",
+        "dfm.calibration.jacobi",
+        "dfm.calibration.bergomi",
+        "dfm.calibration.cir-loadings"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

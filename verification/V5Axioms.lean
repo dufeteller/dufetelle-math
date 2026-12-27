@@ -354,3 +354,17 @@ example (H : Jacobi.Inputs) (A : Target (Jacobi.data H))
   apply Jacobi.deterministic H A _ hl hr (y := H.θ) ⟨H.left,H.right⟩
   · exact (ae_dirac_iff (by measurability)).mpr rfl
   · exact integrable_dirac (by simp)
+
+#print axioms LSV.Calibration.V5.Solution.moment
+#print axioms LSV.Calibration.V5.Solution.fixedMean_conditional
+#print axioms LSV.Calibration.V5.Solution.fixedMean_agrees
+#print axioms LSV.Calibration.V5.CIRLoading.Orders.heston_finite
+#print axioms LSV.Calibration.V5.SABR.finite
+#print axioms LSV.Calibration.V5.Jacobi.Orders.finite
+#print axioms LSV.Calibration.V5.Bergomi.finite
+
+example {d : Data} {P : Potential d} {D : Directions d} {B : Bounds P D}
+    {H : Target d} {μ : ProbabilityMeasure (ℝ × ℝ)} {Q : ℝ → ProbabilityMeasure ℝ}
+    (S : Solution H B μ Q) (hi : Integrable (fun z => d.V (0,z)) (μ : Measure (ℝ × ℝ))) :
+    Integrable (fun z => S.fixedMean (0,(Solution.observe d 0 z).1)) (S.law : Measure _) :=
+  (S.fixedMean_conditional (Set.left_mem_Icc.mpr d.T_pos.le) (S.initial_finite.mpr hi)).1
