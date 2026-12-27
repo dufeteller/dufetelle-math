@@ -38,8 +38,9 @@ def repair_attribution_link() -> None:
         page.write_text(repaired, encoding="utf-8")
 
 
-def stage_docgen(modules: list[str], env: dict[str, str]) -> None:
+def stage_docgen(modules: list[str], env: dict[str, str], phase: str) -> None:
     """Collect docInfo in bounded Lake invocations, then render the SQLite DB."""
+    import hashlib
     import json
     import sqlite3
 
@@ -94,34 +95,93 @@ def stage_docgen(modules: list[str], env: dict[str, str]) -> None:
 
     build_dir = DOC_ROOT.parent.resolve()
     database = build_dir / "api-docs.db"
-    try:
-        # Force re-elaboration of the patched renderer configuration once.
-        # This small initial target also initializes the shared database.
-        subprocess.run(["lake", "-d", "docbuild", "-R", "build", "@DufetelleMath/+LSV.Guide:docInfo"],
-                       cwd=ROOT, env=env, check=True)
-        if not database.is_file():
-            raise RuntimeError("docInfo smoke test did not create its database")
-        # Prefer specific modules before umbrella imports. The original
-        # FullDocumentation import order is unchanged.
-        ordered = sorted(modules, key=lambda mod: (-mod.count("."), mod))
-        batch_size = 512
-        for offset in range(0, len(ordered), batch_size):
-            batch = ordered[offset:offset + batch_size]
-            print(f"docInfo {offset + 1}-{offset + len(batch)} / {len(ordered)}", flush=True)
-            subprocess.run(["lake", "-d", "docbuild", "build",
-                            *[f"@DufetelleMath/+{module}:docInfo" for module in batch]],
-                           cwd=ROOT, env=env, check=True)
-        # Ensure the actual full aggregate (and its import edges) is in the DB.
-        subprocess.run(["lake", "-d", "docbuild", "build", "+FullDocumentation:docInfo"],
-                       cwd=ROOT, env=env, check=True)
+    ordered = sorted(modules, key=lambda mod: (-mod.count("."), mod))
+    batch_size = 512
+    checkpoint = build_dir / "dfm-doc-checkpoint.json"
+    revision = git(ROOT, "rev-parse", "HEAD")
+    module_digest = hashlib.sha256("\n".join(ordered).encode()).hexdigest()
+
+    def db_digest() -> str:
+        with database.open("rb") as stream:
+            return hashlib.file_digest(stream, "sha256").hexdigest()
+
+    def check_database() -> None:
         db = sqlite3.connect(database)
         try:
+            if db.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()[0] != 0:
+                raise RuntimeError("Documentation database has an active writer")
             if db.execute("PRAGMA quick_check").fetchall() != [("ok",)]:
                 raise RuntimeError("Documentation database failed SQLite quick_check")
         finally:
             db.close()
-        # Exactly the pinned doc-gen4 generateHtmlDocs command, but from a
-        # fresh process rather than within the full Lake job graph.
+
+    def verify_markers(count: int, full: bool = False) -> None:
+        expected = [*ordered[:count], *(["FullDocumentation"] if full else [])]
+        missing = [mod for mod in expected if not (build_dir / "doc-data" / f"{mod}.doc").is_file()]
+        if missing:
+            raise RuntimeError(f"Checkpoint missing docInfo markers: {missing[:10]}")
+        db = sqlite3.connect(database)
+        try:
+            indexed = {row[0] for row in db.execute("SELECT name FROM modules")}
+            if absent := set(expected) - indexed:
+                raise RuntimeError(f"Checkpoint missing database modules: {sorted(absent)[:10]}")
+        finally:
+            db.close()
+
+    def save_checkpoint(count: int, full: bool) -> None:
+        verify_markers(count, full)
+        check_database()
+        state = {"revision": revision, "module_digest": module_digest,
+                 "completed": count, "full": full, "database_sha256": db_digest()}
+        checkpoint.write_text(json.dumps(state, sort_keys=True) + "\n", encoding="utf-8")
+        print(f"Committed documentation checkpoint: {count}/{len(ordered)}, full={full}", flush=True)
+
+    def restore_checkpoint(count: int, full: bool) -> None:
+        state = json.loads(checkpoint.read_text(encoding="utf-8"))
+        if (state["revision"], state["module_digest"], state["completed"], state["full"]) != (
+                revision, module_digest, count, full):
+            raise RuntimeError("Documentation checkpoint revision or phase mismatch")
+        if db_digest() != state["database_sha256"]:
+            raise RuntimeError("Restored documentation database has a different hash")
+        verify_markers(count, full)
+        check_database()
+        print(f"Restored verified checkpoint: {count}/{len(ordered)}, full={full}", flush=True)
+
+    try:
+        if phase in ("all", "cold"):
+            # This small initial target initializes the shared database.
+            subprocess.run(["lake", "-d", "docbuild", "-R", "build", "@DufetelleMath/+LSV.Guide:docInfo"],
+                           cwd=ROOT, env=env, check=True)
+            if not database.is_file():
+                raise RuntimeError("docInfo smoke test did not create its database")
+            offset = 0
+        elif phase == "remaining":
+            restore_checkpoint(min(batch_size, len(ordered)), False)
+            offset = batch_size
+        else:
+            restore_checkpoint(len(ordered), True)
+            offset = len(ordered)
+
+        if phase != "render":
+            stop = min(batch_size, len(ordered)) if phase == "cold" else len(ordered)
+            for index in range(offset, stop, batch_size):
+                batch = ordered[index:min(index + batch_size, stop)]
+                print(f"docInfo {index + 1}-{index + len(batch)} / {len(ordered)}", flush=True)
+                subprocess.run(["lake", "-d", "docbuild", "build",
+                                *[f"@DufetelleMath/+{module}:docInfo" for module in batch]],
+                               cwd=ROOT, env=env, check=True)
+            if phase == "cold":
+                save_checkpoint(stop, False)
+                return
+            # Ensure the actual full aggregate and its import edges are in the DB.
+            subprocess.run(["lake", "-d", "docbuild", "build", "+FullDocumentation:docInfo"],
+                           cwd=ROOT, env=env, check=True)
+            save_checkpoint(len(ordered), True)
+            if phase == "remaining":
+                return
+
+        # Exactly the pinned doc-gen4 generateHtmlDocs command, from a fresh
+        # process instead of within the full Lake job graph.
         executable = docgen / ".lake/build/bin/doc-gen4"
         if not executable.is_file():
             raise RuntimeError(f"Missing renderer binary: {executable}")
@@ -142,7 +202,10 @@ def main() -> None:
     mode.add_argument("--prepare-only", action="store_true", help="Write the full import and inventory without rendering.")
     mode.add_argument("--check-only", action="store_true", help="Check an existing generated reference.")
     parser.add_argument("--staged", action="store_true", help="Collect module data in bounded batches before rendering.")
+    parser.add_argument("--staged-phase", choices=("all", "cold", "remaining", "render"), default="all")
     args = parser.parse_args()
+    if args.staged_phase != "all" and not args.staged:
+        parser.error("--staged-phase requires --staged")
     modules = stable_import_order(project_sources())
     compiler_input = ROOT / "docbuild/FullDocumentation.lean"
     if not args.check_only:
@@ -161,7 +224,9 @@ def main() -> None:
         if args.staged:
             if env["DOCGEN_SRC"] != "github":
                 raise ValueError("Staged rendering requires GitHub source URLs")
-            stage_docgen(modules, env)
+            stage_docgen(modules, env, args.staged_phase)
+            if args.staged_phase in ("cold", "remaining"):
+                return
         else:
             subprocess.run(["lake", "-d", "docbuild", "build", "+FullDocumentation:docs"],
                            cwd=ROOT, env=env, check=True)
