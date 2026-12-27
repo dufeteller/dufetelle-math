@@ -18,6 +18,9 @@ open LSV.Calibration.V5
 #check weak_existence
 #check strong_existence
 #check Logarithmic.strong
+#check SABR.existence
+#check Solution.call_price
+#check Solution.same_calls
 #check Multiplicative.existence
 #check Target.price_density
 #check multiscale_comparison
@@ -447,6 +450,18 @@ Dans cet exemple, $U$ diverge aux deux bords et $e^{-U}\le e^{-1}/(1+y^2)$. À z
 Avec $X_0=0$ et $Y_0$ de densité $y^{-2}\mathbf 1_{\{y\ge1\}}$, le moment de $U$ est fini par intégrabilité de $(1+\log y)y^{-2}$ à l’infini et le second moment est infini. [ExampleInitial](../LSV/Calibration/V5/ExampleInitial.lean) construit cette loi jointe, vérifie la condition initiale (5) et démontre la divergence du second moment. La dérivée seconde distributionnelle de $a$ est $2\delta_0-\delta_{-1}-\delta_1$. [Logarithmic.strong](../LSV/Calibration/V5/ExampleStrong.lean) démontre l’existence faible et forte avec (14) pour $1<r<4/3$. La [comparaison sur des compacts](../LSV/Calibration/V5/OpenComparison.lean) s’applique malgré la singularité en zéro.
 
 **Deux obstructions.** Si $a=\eta=1$, $b=\rho=0$, $I=\mathbb R$, $U=R=1+y^2$ et le départ est nul, $V=e^{x^4}$ donne $\bar V=1$. Son intégrale sous la cible gaussienne est pourtant infinie à toute date positive. Les seuls rapports ne garantissent donc pas (i). Avec $V=1$ et $\rho=1$, les bruits coïncident et $Y_t=X_t+t/2$. L’occupation est portée par une surface de mesure nulle, ce qui empêche (iii). [Obstructions](../LSV/Calibration/V5/Obstructions.lean) établit la divergence gaussienne et la singularité de toute mesure non nulle portée par ce graphe.
+
+## Applications du texte anglais
+
+Le théorème 1 et le corollaire 1 du texte anglais général reposent sur les mêmes conditions (H), (L) et (C). Les applications du §2.5 utilisent les mêmes types de solutions.
+
+### Prix des calls (E2)
+
+[Solution.call_integrable](../LSV/Calibration/V5/CallPrices.lean) donne l’intégrabilité du paiement pour chaque prix d’exercice positif. [Solution.call_price](../LSV/Calibration/V5/CallPrices.lean) identifie l’espérance sous la loi des trajectoires à l’intégrale de $(e^x-K)_+$ sous $Q_t$. [Solution.same_calls](../LSV/Calibration/V5/CallPrices.lean) compare deux modèles sur des intervalles de facteur éventuellement différents, avec des lois initiales jointes pouvant différer. Il suffit que la loi initiale du log-prix, la cible et l’horizon coïncident. L’égalité vaut à chaque date, y compris à l’origine.
+
+### SABR lognormal (§2.5.2)
+
+[SABR.existence](../LSV/Calibration/V5/SABRTheorem.lean) donne l’existence faible, la calibration exacte et la réalisation forte de la même loi pour $\sigma>0$ et toute corrélation constante $|\rho|<1$. Le [facteur](../LSV/Calibration/V5/SABR.lean) est la volatilité positive, avec dérive nulle, diffusion $\sigma y$ et variance $V=y^2$. Pour $m>4$, on demande $\mathbb E(e^{X_0}+Y_0^m+Y_0^{-m})<\infty$ et $Y_0>0$ presque sûrement. Les [coefficients d’entropie](../LSV/Calibration/V5/SABRDirections.lean) valent $-\sigma$ et $2\rho\sigma$. Les [bornes de puissance](../LSV/Calibration/V5/SABRBounds.lean) donnent $\beta^*=m/4$, donc $1<r<2m/(m+4)$ dans (14). La [comparaison locale](../LSV/Calibration/V5/ModelComparison.lean) s’applique aux facteurs homogènes de classe $C^1$ sur leur intervalle ouvert. Le prix calibré est une vraie martingale, y compris pour $\rho>0$.
 
 ## Portée exacte de l’API d’existence
 

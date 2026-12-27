@@ -292,3 +292,16 @@ theorem corner_strong.{u} {T : ℝ} (hT : 0 < T) :
 #print axioms LSV.Calibration.V5.graph_singular
 
 #print axioms LSV.Calibration.V5.Elliptic.uniform_scores
+
+#print axioms LSV.Calibration.V5.Solution.call_integrable
+#print axioms LSV.Calibration.V5.Solution.call_price
+#print axioms LSV.Calibration.V5.Solution.same_calls
+#print axioms LSV.Calibration.V5.SABR.existence
+
+example (H : SABR.Inputs) (A : Target (SABR.data H)) (μ : ProbabilityMeasure (ℝ × ℝ))
+    (hi : Interval.Multiplicative.Initial μ 8) :
+    ∃ (B : Bounds (SABR.potential H (m := 8) (by norm_num)) (SABR.directions H))
+      (S : Solution A B μ (A.prices μ)),
+      StronglyRealizable.{0} S ∧ B.Allows (5/4) ∧ S.Calibrated := by
+  obtain ⟨B,hB,S,_,hc,hs⟩ := SABR.existence.{0} H (by norm_num : (4:ℝ) < 8) A μ hi
+  exact ⟨B,S,hs,(hB _).mpr (by norm_num),hc⟩

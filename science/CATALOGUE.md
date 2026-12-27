@@ -1078,6 +1078,23 @@ after `import LSV.Calibration.V5.InitialEnergy`. [Lean source](../LSV/Calibratio
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Equality of call prices across calibrated models
+
+`dfm.calibration.calls-target` · Level B · Certified
+
+**Hypotheses.** Two solutions with common horizon, local target and initial log-price marginal.
+
+**Conclusion.** Expected call payoffs coincide at every maturity and strike.
+
+**Formal proof.** Project the path laws and identify their scalar marginals by uniqueness.
+
+**Scope.** This determines one-time price marginals only.
+
+Lean declaration `LSV.Calibration.V5.Solution.same_calls`
+after `import LSV.Calibration.V5.CallPrices`. [Lean source](../LSV/Calibration/V5/CallPrices.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
 ### Exact inverse moment threshold on the closed half-line
 
 `dfm.calibration.cir-inverse-threshold` · Level B · Certified
@@ -1517,6 +1534,23 @@ after `import LSV.Calibration.CIR.MeanCost`. [Lean source](../LSV/Calibration/CI
 
 Lean declaration `LSV.Calibration.V5.Logarithmic.strong`
 after `import LSV.Calibration.V5.ExampleStrong`. [Lean source](../LSV/Calibration/V5/ExampleStrong.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Lognormal SABR with exact calibration and strong realization
+
+`dfm.calibration.sabr-lognormal` · Level B · Certified
+
+**Hypotheses.** Positive volatility and volatility of volatility, constant correlation of absolute value below one, integrable initial price, both volatility moments of orders ±m for m>4 and a target satisfying (H).
+
+**Conclusion.** The selected law is calibrated and strongly realizable. The Sobolev range is 1<r<2m/(m+4).
+
+**Formal proof.** Use the two-power potential, the quadratic variance quotient and local comparison of the autonomous diffusion.
+
+**Scope.** This concerns the calibrated price with unit elasticity.
+
+Lean declaration `LSV.Calibration.V5.SABR.existence`
+after `import LSV.Calibration.V5.SABRTheorem`. [Lean source](../LSV/Calibration/V5/SABRTheorem.lean)
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 

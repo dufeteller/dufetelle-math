@@ -3066,6 +3066,53 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.sabr-lognormal",
+      "title": "Lognormal SABR with exact calibration and strong realization",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.SABR.existence",
+      "import_module": "LSV.Calibration.V5.SABRTheorem",
+      "keywords": [
+        "SABR",
+        "stochastic volatility",
+        "local volatility",
+        "exact calibration"
+      ],
+      "status": "certified",
+      "hypotheses": "Positive volatility and volatility of volatility, constant correlation of absolute value below one, integrable initial price, both volatility moments of orders ±m for m>4 and a target satisfying (H).",
+      "conclusion": "The selected law is calibrated and strongly realizable. The Sobolev range is 1<r<2m/(m+4).",
+      "proof": "Use the two-power potential, the quadratic variance quotient and local comparison of the autonomous diffusion.",
+      "limits": "This concerns the calibrated price with unit elasticity.",
+      "related": [
+        "dfm.calibration.strong-v5",
+        "dfm.calibration.multiplicative-v5"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
+      "id": "dfm.calibration.calls-target",
+      "title": "Equality of call prices across calibrated models",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.Solution.same_calls",
+      "import_module": "LSV.Calibration.V5.CallPrices",
+      "keywords": [
+        "exact calibration",
+        "European calls",
+        "scalar projection"
+      ],
+      "status": "certified",
+      "hypotheses": "Two solutions with common horizon, local target and initial log-price marginal.",
+      "conclusion": "Expected call payoffs coincide at every maturity and strike.",
+      "proof": "Project the path laws and identify their scalar marginals by uniqueness.",
+      "limits": "This determines one-time price marginals only.",
+      "related": [
+        "dfm.calibration.weak-v5",
+        "dfm.calibration.sabr-lognormal"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

@@ -103,6 +103,8 @@
 - Prove weak and strong existence for the V5 class with a spatially
   Lipschitz target. Include the multiplicative and logarithmic examples,
   the physical conditional moment and the pointwise correlation rotation.
+- Prove weak and strong lognormal SABR calibration in §2.5.2 and equality
+  of European call prices across calibrated models in (E2).
 
 ## 2.3.0 — 2026-12-20
 
