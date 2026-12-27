@@ -16,6 +16,7 @@ mathematical interfaces, checked proofs and scientific documentation.
 | Browse the mathematics | [Scientific catalogue](science/CATALOGUE.md) and [disciplinary map](AI/MATHEMATICAL_MAP.md) |
 | Use a Lean theorem | [Minimal example](#reuse-a-result-in-lean) and [import guide](docs/IMPORTS.md) |
 | Understand the calibrated models | [Model assumptions and conclusions](#lsv-theorems) |
+| Find a numbered result from the LSV calibration papers | [French and English statements mapped to Lean proofs](docs/RESULTATS_CALIBRATION.md) |
 | Retrieve and verify results from an assistant | [Local knowledge interface](AI/README.md) |
 | Migrate an existing proof | [Compatibility and migration](docs/MIGRATION_2.0.md) |
 
