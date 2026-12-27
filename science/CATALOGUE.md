@@ -8504,6 +8504,23 @@ after `import DufetelleMath.MathematicalFinance.CIRExpectedBranches`. [Lean sour
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Single-date generator identity for four perturbed CIR form terms
+
+`dfm.finance.cir-four-term-generator-at` · Level B · Certified
+
+**Hypotheses.** Shape above one, positive rate and duration, the central light measure locally finite, first-order smooth covariance and price fields, the two moving ratio identities, matching correction directions and the four form identities at a date. The time derivative balances the sum of the forms.
+
+**Conclusion.** At this date the state and its derivative satisfy the perturbed equation tested against the moving mass ratio and each generator probe.
+
+**Formal proof.** Extract the band score and the horizontal sources. Use the correction identities to combine the band, the two horizontal terms and the vertical term in the generator test.
+
+**Scope.** This is an identity at a fixed date for the selected form terms. The existence of the evolving state is separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirFourTermGeneratorAt`
+after `import DufetelleMath.MathematicalFinance.CIRCurriedFormAt`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCurriedFormAt.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Smooth interior approximation in the CIR factor energy
 
 `dfm.finance.cir-factor-cutoff-energy` · Level B · Certified
@@ -8827,6 +8844,23 @@ after `import DufetelleMath.MathematicalFinance.CIRScalarJetFibreProducts`. [Lea
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Transition kernels and a coordinate law for the perturbed CIR evolution
+
+`dfm.finance.cir-perturbed-coordinate-law` · Level B · Certified
+
+**Hypotheses.** Shape above one, positive rate and horizon, locally finite central light measure, regular moving reference and a perturbed pricing evolution.
+
+**Conclusion.** There are transition kernels representing the pivot flow and a probability law on all date-indexed coordinates with these transitions, the prescribed initial law, absolute continuity at each date and evolution after restriction to every finite past cylinder.
+
+**Formal proof.** Realize the positive mass-preserving evolution by kernels, construct its consistent coordinate law, then identify the signed pivot data for finite histories.
+
+**Scope.** The coordinate space uses the product sigma algebra. Continuity of trajectories and the pricing identity are separate results.
+
+Lean declaration `DufetelleMath.MathematicalFinance.IsCIRPerturbedPricingEvolution.coordinateLaw`
+after `import DufetelleMath.MathematicalFinance.CIRPerturbedCoordinateLaw`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedCoordinateLaw.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Triangular inversion on the full light CIR time graph
 
 `dfm.finance.cir-light-full-triangular-inverse` · Level B · Certified
@@ -8892,6 +8926,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLightEvolutionPricePathBudget
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirCenteredPhysicalClassInverse_uniform_bound`
 after `import DufetelleMath.MathematicalFinance.CIRUniformPhysicalClassInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformPhysicalClassInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Uniform fourth moment of the factor under the perturbed CIR history evolution
+
+`dfm.finance.cir-perturbed-factor-fourth` · Level B · Certified
+
+**Hypotheses.** Shape above one, positive rate and horizon, locally finite central light measure, regular moving reference and a perturbed pricing evolution. The coordinate measure satisfies the history evolution for the same flow.
+
+**Conclusion.** The fourth power of one plus the absolute value of the factor is integrable at every date. Its integral admits a single nonnegative bound over the full interval.
+
+**Formal proof.** Apply the history identity to the empty past to obtain a continuous square density. Pair it against the fourth power in the fixed gamma pivot and use compactness of the time interval.
+
+**Scope.** This bounds the moments at single dates. Increments need an additional estimate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.HasCIRHistoryEvolution.perturbedFactorFourth`
+after `import DufetelleMath.MathematicalFinance.CIRPerturbedFactorFourth`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedFactorFourth.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

@@ -14454,6 +14454,75 @@
       "related": [
         "dfm.finance.cir-physical-perturbed-adjoint"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-four-term-generator-at",
+      "title": "Single-date generator identity for four perturbed CIR form terms",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirFourTermGeneratorAt",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRCurriedFormAt",
+      "keywords": [
+        "CIR",
+        "generator",
+        "horizontal correction",
+        "vertical correction"
+      ],
+      "hypotheses": "Shape above one, positive rate and duration, the central light measure locally finite, first-order smooth covariance and price fields, the two moving ratio identities, matching correction directions and the four form identities at a date. The time derivative balances the sum of the forms.",
+      "conclusion": "At this date the state and its derivative satisfy the perturbed equation tested against the moving mass ratio and each generator probe.",
+      "proof": "Extract the band score and the horizontal sources. Use the correction identities to combine the band, the two horizontal terms and the vertical term in the generator test.",
+      "limits": "This is an identity at a fixed date for the selected form terms. The existence of the evolving state is separate.",
+      "related": [
+        "dfm.finance.cir-perturbed-pricing-evolution"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-perturbed-coordinate-law",
+      "title": "Transition kernels and a coordinate law for the perturbed CIR evolution",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.IsCIRPerturbedPricingEvolution.coordinateLaw",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPerturbedCoordinateLaw",
+      "keywords": [
+        "CIR",
+        "transition kernel",
+        "finite histories",
+        "coordinate process"
+      ],
+      "hypotheses": "Shape above one, positive rate and horizon, locally finite central light measure, regular moving reference and a perturbed pricing evolution.",
+      "conclusion": "There are transition kernels representing the pivot flow and a probability law on all date-indexed coordinates with these transitions, the prescribed initial law, absolute continuity at each date and evolution after restriction to every finite past cylinder.",
+      "proof": "Realize the positive mass-preserving evolution by kernels, construct its consistent coordinate law, then identify the signed pivot data for finite histories.",
+      "limits": "The coordinate space uses the product sigma algebra. Continuity of trajectories and the pricing identity are separate results.",
+      "related": [
+        "dfm.finance.cir-perturbed-pricing-evolution"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-perturbed-factor-fourth",
+      "title": "Uniform fourth moment of the factor under the perturbed CIR history evolution",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.HasCIRHistoryEvolution.perturbedFactorFourth",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPerturbedFactorFourth",
+      "keywords": [
+        "CIR",
+        "fourth moment",
+        "factor",
+        "square density"
+      ],
+      "hypotheses": "Shape above one, positive rate and horizon, locally finite central light measure, regular moving reference and a perturbed pricing evolution. The coordinate measure satisfies the history evolution for the same flow.",
+      "conclusion": "The fourth power of one plus the absolute value of the factor is integrable at every date. Its integral admits a single nonnegative bound over the full interval.",
+      "proof": "Apply the history identity to the empty past to obtain a continuous square density. Pair it against the fourth power in the fixed gamma pivot and use compactness of the time interval.",
+      "limits": "This bounds the moments at single dates. Increments need an additional estimate.",
+      "related": [
+        "dfm.finance.cir-perturbed-coordinate-law"
+      ]
     }
   ],
   "open_questions": [
