@@ -685,3 +685,8 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.chain_seven
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.localized_action
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.adjacent_balance
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.transferred
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.layer_data
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.uniform_signed
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.uniform_energy
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.conditional_energy

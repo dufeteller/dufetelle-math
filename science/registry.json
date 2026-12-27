@@ -2773,6 +2773,31 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-dynamic-energy",
+      "title": "The uniform energy bound of Theorem 4 for classical price regularizations",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Quadratic.Construction.conditional_energy",
+      "import_module": "LSV.Calibration.CIR.DynamicEnergy",
+      "keywords": [
+        "CIR",
+        "conditional inverse moment",
+        "uniform energy",
+        "signed pairing"
+      ],
+      "status": "certified",
+      "hypotheses": "Inverse moment exponent above two, sufficiently large time power, spatially Lipschitz correlation, finite initial exponential price and second factor moments, shared ellipticity and price Lipschitz bounds. For the energy conclusion assume (M), the signed inequality (10.1) and a classical price density for the regularized coefficient.",
+      "conclusion": "Construct quadratic solutions satisfying (10.1) with common constants for targets with bounded weak second derivative. Bound N simultaneously for every such construction meeting the classical and inverse moment conditions.",
+      "proof": "Use the weak layer balances, bound cutoff errors by the variation of the time weight, apply the uniform logarithmic approximation, sum in both indices and absorb the signed term.",
+      "limits": "The classical scalar regularity is explicit. The statement concerns the energy of the regularizations and leaves the passage to the nonsmooth limit separate.",
+      "related": [
+        "dfm.calibration.cir-dynamic-increment",
+        "dfm.calibration.cir-dynamic-estimates",
+        "dfm.calibration.cir-dynamic-sum"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

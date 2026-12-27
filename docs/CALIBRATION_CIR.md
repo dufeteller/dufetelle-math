@@ -200,6 +200,11 @@ open LSV.Calibration.CIR
 #check Quadratic.Construction.chain_seven
 #check Quadratic.Construction.localized_action
 #check Quadratic.Construction.adjacent_balance
+#check Quadratic.Construction.global_balance
+#check Quadratic.Construction.transferred
+#check Quadratic.Construction.uniform_signed
+#check Quadratic.Construction.uniform_energy
+#check Quadratic.Construction.conditional_energy
 ~~~
 
 ## Le bord du demi-axe
@@ -794,9 +799,21 @@ $$
 $$
 Les trois champs sont aussi intégrables sous $t^m q\,dt\,dx$ sur tout l’horizon.
 
+## Borne uniforme du théorème 4 sous (M)
+
+[**conditional_energy**](../LSV/Calibration/CIR/DynamicEnergy.lean) donne, pour $p_*>2$, un seuil pour $m$ fixé avant le marché, la loi initiale et la régularisation. On peut prendre $m\ge\max(\nu,2P)$, avec $P$ l’exposant choisi par [tuning](../LSV/Calibration/CIR/DynamicExponents.lean). La construction fournit deux constantes $B,J>0$ dans $N\le B+J\,\mathrm{signed}$. Pour tout $K$, il existe alors une constante commune aux constructions vérifiant cette inégalité, [la condition (M)](../LSV/Calibration/CIR/DynamicFields.lean) avec constante $K$ et [l’hypothèse classique](../LSV/Calibration/CIR/LogPriceFlow.lean) pour la référence. La borne sur la dérivée seconde de la cible peut dépendre de l’indice de régularisation.
+
+Le [score temporel](../LSV/Calibration/CIR/DynamicClassical.lean) est identifié presque partout avec $\partial_t\log q$. Pour le reste $e=\log q-b_\ell$, on teste l’équation des différences par $t^m e$ multiplié par deux coupures temporelles et une coupure spatiale. La [variation totale](../LSV/Calibration/CIR/GateVariation.lean) du poids temporel tronqué est majorée par $2T^m$. Le [terme aux extrémités](../LSV/Calibration/CIR/DynamicEndpoint.lean) ne demande ainsi aucune trace temporelle de la masse conditionnelle. La dérivée de la coupure spatiale tend uniformément vers zéro. Le [passage à la limite](../LSV/Calibration/CIR/DynamicRemovalTest.lean) donne le [transfert](../LSV/Calibration/CIR/DynamicResidual.lean) avec erreur $C\ell(1+|\log r|)$.
+
+Les [données de la sommation](../LSV/Calibration/CIR/DynamicLayerData.lean) en résultent pour les champs construits. En prenant $N_{\rm noyau}=2m$ dans le lemme 7, on obtient [uniform_signed](../LSV/Calibration/CIR/DynamicAbsorption.lean). Pour tout $\varepsilon>0$,
+$$
+\left|\int \beta\log M\,d\mathcal Q\right|\le \varepsilon N+C_\varepsilon.
+$$
+Le choix $\varepsilon=1/(2J)$ fournit la borne uniforme en énergie. La condition (M) demeure une hypothèse du critère.
+
 ## Portée et vérification
 
-Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les trois propositions du §9 sont démontrées. Pour le théorème 4, la construction quadratique, (10.1) et la séparation du terme régulier sous (M) sont établies uniformément sur les cibles régularisées. La sommation est démontrée sous les estimations locales. Le lemme 6 est établi sous ses hypothèses locales et le lemme 7 uniformément pour les densités classiques des cibles lisses. Les bornes (10.2) à (10.8), le double télescopage et les estimations (10.10) à (10.13) sont démontrés. Il reste à justifier le transfert sur ces lois et à établir le passage à la limite du §10.5. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les trois propositions du §9 sont démontrées. Pour le théorème 4, la construction quadratique, (10.1) et la séparation du terme régulier sous (M) sont établies uniformément sur les cibles régularisées. La sommation et le transfert donnent la borne uniforme en énergie pour les références classiques. Le lemme 6 est établi sous ses hypothèses locales et le lemme 7 uniformément pour les densités classiques des cibles lisses. Les bornes (10.2) à (10.8), le double télescopage et les estimations (10.10) à (10.13) sont démontrés. Il reste à obtenir la régularité classique des références régularisées ou à lever cette hypothèse, puis à établir le passage à la limite du §10.5. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible et la réalisation forte sous (T) et sous 2(ii) depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
 

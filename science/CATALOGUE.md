@@ -2098,6 +2098,23 @@ after `import LSV.Calibration.CIR.DynamicSource`. [Lean source](../LSV/Calibrati
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### The uniform energy bound of Theorem 4 for classical price regularizations
+
+`dfm.calibration.cir-dynamic-energy` · Level B · Certified
+
+**Hypotheses.** Inverse moment exponent above two, sufficiently large time power, spatially Lipschitz correlation, finite initial exponential price and second factor moments, shared ellipticity and price Lipschitz bounds. For the energy conclusion assume (M), the signed inequality (10.1) and a classical price density for the regularized coefficient.
+
+**Conclusion.** Construct quadratic solutions satisfying (10.1) with common constants for targets with bounded weak second derivative. Bound N simultaneously for every such construction meeting the classical and inverse moment conditions.
+
+**Formal proof.** Use the weak layer balances, bound cutoff errors by the variation of the time weight, apply the uniform logarithmic approximation, sum in both indices and absorb the signed term.
+
+**Scope.** The classical scalar regularity is explicit. The statement concerns the energy of the regularizations and leaves the passage to the nonsmooth limit separate.
+
+Lean declaration `LSV.Calibration.CIR.Quadratic.Construction.conditional_energy`
+after `import LSV.Calibration.CIR.DynamicEnergy`. [Lean source](../LSV/Calibration/CIR/DynamicEnergy.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Time evolution of the finite-rank CIR calibration energy
 
 `dfm.calibration.cir-energy-identity` · Level B · Certified

@@ -76,6 +76,8 @@
   Test the adjacent density, flux and source increments in each bin.
   Derive the two-index summation and absorption in §10.4 from the
   localized estimates and transfer identity, including the dispersion variant.
+  Remove both cutoffs, transfer the signed pairing and prove the uniform
+  energy bound of Theorem 4 under (M) for classical price regularizations.
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale
   kernel comparison, dyadic score estimates, normalized coefficients,
   penalized conditional entropy and comparison at a fixed law.
