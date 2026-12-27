@@ -3755,6 +3755,30 @@
       "guide": "docs/CALIBRATION_V5.md"
     },
     {
+      "id": "dfm.calibration.jacobi-original",
+      "title": "Prescribed original Brownian drivers in the Jacobi model",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.Jacobi.Orders.both_drivers",
+      "import_module": "LSV.Calibration.V5.JacobiDrivers",
+      "keywords": [
+        "Jacobi",
+        "rotation",
+        "Brownian pair",
+        "leverage"
+      ],
+      "status": "certified",
+      "hypotheses": "The Jacobi assumptions and the same two initial inverse moment bounds as in the price-driven theorem.",
+      "conclusion": "Two strong solution maps realize the same calibrated law, one for each convention. The original factor noise alone drives the variance, and both prices are true martingales.",
+      "proof": "Recover the independent pair on the selected law, compare the scalar factor with zero auxiliary correlation, then transfer both log and cash equations by a causal decoder.",
+      "limits": "The two maps act on their respective Brownian inputs. Uniqueness concerns a fixed marginal mean.",
+      "related": [
+        "dfm.calibration.jacobi",
+        "dfm.calibration.strong-v5"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

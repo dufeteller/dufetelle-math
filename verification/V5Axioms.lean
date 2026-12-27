@@ -381,3 +381,14 @@ example (H : Bergomi.Inputs) {P : Potential (Bergomi.data H)}
     (t : Set.Icc (0:ℝ) (Bergomi.data H).T) :
     (∫ z, Bergomi.input H t z ∂S.law.toMeasure) = H.ξ t :=
   Bergomi.input_mean S hs t
+
+#print axioms LSV.Calibration.V5.Jacobi.Orders.both_drivers
+#print axioms LSV.Calibration.V5.Jacobi.original
+#print axioms LSV.Calibration.V5.FactorDrivers.strongly_realizable
+
+example (H : Jacobi.Inputs) (O : Jacobi.Orders H) (A : Target (Jacobi.data H))
+    (μ : ProbabilityMeasure (ℝ × ℝ)) (hi : O.Initial μ) :
+    ∃ (B : Bounds O.potential (Jacobi.directions H)) (S : Solution A B μ (A.prices μ)),
+      S.Calibrated ∧ FactorDrivers.StronglyRealizable.{0} S := by
+  obtain ⟨B,_,S,_,hc,_,h⟩ := O.both_drivers.{0} A μ hi
+  exact ⟨B,S,hc,h⟩

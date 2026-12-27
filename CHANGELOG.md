@@ -138,6 +138,7 @@
   with discounted Lyapunov control and agreement in the occupation measure.
 - Prove §2.5.4 for Jacobi variance with two independent boundary powers
   and the state-dependent correlation of the price and factor.
+  Realize the same law on the original factor-driven pair as well.
 - Prove §2.5.3 for one-factor Bergomi with arbitrary finite positive Borel
   input, including a pathwise integrability criterion at unit leverage.
   Identify the Gaussian factor marginal, the conditional forward curve

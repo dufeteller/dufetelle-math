@@ -30,6 +30,8 @@ open LSV.Calibration.V5
 #check Bergomi.input_mean
 #check Solution.expected_variance
 #check Jacobi.Orders.existence
+#check Jacobi.Orders.both_drivers
+#check Jacobi.original
 #check Jacobi.deterministic
 #check Solution.moment
 #check Solution.fixedMean_conditional
@@ -504,7 +506,9 @@ La preuve utilise [l’équation rétrograde](../LSV/Calibration/V5/BergomiKerne
 
 ### Jacobi sur un intervalle borné (§2.5.4)
 
-[Jacobi.Orders.existence](../LSV/Calibration/V5/JacobiTheorem.lean) donne l’existence faible, la calibration et la réalisation forte sous (H), pour $0\le v_-<\theta<v_+$, $\kappa,\sigma>0$ et $|\rho_J|<1$. Le [modèle](../LSV/Calibration/V5/Jacobi.lean) prend $V=y$, $J=(y-v_-)(v_+-y)/D_J$, $D_J=(\sqrt{v_+}-\sqrt{v_-})^2$ et $\eta=\sigma\sqrt J$. L’identité $D_J(y-J)=(y-\sqrt{v_-v_+})^2$ assure $J\le y$. La corrélation effective $\rho_J\sqrt{J/y}$ intervient dans les [deux composantes du bruit](../LSV/Calibration/V5/JacobiDirections.lean) et dans la comparaison locale. La réalisation forte utilise la convention du théorème général, où le premier brownien pilote le prix. Les identités de rotation sont algébriques.
+[Jacobi.Orders.existence](../LSV/Calibration/V5/JacobiTheorem.lean) donne l’existence faible, la calibration et la réalisation forte sous (H), pour $0\le v_-<\theta<v_+$, $\kappa,\sigma>0$ et $|\rho_J|<1$. Le [modèle](../LSV/Calibration/V5/Jacobi.lean) prend $V=y$, $J=(y-v_-)(v_+-y)/D_J$, $D_J=(\sqrt{v_+}-\sqrt{v_-})^2$ et $\eta=\sigma\sqrt J$. L’identité $D_J(y-J)=(y-\sqrt{v_-v_+})^2$ assure $J\le y$. La corrélation effective $\rho_J\sqrt{J/y}$ intervient dans les [deux composantes du bruit](../LSV/Calibration/V5/JacobiDirections.lean) et dans la comparaison locale.
+
+[Jacobi.Orders.both_drivers](../LSV/Calibration/V5/JacobiDrivers.lean) réalise la même loi choisie pour les deux conventions. Dans la première, le premier brownien pilote le prix. Dans la seconde, on prescrit les browniens indépendants $(B,B')$ du modèle d’origine. Seul $B$ pilote le facteur. Les coefficients du prix sont exactement $e^x\sqrt{a/M}$ multiplié par $\rho_J\sqrt J$ et $\sqrt{y-\rho_J^2 J}$, comme l’établit Jacobi.original. La [rotation stochastique](../LSV/Calibration/V5/FactorRotation.lean) fournit les équations du logarithme et du prix. La [comparaison](../LSV/Calibration/V5/FactorDiagonal.lean) et le [transfert aux entrées prescrites](../LSV/Calibration/V5/FactorRealization.lean) préservent la calibration et la propriété de vraie martingale.
 
 Pour $\delta_-=y-v_-$, $\delta_+=v_+-y$ et $\chi=(v_+-v_-)/D_J$, les [deux indices](../LSV/Calibration/V5/JacobiOrders.lean) vérifient $\nu_i=2\kappa\delta_i(\theta)/(\sigma^2\chi)>1$. Choisir $0<p_i<\nu_i-1$ et $0<c_i<\sigma^2\chi p_i(\nu_i-1-p_i)/2$. On suppose $Y_0$ intérieur presque sûrement et $\mathbb E[e^{X_0}+U(Y_0)]<\infty$ avec $U=1+\sum_i\delta_i^{-p_i}$. Le [générateur](../LSV/Calibration/V5/JacobiGenerator.lean) contrôle $R=U+\sum_i c_i\delta_i^{-1-p_i}$. Les [fractions simples](../LSV/Calibration/V5/JacobiInverse.lean) donnent $\beta^*=\min_i(1+p_i)$ et la plage usuelle de (14). Les trajectoires restent dans l’intervalle ouvert. [Jacobi.deterministic](../LSV/Calibration/V5/JacobiTheorem.lean) choisit les ordres pour toute valeur initiale intérieure fixée.
 

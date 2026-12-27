@@ -1996,6 +1996,23 @@ after `import LSV.Autonomous.Application`. [Lean source](../LSV/Autonomous/Appli
 
 [Related Lean applications](../docs/EXISTENCE_FORTE.md)
 
+### Prescribed original Brownian drivers in the Jacobi model
+
+`dfm.calibration.jacobi-original` · Level B · Certified
+
+**Hypotheses.** The Jacobi assumptions and the same two initial inverse moment bounds as in the price-driven theorem.
+
+**Conclusion.** Two strong solution maps realize the same calibrated law, one for each convention. The original factor noise alone drives the variance, and both prices are true martingales.
+
+**Formal proof.** Recover the independent pair on the selected law, compare the scalar factor with zero auxiliary correlation, then transfer both log and cash equations by a causal decoder.
+
+**Scope.** The two maps act on their respective Brownian inputs. Uniqueness concerns a fixed marginal mean.
+
+Lean declaration `LSV.Calibration.V5.Jacobi.Orders.both_drivers`
+after `import LSV.Calibration.V5.JacobiDrivers`. [Lean source](../LSV/Calibration/V5/JacobiDrivers.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
 ### Preservation of conditional first moments in the CIR Young limit
 
 `dfm.calibration.cir-young-admissible` · Level B · Certified
