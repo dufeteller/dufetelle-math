@@ -2870,6 +2870,56 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-regular-joint",
+      "title": "Strong compactness of the regularized CIR joint densities",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Regularization.Family.Narrow.joint",
+      "import_module": "LSV.Calibration.CIR.FamilyJoint",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "regularization",
+        "compactness",
+        "conditional density"
+      ],
+      "status": "certified",
+      "hypotheses": "A regularized family with uniformly bounded energy, finite initial factor second moment, m at least one and at least the CIR index, and its selected narrowly convergent subsequence.",
+      "conclusion": "The joint densities converge in space-time L¹ along that subsequence to a nonnegative measurable density giving the selected laws at almost every date.",
+      "proof": "Control translations by the conditional roots, small-ball bound and price score. Remove the tails and initial strip, then use convolution and convergence of masses.",
+      "limits": "The density representation is an almost-everywhere assertion in time.",
+      "related": [
+        "dfm.calibration.cir-regular-family",
+        "dfm.calibration.cir-regular-projection"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-regular-balance",
+      "title": "Joint equation at every maturity for a limit of CIR regularizations",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Regularization.Family.Narrow.Joint.equation",
+      "import_module": "LSV.Calibration.CIR.FamilyBalance",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "calibration",
+        "flux convergence",
+        "joint equation"
+      ],
+      "status": "certified",
+      "hypotheses": "A joint narrow and strong limit of regularized constructions and a finite initial factor second moment.",
+      "conclusion": "The limiting joint laws obey the integrated generator equation of the original target for every smooth compact test at every maturity.",
+      "proof": "Quadratic confinement controls the first moment. Calibrated quotient convergence and the square-root product estimate yield convergence of all four fluxes.",
+      "limits": "The equation describes the selected joint curve. No uniqueness of nonlinear calibration is asserted.",
+      "related": [
+        "dfm.calibration.cir-regular-joint",
+        "dfm.calibration.cir-regular-projection"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

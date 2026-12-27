@@ -215,6 +215,11 @@ open LSV.Calibration.CIR
 #check Regularization.Family.strips
 #check Regularization.Family.extract
 #check Regularization.Family.Narrow.projected
+#check Regularization.Family.gap_small
+#check Regularization.Family.Narrow.joint
+#check Regularization.Family.Narrow.Joint.generator_fluxes
+#check Regularization.Family.Narrow.Joint.equation
+#check Regularization.Family.Narrow.Joint.price_subsequence
 ~~~
 
 ## Le bord du demi-axe
@@ -841,9 +846,20 @@ La [représentation par mélange](../LSV/Calibration/CIR/PriceMixture.lean) four
 
 La [borne temporelle](../LSV/Calibration/CIR/FamilyModulus.lean) vaut pour tout test compact lisse. Le [théorème d’extraction](../LSV/Calibration/CIR/FamilyExtraction.lean) donne une courbe continue et une seule sous-suite pour toutes les dates. Le [passage dans l’équation du prix](../LSV/Calibration/CIR/FamilyCalibration.lean) identifie les marginales par unicité. Ces étapes de convergence étroite sont indépendantes de (M).
 
+## Convergence forte et équation jointe au §10.5
+
+Pour $m\ge\max(1,\nu)$, on suppose que les énergies $N_n$ sont uniformément bornées. C’est la conclusion obtenue sous (M). La preuve de [compacité forte](../LSV/Calibration/CIR/FamilyJoint.lean) conserve la sous-suite et la courbe déjà choisies par convergence étroite.
+
+* En facteur, la [variation du profil](../LSV/Calibration/CIR/ProfileVariation.lean) au-dessus de $r$ coûte au plus $(|\nu-1|+1+M+I)/r$. Après prolongement par zéro, on estime la perte de masse dans un seul sens. L’égalité des masses donne la [distance complète](../LSV/Calibration/CIR/TranslationVertical.lean) et fait apparaître la masse sous $r$.
+* En prix, on [ordonne les moyennes](../LSV/Calibration/CIR/TranslationDrop.lean) des deux sections. Une moyenne supérieure à $1/s$ est contrôlée par le second moment. Sinon, au-dessus de $r$, on estime la perte par la différence des carrés des racines biaisées, divisée par $rs$. La [borne sur les segments](../LSV/Calibration/CIR/TranslationLines.lean) permet de prendre un pas au plus $(rs^2)^2$. La [variation du prix](../LSV/Calibration/CIR/TranslationPrice.lean) fait intervenir le score spatial.
+
+Sur une boîte de temps positif, le [coût intégré](../LSV/Calibration/CIR/TranslationBudget.lean) des deux translations est d’ordre $r^\nu$ pour $s=r^\nu$. La [tension en prix](../LSV/Calibration/CIR/TranslationTail.lean) contrôle aussi les sections déplacées. La bande initiale de longueur $\delta$ coûte au plus $2\delta$ pour chaque translation. Le [module uniforme](../LSV/Calibration/CIR/FamilyGap.lean) qui en résulte suffit pour la [convolution](../LSV/Calibration/CIR/FamilySmoothing.lean). À rayon fixé, on applique le [lemme de Scheffé](../LSV/Calibration/CIR/FamilySmoothLimit.lean) sur l’espace-temps en réunissant les ensembles de dates exceptionnelles de tous les indices.
+
+La [borne quadratique](../LSV/Calibration/CIR/FamilyWeight.lean) donne ensuite $y p_n\to y p$ dans $L^1$. Le [passage dans le quotient](../LSV/Calibration/CIR/FamilyFlux.lean) utilise la masse exacte de la densité biaisée, sans exiger de borne inférieure uniforme sur la moyenne conditionnelle. Le terme mixte converge par produit des racines des deux flux positifs. On obtient l’[équation jointe](../LSV/Calibration/CIR/FamilyBalance.lean) à toute date pour chaque test lisse compact. La [densité marginale](../LSV/Calibration/CIR/FamilyMarginal.lean) de la courbe limite est celle du prix prescrit. Les densités de prix régularisées convergent dans $L^1$ et, après extraction, presque partout.
+
 ## Portée et vérification
 
-Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les trois propositions du §9 sont démontrées. Pour le théorème 4, la construction quadratique, (10.1) et la séparation du terme régulier sous (M) sont établies uniformément sur les cibles régularisées. La sommation et le transfert donnent la borne uniforme en énergie sous (M) à partir de l’équation faible du prix. Le lemme 6 est établi sous ses hypothèses locales et le lemme 7 uniformément pour les densités classiques des cibles lisses. Les bornes (10.2) à (10.8), le double télescopage et les estimations (10.10) à (10.13) sont démontrés. Au §10.5, la convergence étroite et la projection en prix sont établies. La convergence forte des densités, le passage dans l’équation jointe et les bornes de la solution limite restent à établir. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les trois propositions du §9 sont démontrées. Pour le théorème 4, la construction quadratique, (10.1) et la séparation du terme régulier sous (M) sont établies uniformément sur les cibles régularisées. La sommation et le transfert donnent la borne uniforme en énergie sous (M) à partir de l’équation faible du prix. Le lemme 6 est établi sous ses hypothèses locales et le lemme 7 uniformément pour les densités classiques des cibles lisses. Les bornes (10.2) à (10.8), le double télescopage et les estimations (10.10) à (10.13) sont démontrés. Au §10.5, la convergence étroite, la projection en prix, la convergence forte des densités et le passage dans l’équation jointe sont établis. La borne d’énergie de la limite et la réalisation forte sous (M) restent à établir. Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible et la réalisation forte sous (T) et sous 2(ii) depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
 

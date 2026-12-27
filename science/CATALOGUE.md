@@ -1299,6 +1299,23 @@ after `import LSV.Calibration.CIR.MorreyPrice`. [Lean source](../LSV/Calibration
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Joint equation at every maturity for a limit of CIR regularizations
+
+`dfm.calibration.cir-regular-balance` · Level B · Certified
+
+**Hypotheses.** A joint narrow and strong limit of regularized constructions and a finite initial factor second moment.
+
+**Conclusion.** The limiting joint laws obey the integrated generator equation of the original target for every smooth compact test at every maturity.
+
+**Formal proof.** Quadratic confinement controls the first moment. Calibrated quotient convergence and the square-root product estimate yield convergence of all four fluxes.
+
+**Scope.** The equation describes the selected joint curve. No uniqueness of nonlinear calibration is asserted.
+
+Lean declaration `LSV.Calibration.CIR.Regularization.Family.Narrow.Joint.equation`
+after `import LSV.Calibration.CIR.FamilyBalance`. [Lean source](../LSV/Calibration/CIR/FamilyBalance.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Joint plane law and price calibration for smooth targets
 
 `dfm.calibration.plane-smooth` · Level B · Certified
@@ -1961,6 +1978,23 @@ Lean declaration `LSV.Calibration.V5.strong_smooth`
 after `import LSV.Calibration.V5.StrongSolution`. [Lean source](../LSV/Calibration/V5/StrongSolution.lean)
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Strong compactness of the regularized CIR joint densities
+
+`dfm.calibration.cir-regular-joint` · Level B · Certified
+
+**Hypotheses.** A regularized family with uniformly bounded energy, finite initial factor second moment, m at least one and at least the CIR index, and its selected narrowly convergent subsequence.
+
+**Conclusion.** The joint densities converge in space-time L¹ along that subsequence to a nonnegative measurable density giving the selected laws at almost every date.
+
+**Formal proof.** Control translations by the conditional roots, small-ball bound and price score. Remove the tails and initial strip, then use convolution and convergence of masses.
+
+**Scope.** The density representation is an almost-everywhere assertion in time.
+
+Lean declaration `LSV.Calibration.CIR.Regularization.Family.Narrow.joint`
+after `import LSV.Calibration.CIR.FamilyJoint`. [Lean source](../LSV/Calibration/CIR/FamilyJoint.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
 
 ### Strong convergence of the V5 joint densities
 

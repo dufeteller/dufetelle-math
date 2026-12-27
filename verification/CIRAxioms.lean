@@ -706,3 +706,8 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.Regularization.Family.extract
 #print axioms LSV.Calibration.CIR.Regularization.Family.Narrow.price_equation
 #print axioms LSV.Calibration.CIR.Regularization.Family.Narrow.projected
+#print axioms LSV.Calibration.CIR.Regularization.Family.gap_small
+#print axioms LSV.Calibration.CIR.Regularization.Family.Narrow.joint
+#print axioms LSV.Calibration.CIR.Regularization.Family.Narrow.Joint.generator_fluxes
+#print axioms LSV.Calibration.CIR.Regularization.Family.Narrow.Joint.equation
+#print axioms LSV.Calibration.CIR.Regularization.Family.Narrow.Joint.price_subsequence
