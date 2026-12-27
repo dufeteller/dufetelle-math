@@ -918,3 +918,10 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.FirstMoment.Step.estimate_thirty_nine
 #print axioms LSV.Calibration.CIR.FirstMoment.Step.mean_tails
 #print axioms LSV.Calibration.CIR.FirstMoment.approximate
+#print axioms LSV.Calibration.CIR.Rigidity.proportional
+#print axioms LSV.Calibration.CIR.Rigidity.Coupled.size_bias
+#print axioms LSV.Calibration.CIR.Rigidity.Coupled.independent
+#print axioms LSV.Calibration.CIR.Rigidity.Covariance.rigidity
+#print axioms LSV.Calibration.CIR.Rigidity.Covariance.dirac
+#print axioms LSV.Calibration.CIR.Rigidity.covariance_of_tests
+#print axioms LSV.Calibration.CIR.Rigidity.point_mass

@@ -3334,6 +3334,31 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-covariance-rigidity",
+      "title": "Rigidity of the conditional law and its mean from polarised covariance",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Rigidity.point_mass",
+      "import_module": "LSV.Calibration.CIR.RigidityState",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "Young measure",
+        "covariance",
+        "rigidity"
+      ],
+      "status": "certified",
+      "hypotheses": "A probability on pairs (K,m) with K supported on the positive half-line, m its finite first moment, and an integrable barycentre. The diagonal tests of the mixed biased and ordinary draws agree with those of the product of their marginals for the specified smooth probes and their sums.",
+      "conclusion": "The probability is the point mass at its barycentre law and that law’s first moment.",
+      "proof": "Polarise and recover the measures on rational rectangles. Compare the two orientations using a bounded Radon–Nikodym derivative, prove independence and then zero variance under the mean-weighted law. Invert the size bias.",
+      "limits": "This is a pointwise consequence of the covariance identities. Applying it to a subsequential limit also requires proving those identities. A mass at zero is excluded.",
+      "related": [
+        "dfm.calibration.cir-weak-existence",
+        "dfm.calibration.cir-positive-moment"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

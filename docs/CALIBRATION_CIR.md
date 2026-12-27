@@ -324,6 +324,12 @@ open LSV.Calibration.CIR
 #check FirstMoment.Step.estimate_thirty_nine
 #check FirstMoment.Step.mean_tails
 #check FirstMoment.approximate
+#check Rigidity.Coupled.size_bias
+#check Rigidity.Coupled.independent
+#check Rigidity.Covariance.rigidity
+#check Rigidity.Covariance.dirac
+#check Rigidity.covariance_of_tests
+#check Rigidity.point_mass
 ~~~
 
 ## Le bord du demi-axe
@@ -1124,6 +1130,16 @@ Le facteur peut partir de zéro. Ni (M) du texte français, ni (T), ni moment in
 * [La mesure commune](../LSV/Calibration/CIR/FirstBase.lean) est $\beta(dt,dx)=dt\,Q_t(dx)$. [L’estimation (39)](../LSV/Calibration/CIR/FirstConditional.lean) donne $\int_{\{M_n>2r\}}M_n\,d\beta\le2\int_{\{y>r\}}y p_n\,dt\,dx\,dy$ pour $r\ge0$, puis l’intégrabilité uniforme des moyennes conditionnelles.
 
 La convergence étroite des lois jointes et ces estimations de queues ne suffisent pas à identifier les quotients conditionnels dans l’équation limite. Cette étape du théorème 1(i) anglais reste distincte de l’existence avec moment supérieur du théorème 1(ii).
+
+## Rigidité de la loi conditionnelle au §7.8 anglais
+
+[Rigidity.point_mass](../LSV/Calibration/CIR/RigidityState.lean) travaille en un point de base fixé. Soit $\mathcal Y$ une probabilité sur les couples $(K,m)$, avec $K((0,\infty))=1$, $m=K(y)$ presque sûrement et $\int m\,d\mathcal Y<\infty$. Pour $\widehat K(dy)=yK(dy)/m$, on pose $\alpha=\langle K\rangle$, $S=\langle\widehat K\rangle$, $G=\langle\widehat K\otimes K\rangle$. Alors $G$ est la mesure finie $r\Gamma$ de (43), où $r$ désigne la première coordonnée.
+
+* Les [tests lisses](../LSV/Calibration/CIR/RigidityTests.lean) approchent les indicatrices d’intervalles rationnels sur le demi-axe ouvert. L’égalité des intégrales de $f(r)f(s)$ sous $G$ et $S\otimes\alpha$ pour ces tests et leurs sommes donne par [polarisation](../LSV/Calibration/CIR/RigidityPolarization.lean) la version en mesures de (42).
+* [L’identité pondérée](../LSV/Calibration/CIR/RigidityCovariance.lean) donne $G=\frac r{r+s}(S\otimes\alpha+\alpha\otimes S)$. On compare les deux orientations du produit de $r\alpha$ et de $S$, pondéré par $1/(r+s)$. Les marginales sont les mêmes. En testant par la densité de $r\alpha$ par rapport à $r\alpha+S$, on obtient une [intégrale de carré nulle](../LSV/Calibration/CIR/RigidityPair.lean). La [proportionnalité](../LSV/Calibration/CIR/RigidityProduct.lean) entraîne $r\alpha=\alpha(y)S$ puis $G=S\otimes\alpha$.
+* Sous la mesure $m\,d\mathcal Y$, la [variance](../LSV/Calibration/CIR/RigidityConstant.lean) de chaque probabilité $\widehat K(E)$ est nulle. L’égalité des noyaux vaut presque sûrement simultanément sur tous les boréliens. L’[inversion du biais](../LSV/Calibration/CIR/RigidityInverse.lean) utilise l’absence de masse en zéro pour retrouver $K$ et $m$. On conclut $\mathcal Y=\delta_{(\alpha,\alpha(y))}$.
+
+Ce théorème établit la rigidité sous l’hypothèse des covariances. L’existence d’une limite de type (38) et la preuve de (41) pour les approximations sont des étapes supplémentaires.
 
 ## Portée et vérification
 

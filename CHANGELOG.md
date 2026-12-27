@@ -18,6 +18,8 @@
   realization and uniqueness with a fixed mean field.
   Prove the initial truncation bounds (37) and (39), joint narrow
   extraction and identification of both marginals with one initial moment.
+  Prove the rigidity implication in Section 7.8 from countably many
+  diagonal covariance tests, including recovery of the conditional mean.
 
 - Add [CIR boundary estimates](docs/CALIBRATION_CIR.md), the sharp inverse
   moment threshold, the trace obstruction, conditional mass compensation

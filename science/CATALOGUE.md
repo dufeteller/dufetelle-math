@@ -1843,6 +1843,23 @@ after `import LSV.Calibration.V5.Physical`. [Lean source](../LSV/Calibration/V5/
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Rigidity of the conditional law and its mean from polarised covariance
+
+`dfm.calibration.cir-covariance-rigidity` · Level B · Certified
+
+**Hypotheses.** A probability on pairs (K,m) with K supported on the positive half-line, m its finite first moment, and an integrable barycentre. The diagonal tests of the mixed biased and ordinary draws agree with those of the product of their marginals for the specified smooth probes and their sums.
+
+**Conclusion.** The probability is the point mass at its barycentre law and that law’s first moment.
+
+**Formal proof.** Polarise and recover the measures on rational rectangles. Compare the two orientations using a bounded Radon–Nikodym derivative, prove independence and then zero variance under the mean-weighted law. Invert the size bias.
+
+**Scope.** This is a pointwise consequence of the covariance identities. Applying it to a subsequential limit also requires proving those identities. A mass at zero is excluded.
+
+Lean declaration `LSV.Calibration.CIR.Rigidity.point_mass`
+after `import LSV.Calibration.CIR.RigidityState`. [Lean source](../LSV/Calibration/CIR/RigidityState.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Selection of a quadratic family before imposing the inverse moment condition
 
 `dfm.calibration.cir-regular-family` · Level B · Certified
