@@ -1469,6 +1469,23 @@ after `import LSV.Calibration.CIR.VerticalParts`. [Lean source](../LSV/Calibrati
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Homogeneous chain rule for arbitrary finite families of CIR masses
+
+`dfm.calibration.cir-homogeneous-chain` · Level B · Certified
+
+**Hypotheses.** Quadratic construction at a fixed smoothing index, finite integral of J²/S₁ under the weighted price law, any finite list of dyadic scales, and a C² function homogeneous of degree one on the positive orthant.
+
+**Conclusion.** The distributional balance (53) holds for the composite density. The flux contracts the original fluxes with the partial derivatives. The source also subtracts their spatial derivatives paired with the fluxes.
+
+**Formal proof.** Use Euler’s identity and invariance under positive rescaling, apply the weak balance to ratios, then remove the reference coordinate. Quadratic confinement and factor dissipation control the reciprocal coarse mass.
+
+**Scope.** Local identity on interior test cylinders. No derivative at the vertex of the cone is required.
+
+Lean declaration `LSV.Calibration.CIR.Quadratic.Construction.lemma_four`
+after `import LSV.Calibration.CIR.HomogeneousChain`. [Lean source](../LSV/Calibration/CIR/HomogeneousChain.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Homogeneous chain rule for the truncated masses (Lemma 6)
 
 `dfm.calibration.cir-chain-rule` · Level B · Certified

@@ -2419,6 +2419,30 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-homogeneous-chain",
+      "title": "Homogeneous chain rule for arbitrary finite families of CIR masses",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Quadratic.Construction.lemma_four",
+      "import_module": "LSV.Calibration.CIR.HomogeneousChain",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "chain rule",
+        "weak derivatives",
+        "dyadic scales"
+      ],
+      "status": "certified",
+      "hypotheses": "Quadratic construction at a fixed smoothing index, finite integral of J²/S₁ under the weighted price law, any finite list of dyadic scales, and a C² function homogeneous of degree one on the positive orthant.",
+      "conclusion": "The distributional balance (53) holds for the composite density. The flux contracts the original fluxes with the partial derivatives. The source also subtracts their spatial derivatives paired with the fluxes.",
+      "proof": "Use Euler’s identity and invariance under positive rescaling, apply the weak balance to ratios, then remove the reference coordinate. Quadratic confinement and factor dissipation control the reciprocal coarse mass.",
+      "limits": "Local identity on interior test cylinders. No derivative at the vertex of the cone is required.",
+      "related": [
+        "dfm.calibration.cir-chain-rule"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.cir-signed-energy",
       "title": "Signed energy estimate for the limiting CIR gradients",
       "domain": "mathematical-finance",

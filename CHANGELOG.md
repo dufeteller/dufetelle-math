@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Prove English CIR Lemma 4 for arbitrary finite families of dyadic
+  scales and C² homogeneous functions, including the derivative term
+  in (53) and removal of the extra reference mass.
+
 - Prove English CIR Lemma 5 for m > P + 2. Selecting every kth
   spatial scale gives the logarithmic split already for m ≥ P + 1
   with no extra power loss on classical targets.

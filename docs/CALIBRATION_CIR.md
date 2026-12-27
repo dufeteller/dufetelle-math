@@ -194,6 +194,7 @@ open LSV.Calibration.CIR
 #check LogApprox.dynamic_split
 #check LogApprox.uniform
 #check LogApprox.lemma_five
+#check Quadratic.Construction.lemma_four
 #check LogApprox.sparse_uniform
 #check LogApprox.uniform_split
 #check Sequence.Limit.signed_extraction
@@ -1199,6 +1200,10 @@ Pour une direction $v$ indépendante du prix, [diffIncrement](../LSV/Calibration
 * [L’estimation (74)](../LSV/Calibration/CIR/LocalisedSourceBudget.lean) borne l’intégrale de la valeur absolue de massSource par $C(1+|\log s|)^2 s^{-(1+\alpha)/2}N$. La sommation et le passage à la limite sont détaillés ci-dessous.
 
 ## Règle de dérivation homogène pour plusieurs masses
+
+[Quadratic.Construction.lemma_four](../LSV/Calibration/CIR/HomogeneousChain.lean) donne (53) du texte anglais pour toute famille finie d’échelles dyadiques, même si elle ne contient pas $1$, et toute fonction homogène de degré un de classe $C^2$ sur l’orthant positif. À régularisation fixée, la seule hypothèse supplémentaire sur les flux est l’intégrabilité de $J^2/S_1$ pour la loi pondérée. Le [contrôle de la masse de référence](../LSV/Calibration/CIR/HomogeneousBudget.lean) découle du confinement quadratique et de la dissipation en facteur.
+
+[actual_coefficients](../LSV/Calibration/CIR/HomogeneousEuler.lean) identifie les coefficients calculés sur les rapports aux dérivées partielles aux masses initiales. [mass_witness](../LSV/Calibration/CIR/HomogeneousFactors.lean) justifie la dérivée spatiale de ces coefficients. La [coordonnée auxiliaire](../LSV/Calibration/CIR/HomogeneousExtension.lean) a une contribution nulle au flux et à la source, y compris dans le terme de dérivée spatiale.
 
 [Chain.Many.Equations.balance](../LSV/Calibration/CIR/ManyBalance.lean) donne une forme locale du lemme 4 anglais pour une famille finie d’équations de bilan. On distingue une masse de référence et on impose un encadrement de chaque rapport sur un intervalle compact. La fonction homogène est décrite par ses valeurs sur les rapports, l’identité d’Euler et sa dérivée sur les courbes de masses positives. Les coefficients sont mesurables, de classe $C^1$ sur la boîte des rapports, avec des représentants spatiaux et des produits intégrables dans les bilans.
 

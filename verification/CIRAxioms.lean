@@ -1106,3 +1106,8 @@ theorem logarithm_test {a₀ : ℝ × ℝ → ℝ} {T : ℝ}
 
 end CIRClient
 #print axioms CIRClient.logarithm_test
+#print axioms LSV.Calibration.CIR.Chain.Many.Homogeneous.law
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.actual_coefficients
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.mass_witness
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.burden_of_flux
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.lemma_four

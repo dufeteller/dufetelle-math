@@ -70,6 +70,7 @@ import LSV.Calibration.CIR.LocalisedTime
 import LSV.Calibration.CIR.LocalisedFlux
 import LSV.Calibration.CIR.LocalisedSourceBudget
 import LSV.Calibration.CIR.ManyCalibration
+import LSV.Calibration.CIR.HomogeneousChain
 import LSV.Calibration.CIR.MassEvolution
 import LSV.Calibration.CIR.MassPairing
 import LSV.Calibration.CIR.MassExistence
