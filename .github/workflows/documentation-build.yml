@@ -56,6 +56,7 @@ jobs:
 
       - name: Compile the complete documentation import before starting doc-gen4
         run: |
+          python3 -m py_compile scripts/build_documentation.py
           python3 scripts/build_documentation.py --prepare-only
           lake -d docbuild build +FullDocumentation
           df -h /mnt .
@@ -64,10 +65,10 @@ jobs:
         env:
           LEAN_NUM_THREADS: "1"
         run: |
-          # Keep the doc-gen4 processes serial to reduce peak memory.
+          # Collect module metadata in batches, then render from the database.
           free -h
           df -h /mnt .
-          /usr/bin/time -v python3 scripts/build_documentation.py
+          /usr/bin/time -v python3 scripts/build_documentation.py --staged
           jq '{checked_modules, rendered_declarations}' verification/local/api-doc-coverage.json
 
       - name: Record and package the verified reference
