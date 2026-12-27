@@ -13,8 +13,8 @@ have constant correlation $\rho$.
 
 | Initial condition | Declaration |
 | --- | --- |
-| Joint initial law with the moments below | [`heston_calibrated_weak_existence`](../LSV/MainTheorems/HestonCalibratedWeakExistence.lean#L16) |
-| Deterministic initial point with $Y_0>0$ | [`heston_calibrated_weak_existence_point`](../LSV/MainTheorems/HestonCalibratedWeakExistence.lean#L35) |
+| Joint initial law with the moments below | [`heston_calibrated_weak_existence`](../LSV/MainTheorems/HestonCalibratedWeakExistence.lean#L26) |
+| Deterministic initial point with $Y_0>0$ | [`heston_calibrated_weak_existence_point`](../LSV/MainTheorems/HestonCalibratedWeakExistence.lean#L45) |
 
 Both declarations are available from `LSV.MainTheorems.HestonCalibratedWeakExistence`.
 
@@ -76,11 +76,11 @@ first column.
 
 | Lean result | Initial inverse moments | Conclusion |
 | --- | --- | --- |
-| [Calibrated weak existence](../LSV/MainTheorems/HestonCalibratedWeakExistence.lean#L16) | Every order $0<p<\nu$ | Solution with the calibrated marginal and physical Sobolev regularity |
-| [Path tightness](../LSV/Heston/Limits/PathTightness.lean#L598) | One order $\alpha>0$, which can be arbitrarily small | Tightness and a subsequence of continuous path laws with the prescribed initial trace |
-| [Positive-time smoothing](../LSV/Heston/CIR/InverseMomentSmoothing.lean#L52) | None | Uniform inverse moments of order $0<p<\nu$ on every interval separated from zero |
-| [Integrated moment bound](../LSV/Heston/CIR/InverseMomentOccupation.lean#L36) | A bound in terms of the clipped initial moment of order $p-1$ | Inverse moment of order $1<p<\nu$ integrated over the whole horizon |
-| [Log coefficient defects](../LSV/Heston/CIR/DefectWithoutInitialInverse.lean#L117) | None | Time-integrated absolute drift and variance errors tend to zero in logarithmic coordinates |
+| [Calibrated weak existence](../LSV/MainTheorems/HestonCalibratedWeakExistence.lean#L26) | Every order $0<p<\nu$ | Solution with the calibrated marginal and physical Sobolev regularity |
+| [Path tightness](../LSV/Heston/Limits/PathTightness.lean#L608) | One order $\alpha>0$, which can be arbitrarily small | Tightness and a subsequence of continuous path laws with the prescribed initial trace |
+| [Positive-time smoothing](../LSV/Heston/CIR/InverseMomentSmoothing.lean#L62) | None | Uniform inverse moments of order $0<p<\nu$ on every interval separated from zero |
+| [Integrated moment bound](../LSV/Heston/CIR/InverseMomentOccupation.lean#L46) | A bound in terms of the clipped initial moment of order $p-1$ | Inverse moment of order $1<p<\nu$ integrated over the whole horizon |
+| [Log coefficient defects](../LSV/Heston/CIR/DefectWithoutInitialInverse.lean#L127) | None | Time-integrated absolute drift and variance errors tend to zero in logarithmic coordinates |
 
 The smoothing estimate for the selected cutoff laws is
 $$

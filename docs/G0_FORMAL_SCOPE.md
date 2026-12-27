@@ -15,8 +15,8 @@ correlation of the Brownian drivers is prescribed by $\rho(t,x,y)$.
 
 | Initial condition | Declaration |
 | --- | --- |
-| Joint initial law with the moments below | [`calibrated_weak_existence`](../LSV/MainTheorems/CalibratedWeakExistence.lean#L101) |
-| Deterministic initial point | [`calibrated_weak_existence_point`](../LSV/MainTheorems/CalibratedWeakExistence.lean#L124) |
+| Joint initial law with the moments below | [`calibrated_weak_existence`](../LSV/MainTheorems/CalibratedWeakExistence.lean#L111) |
+| Deterministic initial point | [`calibrated_weak_existence_point`](../LSV/MainTheorems/CalibratedWeakExistence.lean#L134) |
 
 Both declarations are available from `LSV.MainTheorems.CalibratedWeakExistence`.
 

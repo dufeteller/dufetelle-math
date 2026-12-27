@@ -81,7 +81,7 @@ the [quantitative estimates for calibrated fluxes](FORMALIZED_RESULTS_CATALOG.md
 ## Reuse a result in Lean
 
 Import the module that defines the theorem. The following example from
-[ReusableResults.lean](Examples/ReusableResults.lean#L19) applies the
+[ReusableResults.lean](Examples/ReusableResults.lean#L29) applies the
 absolute continuity result to the exponential of a function.
 
 ```lean
@@ -116,8 +116,8 @@ The [G0 proof route](docs/G0_FORMAL_SCOPE.md#proof-structure) starts from
 the scalar target diffusion and constructs a joint probability law.
 The [Heston proof route](docs/HESTON_FORMAL_SCOPE.md#proof-structure)
 includes the estimates needed for the square-root factor. Start with the
-[constant-coefficient example](Examples/ConstantCoefficients.lean#L91)
-for a G0 application or the [Heston example](Examples/Heston.lean#L38)
+[constant-coefficient example](Examples/ConstantCoefficients.lean#L101)
+for a G0 application or the [Heston example](Examples/Heston.lean#L48)
 for an explicit regularity exponent.
 
 The [positive-factor proof route](docs/POSITIVE_FACTOR_FORMAL_SCOPE.md#proof-structure)

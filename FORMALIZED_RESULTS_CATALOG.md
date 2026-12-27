@@ -37,11 +37,11 @@ These entry points include companion results from the same development.
 
 | If you need to… | What the theorem gives | Import |
 | --- | --- | --- |
-| Pass to the limit in weighted weak derivatives | Constructs a weak derivative of the limit from strong convergence and an energy bound | [`weighted_derivative_of_strong_limit`](Foundations/Analysis/WeightedDerivativeStrongLimit.lean#L29) · `Foundations.Analysis.WeightedDerivativeStrongLimit` |
-| Pass to the limit in a calibrated flux | Strong $L^1$ convergence of the normalized flux when the limit marginal can vanish | [`flux_L1_tendsto_nonnegative_marginal`](Foundations/MeasureTheory/CalibratedFluxConvergence.lean#L136) · `Foundations.MeasureTheory.CalibratedFluxConvergence` |
-| Pass to the limit in all roots of a density | Strong $L^r$ convergence of the $1/r$ roots for each $r\ge 1$ from strong $L^1$ convergence of the densities | [`density_root_strong_convergence`](Foundations/MeasureTheory/DensityRoots.lean#L59) · `Foundations.MeasureTheory.DensityRoots` |
-| Change from a logarithmic to a positive factor coordinate | Transports both weak derivatives of a density root and extends by zero under the stated boundary integrability condition | [`exp_root_weak_derivatives`](LSV/Analysis/ExponentialSobolevTransport.lean#L492) · `LSV.Analysis.ExponentialSobolevTransport` |
-| Prove tightness of Heston approximation paths | One positive-order inverse moment of the initial CIR factor suffices under the other stated hypotheses | [`approximation_path_tightness_of_initial_inverse_moment`](LSV/Heston/Limits/PathTightness.lean#L598) · `LSV.Heston.Limits.PathTightness` |
+| Pass to the limit in weighted weak derivatives | Constructs a weak derivative of the limit from strong convergence and an energy bound | [`weighted_derivative_of_strong_limit`](Foundations/Analysis/WeightedDerivativeStrongLimit.lean#L39) · `Foundations.Analysis.WeightedDerivativeStrongLimit` |
+| Pass to the limit in a calibrated flux | Strong $L^1$ convergence of the normalized flux when the limit marginal can vanish | [`flux_L1_tendsto_nonnegative_marginal`](Foundations/MeasureTheory/CalibratedFluxConvergence.lean#L146) · `Foundations.MeasureTheory.CalibratedFluxConvergence` |
+| Pass to the limit in all roots of a density | Strong $L^r$ convergence of the $1/r$ roots for each $r\ge 1$ from strong $L^1$ convergence of the densities | [`density_root_strong_convergence`](Foundations/MeasureTheory/DensityRoots.lean#L69) · `Foundations.MeasureTheory.DensityRoots` |
+| Change from a logarithmic to a positive factor coordinate | Transports both weak derivatives of a density root and extends by zero under the stated boundary integrability condition | [`exp_root_weak_derivatives`](LSV/Analysis/ExponentialSobolevTransport.lean#L502) · `LSV.Analysis.ExponentialSobolevTransport` |
+| Prove tightness of Heston approximation paths | One positive-order inverse moment of the initial CIR factor suffices under the other stated hypotheses | [`approximation_path_tightness_of_initial_inverse_moment`](LSV/Heston/Limits/PathTightness.lean#L608) · `LSV.Heston.Limits.PathTightness` |
 
 ## Contents
 
@@ -73,7 +73,7 @@ $$
 
 **Lean declarations:**
 
-- `DufetelleMath.MeasureTheory.weighted_products_L1` — [Foundations/MeasureTheory/WeightedProducts.lean:135](Foundations/MeasureTheory/WeightedProducts.lean#L135).
+- `DufetelleMath.MeasureTheory.weighted_products_L1` — [Foundations/MeasureTheory/WeightedProducts.lean:145](Foundations/MeasureTheory/WeightedProducts.lean#L145).
 
 ### 2. Entropy convergence by Vitali
 
@@ -93,8 +93,8 @@ The [standalone proof](Foundations/MeasureTheory/EntropyVitali.lean) supplies th
 
 **Lean declarations:**
 
-- `LSV.entropy_vitali_Lp` — [LSV/EntropyVitali.lean:44](LSV/EntropyVitali.lean#L44).
-- `LSV.growth_uniformIntegrable` — [LSV/EntropyVitali.lean:17](LSV/EntropyVitali.lean#L17).
+- `LSV.entropy_vitali_Lp` — [LSV/EntropyVitali.lean:54](LSV/EntropyVitali.lean#L54).
+- `LSV.growth_uniformIntegrable` — [LSV/EntropyVitali.lean:27](LSV/EntropyVitali.lean#L27).
 
 ### 3. Entropy convergence on an infinite measure space
 
@@ -115,7 +115,7 @@ The [integrable-reference version](Foundations/MeasureTheory/GlobalEntropyConver
 
 **Lean declarations:**
 
-- `LSV.global_entropy_L1` — [Foundations/MeasureTheory/GlobalEntropyConvergence.lean:14](Foundations/MeasureTheory/GlobalEntropyConvergence.lean#L14).
+- `LSV.global_entropy_L1` — [Foundations/MeasureTheory/GlobalEntropyConvergence.lean:24](Foundations/MeasureTheory/GlobalEntropyConvergence.lean#L24).
 
 ### 4. Strong convergence of all density roots
 
@@ -134,8 +134,8 @@ $$
 
 **Lean declarations:**
 
-- `DufetelleMath.MeasureTheory.density_root_strong_convergence` — [Foundations/MeasureTheory/DensityRoots.lean:59](Foundations/MeasureTheory/DensityRoots.lean#L59).
-- `LSV.same_density_all_root_limits` — [Foundations/MeasureTheory/DensityRoots.lean:86](Foundations/MeasureTheory/DensityRoots.lean#L86).
+- `DufetelleMath.MeasureTheory.density_root_strong_convergence` — [Foundations/MeasureTheory/DensityRoots.lean:69](Foundations/MeasureTheory/DensityRoots.lean#L69).
+- `LSV.same_density_all_root_limits` — [Foundations/MeasureTheory/DensityRoots.lean:96](Foundations/MeasureTheory/DensityRoots.lean#L96).
 
 ### 5. Weak chain rule for density roots
 
@@ -156,8 +156,8 @@ The [standalone closed chain theorem](Foundations/Analysis/PlanarWeakRootChain.l
 
 **Lean declarations:**
 
-- `LSV.weak_density_root_chain_closed` — [LSV/ClosedWeakRootChain.lean:15](LSV/ClosedWeakRootChain.lean#L15).
-- `LSV.weighted_dissipation_root_chain` — [LSV/ClosedWeakRootChain.lean:33](LSV/ClosedWeakRootChain.lean#L33).
+- `LSV.weak_density_root_chain_closed` — [LSV/ClosedWeakRootChain.lean:25](LSV/ClosedWeakRootChain.lean#L25).
+- `LSV.weighted_dissipation_root_chain` — [LSV/ClosedWeakRootChain.lean:43](LSV/ClosedWeakRootChain.lean#L43).
 
 ### 6. Weak derivatives vanish on the zero set
 
@@ -173,7 +173,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.weak_nonnegative_derivative_zero_set` — [Foundations/Analysis/WeakDensityZeroSet.lean:54](Foundations/Analysis/WeakDensityZeroSet.lean#L54).
+- `LSV.weak_nonnegative_derivative_zero_set` — [Foundations/Analysis/WeakDensityZeroSet.lean:64](Foundations/Analysis/WeakDensityZeroSet.lean#L64).
 
 ### 7. An integrable weak product rule
 
@@ -189,7 +189,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.weak_product_integrable` — [Foundations/Analysis/WeakProductRule.lean:88](Foundations/Analysis/WeakProductRule.lean#L88).
+- `LSV.weak_product_integrable` — [Foundations/Analysis/WeakProductRule.lean:98](Foundations/Analysis/WeakProductRule.lean#L98).
 
 ### 8. Regularized inverses and weak quotients
 
@@ -208,8 +208,8 @@ $$
 
 **Lean declarations:**
 
-- `LSV.weak_shifted_inverse` — [Foundations/Analysis/WeakInverseQuotient.lean:62](Foundations/Analysis/WeakInverseQuotient.lean#L62).
-- `LSV.weak_quotient_positive_background` — [Foundations/Analysis/WeakInverseQuotient.lean:143](Foundations/Analysis/WeakInverseQuotient.lean#L143).
+- `LSV.weak_shifted_inverse` — [Foundations/Analysis/WeakInverseQuotient.lean:72](Foundations/Analysis/WeakInverseQuotient.lean#L72).
+- `LSV.weak_quotient_positive_background` — [Foundations/Analysis/WeakInverseQuotient.lean:153](Foundations/Analysis/WeakInverseQuotient.lean#L153).
 
 ### 9. Weak differentiation of a marginal
 
@@ -226,7 +226,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.weak_marginal_derivative` — [Foundations/Analysis/WeakMarginalDerivative.lean:58](Foundations/Analysis/WeakMarginalDerivative.lean#L58).
+- `LSV.weak_marginal_derivative` — [Foundations/Analysis/WeakMarginalDerivative.lean:68](Foundations/Analysis/WeakMarginalDerivative.lean#L68).
 
 ### 10. Mollification and weak differentiation
 
@@ -245,7 +245,7 @@ The [convolution theorem](Foundations/Analysis/PlanarWeakMollification.lean) app
 
 **Lean declarations:**
 
-- `LSV.weak_derivative_mollify` — [Foundations/Analysis/PlanarWeakMollification.lean:96](Foundations/Analysis/PlanarWeakMollification.lean#L96).
+- `LSV.weak_derivative_mollify` — [Foundations/Analysis/PlanarWeakMollification.lean:106](Foundations/Analysis/PlanarWeakMollification.lean#L106).
 
 ### 11. Variational identification of quadratic dissipation
 
@@ -267,8 +267,8 @@ The [uniqueness theorem](Foundations/Analysis/QuadraticDissipation.lean) identif
 
 **Lean declarations:**
 
-- `LSV.weak_dissipation_identification` — [Foundations/Analysis/QuadraticDissipation.lean:71](Foundations/Analysis/QuadraticDissipation.lean#L71).
-- `LSV.quadratic_bound_representation` — [Foundations/Analysis/QuadraticDissipation.lean:44](Foundations/Analysis/QuadraticDissipation.lean#L44).
+- `LSV.weak_dissipation_identification` — [Foundations/Analysis/QuadraticDissipation.lean:81](Foundations/Analysis/QuadraticDissipation.lean#L81).
+- `LSV.quadratic_bound_representation` — [Foundations/Analysis/QuadraticDissipation.lean:54](Foundations/Analysis/QuadraticDissipation.lean#L54).
 
 ### 12. Representing Lp functionals on a finite-measure exhaustion
 
@@ -289,7 +289,7 @@ The [representation on all tests](Foundations/MeasureTheory/LpDuality/Representa
 
 **Lean declarations:**
 
-- `LSV.lpFunctional_exists_power_density_on_cover` — [Foundations/MeasureTheory/LpDuality/Global.lean:19](Foundations/MeasureTheory/LpDuality/Global.lean#L19).
+- `LSV.lpFunctional_exists_power_density_on_cover` — [Foundations/MeasureTheory/LpDuality/Global.lean:29](Foundations/MeasureTheory/LpDuality/Global.lean#L29).
 
 ### 13. A strong L1 Taylor remainder estimate
 
@@ -309,7 +309,7 @@ The [translation-invariant version](Foundations/Analysis/TaylorTranslationL1.lea
 
 **Lean declarations:**
 
-- `LSV.planarTaylorTranslationRemainder_L1` — [LSV/PlanarAdjointTaylorL1.lean:41](LSV/PlanarAdjointTaylorL1.lean#L41).
+- `LSV.planarTaylorTranslationRemainder_L1` — [LSV/PlanarAdjointTaylorL1.lean:51](LSV/PlanarAdjointTaylorL1.lean#L51).
 
 ## Time, BV and compactness
 
@@ -329,7 +329,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.distribution_entropy_global_BV` — [LSV/GlobalDistributionBV.lean:38](LSV/GlobalDistributionBV.lean#L38).
+- `LSV.distribution_entropy_global_BV` — [LSV/GlobalDistributionBV.lean:48](LSV/GlobalDistributionBV.lean#L48).
 
 ### 15. Entropy entry for BV functions
 
@@ -350,7 +350,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.entropy_entry_from_energy_BV` — [Foundations/Analysis/BVEntropyEnergyEntry.lean:12](Foundations/Analysis/BVEntropyEnergyEntry.lean#L12).
+- `LSV.entropy_entry_from_energy_BV` — [Foundations/Analysis/BVEntropyEnergyEntry.lean:22](Foundations/Analysis/BVEntropyEnergyEntry.lean#L22).
 
 ### 16. Endpoint traces of corrected BV entropies
 
@@ -370,8 +370,8 @@ $$
 
 **Lean declarations:**
 
-- `LSV.entropy_terminal_finite_trace` — [Foundations/Analysis/BVEndpointTraces.lean:13](Foundations/Analysis/BVEndpointTraces.lean#L13).
-- `LSV.corrected_entropy_extended_traces` — [Foundations/Analysis/BVEndpointTraces.lean:61](Foundations/Analysis/BVEndpointTraces.lean#L61).
+- `LSV.entropy_terminal_finite_trace` — [Foundations/Analysis/BVEndpointTraces.lean:23](Foundations/Analysis/BVEndpointTraces.lean#L23).
+- `LSV.corrected_entropy_extended_traces` — [Foundations/Analysis/BVEndpointTraces.lean:71](Foundations/Analysis/BVEndpointTraces.lean#L71).
 
 ### 17. Strong compactness of the concrete Fourier densities
 
@@ -388,8 +388,8 @@ $$
 
 **Lean declarations:**
 
-- `LSV.SelectedFiniteDensitySequence.density_strong_subsequence` — [LSV/ActualDensityStrongCompactness.lean:52](LSV/ActualDensityStrongCompactness.lean#L52).
-- `LSV.SmoothPeriodicScalarCurve.exists_actual_density_strong_subsequence` — [LSV/ActualDensityStrongCompactness.lean:81](LSV/ActualDensityStrongCompactness.lean#L81).
+- `LSV.SelectedFiniteDensitySequence.density_strong_subsequence` — [LSV/ActualDensityStrongCompactness.lean:62](LSV/ActualDensityStrongCompactness.lean#L62).
+- `LSV.SmoothPeriodicScalarCurve.exists_actual_density_strong_subsequence` — [LSV/ActualDensityStrongCompactness.lean:91](LSV/ActualDensityStrongCompactness.lean#L91).
 
 ### 18. A continuous probability curve from moment functionals
 
@@ -407,8 +407,8 @@ $$
 
 **Lean declarations:**
 
-- `LSV.SelectedFiniteDensitySequence.torusMoment_riesz_probability` — [LSV/ConstructedTorusProbabilityCurve.lean:14](LSV/ConstructedTorusProbabilityCurve.lean#L14).
-- `LSV.SelectedFiniteDensitySequence.torusLaw_continuous` — [LSV/ConstructedTorusProbabilityCurve.lean:34](LSV/ConstructedTorusProbabilityCurve.lean#L34).
+- `LSV.SelectedFiniteDensitySequence.torusMoment_riesz_probability` — [LSV/ConstructedTorusProbabilityCurve.lean:24](LSV/ConstructedTorusProbabilityCurve.lean#L24).
+- `LSV.SelectedFiniteDensitySequence.torusLaw_continuous` — [LSV/ConstructedTorusProbabilityCurve.lean:44](LSV/ConstructedTorusProbabilityCurve.lean#L44).
 
 ### 19. Uniform entry for a Riccati differential inequality
 
@@ -425,7 +425,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.riccati_uniform_entry` — [Foundations/Analysis/RiccatiComparison.lean:68](Foundations/Analysis/RiccatiComparison.lean#L68).
+- `LSV.riccati_uniform_entry` — [Foundations/Analysis/RiccatiComparison.lean:78](Foundations/Analysis/RiccatiComparison.lean#L78).
 
 ## Conditioning and fluxes
 
@@ -445,7 +445,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.conditionalExpectation_of_pair_law` — [LSV/ConditionalExpectationLawTransport.lean:14](LSV/ConditionalExpectationLawTransport.lean#L14).
+- `LSV.conditionalExpectation_of_pair_law` — [LSV/ConditionalExpectationLawTransport.lean:24](LSV/ConditionalExpectationLawTransport.lean#L24).
 
 ### 21. Positive and inverse moments of a normalized ratio
 
@@ -462,7 +462,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.probability_calibrated_ratio_moments` — [Foundations/MeasureTheory/NormalizedRatioMoments.lean:17](Foundations/MeasureTheory/NormalizedRatioMoments.lean#L17).
+- `LSV.probability_calibrated_ratio_moments` — [Foundations/MeasureTheory/NormalizedRatioMoments.lean:27](Foundations/MeasureTheory/NormalizedRatioMoments.lean#L27).
 
 ### 22. Invariance under a multiplier of the conditioning variable
 
@@ -480,7 +480,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.conditional_variance_bounded_price_multiplier` — [LSV/ConditionalVarianceMultiplier.lean:36](LSV/ConditionalVarianceMultiplier.lean#L36).
+- `LSV.conditional_variance_bounded_price_multiplier` — [LSV/ConditionalVarianceMultiplier.lean:46](LSV/ConditionalVarianceMultiplier.lean#L46).
 
 ### 23. Strong convergence of the calibrated flux
 
@@ -499,8 +499,8 @@ $$
 
 **Lean declarations:**
 
-- `LSV.Calibration.flux_L1_tendsto_nonnegative_marginal` — [Foundations/MeasureTheory/CalibratedFluxConvergence.lean:136](Foundations/MeasureTheory/CalibratedFluxConvergence.lean#L136).
-- `LSV.Calibration.flux_L1_tendsto` — [Foundations/MeasureTheory/CalibratedFluxConvergence.lean:183](Foundations/MeasureTheory/CalibratedFluxConvergence.lean#L183).
+- `LSV.Calibration.flux_L1_tendsto_nonnegative_marginal` — [Foundations/MeasureTheory/CalibratedFluxConvergence.lean:146](Foundations/MeasureTheory/CalibratedFluxConvergence.lean#L146).
+- `LSV.Calibration.flux_L1_tendsto` — [Foundations/MeasureTheory/CalibratedFluxConvergence.lean:193](Foundations/MeasureTheory/CalibratedFluxConvergence.lean#L193).
 
 ### 24. Mixed-flux convergence with unbounded multipliers
 
@@ -521,7 +521,7 @@ The [general form](Foundations/MeasureTheory/UnboundedMixedDensityConvergence.le
 
 **Lean declarations:**
 
-- `LSV.unbounded_mixed_flux_L1_tendsto` — [Foundations/MeasureTheory/UnboundedMixedDensityConvergence.lean:69](Foundations/MeasureTheory/UnboundedMixedDensityConvergence.lean#L69).
+- `LSV.unbounded_mixed_flux_L1_tendsto` — [Foundations/MeasureTheory/UnboundedMixedDensityConvergence.lean:79](Foundations/MeasureTheory/UnboundedMixedDensityConvergence.lean#L79).
 
 ### 25. A measurable positive completion of the conditional moment
 
@@ -542,8 +542,8 @@ The [conditional-expectation theorem](Foundations/MeasureTheory/CompletedFibreCo
 
 **Lean declarations:**
 
-- `LSV.Calibration.completedConditionalMoment_measurable` — [Foundations/MeasureTheory/BorelCompletedCalibration.lean:34](Foundations/MeasureTheory/BorelCompletedCalibration.lean#L34).
-- `DufetelleMath.Probability.completed_conditional_moment_calibration` — [Foundations/MeasureTheory/BorelCompletedCalibration.lean:91](Foundations/MeasureTheory/BorelCompletedCalibration.lean#L91).
+- `LSV.Calibration.completedConditionalMoment_measurable` — [Foundations/MeasureTheory/BorelCompletedCalibration.lean:44](Foundations/MeasureTheory/BorelCompletedCalibration.lean#L44).
+- `DufetelleMath.Probability.completed_conditional_moment_calibration` — [Foundations/MeasureTheory/BorelCompletedCalibration.lean:101](Foundations/MeasureTheory/BorelCompletedCalibration.lean#L101).
 
 ## Quantitative estimates for calibrated fluxes
 
@@ -645,7 +645,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.OriginalLSVCoefficientValues.scalarSDE_exists_strong_solution` — [LSV/ScalarStrongExistence.lean:51](LSV/ScalarStrongExistence.lean#L51).
+- `LSV.OriginalLSVCoefficientValues.scalarSDE_exists_strong_solution` — [LSV/ScalarStrongExistence.lean:61](LSV/ScalarStrongExistence.lean#L61).
 
 ### 27. Pathwise uniqueness for the scalar diffusion
 
@@ -662,7 +662,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.OriginalLSVCoefficientValues.scalarSDE_pathwise_unique_of_brownian` — [LSV/ScalarWeakExistenceUniqueness.lean:15](LSV/ScalarWeakExistenceUniqueness.lean#L15).
+- `LSV.OriginalLSVCoefficientValues.scalarSDE_pathwise_unique_of_brownian` — [LSV/ScalarWeakExistenceUniqueness.lean:25](LSV/ScalarWeakExistenceUniqueness.lean#L25).
 
 ### 28. Strong stability of the concrete scalar approximations
 
@@ -680,7 +680,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.OriginalLSVCoefficientValues.scalarApproximation_strong_L2_convergence` — [LSV/ScalarApproximationStability.lean:24](LSV/ScalarApproximationStability.lean#L24).
+- `LSV.OriginalLSVCoefficientValues.scalarApproximation_strong_L2_convergence` — [LSV/ScalarApproximationStability.lean:34](LSV/ScalarApproximationStability.lean#L34).
 
 ### 29. Uniqueness of scalar probability-valued Fokker–Planck curves
 
@@ -699,7 +699,7 @@ $$
 
 **Lean declarations:**
 
-- `DufetelleMath.PartialDifferentialEquations.scalar_fokker_planck_probability_curve_unique` — [LSV/ScalarFokkerPlanckUniqueness.lean:16](LSV/ScalarFokkerPlanckUniqueness.lean#L16).
+- `DufetelleMath.PartialDifferentialEquations.scalar_fokker_planck_probability_curve_unique` — [LSV/ScalarFokkerPlanckUniqueness.lean:26](LSV/ScalarFokkerPlanckUniqueness.lean#L26).
 
 ### 30. Uniform moments of the scalar score
 
@@ -716,7 +716,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.SmoothPeriodicScalarCurve.score_all_moments_uniform` — [LSV/ScalarScoreAllMoments.lean:66](LSV/ScalarScoreAllMoments.lean#L66).
+- `LSV.SmoothPeriodicScalarCurve.score_all_moments_uniform` — [LSV/ScalarScoreAllMoments.lean:76](LSV/ScalarScoreAllMoments.lean#L76).
 
 ### 31. A positive scalar density and Gaussian kernel representation
 
@@ -734,7 +734,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.OriginalLSVCoefficientValues.scalarEuler_exists_positive_gaussian_density` — [LSV/ScalarEulerPositiveGaussianDensity.lean:57](LSV/ScalarEulerPositiveGaussianDensity.lean#L57).
+- `LSV.OriginalLSVCoefficientValues.scalarEuler_exists_positive_gaussian_density` — [LSV/ScalarEulerPositiveGaussianDensity.lean:67](LSV/ScalarEulerPositiveGaussianDensity.lean#L67).
 
 ### 32. Uniform Gaussian moments for the actual factor approximations
 
@@ -752,7 +752,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.OriginalLSVCoefficientValues.classical_actual_uniform_gaussian` — [LSV/Classical/OriginalUniformGaussian.lean:58](LSV/Classical/OriginalUniformGaussian.lean#L58).
+- `LSV.OriginalLSVCoefficientValues.classical_actual_uniform_gaussian` — [LSV/Classical/OriginalUniformGaussian.lean:68](LSV/Classical/OriginalUniformGaussian.lean#L68).
 
 ### 33. Uniform C3 Gaussian envelopes after time averaging
 
@@ -770,7 +770,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianSource_uniform_derivative_envelope` — [LSV/Classical/WholeSpaceGaussianEulerProfileEnvelope.lean:20](LSV/Classical/WholeSpaceGaussianEulerProfileEnvelope.lean#L20).
+- `LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianSource_uniform_derivative_envelope` — [LSV/Classical/WholeSpaceGaussianEulerProfileEnvelope.lean:30](LSV/Classical/WholeSpaceGaussianEulerProfileEnvelope.lean#L30).
 
 ### 34. Uniqueness for singular Volterra inequalities
 
@@ -789,8 +789,8 @@ The [fractional-power theorem](Foundations/Analysis/VolterraComparison.lean) app
 
 **Lean declarations:**
 
-- `LSV.volterra_zero_of_short_interval_mass` — [Foundations/Analysis/VolterraComparison.lean:45](Foundations/Analysis/VolterraComparison.lean#L45).
-- `LSV.volterra_half_power_zero` — [Foundations/Analysis/VolterraComparison.lean:172](Foundations/Analysis/VolterraComparison.lean#L172).
+- `LSV.volterra_zero_of_short_interval_mass` — [Foundations/Analysis/VolterraComparison.lean:55](Foundations/Analysis/VolterraComparison.lean#L55).
+- `LSV.volterra_half_power_zero` — [Foundations/Analysis/VolterraComparison.lean:182](Foundations/Analysis/VolterraComparison.lean#L182).
 
 ## LSV constructions and entropy
 
@@ -810,8 +810,8 @@ $$
 
 **Lean declarations:**
 
-- `LSV.smoothedFactorDrift_uniform_one_sided` — [LSV/ConcreteDriftApproximation.lean:131](LSV/ConcreteDriftApproximation.lean#L131).
-- `LSV.smoothedFactorDrift_ae_tendsto` — [LSV/ConcreteDriftApproximation.lean:162](LSV/ConcreteDriftApproximation.lean#L162).
+- `LSV.smoothedFactorDrift_uniform_one_sided` — [LSV/ConcreteDriftApproximation.lean:141](LSV/ConcreteDriftApproximation.lean#L141).
+- `LSV.smoothedFactorDrift_ae_tendsto` — [LSV/ConcreteDriftApproximation.lean:172](LSV/ConcreteDriftApproximation.lean#L172).
 
 ### 36. Centred entropy dissipation on the torus
 
@@ -832,8 +832,8 @@ $$
 
 **Lean declarations:**
 
-- `LSV.TorusLSVData.centered_entropy_inequality` — [LSV/TorusEntropy.lean:247](LSV/TorusEntropy.lean#L247).
-- `LSV.TorusLSVData.centered_entropy_inequality_price_independent` — [LSV/TorusEntropy.lean:416](LSV/TorusEntropy.lean#L416).
+- `LSV.TorusLSVData.centered_entropy_inequality` — [LSV/TorusEntropy.lean:257](LSV/TorusEntropy.lean#L257).
+- `LSV.TorusLSVData.centered_entropy_inequality_price_independent` — [LSV/TorusEntropy.lean:426](LSV/TorusEntropy.lean#L426).
 
 ### 37. Time differentiation of conditional entropy
 
@@ -853,8 +853,8 @@ $$
 
 **Lean declarations:**
 
-- `LSV.SmoothEntropyCurve.entropy_derivative` — [LSV/TimeEntropy.lean:127](LSV/TimeEntropy.lean#L127).
-- `LSV.SmoothEntropyCurve.classical_entropy_inequality` — [LSV/TimeEntropy.lean:166](LSV/TimeEntropy.lean#L166).
+- `LSV.SmoothEntropyCurve.entropy_derivative` — [LSV/TimeEntropy.lean:137](LSV/TimeEntropy.lean#L137).
+- `LSV.SmoothEntropyCurve.classical_entropy_inequality` — [LSV/TimeEntropy.lean:176](LSV/TimeEntropy.lean#L176).
 
 ### 38. A positive nonlinear finite step with prescribed marginal
 
@@ -874,7 +874,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.PeriodicLSVCoefficients.finite_periodic_probability_step` — [LSV/FinitePeriodicStep.lean:108](LSV/FinitePeriodicStep.lean#L108).
+- `LSV.PeriodicLSVCoefficients.finite_periodic_probability_step` — [LSV/FinitePeriodicStep.lean:118](LSV/FinitePeriodicStep.lean#L118).
 
 ### 39. Periodic weak existence and a continuous law curve
 
@@ -894,7 +894,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.SmoothPeriodicScalarCurve.exists_periodic_probability_curve` — [LSV/PeriodicProbabilityCurveExistence.lean:15](LSV/PeriodicProbabilityCurveExistence.lean#L15).
+- `LSV.SmoothPeriodicScalarCurve.exists_periodic_probability_curve` — [LSV/PeriodicProbabilityCurveExistence.lean:25](LSV/PeriodicProbabilityCurveExistence.lean#L25).
 
 ## Probability and stochastic calculus
 
@@ -915,8 +915,8 @@ $$
 
 **Lean declarations:**
 
-- `LSV.continuous_martingale_square_maximal` — [Foundations/Probability/DoobL2Continuous.lean:72](Foundations/Probability/DoobL2Continuous.lean#L72).
-- `LSV.continuous_martingale_maximal_probability` — [Foundations/Probability/DoobL2Continuous.lean:108](Foundations/Probability/DoobL2Continuous.lean#L108).
+- `LSV.continuous_martingale_square_maximal` — [Foundations/Probability/DoobL2Continuous.lean:82](Foundations/Probability/DoobL2Continuous.lean#L82).
+- `LSV.continuous_martingale_maximal_probability` — [Foundations/Probability/DoobL2Continuous.lean:118](Foundations/Probability/DoobL2Continuous.lean#L118).
 
 ### 41. Fourth moments from a bounded-speed quadratic clock
 
@@ -933,7 +933,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.OriginalLSVCoefficientValues.continuous_bounded_speed_clock_fourth_bound` — [LSV/ContinuousMartingaleLipschitzClockFourth.lean:111](LSV/ContinuousMartingaleLipschitzClockFourth.lean#L111).
+- `LSV.OriginalLSVCoefficientValues.continuous_bounded_speed_clock_fourth_bound` — [LSV/ContinuousMartingaleLipschitzClockFourth.lean:121](LSV/ContinuousMartingaleLipschitzClockFourth.lean#L121).
 
 ### 42. Lévy's Brownian characterization
 
@@ -951,7 +951,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.OriginalLSVCoefficientValues.finiteHorizonBrownian_of_continuous_unit_clock` — [LSV/Probability/LevyCharacterization.lean:47](LSV/Probability/LevyCharacterization.lean#L47).
+- `LSV.OriginalLSVCoefficientValues.finiteHorizonBrownian_of_continuous_unit_clock` — [LSV/Probability/LevyCharacterization.lean:57](LSV/Probability/LevyCharacterization.lean#L57).
 
 ### 43. Gaussian independence from tested characteristic functions
 
@@ -969,7 +969,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.gaussian_independent_of_tested_characteristic` — [DufetelleMath/Probability/GaussianCharacteristic.lean:62](DufetelleMath/Probability/GaussianCharacteristic.lean#L62).
+- `LSV.gaussian_independent_of_tested_characteristic` — [DufetelleMath/Probability/GaussianCharacteristic.lean:72](DufetelleMath/Probability/GaussianCharacteristic.lean#L72).
 
 ### 44. Isometry of the constructed Itô integral
 
@@ -988,7 +988,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.OriginalLSVCoefficientValues.IsUniformGridItoIntegral.isometry` — [LSV/UniformGridItoIsometry.lean:67](LSV/UniformGridItoIsometry.lean#L67).
+- `LSV.OriginalLSVCoefficientValues.IsUniformGridItoIntegral.isometry` — [LSV/UniformGridItoIsometry.lean:77](LSV/UniformGridItoIsometry.lean#L77).
 
 ### 45. Two Brownian drivers and inverse integral reconstruction
 
@@ -1007,7 +1007,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.OriginalLSVCoefficientValues.local_drivers_exists_global_brownian_reconstruction` — [LSV/LocalizedGlobalBrownianReconstruction.lean:18](LSV/LocalizedGlobalBrownianReconstruction.lean#L18).
+- `LSV.OriginalLSVCoefficientValues.local_drivers_exists_global_brownian_reconstruction` — [LSV/LocalizedGlobalBrownianReconstruction.lean:28](LSV/LocalizedGlobalBrownianReconstruction.lean#L28).
 
 ### 46. Continuous versions and relative filtration completion
 
@@ -1024,7 +1024,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.OriginalLSVCoefficientValues.local_martingale_exists_regular_continuous_version` — [LSV/LocalMartingaleContinuousVersion.lean:16](LSV/LocalMartingaleContinuousVersion.lean#L16).
+- `LSV.OriginalLSVCoefficientValues.local_martingale_exists_regular_continuous_version` — [LSV/LocalMartingaleContinuousVersion.lean:26](LSV/LocalMartingaleContinuousVersion.lean#L26).
 
 ### 47. Continuous optional sampling with L1 control
 
@@ -1040,7 +1040,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.OriginalLSVCoefficientValues.continuous_martingale_stopped_condExp` — [LSV/LocalizedOptionalSamplingL1.lean:63](LSV/LocalizedOptionalSamplingL1.lean#L63).
+- `LSV.OriginalLSVCoefficientValues.continuous_martingale_stopped_condExp` — [LSV/LocalizedOptionalSamplingL1.lean:73](LSV/LocalizedOptionalSamplingL1.lean#L73).
 
 ### 48. Common bounded localizers for two local martingales
 
@@ -1058,7 +1058,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.OriginalLSVCoefficientValues.continuous_local_martingale_pair_common_bounded_stops` — [LSV/ContinuousMartingalePairBoundedStops.lean:129](LSV/ContinuousMartingalePairBoundedStops.lean#L129).
+- `LSV.OriginalLSVCoefficientValues.continuous_local_martingale_pair_common_bounded_stops` — [LSV/ContinuousMartingalePairBoundedStops.lean:139](LSV/ContinuousMartingalePairBoundedStops.lean#L139).
 
 ### 49. A martingale multiplied by an L1 primitive
 
@@ -1074,7 +1074,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.OriginalLSVCoefficientValues.martingalePrimitiveProduct_martingale` — [LSV/MartingalePrimitiveProduct.lean:270](LSV/MartingalePrimitiveProduct.lean#L270).
+- `LSV.OriginalLSVCoefficientValues.martingalePrimitiveProduct_martingale` — [LSV/MartingalePrimitiveProduct.lean:280](LSV/MartingalePrimitiveProduct.lean#L280).
 
 ### 50. From compact martingale tests to localized smooth tests
 
@@ -1091,7 +1091,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.OriginalLSVCoefficientValues.planar_smooth_generator_local_martingale_of_compact_tests` — [LSV/PlanarCompactTestLocalization.lean:218](LSV/PlanarCompactTestLocalization.lean#L218).
+- `LSV.OriginalLSVCoefficientValues.planar_smooth_generator_local_martingale_of_compact_tests` — [LSV/PlanarCompactTestLocalization.lean:228](LSV/PlanarCompactTestLocalization.lean#L228).
 
 ### 51. Path-space tightness from fourth moments
 
@@ -1105,11 +1105,11 @@ $$
 
 **Scope:** general.
 
-**Limitations.** No moment of the initial law is required. The implemented time interval is [0,1]. Under the displayed increment bound, the path laws are tight if and only if their initial marginals are tight. [Generalized Lean theorem](Foundations/Probability/ContinuousPathTightness.lean#L186)
+**Limitations.** No moment of the initial law is required. The implemented time interval is [0,1]. Under the displayed increment bound, the path laws are tight if and only if their initial marginals are tight. [Generalized Lean theorem](Foundations/Probability/ContinuousPathTightness.lean#L196)
 
 **Lean declarations:**
 
-- `DufetelleMath.Probability.continuous_path_tightness_of_fourth_moment` — [Foundations/Probability/ContinuousPathTightness.lean:167](Foundations/Probability/ContinuousPathTightness.lean#L167).
+- `DufetelleMath.Probability.continuous_path_tightness_of_fourth_moment` — [Foundations/Probability/ContinuousPathTightness.lean:177](Foundations/Probability/ContinuousPathTightness.lean#L177).
 
 ### 52. Tightness by uniform approximation in probability
 
@@ -1130,7 +1130,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.isTight_of_uniform_approximation_in_probability` — [LSV/TightnessUniformApproximation.lean:21](LSV/TightnessUniformApproximation.lean#L21).
+- `LSV.isTight_of_uniform_approximation_in_probability` — [LSV/TightnessUniformApproximation.lean:31](LSV/TightnessUniformApproximation.lean#L31).
 
 ### 53. Nonnegative local martingales with constant expectations
 
@@ -1149,8 +1149,8 @@ $$
 
 **Lean declarations:**
 
-- `LSV.nonnegative_local_martingale_supermartingale` — [LSV/NonnegativeLocalSupermartingale.lean:23](LSV/NonnegativeLocalSupermartingale.lean#L23).
-- `LSV.nonnegative_local_martingale_of_constant_expectation` — [LSV/NonnegativeLocalSupermartingale.lean:36](LSV/NonnegativeLocalSupermartingale.lean#L36).
+- `LSV.nonnegative_local_martingale_supermartingale` — [LSV/NonnegativeLocalSupermartingale.lean:33](LSV/NonnegativeLocalSupermartingale.lean#L33).
+- `LSV.nonnegative_local_martingale_of_constant_expectation` — [LSV/NonnegativeLocalSupermartingale.lean:46](LSV/NonnegativeLocalSupermartingale.lean#L46).
 
 ### 54. Adding an integrable initial variable to a local martingale
 
@@ -1167,7 +1167,7 @@ $$
 
 **Lean declarations:**
 
-- `LSV.local_martingale_add_initial` — [LSV/LocalMartingaleInitialShift.lean:14](LSV/LocalMartingaleInitialShift.lean#L14).
+- `LSV.local_martingale_add_initial` — [LSV/LocalMartingaleInitialShift.lean:24](LSV/LocalMartingaleInitialShift.lean#L24).
 
 ### 55. Brownian path laws and independence of the initial state
 
@@ -1186,8 +1186,8 @@ $$
 
 **Lean declarations:**
 
-- `LSV.FiniteHorizonBrownian.indep_initial_path` — [LSV/BrownianInputLaw.lean:30](LSV/BrownianInputLaw.lean#L30).
-- `LSV.FiniteHorizonBrownian.input_identDistrib` — [LSV/BrownianInputLaw.lean:40](LSV/BrownianInputLaw.lean#L40).
+- `LSV.FiniteHorizonBrownian.indep_initial_path` — [LSV/BrownianInputLaw.lean:40](LSV/BrownianInputLaw.lean#L40).
+- `LSV.FiniteHorizonBrownian.input_identDistrib` — [LSV/BrownianInputLaw.lean:50](LSV/BrownianInputLaw.lean#L50).
 
 ## Reuse and interpretation
 

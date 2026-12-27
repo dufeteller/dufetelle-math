@@ -14,786 +14,775 @@
     {
       "name": "DufetelleMath.MeasureTheory.weighted_products_L1",
       "file": "Foundations/MeasureTheory/WeightedProducts.lean",
-      "line": 135,
+      "line": 145,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "f6f927d2725a74bee6572b4907322b08279d6591cf60a58110fc4a223182406f"
+      "source_sha256": "596de3a7e3b50f01fef0bd7bf02aa506feb96a4caf0f2c4be0960434823c7747"
     },
     {
       "name": "LSV.entropy_vitali_Lp",
       "file": "LSV/EntropyVitali.lean",
-      "line": 44,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "00a81b465b51175270f41fc3bc4f1c1307bc8e1843f3c21cfeaacd8b9df17151"
-    },
-    {
-      "name": "LSV.growth_uniformIntegrable",
-      "file": "LSV/EntropyVitali.lean",
-      "line": 17,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "00a81b465b51175270f41fc3bc4f1c1307bc8e1843f3c21cfeaacd8b9df17151"
-    },
-    {
-      "name": "LSV.global_entropy_L1",
-      "file": "Foundations/MeasureTheory/GlobalEntropyConvergence.lean",
-      "line": 14,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "f4e24196482dfd370a05e8297152e1a71f5e2b2c054fe0c788e3167d7d80e371"
-    },
-    {
-      "name": "DufetelleMath.MeasureTheory.density_root_strong_convergence",
-      "file": "Foundations/MeasureTheory/DensityRoots.lean",
-      "line": 59,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "174eb396aaaeb5b727230384cf1839febfdd15d75be4f69ef8b2ad6ceda84a75"
-    },
-    {
-      "name": "LSV.same_density_all_root_limits",
-      "file": "Foundations/MeasureTheory/DensityRoots.lean",
-      "line": 86,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "174eb396aaaeb5b727230384cf1839febfdd15d75be4f69ef8b2ad6ceda84a75"
-    },
-    {
-      "name": "LSV.weak_density_root_chain_closed",
-      "file": "LSV/ClosedWeakRootChain.lean",
-      "line": 15,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "f53c42c00317c8df80db0fe6817a848048dbbf7dc4f6a461e425ff9b6a60a808"
-    },
-    {
-      "name": "LSV.weighted_dissipation_root_chain",
-      "file": "LSV/ClosedWeakRootChain.lean",
-      "line": 33,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "f53c42c00317c8df80db0fe6817a848048dbbf7dc4f6a461e425ff9b6a60a808"
-    },
-    {
-      "name": "LSV.weak_nonnegative_derivative_zero_set",
-      "file": "Foundations/Analysis/WeakDensityZeroSet.lean",
       "line": 54,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "340561ff424318864ec0970249df4f14b85758f67c8b8b1e610d686bd787f911"
+      "source_sha256": "a4317fbf17083f07a3b4fc01c9f83b5142a713ab4b0c1e87584885f551abc3a1"
     },
     {
-      "name": "LSV.weak_product_integrable",
-      "file": "Foundations/Analysis/WeakProductRule.lean",
-      "line": 88,
+      "name": "LSV.growth_uniformIntegrable",
+      "file": "LSV/EntropyVitali.lean",
+      "line": 27,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "eb791bc3fcb3fd707ef64b1db8559d3e854a40164f18871b2664d5dbfc0ffd50"
+      "source_sha256": "a4317fbf17083f07a3b4fc01c9f83b5142a713ab4b0c1e87584885f551abc3a1"
     },
     {
-      "name": "LSV.weak_shifted_inverse",
-      "file": "Foundations/Analysis/WeakInverseQuotient.lean",
-      "line": 62,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "1fe5d491815fad879c4fcdcc98fa39f3ccd689fea93069a393babd1b4be4f848"
-    },
-    {
-      "name": "LSV.weak_quotient_positive_background",
-      "file": "Foundations/Analysis/WeakInverseQuotient.lean",
-      "line": 143,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "1fe5d491815fad879c4fcdcc98fa39f3ccd689fea93069a393babd1b4be4f848"
-    },
-    {
-      "name": "LSV.weak_marginal_derivative",
-      "file": "Foundations/Analysis/WeakMarginalDerivative.lean",
-      "line": 58,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "e70f0cef1c7c3e5326cf482b14618bb22ff40d573ad9c5f345e9a8c6dae5377f"
-    },
-    {
-      "name": "LSV.weak_derivative_mollify",
-      "file": "Foundations/Analysis/PlanarWeakMollification.lean",
-      "line": 96,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "050747c4e7eb1f495c6189eb5a48038db91b201565f1221113e83e590514c38e"
-    },
-    {
-      "name": "LSV.weak_dissipation_identification",
-      "file": "Foundations/Analysis/QuadraticDissipation.lean",
-      "line": 71,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "64a0dbba2d71fcf4e2075852c7d098213f4621b65c9af3213e2d27580ccb3632"
-    },
-    {
-      "name": "LSV.quadratic_bound_representation",
-      "file": "Foundations/Analysis/QuadraticDissipation.lean",
-      "line": 44,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "64a0dbba2d71fcf4e2075852c7d098213f4621b65c9af3213e2d27580ccb3632"
-    },
-    {
-      "name": "LSV.lpFunctional_exists_power_density_on_cover",
-      "file": "Foundations/MeasureTheory/LpDuality/Global.lean",
-      "line": 19,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "71550e8c0198643dcd6befedca81099e9a9a802ba3def61176f113c3bcec859f"
-    },
-    {
-      "name": "LSV.planarTaylorTranslationRemainder_L1",
-      "file": "LSV/PlanarAdjointTaylorL1.lean",
-      "line": 41,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "984dff8c7c2c7e978a07ff5bbfcfd2f07efdcb485e4a6093644598d10548752d"
-    },
-    {
-      "name": "LSV.distribution_entropy_global_BV",
-      "file": "LSV/GlobalDistributionBV.lean",
-      "line": 38,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "50daecc8abacea59ce3351e510d712942cd1616e7d43bde1f489a8b04d64c777"
-    },
-    {
-      "name": "LSV.entropy_entry_from_energy_BV",
-      "file": "Foundations/Analysis/BVEntropyEnergyEntry.lean",
-      "line": 12,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "5182b7d5043efcaa9b34e9f30a16eaf2298ebc005c32362e07342068f5b1ac1b"
-    },
-    {
-      "name": "LSV.entropy_terminal_finite_trace",
-      "file": "Foundations/Analysis/BVEndpointTraces.lean",
-      "line": 13,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "04362cb92868bf12665866685fe60014e5e199b4ffc14caa73c8bf59ec57c2cf"
-    },
-    {
-      "name": "LSV.corrected_entropy_extended_traces",
-      "file": "Foundations/Analysis/BVEndpointTraces.lean",
-      "line": 61,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "04362cb92868bf12665866685fe60014e5e199b4ffc14caa73c8bf59ec57c2cf"
-    },
-    {
-      "name": "LSV.SelectedFiniteDensitySequence.density_strong_subsequence",
-      "file": "LSV/ActualDensityStrongCompactness.lean",
-      "line": 52,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "e488e6c728e38fdb1b8ba5f8c488f25a569d178a32f3513056b3973f41b1f3d1"
-    },
-    {
-      "name": "LSV.SmoothPeriodicScalarCurve.exists_actual_density_strong_subsequence",
-      "file": "LSV/ActualDensityStrongCompactness.lean",
-      "line": 81,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "e488e6c728e38fdb1b8ba5f8c488f25a569d178a32f3513056b3973f41b1f3d1"
-    },
-    {
-      "name": "LSV.SelectedFiniteDensitySequence.torusMoment_riesz_probability",
-      "file": "LSV/ConstructedTorusProbabilityCurve.lean",
-      "line": 14,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "2c4f6070f69cc30b3fee0f4adae0d6ce62246d372de1d46f0a9150d2ae6ce2a3"
-    },
-    {
-      "name": "LSV.SelectedFiniteDensitySequence.torusLaw_continuous",
-      "file": "LSV/ConstructedTorusProbabilityCurve.lean",
-      "line": 34,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "2c4f6070f69cc30b3fee0f4adae0d6ce62246d372de1d46f0a9150d2ae6ce2a3"
-    },
-    {
-      "name": "LSV.riccati_uniform_entry",
-      "file": "Foundations/Analysis/RiccatiComparison.lean",
-      "line": 68,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "29e0e339ab276d77f76e6cc361a6c3d5dfc267ed19da05f62c35cf185c902bc9"
-    },
-    {
-      "name": "LSV.conditionalExpectation_of_pair_law",
-      "file": "LSV/ConditionalExpectationLawTransport.lean",
-      "line": 14,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "643c22f10c61964de71229c0a80a48c43840272fa505e684c2c627ac652e9b05"
-    },
-    {
-      "name": "LSV.probability_calibrated_ratio_moments",
-      "file": "Foundations/MeasureTheory/NormalizedRatioMoments.lean",
-      "line": 17,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "1ac75a523c964dcd192a1001d2babacaec46bed4b07450505949e63aea0d8bfc"
-    },
-    {
-      "name": "LSV.conditional_variance_bounded_price_multiplier",
-      "file": "LSV/ConditionalVarianceMultiplier.lean",
-      "line": 36,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "002a1581380c62aa7709764b7e47a6552b7ce5dc0720275a230966f8c9f4a8f3"
-    },
-    {
-      "name": "LSV.Calibration.flux_L1_tendsto_nonnegative_marginal",
-      "file": "Foundations/MeasureTheory/CalibratedFluxConvergence.lean",
-      "line": 136,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "d9de7d119ae2dd0904f0399438046832a9aba75d5e7057e6331a1bc5499fc058"
-    },
-    {
-      "name": "LSV.Calibration.flux_L1_tendsto",
-      "file": "Foundations/MeasureTheory/CalibratedFluxConvergence.lean",
-      "line": 183,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "d9de7d119ae2dd0904f0399438046832a9aba75d5e7057e6331a1bc5499fc058"
-    },
-    {
-      "name": "LSV.unbounded_mixed_flux_L1_tendsto",
-      "file": "Foundations/MeasureTheory/UnboundedMixedDensityConvergence.lean",
-      "line": 69,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "cfc362c3d377e4b0aef8fceb5239b963e31d570eb7f800ffd0a2ecb40e689c8c"
-    },
-    {
-      "name": "LSV.Calibration.completedConditionalMoment_measurable",
-      "file": "Foundations/MeasureTheory/BorelCompletedCalibration.lean",
-      "line": 34,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "e3d44ae77c9d71551ee3e6ad8408d9fa2dcce6531acfaa35ba4d4b81d13aef76"
-    },
-    {
-      "name": "DufetelleMath.Probability.completed_conditional_moment_calibration",
-      "file": "Foundations/MeasureTheory/BorelCompletedCalibration.lean",
-      "line": 91,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "e3d44ae77c9d71551ee3e6ad8408d9fa2dcce6531acfaa35ba4d4b81d13aef76"
-    },
-    {
-      "name": "LSV.OriginalLSVCoefficientValues.scalarSDE_exists_strong_solution",
-      "file": "LSV/ScalarStrongExistence.lean",
-      "line": 51,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "d4284b2c8a980f7ede6e2ca72884e9533fd08f3a420e0f76b057b3d682742f8c"
-    },
-    {
-      "name": "LSV.OriginalLSVCoefficientValues.scalarSDE_pathwise_unique_of_brownian",
-      "file": "LSV/ScalarWeakExistenceUniqueness.lean",
-      "line": 15,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "fcc128d3291ff91fb3d7800c5c44f56f4f90a676b4a07aea3590a909645094dc"
-    },
-    {
-      "name": "LSV.OriginalLSVCoefficientValues.scalarApproximation_strong_L2_convergence",
-      "file": "LSV/ScalarApproximationStability.lean",
+      "name": "LSV.global_entropy_L1",
+      "file": "Foundations/MeasureTheory/GlobalEntropyConvergence.lean",
       "line": 24,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "66e42cb37c4f3900d3b83488466dd51f1fda07f20780f33080be3d899fab3c8b"
+      "source_sha256": "49f1a66c2e12172195d1727a88092fb41465aa160f4956c614ac48607b7be9ff"
     },
     {
-      "name": "DufetelleMath.PartialDifferentialEquations.scalar_fokker_planck_probability_curve_unique",
-      "file": "LSV/ScalarFokkerPlanckUniqueness.lean",
-      "line": 16,
+      "name": "DufetelleMath.MeasureTheory.density_root_strong_convergence",
+      "file": "Foundations/MeasureTheory/DensityRoots.lean",
+      "line": 69,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "1fae0da9a700fd7f947445bdf76ed395319bc8de79062047f4de2ac411bea44b"
+      "source_sha256": "4753cf91900d7c6ee129d6700f935fabc93068ba93b3f1cd74666f9863332227"
     },
     {
-      "name": "LSV.SmoothPeriodicScalarCurve.score_all_moments_uniform",
-      "file": "LSV/ScalarScoreAllMoments.lean",
-      "line": 66,
+      "name": "LSV.same_density_all_root_limits",
+      "file": "Foundations/MeasureTheory/DensityRoots.lean",
+      "line": 96,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "8cc600cf0adb26be1df1bf9eb9f5e00f520907210276575bf0dba38673169c0f"
+      "source_sha256": "4753cf91900d7c6ee129d6700f935fabc93068ba93b3f1cd74666f9863332227"
     },
     {
-      "name": "LSV.OriginalLSVCoefficientValues.scalarEuler_exists_positive_gaussian_density",
-      "file": "LSV/ScalarEulerPositiveGaussianDensity.lean",
-      "line": 57,
+      "name": "LSV.weak_density_root_chain_closed",
+      "file": "LSV/ClosedWeakRootChain.lean",
+      "line": 25,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "f1e26ddd0b631c7b3cd21dcdac264f8de19973daad044276b5fe6f4c648f1b0e"
+      "source_sha256": "816f5cd0571e0f842e1937a3ed807a9fe995b8066ef411bf62a3f98d846c7e4e"
     },
     {
-      "name": "LSV.OriginalLSVCoefficientValues.classical_actual_uniform_gaussian",
-      "file": "LSV/Classical/OriginalUniformGaussian.lean",
-      "line": 58,
+      "name": "LSV.weighted_dissipation_root_chain",
+      "file": "LSV/ClosedWeakRootChain.lean",
+      "line": 43,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "6f2b4d24a278b7cf3f033373472d6cabd99be5ce22e38a800e1f139657790e95"
+      "source_sha256": "816f5cd0571e0f842e1937a3ed807a9fe995b8066ef411bf62a3f98d846c7e4e"
     },
     {
-      "name": "LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianSource_uniform_derivative_envelope",
-      "file": "LSV/Classical/WholeSpaceGaussianEulerProfileEnvelope.lean",
-      "line": 20,
+      "name": "LSV.weak_nonnegative_derivative_zero_set",
+      "file": "Foundations/Analysis/WeakDensityZeroSet.lean",
+      "line": 64,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "44bb8e63bff2bb8638e9b880f36b2fcbbe3c9e2ece9249e47d855cf0efcdd0d3"
+      "source_sha256": "352ab323f97cfeb051ee5d5d53e4b090e0381da9eeb0a5b2ef2f44161bc4723a"
     },
     {
-      "name": "LSV.volterra_zero_of_short_interval_mass",
-      "file": "Foundations/Analysis/VolterraComparison.lean",
-      "line": 45,
+      "name": "LSV.weak_product_integrable",
+      "file": "Foundations/Analysis/WeakProductRule.lean",
+      "line": 98,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "bc88db5a93ecaf22871a77218a5cbc5ea3d7b4325fb12674e8ce7ec541f6e141"
+      "source_sha256": "de8cb2cc20f6ae18086ece742c85cf1ea511a725828b5215d42cf4c78291ac6c"
     },
     {
-      "name": "LSV.volterra_half_power_zero",
-      "file": "Foundations/Analysis/VolterraComparison.lean",
-      "line": 172,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "bc88db5a93ecaf22871a77218a5cbc5ea3d7b4325fb12674e8ce7ec541f6e141"
-    },
-    {
-      "name": "LSV.smoothedFactorDrift_uniform_one_sided",
-      "file": "LSV/ConcreteDriftApproximation.lean",
-      "line": 131,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "e200a0f0f5a9514b63764fe69da9c203901d4acea71278cf21cc3d3de23effa7"
-    },
-    {
-      "name": "LSV.smoothedFactorDrift_ae_tendsto",
-      "file": "LSV/ConcreteDriftApproximation.lean",
-      "line": 162,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "e200a0f0f5a9514b63764fe69da9c203901d4acea71278cf21cc3d3de23effa7"
-    },
-    {
-      "name": "LSV.TorusLSVData.centered_entropy_inequality",
-      "file": "LSV/TorusEntropy.lean",
-      "line": 247,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "5b8827663cf10b2e4c1edb02e2ddadb704d8a0c1dd249f505c02d91653681240"
-    },
-    {
-      "name": "LSV.TorusLSVData.centered_entropy_inequality_price_independent",
-      "file": "LSV/TorusEntropy.lean",
-      "line": 416,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "5b8827663cf10b2e4c1edb02e2ddadb704d8a0c1dd249f505c02d91653681240"
-    },
-    {
-      "name": "LSV.SmoothEntropyCurve.entropy_derivative",
-      "file": "LSV/TimeEntropy.lean",
-      "line": 127,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "71933c62970a65821580ea69881f7164cdbb9b6b8c56f5fd2d6beadb545fd2bd"
-    },
-    {
-      "name": "LSV.SmoothEntropyCurve.classical_entropy_inequality",
-      "file": "LSV/TimeEntropy.lean",
-      "line": 166,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "71933c62970a65821580ea69881f7164cdbb9b6b8c56f5fd2d6beadb545fd2bd"
-    },
-    {
-      "name": "LSV.PeriodicLSVCoefficients.finite_periodic_probability_step",
-      "file": "LSV/FinitePeriodicStep.lean",
-      "line": 108,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "e954d064d8fe5fb9d0ebcbc15d6e1202991e965973be33665ea09e55031b9003"
-    },
-    {
-      "name": "LSV.SmoothPeriodicScalarCurve.exists_periodic_probability_curve",
-      "file": "LSV/PeriodicProbabilityCurveExistence.lean",
-      "line": 15,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "91df48bc195ceae79dea00ba71e2859403526c8d83b53927dab540c0a0cab72c"
-    },
-    {
-      "name": "LSV.continuous_martingale_square_maximal",
-      "file": "Foundations/Probability/DoobL2Continuous.lean",
+      "name": "LSV.weak_shifted_inverse",
+      "file": "Foundations/Analysis/WeakInverseQuotient.lean",
       "line": 72,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "8ccf9288ab69661949912e71b9281d33c6fd36a702337b8e45df395c51587534"
+      "source_sha256": "753e919e1b207d3ab86b9ec94160f0e24cc0c396db28ad215364a27d68fb8a01"
     },
     {
-      "name": "LSV.continuous_martingale_maximal_probability",
-      "file": "Foundations/Probability/DoobL2Continuous.lean",
-      "line": 108,
+      "name": "LSV.weak_quotient_positive_background",
+      "file": "Foundations/Analysis/WeakInverseQuotient.lean",
+      "line": 153,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "8ccf9288ab69661949912e71b9281d33c6fd36a702337b8e45df395c51587534"
+      "source_sha256": "753e919e1b207d3ab86b9ec94160f0e24cc0c396db28ad215364a27d68fb8a01"
     },
     {
-      "name": "LSV.OriginalLSVCoefficientValues.continuous_bounded_speed_clock_fourth_bound",
-      "file": "LSV/ContinuousMartingaleLipschitzClockFourth.lean",
-      "line": 111,
+      "name": "LSV.weak_marginal_derivative",
+      "file": "Foundations/Analysis/WeakMarginalDerivative.lean",
+      "line": 68,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "b729dbaffff7c3dff83c130eab49e76adab53fb786ba27b7965dd42943e5c346"
+      "source_sha256": "a78bd99822961e8d211d50b80baf70040e22ef296d3c951dfa0ddeb22a6d058f"
     },
     {
-      "name": "LSV.OriginalLSVCoefficientValues.finiteHorizonBrownian_of_continuous_unit_clock",
-      "file": "LSV/Probability/LevyCharacterization.lean",
-      "line": 47,
+      "name": "LSV.weak_derivative_mollify",
+      "file": "Foundations/Analysis/PlanarWeakMollification.lean",
+      "line": 106,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "522d7de065b779421ea60a075c32e839512ba63217f419341af75acc4b055c8c"
+      "source_sha256": "815325645891aaae744f52a8fa0243086b022b848ff6e913a936d43f1a15a99b"
     },
     {
-      "name": "LSV.gaussian_independent_of_tested_characteristic",
-      "file": "DufetelleMath/Probability/GaussianCharacteristic.lean",
-      "line": 62,
+      "name": "LSV.weak_dissipation_identification",
+      "file": "Foundations/Analysis/QuadraticDissipation.lean",
+      "line": 81,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "fde6e540b607f0cfa64cc348b9c63457bd1960f546c39bc9457fb3e98b2dbc62"
+      "source_sha256": "1f34ea8be3320292ff3ac81674ea188e0992461cabda92d8596a0eaf2bbbf0f7"
     },
     {
-      "name": "LSV.OriginalLSVCoefficientValues.IsUniformGridItoIntegral.isometry",
-      "file": "LSV/UniformGridItoIsometry.lean",
-      "line": 67,
+      "name": "LSV.quadratic_bound_representation",
+      "file": "Foundations/Analysis/QuadraticDissipation.lean",
+      "line": 54,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "8f1fc319053ce728cdc0d6708a5bfd559c8fccf0d8b6825c1a7a1092bff5e0b2"
+      "source_sha256": "1f34ea8be3320292ff3ac81674ea188e0992461cabda92d8596a0eaf2bbbf0f7"
     },
     {
-      "name": "LSV.OriginalLSVCoefficientValues.local_drivers_exists_global_brownian_reconstruction",
-      "file": "LSV/LocalizedGlobalBrownianReconstruction.lean",
-      "line": 18,
+      "name": "LSV.lpFunctional_exists_power_density_on_cover",
+      "file": "Foundations/MeasureTheory/LpDuality/Global.lean",
+      "line": 29,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "a170fbdb3d47de94eb935e5c435dba4a110bf854ab6c8d4377041ff4b86a9102"
+      "source_sha256": "4c2200e3b0b67859bd400fb9ed8b66f635e4f275c9bda54fce377ebd1335d67e"
     },
     {
-      "name": "LSV.OriginalLSVCoefficientValues.local_martingale_exists_regular_continuous_version",
-      "file": "LSV/LocalMartingaleContinuousVersion.lean",
-      "line": 16,
+      "name": "LSV.planarTaylorTranslationRemainder_L1",
+      "file": "LSV/PlanarAdjointTaylorL1.lean",
+      "line": 51,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "d19dfa842113841b55b0f6e1bab2500e22776bf3e16eed8966139dc738ea86e6"
+      "source_sha256": "f878706b891ecc71f71a0d68487aba8c723db0779f9437f36ea4cb59b64e6344"
     },
     {
-      "name": "LSV.OriginalLSVCoefficientValues.continuous_martingale_stopped_condExp",
-      "file": "LSV/LocalizedOptionalSamplingL1.lean",
-      "line": 63,
+      "name": "LSV.distribution_entropy_global_BV",
+      "file": "LSV/GlobalDistributionBV.lean",
+      "line": 48,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "0aa5e0658b6622ff253788b198e943452d214a72650487636b27fe6453f27cf0"
+      "source_sha256": "0e4948d7707bfa02f2956f67b8d7c56c6df0d95344b1c193f0dc37f49e9eb4ae"
     },
     {
-      "name": "LSV.OriginalLSVCoefficientValues.continuous_local_martingale_pair_common_bounded_stops",
-      "file": "LSV/ContinuousMartingalePairBoundedStops.lean",
-      "line": 129,
+      "name": "LSV.entropy_entry_from_energy_BV",
+      "file": "Foundations/Analysis/BVEntropyEnergyEntry.lean",
+      "line": 22,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "759c4306daed2fee78cc854e4215da3c8ffe39198aa20849a5b244e5de4b8d73"
+      "source_sha256": "f6bd04d577a31dfca9f4c65e6f7836fd215d325ab0d7ce90a5bd4df9e4259977"
     },
     {
-      "name": "LSV.OriginalLSVCoefficientValues.martingalePrimitiveProduct_martingale",
-      "file": "LSV/MartingalePrimitiveProduct.lean",
-      "line": 270,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "c4efe21eb74622fa47aa3a48d892cb2f92a2390f03397d5bc51ca5b819373522"
-    },
-    {
-      "name": "LSV.OriginalLSVCoefficientValues.planar_smooth_generator_local_martingale_of_compact_tests",
-      "file": "LSV/PlanarCompactTestLocalization.lean",
-      "line": 218,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "fa34342cc9292587d4bb1d4846c16c9c03f0f996115d0c08e0768853cb65143a"
-    },
-    {
-      "name": "DufetelleMath.Probability.continuous_path_tightness_of_fourth_moment",
-      "file": "Foundations/Probability/ContinuousPathTightness.lean",
-      "line": 167,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "502e5b8b7e194ed49619d7304d197e09349512b8b73fbe0bf4b57aa2faeb5ffb"
-    },
-    {
-      "name": "LSV.isTight_of_uniform_approximation_in_probability",
-      "file": "LSV/TightnessUniformApproximation.lean",
-      "line": 21,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_sha256": "c8f8152c411ca3847012bf339c5ac3283d7bb5f5db6e5f15807c75b2f27a5ead"
-    },
-    {
-      "name": "LSV.nonnegative_local_martingale_supermartingale",
-      "file": "LSV/NonnegativeLocalSupermartingale.lean",
+      "name": "LSV.entropy_terminal_finite_trace",
+      "file": "Foundations/Analysis/BVEndpointTraces.lean",
       "line": 23,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "51f99c998e9f1cad5db044218daaaf473963756174222fe53c7a8e89f22a79d3"
+      "source_sha256": "569f0783e9e620b66e98c88f20accebf821b885daec93a0aa8b50748624a6e32"
     },
     {
-      "name": "LSV.nonnegative_local_martingale_of_constant_expectation",
-      "file": "LSV/NonnegativeLocalSupermartingale.lean",
-      "line": 36,
+      "name": "LSV.corrected_entropy_extended_traces",
+      "file": "Foundations/Analysis/BVEndpointTraces.lean",
+      "line": 71,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "51f99c998e9f1cad5db044218daaaf473963756174222fe53c7a8e89f22a79d3"
+      "source_sha256": "569f0783e9e620b66e98c88f20accebf821b885daec93a0aa8b50748624a6e32"
     },
     {
-      "name": "LSV.local_martingale_add_initial",
-      "file": "LSV/LocalMartingaleInitialShift.lean",
-      "line": 14,
+      "name": "LSV.SelectedFiniteDensitySequence.density_strong_subsequence",
+      "file": "LSV/ActualDensityStrongCompactness.lean",
+      "line": 62,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "a229c72a1346fab568c80d363d4e97ec2eed2c8efcd16379c9615da0c9d3a987"
+      "source_sha256": "0c0354f50baca78086e49b2bc6c0826e3152c8d1a63f7ec0e8f9e80a859b8ece"
     },
     {
-      "name": "LSV.FiniteHorizonBrownian.indep_initial_path",
-      "file": "LSV/BrownianInputLaw.lean",
+      "name": "LSV.SmoothPeriodicScalarCurve.exists_actual_density_strong_subsequence",
+      "file": "LSV/ActualDensityStrongCompactness.lean",
+      "line": 91,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "0c0354f50baca78086e49b2bc6c0826e3152c8d1a63f7ec0e8f9e80a859b8ece"
+    },
+    {
+      "name": "LSV.SelectedFiniteDensitySequence.torusMoment_riesz_probability",
+      "file": "LSV/ConstructedTorusProbabilityCurve.lean",
+      "line": 24,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "c0809cc649676345db75bdde1df5721d2b6f9d409085685591cbe413b6b6bc53"
+    },
+    {
+      "name": "LSV.SelectedFiniteDensitySequence.torusLaw_continuous",
+      "file": "LSV/ConstructedTorusProbabilityCurve.lean",
+      "line": 44,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "c0809cc649676345db75bdde1df5721d2b6f9d409085685591cbe413b6b6bc53"
+    },
+    {
+      "name": "LSV.riccati_uniform_entry",
+      "file": "Foundations/Analysis/RiccatiComparison.lean",
+      "line": 78,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "44ea77395f6135bfb45e49e1b542798ea02d5e3f8ac08bc74f92bc1939ca4ec7"
+    },
+    {
+      "name": "LSV.conditionalExpectation_of_pair_law",
+      "file": "LSV/ConditionalExpectationLawTransport.lean",
+      "line": 24,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "f6b3bb7d49d99adb1b00b35d5b8e9aaa5c2b28234476aebc3460cf62a8090a2e"
+    },
+    {
+      "name": "LSV.probability_calibrated_ratio_moments",
+      "file": "Foundations/MeasureTheory/NormalizedRatioMoments.lean",
+      "line": 27,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "c0bcdc01e7d5098656590a8c3f794c60dc4bb599fe4a1549c8cc586cc1a7c7ef"
+    },
+    {
+      "name": "LSV.conditional_variance_bounded_price_multiplier",
+      "file": "LSV/ConditionalVarianceMultiplier.lean",
+      "line": 46,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "6e83ed99780918d1d1138d882dd7f7ea56fa1f9bf1ce3abbdf982b2624255a09"
+    },
+    {
+      "name": "LSV.Calibration.flux_L1_tendsto_nonnegative_marginal",
+      "file": "Foundations/MeasureTheory/CalibratedFluxConvergence.lean",
+      "line": 146,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "48d565eb0aeabe7a85811eefc6fb5d2da617680c077c6a060a6021438c89fe6f"
+    },
+    {
+      "name": "LSV.Calibration.flux_L1_tendsto",
+      "file": "Foundations/MeasureTheory/CalibratedFluxConvergence.lean",
+      "line": 193,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "48d565eb0aeabe7a85811eefc6fb5d2da617680c077c6a060a6021438c89fe6f"
+    },
+    {
+      "name": "LSV.unbounded_mixed_flux_L1_tendsto",
+      "file": "Foundations/MeasureTheory/UnboundedMixedDensityConvergence.lean",
+      "line": 79,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "aea8619f45175299e4c677d1e3cbf712f3b896a6d022b67c74e96f6389093614"
+    },
+    {
+      "name": "LSV.Calibration.completedConditionalMoment_measurable",
+      "file": "Foundations/MeasureTheory/BorelCompletedCalibration.lean",
+      "line": 44,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "37955b601fe939b98551dea655cca043a5712a3e2573141a4374b579c6a4a358"
+    },
+    {
+      "name": "DufetelleMath.Probability.completed_conditional_moment_calibration",
+      "file": "Foundations/MeasureTheory/BorelCompletedCalibration.lean",
+      "line": 101,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "37955b601fe939b98551dea655cca043a5712a3e2573141a4374b579c6a4a358"
+    },
+    {
+      "name": "LSV.OriginalLSVCoefficientValues.scalarSDE_exists_strong_solution",
+      "file": "LSV/ScalarStrongExistence.lean",
+      "line": 61,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "400c3c5c928d7c3f00457b25236dfeff58359756309b2f08e44aaeaa6f8466e5"
+    },
+    {
+      "name": "LSV.OriginalLSVCoefficientValues.scalarSDE_pathwise_unique_of_brownian",
+      "file": "LSV/ScalarWeakExistenceUniqueness.lean",
+      "line": 25,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "5bcba199b5ba4bfe752334785d4c056c1c0136bd411e76f9bdd9abfd2b1bbe53"
+    },
+    {
+      "name": "LSV.OriginalLSVCoefficientValues.scalarApproximation_strong_L2_convergence",
+      "file": "LSV/ScalarApproximationStability.lean",
+      "line": 34,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "8107fb3e73bc52aa72a6b743c2975113834b59070d1c78286abc114565b38809"
+    },
+    {
+      "name": "DufetelleMath.PartialDifferentialEquations.scalar_fokker_planck_probability_curve_unique",
+      "file": "LSV/ScalarFokkerPlanckUniqueness.lean",
+      "line": 26,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "525c2eaae1781679aa7f11467dcd8da6c6b07d8f51ddf3a546cc1b8a4d968aeb"
+    },
+    {
+      "name": "LSV.SmoothPeriodicScalarCurve.score_all_moments_uniform",
+      "file": "LSV/ScalarScoreAllMoments.lean",
+      "line": 76,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "3bc69c50fb55bc47baefb481595e9a0645e4edd1c691b38a18703e491944e07c"
+    },
+    {
+      "name": "LSV.OriginalLSVCoefficientValues.scalarEuler_exists_positive_gaussian_density",
+      "file": "LSV/ScalarEulerPositiveGaussianDensity.lean",
+      "line": 67,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "c488ba10c902277229fbee8f655d469c53be7bf4d386a2a2cc1620198f5e01a1"
+    },
+    {
+      "name": "LSV.OriginalLSVCoefficientValues.classical_actual_uniform_gaussian",
+      "file": "LSV/Classical/OriginalUniformGaussian.lean",
+      "line": 68,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "901d21fad381d7176778dc0b6ef9d43139b718b73d68c0ffa325bee19b55654d"
+    },
+    {
+      "name": "LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianSource_uniform_derivative_envelope",
+      "file": "LSV/Classical/WholeSpaceGaussianEulerProfileEnvelope.lean",
       "line": 30,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "e8e2459cd161b986a2d34eafc03d9c4baf14fa4618b064b667054cb168e3df2a"
+      "source_sha256": "33b1c73d94826356443b33b26b75c044f88b15b78ad0ddf9db5c686e07cfebd2"
     },
     {
-      "name": "LSV.FiniteHorizonBrownian.input_identDistrib",
+      "name": "LSV.volterra_zero_of_short_interval_mass",
+      "file": "Foundations/Analysis/VolterraComparison.lean",
+      "line": 55,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "001297da0f6c53a1b174b48acafa93a5c7f08675a95802a9acd84d0ffb6e9792"
+    },
+    {
+      "name": "LSV.volterra_half_power_zero",
+      "file": "Foundations/Analysis/VolterraComparison.lean",
+      "line": 182,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "001297da0f6c53a1b174b48acafa93a5c7f08675a95802a9acd84d0ffb6e9792"
+    },
+    {
+      "name": "LSV.smoothedFactorDrift_uniform_one_sided",
+      "file": "LSV/ConcreteDriftApproximation.lean",
+      "line": 141,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "746c197cb8d365acc3a8ca30f4fbfe1ecbcdc063023d0c3c6ec956e92e6dab3c"
+    },
+    {
+      "name": "LSV.smoothedFactorDrift_ae_tendsto",
+      "file": "LSV/ConcreteDriftApproximation.lean",
+      "line": 172,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "746c197cb8d365acc3a8ca30f4fbfe1ecbcdc063023d0c3c6ec956e92e6dab3c"
+    },
+    {
+      "name": "LSV.TorusLSVData.centered_entropy_inequality",
+      "file": "LSV/TorusEntropy.lean",
+      "line": 257,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "1dbabc24c20ffcc4a228fe19ca25fd06b5ffa24a3a26029482eae620ce929a64"
+    },
+    {
+      "name": "LSV.TorusLSVData.centered_entropy_inequality_price_independent",
+      "file": "LSV/TorusEntropy.lean",
+      "line": 426,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "1dbabc24c20ffcc4a228fe19ca25fd06b5ffa24a3a26029482eae620ce929a64"
+    },
+    {
+      "name": "LSV.SmoothEntropyCurve.entropy_derivative",
+      "file": "LSV/TimeEntropy.lean",
+      "line": 137,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "344665f48e024a1024b6ee5140b55cb3d6bc882775a744ae4474f619a88134b3"
+    },
+    {
+      "name": "LSV.SmoothEntropyCurve.classical_entropy_inequality",
+      "file": "LSV/TimeEntropy.lean",
+      "line": 176,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "344665f48e024a1024b6ee5140b55cb3d6bc882775a744ae4474f619a88134b3"
+    },
+    {
+      "name": "LSV.PeriodicLSVCoefficients.finite_periodic_probability_step",
+      "file": "LSV/FinitePeriodicStep.lean",
+      "line": 118,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "c0e2a9b9dd9ecbbb4271ef41d0bb575fb6d61998796eefbd759581a0f4f44dd6"
+    },
+    {
+      "name": "LSV.SmoothPeriodicScalarCurve.exists_periodic_probability_curve",
+      "file": "LSV/PeriodicProbabilityCurveExistence.lean",
+      "line": 25,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "608571115507e3d01ea1a3a444a86cd8c5bf4e639e150dfc0d452c8e7dd6c600"
+    },
+    {
+      "name": "LSV.continuous_martingale_square_maximal",
+      "file": "Foundations/Probability/DoobL2Continuous.lean",
+      "line": 82,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "052922bc3971cb05ab3fad93ec90f023981367f7424f2b6515119e9d326b7e9c"
+    },
+    {
+      "name": "LSV.continuous_martingale_maximal_probability",
+      "file": "Foundations/Probability/DoobL2Continuous.lean",
+      "line": 118,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "052922bc3971cb05ab3fad93ec90f023981367f7424f2b6515119e9d326b7e9c"
+    },
+    {
+      "name": "LSV.OriginalLSVCoefficientValues.continuous_bounded_speed_clock_fourth_bound",
+      "file": "LSV/ContinuousMartingaleLipschitzClockFourth.lean",
+      "line": 121,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "8afc65f926e743e1e324c28d37c1cc7f4d89651d905c8c02894bb98a6ae07290"
+    },
+    {
+      "name": "LSV.OriginalLSVCoefficientValues.finiteHorizonBrownian_of_continuous_unit_clock",
+      "file": "LSV/Probability/LevyCharacterization.lean",
+      "line": 57,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "e7cad3317effe86f211c4c784e04230bd9ccd5c12a818882108cf865aca09994"
+    },
+    {
+      "name": "LSV.gaussian_independent_of_tested_characteristic",
+      "file": "DufetelleMath/Probability/GaussianCharacteristic.lean",
+      "line": 72,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "3fa64987827b33aaf7097c790f8887c10bd39840b312144c0554221d151572f1"
+    },
+    {
+      "name": "LSV.OriginalLSVCoefficientValues.IsUniformGridItoIntegral.isometry",
+      "file": "LSV/UniformGridItoIsometry.lean",
+      "line": 77,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "d2c5c42c4d098a7df507e813fc3863117238599a6feb0b5a4811633c74dd5243"
+    },
+    {
+      "name": "LSV.OriginalLSVCoefficientValues.local_drivers_exists_global_brownian_reconstruction",
+      "file": "LSV/LocalizedGlobalBrownianReconstruction.lean",
+      "line": 28,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "565c319e6ff83c7ebce93bc93713c2ee1bbf87b6b777cf0663280c9681900d72"
+    },
+    {
+      "name": "LSV.OriginalLSVCoefficientValues.local_martingale_exists_regular_continuous_version",
+      "file": "LSV/LocalMartingaleContinuousVersion.lean",
+      "line": 26,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "9d0f59ddf561f1be18708e6ff5264c4f42f954bc025e92be731600470952785b"
+    },
+    {
+      "name": "LSV.OriginalLSVCoefficientValues.continuous_martingale_stopped_condExp",
+      "file": "LSV/LocalizedOptionalSamplingL1.lean",
+      "line": 73,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "41af9c5ed44457c2e07bbe78b9fc90ab0c4ecf05565e3ac5cb85e95174b4cce8"
+    },
+    {
+      "name": "LSV.OriginalLSVCoefficientValues.continuous_local_martingale_pair_common_bounded_stops",
+      "file": "LSV/ContinuousMartingalePairBoundedStops.lean",
+      "line": 139,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "e4417fc8ecdf6a4bfe8b5b598498bb334df651f4c64a809e34edfd5b316049a8"
+    },
+    {
+      "name": "LSV.OriginalLSVCoefficientValues.martingalePrimitiveProduct_martingale",
+      "file": "LSV/MartingalePrimitiveProduct.lean",
+      "line": 280,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "e2ccc6944740161a93ea03eba7f35e11061665522530cd9cd2789f3f1607fde1"
+    },
+    {
+      "name": "LSV.OriginalLSVCoefficientValues.planar_smooth_generator_local_martingale_of_compact_tests",
+      "file": "LSV/PlanarCompactTestLocalization.lean",
+      "line": 228,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "04ca420d9c3450aa889237cf578da2ffec9b226576da915ff096ba1e4efa3f5b"
+    },
+    {
+      "name": "DufetelleMath.Probability.continuous_path_tightness_of_fourth_moment",
+      "file": "Foundations/Probability/ContinuousPathTightness.lean",
+      "line": 177,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "df3162cda082d8d70468eec6c30398315d1915d6e2e258e83e853dce5139bfc8"
+    },
+    {
+      "name": "LSV.isTight_of_uniform_approximation_in_probability",
+      "file": "LSV/TightnessUniformApproximation.lean",
+      "line": 31,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "ec0c552483d147fa2c68f1e05f9aa18f8f456a3a0fc6b021152371dd43493230"
+    },
+    {
+      "name": "LSV.nonnegative_local_martingale_supermartingale",
+      "file": "LSV/NonnegativeLocalSupermartingale.lean",
+      "line": 33,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "8c23395c9c4fdb44f06d58232e231cbdff8d9e228bd77af1f0a996aea6a1ab3a"
+    },
+    {
+      "name": "LSV.nonnegative_local_martingale_of_constant_expectation",
+      "file": "LSV/NonnegativeLocalSupermartingale.lean",
+      "line": 46,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "8c23395c9c4fdb44f06d58232e231cbdff8d9e228bd77af1f0a996aea6a1ab3a"
+    },
+    {
+      "name": "LSV.local_martingale_add_initial",
+      "file": "LSV/LocalMartingaleInitialShift.lean",
+      "line": 24,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "56c3084c2e37e46def717cf016a80c02e955db313a9955a6a83382aae33474a7"
+    },
+    {
+      "name": "LSV.FiniteHorizonBrownian.indep_initial_path",
       "file": "LSV/BrownianInputLaw.lean",
       "line": 40,
       "axioms": [
@@ -801,7 +790,18 @@
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "e8e2459cd161b986a2d34eafc03d9c4baf14fa4618b064b667054cb168e3df2a"
+      "source_sha256": "80d7b66080fee55cd691e1adb145f392a410050f8177a51a3da2000104068ee7"
+    },
+    {
+      "name": "LSV.FiniteHorizonBrownian.input_identDistrib",
+      "file": "LSV/BrownianInputLaw.lean",
+      "line": 50,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "80d7b66080fee55cd691e1adb145f392a410050f8177a51a3da2000104068ee7"
     }
   ]
 }
