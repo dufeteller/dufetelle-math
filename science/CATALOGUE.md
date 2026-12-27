@@ -1537,6 +1537,23 @@ after `import LSV.Calibration.V5.LogRegularity`. [Lean source](../LSV/Calibratio
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Local compensation via an even spatial potential
+
+`dfm.calibration.cir-local-compensation` · Level B · Certified
+
+**Hypotheses.** A sequence of bounded localized scalar layers with zero initial and terminal traces, a weak balance tested on every smooth spatial function, uniform bounds on the mass and the two lower-order coefficients, and convergence to zero of the smooth spatial averages almost everywhere.
+
+**Conclusion.** The integral of the product of the mass and the second-order coefficient tends to zero on the cylinder.
+
+**Formal proof.** Pair both slots of a smooth even potential over strictly ordered times. Symmetry and the zero terminal condition cancel the integral. Take the second derivative to an approximate identity, leaving the Green potential and its first derivative as bounded lower-order terms.
+
+**Scope.** This gives the local compensation mechanism in (41) for the stated layers. The centered CIR balances must be localized and shown to meet these hypotheses.
+
+Lean declaration `LSV.Calibration.CIR.Compensation.local_compensation`
+after `import LSV.Calibration.CIR.CompensationCompact`. [Lean source](../LSV/Calibration/CIR/CompensationCompact.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Local evolution of corrected moments from singular initial data
 
 `dfm.calibration.local-moment-evolution` · Level B · Certified

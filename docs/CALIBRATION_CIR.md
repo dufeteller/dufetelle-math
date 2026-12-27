@@ -352,6 +352,9 @@ open LSV.Calibration.CIR
 #check FirstMoment.Young.tested_projection
 #check FirstMoment.Young.equation_forty
 #check FirstMoment.Young.difference
+#check Compensation.Layer.energy
+#check Compensation.Layer.identity
+#check Compensation.local_compensation
 ~~~
 
 ## Le bord du demi-axe
@@ -1199,6 +1202,18 @@ $$
 $$
 
 donne [une borne uniforme](../LSV/Calibration/CIR/ProjectionMixed.lean) et [la convergence faible du terme mixte](../LSV/Calibration/CIR/ProjectionWeak.lean). La corrélation intervient comme poids borélien. [Les trois termes intégrés](../LSV/Calibration/CIR/ProjectionSet.lean) convergent sur chaque partie borélienne de la base. [Young.equation_forty et Young.difference](../LSV/Calibration/CIR/ProjectionLimit.lean) donnent le bilan moyenné sous $\mathcal Y_z$ et celui de l’écart entre l’approximation et la limite. À ce stade, le bilan limite peut encore faire intervenir un mélange de couples $(K,m)$.
+
+## Lemme local de compensation pour (41)
+
+[Compensation.local_compensation](../LSV/Calibration/CIR/CompensationCompact.lean) porte sur un rectangle temporel et spatial. Une [couche localisée](../LSV/Calibration/CIR/CompensationLayer.lean) de densité signée $U$ et de coefficients $F,H,V$ vérifie, pour chaque test spatial lisse $\varphi$, le bilan de $\int U\varphi$ de second membre $\int(F\varphi+H\varphi'+V\varphi'')$. Les traces initiale et terminale sont nulles. Les champs sont bornés sur le rectangle. Pour une suite de telles équations, si $U,F,H$ sont uniformément bornés et si les moyennes spatiales lisses de $U$ tendent vers zéro presque partout, alors $\int VU\to0$.
+
+La preuve utilise le noyau de Green spatial $G(x)=|x|/2$. Elle permet de traiter des densités sans dérivée classique en temps.
+
+1. Pour un [potentiel pair lisse](../LSV/Calibration/CIR/CompensationPotential.lean), on fait agir le bilan sur les deux arguments du noyau. [La symétrie](../LSV/Calibration/CIR/CompensationSymmetry.lean) et [l’intégration sur le triangle des temps](../LSV/Calibration/CIR/CompensationTriangle.lean) annulent cette expression. Le bilan au premier temps donne alors [une identité spatiale](../LSV/Calibration/CIR/CompensationIdentity.lean).
+2. On prend comme dérivée seconde une bosse normalisée. [La convergence presque partout](../LSV/Calibration/CIR/CompensationSpread.lean) de la convolution et la convergence dominée donnent [l’identité](../LSV/Calibration/CIR/CompensationGreen.lean) $\int VU=-\int F(G*U)-\int H(G'*U)$.
+3. Les noyaux $G$ et $G'$ sont bornés sur les différences de prix du rectangle. L’approximation du saut de $G'$ dans $L^1$ et la borne uniforme sur $U$ permettent de [faire tendre les deux erreurs vers zéro](../LSV/Calibration/CIR/CompensationError.lean).
+
+Il reste à appliquer ce lemme aux bilans centrés de (40) avec les coupures en temps et en prix.
 
 ## Portée et vérification
 

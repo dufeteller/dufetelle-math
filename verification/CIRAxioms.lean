@@ -952,3 +952,7 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.FirstMoment.Young.tested_projection
 #print axioms LSV.Calibration.CIR.FirstMoment.Young.equation_forty
 #print axioms LSV.Calibration.CIR.FirstMoment.Young.difference
+#print axioms LSV.Calibration.CIR.Compensation.half_pairing
+#print axioms LSV.Calibration.CIR.Compensation.Layer.energy
+#print axioms LSV.Calibration.CIR.Compensation.Layer.identity
+#print axioms LSV.Calibration.CIR.Compensation.local_compensation

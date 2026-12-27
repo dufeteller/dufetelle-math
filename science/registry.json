@@ -3459,6 +3459,31 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-local-compensation",
+      "title": "Local compensation via an even spatial potential",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Compensation.local_compensation",
+      "import_module": "LSV.Calibration.CIR.CompensationCompact",
+      "keywords": [
+        "compensated compactness",
+        "Green function",
+        "parabolic equation",
+        "weak product",
+        "LSV"
+      ],
+      "status": "certified",
+      "hypotheses": "A sequence of bounded localized scalar layers with zero initial and terminal traces, a weak balance tested on every smooth spatial function, uniform bounds on the mass and the two lower-order coefficients, and convergence to zero of the smooth spatial averages almost everywhere.",
+      "conclusion": "The integral of the product of the mass and the second-order coefficient tends to zero on the cylinder.",
+      "proof": "Pair both slots of a smooth even potential over strictly ordered times. Symmetry and the zero terminal condition cancel the integral. Take the second derivative to an approximate identity, leaving the Green potential and its first derivative as bounded lower-order terms.",
+      "limits": "This gives the local compensation mechanism in (41) for the stated layers. The centered CIR balances must be localized and shown to meet these hypotheses.",
+      "related": [
+        "dfm.calibration.cir-price-projection-first-moment",
+        "dfm.calibration.cir-young-criterion"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",
