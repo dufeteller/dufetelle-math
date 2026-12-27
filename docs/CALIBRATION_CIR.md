@@ -297,6 +297,13 @@ open LSV.Calibration.CIR
 #check Quadratic.Construction.estimate_seventy_five_dx
 #check Truncated.flux_loss
 #check Quadratic.Construction.estimate_seventy_four
+#check Chain.Many.combined
+#check Chain.Many.Data.side_limit
+#check Chain.Many.Bounds.ac
+#check Chain.Many.Equations.chain
+#check Chain.Many.Equations.balance
+#check Quadratic.Construction.vector_equations
+#check Quadratic.Construction.mass_balance
 ~~~
 
 ## Le bord du demi-axe
@@ -1055,6 +1062,14 @@ Pour une direction $v$ indépendante du prix, [diffIncrement](../LSV/Calibration
 * [Les deux formes directionnelles de (75)](../LSV/Calibration/CIR/LocalisedBounds.lean) utilisent le même majorant pour chaque rapport $T_j$ multiplié par $|v_j|$, avec en plus le majorant des dérivées logarithmiques dans la seconde forme. La [récurrence](../LSV/Calibration/CIR/LocalisedSecond.lean) donne une perte au plus quadratique en nombre d’échelles. La dérivée du coefficient [s’annule hors de la région active](../LSV/Calibration/CIR/LocalisedJacobian.lean).
 * [L’interpolation de (72)](../LSV/Calibration/CIR/LocalisedInterpolation.lean) contrôle $T_j/\sqrt j$ pour une échelle physique $j$. Pour le terme de flux, [le calcul des trois carrés](../LSV/Calibration/CIR/LocalisedSourceTerms.lean) conserve la relation entre les masses avant de majorer. Le [coût commun](../LSV/Calibration/CIR/LocalisedLoss.lean) est intégrable par (58) à l’échelle initiale car $L_1\le 3 L_j$.
 * [L’estimation (74)](../LSV/Calibration/CIR/LocalisedSourceBudget.lean) borne l’intégrale de la valeur absolue de massSource par $C(1+|\log s|)^2 s^{-(1+\alpha)/2}N$. Pour conclure le théorème 3, il reste à établir l’identité temporelle (68) pour ces expressions puis à effectuer la sommation et le passage à la limite du §9.6.
+
+## Règle de dérivation homogène pour plusieurs masses
+
+[Chain.Many.Equations.balance](../LSV/Calibration/CIR/ManyBalance.lean) donne une forme locale du lemme 4 anglais pour une famille finie d’équations de bilan. On distingue une masse de référence et on impose un encadrement de chaque rapport sur un intervalle compact. La fonction homogène est décrite par ses valeurs sur les rapports, l’identité d’Euler et sa dérivée sur les courbes de masses positives. Les coefficients sont mesurables, de classe $C^1$ sur la boîte des rapports, avec des représentants spatiaux et des produits intégrables dans les bilans.
+
+* Les [rapports des moyennes spatiales](../LSV/Calibration/CIR/ManyRatios.lean) conservent leurs bornes. La [somme des énergies](../LSV/Calibration/CIR/ManyEnergy.lean) contrôle les oscillations du vecteur dans la norme du maximum. On en déduit [la convergence faible des dérivées](../LSV/Calibration/CIR/ManyFlux.lean) contre chaque flux.
+* Le [prolongement lipschitzien au sommet du cône](../LSV/Calibration/CIR/ManyCone.lean) assure la continuité absolue en temps de la composition. On [intègre la dérivée](../LSV/Calibration/CIR/ManyTime.lean) le long des traces simultanées, dont le dénominateur est strictement positif presque partout.
+* Pour les masses CIR, [vector_equations](../LSV/Calibration/CIR/ManyMasses.lean) et vector_budget construisent ces données dès que la charge de l’échelle initiale est intégrable. [mass_balance](../LSV/Calibration/CIR/ManyCalibration.lean) s’applique à toute famille finie contenant l’indice zéro. La spécialisation aux coefficients de (66) demande encore de vérifier les hypothèses sur la fonction homogène et les produits de ses dérivées.
 
 ## Portée et vérification
 

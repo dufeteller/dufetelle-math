@@ -870,3 +870,10 @@ example : Nonempty (LSV.Calibration.CIR.Truncated.Orders (1/4) (11/2)) :=
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_seventy_five_dx
 #print axioms LSV.Calibration.CIR.Truncated.flux_loss
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_seventy_four
+#print axioms LSV.Calibration.CIR.Chain.Many.combined
+#print axioms LSV.Calibration.CIR.Chain.Many.Data.side_limit
+#print axioms LSV.Calibration.CIR.Chain.Many.Bounds.ac
+#print axioms LSV.Calibration.CIR.Chain.Many.Equations.chain
+#print axioms LSV.Calibration.CIR.Chain.Many.Equations.balance
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.vector_equations
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.mass_balance
