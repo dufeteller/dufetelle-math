@@ -1,3 +1,13 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+
+Author: Romain Dufetelle
+https://github.com/dufeteller/dufetelle-math
+-/
+
 import LSV.StrongExistence.ClassicalCalibratedCurrents
 
 /-! Logarithmic score formulas for the classical calibrated currents.

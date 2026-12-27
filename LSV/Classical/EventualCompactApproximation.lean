@@ -1,3 +1,13 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+
+Author: Romain Dufetelle
+https://github.com/dufeteller/dufetelle-math
+-/
+
 import LSV.CompactFiniteApproximation
 import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions

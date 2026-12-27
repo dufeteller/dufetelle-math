@@ -1,3 +1,13 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+
+Author: Romain Dufetelle
+https://github.com/dufeteller/dufetelle-math
+-/
+
 import LSV.Interval.LinearGaussianKilledDynkin
 import LSV.Interval.LinearGaussianOccupation
 import LSV.PlanarKilledOccupationDomination

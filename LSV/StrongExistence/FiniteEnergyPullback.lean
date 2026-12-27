@@ -1,3 +1,13 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+
+Author: Romain Dufetelle
+https://github.com/dufeteller/dufetelle-math
+-/
+
 import LSV.LocalizedItoCompletion
 import LSV.UniformGridItoTransport
 import Mathlib.MeasureTheory.Measure.Prod

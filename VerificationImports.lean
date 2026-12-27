@@ -1,3 +1,13 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+
+Author: Romain Dufetelle
+https://github.com/dufeteller/dufetelle-math
+-/
+
 -- Both historical routes export FiniteHorizonBrownian.relativeCompleted.
 -- Load the joint-path route first to preserve the named instance binder
 -- of the public LSV interface when the two routes are used together.

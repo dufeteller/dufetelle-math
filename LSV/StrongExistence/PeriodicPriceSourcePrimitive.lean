@@ -1,3 +1,13 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+
+Author: Romain Dufetelle
+https://github.com/dufeteller/dufetelle-math
+-/
+
 import LSV.Classical.OriginalTimewiseMomentBudgets
 import LSV.Classical.OriginalGlobalDensityExtraction
 import LSV.Classical.OriginalUniformHBudgets

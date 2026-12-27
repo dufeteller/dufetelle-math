@@ -1,3 +1,13 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+
+Author: Romain Dufetelle
+https://github.com/dufeteller/dufetelle-math
+-/
+
 import LSV.Calibration.FluxEstimates.ScalarTranslation
 import LSV.Calibration.FluxEstimates.ScalarEnvelope
 import LSV.Calibration.FluxEstimates.FibreTranslation
