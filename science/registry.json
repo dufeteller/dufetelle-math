@@ -3634,6 +3634,56 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-first-density",
+      "title": "Absolute continuity of the first-moment CIR occupation measure",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.FirstMoment.Young.absolute_continuity",
+      "import_module": "LSV.Calibration.CIR.FirstDensity",
+      "keywords": [
+        "CIR",
+        "absolute continuity",
+        "occupation density",
+        "first moment",
+        "Young measure"
+      ],
+      "status": "certified",
+      "hypotheses": "A Young limit of calibrated truncations under (H) and (R) with nonnegative integrable initial factor and positive CIR parameters.",
+      "conclusion": "The joint space-time law is absolutely continuous on the price and positive factor cylinder.",
+      "proof": "Use the square root coordinate and compact squared cutoffs. Control the regularized price primitive by the price marginal and strict correlation bound. Apply the local quadratic estimate and remove the countable weights.",
+      "limits": "The statement concerns occupation in time. Singular initial laws are allowed.",
+      "related": [
+        "dfm.calibration.cir-density-criterion",
+        "dfm.calibration.cir-first-joint-existence"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-first-weak",
+      "title": "Exact weak CIR calibration with a first initial factor moment, Theorem 1(i)",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.FirstMoment.theorem_one_i",
+      "import_module": "LSV.Calibration.CIR.FirstDensity",
+      "keywords": [
+        "CIR",
+        "weak existence",
+        "exact calibration",
+        "first moment",
+        "Borel correlation"
+      ],
+      "status": "certified",
+      "hypotheses": "A market satisfying (H) and (R), positive CIR parameters, an arbitrary initial law with nonnegative integrable factor and integrable exponential price.",
+      "conclusion": "There is a calibrated weak solution with the prescribed price marginals, joint occupation density and a true price martingale. The factor may start at zero.",
+      "proof": "Extract the Young limit from truncated initial factors, identify the joint equation and prove absolute continuity of its occupation. Identify the physical mean by disintegration and realize the resulting balanced curve on paths.",
+      "limits": "The stronger weighted energy bound of Theorem 1(ii) requires an additional moment. No nonlinear uniqueness is asserted.",
+      "related": [
+        "dfm.calibration.cir-first-density",
+        "dfm.calibration.cir-first-joint-existence"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

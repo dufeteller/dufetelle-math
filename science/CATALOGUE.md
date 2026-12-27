@@ -636,6 +636,23 @@ after `import LSV.Calibration.V5.Existence`. [Lean source](../LSV/Calibration/V5
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Absolute continuity of the first-moment CIR occupation measure
+
+`dfm.calibration.cir-first-density` · Level B · Certified
+
+**Hypotheses.** A Young limit of calibrated truncations under (H) and (R) with nonnegative integrable initial factor and positive CIR parameters.
+
+**Conclusion.** The joint space-time law is absolutely continuous on the price and positive factor cylinder.
+
+**Formal proof.** Use the square root coordinate and compact squared cutoffs. Control the regularized price primitive by the price marginal and strict correlation bound. Apply the local quadratic estimate and remove the countable weights.
+
+**Scope.** The statement concerns occupation in time. Singular initial laws are allowed.
+
+Lean declaration `LSV.Calibration.CIR.FirstMoment.Young.absolute_continuity`
+after `import LSV.Calibration.CIR.FirstDensity`. [Lean source](../LSV/Calibration/CIR/FirstDensity.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Absorption of the dyadic flux pairing at fixed rank
 
 `dfm.calibration.cir-lemma-four` · Level B · Certified
@@ -1245,6 +1262,23 @@ after `import LSV.Calibration.V5.JacobiTheorem`. [Lean source](../LSV/Calibratio
 
 Lean declaration `LSV.Calibration.CIR.FactorEquation.inverse_moment`
 after `import LSV.Calibration.CIR.SmallBall`. [Lean source](../LSV/Calibration/CIR/SmallBall.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### Exact weak CIR calibration with a first initial factor moment, Theorem 1(i)
+
+`dfm.calibration.cir-first-weak` · Level B · Certified
+
+**Hypotheses.** A market satisfying (H) and (R), positive CIR parameters, an arbitrary initial law with nonnegative integrable factor and integrable exponential price.
+
+**Conclusion.** There is a calibrated weak solution with the prescribed price marginals, joint occupation density and a true price martingale. The factor may start at zero.
+
+**Formal proof.** Extract the Young limit from truncated initial factors, identify the joint equation and prove absolute continuity of its occupation. Identify the physical mean by disintegration and realize the resulting balanced curve on paths.
+
+**Scope.** The stronger weighted energy bound of Theorem 1(ii) requires an additional moment. No nonlinear uniqueness is asserted.
+
+Lean declaration `LSV.Calibration.CIR.FirstMoment.theorem_one_i`
+after `import LSV.Calibration.CIR.FirstDensity`. [Lean source](../LSV/Calibration/CIR/FirstDensity.lean)
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 

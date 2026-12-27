@@ -380,6 +380,15 @@ open LSV.Calibration.CIR
 #check InteriorDensity.dissipation
 #check InteriorDensity.estimate_ac
 #check FirstMoment.Young.remove_weights
+#check InteriorDensity.formula
+#check InteriorDensity.Window.spatial
+#check InteriorDensity.Window.operator
+#check FirstMoment.Young.avg_rate
+#check FirstMoment.Young.date_bary
+#check FirstMoment.Young.days
+#check FirstMoment.Young.absolute_continuity
+#check FirstMoment.Young.paths
+#check FirstMoment.theorem_one_i
 ~~~
 
 ## Le bord du demi-axe
@@ -1278,9 +1287,9 @@ Le test $\varphi$ est lisse à support compact sur tout le plan, y compris au bo
 
 ## De l’absolue continuité aux trajectoires au §7.9
 
-[Young.paths_of_ac](../LSV/Calibration/CIR/JointPaths.lean) donne une solution faible calibrée de même courbe marginale que la sous-suite limite, **sous l’hypothèse supplémentaire** $dt\,\mu_t(dx,dy)\ll dt\,dx\,dy$ sur le cylindre. La preuve utilise [le représentant de Radon–Nikodym](../LSV/Calibration/CIR/JointRadon.lean) dans les coordonnées $((t,x),y)$. Le changement d’ordre des coordonnées et les rectangles rationnels identifient les lois à presque toute date.
+[Young.paths_of_ac](../LSV/Calibration/CIR/JointPaths.lean) donne une solution faible calibrée de même courbe marginale que la sous-suite limite, à partir de la propriété $dt\,\mu_t(dx,dy)\ll dt\,dx\,dy$ sur le cylindre. La preuve utilise [le représentant de Radon–Nikodym](../LSV/Calibration/CIR/JointRadon.lean) dans les coordonnées $((t,x),y)$. Le changement d’ordre des coordonnées et les rectangles rationnels identifient les lois à presque toute date.
 
-[Young.density_moment](../LSV/Calibration/CIR/JointMoments.lean) compare les deux désintégrations sur tous les ensembles boréliens de la base. Pour les tests $1$ et $y$, il donne $\int p\,dy=q$ et $\int yp\,dy=qM$. La stricte positivité de $q$ permet d’identifier la moyenne conditionnelle calculée à partir de $p$. Le bilan du §7.9 devient ainsi celui de [Reference.Curve](../LSV/Calibration/CIR/PhysicalCurve.lean), ce qui donne accès à la superposition, aux browniens et à la propriété de vraie martingale. L’absolue continuité reste à prouver pour conclure le théorème 1(i) sous son seul premier moment.
+[Young.density_moment](../LSV/Calibration/CIR/JointMoments.lean) compare les deux désintégrations sur tous les ensembles boréliens de la base. Pour les tests $1$ et $y$, il donne $\int p\,dy=q$ et $\int yp\,dy=qM$. La stricte positivité de $q$ permet d’identifier la moyenne conditionnelle calculée à partir de $p$. Le bilan du §7.9 devient ainsi celui de [Reference.Curve](../LSV/Calibration/CIR/PhysicalCurve.lean), ce qui donne accès à la superposition, aux browniens et à la propriété de vraie martingale. Les deux sections suivantes établissent cette absolue continuité sous les hypothèses du théorème 1(i).
 
 ## Critère d’absolue continuité pour le §7.9
 
@@ -1292,7 +1301,27 @@ $$
 $$
 avec $c>0$ et $C$ indépendants de $n$ et de la date. La [formule d’intégration en temps](../LSV/Calibration/CIR/InteriorDissipation.lean) donne $\int UW\ge0$ après intégration sur tout l’horizon. Les [intégrations par parties en prix](../LSV/Calibration/CIR/InteriorCoercive.lean) et [dans la variable verticale](../LSV/Calibration/CIR/InteriorVertical.lean) fournissent des conditions suffisantes pour la borne spatiale. En particulier, [le contrôle par la dérivée verticale](../LSV/Calibration/CIR/InteriorScalar.lean) permet de traiter des termes d’erreur intégrables dans cette variable.
 
-Sur tout compact, la masse de l’image pondérée est [majorée par la masse régularisée de chacun de ses voisinages ouverts](../LSV/Calibration/CIR/InteriorLower.lean) pour $n$ assez grand. On [intègre cette comparaison en temps](../LSV/Calibration/CIR/InteriorSmear.lean). La [borne quadratique uniforme](../LSV/Calibration/CIR/InteriorCriterion.lean) entraîne donc l’absolue continuité. [Young.remove_weights](../LSV/Calibration/CIR/InteriorChange.lean) traite le changement de variable $(x,y)\mapsto(x,2\sqrt y/\sigma)$ et [retire les poids](../LSV/Calibration/CIR/InteriorRemoval.lean) s’ils sont strictement positifs sur un recouvrement dénombrable presque partout. La différentiabilité n’est utilisée que là où $y>0$. Le critère demande encore de construire les champs et d’établir l’estimation spatiale pour la courbe CIR.
+Sur tout compact, la masse de l’image pondérée est [majorée par la masse régularisée de chacun de ses voisinages ouverts](../LSV/Calibration/CIR/InteriorLower.lean) pour $n$ assez grand. On [intègre cette comparaison en temps](../LSV/Calibration/CIR/InteriorSmear.lean). La [borne quadratique uniforme](../LSV/Calibration/CIR/InteriorCriterion.lean) entraîne donc l’absolue continuité. [Young.remove_weights](../LSV/Calibration/CIR/InteriorChange.lean) traite le changement de variable $(x,y)\mapsto(x,2\sqrt y/\sigma)$ et [retire les poids](../LSV/Calibration/CIR/InteriorRemoval.lean) s’ils sont strictement positifs sur un recouvrement dénombrable presque partout. La différentiabilité n’est utilisée que là où $y>0$.
+
+## Théorème 1(i) anglais avec le seul premier moment du facteur
+
+[**FirstMoment.theorem_one_i**](../LSV/Calibration/CIR/FirstDensity.lean) donne, pour tout marché sous (H) et (R) et tout CIR à paramètres strictement positifs, une loi faible calibrée sur les trajectoires. La loi initiale est quelconque sur $\mathbb R\times[0,\infty)$ avec $\mathbb E[e^{X_0}]<\infty$ et $\mathbb E[Y_0]<\infty$. Le facteur peut être nul au départ. La conclusion comprend la densité d’occupation jointe, la moyenne conditionnelle physique, les lois de prix prescrites et la propriété de vraie martingale de $e^X$. La borne d’énergie (4) relève du théorème 1(ii) avec son hypothèse de moment supplémentaire.
+
+La preuve de l’absolue continuité au §7.9 utilise ici une estimation sur les lois régularisées. Le [changement de variable](../LSV/Calibration/CIR/InteriorLamperti.lean) $s=2\sqrt y/\sigma$ donne une diffusion verticale unitaire sur $y>0$. Si $a_*=a(t,x)y/M(t,x)$ et $b_*=\rho(t,x)\sqrt{a_*}$, le [générateur appliqué à un produit](../LSV/Calibration/CIR/InteriorTensor.lean) satisfait
+$$
+2L(uv)=a_*(u''-u')v+u(2d v'+v'')+2b_*u'v'.
+$$
+Sur le support vertical fixé, la [dérive transformée](../LSV/Calibration/CIR/InteriorDrift.lean) $d$ est bornée. Les [coupures carrées](../LSV/Calibration/CIR/InteriorWindow.lean) $f(x),h(s)$ contrôlent les carrés de leurs dérivées premières par un multiple de la coupure elle-même.
+
+On fixe une bosse normalisée $k_n$ et une primitive $1\le E_n\le 3$. Avec les arguments $x-X$ et $s-Y$ pour les deux noyaux, la [primitive en prix](../LSV/Calibration/CIR/InteriorComponents.lean) est
+$$
+U_n(t,X,Y)=t\int f(x)h(s) E_n(x-X) k_n(s-Y)\,\mu_t(dx,dy).
+$$
+[Le bilan temporel](../LSV/Calibration/CIR/InteriorRegularTime.lean) et [l’identité de générateur](../LSV/Calibration/CIR/InteriorGeneration.lean) donnent [le champ $2\partial_t U_n$](../LSV/Calibration/CIR/InteriorResponse.lean). Le facteur $t$ annule la trace initiale. En remplaçant $E_n$ par $k_n$, on obtient $A_n$. En insérant ensuite $a_*$, $b_*$ ou $\sqrt{a_*}$ sous l’intégrale, on obtient respectivement $V_n,G_n$ et la densité régularisée. [Les comparaisons quadratiques](../LSV/Calibration/CIR/InteriorComparison.lean) majorent son carré par $A_nV_n$ et $G_n^2$ par $\rho_*^2 A_nV_n$.
+
+[La désintégration à date fixée](../LSV/Calibration/CIR/InteriorDates.lean) identifie, sur un même ensemble de dates de mesure pleine, la projection en prix du poids $y/M$ à la loi de prix. La [borne sur la densité en prix](../LSV/Calibration/CIR/InteriorPriceBound.lean) donne alors un [contrôle uniforme](../LSV/Calibration/CIR/InteriorDays.lean) de $t\int(1+a_*)k_n(x-X)\,d\mu_t$, valable pour tout $n,X$. Le [terme de flux dû aux coupures](../LSV/Calibration/CIR/InteriorTilt.lean) se contrôle par $U_n$ et une erreur intégrable en $Y$. Après [intégration verticale](../LSV/Calibration/CIR/InteriorDivergence.lean), la constante $c=(1-\rho_*)/2$ est strictement positive dans [l’estimation spatiale](../LSV/Calibration/CIR/InteriorSpatial.lean).
+
+Le critère précédent s’applique donc au poids $t f(x) h(s)\sqrt{a_*}$. Les [fenêtres dénombrables](../LSV/Calibration/CIR/InteriorCover.lean) recouvrent $y>0$, et la loi limite ne charge pas le bord en temps d’occupation. [Young.absolute_continuity et Young.paths](../LSV/Calibration/CIR/FirstDensity.lean) en déduisent la densité et la réalisation de la courbe sur les trajectoires. Le client weak_quarter_first_moment vérifie la conclusion pour $\nu=1/4$ et toute loi initiale admissible.
 
 ## Portée et vérification
 

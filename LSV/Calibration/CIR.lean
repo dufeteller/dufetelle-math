@@ -82,6 +82,8 @@ import LSV.Calibration.CIR.CenteredIdentity
 import LSV.Calibration.CIR.JointExistence
 import LSV.Calibration.CIR.JointPaths
 import LSV.Calibration.CIR.InteriorEstimate
+import LSV.Calibration.CIR.InteriorSpatial
+import LSV.Calibration.CIR.FirstDensity
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line

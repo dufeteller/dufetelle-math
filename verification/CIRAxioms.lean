@@ -994,3 +994,28 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.InteriorDensity.dissipation
 #print axioms LSV.Calibration.CIR.InteriorDensity.estimate_ac
 #print axioms LSV.Calibration.CIR.FirstMoment.Young.remove_weights
+#print axioms LSV.Calibration.CIR.InteriorDensity.formula
+#print axioms LSV.Calibration.CIR.InteriorDensity.Window.cover
+#print axioms LSV.Calibration.CIR.InteriorDensity.Window.spatial
+#print axioms LSV.Calibration.CIR.InteriorDensity.Window.ac
+
+namespace CIRClient
+
+theorem weak_quarter_first_moment (D : Market) (μ : ProbabilityMeasure (ℝ × ℝ))
+    (hx : Integrable (fun z => Real.exp z.1) (μ : Measure (ℝ × ℝ)))
+    (hy : ∀ᵐ z ∂(μ : Measure (ℝ × ℝ)), 0 ≤ z.2)
+    (hi : Integrable Prod.snd (μ : Measure (ℝ × ℝ))) :
+    ∃ (B : Reference D quarter μ) (H : B.Curve)
+      (Q : ProbabilityMeasure (LSV.Interval.Clock.Paths D.T)), H.WeakSolution Q :=
+  FirstMoment.theorem_one_i D quarter hx hy hi
+
+end CIRClient
+
+#print axioms CIRClient.weak_quarter_first_moment
+#print axioms LSV.Calibration.CIR.InteriorDensity.Window.operator
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.avg_rate
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.date_bary
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.days
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.absolute_continuity
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.paths
+#print axioms LSV.Calibration.CIR.FirstMoment.theorem_one_i

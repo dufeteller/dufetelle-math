@@ -26,6 +26,9 @@
   Prove convergence in measure of this pair and strong convergence of
   the means in L¹. Construct a calibrated solution to the nonlinear
   Fokker–Planck equation with a first initial factor moment.
+  Derive the occupation density using a local quadratic estimate in
+  the square root coordinate. Prove Theorem 1(i) on paths, including
+  exact calibration and the true martingale property.
 
 - Add [CIR boundary estimates](docs/CALIBRATION_CIR.md), the sharp inverse
   moment threshold, the trace obstruction, conditional mass compensation
