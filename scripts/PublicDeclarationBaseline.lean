@@ -167,22 +167,26 @@ private def historicalBinder (origin previous name : Name) : Name :=
                   ctx := scopes.ctx.replacePrefix origin previous }.review
 
 -- Lean's Expr.hash omits binder names and binder information. Those matter to callers.
-private def interfaceHash (binderName : Name → Name) : Expr → UInt64
-  | .app f a => mixHash 1 (mixHash (interfaceHash binderName f) (interfaceHash binderName a))
-  | .lam name type body binderInfo =>
-      mixHash 2 (mixHash (hash (binderName name, binderInfo))
-        (mixHash (interfaceHash binderName type) (interfaceHash binderName body)))
-  | .forallE name type body binderInfo =>
-      mixHash 3 (mixHash (hash (binderName name, binderInfo))
-        (mixHash (interfaceHash binderName type) (interfaceHash binderName body)))
-  | .letE name type value body nondep =>
-      mixHash 4 (mixHash (hash (binderName name, nondep))
-        (mixHash (interfaceHash binderName type)
-          (mixHash (interfaceHash binderName value) (interfaceHash binderName body))))
-  | .mdata _ body => interfaceHash binderName body
-  | .proj name field object =>
-      mixHash 5 (mixHash (hash (name, field)) (interfaceHash binderName object))
-  | e => mixHash 6 e.hash
+-- Large dependent types share subexpressions. Reuse a digest only for a
+-- structurally identical expression, including binder names and annotations.
+private def interfaceHash (binderName : Name → Name) (root : Expr) : UInt64 :=
+  (visit root).run' {}
+where
+  visit (e : Expr) : StateM (ExprStructMap UInt64) UInt64 := do
+    if let some previous := (← get)[ExprStructEq.mk e]? then return previous
+    let digest ← match e with
+      | .app f a => pure (mixHash 1 (mixHash (← visit f) (← visit a)))
+      | .lam n t b i => pure (mixHash 2 (mixHash (hash (binderName n, i))
+          (mixHash (← visit t) (← visit b))))
+      | .forallE n t b i => pure (mixHash 3 (mixHash (hash (binderName n, i))
+          (mixHash (← visit t) (← visit b))))
+      | .letE n t v b q => pure (mixHash 4 (mixHash (hash (binderName n, q))
+          (mixHash (← visit t) (mixHash (← visit v) (← visit b)))))
+      | .mdata _ b => visit b
+      | .proj n i obj => pure (mixHash 5 (mixHash (hash (n, i)) (← visit obj)))
+      | _ => pure (mixHash 6 e.hash)
+    modify fun cache => cache.insert (ExprStructEq.mk e) digest
+    return digest
 
 private def declarationKind : ConstantInfo → String
   | .axiomInfo _ => "axiom"
@@ -197,11 +201,12 @@ private def declarationKind : ConstantInfo → String
 set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
+  let allModules := env.allImportedModuleNames
   let declarations := env.constants.toList.filter fun (name, _) =>
     privateToUserName name == name && !name.isInternalDetail &&
       match env.getModuleIdxFor? name with
       | some index =>
-          let moduleName := env.allImportedModuleNames[index.toNat]!
+          let moduleName := allModules[index.toNat]!
           (`LSV).isPrefixOf moduleName || (`Foundations).isPrefixOf moduleName ||
             (`FixedPointTheorems).isPrefixOf moduleName || (`DufetelleMath).isPrefixOf moduleName
       | none => false
@@ -215,7 +220,7 @@ run_cmd do
       unless allowed.contains dependency do
         logError m!"{name} uses an unexpected axiom: {dependency}"
     let some index := env.getModuleIdxFor? name | throwError "Missing module for {name}"
-    let origin := env.allImportedModuleNames[index.toNat]!
+    let origin := allModules[index.toNat]!
     -- Congruence lemmas can first be generated in an importing module.
     -- For these relocated declarations, the binder scopes come from their definitions.
     let binderOrigin :=
@@ -231,7 +236,7 @@ run_cmd do
     unscoped := s!"{name}\t{unscopedFingerprint}" :: unscoped
   let output := "verification/local/public-declaration-baseline.tsv"
   IO.FS.createDirAll "verification/local"
-  let modules := env.allImportedModuleNames.toList.map Name.toString
+  let modules := allModules.toList.map Name.toString
   IO.FS.writeFile "verification/local/loaded-modules.txt" (String.intercalate "\n" modules ++ "\n")
   IO.FS.writeFile output <| String.intercalate "\n" rows.reverse ++ "\n"
   IO.FS.writeFile "verification/local/public-unscoped-types.tsv" <|
