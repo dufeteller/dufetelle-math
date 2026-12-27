@@ -1112,6 +1112,23 @@ after `import LSV.Calibration.V5.CallPrices`. [Lean source](../LSV/Calibration/V
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Exact Jacobi calibration with two inaccessible endpoints
+
+`dfm.calibration.jacobi` · Level B · Certified
+
+**Hypotheses.** (H), positive reversion and diffusion constants, interior mean, nonnegative lower endpoint, absolute input correlation below one, two indices above one, integrable initial price and inverse boundary powers strictly below the respective indices minus one.
+
+**Conclusion.** Exact weak calibration and strong realization at the selected law with both endpoints avoided and beta ceiling equal to the smaller of the two increased exponents.
+
+**Formal proof.** Use the effective state-dependent correlation, the two inverse-power generator estimates and partial fractions of the reciprocal diffusion variance.
+
+**Scope.** The price Brownian motion comes first in the strong realization. No uniqueness across different selected laws is claimed.
+
+Lean declaration `LSV.Calibration.V5.Jacobi.Orders.existence`
+after `import LSV.Calibration.V5.JacobiTheorem`. [Lean source](../LSV/Calibration/V5/JacobiTheorem.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
 ### Exact inverse moment threshold on the closed half-line
 
 `dfm.calibration.cir-inverse-threshold` · Level B · Certified

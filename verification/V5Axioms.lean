@@ -339,3 +339,18 @@ example (H : Bergomi.Inputs) (A : Target (Bergomi.data H)) (μ : ProbabilityMeas
     field_simp
     ring
   exact ⟨B,S,h,(hB _).mpr (by rw [he]; norm_num),hc⟩
+
+#print axioms LSV.Calibration.V5.Jacobi.Orders.existence
+#print axioms LSV.Calibration.V5.Jacobi.deterministic
+#print axioms LSV.Calibration.V5.Jacobi.orthogonal
+#print axioms LSV.Calibration.V5.Jacobi.action
+
+example (H : Jacobi.Inputs) (A : Target (Jacobi.data H))
+    (hl : 1 < Jacobi.index H (Jacobi.L H H.θ)) (hr : 1 < Jacobi.index H (Jacobi.R H H.θ)) :
+    ∃ (O : Jacobi.Orders H) (B : Bounds O.potential (Jacobi.directions H))
+      (S : Solution A B (⟨Measure.dirac (0,H.θ),inferInstance⟩ : ProbabilityMeasure (ℝ × ℝ))
+        (A.prices ⟨Measure.dirac (0,H.θ),inferInstance⟩)),
+      Selected S ∧ S.Calibrated ∧ StronglyRealizable.{0} S := by
+  apply Jacobi.deterministic H A _ hl hr (y := H.θ) ⟨H.left,H.right⟩
+  · exact (ae_dirac_iff (by measurability)).mpr rfl
+  · exact integrable_dirac (by simp)

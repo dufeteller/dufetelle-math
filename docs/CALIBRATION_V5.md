@@ -25,6 +25,8 @@ open LSV.Calibration.V5
 #check CIRLoading.deterministic
 #check Bergomi.existence
 #check Bergomi.unleveraged
+#check Jacobi.Orders.existence
+#check Jacobi.deterministic
 #check Multiplicative.existence
 #check Target.price_density
 #check multiscale_comparison
@@ -480,6 +482,12 @@ Pour $\nu=2\kappa\theta/\sigma^2$, les [ordres](../LSV/Calibration/V5/CIRLoading
 [Bergomi.existence](../LSV/Calibration/V5/BergomiTheorem.lean) donne, sous (H), une loi calibrée faible et sa réalisation forte lorsque $dY_t=-\kappa Y_t\,dt+dB_t$, $Y_0=0$, $\kappa,\gamma>0$, $|\rho|<1$ et $\mathbb E e^{X_0}<\infty$. Pour toute courbe borélienne finie strictement positive $\xi_0$ sur $[0,T]$, [scale_eq et normalized](../LSV/Calibration/V5/Bergomi.lean) calculent l’échelle $\xi_0(t)e^{-\gamma^2 v(t)/2}$ et la variance normalisée $e^{\gamma y}$. La condition (9) se vérifie séparément à chaque date. [unleveraged](../LSV/Calibration/V5/Bergomi.lean) montre que l’intégrabilité temporelle de la variance d’entrée le long de toute trajectoire continue du facteur équivaut à celle de $\xi_0$.
 
 Pour tout $\lambda>2\gamma$, le [potentiel à deux exponentielles](../LSV/Calibration/V5/BergomiPotential.lean) fournit $U=R=1+e^{\lambda y}+e^{-\lambda y}$. Les [coefficients d’entropie](../LSV/Calibration/V5/BergomiDirections.lean) valent $-\kappa y$ et $\rho\gamma/2$. La [borne sur les rapports](../LSV/Calibration/V5/BergomiBounds.lean) donne $\beta^*=\lambda/(2\gamma)$. L’énoncé concerne le noyau exponentiel markovien. Le calcul de la loi gaussienne conditionnelle du facteur ne fait pas partie de cette preuve.
+
+### Jacobi sur un intervalle borné (§2.5.4)
+
+[Jacobi.Orders.existence](../LSV/Calibration/V5/JacobiTheorem.lean) donne l’existence faible, la calibration et la réalisation forte sous (H), pour $0\le v_-<\theta<v_+$, $\kappa,\sigma>0$ et $|\rho_J|<1$. Le [modèle](../LSV/Calibration/V5/Jacobi.lean) prend $V=y$, $J=(y-v_-)(v_+-y)/D_J$, $D_J=(\sqrt{v_+}-\sqrt{v_-})^2$ et $\eta=\sigma\sqrt J$. L’identité $D_J(y-J)=(y-\sqrt{v_-v_+})^2$ assure $J\le y$. La corrélation effective $\rho_J\sqrt{J/y}$ intervient dans les [deux composantes du bruit](../LSV/Calibration/V5/JacobiDirections.lean) et dans la comparaison locale. La réalisation forte utilise la convention du théorème général, où le premier brownien pilote le prix. Les identités de rotation sont algébriques.
+
+Pour $\delta_-=y-v_-$, $\delta_+=v_+-y$ et $\chi=(v_+-v_-)/D_J$, les [deux indices](../LSV/Calibration/V5/JacobiOrders.lean) vérifient $\nu_i=2\kappa\delta_i(\theta)/(\sigma^2\chi)>1$. Choisir $0<p_i<\nu_i-1$ et $0<c_i<\sigma^2\chi p_i(\nu_i-1-p_i)/2$. On suppose $Y_0$ intérieur presque sûrement et $\mathbb E[e^{X_0}+U(Y_0)]<\infty$ avec $U=1+\sum_i\delta_i^{-p_i}$. Le [générateur](../LSV/Calibration/V5/JacobiGenerator.lean) contrôle $R=U+\sum_i c_i\delta_i^{-1-p_i}$. Les [fractions simples](../LSV/Calibration/V5/JacobiInverse.lean) donnent $\beta^*=\min_i(1+p_i)$ et la plage usuelle de (14). Les trajectoires restent dans l’intervalle ouvert. [Jacobi.deterministic](../LSV/Calibration/V5/JacobiTheorem.lean) choisit les ordres pour toute valeur initiale intérieure fixée.
 
 ## Portée exacte de l’API d’existence
 

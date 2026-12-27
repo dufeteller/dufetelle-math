@@ -3161,6 +3161,30 @@
       "guide": "docs/CALIBRATION_V5.md"
     },
     {
+      "id": "dfm.calibration.jacobi",
+      "title": "Exact Jacobi calibration with two inaccessible endpoints",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.Jacobi.Orders.existence",
+      "import_module": "LSV.Calibration.V5.JacobiTheorem",
+      "keywords": [
+        "Jacobi",
+        "bounded interval",
+        "leverage",
+        "calibration"
+      ],
+      "status": "certified",
+      "hypotheses": "(H), positive reversion and diffusion constants, interior mean, nonnegative lower endpoint, absolute input correlation below one, two indices above one, integrable initial price and inverse boundary powers strictly below the respective indices minus one.",
+      "conclusion": "Exact weak calibration and strong realization at the selected law with both endpoints avoided and beta ceiling equal to the smaller of the two increased exponents.",
+      "proof": "Use the effective state-dependent correlation, the two inverse-power generator estimates and partial fractions of the reciprocal diffusion variance.",
+      "limits": "The price Brownian motion comes first in the strong realization. No uniqueness across different selected laws is claimed.",
+      "related": [
+        "dfm.calibration.strong-v5",
+        "dfm.calibration.cir-loadings"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",
