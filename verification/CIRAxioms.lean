@@ -938,3 +938,10 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.FirstMoment.Young.mean_integrable
 #print axioms LSV.Calibration.CIR.FirstMoment.Young.point_mass
 #print axioms LSV.Calibration.CIR.FirstMoment.Young.calibrated
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.weighted
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.quotient
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.weak_R
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.weak_S
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.weak_product
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.weighted_covariance
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.criterion

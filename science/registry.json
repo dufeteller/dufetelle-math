@@ -3409,6 +3409,31 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-young-criterion",
+      "title": "An integral criterion for concentration of the CIR Young limit",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.FirstMoment.Young.criterion",
+      "import_module": "LSV.Calibration.CIR.YoungCriterion",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "Young measure",
+        "covariance",
+        "compensated compactness"
+      ],
+      "status": "certified",
+      "hypotheses": "A calibrated Young limit as in (38) with integrable initial factor.",
+      "conclusion": "The limit kernel is a point mass almost everywhere if and only if the product of the centered ordinary and biased coordinates converges weakly to zero for each smooth compact test against every integrable price occupation weight.",
+      "proof": "Approximate base weights in L¹. Regularize the biased quotient by adding a constant to the mean and estimate its error. Identify the limit of each cross term and test by the covariance. Use the countable rigidity theorem.",
+      "limits": "The equivalence does not prove that the price equation forces the centered products to vanish.",
+      "related": [
+        "dfm.calibration.cir-young-admissible",
+        "dfm.calibration.cir-covariance-rigidity"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

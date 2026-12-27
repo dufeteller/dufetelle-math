@@ -340,6 +340,12 @@ open LSV.Calibration.CIR
 #check FirstMoment.Young.mean_integrable
 #check FirstMoment.Young.point_mass
 #check FirstMoment.Young.calibrated
+#check FirstMoment.Young.weighted
+#check FirstMoment.Young.weak_R
+#check FirstMoment.Young.weak_S
+#check FirstMoment.Young.weak_product
+#check FirstMoment.Young.weighted_covariance
+#check FirstMoment.Young.criterion
 ~~~
 
 ## Le bord du demi-axe
@@ -1165,6 +1171,12 @@ Ce théorème établit la rigidité sous l’hypothèse des covariances. L’ext
 Sur l’espace fermé choisi pour (38), la [quantité continue bornée](../LSV/Calibration/CIR/YoungDefect.lean) $\min(1,m-K(|y|\wedge R))$ est positive ou nulle. [Son intégrale sur les graphes](../LSV/Calibration/CIR/YoungControl.lean) est majorée par la queue de premier moment intégrée en temps. Par (37), après passage dans (38) à $R$ fixé, on peut [faire tendre $R$ vers l’infini](../LSV/Calibration/CIR/YoungLoss.lean). La perte est nulle. Comme la marginale CIR est strictement positive à toute date positive presque sûrement, [Young.admissible](../LSV/Calibration/CIR/YoungAdmissible.lean) donne $K((0,\infty))=1$, $m=K(y)$ et $\int m\,d\mathcal Y_z<\infty$ pour $\beta$-presque tout $z$, les deux premières égalités étant $\mathcal Y_z$-presque sûres.
 
 [Young.point_mass et Young.calibrated](../LSV/Calibration/CIR/YoungRigidity.lean) appliquent le §7.8 à cette sous-suite sous l’hypothèse Diagonal. Il reste à établir ces identités de covariance à partir de (40) et (41) pour conclure à l’absence d’oscillations.
+
+## Poids mesurables et produits centrés au §7.8
+
+Pour $f,g$ continus à support compact, on pose $R_f=K(f)$ et $S_g=K(yg)/m$ aux états admissibles. [Les deux coordonnées et le produit $R_f S_g$](../LSV/Calibration/CIR/YoungCoordinates.lean) convergent faiblement contre tout $w\in L^1(\beta)$ vers leurs moyennes respectives sous $\mathcal Y_z$. La preuve [approche le poids dans $L^1$](../LSV/Calibration/CIR/YoungWeights.lean), puis [compare les intégrales sur les états admissibles](../LSV/Calibration/CIR/YoungCompare.lean). Le remplacement de $m$ par $m+\delta$ dans [le quotient](../LSV/Calibration/CIR/YoungQuotient.lean) coûte au plus $\|g\|_\infty\delta/(m+\delta)$ pour $S_g$. Cette erreur tend vers zéro presque sûrement sous la mesure limite.
+
+[Young.weighted_covariance](../LSV/Calibration/CIR/YoungCross.lean) identifie la limite de l’intégrale du produit centré contre $w$ à l’intégrale de la covariance contre le même poids. [Young.criterion](../LSV/Calibration/CIR/YoungCriterion.lean) établit l’équivalence entre la concentration de $\mathcal Y_z$ en un seul couple presque partout et l’annulation de cette limite pour tous les poids intégrables et tous les tests lisses à support compact. Dans le sens direct, on évalue les moyennes au point de concentration. Dans le sens réciproque, on prend la covariance elle-même comme poids avant [le passage à la famille dénombrable](../LSV/Calibration/CIR/YoungDiagonal.lean). Le critère sépare cette identification de l’estimation de compensation (41) à déduire du bilan (40).
 
 ## Portée et vérification
 

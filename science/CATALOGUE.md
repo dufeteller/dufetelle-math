@@ -721,6 +721,23 @@ after `import LSV.Calibration.CIR.FactorTransform`. [Lean source](../LSV/Calibra
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### An integral criterion for concentration of the CIR Young limit
+
+`dfm.calibration.cir-young-criterion` · Level B · Certified
+
+**Hypotheses.** A calibrated Young limit as in (38) with integrable initial factor.
+
+**Conclusion.** The limit kernel is a point mass almost everywhere if and only if the product of the centered ordinary and biased coordinates converges weakly to zero for each smooth compact test against every integrable price occupation weight.
+
+**Formal proof.** Approximate base weights in L¹. Regularize the biased quotient by adding a constant to the mean and estimate its error. Identify the limit of each cross term and test by the covariance. Use the countable rigidity theorem.
+
+**Scope.** The equivalence does not prove that the price equation forces the centered products to vanish.
+
+Lean declaration `LSV.Calibration.CIR.FirstMoment.Young.criterion`
+after `import LSV.Calibration.CIR.YoungCriterion`. [Lean source](../LSV/Calibration/CIR/YoungCriterion.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### CIR calibration fluxes with a first moment
 
 `dfm.calibration.cir-flux-limit` · Level B · Certified
