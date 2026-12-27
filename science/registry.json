@@ -14183,6 +14183,56 @@
         "dfm.finance.cir-stationary-forward-perturbed-markets",
         "dfm.finance.cir-compensated-marginal-perturbed-markets"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-joint-current-action",
+      "title": "Bounded linear action of the joint price and covariance currents",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirJointCurrentAction",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRJointCurrentAction",
+      "keywords": [
+        "CIR",
+        "covariance",
+        "joint current",
+        "measurability",
+        "time action"
+      ],
+      "hypotheses": "Light CIR energy graph with shape above one and positive rate. The four coefficient classes depend linearly and continuously on a parameter. For each parameter assume jointly measurable representatives and the indicated essential bounds, with a bounded measurable price score.",
+      "conclusion": "One bounded linear map sends the parameter to the action on square-integrable energy paths. Its slices represent the physical current on the closed graph. The same coefficient bound controls the spatial form and the time action.",
+      "proof": "Pair the two fluxes against the graph test coordinates. Measurability of these scalar pairings permits a time action. Uniqueness of representation gives linearity and the uniform spatial estimate gives the operator bound.",
+      "limits": "This is an operator theorem for prescribed measurable classes. The physical coefficient identification is a separate step.",
+      "related": [
+        "dfm.finance.cir-measurable-pivot-action"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-perturbed-marked-adjoint",
+      "title": "Marked adjoint under analytic local perturbations of the CIR action",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirPerturbedMarkedAdjoint",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPerturbedMarkedAdjoint",
+      "keywords": [
+        "CIR",
+        "marked adjoint",
+        "analytic perturbation",
+        "Borel payoff",
+        "positivity"
+      ],
+      "hypotheses": "A finite schedule of nonnegative lengths, analytic local reference actions at the market with a common positive energy margin and a nonnegative pivot shift. Analytic local increments admit spatial slices bounded by a common amount strictly below the margin. The initial data are analytic, the marks bounded and measurable and the terminal functional continuous linear.",
+      "conclusion": "The same perturbed actions have terminal operators on a common neighborhood, a backward marked adjoint and the reduced positive energy margin. At the market they preserve nonnegativity under nonnegative marks.",
+      "proof": "Add the slice representations and the identities at the negative part, then subtract the spatial perturbation bound from the energy margin. Apply the finite marked propagation theorem and its positivity criterion to the same operators.",
+      "limits": "A variational price criterion. Identifying the additional actions with the physical parameters on shifted intervals and constructing the associated path law are separate steps.",
+      "related": [
+        "dfm.finance.cir-joint-current-action",
+        "dfm.finance.cir-marked-action-adjoint",
+        "dfm.finance.cir-frozen-marked-adjoint"
+      ]
     }
   ],
   "open_questions": [

@@ -5699,6 +5699,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalBochnerFluxIncrement`
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Bounded linear action of the joint price and covariance currents
+
+`dfm.finance.cir-joint-current-action` · Level B · Certified
+
+**Hypotheses.** Light CIR energy graph with shape above one and positive rate. The four coefficient classes depend linearly and continuously on a parameter. For each parameter assume jointly measurable representatives and the indicated essential bounds, with a bounded measurable price score.
+
+**Conclusion.** One bounded linear map sends the parameter to the action on square-integrable energy paths. Its slices represent the physical current on the closed graph. The same coefficient bound controls the spatial form and the time action.
+
+**Formal proof.** Pair the two fluxes against the graph test coordinates. Measurability of these scalar pairings permits a time action. Uniqueness of representation gives linearity and the uniform spatial estimate gives the operator bound.
+
+**Scope.** This is an operator theorem for prescribed measurable classes. The physical coefficient identification is a separate step.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirJointCurrentAction`
+after `import DufetelleMath.MathematicalFinance.CIRJointCurrentAction`. [Lean source](../DufetelleMath/MathematicalFinance/CIRJointCurrentAction.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Bounded linear factor moments of the two-weight physical energy jet
 
 `dfm.finance.cir-paired-linear-moment` · Level B · Certified
@@ -7158,6 +7175,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLocalPhysicalGarding`. [Lean 
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirFullLightEvolution_changeCenter`
 after `import DufetelleMath.MathematicalFinance.CIRFullLightEvolutionPriceCenters`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFullLightEvolutionPriceCenters.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Marked adjoint under analytic local perturbations of the CIR action
+
+`dfm.finance.cir-perturbed-marked-adjoint` · Level B · Certified
+
+**Hypotheses.** A finite schedule of nonnegative lengths, analytic local reference actions at the market with a common positive energy margin and a nonnegative pivot shift. Analytic local increments admit spatial slices bounded by a common amount strictly below the margin. The initial data are analytic, the marks bounded and measurable and the terminal functional continuous linear.
+
+**Conclusion.** The same perturbed actions have terminal operators on a common neighborhood, a backward marked adjoint and the reduced positive energy margin. At the market they preserve nonnegativity under nonnegative marks.
+
+**Formal proof.** Add the slice representations and the identities at the negative part, then subtract the spatial perturbation bound from the energy margin. Apply the finite marked propagation theorem and its positivity criterion to the same operators.
+
+**Scope.** A variational price criterion. Identifying the additional actions with the physical parameters on shifted intervals and constructing the associated path law are separate steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirPerturbedMarkedAdjoint`
+after `import DufetelleMath.MathematicalFinance.CIRPerturbedMarkedAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedMarkedAdjoint.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

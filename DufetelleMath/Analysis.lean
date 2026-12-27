@@ -200,6 +200,7 @@ import Foundations.Analysis.PivotActionEquation
 import Foundations.Analysis.MeasurablePivotForm
 import Foundations.Analysis.BoundedPivotAction
 import Foundations.Analysis.AffinePivotFamily
+import Foundations.Analysis.LinearPivotFamily
 import Foundations.Analysis.AnalyticPriceDiscs
 import Foundations.Analysis.FixedMarkedPrice
 import Foundations.Analysis.PivotActionTrace
