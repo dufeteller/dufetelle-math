@@ -132,6 +132,10 @@ import Foundations.Analysis.ObservedOddFlux
 import Foundations.Analysis.VerticalPairField
 import Foundations.Analysis.VerticalPairLinearity
 import Foundations.Analysis.AnalyticVerticalFamily
+import Foundations.Analysis.DiagonalPairFamily
+import Foundations.Analysis.DenseBilinearExtension
+import Foundations.Analysis.AnalyticSquareIncrement
+import Foundations.Analysis.AnalyticObservedRoot
 import Foundations.Analysis.LinearRelations
 import Foundations.Analysis.AnalyticFluxCombination
 import Foundations.Analysis.UniformQuadraticBranch

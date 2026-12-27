@@ -46,6 +46,45 @@ private theorem cirMarkedInteriorProduct_price (b bx : State → ℝ)
       ((hasDerivAt_id z.1).prodMk (hasDerivAt_const z.1 z.2))
   exact (hx (cirMarkedInteriorProduct b hb v)).unique ((hd z.1 z.2 hz).mul (hx v))
 
+/-- Weak Leibniz rule in either physical pivot. The product and its candidate
+derivative need only represent the indicated fields almost everywhere on the
+positive half-plane. No boundary values for the multiplier are used. -/
+theorem cirFluxHasWeakPriceDerivative_jointMul {ν rate : ℝ} (hν : 1 < ν)
+    (hr : 0 < rate) (j : ℝ) (heavy : Bool)
+    {u v f g : Lp ℝ 2 (cirEnergyMeasure ν rate j heavy)} (b bx : State → ℝ)
+    (hb : ContDiffOn ℝ ∞ b Pos)
+    (hd : ∀ x y, 0 < y → HasDerivAt (fun r => b (r,y)) (bx (x,y)) x)
+    (h : cirFluxHasWeakPriceDerivative j heavy u v)
+    (hf : f =ᵐ[cirEnergyMeasure ν rate j heavy] fun z => b z * u z)
+    (hg : g =ᵐ[cirEnergyMeasure ν rate j heavy] fun z => bx z * u z + b z * v z) :
+    cirFluxHasWeakPriceDerivative j heavy f g := by
+  let _ := cirEnergyMeasure_finite (zero_lt_one.trans hν) hr j heavy
+  let μ := cirEnergyMeasure ν rate j heavy
+  let d := cirEnergyDensity ν rate j heavy
+  have iv (a : Lp ℝ 2 μ) (φ : cirInteriorTests) :
+      Integrable (fun z => a z * (φ.val z / d z)) μ :=
+    (Lp.memLp a).integrable_mul
+      (memLp_cirInteriorTest_div_density (zero_lt_one.trans hν) hr j heavy φ)
+  have ix (a : Lp ℝ 2 μ) (φ : cirInteriorTests) :
+      Integrable (fun z => a z * (fderiv ℝ φ.val z (1,0) / d z)) μ := by
+    have h' := (memLp_cirInteriorTest_neg_priceDerivative_div_density
+      (zero_lt_one.trans hν) hr j heavy φ).neg
+    have hx : MemLp (fun z => fderiv ℝ φ.val z (1,0) / d z) 2 μ := by
+      simpa only [Pi.neg_def,neg_div,neg_neg] using h'
+    exact (Lp.memLp a).integrable_mul hx
+  intro φ
+  let ψ := cirMarkedInteriorProduct b hb φ
+  apply add_eq_zero_iff_eq_neg.mp
+  refine Eq.trans ?_ (add_eq_zero_iff_eq_neg.mpr (h ψ))
+  rw [← integral_add (iv g φ) (ix f φ),← integral_add (iv v ψ) (ix u ψ)]
+  apply integral_congr_ae
+  filter_upwards [hf,hg,cirEnergyMeasure_ae_factor_pos (rate := rate) hν j heavy] with z h₁ h₂ hz
+  have he : ψ.val z = b z * φ.val z := rfl
+  have hx : fderiv ℝ ψ.val z (1,0) = bx z * φ.val z + b z * fderiv ℝ φ.val z (1,0) :=
+    cirMarkedInteriorProduct_price b bx hb hd φ z hz
+  rw [h₁,h₂,he,hx]
+  ring
+
 variable {ν rate : ℝ} (hν : 1 < ν) (hr : 0 < rate) (j : ℤ) (heavy : Bool)
 
 local notation "μ" => cirEnergyMeasure ν rate (j : ℝ) heavy

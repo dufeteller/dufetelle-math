@@ -13687,6 +13687,55 @@
         "dfm.finance.cir-factor-square",
         "dfm.finance.cir-total-vertical-flux"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-joint-flux-operator",
+      "title": "Joint multipliers on the two-weight physical flux space",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirPairedFluxJet_jointMultiplier",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRJointFluxOperator",
+      "keywords": [
+        "CIR",
+        "two weights",
+        "weak derivatives",
+        "price jets",
+        "bilinear operator"
+      ],
+      "hypotheses": "Shape ν above one, positive rate, T ≥ 0 and locally finite physical measures. Each of the two independent joint directions is smooth inside the positive half-plane, with bounded horizontal derivatives through n+2 and pointwise time continuity of these derivatives.",
+      "conclusion": "Diagonal multiplication by the pair of directions, or by their first price derivatives, is bilinear continuous on the paired physical flux space of order n with norm at most 2^(n+2), independently of the horizon and centers. The value identities hold on both weights.",
+      "proof": "Project the flux onto scalar jets. Use interior test functions for the weak Leibniz rule and induct on the retained order. Agreement at order zero propagates to all shared orders. Assemble the two components and recover bilinearity from the separating heavy observations.",
+      "limits": "The operator acts on given normalized source jets. The physical coefficients and scalar quotient must still be inserted in the two fluxes.",
+      "related": [
+        "dfm.finance.cir-analytic-vertical-flux"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-joint-covariance-profile",
+      "title": "Analytic covariance increments at arbitrary reference correlation",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirJointCovarianceProfile",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRJointCovarianceProfile",
+      "keywords": [
+        "CIR",
+        "covariance",
+        "joint variance",
+        "positive square root",
+        "analyticity"
+      ],
+      "hypotheses": "A factor direction and two joint directions for variance and correlation on a fixed time interval, at any retained order s, near the origin in their native norms.",
+      "conclusion": "There are analytic increments d and b vanishing at zero such that ρ d + b equals (ρ + eρ)(1 + eₛ)√(1 + eᵥ) − ρ for all real ρ at all times and states. The formula includes ρ = 0.",
+      "proof": "Extend the jet product to the completion and invert the quadratic increment there. Multiplicative observations select the positive root. Uniform limits of derivatives and interior smoothness recover the actual jet space. Formal inversion establishes analyticity in the original norm. The factor embedding and the joint product give the two increments.",
+      "limits": "This identifies the coefficient of the scalar square root. The full perturbed branch and pricing conclusions require further arguments.",
+      "related": [
+        "dfm.finance.cir-joint-flux-operator",
+        "dfm.finance.cir-analytic-vertical-flux"
+      ]
     }
   ],
   "open_questions": [

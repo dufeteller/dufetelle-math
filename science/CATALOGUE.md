@@ -5359,6 +5359,23 @@ after `import DufetelleMath.MathematicalFinance.WeightedBorelMarkedPrice`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analytic covariance increments at arbitrary reference correlation
+
+`dfm.finance.cir-joint-covariance-profile` · Level B · Certified
+
+**Hypotheses.** A factor direction and two joint directions for variance and correlation on a fixed time interval, at any retained order s, near the origin in their native norms.
+
+**Conclusion.** There are analytic increments d and b vanishing at zero such that ρ d + b equals (ρ + eρ)(1 + eₛ)√(1 + eᵥ) − ρ for all real ρ at all times and states. The formula includes ρ = 0.
+
+**Formal proof.** Extend the jet product to the completion and invert the quadratic increment there. Multiplicative observations select the positive root. Uniform limits of derivatives and interior smoothness recover the actual jet space. Formal inversion establishes analyticity in the original norm. The factor embedding and the joint product give the two increments.
+
+**Scope.** This identifies the coefficient of the scalar square root. The full perturbed branch and pricing conclusions require further arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirJointCovarianceProfile`
+after `import DufetelleMath.MathematicalFinance.CIRJointCovarianceProfile`. [Lean source](../DufetelleMath/MathematicalFinance/CIRJointCovarianceProfile.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic finite marked payoff on the stationary CIR pivot
 
 `dfm.finance.cir-finite-marked-pivot-payoff` · Level B · Certified
@@ -6852,6 +6869,23 @@ after `import DufetelleMath.MathematicalFinance.CIRForwardMarketBranches`. [Lean
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirScalarPriceTimeAlgebra_relative_expansion`
 after `import DufetelleMath.MathematicalFinance.CIRScalarRelativeExpansion`. [Lean source](../DufetelleMath/MathematicalFinance/CIRScalarRelativeExpansion.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Joint multipliers on the two-weight physical flux space
+
+`dfm.finance.cir-joint-flux-operator` · Level B · Certified
+
+**Hypotheses.** Shape ν above one, positive rate, T ≥ 0 and locally finite physical measures. Each of the two independent joint directions is smooth inside the positive half-plane, with bounded horizontal derivatives through n+2 and pointwise time continuity of these derivatives.
+
+**Conclusion.** Diagonal multiplication by the pair of directions, or by their first price derivatives, is bilinear continuous on the paired physical flux space of order n with norm at most 2^(n+2), independently of the horizon and centers. The value identities hold on both weights.
+
+**Formal proof.** Project the flux onto scalar jets. Use interior test functions for the weak Leibniz rule and induct on the retained order. Agreement at order zero propagates to all shared orders. Assemble the two components and recover bilinearity from the separating heavy observations.
+
+**Scope.** The operator acts on given normalized source jets. The physical coefficients and scalar quotient must still be inserted in the two fluxes.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPairedFluxJet_jointMultiplier`
+after `import DufetelleMath.MathematicalFinance.CIRJointFluxOperator`. [Lean source](../DufetelleMath/MathematicalFinance/CIRJointFluxOperator.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

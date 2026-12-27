@@ -7,6 +7,7 @@ import Foundations.MeasureTheory.ProductL2Sections
 import Foundations.MeasureTheory.ParametricL2Multiplier
 import Foundations.MeasureTheory.ContinuousL2Multiplier
 import Foundations.MeasureTheory.BochnerL2Multiplier
+import Foundations.MeasureTheory.JointPivotMultiplierTime
 import Foundations.MeasureTheory.ProductL2Curry
 import Foundations.MeasureTheory.ProductL2SectionIsometry
 import Foundations.MeasureTheory.ProductL2SectionEquiv
