@@ -3113,6 +3113,30 @@
       "guide": "docs/CALIBRATION_V5.md"
     },
     {
+      "id": "dfm.calibration.cir-loadings",
+      "title": "Calibration with a CIR factor for Heston, 3/2 and mixed 4/2",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.CIRLoading.Orders.existence",
+      "import_module": "LSV.Calibration.V5.CIRLoadingTheorem",
+      "keywords": [
+        "CIR",
+        "Heston",
+        "3/2",
+        "4/2"
+      ],
+      "status": "certified",
+      "hypotheses": "(H), positive CIR parameters, constant correlation of modulus below one, nonnegative loadings of positive sum, positive initial factor, finite initial price and factor moments of orders m and -p with 0 < p < nu - 1 and m > (1+p)/p.",
+      "conclusion": "Exact weak calibration and strong realization at the selected law with beta ceiling (1/m + 1/(1+p))^(-1).",
+      "proof": "Use the inverse power gained from the CIR generator, both directions of the variance ratio and local uniqueness on the open ray.",
+      "limits": "Uses the CIR coordinate. No uniqueness of the nonlinear law is asserted.",
+      "related": [
+        "dfm.calibration.strong-v5",
+        "dfm.calibration.sabr-lognormal"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

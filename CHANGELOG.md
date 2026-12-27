@@ -103,6 +103,8 @@
 - Prove weak and strong existence for the V5 class with a spatially
   Lipschitz target. Include the multiplicative and logarithmic examples,
   the physical conditional moment and the pointwise correlation rotation.
+- Prove §2.5.1 for Heston, 3/2 and mixed 4/2 in the CIR coordinate,
+  with real moment orders and a deterministic-start corollary.
 - Prove weak and strong lognormal SABR calibration in §2.5.2 and equality
   of European call prices across calibrated models in (E2).
 

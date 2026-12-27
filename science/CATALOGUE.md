@@ -874,6 +874,23 @@ after `import LSV.Calibration.V5.WeakSolution`. [Lean source](../LSV/Calibration
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Calibration with a CIR factor for Heston, 3/2 and mixed 4/2
+
+`dfm.calibration.cir-loadings` · Level B · Certified
+
+**Hypotheses.** (H), positive CIR parameters, constant correlation of modulus below one, nonnegative loadings of positive sum, positive initial factor, finite initial price and factor moments of orders m and -p with 0 < p < nu - 1 and m > (1+p)/p.
+
+**Conclusion.** Exact weak calibration and strong realization at the selected law with beta ceiling (1/m + 1/(1+p))^(-1).
+
+**Formal proof.** Use the inverse power gained from the CIR generator, both directions of the variance ratio and local uniqueness on the open ray.
+
+**Scope.** Uses the CIR coordinate. No uniqueness of the nonlinear law is asserted.
+
+Lean declaration `LSV.Calibration.V5.CIRLoading.Orders.existence`
+after `import LSV.Calibration.V5.CIRLoadingTheorem`. [Lean source](../LSV/Calibration/V5/CIRLoadingTheorem.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
 ### Common lower-tail estimate in the dynamic criterion
 
 `dfm.calibration.cir-dynamic-boundary` · Level B · Certified

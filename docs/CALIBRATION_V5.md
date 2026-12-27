@@ -21,6 +21,8 @@ open LSV.Calibration.V5
 #check SABR.existence
 #check Solution.call_price
 #check Solution.same_calls
+#check CIRLoading.Orders.existence
+#check CIRLoading.deterministic
 #check Multiplicative.existence
 #check Target.price_density
 #check multiscale_comparison
@@ -462,6 +464,14 @@ Le théorème 1 et le corollaire 1 du texte anglais général reposent sur les m
 ### SABR lognormal (§2.5.2)
 
 [SABR.existence](../LSV/Calibration/V5/SABRTheorem.lean) donne l’existence faible, la calibration exacte et la réalisation forte de la même loi pour $\sigma>0$ et toute corrélation constante $|\rho|<1$. Le [facteur](../LSV/Calibration/V5/SABR.lean) est la volatilité positive, avec dérive nulle, diffusion $\sigma y$ et variance $V=y^2$. Pour $m>4$, on demande $\mathbb E(e^{X_0}+Y_0^m+Y_0^{-m})<\infty$ et $Y_0>0$ presque sûrement. Les [coefficients d’entropie](../LSV/Calibration/V5/SABRDirections.lean) valent $-\sigma$ et $2\rho\sigma$. Les [bornes de puissance](../LSV/Calibration/V5/SABRBounds.lean) donnent $\beta^*=m/4$, donc $1<r<2m/(m+4)$ dans (14). La [comparaison locale](../LSV/Calibration/V5/ModelComparison.lean) s’applique aux facteurs homogènes de classe $C^1$ sur leur intervalle ouvert. Le prix calibré est une vraie martingale, y compris pour $\rho>0$.
+
+### Heston, 3/2 et 4/2 (§2.5.1)
+
+[CIRLoading.Orders.existence](../LSV/Calibration/V5/CIRLoadingTheorem.lean) donne l’existence faible, la calibration et la réalisation forte de la loi sélectionnée sous (H). Le [facteur CIR](../LSV/Calibration/V5/CIRLoading.lean) reste dans $(0,\infty)$. La variance est $(g_1\sqrt y+g_2/\sqrt y)^2$ avec des coefficients non négatifs de somme positive. Prendre $g_2=0$ donne Heston à un facteur d’échelle près, $g_1=0$ donne la variance réciproque et $g_1g_2>0$ donne le modèle mixte. La corrélation constante vérifie $|\rho|<1$.
+
+Pour $\nu=2\kappa\theta/\sigma^2$, les [ordres](../LSV/Calibration/V5/CIRLoadingOrders.lean) satisfont $0<p<\nu-1$ et $m>(1+p)/p$. On demande $Y_0>0$ presque sûrement et $\mathbb E[e^{X_0}+Y_0^m+Y_0^{-p}]<\infty$. Le [potentiel](../LSV/Calibration/V5/CIRLoadingPotential.lean) fournit une puissance inverse supplémentaire. La [majoration des rapports](../LSV/Calibration/V5/CIRLoadingRatio.lean) dans les deux sens donne $\beta^*=(1/m+1/(1+p))^{-1}$ et la plage $1<r<2\beta^*/(1+\beta^*)$. [CIRLoading.deterministic](../LSV/Calibration/V5/CIRLoadingTheorem.lean) choisit les ordres pour tout $\nu>1$ si $Y_0$ est une constante strictement positive et $\mathbb E e^{X_0}<\infty$.
+
+[ReciprocalCIR](../LSV/Calibration/V5/ReciprocalCIR.lean) établit le minimum de la variance mixte, les dérivées du changement de variable réciproque, les identités de dérive et de diffusion et la correspondance des paramètres. Le théorème d’existence est formulé en coordonnée CIR. Ces identités algébriques ne réalisent à elles seules ni le changement de processus par Itô, ni le transport des densités de Sobolev.
 
 ## Portée exacte de l’API d’existence
 

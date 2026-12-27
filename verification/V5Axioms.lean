@@ -305,3 +305,18 @@ example (H : SABR.Inputs) (A : Target (SABR.data H)) (μ : ProbabilityMeasure (�
       StronglyRealizable.{0} S ∧ B.Allows (5/4) ∧ S.Calibrated := by
   obtain ⟨B,hB,S,_,hc,hs⟩ := SABR.existence.{0} H (by norm_num : (4:ℝ) < 8) A μ hi
   exact ⟨B,S,hs,(hB _).mpr (by norm_num),hc⟩
+
+#print axioms LSV.Calibration.V5.CIRLoading.Orders.existence
+#print axioms LSV.Calibration.V5.CIRLoading.deterministic
+#print axioms LSV.Calibration.V5.CIRLoading.transformed_diffusion
+#print axioms LSV.Calibration.V5.CIRLoading.parameters
+
+example (H : CIRLoading.Inputs) (A : Target (CIRLoading.data H))
+    (hf : 1 < CIRLoading.index H) :
+    ∃ (O : CIRLoading.Orders H) (B : Bounds O.potential (CIRLoading.directions H))
+      (S : Solution A B (⟨Measure.dirac (0,1),inferInstance⟩ : ProbabilityMeasure (ℝ × ℝ))
+        (A.prices ⟨Measure.dirac (0,1),inferInstance⟩)),
+      Selected S ∧ S.Calibrated ∧ StronglyRealizable.{0} S := by
+  apply CIRLoading.deterministic H A _ hf (y := 1) one_pos
+  · exact (ae_dirac_iff (by measurability)).mpr rfl
+  · exact integrable_dirac (by simp)
