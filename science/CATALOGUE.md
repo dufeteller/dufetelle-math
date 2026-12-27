@@ -3288,6 +3288,23 @@ after `import LSV.Calibration.CIR.DynamicEight`. [Lean source](../LSV/Calibratio
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Weighted summability of the extrema of rescaled scalar prices
+
+`dfm.calibration.cir-density-cover` · Level B · Certified
+
+**Hypotheses.** Uniformly elliptic price targets with common price Lipschitz bound, positive horizon, a price law solving the scalar equation, and a real exponent d₀ > 0.
+
+**Conclusion.** One fixed parabolic grid covers the reduced strip. Enlarged rectangles have bounded overlap and the sum of b (b/a)^d₀ over their price density extrema is uniformly bounded in scale and initial law.
+
+**Formal proof.** Compare pairs of points via mixture Hölder and the multiscale Gaussian bound. Average the common envelope over disjoint price cells and take extrema by closedness.
+
+**Scope.** Backward rectangles include the final time. This is the covering part of Lemma 2.
+
+Lean declaration `LSV.Calibration.CIR.DensityWindow.estimate_fifteen`
+after `import LSV.Calibration.CIR.DensityCover`. [Lean source](../LSV/Calibration/CIR/DensityCover.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Weighted translation estimate for the true scalar price flux
 
 `dfm.calibration.cir-flux-translation` · Level B · Certified

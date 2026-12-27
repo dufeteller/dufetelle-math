@@ -168,6 +168,7 @@ open LSV.Calibration.CIR
 #check Morrey.representative
 #check Morrey.bands
 #check Morrey.pair_bounds
+#check DensityWindow.estimate_fifteen
 #check Morrey.estimate_six_six
 #check Morrey.uniform_translations
 #check Morrey.approximation
@@ -813,6 +814,12 @@ Elle vérifie $0\le \chi_r\le(1+1/\nu)\min(1,y/r)$. L’[intégration par partie
 [FluxPair](../LSV/Calibration/CIR/FluxPair.lean) teste deux échelles voisines contre le même flux régularisé. Après soustraction, les [coefficients sommables](../LSV/Calibration/CIR/FluxScale.lean) sont d’ordre $(1+n)2^{-n(s-1/2-1/p)}$. La [limite des dérivées](../LSV/Calibration/CIR/TruncatedLimit.lean) identifie le télescopage à rang fixé.
 
 [**flux_uniform**](../LSV/Calibration/CIR/FluxUniform.lean) en déduit (6.7) sous (6.3). [**strong_flux**](../LSV/Calibration/CIR/StrongFlux.lean) fournit la loi calibrée, (1.4), la comparaison à loi fixée et la réalisation forte.
+
+## Recouvrement du lemme 2
+
+[DensityWindow.estimate_fifteen](../LSV/Calibration/CIR/DensityCover.lean) donne (3.3) et (15) pour tout $d_0>0$. Pour $R=\sqrt{\tau}$ la densité réduite est $W(\ell,x)=R q(R^2\ell,Rx)$. La [grille](../LSV/Calibration/CIR/DensityGrid.lean) couvre $[1,2]\times\mathbb R$ par des rectangles de côtés $h^2,h$. Chaque point appartient à au plus cinq colonnes élargies et le nombre de lignes dépend seulement de $h$. Les fenêtres sont orientées vers le passé pour inclure la dernière date sans dépasser l’horizon.
+
+Sur chaque rectangle élargi, les [extrema](../LSV/Calibration/CIR/DensityExtrema.lean) sont les vrais supremum $b$ et infimum $a$ de $W$, avec $a>0$. La somme des $b(b/a)^{d_0}$ se contrôle par la [moyenne sur des intervalles disjoints](../LSV/Calibration/CIR/DensityCells.lean) d’une même enveloppe gaussienne intégrée sur la loi initiale. La grille et la borne sont uniformes en la bande et en cette loi.
 
 ## Régularité spatiale du prix et tests d’intégrale nulle (§6.3)
 

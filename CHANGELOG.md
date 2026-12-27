@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Prove the covering estimate in CIR Lemma 2, French (3.3) and
+  English (15), for all positive real exponents and all initial laws.
+
 - Prove French CIR (6.6) for the actual price flux and signed shifts.
   The estimate is uniform over price targets with common bounds and
   applies to every real p > 1 and spatial exponent 0 < s < 1.

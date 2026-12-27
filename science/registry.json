@@ -3381,6 +3381,30 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-density-cover",
+      "title": "Weighted summability of the extrema of rescaled scalar prices",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.DensityWindow.estimate_fifteen",
+      "import_module": "LSV.Calibration.CIR.DensityCover",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "covering",
+        "mixture",
+        "density ratios"
+      ],
+      "status": "certified",
+      "hypotheses": "Uniformly elliptic price targets with common price Lipschitz bound, positive horizon, a price law solving the scalar equation, and a real exponent d₀ > 0.",
+      "conclusion": "One fixed parabolic grid covers the reduced strip. Enlarged rectangles have bounded overlap and the sum of b (b/a)^d₀ over their price density extrema is uniformly bounded in scale and initial law.",
+      "proof": "Compare pairs of points via mixture Hölder and the multiscale Gaussian bound. Average the common envelope over disjoint price cells and take extrema by closedness.",
+      "limits": "Backward rectangles include the final time. This is the covering part of Lemma 2.",
+      "related": [
+        "dfm.calibration.cir-flux-translation"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.cir-sharp-holder",
       "title": "Strong CIR calibration with a first moment above the improved spatial threshold",
       "domain": "mathematical-finance",

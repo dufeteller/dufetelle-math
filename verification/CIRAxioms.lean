@@ -1116,3 +1116,7 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.Morrey.shifted_band
 #print axioms LSV.Calibration.CIR.Morrey.uniform_translations
 #print axioms LSV.Calibration.CIR.Morrey.estimate_six_six
+#print axioms LSV.Calibration.CIR.DensityWindow.extrema
+#print axioms LSV.Calibration.CIR.DensityWindow.covered
+#print axioms LSV.Calibration.CIR.DensityWindow.overlap
+#print axioms LSV.Calibration.CIR.DensityWindow.estimate_fifteen
