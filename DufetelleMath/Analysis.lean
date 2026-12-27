@@ -144,6 +144,9 @@ import Foundations.Analysis.PositivePairContinuation
 import Foundations.Analysis.LinearRelations
 import Foundations.Analysis.AnalyticFluxCombination
 import Foundations.Analysis.AnalyticRealization
+import Foundations.Analysis.ProjectedAnalyticPair
+import Foundations.Analysis.ObservedAnalyticPair
+import Foundations.Analysis.ObservedAnalyticPairMono
 import Foundations.Analysis.UniformQuadraticBranch
 import Foundations.Analysis.WeakMarketRepresentative
 import Foundations.Analysis.WeakMarketSpace

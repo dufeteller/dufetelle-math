@@ -7263,6 +7263,40 @@ after `import DufetelleMath.MathematicalFinance.CIRMarkedForwardBranches`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Marked variational propagators of the perturbed compensated Gaussian branch
+
+`dfm.finance.cir-compensated-priced-perturbations` · Level B · Certified
+
+**Hypotheses.** Positive price scale below the order-independent frozen Gaussian cap, initial exponent and gamma shape above one, positive rate, volatility and horizon, jet index n at least two.
+
+**Conclusion.** Every positive initial interval admits a positive analytic physical branch with one common state radius. On each interval the marked adjoints on all finite schedules use the scalar functions of that same realization and the original moving potential. The reference correlation stays within one half.
+
+**Formal proof.** Choose the common radius below both the sign and pricing tolerances. Read the bounded scalar pair from the analytic state and transfer the perturbed adjoint along the initial interval inclusion. Dirac time laws identify the score and covariance fields at every date.
+
+**Scope.** The parameter neighborhood can depend on the initial interval. Stochastic pricing still requires identifying these propagators with the path law.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_pricedPerturbedMarkets`
+after `import DufetelleMath.MathematicalFinance.CIRPricedPerturbedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPricedPerturbedBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Marked variational propagators of the perturbed stationary branch
+
+`dfm.finance.cir-stationary-priced-perturbations` · Level B · Certified
+
+**Hypotheses.** Positive price scale below the stationary local cap, exponent and gamma shape above one, positive rate, volatility and horizon. Reference correlation strictly bounded away from unit modulus, continuous in time at each price, with bounded spatial derivatives through s+3, s at least four.
+
+**Conclusion.** There is a positive common duration and state radius. On each shorter initial interval the marked variational adjoint of the perturbed coefficients and the positive physical state share the same two analytic scalar functions. The variance cap is unchanged.
+
+**Formal proof.** Use the pointwise reference bounds for the restricted clocks and the light-band tolerance of the stationary form. Intersect the radius bounds before choosing the local duration. Apply the synchronized scalar projection lemma and the four-term adjoint.
+
+**Scope.** The duration is local, with a parameter neighborhood for each interval. The identification with expected prices under a continuous law remains separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_pricedPerturbedMarkets`
+after `import DufetelleMath.MathematicalFinance.CIRPricedPerturbedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPricedPerturbedBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Matched gamma time profiles of the relative variance perturbation
 
 `dfm.finance.cir-variance-marked-gamma-time-paths` · Level B · Certified
