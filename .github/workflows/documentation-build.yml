@@ -2,6 +2,9 @@ name: Documentation build
 
 on:
   workflow_dispatch:
+  push:
+    branches: [docs-v2.4.0]
+    paths: ['.github/workflows/documentation-build.yml']
 
 permissions:
   contents: read
@@ -59,9 +62,12 @@ jobs:
 
       - name: Generate and check the Lean API documentation
         env:
-          LEAN_NUM_THREADS: "3"
+          LEAN_NUM_THREADS: "1"
         run: |
-          python3 scripts/build_documentation.py
+          # Keep the doc-gen4 processes serial to reduce peak memory.
+          free -h
+          df -h /mnt .
+          /usr/bin/time -v python3 scripts/build_documentation.py
           jq '{checked_modules, rendered_declarations}' verification/local/api-doc-coverage.json
 
       - name: Record and package the verified reference
