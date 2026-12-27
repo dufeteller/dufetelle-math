@@ -67,6 +67,7 @@ import LSV.Calibration.CIR.LocalisedTime
 import LSV.Calibration.CIR.LocalisedFlux
 import LSV.Calibration.CIR.LocalisedSourceBudget
 import LSV.Calibration.CIR.ManyCalibration
+import LSV.Calibration.CIR.MassEvolution
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line
