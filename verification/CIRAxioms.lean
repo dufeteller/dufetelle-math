@@ -932,3 +932,9 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.FirstMoment.young_limit
 #print axioms LSV.Calibration.CIR.FirstMoment.Young.disintegrate
 #print axioms LSV.Calibration.CIR.FirstMoment.Young.equation_thirty_eight
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.barycentre_eq
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.no_loss
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.admissible
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.mean_integrable
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.point_mass
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.calibrated

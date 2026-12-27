@@ -3384,6 +3384,31 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-young-admissible",
+      "title": "Preservation of conditional first moments in the CIR Young limit",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.FirstMoment.Young.admissible",
+      "import_module": "LSV.Calibration.CIR.YoungAdmissible",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "Young measure",
+        "barycentre",
+        "uniform integrability"
+      ],
+      "status": "certified",
+      "hypotheses": "A Young limit of the truncated calibrated solutions with integrable initial factor.",
+      "conclusion": "Almost every limit state has a strictly positive factor almost surely, a finite first moment and the recorded mean equal to that moment. The barycentre is the joint occupation law and its conditional first moment is integrable.",
+      "proof": "Test against products and integrate narrow convergence over time. Clip the deficit of each truncated moment at one. Estimate its integral by the unconditional tail in (37) and pass to the limit twice.",
+      "limits": "Oscillations between admissible states still require the diagonal covariance identities.",
+      "related": [
+        "dfm.calibration.cir-young-limit",
+        "dfm.calibration.cir-covariance-rigidity"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

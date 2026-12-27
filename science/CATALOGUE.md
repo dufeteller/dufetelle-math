@@ -1809,6 +1809,23 @@ after `import LSV.Autonomous.Application`. [Lean source](../LSV/Autonomous/Appli
 
 [Related Lean applications](../docs/EXISTENCE_FORTE.md)
 
+### Preservation of conditional first moments in the CIR Young limit
+
+`dfm.calibration.cir-young-admissible` · Level B · Certified
+
+**Hypotheses.** A Young limit of the truncated calibrated solutions with integrable initial factor.
+
+**Conclusion.** Almost every limit state has a strictly positive factor almost surely, a finite first moment and the recorded mean equal to that moment. The barycentre is the joint occupation law and its conditional first moment is integrable.
+
+**Formal proof.** Test against products and integrate narrow convergence over time. Clip the deficit of each truncated moment at one. Estimate its integral by the unconditional tail in (37) and pass to the limit twice.
+
+**Scope.** Oscillations between admissible states still require the diagonal covariance identities.
+
+Lean declaration `LSV.Calibration.CIR.FirstMoment.Young.admissible`
+after `import LSV.Calibration.CIR.YoungAdmissible`. [Lean source](../LSV/Calibration/CIR/YoungAdmissible.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Price derivative of log mass ratios (10.3)
 
 `dfm.calibration.cir-dynamic-gradient` · Level B · Certified

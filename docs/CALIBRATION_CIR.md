@@ -334,6 +334,12 @@ open LSV.Calibration.CIR
 #check FirstMoment.Step.graph_ae
 #check FirstMoment.young_limit
 #check FirstMoment.Young.equation_thirty_eight
+#check FirstMoment.Young.barycentre_eq
+#check FirstMoment.Young.no_loss
+#check FirstMoment.Young.admissible
+#check FirstMoment.Young.mean_integrable
+#check FirstMoment.Young.point_mass
+#check FirstMoment.Young.calibrated
 ~~~
 
 ## Le bord du demi-axe
@@ -1151,6 +1157,14 @@ Ce théorème établit la rigidité sous l’hypothèse des covariances. L’ext
 
 * On travaille dans [l’ensemble fermé des couples](../LSV/Calibration/CIR/YoungSpace.lean) vérifiant $K(|y|\wedge R)\le m$ pour tout $R\ge0$. Les ensembles $m\le M$ sont compacts par l’inégalité de Markov. La [structure polonaise et la mesurabilité](../LSV/Calibration/CIR/YoungBorel.lean) s’obtiennent en munissant les couples de la distance produit et en codant les fonctions de répartition aux points rationnels.
 * [Le choix des sections](../LSV/Calibration/CIR/YoungField.lean) remplace les sections exceptionnelles par $(\delta_1,1)$. Les [graphes normalisés](../LSV/Calibration/CIR/YoungGraph.lean) ont la première marginale $\beta/T$. [La tension](../LSV/Calibration/CIR/YoungTight.lean) résulte de (39). Après désintégration de la limite, le facteur $T$ restitue la masse initiale.
+
+## Identification du premier moment dans (38)
+
+[Young.barycentre_eq](../LSV/Calibration/CIR/YoungBarycentre.lean) donne l’égalité de mesures $\beta(dz)\int K(dy)\,\mathcal Y_z(dK,dm)=dt\,\mu_t(dx,dy)$. On compare [les deux désintégrations avant la limite](../LSV/Calibration/CIR/YoungTransfer.lean) et on utilise [la convergence à toute date](../LSV/Calibration/CIR/YoungTime.lean) sur les produits de tests continus bornés.
+
+Sur l’espace fermé choisi pour (38), la [quantité continue bornée](../LSV/Calibration/CIR/YoungDefect.lean) $\min(1,m-K(|y|\wedge R))$ est positive ou nulle. [Son intégrale sur les graphes](../LSV/Calibration/CIR/YoungControl.lean) est majorée par la queue de premier moment intégrée en temps. Par (37), après passage dans (38) à $R$ fixé, on peut [faire tendre $R$ vers l’infini](../LSV/Calibration/CIR/YoungLoss.lean). La perte est nulle. Comme la marginale CIR est strictement positive à toute date positive presque sûrement, [Young.admissible](../LSV/Calibration/CIR/YoungAdmissible.lean) donne $K((0,\infty))=1$, $m=K(y)$ et $\int m\,d\mathcal Y_z<\infty$ pour $\beta$-presque tout $z$, les deux premières égalités étant $\mathcal Y_z$-presque sûres.
+
+[Young.point_mass et Young.calibrated](../LSV/Calibration/CIR/YoungRigidity.lean) appliquent le §7.8 à cette sous-suite sous l’hypothèse Diagonal. Il reste à établir ces identités de covariance à partir de (40) et (41) pour conclure à l’absence d’oscillations.
 
 ## Portée et vérification
 
