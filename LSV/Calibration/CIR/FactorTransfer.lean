@@ -75,13 +75,13 @@ theorem transfer {L : ProbabilityMeasure (Paths D'.T)} (hL : h.WeakSolution L)
   exact hi.upper
 variable {b : ℝ} {k : ℝ≥0}
 
-theorem uniform_positive (P : Parameters) (D : Market) (m : ℕ) (hr : D.Spatial k) (hb : 1 < b)
+theorem uniform_cylinder (P : Parameters) (D : Market) (m : ℕ) (hr : D.Spatial k) (hb : 1 < b)
     (hx : Integrable (fun z => exp z.1) (μ : Measure (ℝ × ℝ)))
     (hy : ∀ᵐ w ∂(μ : Measure (ℝ × ℝ)), 0 ≤ w.2)
     (hi : Integrable (fun z => z.2^b) (μ : Measure (ℝ × ℝ))) :
     ∃ B : ℝ, ∀ {a : Field} (A : V5.Elliptic a D.T)
       {reg : Regime} (V : Construction (D.withTarget A) P μ m reg),
-      Budget V.law (fun z => V.M z ^ b) B := by
+      Budget ((D.withTarget A).model P).cylinder (fun z => z.2^b*V.h.p z) B := by
   let A₀ := Regularization.elliptic D.H (Flux.radius_pos 0)
   obtain ⟨ψ,hψ,G,H,L,hL,he⟩ := Shifted.witness P hb (D.withTarget A₀)
     (D.withTarget_spatial hr) (Regularization.second D.H (Flux.radius_pos 0)) hx hy hi
@@ -102,15 +102,24 @@ theorem uniform_positive (P : Parameters) (D : Market) (m : ℕ) (hr : D.Spatial
         rw [abs_of_nonneg (by positivity),abs_of_nonneg (by positivity)]
         exact rpow_le_rpow hp (by linarith) (zero_le_one.trans hb.le))
     exact ⟨hj,(le_abs_self _).trans hb'⟩
-  refine ⟨D.T^m*G.totalBudget,?_⟩
+  refine ⟨G.totalBudget,?_⟩
   intro a A reg V
   have hu := V.transfer H hL hψ rfl hg (fun _ => abs_nonneg _) hh
   have hv : (fun z => g z.2*V.h.p z) =ᵐ[((D.withTarget A).model P).cylinder]
       fun z => z.2^b*V.h.p z := by
     filter_upwards [((D.withTarget A).model P).ae_domain] with z hz
     unfold g; rw [abs_of_nonneg (rpow_nonneg (show 0 ≤ z.2 from hz.2.le) b)]
-  exact V.conditional_positive hb.le
-    ⟨hu.integrable.congr hv,(integral_congr_ae hv.symm).le.trans hu.upper⟩
+  exact ⟨hu.integrable.congr hv,(integral_congr_ae hv.symm).le.trans hu.upper⟩
+
+theorem uniform_positive (P : Parameters) (D : Market) (m : ℕ) (hr : D.Spatial k) (hb : 1 < b)
+    (hx : Integrable (fun z => exp z.1) (μ : Measure (ℝ × ℝ)))
+    (hy : ∀ᵐ w ∂(μ : Measure (ℝ × ℝ)), 0 ≤ w.2)
+    (hi : Integrable (fun z => z.2^b) (μ : Measure (ℝ × ℝ))) :
+    ∃ B : ℝ, ∀ {a : Field} (A : V5.Elliptic a D.T)
+      {reg : Regime} (V : Construction (D.withTarget A) P μ m reg),
+      Budget V.law (fun z => V.M z ^ b) B := by
+  obtain ⟨B,hB⟩ := uniform_cylinder P D m hr hb hx hy hi
+  exact ⟨D.T^m*B,fun {_} A {_} V => V.conditional_positive hb.le (hB A V)⟩
 
 end Quadratic.Construction
 end

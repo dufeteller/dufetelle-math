@@ -265,6 +265,12 @@ open LSV.Calibration.CIR
 #check Regularization.Family.proposition_three
 #check Extension.theorem_two_ii
 #check Wave.proposition_six
+#check Truncated.orders
+#check Truncated.estimate_fifty_seven
+#check Quadratic.Construction.estimate_fifty_eight
+#check Quadratic.Construction.estimate_fifty_nine
+#check Quadratic.Construction.estimate_sixty
+#check Quadratic.Construction.correction_limit
 ~~~
 
 ## Le bord du demi-axe
@@ -982,6 +988,14 @@ La [proposition 5](../LSV/Calibration/CIR/WaveObstruction.lean) est la propositi
 * Le terme $-\frac12\int t^m G\,\partial_x\log M_n$ tend vers $+\infty$ pour tout réel $m\ge0$. Les densités ont la marginale de prix exacte. On n’impose aucune équation d’évolution jointe à ces exemples.
 
 On conserve la perturbation conditionnelle du texte français. La [nouvelle amplitude temporelle](../LSV/Calibration/CIR/HolderFlux.lean) ajoute un terme au flux dont la [contribution reste bornée](../LSV/Calibration/CIR/HolderLoss.lean). La [moyenne en prix](../LSV/Calibration/CIR/HolderPair.lean) et l’[intégrale en temps](../LSV/Calibration/CIR/HolderTime.lean) conservent le facteur $r^b$. Le [choix de deux entiers](../LSV/Calibration/CIR/HolderDivergence.lean) $k,b$ avec $ks\le b$ et $b+2\le k(1-\nu)/2$ assure à la fois la régularité de la cible et la divergence. Le client vérifie $\nu=1/2$, $s=1/5$ et $m=2$.
+
+## Théorème 3 anglais, moments tronqués et réduction du §9.3
+
+Les résultats suivants préparent l’estimation de l’énergie sans (M). [Truncated.orders](../LSV/Calibration/CIR/MomentOrders.lean) construit les paramètres de (56) et vérifie que $1/(b-1)<\min(1/2,\nu)$ équivaut à $b>\max(3,1+1/\nu)$ pour $b>1$. Le client vérifie le choix $\nu=1/4$, $b=11/2$.
+
+* Pour (57), [le carré du terme de compensation](../LSV/Calibration/CIR/MomentInverse.lean) est contrôlé par $9rL_r I/\nu^2$ pour les coupures fines. La comparaison de deux échelles voisines donne la borne sur $1/L_r$ y compris pour $r=1$. Une [décomposition de la moyenne](../LSV/Calibration/CIR/MomentCut.lean) au seuil $(Z/L_r)^{1/b}$ permet d’utiliser $Z=C_\nu+\int y^b u(y)\,dy$, avec $C_\nu\ge1$ constant.
+* La [loi marginale commune](../LSV/Calibration/CIR/FactorTransfer.lean) borne l’[intégrale de $Z$](../LSV/Calibration/CIR/MomentSupply.lean). La [borne (58)](../LSV/Calibration/CIR/MomentBudget.lean) porte sur $(1+J^2)M/L_r$ à toutes les échelles. Elle donne le [coût de l’échelle initiale (59)](../LSV/Calibration/CIR/MomentCoarse.lean) en $N^{1/2+1/(2b)}$.
+* [La somme des corrections](../LSV/Calibration/CIR/MomentTelescope.lean) $\log(L_{r/2}/L_r)$ converge dans $L^2$ vers $\log(1/L_1)$. Le couplage contre le score converge également à cible fixée. Cette réduction (60) laisse à contrôler la somme uniformément lorsque la régularisation de la cible tend vers zéro.
 
 ## Portée et vérification
 

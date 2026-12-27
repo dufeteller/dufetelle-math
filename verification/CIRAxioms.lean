@@ -833,3 +833,14 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.Wave.Frequency.rapid_exists
 #print axioms LSV.Calibration.CIR.Wave.Frequency.holder_divergence
 #print axioms LSV.Calibration.CIR.Wave.proposition_six
+
+example : Nonempty (LSV.Calibration.CIR.Truncated.Orders (1/4) (11/2)) :=
+  LSV.Calibration.CIR.Truncated.orders (by norm_num) (by norm_num)
+#print axioms LSV.Calibration.CIR.Truncated.orders
+#print axioms LSV.Calibration.CIR.Truncated.Orders.balance
+#print axioms LSV.Calibration.CIR.Truncated.estimate_fifty_seven
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.uniform_supply
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_fifty_eight
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_fifty_nine
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_sixty
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.correction_limit
