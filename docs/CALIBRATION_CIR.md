@@ -375,6 +375,11 @@ open LSV.Calibration.CIR
 #check FirstMoment.Young.density_mean
 #check FirstMoment.Young.curve_balance
 #check FirstMoment.Young.paths_of_ac
+#check InteriorDensity.vertical
+#check InteriorDensity.coercive
+#check InteriorDensity.dissipation
+#check InteriorDensity.estimate_ac
+#check FirstMoment.Young.remove_weights
 ~~~
 
 ## Le bord du demi-axe
@@ -1276,6 +1281,18 @@ Le test $\varphi$ est lisse à support compact sur tout le plan, y compris au bo
 [Young.paths_of_ac](../LSV/Calibration/CIR/JointPaths.lean) donne une solution faible calibrée de même courbe marginale que la sous-suite limite, **sous l’hypothèse supplémentaire** $dt\,\mu_t(dx,dy)\ll dt\,dx\,dy$ sur le cylindre. La preuve utilise [le représentant de Radon–Nikodym](../LSV/Calibration/CIR/JointRadon.lean) dans les coordonnées $((t,x),y)$. Le changement d’ordre des coordonnées et les rectangles rationnels identifient les lois à presque toute date.
 
 [Young.density_moment](../LSV/Calibration/CIR/JointMoments.lean) compare les deux désintégrations sur tous les ensembles boréliens de la base. Pour les tests $1$ et $y$, il donne $\int p\,dy=q$ et $\int yp\,dy=qM$. La stricte positivité de $q$ permet d’identifier la moyenne conditionnelle calculée à partir de $p$. Le bilan du §7.9 devient ainsi celui de [Reference.Curve](../LSV/Calibration/CIR/PhysicalCurve.lean), ce qui donne accès à la superposition, aux browniens et à la propriété de vraie martingale. L’absolue continuité reste à prouver pour conclure le théorème 1(i) sous son seul premier moment.
+
+## Critère d’absolue continuité pour le §7.9
+
+[InteriorDensity.estimate_ac](../LSV/Calibration/CIR/InteriorEstimate.lean) donne une voie analytique pour traiter l’étape de densité. Pour un poids positif ou nul $w$ et une transformation spatiale $a$, on régularise spatialement l’image de $w(t,z)\,dt\,Q_t(dz)$ par un [produit de deux bosses normalisées](../LSV/Calibration/CIR/InteriorKernel.lean). Ici $Q_t$ représente une loi sur le plan, et le poids est porté par des points transformés à distance au moins un des côtés du carré. On note $f_n$ les densités régularisées.
+
+L’hypothèse Estimate porte sur des champs $U,W,A,V$ pour lesquels $W=2\partial_t U$, $U(0)=0$ et $f_n^2\le AV$. L’estimation spatiale requise est
+$$
+\int UW+c\int AV\le C
+$$
+avec $c>0$ et $C$ indépendants de $n$ et de la date. La [formule d’intégration en temps](../LSV/Calibration/CIR/InteriorDissipation.lean) donne $\int UW\ge0$ après intégration sur tout l’horizon. Les [intégrations par parties en prix](../LSV/Calibration/CIR/InteriorCoercive.lean) et [dans la variable verticale](../LSV/Calibration/CIR/InteriorVertical.lean) fournissent des conditions suffisantes pour la borne spatiale. En particulier, [le contrôle par la dérivée verticale](../LSV/Calibration/CIR/InteriorScalar.lean) permet de traiter des termes d’erreur intégrables dans cette variable.
+
+Sur tout compact, la masse de l’image pondérée est [majorée par la masse régularisée de chacun de ses voisinages ouverts](../LSV/Calibration/CIR/InteriorLower.lean) pour $n$ assez grand. On [intègre cette comparaison en temps](../LSV/Calibration/CIR/InteriorSmear.lean). La [borne quadratique uniforme](../LSV/Calibration/CIR/InteriorCriterion.lean) entraîne donc l’absolue continuité. [Young.remove_weights](../LSV/Calibration/CIR/InteriorChange.lean) traite le changement de variable $(x,y)\mapsto(x,2\sqrt y/\sigma)$ et [retire les poids](../LSV/Calibration/CIR/InteriorRemoval.lean) s’ils sont strictement positifs sur un recouvrement dénombrable presque partout. La différentiabilité n’est utilisée que là où $y>0$. Le critère demande encore de construire les champs et d’établir l’estimation spatiale pour la courbe CIR.
 
 ## Portée et vérification
 

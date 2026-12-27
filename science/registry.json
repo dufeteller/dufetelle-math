@@ -3610,6 +3610,30 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-density-criterion",
+      "title": "Quadratic local criterion for absolute continuity of a weighted space-time occupation measure",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.InteriorDensity.estimate_ac",
+      "import_module": "LSV.Calibration.CIR.InteriorEstimate",
+      "keywords": [
+        "CIR",
+        "absolute continuity",
+        "spatial mollification",
+        "energy bounds"
+      ],
+      "status": "certified",
+      "hypotheses": "A time-indexed probability kernel, a nonnegative integrable weight with interior spatial support after transformation and uniform energy estimates for the spatially smoothed densities.",
+      "conclusion": "The transformed weighted space-time measure is absolutely continuous with respect to Lebesgue measure.",
+      "proof": "Integrate the time derivative of the squared primitive, bound the squared densities by the coercive product, test open neighborhoods and apply regularity of finite measures.",
+      "limits": "Application to the CIR curve requires the energy fields and their spatial estimate.",
+      "related": [
+        "dfm.calibration.cir-first-joint-existence",
+        "dfm.calibration.cir-local-compensation"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

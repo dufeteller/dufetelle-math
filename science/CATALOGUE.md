@@ -1945,6 +1945,23 @@ after `import LSV.Calibration.CIR.DynamicGradient`. [Lean source](../LSV/Calibra
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Quadratic local criterion for absolute continuity of a weighted space-time occupation measure
+
+`dfm.calibration.cir-density-criterion` · Level B · Certified
+
+**Hypotheses.** A time-indexed probability kernel, a nonnegative integrable weight with interior spatial support after transformation and uniform energy estimates for the spatially smoothed densities.
+
+**Conclusion.** The transformed weighted space-time measure is absolutely continuous with respect to Lebesgue measure.
+
+**Formal proof.** Integrate the time derivative of the squared primitive, bound the squared densities by the coercive product, test open neighborhoods and apply regularity of finite measures.
+
+**Scope.** Application to the CIR curve requires the energy fields and their spatial estimate.
+
+Lean declaration `LSV.Calibration.CIR.InteriorDensity.estimate_ac`
+after `import LSV.Calibration.CIR.InteriorEstimate`. [Lean source](../LSV/Calibration/CIR/InteriorEstimate.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Quadratic mean oscillation with spatially Lipschitz diffusion
 
 `dfm.calibration.parabolic-bmo` · Level B · Certified

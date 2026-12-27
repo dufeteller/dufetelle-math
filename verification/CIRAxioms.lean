@@ -989,3 +989,8 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.FirstMoment.Young.density_mean
 #print axioms LSV.Calibration.CIR.FirstMoment.Young.curve_balance
 #print axioms LSV.Calibration.CIR.FirstMoment.Young.paths_of_ac
+#print axioms LSV.Calibration.CIR.InteriorDensity.vertical
+#print axioms LSV.Calibration.CIR.InteriorDensity.coercive
+#print axioms LSV.Calibration.CIR.InteriorDensity.dissipation
+#print axioms LSV.Calibration.CIR.InteriorDensity.estimate_ac
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.remove_weights
