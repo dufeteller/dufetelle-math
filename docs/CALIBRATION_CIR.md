@@ -264,6 +264,7 @@ open LSV.Calibration.CIR
 #check Quadratic.Construction.estimate_forty_nine
 #check Regularization.Family.proposition_three
 #check Extension.theorem_two_ii
+#check Wave.proposition_six
 ~~~
 
 ## Le bord du demi-axe
@@ -972,6 +973,15 @@ La [proposition 3](../LSV/Calibration/CIR/GainExistence.lean) établit (45) en v
 * On reprend les coupures lisses de la preuve française. La [borne (46)](../LSV/Calibration/CIR/GainCost.lean) contrôle leur masse conditionnelle près du bord, après division par $r^\nu$. Avec le premier moment de $M$ et les deux dissipations normalisées par $N$, on obtient une fonction positive d’intégrale uniformément bornée.
 * Les [estimations ponctuelles](../LSV/Calibration/CIR/GainEnvelope.lean) traitent séparément les deux côtés du seuil $\nu=1$ pour le dénominateur. Le [calcul de la dérivée faible](../LSV/Calibration/CIR/GainSections.lean) s’applique à $\log(r^{\max(1,\nu)}+N_r)$, soit $-F_r$ avec les signes de l’article. Les [formes ponctuelles de (47) et (48)](../LSV/Calibration/CIR/GainTests.lean) comportent la puissance $1-1/m$ du même majorant intégrable. On les [couple directement](../LSV/Calibration/CIR/GainPairs.lean) aux deux champs de (17).
 * L’[intégration par parties](../LSV/Calibration/CIR/GainIdentity.lean) fait apparaître un terme commun aux deux échelles qui s’annule dans la différence. Les [deux séries](../LSV/Calibration/CIR/GainLoss.lean) de la [borne (49)](../LSV/Calibration/CIR/GainIncrement.lean) convergent. La [sommation](../LSV/Calibration/CIR/GainSum.lean) donne une borne en $N^{1-1/m}$ après passage à la limite contre le score de chaque cible lisse. Le caractère sous-linéaire permet l’absorption dans (44).
+
+## Propositions 5 et 6 du texte anglais sur le CIR
+
+La [proposition 5](../LSV/Calibration/CIR/WaveObstruction.lean) est la proposition 2 française. Pour chaque $0<\nu<1$ et $0\le s<(1-\nu)/2$, [Wave.proposition_six](../LSV/Calibration/CIR/HolderObstruction.lean) choisit **une seule cible** de cette proposition. Sa dérivée en prix est uniformément $s$-höldérienne si $s>0$. La dérivée temporelle de la densité du prix n’est pas une mesure localement finie. La même suite de densités jointes $q u_n$ a les propriétés suivantes.
+
+* Les moments positifs du facteur, l’entropie relative et l’énergie des deux racines sont bornés uniformément en $n$, pour chaque ordre de moment fixé.
+* Le terme $-\frac12\int t^m G\,\partial_x\log M_n$ tend vers $+\infty$ pour tout réel $m\ge0$. Les densités ont la marginale de prix exacte. On n’impose aucune équation d’évolution jointe à ces exemples.
+
+On conserve la perturbation conditionnelle du texte français. La [nouvelle amplitude temporelle](../LSV/Calibration/CIR/HolderFlux.lean) ajoute un terme au flux dont la [contribution reste bornée](../LSV/Calibration/CIR/HolderLoss.lean). La [moyenne en prix](../LSV/Calibration/CIR/HolderPair.lean) et l’[intégrale en temps](../LSV/Calibration/CIR/HolderTime.lean) conservent le facteur $r^b$. Le [choix de deux entiers](../LSV/Calibration/CIR/HolderDivergence.lean) $k,b$ avec $ks\le b$ et $b+2\le k(1-\nu)/2$ assure à la fois la régularité de la cible et la divergence. Le client vérifie $\nu=1/2$, $s=1/5$ et $m=2$.
 
 ## Portée et vérification
 

@@ -3284,6 +3284,31 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-holder-divergence",
+      "title": "Divergent price pairing for a single Hölder target at bounded spatial energy",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Wave.proposition_six",
+      "import_module": "LSV.Calibration.CIR.HolderObstruction",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "Hölder",
+        "obstruction",
+        "entropy"
+      ],
+      "status": "certified",
+      "hypotheses": "A CIR index ν strictly between zero and one and an exponent 0 ≤ s < (1−ν)/2.",
+      "conclusion": "One target has no locally finite measure as the time derivative of its price density. A sequence of auxiliary joint densities has bounded spatial energies, entropy and positive moments while the price pairing diverges for every nonnegative time power.",
+      "proof": "Choose the frequency and the amplitude together, estimate the resulting price flux and use the explicit conditional barycentre.",
+      "limits": "The auxiliary laws are not required to satisfy the joint evolution equation. This is not a nonexistence result.",
+      "related": [
+        "dfm.calibration.cir-uniform-flux",
+        "dfm.calibration.cir-sharp-holder"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

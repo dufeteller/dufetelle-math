@@ -5,6 +5,8 @@
 - Prove both weighted flux bounds of English CIR Lemma 3 on dyadic
   scales. Prove Proposition 3 and Theorem 2(ii) above 1/(2+ν) with a
   first factor moment, including uniqueness for a prescribed mean field.
+  Extend the price pairing obstruction to positive spatial Hölder
+  exponents below (1−ν)/2 in English CIR Proposition 6.
 
 - Add [CIR boundary estimates](docs/CALIBRATION_CIR.md), the sharp inverse
   moment threshold, the trace obstruction, conditional mass compensation

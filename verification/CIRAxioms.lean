@@ -814,3 +814,22 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.signed_sublinear
 #print axioms LSV.Calibration.CIR.Regularization.Family.proposition_three
 #print axioms LSV.Calibration.CIR.Extension.theorem_two_ii
+
+namespace CIRClient
+open Filter
+
+example :
+    ∃ (a q : ℝ × ℝ → ℝ) (B : ℝ) (U : ℕ → ℝ × ℝ → ℝ → ℝ),
+      Morrey.SpatialHolder 1 a (1/5) ∧ ¬ Wave.MeasureDerivative q ∧
+      (∀ n, Wave.Controlled (1/2) B (U n)) ∧
+      (∀ n, ∀ t ∈ Set.Icc (0:ℝ) 1, Wave.JointLaw q (U n) t) ∧
+      Tendsto (fun n => Wave.priceTerm a q (U n) 2) atTop atTop := by
+  obtain ⟨a,q,_,B,U,_,hs,_,_,_,_,hq,hu,hp,hd⟩ :=
+    Wave.proposition_six (ν := (1/2:ℝ)) (s := (1/5:ℝ))
+      (by norm_num [Set.mem_Ioo]) (by norm_num [Set.mem_Ico])
+  exact ⟨a,q,B,U,hs,hq,hu,hp,hd 2 (by norm_num)⟩
+
+end CIRClient
+#print axioms LSV.Calibration.CIR.Wave.Frequency.rapid_exists
+#print axioms LSV.Calibration.CIR.Wave.Frequency.holder_divergence
+#print axioms LSV.Calibration.CIR.Wave.proposition_six

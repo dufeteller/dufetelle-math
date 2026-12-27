@@ -1027,6 +1027,23 @@ after `import LSV.Calibration.CIR.Hessian`. [Lean source](../LSV/Calibration/CIR
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Divergent price pairing for a single Hölder target at bounded spatial energy
+
+`dfm.calibration.cir-holder-divergence` · Level B · Certified
+
+**Hypotheses.** A CIR index ν strictly between zero and one and an exponent 0 ≤ s < (1−ν)/2.
+
+**Conclusion.** One target has no locally finite measure as the time derivative of its price density. A sequence of auxiliary joint densities has bounded spatial energies, entropy and positive moments while the price pairing diverges for every nonnegative time power.
+
+**Formal proof.** Choose the frequency and the amplitude together, estimate the resulting price flux and use the explicit conditional barycentre.
+
+**Scope.** The auxiliary laws are not required to satisfy the joint evolution equation. This is not a nonexistence result.
+
+Lean declaration `LSV.Calibration.CIR.Wave.proposition_six`
+after `import LSV.Calibration.CIR.HolderObstruction`. [Lean source](../LSV/Calibration/CIR/HolderObstruction.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Dyadic regularity of the price flux under Theorem 2(ii)
 
 `dfm.calibration.cir-holder-criterion` · Level B · Certified
