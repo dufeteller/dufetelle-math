@@ -73,6 +73,7 @@ import LSV.Calibration.CIR.MassExistence
 import LSV.Calibration.CIR.FirstLimit
 import LSV.Calibration.CIR.FirstApproximation
 import LSV.Calibration.CIR.RigidityState
+import LSV.Calibration.CIR.YoungLimit
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line

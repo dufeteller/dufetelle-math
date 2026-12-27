@@ -1418,6 +1418,23 @@ after `import LSV.Calibration.CIR.FamilyBalance`. [Lean source](../LSV/Calibrati
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Joint extraction of conditional laws and their means with a single initial CIR moment
+
+`dfm.calibration.cir-young-limit` · Level B · Certified
+
+**Hypotheses.** Exact calibrations for the truncated initial states with the common reference price. The original factor is nonnegative with integrable first moment.
+
+**Conclusion.** One subsequence converges jointly at every date and its graphs of conditional laws and means converge to a disintegrated measure over the same price occupation measure, as in (38).
+
+**Formal proof.** Use a closed space of pairs with all truncated absolute moments bounded by the recorded mean. Its mean sublevels are compact. Apply (39), Prokhorov and disintegration, restoring the factor T after normalization.
+
+**Scope.** This extraction alone does not identify a conditional law for the nonlinear limit. Covariance and the first moment identification require separate arguments.
+
+Lean declaration `LSV.Calibration.CIR.FirstMoment.young_limit`
+after `import LSV.Calibration.CIR.YoungLimit`. [Lean source](../LSV/Calibration/CIR/YoungLimit.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Joint plane law and price calibration for smooth targets
 
 `dfm.calibration.plane-smooth` · Level B · Certified

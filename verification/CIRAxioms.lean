@@ -925,3 +925,10 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.Rigidity.Covariance.dirac
 #print axioms LSV.Calibration.CIR.Rigidity.covariance_of_tests
 #print axioms LSV.Calibration.CIR.Rigidity.point_mass
+#print axioms LSV.Calibration.CIR.FirstMoment.Sample.sublevel
+#print axioms LSV.Calibration.CIR.FirstMoment.Sample.lift_measurable
+#print axioms LSV.Calibration.CIR.FirstMoment.Step.graph_ae
+#print axioms LSV.Calibration.CIR.FirstMoment.graph_tight
+#print axioms LSV.Calibration.CIR.FirstMoment.young_limit
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.disintegrate
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.equation_thirty_eight

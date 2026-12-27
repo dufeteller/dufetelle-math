@@ -3359,6 +3359,31 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-young-limit",
+      "title": "Joint extraction of conditional laws and their means with a single initial CIR moment",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.FirstMoment.young_limit",
+      "import_module": "LSV.Calibration.CIR.YoungLimit",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "Young measure",
+        "tightness",
+        "first moment"
+      ],
+      "status": "certified",
+      "hypotheses": "Exact calibrations for the truncated initial states with the common reference price. The original factor is nonnegative with integrable first moment.",
+      "conclusion": "One subsequence converges jointly at every date and its graphs of conditional laws and means converge to a disintegrated measure over the same price occupation measure, as in (38).",
+      "proof": "Use a closed space of pairs with all truncated absolute moments bounded by the recorded mean. Its mean sublevels are compact. Apply (39), Prokhorov and disintegration, restoring the factor T after normalization.",
+      "limits": "This extraction alone does not identify a conditional law for the nonlinear limit. Covariance and the first moment identification require separate arguments.",
+      "related": [
+        "dfm.calibration.cir-weak-existence",
+        "dfm.calibration.cir-covariance-rigidity"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

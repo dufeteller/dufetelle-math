@@ -330,6 +330,10 @@ open LSV.Calibration.CIR
 #check Rigidity.Covariance.dirac
 #check Rigidity.covariance_of_tests
 #check Rigidity.point_mass
+#check FirstMoment.Sample.sublevel
+#check FirstMoment.Step.graph_ae
+#check FirstMoment.young_limit
+#check FirstMoment.Young.equation_thirty_eight
 ~~~
 
 ## Le bord du demi-axe
@@ -1139,7 +1143,14 @@ La convergence étroite des lois jointes et ces estimations de queues ne suffise
 * [L’identité pondérée](../LSV/Calibration/CIR/RigidityCovariance.lean) donne $G=\frac r{r+s}(S\otimes\alpha+\alpha\otimes S)$. On compare les deux orientations du produit de $r\alpha$ et de $S$, pondéré par $1/(r+s)$. Les marginales sont les mêmes. En testant par la densité de $r\alpha$ par rapport à $r\alpha+S$, on obtient une [intégrale de carré nulle](../LSV/Calibration/CIR/RigidityPair.lean). La [proportionnalité](../LSV/Calibration/CIR/RigidityProduct.lean) entraîne $r\alpha=\alpha(y)S$ puis $G=S\otimes\alpha$.
 * Sous la mesure $m\,d\mathcal Y$, la [variance](../LSV/Calibration/CIR/RigidityConstant.lean) de chaque probabilité $\widehat K(E)$ est nulle. L’égalité des noyaux vaut presque sûrement simultanément sur tous les boréliens. L’[inversion du biais](../LSV/Calibration/CIR/RigidityInverse.lean) utilise l’absence de masse en zéro pour retrouver $K$ et $m$. On conclut $\mathcal Y=\delta_{(\alpha,\alpha(y))}$.
 
-Ce théorème établit la rigidité sous l’hypothèse des covariances. L’existence d’une limite de type (38) et la preuve de (41) pour les approximations sont des étapes supplémentaires.
+Ce théorème établit la rigidité sous l’hypothèse des covariances. L’extraction dans (38) est démontrée ci-dessous. La preuve de (41) pour cette sous-suite reste nécessaire.
+
+## Extraction de la mesure de Young dans (38)
+
+[FirstMoment.young_limit](../LSV/Calibration/CIR/YoungLimit.lean) extrait une même sous-suite pour les lois jointes à toutes les dates et pour les couples $(K_n,m_n)$ sur la base $\beta$. La version intégrale [equation_thirty_eight](../LSV/Calibration/CIR/YoungLimit.lean) vaut pour tout test continu borné de $(t,x,K,m)$. La mesure limite est $\beta(dz)\mathcal Y_z(dK,dm)$.
+
+* On travaille dans [l’ensemble fermé des couples](../LSV/Calibration/CIR/YoungSpace.lean) vérifiant $K(|y|\wedge R)\le m$ pour tout $R\ge0$. Les ensembles $m\le M$ sont compacts par l’inégalité de Markov. La [structure polonaise et la mesurabilité](../LSV/Calibration/CIR/YoungBorel.lean) s’obtiennent en munissant les couples de la distance produit et en codant les fonctions de répartition aux points rationnels.
+* [Le choix des sections](../LSV/Calibration/CIR/YoungField.lean) remplace les sections exceptionnelles par $(\delta_1,1)$. Les [graphes normalisés](../LSV/Calibration/CIR/YoungGraph.lean) ont la première marginale $\beta/T$. [La tension](../LSV/Calibration/CIR/YoungTight.lean) résulte de (39). Après désintégration de la limite, le facteur $T$ restitue la masse initiale.
 
 ## Portée et vérification
 
