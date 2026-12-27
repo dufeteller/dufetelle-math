@@ -3356,6 +3356,31 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-flux-translation",
+      "title": "Weighted translation estimate for the true scalar price flux",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Morrey.uniform_translations",
+      "import_module": "LSV.Calibration.CIR.FluxTranslation",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "flux increments",
+        "weighted estimates",
+        "spatial regularity"
+      ],
+      "status": "certified",
+      "hypotheses": "Uniformly elliptic Lipschitz target family, a common spatial Hölder bound of exponent 0 < s < 1 on the price derivative at almost every date, and any real p > 1.",
+      "conclusion": "The pth power of the increment of G at displacement e√τ, divided by the unshifted price density to power p−1 and integrated on the strip, is bounded by C |e|^(sp) τ^(1−p/2) for small signed e.",
+      "proof": "Gaussian comparison and mixture Hölder control the ratio of translated densities. Apply the dyadic residual and derivative bounds at order 2p, transferring one residual and averaging the derivative along the price segment.",
+      "limits": "The bound is integrated in price and time. The displacement threshold and constant are independent of the chosen strip.",
+      "related": [
+        "dfm.calibration.cir-flux-bands",
+        "dfm.calibration.cir-flux-all-scales"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.cir-sharp-holder",
       "title": "Strong CIR calibration with a first moment above the improved spatial threshold",
       "domain": "mathematical-finance",

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Prove French CIR (6.6) for the actual price flux and signed shifts.
+  The estimate is uniform over price targets with common bounds and
+  applies to every real p > 1 and spatial exponent 0 < s < 1.
+
 - Prove English CIR Lemma 4 for arbitrary finite families of dyadic
   scales and C² homogeneous functions, including the derivative term
   in (53) and removal of the extra reference mass.

@@ -3288,6 +3288,23 @@ after `import LSV.Calibration.CIR.DynamicEight`. [Lean source](../LSV/Calibratio
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Weighted translation estimate for the true scalar price flux
+
+`dfm.calibration.cir-flux-translation` · Level B · Certified
+
+**Hypotheses.** Uniformly elliptic Lipschitz target family, a common spatial Hölder bound of exponent 0 < s < 1 on the price derivative at almost every date, and any real p > 1.
+
+**Conclusion.** The pth power of the increment of G at displacement e√τ, divided by the unshifted price density to power p−1 and integrated on the strip, is bounded by C |e|^(sp) τ^(1−p/2) for small signed e.
+
+**Formal proof.** Gaussian comparison and mixture Hölder control the ratio of translated densities. Apply the dyadic residual and derivative bounds at order 2p, transferring one residual and averaging the derivative along the price segment.
+
+**Scope.** The bound is integrated in price and time. The displacement threshold and constant are independent of the chosen strip.
+
+Lean declaration `LSV.Calibration.CIR.Morrey.uniform_translations`
+after `import LSV.Calibration.CIR.FluxTranslation`. [Lean source](../LSV/Calibration/CIR/FluxTranslation.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ## Open questions
 
 ### Unrestricted nonlinear uniqueness on the whole state space

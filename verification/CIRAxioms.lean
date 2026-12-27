@@ -1111,3 +1111,8 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.mass_witness
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.burden_of_flux
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.lemma_four
+#print axioms LSV.Calibration.CIR.DensityWindow.uniform
+#print axioms LSV.Calibration.CIR.DensityWindow.Admissible.shift
+#print axioms LSV.Calibration.CIR.Morrey.shifted_band
+#print axioms LSV.Calibration.CIR.Morrey.uniform_translations
+#print axioms LSV.Calibration.CIR.Morrey.estimate_six_six
