@@ -13638,6 +13638,55 @@
       "related": [
         "dfm.finance.cir-paired-vertical-jet"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-factor-square",
+      "title": "Analytic volatility transformation in the Euler derivative norm",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirFactorSquare_analyticAt",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRFactorSquare",
+      "keywords": [
+        "CIR",
+        "volatility",
+        "Euler derivative",
+        "bounded directions",
+        "analyticity"
+      ],
+      "hypotheses": "Factor directions consist of smooth volatility and drift increments e and b on the open positive half-line with e, b and y∂ᵧe bounded and continuous in time at every positive factor level. The three coordinates have a canonical zero extension.",
+      "conclusion": "The map Φξ sending (e,b) to (ξ²(e+e²/2),b) is analytic everywhere in the supremum norm of the three coordinates. Its Euler derivative is ξ²(1+e)y∂ᵧe. The odd part at ξ=1 is the identity.",
+      "proof": "Reconstruct the projections and the bilinear product by bounded coordinate observations. The product rule controls the Euler coordinate and gives the quadratic transformation on the normed direction space.",
+      "limits": "Only the factor coefficients enter this transformation.",
+      "related": [
+        "dfm.finance.cir-total-vertical-flux"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-analytic-vertical-flux",
+      "title": "Analytic normalized vertical source on the physical two-weight domain",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirPairedEnergyJet_analyticVerticalFlux",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRAnalyticVerticalFlux",
+      "keywords": [
+        "CIR",
+        "Bochner space",
+        "two weights",
+        "vertical current",
+        "analyticity"
+      ],
+      "hypotheses": "Shape ν above one, positive rate, T ≥ 0, locally finite energy measures, arbitrary paired order n, factor directions and a paired energy state.",
+      "conclusion": "The full vertical flux is jointly analytic in the direction p and state u. It equals L(Φξ p)+F(Φξ p,u), with operator norms bounded by C√T and C respectively where C = cirTotalVerticalFluxConstant ν rate 1. Every realized weak price derivative and the explicit bound on the full source are retained.",
+      "proof": "The heavy order-zero observation determines the entire paired source. Reading the odd part at ξ=1 isolates the linear coefficient dependence. Affine dependence on the state and the unit-ball estimate give the two bounded operators, then the analytic transformation recovers all coefficients.",
+      "limits": "The result concerns the additional vertical factor current. It does not construct the full joint price and covariance perturbations.",
+      "related": [
+        "dfm.finance.cir-factor-square",
+        "dfm.finance.cir-total-vertical-flux"
+      ]
     }
   ],
   "open_questions": [

@@ -128,6 +128,10 @@ import Foundations.Analysis.ObservedOrbitJetLinearity
 import Foundations.Analysis.PairedJetLinearity
 import Foundations.Analysis.ObservedBilinear
 import Foundations.Analysis.ObservedAffineBilinear
+import Foundations.Analysis.ObservedOddFlux
+import Foundations.Analysis.VerticalPairField
+import Foundations.Analysis.VerticalPairLinearity
+import Foundations.Analysis.AnalyticVerticalFamily
 import Foundations.Analysis.LinearRelations
 import Foundations.Analysis.AnalyticFluxCombination
 import Foundations.Analysis.UniformQuadraticBranch

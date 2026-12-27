@@ -5410,6 +5410,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPairedMarkedMoment`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analytic normalized vertical source on the physical two-weight domain
+
+`dfm.finance.cir-analytic-vertical-flux` · Level B · Certified
+
+**Hypotheses.** Shape ν above one, positive rate, T ≥ 0, locally finite energy measures, arbitrary paired order n, factor directions and a paired energy state.
+
+**Conclusion.** The full vertical flux is jointly analytic in the direction p and state u. It equals L(Φξ p)+F(Φξ p,u), with operator norms bounded by C√T and C respectively where C = cirTotalVerticalFluxConstant ν rate 1. Every realized weak price derivative and the explicit bound on the full source are retained.
+
+**Formal proof.** The heavy order-zero observation determines the entire paired source. Reading the odd part at ξ=1 isolates the linear coefficient dependence. Affine dependence on the state and the unit-ball estimate give the two bounded operators, then the analytic transformation recovers all coefficients.
+
+**Scope.** The result concerns the additional vertical factor current. It does not construct the full joint price and covariance perturbations.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPairedEnergyJet_analyticVerticalFlux`
+after `import DufetelleMath.MathematicalFinance.CIRAnalyticVerticalFlux`. [Lean source](../DufetelleMath/MathematicalFinance/CIRAnalyticVerticalFlux.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic propagation of a frozen CIR physical pivot
 
 `dfm.finance.cir-frozen-analytic-pivot-propagation` · Level B · Certified
@@ -5509,6 +5526,23 @@ after `import DufetelleMath.MathematicalFinance.CIRForwardIncrementFamilies`. [L
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirPairedEnergyJet_markedExpansion`
 after `import DufetelleMath.MathematicalFinance.CIRPhysicalMarkedExpansion`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalMarkedExpansion.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Analytic volatility transformation in the Euler derivative norm
+
+`dfm.finance.cir-factor-square` · Level B · Certified
+
+**Hypotheses.** Factor directions consist of smooth volatility and drift increments e and b on the open positive half-line with e, b and y∂ᵧe bounded and continuous in time at every positive factor level. The three coordinates have a canonical zero extension.
+
+**Conclusion.** The map Φξ sending (e,b) to (ξ²(e+e²/2),b) is analytic everywhere in the supremum norm of the three coordinates. Its Euler derivative is ξ²(1+e)y∂ᵧe. The odd part at ξ=1 is the identity.
+
+**Formal proof.** Reconstruct the projections and the bilinear product by bounded coordinate observations. The product rule controls the Euler coordinate and gives the quadratic transformation on the normed direction space.
+
+**Scope.** Only the factor coefficients enter this transformation.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirFactorSquare_analyticAt`
+after `import DufetelleMath.MathematicalFinance.CIRFactorSquare`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFactorSquare.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
