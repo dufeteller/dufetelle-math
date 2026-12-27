@@ -713,3 +713,7 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.Regularization.Family.Narrow.Joint.price_subsequence
 #print axioms LSV.Calibration.CIR.Regularization.Family.Narrow.Joint.root_energy
 #print axioms LSV.Calibration.CIR.Regularization.Family.Narrow.Joint.strip_energy
+#print axioms LSV.Calibration.CIR.Reference.Curve.weak_solution
+#print axioms LSV.Calibration.CIR.Reference.Curve.WeakSolution.strong_plain
+#print axioms LSV.Calibration.CIR.Regularization.Family.realize
+#print axioms LSV.Calibration.CIR.Regularization.theorem_four

@@ -2944,6 +2944,32 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-dynamic-strong",
+      "title": "Conditional strong calibration from the dynamic inverse-moment criterion",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Regularization.theorem_four",
+      "import_module": "LSV.Calibration.CIR.TheoremFour",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "conditional moment",
+        "strong existence",
+        "regularization"
+      ],
+      "status": "certified",
+      "hypotheses": "Spatially Lipschitz correlation, finite initial price and factor second moment, nonnegative initial factor and p greater than two. Condition (M) is tested on the selected regularizations.",
+      "conclusion": "For every sufficiently large time power the selected family satisfying (M) has bounded energy and admits a calibrated limiting weak solution with a strong realization of the same law for every admissible convention.",
+      "proof": "Absorb the signed term, extract the joint density, pass the generator and both root energies to the limit, then apply superposition and comparison to the physical curve.",
+      "limits": "This is a sufficient criterion. No unconditional inverse-moment estimate or nonlinear uniqueness is assumed to follow.",
+      "related": [
+        "dfm.calibration.cir-regular-balance",
+        "dfm.calibration.cir-regular-energy",
+        "dfm.calibration.cir-weak-price-energy"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

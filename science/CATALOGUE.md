@@ -908,6 +908,23 @@ after `import LSV.Calibration.CIR.Partition`. [Lean source](../LSV/Calibration/C
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Conditional strong calibration from the dynamic inverse-moment criterion
+
+`dfm.calibration.cir-dynamic-strong` · Level B · Certified
+
+**Hypotheses.** Spatially Lipschitz correlation, finite initial price and factor second moment, nonnegative initial factor and p greater than two. Condition (M) is tested on the selected regularizations.
+
+**Conclusion.** For every sufficiently large time power the selected family satisfying (M) has bounded energy and admits a calibrated limiting weak solution with a strong realization of the same law for every admissible convention.
+
+**Formal proof.** Absorb the signed term, extract the joint density, pass the generator and both root energies to the limit, then apply superposition and comparison to the physical curve.
+
+**Scope.** This is a sufficient criterion. No unconditional inverse-moment estimate or nonlinear uniqueness is assumed to follow.
+
+Lean declaration `LSV.Calibration.CIR.Regularization.theorem_four`
+after `import LSV.Calibration.CIR.TheoremFour`. [Lean source](../LSV/Calibration/CIR/TheoremFour.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Consecutive smooth conditional masses (10.4)
 
 `dfm.calibration.cir-dynamic-compensation` · Level B · Certified
