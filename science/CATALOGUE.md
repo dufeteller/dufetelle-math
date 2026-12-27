@@ -6481,6 +6481,40 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformFluxPriceInitialInterv
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Corollary 19.2 for the compensated Gaussian reference on a fixed horizon
+
+`dfm.finance.cir-compensated-positive-factor-markets` · Level B · Certified
+
+**Hypotheses.** Positive price scale below the order-independent frozen Gaussian cap, initial exponent and gamma shape above one, positive rate, volatility and horizon, jet index n at least two.
+
+**Conclusion.** The analytic calibrated state and all finite signed marked prices with their adjoints and quadratic remainders are realized on continuous interior martingale laws. The same coefficient radius gives the positive-factor profile P1 through P4 on every initial interval with the original gamma entrance and a strict Feller margin.
+
+**Formal proof.** Specialize the interior pricing branch, retain its coefficient ball, and use the exact positive-factor profile for the restricted reference correlation at each initial duration. Measurability follows from continuity at fixed price and measurability at fixed time.
+
+**Scope.** The parameter neighborhood can depend on the initial interval. P3 requires price-independent variance. The positive profile uses bounded first factor derivatives of the variance and correlation perturbations. State uniqueness is local in the normalized equation. General uniqueness in law is outside the result.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_positiveFactorMarkets`
+after `import DufetelleMath.MathematicalFinance.CIRPositiveFactorMarkets`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPositiveFactorMarkets.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Corollary 19.2 for the pointwise stationary reference on a positive initial horizon
+
+`dfm.finance.cir-stationary-positive-factor-markets` · Level B · Certified
+
+**Hypotheses.** Positive price scale below the stationary local cap, exponent and gamma shape above one, positive rate, volatility and horizon. Reference correlation strictly bounded away from unit modulus, continuous in time at each price, with bounded spatial derivatives through s+3, s at least four.
+
+**Conclusion.** The analytic calibrated state and all finite signed marked prices with their adjoints and quadratic remainders are realized on continuous interior martingale laws. The same coefficient radius gives the positive-factor profile P1 through P4 on every initial interval with the original gamma entrance and a strict Feller margin.
+
+**Formal proof.** Specialize the interior pricing branch, retain its coefficient ball, and use the exact positive-factor profile for the restricted reference correlation at each initial duration. Measurability follows from continuity at fixed price and measurability at fixed time.
+
+**Scope.** The duration is local, with a parameter neighborhood for each interval. P3 requires price-independent variance. The positive profile uses bounded first factor derivatives of the variance and correlation perturbations. State uniqueness is local in the normalized equation. General uniqueness in law is outside the result.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_positiveFactorMarkets`
+after `import DufetelleMath.MathematicalFinance.CIRPositiveFactorMarkets`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPositiveFactorMarkets.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Correlated principal coercivity for the moving CIR gamma pivot
 
 `dfm.finance.cir-moving-principal-coercivity` · Level B · Certified
@@ -9096,6 +9130,23 @@ after `import DufetelleMath.MathematicalFinance.PointStartGaussianTrace`. [Lean 
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirPairedFluxJet_ext_heavy_zero`
 after `import DufetelleMath.MathematicalFinance.CIRWeakFluxJetExt`. [Lean source](../DufetelleMath/MathematicalFinance/CIRWeakFluxJetExt.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### The positive-factor contract and the unchanged gamma entrance for the full perturbation ball
+
+`dfm.finance.cir-perturbed-positive-profile` · Level B · Certified
+
+**Hypotheses.** Nonnegative duration, positive gamma shape and rate, initial price exponent above one, a measurable base correlation with a nonnegative absolute bound, and the coefficient ball in the gamma parametrization. The variance perturbation for P3 is independent of price. Its first factor derivative and that of the correlation perturbation have a common finite bound.
+
+**Conclusion.** One parameter set per derivative bound satisfies the strict Feller threshold. The original product law has all positive factor moments, all required inverse moments and integrable spot. Each admissible direction gives a PositiveInput satisfying P1 through P4 with the exact drift, volatility, variance and correlation on the physical half-plane.
+
+**Formal proof.** Use the coefficient inequalities and the lower bound on the variance multiplier, differentiate the log variance and correlation on the open half-line, and use compact-interval Lipschitz estimates. Compare the reduced exponent with the gamma shape and integrate against the unchanged entrance.
+
+**Scope.** The unweighted vertical derivative bounds for the joint fields come from the smooth perturbation profile. They do not follow from the horizontal direction norm. The initial assertion uses PositiveInitialData, with an integrable spot, and makes no all-orders exponential moment claim for prices.
+
+Lean declaration `DufetelleMath.MathematicalFinance.IsCIRPerturbedCoefficientBall.positiveProfile`
+after `import DufetelleMath.MathematicalFinance.CIRPerturbedPositiveProfile`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedPositiveProfile.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
