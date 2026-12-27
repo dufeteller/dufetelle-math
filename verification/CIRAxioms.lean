@@ -760,3 +760,25 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_eighty_three
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.signed_square
 #print axioms LSV.Calibration.CIR.Extension.corollary_two
+
+namespace CIRLoadingClient
+open MeasureTheory LSV.Calibration LSV.Calibration.CIR
+open V5.CIRLoading (data index)
+
+example {F : V5.CIRLoading.Inputs} {A : V5.Target (data F)} {O : V5.CIRLoading.Orders F}
+    {B : V5.Bounds O.potential (V5.CIRLoading.directions F)} {μ : ProbabilityMeasure (ℝ × ℝ)}
+    {Q : ℝ → ProbabilityMeasure ℝ} (S : V5.Solution A B μ Q) {y : ℝ} (hg : 0 < F.g₂)
+    (hy : 0 < y) (hs : ∀ᵐ z ∂(μ : Measure (ℝ × ℝ)), z.2 = y) (hν : index F ≤ 3) :
+    ¬Integrable (Loading.energy F) (S.law : Measure (LSV.Interval.Clock.Paths (data F).T)) :=
+  fun hi => hν.not_gt ((Loading.expected_energy S hg hy hs).mp hi)
+
+end CIRLoadingClient
+#print axioms LSV.Calibration.CIR.Loading.factor_transition
+#print axioms LSV.Calibration.CIR.Loading.finite
+#print axioms LSV.Calibration.CIR.Loading.initial_iff
+#print axioms LSV.Calibration.CIR.Loading.conditional
+#print axioms LSV.Calibration.CIR.Loading.first_bound
+#print axioms LSV.Calibration.CIR.Loading.sharp
+#print axioms LSV.Calibration.CIR.Loading.uniform
+#print axioms LSV.Calibration.CIR.Loading.finite_path
+#print axioms LSV.Calibration.CIR.Loading.expected_energy

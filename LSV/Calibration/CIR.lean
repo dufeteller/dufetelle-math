@@ -56,6 +56,7 @@ import LSV.Calibration.CIR.TheoremDispersion
 import LSV.Calibration.CIR.FixedExistence
 import LSV.Calibration.CIR.LinearFamily
 import LSV.Calibration.CIR.DirectCriterion
+import LSV.Calibration.CIR.LoadingBracket
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line

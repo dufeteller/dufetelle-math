@@ -1843,6 +1843,23 @@ after `import LSV.Calibration.CIR.RegularFamily`. [Lean source](../LSV/Calibrati
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Sharp expected integrated diffusion cost of a reciprocal CIR factor
+
+`dfm.calibration.cir-reciprocal-energy` · Level B · Certified
+
+**Hypotheses.** Selected V5 CIR loading solution with positive reciprocal loading and deterministic strictly positive initial factor.
+
+**Conclusion.** The time integral of the squared reciprocal diffusion coefficient is pathwise finite, and integrable exactly for CIR index above three.
+
+**Formal proof.** Compute the factor transition via exponential probes, apply the sharp Mellin criterion and the uniform Laplace integral estimate, then use Fubini in both directions.
+
+**Scope.** The statement tests the diffusion integral itself. It does not assert an Ito transformation of the path law.
+
+Lean declaration `LSV.Calibration.CIR.Loading.expected_energy`
+after `import LSV.Calibration.CIR.LoadingBracket`. [Lean source](../LSV/Calibration/CIR/LoadingBracket.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Signed energy estimate for the limiting CIR gradients
 
 `dfm.calibration.cir-signed-energy` · Level B · Certified

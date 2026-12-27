@@ -103,6 +103,9 @@
 - Prove weak and strong existence for the V5 class with a spatially
   Lipschitz target. Include the multiplicative and logarithmic examples,
   the physical conditional moment and the pointwise correlation rotation.
+- Transfer the CIR transform to V5 loadings. Prove the positive-date
+  conditional mean, sharp inverse moments and the index-three threshold
+  for the expected integral of the squared reciprocal diffusion.
 - Give one Borel conditional variance version at every integrable date,
   with discounted Lyapunov control and agreement in the occupation measure.
 - Prove §2.5.4 for Jacobi variance with two independent boundary powers

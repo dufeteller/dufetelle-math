@@ -247,6 +247,13 @@ open LSV.Calibration.CIR
 #check Quadratic.Construction.estimate_eighty_three
 #check Quadratic.Construction.signed_square
 #check Extension.corollary_two
+#check Loading.factor_transition
+#check Loading.conditional
+#check Loading.initial_iff
+#check Loading.first_bound
+#check Loading.sharp
+#check Loading.uniform
+#check Loading.expected_energy
 ~~~
 
 ## Le bord du demi-axe
@@ -931,6 +938,14 @@ La [sélection des solutions](../LSV/Calibration/CIR/LinearFamily.lean) fixe un 
 * Pour (82), [la formule de Mellin](../LSV/Calibration/CIR/MellinBound.lean) et [l’intégration en temps](../LSV/Calibration/CIR/MellinTime.lean) contrôlent le moment inverse d’ordre $p<\nu$. Le [potentiel auxiliaire](../LSV/Calibration/CIR/ShiftedPower.lean) $(1+y)^b$ est admissible même pour $1<b<2$. Une [solution témoin](../LSV/Calibration/CIR/ShiftedSequence.lean) et l’[identité des lois du facteur](../LSV/Calibration/CIR/FactorTransfer.lean) suffisent pour le moment positif intégré. On applique [Jensen sur chaque fibre](../LSV/Calibration/CIR/ConditionalPower.lean), puis [l’inégalité à trois exposants](../LSV/Calibration/CIR/DirectExponents.lean). La [borne obtenue](../LSV/Calibration/CIR/DirectBudget.lean) porte sur l’intégrale de $(1+J^2)(1+M)(1+D)$ pour $D=\mathbb E[Y^{-1}\mid X]$.
 * Pour (83), soit $B=\int h^2/(y+\varepsilon)$. Les multiplicateurs normalisés $a=M/y$ et $x=1/(B(y+\varepsilon))$ ont même moyenne un sous $h^2\,dy$. L’identité $x-(1-MB)/(\varepsilon B)=(y/\varepsilon)(a-x)$ donne la [contraction des variances](../LSV/Calibration/CIR/ReciprocalVariance.lean). Le [centrage de la dérivée](../LSV/Calibration/CIR/ReciprocalGradient.lean) donne $|\partial_x\log B|^2\le(MD-1)X$.
 * La [limite de $B$](../LSV/Calibration/CIR/Reciprocal.lean) vaut $1/M$. L’[intégration par parties et le passage à la limite](../LSV/Calibration/CIR/ReciprocalPairing.lean) donnent $4|\int t^m(\partial_t q)\log M|^2\le C N$ uniformément. L’absorption dans (44) fournit la borne d’énergie de la famille.
+
+## Modèles en coordonnée CIR du texte général anglais (§2.5.5)
+
+Le module [LoadingTransform](../LSV/Calibration/CIR/LoadingTransform.lean) applique l’équation de la [V5](CALIBRATION_V5.md) à des exponentielles tronquées du facteur et établit sa loi de transition pour les trois choix de variance. [Loading.conditional](../LSV/Calibration/CIR/LoadingDates.lean) applique la même version borélienne de l’espérance conditionnelle à **toute date strictement positive**. Pour $g_2>0$, [Loading.initial_iff](../LSV/Calibration/CIR/LoadingDates.lean) donne l’équivalence entre intégrabilité de la variance initiale et $\mathbb E[Y_0^{-1}]<\infty$ sous les hypothèses initiales de la V5.
+
+* [Loading.first_bound](../LSV/Calibration/CIR/LoadingMoments.lean) donne $\mathbb E[Y_t^{-1}]\le 1/(c_t(\nu-1))$ à chaque date positive, avec $c_t=\sigma^2(1-e^{-\kappa t})/(2\kappa)$. On intègre la majoration de la transformée affine, indépendamment de la loi initiale.
+* Pour $D_t=g_2^2/Y_t$, $g_2>0$ et $p>0$, [Loading.sharp](../LSV/Calibration/CIR/LoadingMoments.lean) donne $\mathbb E[D_t^p]<\infty$ si et seulement si $p<\nu$. [Loading.uniform](../LSV/Calibration/CIR/LoadingMoments.lean) majore ces moments uniformément pour $0<t\le T$ lorsque $Y_0$ est une constante strictement positive.
+* Dans ce dernier cas, [Loading.expected_energy](../LSV/Calibration/CIR/LoadingBracket.lean) donne l’intégrabilité de $\int_0^T ((\sigma/g_2)D_t^{3/2})^2\,dt$ si et seulement si $\nu>3$. [Loading.finite_path](../LSV/Calibration/CIR/LoadingBracket.lean) donne sa finitude trajectorielle presque sûre même en dessous du seuil. Le résultat porte directement sur cette intégrale. Son identification comme crochet du processus transformé demanderait en plus la formule d’Itô pour ce changement de processus.
 
 ## Portée et vérification
 
