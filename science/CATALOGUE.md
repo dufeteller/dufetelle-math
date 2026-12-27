@@ -1911,6 +1911,23 @@ after `import LSV.Calibration.CIR.Corollary`. [Lean source](../LSV/Calibration/C
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Strong CIR realization with conditional dispersion
+
+`dfm.calibration.cir-dynamic-dispersion` · Level B · Certified
+
+**Hypotheses.** An elliptic spatially Lipschitz target, spatially Lipschitz correlation separated from ±1, integrable initial price, nonnegative initial variance with finite second moment, (M) with exponent above one and (10.16) on the selected family.
+
+**Conclusion.** The regularized energies are uniformly bounded. The limiting calibrated solution admits a strong realization under either applicable noise convention.
+
+**Formal proof.** The first flux gains a square root of the truncated mass. This lowers the localization cost to the square root of the band level. The fourth score moment controls the regular term.
+
+**Scope.** Both uniform conditions concern the same selected approximations. The comparison here fixes the selected law.
+
+Lean declaration `LSV.Calibration.CIR.Regularization.theorem_four_dispersion`
+after `import LSV.Calibration.CIR.TheoremDispersion`. [Lean source](../LSV/Calibration/CIR/TheoremDispersion.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Strong calibrated CIR realization under a spatial second derivative bound
 
 `dfm.calibration.cir-strong-second` · Level B · Certified

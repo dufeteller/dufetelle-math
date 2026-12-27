@@ -717,3 +717,8 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.Reference.Curve.WeakSolution.strong_plain
 #print axioms LSV.Calibration.CIR.Regularization.Family.realize
 #print axioms LSV.Calibration.CIR.Regularization.theorem_four
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.dispersion_control
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.dispersion_burden
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.dispersion_twelve
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.dispersion_energy
+#print axioms LSV.Calibration.CIR.Regularization.theorem_four_dispersion

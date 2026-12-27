@@ -45,7 +45,7 @@ open LogApprox (clock)
 
 variable (A : Gate.Room D.T j c d) {ε : ℝ} {Q : Field}
 
-variable (s : Dynamic.Tuning p 1 (decay P)) {B H : ℝ}
+variable {w : ℝ} (s : Dynamic.Tuning p w (decay P)) {B H : ℝ}
 
 
 def localPart (j : ℕ) := trim D.T j (fun z => U.β z*U.jump n i z)

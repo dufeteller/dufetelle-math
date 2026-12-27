@@ -45,10 +45,10 @@ open LogApprox (clock)
 
 variable (A : Gate.Room D.T j c d) {ε : ℝ} {Q : Field}
 
-variable (s : Dynamic.Tuning p 1 (decay P)) {B H : ℝ}
+variable {w : ℝ} (s : Dynamic.Tuning p w (decay P)) {B H : ℝ}
 
 
-structure Decomposition (s : Dynamic.Tuning p 1 (decay P)) (B l : ℝ) (j : ℕ)
+structure Decomposition (s : Dynamic.Tuning p w (decay P)) (B l : ℝ) (j : ℕ)
     (Q b e : Field) : Prop where
   smooth : ContDiff ℝ ∞ e
   small : ∀ z, |e z| ≤ 2*l

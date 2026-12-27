@@ -88,6 +88,8 @@
   with strongly convergent dual tests on compact interior boxes.
   Prove Theorem 4 under (M), including calibrated paths and strong
   realization for both admissible noise conventions.
+  Prove the variant in §10.6 with inverse exponent above one under
+  the uniform conditional dispersion bound (10.16).
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale
   kernel comparison, dyadic score estimates, normalized coefficients,
   penalized conditional entropy and comparison at a fixed law.

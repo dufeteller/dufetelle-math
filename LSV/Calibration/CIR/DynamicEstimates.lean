@@ -15,6 +15,11 @@ open V5.Parabolic (Field)
 open CIR.Dynamic (Budget)
 open Sequence.Limit (WeakSolution)
 open LSV.Interval (Cylinder Model)
+theorem Dynamic.Tuning.gt_one {p w ξ : ℝ} (s : Dynamic.Tuning p w ξ) : 1 < p := by
+  have hb : s.b < 1/2 := by linarith [s.room,one_div_pos.mpr s.P_pos]
+  by_contra! h
+  nlinarith [s.positive,s.small.1,s.moment,s.threshold]
+
 namespace Quadratic.Construction
 variable {D : Market} {P : Parameters} {μ : ProbabilityMeasure (ℝ × ℝ)} {m : ℕ}
   (U : Construction D P μ m) {z : ℝ × ℝ} {K p : ℝ}
@@ -45,7 +50,7 @@ def Expenses (P : Parameters) (T u p K H : ℝ) (m : ℕ) : Finset ℝ :=
   {1, mass T m+2+H, boundaryCost P T m, (3*C P.ν)^p*K, lag P, currentCost P u,
     4*rateCost P u*(mass T m+2+H)}
 
-def Local (B : ℝ) :=
+def Local {w : ℝ} (s : Dynamic.Tuning p w (decay P)) (B : ℝ) :=
   s.Estimates U.law B (Λ n) U.N (radius n) (radius i)⁻¹ (U.jump n i)
     (U.flowDelta n i) (U.sourceDelta n i) U.scale (U.ω n) (U.inverseCost p)
 

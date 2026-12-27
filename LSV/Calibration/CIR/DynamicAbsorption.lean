@@ -39,7 +39,7 @@ variable {b e : Field} {l : ℝ}
 variable (s : Dynamic.Tuning p 1 (decay P)) {B H : ℝ}
 
 
-def threshold := max P.ν (2*s.P)
+def threshold {w : ℝ} (s : Dynamic.Tuning p w (decay P)) := max P.ν (2*s.P)
 
 theorem uniform_layers (D : Market) (K : ℝ)
     (hi : Integrable (fun z => z.2^2) (μ : Measure (ℝ × ℝ))) :

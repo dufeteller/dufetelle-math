@@ -45,7 +45,7 @@ open LogApprox (clock)
 
 variable (A : Gate.Room D.T j c d) {ε : ℝ} {Q : Field}
 
-variable (s : Dynamic.Tuning p 1 (decay P)) {B H : ℝ}
+variable {w : ℝ} (s : Dynamic.Tuning p w (decay P)) {B H : ℝ}
 
 
 def LocalResolutions (B : ℝ) :=
@@ -57,7 +57,7 @@ theorem weak_layers (hw : Integrable U.burden U.law)
     (hB : 0 < B) (hL : ∀ n i, U.Local n i s B)
     (hr : U.LocalResolutions s B) :
     Nonempty (s.LayerData U.law B U.N U.singular (U.inverseCost p)) := by
-  refine ⟨bins P,U.part,U.double_telescope (s.index rfl).le h,?_⟩
+  refine ⟨bins P,U.part,U.double_telescope s.gt_one.le h,?_⟩
   intro n i _
   have E := hL n i
   refine ⟨_,_,_,_,_,E,?_⟩
@@ -81,7 +81,7 @@ theorem weak_layers (hw : Integrable U.burden U.law)
     (by positivity : 0 ≤ B*Λ n*√(radius n)) E.energy E.boundary E.moment
     hs.time E.density h₁).1
   have hc := (s.pairing hn hr' hi one_pos
-    (by positivity : 0 ≤ B*Λ n*((radius i)⁻¹)^(1:ℝ)) E.energy E.boundary E.moment
+    (by positivity : 0 ≤ B*Λ n*((radius i)⁻¹)^w) E.energy E.boundary E.moment
     hs.price E.flux h₂).1
   exact ⟨_,_,_,hs,U.local_transfer n i s hw hp hk hd hj hu ha hc,h₁,h₂,h₃⟩
 end Quadratic.Construction

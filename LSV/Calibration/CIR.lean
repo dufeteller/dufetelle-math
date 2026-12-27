@@ -52,6 +52,7 @@ import LSV.Calibration.CIR.FamilyCalibration
 import LSV.Calibration.CIR.FamilyMarginal
 import LSV.Calibration.CIR.FamilyEnergy
 import LSV.Calibration.CIR.TheoremFour
+import LSV.Calibration.CIR.TheoremDispersion
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line
