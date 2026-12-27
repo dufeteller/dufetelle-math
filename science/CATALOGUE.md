@@ -5274,6 +5274,23 @@ after `import DufetelleMath.MathematicalFinance.CIRHeavyLightLocalForm`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### All one-date marginals of the perturbed continuous path law from its weak total state
+
+`dfm.finance.cir-perturbed-total-marginal` · Level B · Certified
+
+**Hypotheses.** Shape above one, positive rate and duration, locally finite central light measure, a realized perturbed path, unique form values and a form profile for a regular band reference positive in the interior. A shifted light state starts at the constant one and solves the perturbed equation for a moving ratio of that same reference.
+
+**Conclusion.** At every date including both endpoints the marginal of the continuous law is the moving price-gamma measure weighted by the positive part of one plus the continuous light trace.
+
+**Formal proof.** Identify the two ratio derivatives on the open interval. Apply uniqueness of the dual derivative to the form equation and the state equation, identify the shifted pivot trace and then evaluate the transition kernel from the unit density.
+
+**Scope.** The result requires weak total-state witnesses. It concerns a law realizing the chosen form operators and makes no uniqueness assertion for unrelated laws.
+
+Lean declaration `DufetelleMath.MathematicalFinance.IsCIRPerturbedRealizedPath.totalMarginal`
+after `import DufetelleMath.MathematicalFinance.CIRPerturbedTotalMarginal`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedTotalMarginal.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### An explicit Feller budget for perturbed CIR factors
 
 `dfm.finance.perturbed-cir-feller-budget` · Level B · Certified
@@ -8946,6 +8963,23 @@ after `import DufetelleMath.MathematicalFinance.CIRScalarJetFibreProducts`. [Lea
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Transfer from the perturbed jet adjoint to analytic path expectations
+
+`dfm.finance.cir-perturbed-jet-path-transfer` · Level B · Certified
+
+**Hypotheses.** Shape above one, positive rate and duration, locally finite band measures, scalar jet order at least two, pricing reference and covariance jet identities of order at least two for every time measure. The given jet branch realizes the state condition and the pricing observation.
+
+**Conclusion.** The same state relation has an analytic realization with the two scalar fields and original coefficient directions, the analytic correction profiles and one family of continuous path laws supporting analytic prices, marked adjoints and quadratic remainders for all finite grids.
+
+**Formal proof.** Test covariance jets against Dirac measures. Use the physical four-term evolution at every nearby parameter and the regularity of the pricing reference. Transfer the resulting path observation to the same analytic pair at the central band.
+
+**Scope.** Agreement of the single-date marginals with the total state requires its weak equation and positivity of the reference ratio.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPathJetTransfer`
+after `import DufetelleMath.MathematicalFinance.CIRPathJetTransfer`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPathJetTransfer.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Transition kernels and a coordinate law for the perturbed CIR evolution
 
 `dfm.finance.cir-perturbed-coordinate-law` · Level B · Certified
@@ -9504,6 +9538,23 @@ after `import DufetelleMath.MathematicalFinance.CIRBandEvolution`. [Lean source]
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirPhysicalPairedSolve_unique`
 after `import DufetelleMath.MathematicalFinance.CIRPhysicalPairedSolveUnique`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalPairedSolveUnique.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Uniqueness of the dual derivative in the perturbed total-state equation
+
+`dfm.finance.cir-perturbed-derivative-unique` · Level B · Certified
+
+**Hypotheses.** Shape above one, positive rate and horizon, locally finite central light measure, a strictly positive reference ratio at the given date and two instances of the perturbed equation for the same coefficients, ratio, time derivative of the ratio and energy vector.
+
+**Conclusion.** The two continuous linear functionals representing the time derivative of the state are equal.
+
+**Formal proof.** Recover the score and reaction by division by the positive ratio. Identify the horizontal corrections using the unique joint directions and the score equality almost everywhere, identify the vertical current, then cancel the common source in the frozen equation.
+
+**Scope.** This is pointwise uniqueness of the derivative for a fixed state. It does not assert uniqueness of the nonlinear market branch or of arbitrary stochastic solutions.
+
+Lean declaration `DufetelleMath.MathematicalFinance.IsCIRPerturbedEquationAt.derivative_unique`
+after `import DufetelleMath.MathematicalFinance.CIRPerturbedDerivativeUnique`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedDerivativeUnique.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
