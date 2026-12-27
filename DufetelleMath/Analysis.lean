@@ -220,6 +220,7 @@ import Foundations.Analysis.LocalMarkedPrice
 import Foundations.Analysis.IntegratedBilinearEvaluation
 import Foundations.Analysis.BilinearPriceAdjoint
 import Foundations.Analysis.FactorBarrier
+import Foundations.Analysis.UniformFactorBarrier
 import Foundations.Analysis.PivotShiftTrace
 import Foundations.Analysis.InitialPivotTracePerturbation
 import Foundations.Analysis.InitialPivotTraceCorrectionIdentity

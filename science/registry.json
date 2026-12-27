@@ -14889,6 +14889,77 @@
         "dfm.finance.cir-perturbed-market-marginal",
         "dfm.finance.cir-perturbed-jet-path-transfer"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-perturbed-factor-barrier",
+      "title": "One smooth boundary barrier sequence for the full ball of factor perturbations",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.IsCIRPerturbedCoefficientBall.barrier",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPerturbedBarrier",
+      "keywords": [
+        "CIR",
+        "Feller margin",
+        "factor barrier",
+        "boundary"
+      ],
+      "hypotheses": "Positive rate and a perturbed coefficient ball in the gamma parametrization with its strict Feller inequality.",
+      "conclusion": "A single sequence of smooth compact tests is one at zero, takes values in the unit interval on the nonnegative axis, vanishes in the limit at every positive point, and has factor generator bounded above by C/(n+1) uniformly over all time intervals, orders and directions in the ball.",
+      "proof": "The direction norm bounds the drift between two affine functions and bounds half the squared volatility by the lower drift intercept times the factor. Use a shifted logarithmic profile, with a uniform bound on the compact transition region.",
+      "limits": "The bound concerns the factor generator on the nonnegative axis. Passage to continuous paths uses the history equations.",
+      "related": [
+        "dfm.finance.cir-calibrated-path-transfer"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-perturbed-factor-probes",
+      "title": "Removal of the price cutoff in the perturbed factor generator inequality",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirPerturbedFactorProbes",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPerturbedFactorProbe",
+      "keywords": [
+        "CIR",
+        "perturbed generator",
+        "cutoff",
+        "finite history"
+      ],
+      "hypotheses": "Bounded measurable covariance and observation fields, physical perturbation directions and a compact smooth factor test with a uniform nonnegative upper bound on its one-dimensional generator.",
+      "conclusion": "Compact smooth planar tests bounded by the absolute factor test eventually agree with it at every point. Their joint generator has the same upper bound up to L/(n+1) on the nonnegative half-plane.",
+      "proof": "Use expanding plateaus in the price coordinate. The coefficient envelope has linear growth in the factor. Compact support absorbs this growth for the test and its derivative, leaving only the vanishing plateau derivatives.",
+      "limits": "This is a one-sided estimate. No pathwise price bound is assumed.",
+      "related": [
+        "dfm.finance.cir-perturbed-factor-barrier"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-perturbed-factor-positive",
+      "title": "Strict positivity at all times on one event for the perturbed pricing law",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.IsCIRPerturbedRealizedPath.factorPositive",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPerturbedFactorPositive",
+      "keywords": [
+        "CIR",
+        "nonattainment",
+        "continuous paths",
+        "perturbed pricing"
+      ],
+      "hypotheses": "Positive duration and rate, locally finite central light measure, a direction in the coefficient ball, bounded measurable covariance and scalar fields and a continuous path law realizing the perturbed pricing evolution.",
+      "conclusion": "Almost every continuous path of this pricing law has strictly positive factor at every date of the closed interval.",
+      "proof": "Absolute continuity of evaluation laws gives positivity separately at each fixed date. Pass from compact planar tests to the factor inequality on finite histories. The common smooth barriers and path continuity then exclude all zero crossings on one event of probability one.",
+      "limits": "The proof concerns the constructed continuous law and does not establish uniqueness in law. It requires no inverse moment of the initial distribution.",
+      "related": [
+        "dfm.finance.cir-perturbed-factor-barrier",
+        "dfm.finance.cir-perturbed-factor-probes",
+        "dfm.finance.cir-calibrated-path-transfer"
+      ]
     }
   ],
   "open_questions": [
