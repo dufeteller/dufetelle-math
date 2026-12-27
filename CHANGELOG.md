@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Prove English CIR Lemma 5 for m > P + 2. Selecting every kth
+  spatial scale gives the logarithmic split already for m ≥ P + 1
+  with no extra power loss on classical targets.
+
 - Prove English CIR Lemma 3 for all real smoothing scales in (0,1]
   and all real powers m ≥ P > 2. Both weighted bounds use one flux.
 

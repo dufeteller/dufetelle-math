@@ -2965,6 +2965,23 @@ after `import LSV.Calibration.CIR.LogFamily`. [Lean source](../LSV/Calibration/C
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Uniform logarithmic decomposition for time powers m ≥ P + 1
+
+`dfm.calibration.cir-log-sparse` · Level B · Certified
+
+**Hypotheses.** Classical positive price densities solving the scalar equation under common ellipticity and price Lipschitz bounds, with P > 2, ε ≥ 0 and m ≥ P + 1.
+
+**Conclusion.** At every resolution ℓ in (0,1] the smooth decomposition has uniform residual at most 2ℓ. Both the spatial derivative of the residual and the scaled time derivative of the approximation have bounded Pth moments under the weighted price law.
+
+**Formal proof.** Select every kth mollification, retaining the original correction thresholds. At active scales the derivative bound involves the envelope to power 2 + 2/k. Choose k as the ceiling of 2P + 1.
+
+**Scope.** Classical representatives are used for the regularized targets. The conclusion concerns positive times.
+
+Lean declaration `LSV.Calibration.CIR.LogApprox.sparse_uniform`
+after `import LSV.Calibration.CIR.LogLemmaFive`. [Lean source](../LSV/Calibration/CIR/LogLemmaFive.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Uniform price-flux costs for zero-mean tests
 
 `dfm.calibration.cir-flux-bands` · Level B · Certified

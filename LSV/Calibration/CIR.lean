@@ -59,6 +59,7 @@ import LSV.Calibration.CIR.LinearFamily
 import LSV.Calibration.CIR.DirectCriterion
 import LSV.Calibration.CIR.LoadingBracket
 import LSV.Calibration.CIR.GainBudget
+import LSV.Calibration.CIR.LogLemmaFive
 import LSV.Calibration.CIR.FluxAllScales
 import LSV.Calibration.CIR.GainScales
 import LSV.Calibration.CIR.GainThreshold

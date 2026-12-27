@@ -1085,3 +1085,24 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.Morrey.Whole.interpolate
 #print axioms LSV.Calibration.CIR.Morrey.Smoothed.at_scale
 #print axioms LSV.Calibration.CIR.Morrey.lemma_three_all
+#print axioms LSV.Calibration.CIR.LogApprox.sparse_uniform
+#print axioms LSV.Calibration.CIR.LogApprox.lemma_five
+
+namespace CIRClient
+
+open LSV.Calibration LogApprox
+open LSV.Interval (PriceDensity)
+open scoped ContDiff
+
+/-- Exercise the range m < 2P, including the sharper loss-free estimate. -/
+theorem logarithm_test {a₀ : ℝ × ℝ → ℝ} {T : ℝ}
+    (H : V5.Elliptic a₀ T) (ht : 0 < T) :
+    ∃ B ≥ (2:ℝ), ∀ {a : ℝ × ℝ → ℝ} (A : V5.Elliptic a T)
+      {ν : ℝ → ProbabilityMeasure ℝ} {p : PriceDensity T ν}, H.SameBounds A →
+      V5.PriceEquation a T ν → LogApprox.Classical p a → ∀ l ∈ Set.Ioc (0:ℝ) 1,
+      ∃ b, Resolved (law (clock T 8) p.q) (slab (Set.Ioo 0 T)) 5 0 B l (Flow.target p.q) b ∧
+        ∀ z ∈ slab (Set.Ioo 0 T), ContDiffAt ℝ ∞ (Flow.target p.q - b) z :=
+  sparse_uniform (P := 5) (m := 8) H ht (by norm_num) le_rfl (by norm_num)
+
+end CIRClient
+#print axioms CIRClient.logarithm_test

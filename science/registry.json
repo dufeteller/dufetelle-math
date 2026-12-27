@@ -2395,6 +2395,30 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-log-sparse",
+      "title": "Uniform logarithmic decomposition for time powers m ≥ P + 1",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.LogApprox.sparse_uniform",
+      "import_module": "LSV.Calibration.CIR.LogLemmaFive",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "weighted score",
+        "price density",
+        "uniform constants"
+      ],
+      "status": "certified",
+      "hypotheses": "Classical positive price densities solving the scalar equation under common ellipticity and price Lipschitz bounds, with P > 2, ε ≥ 0 and m ≥ P + 1.",
+      "conclusion": "At every resolution ℓ in (0,1] the smooth decomposition has uniform residual at most 2ℓ. Both the spatial derivative of the residual and the scaled time derivative of the approximation have bounded Pth moments under the weighted price law.",
+      "proof": "Select every kth mollification, retaining the original correction thresholds. At active scales the derivative bound involves the envelope to power 2 + 2/k. Choose k as the ceiling of 2P + 1.",
+      "limits": "Classical representatives are used for the regularized targets. The conclusion concerns positive times.",
+      "related": [
+        "dfm.calibration.cir-log-family"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.cir-signed-energy",
       "title": "Signed energy estimate for the limiting CIR gradients",
       "domain": "mathematical-finance",

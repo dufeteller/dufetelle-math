@@ -193,6 +193,8 @@ open LSV.Calibration.CIR
 #check LogApprox.lemma_seven
 #check LogApprox.dynamic_split
 #check LogApprox.uniform
+#check LogApprox.lemma_five
+#check LogApprox.sparse_uniform
 #check LogApprox.uniform_split
 #check Sequence.Limit.signed_extraction
 #check Sequence.signed_balance
@@ -913,6 +915,12 @@ La [borne par quatre intervalles](../LSV/Calibration/CIR/LogCover.lean) contrôl
 ### Uniformité par rapport à la régularisation
 
 Le [théorème uniforme](../LSV/Calibration/CIR/LogFamily.lean) prend comme entrées des cibles lisses de mêmes bornes dans (H), leurs densités classiques et l’équation du prix. Il fournit un entier $N\ge4P$. Pour chaque $m\ge N/2$, la même constante vaut pour toutes ces cibles et toutes les lois initiales. Le [flux est celui de l’équation du prix](../LSV/Calibration/CIR/LogPriceFlow.lean), $G=((a_x+a)q+aq_x)/2$. Le moment nécessaire est déduit de la [sommation sur les bandes](../LSV/Calibration/CIR/LogBands.lean) pour le [poids temporel $t^m$](../LSV/Calibration/CIR/LogWeight.lean). La [preuve du score de la V5](../LSV/Calibration/V5/ScalarBands.lean) rend désormais explicite la dépendance commune en les constantes de (H), depuis les [bornes de transition](../LSV/Calibration/V5/ScalarTransition.lean) et l’[estimation intérieure](../LSV/Calibration/V5/ScalarInterior.lean).
+
+## Approximation du logarithme pour les poids du lemme 5 anglais
+
+[LogApprox.lemma_five](../LSV/Calibration/CIR/LogLemmaFive.lean) établit (55) pour $P>2$, $m>P+2$ et $\epsilon_0>0$. Le résultat [sparse_uniform](../LSV/Calibration/CIR/LogLemmaFive.lean) permet même $m\ge P+1$ et $\epsilon_0=0$ pour les densités classiques. Les fonctions $b_\ell$ et $e_\ell=\log q-b_\ell$ sont lisses sur $(0,T)\times\mathbb R$. La borne uniforme du reste est $2\ell$. Les deux intégrales de puissance $P$ portent sur $|\partial_x e_\ell|$ et $\ell^{1+\epsilon_0}|\partial_t b_\ell|$ sous $t^m q\,dt\,dx$.
+
+La preuve choisit $k=\lceil 2P+1\rceil$ et [retient](../LSV/Calibration/CIR/LogSparse.lean) les rayons $\ell 2^{-4kn}$ en gardant le seuil de correction $\ell 2^{-n}$. La [comparaison locale des moyennes](../LSV/Calibration/CIR/LogSparseSignal.lean) reste valable entre deux rayons successifs. Le [contrôle des dérivées](../LSV/Calibration/CIR/LogSparseDerivatives.lean) coûte alors une puissance $2+2/k$ de l’enveloppe. Comme $(2+2/k)P\le k$ et $k/2\le m$, le [moment d’ordre $k$](../LSV/Calibration/CIR/LogSparsePower.lean) suffit à [intégrer les deux termes](../LSV/Calibration/CIR/LogSparseSplit.lean). Le client `CIRClient.logarithm_test` vérifie $P=5$, $m=8$ et $\epsilon_0=0$.
 
 ## Bilan signé après la limite en rang (§10.1)
 
