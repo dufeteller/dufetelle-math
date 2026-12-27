@@ -7824,6 +7824,40 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryEnergyBudgets`. [Le
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Probability-valued analytic perturbations of the compensated Gaussian branch
+
+`dfm.finance.cir-compensated-probability-perturbed-markets` · Level B · Certified
+
+**Hypotheses.** Positive variance below the compensated frozen cap, exponent b above one, gamma shape above one, positive rate, volatility of volatility and horizon, and integer jet order n at least two.
+
+**Conclusion.** Every nonempty initial interval of the full horizon has a joint analytic market and coefficient realization with nonnegative total pivot traces at every date, in both weights and all bands. The state law starts at the price and gamma product and has mass one at each date. The state radius and strict coefficient margins are common to the intervals.
+
+**Formal proof.** Choose the increment bound before fixing the state radius. Realize the two joint currents and the vertical field on the same total state. The negative part estimate uses one eighth of the original energy margin. Transport the sign from band zero by the physical compatibility relations. Apply the mass balance to the complete signed source.
+
+**Scope.** The parameter neighborhood for the joint analytic map may depend on the interval. A path law and prices for the perturbed diffusion still require identification.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_probabilityPerturbedMarkets`
+after `import DufetelleMath.MathematicalFinance.CIRProbabilityPerturbedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRProbabilityPerturbedBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Probability-valued analytic perturbations of the stationary branch
+
+`dfm.finance.cir-stationary-probability-perturbed-markets` · Level B · Certified
+
+**Hypotheses.** Positive variance below the stationary local cap, b and gamma shape above one, positive rate, volatility of volatility and horizon, reference correlation bounded strictly below one in modulus and continuous in time at each price, with the indicated bounded price derivatives through order s+3 for s at least four.
+
+**Conclusion.** There is a positive common duration for all shorter nonempty initial intervals. Each has an analytic perturbed market realization with the same state radius and coefficient margins, and nonnegative total densities at every date in both physical weights. The initial product law is preserved and all date marginals have mass one. The variance cutoff is independent of the requested jet order.
+
+**Formal proof.** Impose the scalar jet tolerance before choosing the stationary duration, retain the center defect in the weak equation and apply the three-current energy estimate to the lifted total state. The signed flux balance preserves mass and the zero initial trace gives the reference product law.
+
+**Scope.** The duration and the state radius can depend on the order. The cap uses the reference correlation and its first price derivative. The perturbed diffusion law and prices require further arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_probabilityPerturbedMarkets`
+after `import DufetelleMath.MathematicalFinance.CIRProbabilityPerturbedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRProbabilityPerturbedBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Published Heston inverse moment from the local CIR equation
 
 `dfm.finance.heston-cir-actual-inverse-moment` · Level B · Certified
