@@ -1027,6 +1027,23 @@ after `import LSV.Calibration.CIR.Partition`. [Lean source](../LSV/Calibration/C
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Conditional forward variance on the calibrated one-factor Bergomi law
+
+`dfm.calibration.bergomi-forward` · Level B · Certified
+
+**Hypotheses.** Any V5 solution for the one-factor Bergomi data, initially zero factor and two ordered dates on the horizon.
+
+**Conclusion.** The conditional expectation of the input variance at maturity given the completed natural filtration at the earlier date has the exponential forward curve formula in Section 2.5.3.
+
+**Formal proof.** Test the backward exponential modes with a proper discounted potential and signed multiples of the mode. Concave truncation and Fatou give both sides of the martingale identity on past events.
+
+**Scope.** The input curve refers to unleveraged variance. This is a fixed pair of dates statement.
+
+Lean declaration `LSV.Calibration.V5.Bergomi.forward_curve`
+after `import LSV.Calibration.V5.BergomiForward`. [Lean source](../LSV/Calibration/V5/BergomiForward.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
 ### Conditional strong calibration from the dynamic inverse-moment criterion
 
 `dfm.calibration.cir-dynamic-strong` · Level B · Certified
@@ -1366,6 +1383,23 @@ Lean declaration `LSV.Calibration.CIR.Sequence.Limit.comparison`
 after `import LSV.Calibration.CIR.Criterion`. [Lean source](../LSV/Calibration/CIR/Criterion.lean)
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### Gaussian factor marginal in the one-factor Bergomi model
+
+`dfm.calibration.bergomi-gaussian` · Level B · Certified
+
+**Hypotheses.** A V5 solution for the one-factor Bergomi data with initial factor zero.
+
+**Conclusion.** Every factor marginal is centered Gaussian with variance (1-exp(-2κt))/(2κ), including the degenerate law at zero.
+
+**Formal proof.** Compute all exponential moments by the martingale identity and use uniqueness of the complex moment generating function.
+
+**Scope.** A marginal law at every date does not specify the joint distribution at multiple dates.
+
+Lean declaration `LSV.Calibration.V5.Bergomi.gaussian`
+after `import LSV.Calibration.V5.BergomiGaussian`. [Lean source](../LSV/Calibration/V5/BergomiGaussian.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
 
 ### Global corrected moment evolution for CIR on the closed half-line
 
@@ -1755,6 +1789,23 @@ after `import LSV.Calibration.V5.ExampleStrong`. [Lean source](../LSV/Calibratio
 
 Lean declaration `LSV.Calibration.V5.SABR.existence`
 after `import LSV.Calibration.V5.SABRTheorem`. [Lean source](../LSV/Calibration/V5/SABRTheorem.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Mean instantaneous variance of the calibrated asset
+
+`dfm.calibration.expected-instantaneous-variance` · Level B · Certified
+
+**Hypotheses.** Any calibrated V5 solution.
+
+**Conclusion.** At almost every date the expected calibrated variance is the integral of the target local variance against the prescribed log-price law.
+
+**Formal proof.** Pull the variance ratio out of the conditional expectation given log price and use the exact marginal law.
+
+**Scope.** This statement is in time almost everywhere. It imposes no identity with the unleveraged forward curve.
+
+Lean declaration `LSV.Calibration.V5.Solution.expected_variance`
+after `import LSV.Calibration.V5.MeanVariance`. [Lean source](../LSV/Calibration/V5/MeanVariance.lean)
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 

@@ -368,3 +368,16 @@ example {d : Data} {P : Potential d} {D : Directions d} {B : Bounds P D}
     (S : Solution H B μ Q) (hi : Integrable (fun z => d.V (0,z)) (μ : Measure (ℝ × ℝ))) :
     Integrable (fun z => S.fixedMean (0,(Solution.observe d 0 z).1)) (S.law : Measure _) :=
   (S.fixedMean_conditional (Set.left_mem_Icc.mpr d.T_pos.le) (S.initial_finite.mpr hi)).1
+
+#print axioms LSV.Calibration.V5.Bergomi.gaussian
+#print axioms LSV.Calibration.V5.Bergomi.input_mean
+#print axioms LSV.Calibration.V5.Bergomi.forward_curve
+#print axioms LSV.Calibration.V5.Solution.expected_variance
+
+example (H : Bergomi.Inputs) {P : Potential (Bergomi.data H)}
+    {D : Directions (Bergomi.data H)} {A : Target (Bergomi.data H)}
+    {B : Bounds P D} {μ : ProbabilityMeasure (ℝ × ℝ)} {Q : ℝ → ProbabilityMeasure ℝ}
+    (S : Solution A B μ Q) (hs : ∀ᵐ w ∂(μ : Measure (ℝ × ℝ)), w.2 = 0)
+    (t : Set.Icc (0:ℝ) (Bergomi.data H).T) :
+    (∫ z, Bergomi.input H t z ∂S.law.toMeasure) = H.ξ t :=
+  Bergomi.input_mean S hs t

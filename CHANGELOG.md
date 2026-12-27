@@ -140,6 +140,8 @@
   and the state-dependent correlation of the price and factor.
 - Prove §2.5.3 for one-factor Bergomi with arbitrary finite positive Borel
   input, including a pathwise integrability criterion at unit leverage.
+  Identify the Gaussian factor marginal, the conditional forward curve
+  and the mean calibrated variance.
 - Prove §2.5.1 for Heston, 3/2 and mixed 4/2 in the CIR coordinate,
   with real moment orders and a deterministic-start corollary.
 - Prove weak and strong lognormal SABR calibration in §2.5.2 and equality

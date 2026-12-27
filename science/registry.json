@@ -3684,6 +3684,77 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.bergomi-forward",
+      "title": "Conditional forward variance on the calibrated one-factor Bergomi law",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.Bergomi.forward_curve",
+      "import_module": "LSV.Calibration.V5.BergomiForward",
+      "keywords": [
+        "Bergomi",
+        "Ornstein–Uhlenbeck",
+        "conditional expectation",
+        "forward variance"
+      ],
+      "status": "certified",
+      "hypotheses": "Any V5 solution for the one-factor Bergomi data, initially zero factor and two ordered dates on the horizon.",
+      "conclusion": "The conditional expectation of the input variance at maturity given the completed natural filtration at the earlier date has the exponential forward curve formula in Section 2.5.3.",
+      "proof": "Test the backward exponential modes with a proper discounted potential and signed multiples of the mode. Concave truncation and Fatou give both sides of the martingale identity on past events.",
+      "limits": "The input curve refers to unleveraged variance. This is a fixed pair of dates statement.",
+      "related": [
+        "dfm.calibration.bergomi"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
+      "id": "dfm.calibration.bergomi-gaussian",
+      "title": "Gaussian factor marginal in the one-factor Bergomi model",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.Bergomi.gaussian",
+      "import_module": "LSV.Calibration.V5.BergomiGaussian",
+      "keywords": [
+        "Bergomi",
+        "Gaussian law",
+        "OU factor",
+        "moment generating function"
+      ],
+      "status": "certified",
+      "hypotheses": "A V5 solution for the one-factor Bergomi data with initial factor zero.",
+      "conclusion": "Every factor marginal is centered Gaussian with variance (1-exp(-2κt))/(2κ), including the degenerate law at zero.",
+      "proof": "Compute all exponential moments by the martingale identity and use uniqueness of the complex moment generating function.",
+      "limits": "A marginal law at every date does not specify the joint distribution at multiple dates.",
+      "related": [
+        "dfm.calibration.bergomi-forward",
+        "dfm.calibration.bergomi"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
+      "id": "dfm.calibration.expected-instantaneous-variance",
+      "title": "Mean instantaneous variance of the calibrated asset",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.Solution.expected_variance",
+      "import_module": "LSV.Calibration.V5.MeanVariance",
+      "keywords": [
+        "conditional variance",
+        "calibration",
+        "local volatility",
+        "price marginal"
+      ],
+      "status": "certified",
+      "hypotheses": "Any calibrated V5 solution.",
+      "conclusion": "At almost every date the expected calibrated variance is the integral of the target local variance against the prescribed log-price law.",
+      "proof": "Pull the variance ratio out of the conditional expectation given log price and use the exact marginal law.",
+      "limits": "This statement is in time almost everywhere. It imposes no identity with the unleveraged forward curve.",
+      "related": [
+        "dfm.calibration.bergomi-forward",
+        "dfm.calibration.strong-v5"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

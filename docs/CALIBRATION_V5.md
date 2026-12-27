@@ -25,6 +25,10 @@ open LSV.Calibration.V5
 #check CIRLoading.deterministic
 #check Bergomi.existence
 #check Bergomi.unleveraged
+#check Bergomi.gaussian
+#check Bergomi.forward_curve
+#check Bergomi.input_mean
+#check Solution.expected_variance
 #check Jacobi.Orders.existence
 #check Jacobi.deterministic
 #check Solution.moment
@@ -484,7 +488,19 @@ Pour $\nu=2\kappa\theta/\sigma^2$, les [ordres](../LSV/Calibration/V5/CIRLoading
 
 [Bergomi.existence](../LSV/Calibration/V5/BergomiTheorem.lean) donne, sous (H), une loi calibrée faible et sa réalisation forte lorsque $dY_t=-\kappa Y_t\,dt+dB_t$, $Y_0=0$, $\kappa,\gamma>0$, $|\rho|<1$ et $\mathbb E e^{X_0}<\infty$. Pour toute courbe borélienne finie strictement positive $\xi_0$ sur $[0,T]$, [scale_eq et normalized](../LSV/Calibration/V5/Bergomi.lean) calculent l’échelle $\xi_0(t)e^{-\gamma^2 v(t)/2}$ et la variance normalisée $e^{\gamma y}$. La condition (9) se vérifie séparément à chaque date. [unleveraged](../LSV/Calibration/V5/Bergomi.lean) montre que l’intégrabilité temporelle de la variance d’entrée le long de toute trajectoire continue du facteur équivaut à celle de $\xi_0$.
 
-Pour tout $\lambda>2\gamma$, le [potentiel à deux exponentielles](../LSV/Calibration/V5/BergomiPotential.lean) fournit $U=R=1+e^{\lambda y}+e^{-\lambda y}$. Les [coefficients d’entropie](../LSV/Calibration/V5/BergomiDirections.lean) valent $-\kappa y$ et $\rho\gamma/2$. La [borne sur les rapports](../LSV/Calibration/V5/BergomiBounds.lean) donne $\beta^*=\lambda/(2\gamma)$. L’énoncé concerne le noyau exponentiel markovien. Le calcul de la loi gaussienne conditionnelle du facteur ne fait pas partie de cette preuve.
+Pour tout $\lambda>2\gamma$, le [potentiel à deux exponentielles](../LSV/Calibration/V5/BergomiPotential.lean) fournit $U=R=1+e^{\lambda y}+e^{-\lambda y}$. Les [coefficients d’entropie](../LSV/Calibration/V5/BergomiDirections.lean) valent $-\kappa y$ et $\rho\gamma/2$. La [borne sur les rapports](../LSV/Calibration/V5/BergomiBounds.lean) donne $\beta^*=\lambda/(2\gamma)$. L’énoncé concerne le noyau exponentiel markovien. [Bergomi.gaussian](../LSV/Calibration/V5/BergomiGaussian.lean) donne, à toute date, la loi gaussienne centrée de variance $v(t)=(1-e^{-2\kappa t})/(2\kappa)$ du facteur issu de zéro.
+
+Pour $0\le s\le t\le T$, [Bergomi.forward_curve](../LSV/Calibration/V5/BergomiForward.lean) donne, sous la loi des trajectoires et pour la filtration naturelle complétée,
+
+$$
+\mathbb E[V(t,Y_t)\mid\mathcal F_s]
+=\xi_0(t)\exp\left(\gamma e^{-\kappa(t-s)}Y_s
+-\tfrac12\gamma^2 e^{-2\kappa(t-s)}v(s)\right).
+$$
+
+La preuve utilise [l’équation rétrograde](../LSV/Calibration/V5/BergomiKernel.lean). Pour tout réel $a$, on pose $k(s)=ae^{\kappa s}$. On ajoute au potentiel actualisé un [multiple arbitraire](../LSV/Calibration/V5/BergomiPerturb.lean) de $\exp(k(s)y-k(s)^2/(4\kappa))$ et une constante qui assure la positivité. Une [troncature concave](../LSV/Calibration/V5/BergomiBarrier.lean) permet de [tester l’inégalité sur les événements du passé](../LSV/Calibration/V5/BergomiSuper.lean). Les deux signes donnent [l’égalité de martingale](../LSV/Calibration/V5/BergomiMode.lean). Les moments exponentiels ainsi déterminés identifient la loi par unicité.
+
+[Bergomi.input_mean](../LSV/Calibration/V5/BergomiGaussian.lean) donne $\mathbb E[V(t,Y_t)]=\xi_0(t)$ pour chaque date. Pour le prix calibré, [Solution.expected_variance](../LSV/Calibration/V5/MeanVariance.lean) établit $\mathbb E[A_t]=\int a(t,x)\,Q_t(dx)$ pour presque toute date. Cette dernière identité vaut pour tout modèle calibré de la V5.
 
 ### Jacobi sur un intervalle borné (§2.5.4)
 
