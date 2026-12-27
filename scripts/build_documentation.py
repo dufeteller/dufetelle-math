@@ -38,12 +38,110 @@ def repair_attribution_link() -> None:
         page.write_text(repaired, encoding="utf-8")
 
 
+def stage_docgen(modules: list[str], env: dict[str, str]) -> None:
+    """Collect docInfo in bounded Lake invocations, then render the SQLite DB."""
+    import json
+    import sqlite3
+
+    docbuild = ROOT / "docbuild"
+    manifest = json.loads((docbuild / "lake-manifest.json").read_text(encoding="utf-8"))
+    package_dir = (docbuild / manifest["packagesDir"]).resolve()
+    docgen = package_dir / "doc-gen4"
+    config = docgen / "lakefile.lean"
+
+    def git(directory: Path, *args: str) -> str:
+        return subprocess.check_output(["git", *args], cwd=directory, text=True).strip()
+
+    # Each source URI is determined from the checked-out package as upstream
+    # would do, but before Lake constructs thousands of asynchronous jobs.
+    directories = [ROOT, docbuild]
+    for package in manifest["packages"]:
+        if package["type"] == "path":
+            directories.append((docbuild / package["dir"]).resolve())
+        elif package["type"] == "git":
+            directory = package_dir / package["name"].strip("«»")
+            if git(directory, "rev-parse", "HEAD") != package["rev"]:
+                raise RuntimeError(f"Unpinned package checkout: {directory}")
+            directories.append(directory)
+
+    for directory in dict.fromkeys(directories):
+        remote = git(directory, "remote", "get-url", "origin")
+        if remote.startswith("git@") and remote.endswith(".git"):
+            host, path = remote[4:-4].split(":", 1)
+            base = f"https://{host}/{path}"
+        elif remote.startswith("https://"):
+            base = remote.removesuffix(".git")
+        else:
+            raise RuntimeError(f"Unsupported source remote for {directory}")
+        if len(base.removeprefix("https://").split("/")) < 3:
+            raise RuntimeError(f"Invalid source remote for {directory}")
+        commit = git(directory, "rev-parse", "HEAD")
+        prefix = git(directory, "rev-parse", "--show-prefix").strip("/")
+        uri = f"{base}/blob/{commit}" + (f"/{prefix}" if prefix else "")
+        (directory / ".dufetellemath-docgen-source").write_text(uri + "\n", encoding="utf-8")
+
+    original = config.read_text(encoding="utf-8")
+    start = original.index("package_facet srcUri.github (pkg) : String := Job.async do")
+    end = original.index("/-- The `vscode://` URI", start)
+    # Keep upstream path and line-link construction. Replace only the
+    # subprocess-based repository metadata lookup in this transient checkout.
+    replacement = """package_facet srcUri.github (pkg) : String := .pure <$> do
+  let uri ← IO.FS.readFile (pkg.dir / ".dufetellemath-docgen-source")
+  return "/".intercalate (uri.trimAsciiEnd.copy :: filteredPath pkg.config.srcDir)
+
+"""
+    config.write_text(original[:start] + replacement + original[end:], encoding="utf-8")
+
+    build_dir = DOC_ROOT.parent.resolve()
+    database = build_dir / "api-docs.db"
+    try:
+        # Force re-elaboration of the patched renderer configuration once.
+        # This small initial target also initializes the shared database.
+        subprocess.run(["lake", "-d", "docbuild", "-R", "build", "@DufetelleMath/+LSV.Guide:docInfo"],
+                       cwd=ROOT, env=env, check=True)
+        if not database.is_file():
+            raise RuntimeError("docInfo smoke test did not create its database")
+        # Prefer specific modules before umbrella imports. The original
+        # FullDocumentation import order is unchanged.
+        ordered = sorted(modules, key=lambda mod: (-mod.count("."), mod))
+        batch_size = 512
+        for offset in range(0, len(ordered), batch_size):
+            batch = ordered[offset:offset + batch_size]
+            print(f"docInfo {offset + 1}-{offset + len(batch)} / {len(ordered)}", flush=True)
+            subprocess.run(["lake", "-d", "docbuild", "build",
+                            *[f"@DufetelleMath/+{module}:docInfo" for module in batch]],
+                           cwd=ROOT, env=env, check=True)
+        # Ensure the actual full aggregate (and its import edges) is in the DB.
+        subprocess.run(["lake", "-d", "docbuild", "build", "+FullDocumentation:docInfo"],
+                       cwd=ROOT, env=env, check=True)
+        db = sqlite3.connect(database)
+        try:
+            if db.execute("PRAGMA quick_check").fetchall() != [("ok",)]:
+                raise RuntimeError("Documentation database failed SQLite quick_check")
+        finally:
+            db.close()
+        # Exactly the pinned doc-gen4 generateHtmlDocs command, but from a
+        # fresh process rather than within the full Lake job graph.
+        executable = docgen / ".lake/build/bin/doc-gen4"
+        if not executable.is_file():
+            raise RuntimeError(f"Missing renderer binary: {executable}")
+        subprocess.run(["lake", "-d", "docbuild", "env", str(executable), "fromDb",
+                        "--build", str(build_dir), "--manifest", str(build_dir / "doc-manifest.json"),
+                        str(database), "FullDocumentation", "Init", "Std", "Lake", "Lean"],
+                       cwd=ROOT, env=env, check=True)
+    finally:
+        config.write_text(original, encoding="utf-8")
+        for directory in dict.fromkeys(directories):
+            (directory / ".dufetellemath-docgen-source").unlink(missing_ok=True)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=ROOT / "verification/local/api-doc-coverage.json")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--prepare-only", action="store_true", help="Write the full import and inventory without rendering.")
     mode.add_argument("--check-only", action="store_true", help="Check an existing generated reference.")
+    parser.add_argument("--staged", action="store_true", help="Collect module data in bounded batches before rendering.")
     args = parser.parse_args()
     modules = stable_import_order(project_sources())
     compiler_input = ROOT / "docbuild/FullDocumentation.lean"
@@ -59,8 +157,14 @@ def main() -> None:
         # The pinned renderer traces empty doc-data markers. Refresh HTML
         # even when SQLite changed without invalidating the final render.
         (DOC_ROOT.parent / "doc-data/FullDocumentation--module.docs_built").unlink(missing_ok=True)
-        subprocess.run(["lake", "-d", "docbuild", "build", "+FullDocumentation:docs"], cwd=ROOT,
-                       env={**os.environ, "DOCGEN_SRC": os.getenv("DOCGEN_SRC", "github")}, check=True)
+        env = {**os.environ, "DOCGEN_SRC": os.getenv("DOCGEN_SRC", "github")}
+        if args.staged:
+            if env["DOCGEN_SRC"] != "github":
+                raise ValueError("Staged rendering requires GitHub source URLs")
+            stage_docgen(modules, env)
+        else:
+            subprocess.run(["lake", "-d", "docbuild", "build", "+FullDocumentation:docs"],
+                           cwd=ROOT, env=env, check=True)
     repair_attribution_link()
     if not args.check_only:
         from documentation_index import install
