@@ -12,7 +12,7 @@ On suppose le prix initial intégrable, $Y_0\ge0$ et $\nu=2\kappa\theta/\sigma^2
 | Français, th. 1 et anglais, th. 1(ii) | $\mathbb E Y_0^b<\infty$, $b>1+1/\min(1,\nu)$ | [Existence faible avec énergie pondérée](../LSV/Calibration/CIR/WeakEnergy.lean) |
 | Deux textes, th. 2(i) et cor. 1 | Premier moment et condition (T), notamment si $\partial_t a$ ou $\partial_{xx}a$ est bornée | [Réalisation forte et comparaison](../LSV/Calibration/CIR/FixedExistence.lean) |
 | Deux textes, th. 2(ii) | Premier moment et $\partial_x a$ uniformément $s$-höldérienne. Le seuil passe de $s>1/2$ à $s>1/(2+\nu)$, avec $s<1$ | [Gain issu de la marginale CIR](../LSV/Calibration/CIR/GainExistence.lean) |
-| Français, th. 3 | Loi construite avec énergie pondérée et compensation près de zéro | [Réalisation forte de cette loi](../LSV/Calibration/CIR/MassCompensation.lean) |
+| Français, th. 3 | Loi faible calibrée avec énergie pondérée et, sur chaque bande, (C) ou (8.5) | [Réalisation forte et comparaison à moyenne fixée](../LSV/Calibration/CIR/CurveWeightedCriteria.lean) |
 | Français, th. 4 | Second moment et estimation uniforme (M) avec $p_*>2$ | [Construction par régularisation](../LSV/Calibration/CIR/TheoremFour.lean) et [variante du §10.6](../LSV/Calibration/CIR/TheoremDispersion.lean) |
 | Anglais, th. 3 | $\mathbb E Y_0^b<\infty$, $b>\max(3,1+1/\nu)$ | [Réalisation forte pour tout indice positif](../LSV/Calibration/CIR/MassExistence.lean) |
 | Anglais, cor. 2 | $\nu>1$, $\mathbb E Y_0^b<\infty$, $b>1$ et $1/b+1/\nu<1$ | [Critère direct de réalisation forte](../LSV/Calibration/CIR/DirectCriterion.lean) |
@@ -132,6 +132,10 @@ open LSV.Calibration.CIR
 #check Sequence.Limit.WeakSolution.strong_compensated
 #check Sequence.Limit.ConditionalDecay
 #check Sequence.Limit.WeakSolution.strong_weighted
+#check Reference.Curve.comparison
+#check Reference.Curve.MassCompensation
+#check Reference.Curve.ConditionalDecay
+#check Reference.Curve.theorem_three
 #check Sequence.Limit.BoundaryProfile.compensation
 #check Fisher.powers
 #check Fisher.Regular.budget
@@ -699,7 +703,7 @@ Pour une loi de trajectoires fixée, [Unique](../LSV/Calibration/CIR/Transfer.le
 
 ## Comparaison par approximation (lemme 5)
 
-[**comparison**](../LSV/Calibration/CIR/Criterion.lean) donne l’unicité à loi fixée et la réalisation forte sous (8.1), pour chaque convention. Sur chaque bande $S=[\delta,T]\times[-K,K]$, **Criterion** fournit une suite de fonctions boréliennes $A_j$ à deux composantes, absolument continues en prix pour presque toute date. Avec $B_j=\partial_x A_j$, les intégrales finies requises sont
+[**Reference.Curve.comparison**](../LSV/Calibration/CIR/CurveCriterion.lean) donne l’unicité à loi fixée et la réalisation forte sous (8.1), pour chaque convention. Sur chaque bande $S=[\delta,T]\times[-K,K]$, **Criterion** fournit une suite de fonctions boréliennes $A_j$ à deux composantes, absolument continues en prix pour presque toute date. Avec $B_j=\partial_x A_j$, les intégrales finies requises sont
 
 $$
 U_j = \int_S qM |C-A_j|^2,\qquad V_j = \int_S |B_j|^2,\qquad U_j(1+V_j)\longrightarrow0.
@@ -739,6 +743,10 @@ Le segment est pris sans orientation. [SlopeDecay](../LSV/Calibration/CIR/SlopeD
 - [**WeakSolution.strong_compensated**](../LSV/Calibration/CIR/MassCompensation.lean) établit le critère du théorème 3(i) pour les lois construites. Sur chaque bande, il suffit d’une suite de rayons tendant vers zéro avec $\int_S q|1-\int\chi_r u|^2\le C_S r^2$. La suite peut changer avec la bande.
 
 ## Masse conditionnelle au seuil critique (§8.3)
+
+[**Reference.Curve.theorem_three**](../LSV/Calibration/CIR/CurveWeightedCriteria.lean) s’applique à toute loi faible calibrée décrite par sa courbe de marginales et sa densité d’occupation. On suppose l’énergie pondérée finie sur chaque bande et la corrélation lipschitzienne en prix. Sur chaque bande, on peut choisir entre (C) et (8.5), avec une suite de rayons ou des constantes propres à cette bande. La conclusion comprend la réalisation forte de la loi donnée et la comparaison avec toute autre solution de même moyenne conditionnelle, pour la même loi initiale, la même cible et les mêmes entrées.
+
+Les [deux critères de masse](../LSV/Calibration/CIR/CurveCompensation.lean) s’expriment avec la densité conditionnelle de cette loi. Les [moments inverses tronqués](../LSV/Calibration/CIR/CurveCriticalBound.lean) et le [contrôle des incréments](../LSV/Calibration/CIR/CurveCriticalMotion.lean) donnent le résultat au seuil exact. Le [client CIRClient.critical_mass](../verification/CIRAxioms.lean) vérifie le cas $\lambda=2/3$.
 
 [**WeakSolution.strong_weighted**](../LSV/Calibration/CIR/WeightedCriteria.lean) autorise un choix différent sur chaque bande entre (C) et la borne conditionnelle (8.5), de puissance $\lambda\ge 2/3$. La preuve de (ii) prend $d_n=2^{-n}$ et $r_n=d_n^3$. À ces rayons, [CriticalScale](../LSV/Calibration/CIR/CriticalScale.lean) ramène tous les exposants admis à la borne $C d_n^2$.
 
@@ -1344,7 +1352,7 @@ Le critère précédent s’applique donc au poids $t f(x) h(s)\sqrt{a_*}$. Les 
 
 ## Portée et vérification
 
-Dans le texte français, les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les trois propositions du §9 sont démontrées. Pour le théorème 4, la construction quadratique, (10.1) et la séparation du terme régulier sous (M) sont établies uniformément sur les cibles régularisées. La sommation et le transfert donnent la borne uniforme en énergie sous (M) à partir de l’équation faible du prix. Le lemme 6 est établi sous ses hypothèses locales et le lemme 7 uniformément pour les densités classiques des cibles lisses. Les bornes (10.2) à (10.8), le double télescopage et les estimations (10.10) à (10.13) sont démontrés. Au §10.5, la convergence étroite, la projection en prix, la convergence forte des densités et le passage dans l’équation jointe sont établis. La borne (1.4) est établie sur la limite. Le théorème 4 est démontré sous (M), y compris la construction sur les trajectoires et la réalisation forte. Sa variante du §10.6 est établie sous (M) et (10.16). Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Dans le texte français, les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 s’appliquent à toute loi faible calibrée sous leurs hypothèses respectives. Les trois propositions du §9 sont démontrées. Pour le théorème 4, la construction quadratique, (10.1) et la séparation du terme régulier sous (M) sont établies uniformément sur les cibles régularisées. La sommation et le transfert donnent la borne uniforme en énergie sous (M) à partir de l’équation faible du prix. Le lemme 6 est établi sous ses hypothèses locales et le lemme 7 uniformément pour les densités classiques des cibles lisses. Les bornes (10.2) à (10.8), le double télescopage et les estimations (10.10) à (10.13) sont démontrés. Au §10.5, la convergence étroite, la projection en prix, la convergence forte des densités et le passage dans l’équation jointe sont établis. La borne (1.4) est établie sur la limite. Le théorème 4 est démontré sous (M), y compris la construction sur les trajectoires et la réalisation forte. Sa variante du §10.6 est établie sous (M) et (10.16). Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible et la réalisation forte sous (T) et sous 2(ii) depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
 

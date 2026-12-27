@@ -1019,3 +1019,25 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.FirstMoment.Young.absolute_continuity
 #print axioms LSV.Calibration.CIR.FirstMoment.Young.paths
 #print axioms LSV.Calibration.CIR.FirstMoment.theorem_one_i
+#print axioms LSV.Calibration.CIR.Reference.Curve.MassCompensation.small_cuts
+#print axioms LSV.Calibration.CIR.Reference.Curve.ConditionalDecay.small_cuts
+#print axioms LSV.Calibration.CIR.Reference.Curve.theorem_three
+
+namespace CIRClient
+
+open LSV.Interval.Clock
+open scoped NNReal
+
+/-- The endpoint exponent alone suffices on every strip, with strip-dependent constants. -/
+theorem critical_mass.{u} {D : Market} {P : Parameters} {μ : ProbabilityMeasure (ℝ × ℝ)}
+    {F : Reference D P μ} {h : F.Curve} {Q : ProbabilityMeasure (Paths D.T)} {K : ℝ≥0}
+    (hs : h.WeakSolution Q) (hr : D.Spatial K) (he : StripEnergy D P F.q.q h.p .weighted)
+    (hc : ∀ S : Strip D, ∃ C ≥ (0 : ℝ), ∀ᵐ z ∂S.area, ∀ s ∈ Set.Ioo (0:ℝ) 1,
+      h.smallMass z s ≤ C*s^((2:ℝ)/3)) (c : Convention D) :
+    Reference.Curve.FixedUniqueness.{u} h Q c := by
+  refine Reference.Curve.theorem_three hs hr he (fun S => Or.inr ?_) c
+  obtain ⟨C,hC,hb⟩ := hc S
+  exact ⟨C,2/3,hC,le_rfl,hb⟩
+
+end CIRClient
+#print axioms CIRClient.critical_mass

@@ -3169,6 +3169,23 @@ after `import LSV.Calibration.V5.Coefficients`. [Lean source](../LSV/Calibration
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Weighted comparison at a fixed conditional mean for arbitrary calibrated CIR laws
+
+`dfm.calibration.cir-weighted-prescribed-mean` · Level B · Certified
+
+**Hypotheses.** A calibrated weak solution with weighted strip energy and correlation Lipschitz in price. On each strip assume compensated mass decay (C) along a sequence or conditional mass decay (8.5) with exponent at least two thirds.
+
+**Conclusion.** The reference law has a strong realization. Calibrated solutions with the same conditional mean, price law and initial law coincide for common inputs and have the same joint input and path law.
+
+**Formal proof.** Estimate the loss and motion of the compensated root using the physical density. At the endpoint bound truncated reciprocal moments on geometric shells. Apply the comparison by approximation with costs shared by all competitors at this mean.
+
+**Scope.** The comparison fixes the conditional mean almost everywhere with respect to the price occupation measure. It does not imply uniqueness for arbitrary calibrated laws with different means.
+
+Lean declaration `LSV.Calibration.CIR.Reference.Curve.theorem_three`
+after `import LSV.Calibration.CIR.CurveWeightedCriteria`. [Lean source](../LSV/Calibration/CIR/CurveWeightedCriteria.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Weighted energy of the normalized size-biased CIR root
 
 `dfm.calibration.cir-root-energy` · Level B · Certified

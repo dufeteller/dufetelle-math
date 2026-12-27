@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Extend French CIR Theorem 3 to any calibrated weak law under its
+  weighted energy and boundary hypotheses. Allow either criterion on
+  each strip and prove uniqueness at a prescribed conditional mean.
+  Exercise the endpoint exponent 2/3 in the CIR client.
+
 - Prove both weighted flux bounds of English CIR Lemma 3 on dyadic
   scales. Prove Proposition 3 and Theorem 2(ii) above 1/(2+ν) with a
   first factor moment, including uniqueness for a prescribed mean field.

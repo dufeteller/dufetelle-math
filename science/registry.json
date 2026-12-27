@@ -1962,6 +1962,31 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-weighted-prescribed-mean",
+      "title": "Weighted comparison at a fixed conditional mean for arbitrary calibrated CIR laws",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Reference.Curve.theorem_three",
+      "import_module": "LSV.Calibration.CIR.CurveWeightedCriteria",
+      "keywords": [
+        "CIR",
+        "weighted energy",
+        "conditional mass",
+        "prescribed mean",
+        "French Theorem 3"
+      ],
+      "status": "certified",
+      "hypotheses": "A calibrated weak solution with weighted strip energy and correlation Lipschitz in price. On each strip assume compensated mass decay (C) along a sequence or conditional mass decay (8.5) with exponent at least two thirds.",
+      "conclusion": "The reference law has a strong realization. Calibrated solutions with the same conditional mean, price law and initial law coincide for common inputs and have the same joint input and path law.",
+      "proof": "Estimate the loss and motion of the compensated root using the physical density. At the endpoint bound truncated reciprocal moments on geometric shells. Apply the comparison by approximation with costs shared by all competitors at this mean.",
+      "limits": "The comparison fixes the conditional mean almost everywhere with respect to the price occupation measure. It does not imply uniqueness for arbitrary calibrated laws with different means.",
+      "related": [
+        "dfm.calibration.cir-strong-weighted",
+        "dfm.calibration.cir-prescribed-mean"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.cir-spatial-score",
       "title": "Temporal price score from a bounded weak second spatial derivative",
       "domain": "mathematical-finance",
