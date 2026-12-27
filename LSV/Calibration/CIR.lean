@@ -64,6 +64,7 @@ import LSV.Calibration.CIR.HolderObstruction
 import LSV.Calibration.CIR.MomentTelescope
 import LSV.Calibration.CIR.LocalisedPair
 import LSV.Calibration.CIR.LocalisedTime
+import LSV.Calibration.CIR.LocalisedFlux
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line

@@ -286,6 +286,11 @@ open LSV.Calibration.CIR
 #check Quadratic.Construction.edgeWeight_budget
 #check Quadratic.Construction.estimate_seventy_two
 #check Quadratic.Construction.estimate_seventy_six_time
+#check Quadratic.Construction.partial_bound
+#check Quadratic.Construction.transported_initial
+#check Quadratic.Construction.variation_bound
+#check Quadratic.Construction.estimate_seventy_three
+#check Quadratic.Construction.estimate_seventy_six_flux
 ~~~
 
 ## Le bord du demi-axe
@@ -1028,6 +1033,14 @@ Pour chaque paire $(n,i)$, on prend $r=2^{-n}$ et $s=2^{-(n+i+1)}$. Les indices 
 * [La décomposition (70)](../LSV/Calibration/CIR/LocalisedSplit.lean) sépare le changement de masse de la variation du produit. Le premier incrément utilise directement $\Pi_{r/2}=1$. Sur $E_s$ on a une borne inférieure strictement positive pour $\Delta_s$. On en déduit [la majoration de $|D_s|/q$ dans (71)](../LSV/Calibration/CIR/LocalisedValue.lean) avec le poids $\omega_s=\sqrt{U^0_{2s}}+\mathbf1_{E_s}$. Ce poids est compris entre zéro et deux et son [intégrale quadratique](../LSV/Calibration/CIR/LocalisedWeight.lean) est en $O(s^\nu)$.
 * [La région active](../LSV/Calibration/CIR/LocalisedRatios.lean) impose toutes les coupures jusqu’à $2s$. Sur cette région, (72) donne les deux bornes simultanées sur $L_s/L_j$, pour chaque $s\le j\le r$. En dehors de la région l’incrément est nul.
 * Le [calcul de Hölder à trois facteurs](../LSV/Calibration/CIR/LocalisedHolder.lean) donne [la première ligne de (76)](../LSV/Calibration/CIR/LocalisedTime.lean) pour tout champ $w$ dont $\int(|w|/W)^P\,d\mathcal Q$ est bornée. Avec $w=\partial_t b_l$ et $W=l^{-1-\epsilon_0}$ on obtient $C l^{-1-\epsilon_0}s^{1/2+\nu d}\sqrt N$.
+
+## Flux des incréments dans le théorème 3 anglais
+
+On évalue la variation sur un champ $f$ de directions, avec $v_j=f_j/L_j$ dans les variables logarithmiques. [keptPartial](../LSV/Calibration/CIR/LocalisedDerivative.lean) applique récursivement la règle du produit, puis [transported](../LSV/Calibration/CIR/LocalisedTransport.lean) tient compte de la masse qui multiplie ce produit. Pour $f_j=F_j/q$ on obtient le candidat $F_s^*/q$ de (68), appelé massFlux. Les estimations de cette section n’utilisent pas l’identité de dérivée temporelle de (68).
+
+* [La borne de variation](../LSV/Calibration/CIR/LocalisedVariation.lean) conserve ensemble les deux flux voisins. Les autres termes sont proportionnels à $\Delta_s$ grâce à (69) et au [support des variations de la coupure](../LSV/Calibration/CIR/LocalisedSupport.lean). Le facteur directionFee est affine en $i$, nombre d’étapes après le premier incrément.
+* [La majoration (73)](../LSV/Calibration/CIR/LocalisedCurrent.lean) utilise le poids de bord $\sqrt{\max(U^0_{2s},V_{2s})}$ du texte français. Son carré a une intégrale en $O(s^\xi)$. L’autre poids est $\Delta_s$, dont le carré a une [intégrale majorée par $CsN$](../LSV/Calibration/CIR/LocalisedFluxBudget.lean).
+* [La seconde ligne de (76)](../LSV/Calibration/CIR/LocalisedFlux.lean) vaut pour tout champ de norme $L^P(\mathcal Q)$ bornée. Les deux puissances de $s$ sont $\xi d$ et $d-\alpha$, celles de $N$ sont $1/2$ et $1-1/P$. Les résultats sur massFlux emploient la construction quadratique du texte français. Elle est disponible ici puisque $b>3$.
 
 ## Portée et vérification
 
