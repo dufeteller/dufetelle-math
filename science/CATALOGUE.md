@@ -5393,6 +5393,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalSourceBranches`. [Lea
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analytic marked gamma moment on the physical two-weight state
+
+`dfm.finance.cir-paired-marked-moment` · Level B · Certified
+
+**Hypotheses.** Shape ν above one, positive rate, 0 < T ≤ T₀ and both families of locally finite energy measures. The state has paired order n. The mark is smooth on the positive half-plane with bounded horizontal derivatives through n+2 and pointwise time continuity of these jets.
+
+**Conclusion.** In the scalar time jet of order s = n+1 the marked total moment equals L e + B e u with continuous linear L and continuous bilinear B. On each price band the gamma integral holds at every date for almost every price. With M = cirMarkedMomentBudget ν s and R = max(1,√T₀) √μ₀(univ) in the light weight, the operator norms are at most M R and M, respectively.
+
+**Formal proof.** Use the physical light coordinates and build the marked total pivot. Zeroth observations separate the scalar jets. Scaling the state removes the reference cost from the interaction estimate and yields a bounded bilinear map.
+
+**Scope.** The observation is a scalar moment. It does not by itself establish the perturbed flux estimates.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPairedEnergyJet_markedMoment`
+after `import DufetelleMath.MathematicalFinance.CIRPairedMarkedMoment`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPairedMarkedMoment.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic propagation of a frozen CIR physical pivot
 
 `dfm.finance.cir-frozen-analytic-pivot-propagation` · Level B · Certified
@@ -5475,6 +5492,23 @@ after `import DufetelleMath.MathematicalFinance.CIRForwardIncrementFamilies`. [L
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_forwardIncrements`
 after `import DufetelleMath.MathematicalFinance.CIRForwardIncrementFamilies`. [Lean source](../DufetelleMath/MathematicalFinance/CIRForwardIncrementFamilies.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Analytic variance quotient and square root for a joint physical perturbation
+
+`dfm.finance.cir-physical-marked-expansion` · Level B · Certified
+
+**Hypotheses.** The paired marked moment hypotheses with scalar order s = n+1 at least two. The market increment belongs to the physical scalar algebra.
+
+**Conclusion.** One neighborhood gives three strictly positive factors and the positive quotient (1+h)(1+πu)/(1+π(mu)+π[m eᵥ(1+u)]) together with its positive square root. Their derivatives at zero are h+πu−π(mu)−π(m eᵥ) and half this value. Both remainders satisfy quadratic and two-point difference estimates. An explicit sufficient norm bound places the denominator between 1/2 and 3/2 at every time and price.
+
+**Formal proof.** Use the two existing physical projections and the linear plus bilinear marked projection. Compose with the analytic profile in the scalar algebra. The bilinear part has zero derivative at the origin. Apply the local analytic difference bound and the pointwise evaluation estimate.
+
+**Scope.** The local Taylor radius is existential. The profile condition (P3) still requires price-independent variance perturbations. The full perturbed branch is separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPairedEnergyJet_markedExpansion`
+after `import DufetelleMath.MathematicalFinance.CIRPhysicalMarkedExpansion`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalMarkedExpansion.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
