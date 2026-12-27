@@ -6,7 +6,7 @@ stochastic models. It builds on Mathlib’s measures, probability spaces,
 function spaces and integration theory. The project maintains its own
 mathematical interfaces, checked proofs and scientific documentation.
 
-[DufetelleMath 2.3.0 release](https://github.com/dufeteller/dufetelle-math/releases/tag/v2.3.0) ·
+[DufetelleMath 2.4.0 release](https://github.com/dufeteller/dufetelle-math/releases/tag/v2.4.0) ·
 [Version 2.0.0 API reference](https://dufeteller.github.io/dufetelle-math/)
 
 ## Start here
@@ -57,8 +57,14 @@ marginals. The fixed-moment law comparison establishes equality of path
 distributions in its prescribed marginal class. The nonlinear comparisons
 cover the certified regular or entropy classes on periodic domains.
 
-Version 2.3.0 adds a [second proof of calibrated weak existence](docs/PREUVE_DIRECTE.md)
-and proves local Sobolev regularity of the log conditional moment at positive
+Version 2.4.0 adds [general LSV calibration](docs/CALIBRATION_V5.md)
+and [CIR calibration without the Feller condition](docs/CALIBRATION_CIR.md).
+The [result guide](docs/RESULTATS_CALIBRATION.md) connects the numbered
+results in four texts to their Lean declarations. Use
+`import LSV.Calibration.V5` or `import LSV.Calibration.CIR` for these results.
+
+Version 2.3.0 added a [second proof of calibrated weak existence](docs/PREUVE_DIRECTE.md)
+and proved local Sobolev regularity of the log conditional moment at positive
 times. The [strong realization theorem](docs/EXISTENCE_FORTE.md) preserves
 the selected path law, including its true price martingale and calibration
 at every maturity. The comparison uses the same law for both copies.
@@ -136,7 +142,7 @@ ZIP supports the build. For the full verification script, use a Git checkout
 so the audit can read the commit and the list of tracked files.
 
 ```sh
-git clone --branch v2.3.0 https://github.com/dufeteller/dufetelle-math.git
+git clone --branch v2.4.0 https://github.com/dufeteller/dufetelle-math.git
 cd dufetelle-math
 ./scripts/bootstrap.sh
 lake exe cache get
@@ -151,14 +157,14 @@ configured modules and audits transitive axioms using the standard list
 Generate a local API reference with `python3 scripts/build_documentation.py`.
 The [documentation notes](docs/README.md) give the entry paths.
 
-To use DufetelleMath 2.3.0 in another Lean project with the same toolchain,
+To use DufetelleMath 2.4.0 in another Lean project with the same toolchain,
 add this dependency to `lakefile.toml` and run `lake update`.
 
 ```toml
 [[require]]
 name = "DufetelleMath"
 git = "https://github.com/dufeteller/dufetelle-math.git"
-rev = "v2.3.0"
+rev = "v2.4.0"
 ```
 
 ## Citation and licence
@@ -169,8 +175,8 @@ or commit used. To identify the paper behind a result, run
 See [result citations](science/BIBLIOGRAPHY.md) and
 [download BibTeX](science/DufetelleMath.bib).
 
-[CITATION.cff](CITATION.cff) describes version 2.3.0. Earlier releases have
-their own Zenodo records, including [2.0.0](https://zenodo.org/records/24922730)
+[CITATION.cff](CITATION.cff) describes version 2.4.0. Earlier releases have
+their own Zenodo records, including [2.3.0](https://doi.org/10.5281/zenodo.25446612), [2.0.0](https://zenodo.org/records/24922730)
 (DOI `10.5281/zenodo.24922730`) and [1.0.0](https://doi.org/10.5281/zenodo.24694796).
 Use the [concept DOI](https://doi.org/10.5281/zenodo.24694795) to refer to the project across releases.
 [Companion book](https://doi.org/10.5281/zenodo.23647895) ·

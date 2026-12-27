@@ -6,24 +6,20 @@ authors:
   - family-names: Dufetelle
     given-names: Romain
     orcid: "https://orcid.org/0009-0004-3385-5942"
-doi: "10.5281/zenodo.25446612"
-version: "2.3.0"
-date-released: "2026-12-20"
+version: "2.4.0"
+date-released: "2026-12-27"
 license: CC-BY-4.0
 url: https://github.com/dufeteller/dufetelle-math
 repository-code: https://github.com/dufeteller/dufetelle-math
 abstract: >-
   DufetelleMath is a Lean 4 library for analysis, measure theory, probability,
   stochastic calculus, differential equations and numerical approximation.
-  Version 2.3.0 adds a second proof of weak existence and exact calibration
-  for local stochastic volatility models on an open factor interval. It
-  proves local Sobolev regularity at positive times for the logarithm of
-  the conditional mean of variance given the current log price.
-  When the factor drift, diffusion and
-  correlation are independent of price and the factor equation has pathwise
-  uniqueness for the two prescribed Brownian drivers, the selected law
-  admits a strong realization. The variance may still depend on price.
-  Uniqueness of the nonlinear law remains open in this generality.
+  Version 2.4.0 extends exact calibration of local stochastic volatility
+  models and includes a CIR factor without the Feller condition. Under
+  the stated market and integrability hypotheses, weak existence requires
+  only a first initial factor moment. Strong realization is proved under
+  additional hypotheses. The comparison for a prescribed conditional
+  mean does not establish uniqueness across different mean fields.
   Original material is licensed under CC BY 4.0. Identified third-party
   components retain their own licences.
 keywords:
@@ -49,3 +45,15 @@ references:
       - family-names: Dufetelle
         given-names: Romain
     doi: 10.5281/zenodo.23594980
+  - type: unpublished
+    title: Exact Calibration of Local Stochastic Volatility Models
+    authors:
+      - family-names: Dufetelle
+        given-names: Romain
+    doi: 10.5281/zenodo.25661614
+  - type: unpublished
+    title: Exact Calibration of Local Stochastic Volatility Models with a CIR Factor
+    authors:
+      - family-names: Dufetelle
+        given-names: Romain
+    doi: 10.5281/zenodo.25671893

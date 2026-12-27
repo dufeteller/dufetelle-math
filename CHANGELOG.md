@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 2.4.0 — 2026-12-27
+
+- Extend exact LSV calibration to the general V5 and CIR settings.
+  See the [guide to the four texts](docs/RESULTATS_CALIBRATION.md).
+- Add attribution headers to first-party Lean sources, DOI lookup for
+  named results, and [BibTeX references](science/DufetelleMath.bib).
 
 - Complete CIR Lemma 2, French (3.4) and English (16), for every real
   p > 1 with constants uniform over translated rectangles. Exercise the
