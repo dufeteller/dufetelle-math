@@ -7467,6 +7467,40 @@ after `import DufetelleMath.MathematicalFinance.CIRBandStepsGenerator`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Physical generator of the perturbed compensated Gaussian branch
+
+`dfm.finance.cir-compensated-generator-perturbed-markets` · Level B · Certified
+
+**Hypotheses.** The hypotheses of the compensated projection theorem, with the same positive variance cap and any order n at least two.
+
+**Conclusion.** At every date on each initial interval the five physical generator coefficients have finite absolute integrals under the projected state law, also jointly for any finite time measure. The variances and cross covariance agree with the two perturbed diffusion amplitudes and the additive correlation on the closed half-plane. Both amplitudes and the determinant are positive in the interior.
+
+**Formal proof.** Jointly measurable bounded multipliers reduce all five integrals to the first factor moment. The positive calibrated root identifies price volatility, and scaling the compensating correlation before adding its increment identifies covariance even at zero correlation.
+
+**Scope.** These are identities for the coefficients of the generator. The weak evolution and the existence of a diffusion realizing the perturbed laws require further arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_generatorPerturbedMarkets`
+after `import DufetelleMath.MathematicalFinance.CIRGeneratorPerturbedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRGeneratorPerturbedBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Physical generator of the perturbed stationary branch
+
+`dfm.finance.cir-stationary-generator-perturbed-markets` · Level B · Certified
+
+**Hypotheses.** The stationary projection theorem, with s at least four and a prescribed bounded correlation continuous in time at each price. The variance threshold is independent of the order.
+
+**Conclusion.** On each nonempty initial interval up to the common positive duration, the same analytic branch realizes the marked projection and integrates the five physical coefficients at each date and for arbitrary finite time weights. The drift, variances and cross covariance are identified pointwise including at zero factor, with positive determinant for every positive factor.
+
+**Formal proof.** Use the bounded value of the stationary covariance jet and restrict the reference correlation to the shorter interval. Combine the space-time first-moment criterion with the pointwise perturbation margins and the scalar calibration of the same state.
+
+**Scope.** Strict positivity of the covariance determinant holds in the interior. This statement does not assert a perturbed path law or perturbed option prices.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_generatorPerturbedMarkets`
+after `import DufetelleMath.MathematicalFinance.CIRGeneratorPerturbedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRGeneratorPerturbedBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Physical joint pivot realization of the two-weight CIR product
 
 `dfm.finance.cir-joint-pivot-product` · Level B · Certified
