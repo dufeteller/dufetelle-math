@@ -880,3 +880,6 @@ example : Nonempty (LSV.Calibration.CIR.Truncated.Orders (1/4) (11/2)) :=
 #print axioms LSV.Calibration.CIR.Truncated.Expr.law
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.expression_balance
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_sixty_eight
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.mass_resolutions
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.mass_transfer
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.localPair_charge

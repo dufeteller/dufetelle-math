@@ -307,6 +307,9 @@ open LSV.Calibration.CIR
 #check Truncated.Expr.law
 #check Quadratic.Construction.expression_balance
 #check Quadratic.Construction.estimate_sixty_eight
+#check Quadratic.Construction.mass_resolutions
+#check Quadratic.Construction.mass_transfer
+#check Quadratic.Construction.localPair_charge
 ~~~
 
 ## Le bord du demi-axe
@@ -1064,7 +1067,7 @@ Pour une direction $v$ indépendante du prix, [diffIncrement](../LSV/Calibration
 
 * [Les deux formes directionnelles de (75)](../LSV/Calibration/CIR/LocalisedBounds.lean) utilisent le même majorant pour chaque rapport $T_j$ multiplié par $|v_j|$, avec en plus le majorant des dérivées logarithmiques dans la seconde forme. La [récurrence](../LSV/Calibration/CIR/LocalisedSecond.lean) donne une perte au plus quadratique en nombre d’échelles. La dérivée du coefficient [s’annule hors de la région active](../LSV/Calibration/CIR/LocalisedJacobian.lean).
 * [L’interpolation de (72)](../LSV/Calibration/CIR/LocalisedInterpolation.lean) contrôle $T_j/\sqrt j$ pour une échelle physique $j$. Pour le terme de flux, [le calcul des trois carrés](../LSV/Calibration/CIR/LocalisedSourceTerms.lean) conserve la relation entre les masses avant de majorer. Le [coût commun](../LSV/Calibration/CIR/LocalisedLoss.lean) est intégrable par (58) à l’échelle initiale car $L_1\le 3 L_j$.
-* [L’estimation (74)](../LSV/Calibration/CIR/LocalisedSourceBudget.lean) borne l’intégrale de la valeur absolue de massSource par $C(1+|\log s|)^2 s^{-(1+\alpha)/2}N$. Pour conclure le théorème 3, il reste à transférer la dérivée temporelle, à sommer les estimations et à passer à la limite au §9.6.
+* [L’estimation (74)](../LSV/Calibration/CIR/LocalisedSourceBudget.lean) borne l’intégrale de la valeur absolue de massSource par $C(1+|\log s|)^2 s^{-(1+\alpha)/2}N$. La sommation des estimations et le passage à la limite au §9.6 restent à établir.
 
 ## Règle de dérivation homogène pour plusieurs masses
 
@@ -1079,6 +1082,12 @@ Pour une direction $v$ indépendante du prix, [diffIncrement](../LSV/Calibration
 * [Expr](../LSV/Calibration/CIR/MassExpression.lean) construit les coefficients à partir des logarithmes de rapports de masses, de compositions lisses et d’opérations algébriques. Pour une masse multipliée par un tel coefficient, [law](../LSV/Calibration/CIR/MassLaw.lean) vérifie l’identité d’Euler et la règle de dérivation sur l’orthant positif.
 * [expression_balance](../LSV/Calibration/CIR/MassBalance.lean) applique le lemme 4 à ces expressions. Les produits des dérivées avec le flux et la source sont intégrables sur le support du test, y compris lorsque les masses approchent zéro.
 * [estimate_sixty_eight](../LSV/Calibration/CIR/MassEvolution.lean) soustrait deux corrections successives. Il donne l’équation faible de l’incrément, avec exactement le flux de (73) et la source de (74), pour tout test compact intérieur.
+
+## Transfert de la dérivée temporelle au §9.6 anglais
+
+On fixe les deux indices avant de choisir la longueur $0<l\le1$. [mass_resolutions](../LSV/Calibration/CIR/MassResolutions.lean) construit les approximations locales sous l’équation faible du prix. La constante des deux budgets est uniforme quand on lisse la cible, avec $2k\le m$ et $k$ l’exposant choisi en (56).
+
+[Les coupures](../LSV/Calibration/CIR/MassTrimming.lean) contrôlent séparément le défaut du score, la perte en temps et le flux spatial. [mass_transfer](../LSV/Calibration/CIR/MassTransfer.lean) utilise (68) et la variation du poids temporel pour borner le coût des extrémités par $C l$ sans trace de l’incrément en temps. [localPair_charge](../LSV/Calibration/CIR/MassPairing.lean) rassemble les trois termes de (76), la source de (74) et ce dernier coût.
 
 ## Portée et vérification
 
