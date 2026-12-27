@@ -2574,6 +2574,23 @@ after `import LSV.Calibration.CIR.QuadraticConstruction`. [Lean source](../LSV/C
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Uniform weighted bounds for both smoothed price flux terms
+
+`dfm.calibration.cir-uniform-flux` · Level B · Certified
+
+**Hypotheses.** Common ellipticity and regularity bounds, a spatial derivative with Hölder exponent strictly between zero and one and an integer power greater than one.
+
+**Conclusion.** Both scaled errors in (17) have bounded moments at all dyadic scales.
+
+**Formal proof.** Use the uniform flux modulus on each time band and join the smoothed fields and their spatial derivatives.
+
+**Scope.** The estimates here concern dyadic price scales.
+
+Lean declaration `LSV.Calibration.CIR.Morrey.lemma_three`
+after `import LSV.Calibration.CIR.GainFields`. [Lean source](../LSV/Calibration/CIR/GainFields.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Uniform weighted dissipation up to the initial date without a Feller condition
 
 `dfm.calibration.cir-weighted-uniform` · Level B · Certified

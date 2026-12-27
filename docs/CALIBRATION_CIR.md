@@ -254,6 +254,10 @@ open LSV.Calibration.CIR
 #check Loading.sharp
 #check Loading.uniform
 #check Loading.expected_energy
+#check Morrey.lemma_three
+#check Regularization.Family.smooth_flux
+#check Quadratic.Construction.estimate_seventeen
+#check Gain.choose
 ~~~
 
 ## Le bord du demi-axe
@@ -946,6 +950,12 @@ Le module [LoadingTransform](../LSV/Calibration/CIR/LoadingTransform.lean) appli
 * [Loading.first_bound](../LSV/Calibration/CIR/LoadingMoments.lean) donne $\mathbb E[Y_t^{-1}]\le 1/(c_t(\nu-1))$ à chaque date positive, avec $c_t=\sigma^2(1-e^{-\kappa t})/(2\kappa)$. On intègre la majoration de la transformée affine, indépendamment de la loi initiale.
 * Pour $D_t=g_2^2/Y_t$, $g_2>0$ et $p>0$, [Loading.sharp](../LSV/Calibration/CIR/LoadingMoments.lean) donne $\mathbb E[D_t^p]<\infty$ si et seulement si $p<\nu$. [Loading.uniform](../LSV/Calibration/CIR/LoadingMoments.lean) majore ces moments uniformément pour $0<t\le T$ lorsque $Y_0$ est une constante strictement positive.
 * Dans ce dernier cas, [Loading.expected_energy](../LSV/Calibration/CIR/LoadingBracket.lean) donne l’intégrabilité de $\int_0^T ((\sigma/g_2)D_t^{3/2})^2\,dt$ si et seulement si $\nu>3$. [Loading.finite_path](../LSV/Calibration/CIR/LoadingBracket.lean) donne sa finitude trajectorielle presque sûre même en dessous du seuil. Le résultat porte directement sur cette intégrale. Son identification comme crochet du processus transformé demanderait en plus la formule d’Itô pour ce changement de processus.
+
+## Flux du prix et choix des échelles dans le texte anglais sur le CIR
+
+Le [lemme 3](../LSV/Calibration/CIR/GainFields.lean) donne les deux estimations de (17) pour les échelles dyadiques, tout entier $m>1$ et $0<s<1$. Les constantes dépendent des bornes communes sur la cible et sa dérivée spatiale höldérienne. La [construction simultanée](../LSV/Calibration/CIR/GainFamily.lean) fournit des versions boréliennes du flux lissé et de sa dérivée, après division par la densité du prix. [estimate_seventeen](../LSV/Calibration/CIR/GainBudget.lean) contrôle les deux moments d’ordre $m$ pour la mesure $t^m q(t,x)\,dt\,dx$.
+
+Si $1/(2+\nu)<s<1$, [Gain.choose](../LSV/Calibration/CIR/GainScales.lean) donne un entier $m>\max(2,\nu)$ et un réel $b$ tels que $bs>\beta$ et $b(1-s)<\eta$, avec $\beta=1/2+\max(1,\nu)/m$ et $\eta=1/2+\nu(1/2-1/m)$. L’échelle de prix d’indice $\lfloor nb\rfloor$ appartient à $[r^b,2r^b]$ pour $r=2^{-n}$. Le client vérifie ce choix pour $\nu=1/2$ et $s=9/20$.
 
 ## Portée et vérification
 

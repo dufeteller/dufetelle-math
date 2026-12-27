@@ -782,3 +782,11 @@ end CIRLoadingClient
 #print axioms LSV.Calibration.CIR.Loading.uniform
 #print axioms LSV.Calibration.CIR.Loading.finite_path
 #print axioms LSV.Calibration.CIR.Loading.expected_energy
+#print axioms LSV.Calibration.CIR.Morrey.lemma_three
+#print axioms LSV.Calibration.CIR.Regularization.Family.smooth_flux
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_seventeen
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.flux_parts
+#print axioms LSV.Calibration.CIR.Gain.choose
+
+example : ∃ m : ℕ, Nonempty (LSV.Calibration.CIR.Gain.Choice (1/2) (9/20) m) :=
+  LSV.Calibration.CIR.Gain.choose (by norm_num) (by norm_num [Set.mem_Ioo])

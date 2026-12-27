@@ -3236,6 +3236,29 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-uniform-flux",
+      "title": "Uniform weighted bounds for both smoothed price flux terms",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Morrey.lemma_three",
+      "import_module": "LSV.Calibration.CIR.GainFields",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "flux",
+        "regularity"
+      ],
+      "status": "certified",
+      "hypotheses": "Common ellipticity and regularity bounds, a spatial derivative with Hölder exponent strictly between zero and one and an integer power greater than one.",
+      "conclusion": "Both scaled errors in (17) have bounded moments at all dyadic scales.",
+      "proof": "Use the uniform flux modulus on each time band and join the smoothed fields and their spatial derivatives.",
+      "limits": "The estimates here concern dyadic price scales.",
+      "related": [
+        "dfm.calibration.cir-direct-criterion"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

@@ -57,6 +57,8 @@ import LSV.Calibration.CIR.FixedExistence
 import LSV.Calibration.CIR.LinearFamily
 import LSV.Calibration.CIR.DirectCriterion
 import LSV.Calibration.CIR.LoadingBracket
+import LSV.Calibration.CIR.GainBudget
+import LSV.Calibration.CIR.GainScales
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line

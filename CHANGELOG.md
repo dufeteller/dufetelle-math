@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Prove both weighted flux bounds of English CIR Lemma 3 on dyadic
+  scales and choose the exponents above the threshold 1/(2+ν).
+
 - Add [CIR boundary estimates](docs/CALIBRATION_CIR.md), the sharp inverse
   moment threshold, the trace obstruction, conditional mass compensation
   and the weighted and unweighted variational normalizations. Prove the

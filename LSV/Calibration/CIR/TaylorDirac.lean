@@ -30,15 +30,14 @@ open V5 (start Transitions band slab slab_inner slab_time rate scoreCost measura
 
 open V5 (bellMass comparison_window cover_bound)
 include H in
-theorem dirac (hT : 0 < T) (hh : ∀ t, SmoothDate f s L t) (hL₀ : 0 ≤ L)
-    (hs : s ∈ Ioo (1/2:ℝ) 1) (hp : 1 < p) (hK : 0 < K) :
-    ∃ d J : ℝ, 0 < d ∧ 0 < J ∧ ∀ R : ℝ, 0 < R → 2*R^2 ≤ T →
+theorem uniform_dirac (hT : 0 < T) (hL₀ : 0 ≤ L)
+    (hs : s ∈ Ioo (0:ℝ) 1) (hp : 1 < p) (hK : 0 < K) :
+    ∃ d J : ℝ, 0 < d ∧ 0 < J ∧ ∀ {g : Field} (G₀ : Elliptic g T), H.SameBounds G₀ → (∀ t, SmoothDate g s L t) →
+      ∀ R : ℝ, 0 < R → 2*R^2 ≤ T →
       ∀ e ∈ Ioc (0:ℝ) (1/8), ∀ k, ZeroTest k (d*R*e) K → ∀ x : ℝ,
-      (∫⁻ w in band R ×ˢ univ, scoreCost p (start f x) (sample H k (e^s) x) w) ≤
+      (∫⁻ w in band R ×ˢ univ, scoreCost p (start g x) (sample G₀ k (e^s) x) w) ≤
         ENNReal.ofReal (J*(R^2/R^p)) := by
-  obtain ⟨c,C,G⟩ := H.transitions hT
-  have hc := G.hc
-  have hC := G.hC
+  obtain ⟨c,C,hc,hC,hG⟩ := H.uniform_transitions hT
   have hp' := zero_lt_one.trans hp
   have hu : 0 < 1/p := by positivity
   obtain ⟨θ,hθ',hθ₁⟩ := exists_between (by linarith : 1-1/p < 1)
@@ -46,23 +45,24 @@ theorem dirac (hT : 0 < T) (hh : ∀ t, SmoothDate f s L t) (hL₀ : 0 ≤ L)
   let γ := p-(p-1)/θ
   have hγ : 0 < γ := tail_exponent hp hθ'
   obtain ⟨d,L,hd,hd',hL,h⟩ := comparison_window hc hC hθ hθ₁
-  obtain ⟨D,hD,hi⟩ := estimate H hT hh hL₀ hs hp.le hK
+  obtain ⟨D,hD,hi⟩ := uniform_estimate H hT hL₀ hs hp.le hK
   let J := rate D (d/2) p L θ
   have hd₂ := half_pos hd
   have hJ : 0 < J := by unfold J rate; positivity
   refine ⟨d/2,J*bellMass c C γ*(1+(d/2/4)^2)/(2*(d/2/4)^3),hd₂,
     by unfold bellMass; positivity,?_⟩
-  intro R hR hT' e he k hk x
+  intro g G₀ heq₀ hh R hR hT' e he k hk x
+  have G := hG G₀ heq₀
   obtain ⟨Q,hQ,hq⟩ := G.laws x
-  have hg := flux_bdd H hQ.1 hk.smooth hk.compact (e^s)
-  have hm : Measurable (start f x) :=
-    (start_measurable H.measurable).comp (measurable_const.prodMk measurable_id)
-  have heq : (∫⁻ w in band R ×ˢ univ, scoreCost p (start f x) (sample H k (e^s) x) w) =
-      ∫⁻ w in band R ×ˢ univ, scoreCost p (start f x) (flux Q H.coeff k (e^s)) w := by
+  have hg := flux_bdd G₀ hQ.1 hk.smooth hk.compact (e^s)
+  have hm : Measurable (start g x) :=
+    (start_measurable G₀.measurable).comp (measurable_const.prodMk measurable_id)
+  have heq : (∫⁻ w in band R ×ˢ univ, scoreCost p (start g x) (sample G₀ k (e^s) x) w) =
+      ∫⁻ w in band R ×ˢ univ, scoreCost p (start g x) (flux Q G₀.coeff k (e^s)) w := by
     refine lintegral_congr_ae ((ae_restrict_mem (measurableSet_Icc.prod MeasurableSet.univ)).mono ?_)
     rintro ⟨t,y⟩ hw
     have ht : t ∈ Ioc 0 T := ⟨(sq_pos_of_pos hR).trans_le hw.1.1,hw.1.2.trans hT'⟩
-    simp only [scoreCost,sample,flux_eq H Q hk.smooth hk.compact,(hq t ht).integral]
+    simp only [scoreCost,sample,flux_eq G₀ Q hk.smooth hk.compact,(hq t ht).integral]
   rw [heq]
   refine cover_bound hc hC hγ hd₂ hR hJ x (measurable_scoreCost hm hg.meas) ?_
   intro z hz
@@ -73,10 +73,20 @@ theorem dirac (hT : 0 < T) (hh : ∀ t, SmoothDate f s L t) (hL₀ : 0 ≤ L)
     have hu : 2*(d/2*R) < R := by linarith
     have hl := pow_lt_pow_left₀ hu (by positivity) (by decide : (2:ℕ) ≠ 0)
     exact sub_pos.mpr (hl.trans_le hz.1)
-  refine hi hQ hq ?_ hk he (mul_pos hd₂ hR) ht (hz.2.trans hT') (div_pos hB hR) hb
+  refine hi G₀ heq₀ hh hQ hq ?_ hk he (mul_pos hd₂ hR) ht (hz.2.trans hT') (div_pos hB hR) hb
   intro t ht
-  exact (scalarSignedParametrix_continuous_spatial f H.measurable H.lo H.hi T H.positive
-    H.bounds H.K H.lip 0 t le_rfl ht.1 ht.2).comp (continuous_const.prodMk continuous_id)
+  exact (scalarSignedParametrix_continuous_spatial g G₀.measurable G₀.lo G₀.hi T G₀.positive
+    G₀.bounds G₀.K G₀.lip 0 t le_rfl ht.1 ht.2).comp (continuous_const.prodMk continuous_id)
+
+include H in
+theorem dirac (hT : 0 < T) (hh : ∀ t, SmoothDate f s L t) (hL₀ : 0 ≤ L)
+    (hs : s ∈ Ioo (1/2:ℝ) 1) (hp : 1 < p) (hK : 0 < K) :
+    ∃ d J : ℝ, 0 < d ∧ 0 < J ∧ ∀ R : ℝ, 0 < R → 2*R^2 ≤ T →
+      ∀ e ∈ Ioc (0:ℝ) (1/8), ∀ k, ZeroTest k (d*R*e) K → ∀ x : ℝ,
+      (∫⁻ w in band R ×ˢ univ, scoreCost p (start f x) (sample H k (e^s) x) w) ≤
+        ENNReal.ofReal (J*(R^2/R^p)) := by
+  obtain ⟨d,J,hd,hJ,h⟩ := uniform_dirac H hT hL₀ (s := s) ⟨by linarith [hs.1],hs.2⟩ hp hK
+  exact ⟨d,J,hd,hJ,h H ⟨rfl,rfl,rfl⟩ hh⟩
 
 end Morrey
 

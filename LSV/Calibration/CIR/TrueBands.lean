@@ -55,6 +55,34 @@ theorem flux_agrees {R : Elliptic f D.T} (h : Section D P t) (ha : ∀ x, f (t,x
     simp only [averageLaw,scalarMeasureConvolution,R.coeff_eq ht,H.elliptic.coeff_eq ht,ha]
   rw [flux,weighted,he,he,Fisher.Section.flux_parts H h hc hk,sub_add_cancel]
 
+/-- Only the horizon and elliptic constants are shared across regularizations. -/
+def Compatible (A : Elliptic f T) {D : V5.Data} (H : V5.Target D) : Prop :=
+  D.T = T ∧ H.elliptic.lo = A.lo ∧ H.elliptic.hi = A.hi ∧ H.elliptic.K = A.K
+
+theorem uniform_true_bands (A : Elliptic f T) (ht₀ : 0 < T) (hL : 0 ≤ L)
+    (hs : s ∈ Ioo (0:ℝ) 1) (hp : 1 < p) (hK : 0 < K) :
+    ∃ d J : ℝ, 0 < d ∧ 0 < J ∧ ∀ {D : V5.Data} (H : V5.Target D), Compatible A H →
+      (∀ᵐ t ∂volume.restrict (Ioc 0 D.T), SmoothDate D.a s L t) →
+      ∀ {Q : ℝ → ProbabilityMeasure ℝ} (P : PriceDensity D.T Q), PriceEquation D.a D.T Q →
+      ∀ τ > 0, 2*τ ≤ D.T →
+      ∀ e ∈ Ioc (0:ℝ) (1/8), ∀ k, ZeroTest k (d*√τ*e) K →
+      (∫⁻ t in Ioc τ (2*τ), payment P.q
+        (fun z => averageLaw Q k (Score.J D P) z / 2 / e^s) p t) ≤ ENNReal.ofReal (J*τ^(1-p/2)) := by
+  obtain ⟨d,J,hd,hJ,hb⟩ := uniform_bands A ht₀ hL hs hp hK
+  refine ⟨d,J,hd,hJ,?_⟩
+  intro D H hc h Q P hQ τ hτ ht e he' k hk
+  obtain ⟨ht',hl,hu,hk'⟩ := hc
+  subst T
+  obtain ⟨g,R,hr,hh,he,hm⟩ := uniform_representative H.elliptic hL h
+  have ha : A.SameBounds R := ⟨hr.1.trans hl,hr.2.1.trans hu,hr.2.2.trans hk'⟩
+  refine le_trans (le_of_eq ?_) (hb R ha hh (hm Q hQ) τ hτ ht e he' k hk)
+  refine lintegral_congr_ae ?_
+  have hi := Measure.restrict_mono_set (volume : Measure ℝ) (Ioc_subset_Ioc hτ.le ht)
+  filter_upwards [ae_mono hi he,ae_mono hi (Fisher.sections H P hQ)] with t ha hs'
+  apply lintegral_congr_ae
+  filter_upwards [match_price R (hm Q hQ) P hs'.good.1] with x hx
+  rw [V5.scoreCost,V5.scoreCost,hx,flux_agrees H P (R := R) hs' ha hk.smooth hk.compact]
+
 include H hQ in
 theorem true_bands (h : SpatialHolder D.T D.a s)
     (hs : s ∈ Ioo (1/2:ℝ) 1) (hp : 1 < p) (hK : 0 < K) :
@@ -62,16 +90,10 @@ theorem true_bands (h : SpatialHolder D.T D.a s)
       ∀ e ∈ Ioc (0:ℝ) (1/8), ∀ k, ZeroTest k (d*√τ*e) K →
       (∫⁻ t in Ioc τ (2*τ), payment P.q
         (fun z => averageLaw Q k (Score.J D P) z / 2 / e^s) p t) ≤ ENNReal.ofReal (J*τ^(1-p/2)) := by
-  obtain ⟨f,R,L,hL,hh,he,hm⟩ := representative H.elliptic h
-  obtain ⟨d,J,hd,hJ,hb⟩ := bands R D.T_pos hh hL hs hp hK
-  refine ⟨d,J,hd,hJ,fun τ hτ ht e he' k hk => ?_⟩
-  refine le_trans (le_of_eq ?_) (hb (hm Q hQ) τ hτ ht e he' k hk)
-  refine lintegral_congr_ae ?_
-  have hi := Measure.restrict_mono_set (volume : Measure ℝ) (Ioc_subset_Ioc hτ.le ht)
-  filter_upwards [ae_mono hi he,ae_mono hi (Fisher.sections H P hQ)] with t ha hs'
-  apply lintegral_congr_ae
-  filter_upwards [match_price R (hm Q hQ) P hs'.good.1] with x hx
-  rw [V5.scoreCost,V5.scoreCost,hx,flux_agrees H P (R := R) hs' ha hk.smooth hk.compact]
+  obtain ⟨L,hL,hh⟩ := h
+  obtain ⟨d,J,hd,hJ,hb⟩ := uniform_true_bands H.elliptic D.T_pos hL (s := s)
+    ⟨by linarith [hs.1],hs.2⟩ hp hK
+  exact ⟨d,J,hd,hJ,hb H ⟨rfl,H.elliptic.same⟩ hh P hQ⟩
 
 end Morrey
 

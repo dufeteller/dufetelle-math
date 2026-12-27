@@ -50,13 +50,13 @@ theorem SmoothDate.taylor (h : SmoothDate f s L t) (hL : 0 ≤ L) (hs : 0 < s) (
   rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_sub_comm y x] at he
   rwa [show f (t,y)-f (t,x)-g x*(y-x) = F y-F x by unfold F; ring]
 
-theorem representative (H : Elliptic f T) (h : SpatialHolder T f s) :
-    ∃ (g : Field) (_ : Elliptic g T) (L : ℝ), 0 ≤ L ∧
+theorem uniform_representative (H : Elliptic f T) (hl : 0 ≤ L)
+    (hh : ∀ᵐ t ∂volume.restrict (Ioc 0 T), SmoothDate f s L t) :
+    ∃ (g : Field) (G : Elliptic g T), H.SameBounds G ∧
       (∀ t, SmoothDate g s L t) ∧
       (∀ᵐ t ∂volume.restrict (Ioc 0 T), ∀ x, g (t,x) = f (t,x)) ∧
       ∀ Q, PriceEquation f T Q → PriceEquation g T Q := by
   classical
-  obtain ⟨L,hl,hh⟩ := h
   obtain ⟨N,hn,hm,hz⟩ := exists_measurable_superset_of_null
     (ae_iff.mp ((ae_restrict_iff' measurableSet_Ioc).mp hh))
   let E := Ioc 0 T \ N
@@ -66,7 +66,7 @@ theorem representative (H : Elliptic f T) (h : SpatialHolder T f s) :
     filter_upwards [ae_restrict_mem measurableSet_Ioc,ae_restrict_of_ae hu] with t ht ht'
       using fun x => ite_eq_left (show t ∈ E from ⟨ht,ht'⟩)
   refine ⟨g,⟨H.lo,H.hi,H.K,H.positive,H.measurable.ite
-    ((measurableSet_Ioc.diff hm).preimage measurable_fst) measurable_const,?_,?_⟩,L,hl,?_,he,?_⟩
+    ((measurableSet_Ioc.diff hm).preimage measurable_fst) measurable_const,?_,?_⟩,⟨rfl,rfl,rfl⟩,?_,he,?_⟩
   · intro t ht x
     by_cases h : t ∈ E
     · simpa only [g,ite_eq_left h] using H.bounds _ ht x
@@ -95,6 +95,15 @@ theorem representative (H : Elliptic f T) (h : SpatialHolder T f s) :
   filter_upwards [ae_mono (Measure.restrict_mono_set _ (Ioc_subset_Ioc_right ht.2)) he]
     with v hv
   simp only [hv]
+
+theorem representative (H : Elliptic f T) (h : SpatialHolder T f s) :
+    ∃ (g : Field) (_ : Elliptic g T) (L : ℝ), 0 ≤ L ∧
+      (∀ t, SmoothDate g s L t) ∧
+      (∀ᵐ t ∂volume.restrict (Ioc 0 T), ∀ x, g (t,x) = f (t,x)) ∧
+      ∀ Q, PriceEquation f T Q → PriceEquation g T Q := by
+  obtain ⟨L,hl,hh⟩ := h
+  obtain ⟨g,G,_,hg,he,hq⟩ := uniform_representative H hl hh
+  exact ⟨g,G,L,hl,hg,he,hq⟩
 
 end Morrey
 

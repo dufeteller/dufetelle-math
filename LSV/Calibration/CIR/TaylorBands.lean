@@ -32,15 +32,16 @@ def payment (q g : Field) (p t : ℝ) :=
   ∫⁻ y : ℝ, scoreCost p q g (t,y)
 
 include H in
-theorem bands (hT : 0 < T) (hh : ∀ t, SmoothDate f s L t) (hL₀ : 0 ≤ L)
-    (hs : s ∈ Ioo (1/2:ℝ) 1) (hp : 1 < p) (hK : 0 < K) :
-    ∃ d J : ℝ, 0 < d ∧ 0 < J ∧ ∀ {Q : ℝ → ProbabilityMeasure ℝ}, PriceEquation f T Q →
+theorem uniform_bands (hT : 0 < T) (hL₀ : 0 ≤ L)
+    (hs : s ∈ Ioo (0:ℝ) 1) (hp : 1 < p) (hK : 0 < K) :
+    ∃ d J : ℝ, 0 < d ∧ 0 < J ∧ ∀ {g : Field} (G₀ : Elliptic g T), H.SameBounds G₀ → (∀ t, SmoothDate g s L t) →
+      ∀ {Q : ℝ → ProbabilityMeasure ℝ}, PriceEquation g T Q →
       ∀ τ > 0, 2*τ ≤ T → ∀ e ∈ Ioc (0:ℝ) (1/8), ∀ k, ZeroTest k (d*√τ*e) K →
-      (∫⁻ t in Ioc τ (2*τ), payment (scalarParametrixInitialMixture f (Q 0))
-        (flux Q H.coeff k (e^s)) p t) ≤ ENNReal.ofReal (J*τ^(1-p/2)) := by
-  obtain ⟨d,J,hd,hJ,h⟩ := dirac H hT hh hL₀ hs hp hK
+      (∫⁻ t in Ioc τ (2*τ), payment (scalarParametrixInitialMixture g (Q 0))
+        (flux Q G₀.coeff k (e^s)) p t) ≤ ENNReal.ofReal (J*τ^(1-p/2)) := by
+  obtain ⟨d,J,hd,hJ,h⟩ := uniform_dirac H hT hL₀ hs hp hK
   refine ⟨d,J,hd,hJ,?_⟩
-  intro Q hQ τ hτ ht
+  intro g G₀ heq₀ hh Q hQ τ hτ ht
   let R := √τ
   have hr : 0 < R := sqrt_pos.mpr hτ
   have hsq : R^2 = τ := sq_sqrt hτ.le
@@ -49,20 +50,20 @@ theorem bands (hT : 0 < T) (hh : ∀ t, SmoothDate f s L t) (hL₀ : 0 ≤ L)
     unfold R
     rw [Real.sqrt_eq_rpow,← Real.rpow_mul hτ.le,one_div,inv_mul_eq_div]
   intro e he k hZ
-  have h' := h R hr (by rwa [hsq]) e he k hZ
+  have h' := h G₀ heq₀ hh R hr (by rwa [hsq]) e he k hZ
   let S := band R ×ˢ (univ : Set ℝ)
-  let F := scoreCost p (scalarParametrixInitialMixture f (Q 0)) (flux Q H.coeff k (e^s))
-  let G (w : Pt) (x : ℝ) := scoreCost p (start f x) (sample H k (e^s) x) w
+  let F := scoreCost p (scalarParametrixInitialMixture g (Q 0)) (flux Q G₀.coeff k (e^s))
+  let G (w : Pt) (x : ℝ) := scoreCost p (start g x) (sample G₀ k (e^s) x) w
   have hm : Measurable F := measurable_scoreCost
-    (scalarParametrixInitialMixture_measurable f H.measurable (Q 0))
-    (flux_bdd H hQ.1 hZ.smooth hZ.compact (e^s)).meas
+    (scalarParametrixInitialMixture_measurable g G₀.measurable (Q 0))
+    (flux_bdd G₀ hQ.1 hZ.smooth hZ.compact (e^s)).meas
   have hg : Measurable (Function.uncurry G) := by
-    have hu := (start_measurable H.measurable).comp measurable_swap
-    have hd := (sample_meas H hZ.smooth (e^s)).comp measurable_swap
+    have hu := (start_measurable G₀.measurable).comp measurable_swap
+    have hd := (sample_meas G₀ hZ.smooth (e^s)).comp measurable_swap
     exact (((continuous_abs.measurable.comp hd).pow_const p).div
       (hu.pow_const (p-1))).ennreal_ofReal
-  have heq : (∫⁻ w in S, F w) = ∫⁻ t in Ioc τ (2*τ), payment (scalarParametrixInitialMixture f (Q 0))
-      (flux Q H.coeff k (e^s)) p t := by
+  have heq : (∫⁻ w in S, F w) = ∫⁻ t in Ioc τ (2*τ), payment (scalarParametrixInitialMixture g (Q 0))
+      (flux Q G₀.coeff k (e^s)) p t := by
     unfold S band
     erw [setLIntegral_prod F hm.aemeasurable]
     rw [hsq,Measure.restrict_univ,Measure.restrict_congr_set Ioc_ae_eq_Icc]
@@ -73,10 +74,20 @@ theorem bands (hT : 0 < T) (hh : ∀ t, SmoothDate f s L t) (hL₀ : 0 ≤ L)
     rintro ⟨t,y⟩ hw
     have htt : t ∈ Ioc 0 T := ⟨(sq_pos_of_pos hr).trans_le hw.1.1,
       hw.1.2.trans (by rwa [hsq])⟩
-    exact mixture H hQ hZ.smooth hZ.compact hp htt _ y
+    exact mixture G₀ hQ hZ.smooth hZ.compact hp htt _ y
   rw [lintegral_lintegral_swap (f := G) hg.aemeasurable] at hw
   refine hw.trans ((lintegral_mono (μ := (Q 0 : Measure ℝ)) h').trans_eq ?_)
   rw [lintegral_const,measure_univ,mul_one]
+
+include H in
+theorem bands (hT : 0 < T) (hh : ∀ t, SmoothDate f s L t) (hL₀ : 0 ≤ L)
+    (hs : s ∈ Ioo (1/2:ℝ) 1) (hp : 1 < p) (hK : 0 < K) :
+    ∃ d J : ℝ, 0 < d ∧ 0 < J ∧ ∀ {Q : ℝ → ProbabilityMeasure ℝ}, PriceEquation f T Q →
+      ∀ τ > 0, 2*τ ≤ T → ∀ e ∈ Ioc (0:ℝ) (1/8), ∀ k, ZeroTest k (d*√τ*e) K →
+      (∫⁻ t in Ioc τ (2*τ), payment (scalarParametrixInitialMixture f (Q 0))
+        (flux Q H.coeff k (e^s)) p t) ≤ ENNReal.ofReal (J*τ^(1-p/2)) := by
+  obtain ⟨d,J,hd,hJ,h⟩ := uniform_bands H hT hL₀ (s := s) ⟨by linarith [hs.1],hs.2⟩ hp hK
+  exact ⟨d,J,hd,hJ,h H ⟨rfl,rfl,rfl⟩ hh⟩
 
 end Morrey
 

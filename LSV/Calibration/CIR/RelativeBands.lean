@@ -41,13 +41,17 @@ def PairBounds (T p s d M : ℝ) (Q : ℝ → ProbabilityMeasure ℝ) (q J : Fie
       ENNReal.ofReal (M*τ^(1-p/2)) ∧
     bandCost τ p q (scaledSlope Q J s d τ n) ≤ ENNReal.ofReal (M*τ^(1-p/2))
 
-include H hQ in
-theorem pair_bounds (h : SpatialHolder D.T D.a s)
-    (hs : s ∈ Ioo (1/2:ℝ) 1) (hp : 1 < p) :
-    ∃ d M : ℝ, 0 < d ∧ 0 < M ∧ PairBounds D.T p s d M Q P.q (Score.J D P) := by
+theorem uniform_pair_bounds (A : Elliptic f T) (ht₀ : 0 < T) (hL : 0 ≤ L)
+    (hs : s ∈ Ioo (0:ℝ) 1) (hp : 1 < p) :
+    ∃ d M : ℝ, 0 < d ∧ 0 < M ∧ ∀ {D : V5.Data} (H : V5.Target D), Compatible A H →
+      (∀ᵐ t ∂volume.restrict (Ioc 0 D.T), SmoothDate D.a s L t) →
+      ∀ {Q : ℝ → ProbabilityMeasure ℝ} (P : PriceDensity D.T Q), PriceEquation D.a D.T Q →
+        PairBounds D.T p s d M Q P.q (Score.J D P) := by
   obtain ⟨K,hK,hk⟩ := tests (amplitude s)
-  obtain ⟨d,M,hd,hM,hu⟩ := true_bands H P hQ h hs hp hK
-  refine ⟨d,M,hd,hM,fun τ hτ ht n => ?_⟩
+  obtain ⟨d,M,hd,hM,h⟩ := uniform_true_bands A ht₀ hL hs hp hK
+  refine ⟨d,M,hd,hM,?_⟩
+  intro D H hc hh Q P hQ τ hτ ht n
+  have hu := h H hc hh P hQ
   let G := values Q (Score.J D P) d τ
   have hw := width_pos hd hτ
   have hi := Measure.restrict_mono_set (volume : Measure ℝ) (Ioc_subset_Ioc hτ.le ht)
@@ -60,13 +64,22 @@ theorem pair_bounds (h : SpatialHolder D.T D.a s)
     simp only [V5.scoreCost,G,step_eq hd hτ j s hs'.flux]
   constructor
   · obtain ⟨ns,hns,hl⟩ := subsequence H P hQ hw (width_limit d τ)
-    exact series (f := fun z => P.q z*Score.J D P z) hp.le (by linarith [hs.1]) P.measurable
+    exact series (f := fun z => P.q z*Score.J D P z) hp.le hs.1 P.measurable
       (fun t ht' x => (P.positive t ⟨hτ.trans ht'.1,ht'.2.trans ht⟩ x).le)
       (fun j => (smooth_meas hQ.1 (Score.measurable P) _).1) he hns (ae_mono hi hl) n
   refine le_trans (le_of_eq ?_) (hu τ hτ ht _ (relative_range n) _ (hk _ (hw n)).2)
   refine lintegral_congr_ae (ae_of_all _ fun t => ?_)
   refine lintegral_congr_ae (ae_of_all _ fun y => ?_)
   simp only [V5.scoreCost,slope_eq]
+
+include H hQ in
+theorem pair_bounds (h : SpatialHolder D.T D.a s)
+    (hs : s ∈ Ioo (1/2:ℝ) 1) (hp : 1 < p) :
+    ∃ d M : ℝ, 0 < d ∧ 0 < M ∧ PairBounds D.T p s d M Q P.q (Score.J D P) := by
+  obtain ⟨L,hL,hh⟩ := h
+  obtain ⟨d,M,hd,hM,hb⟩ := uniform_pair_bounds H.elliptic D.T_pos hL (s := s)
+    ⟨by linarith [hs.1],hs.2⟩ hp
+  exact ⟨d,M,hd,hM,hb H ⟨rfl,H.elliptic.same⟩ hh P hQ⟩
 
 end Morrey
 
