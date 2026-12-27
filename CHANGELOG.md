@@ -84,6 +84,8 @@
   of every limiting price marginal in §10.5.
   Prove strong compactness of the regularized joint densities and pass
   the four fluxes and the joint equation to the limit at every maturity.
+  Identify weak derivatives of both limiting roots and recover (1.4)
+  with strongly convergent dual tests on compact interior boxes.
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale
   kernel comparison, dyadic score estimates, normalized coefficients,
   penalized conditional entropy and comparison at a fixed law.

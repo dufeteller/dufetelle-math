@@ -2421,6 +2421,23 @@ after `import LSV.Calibration.CIR.PlainUniform`. [Lean source](../LSV/Calibratio
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Unweighted strip dissipation of the limiting CIR roots
+
+`dfm.calibration.cir-regular-energy` · Level B · Certified
+
+**Hypotheses.** A selected joint limit, a finite initial factor second moment, a canonical target price density and uniformly bounded regularized energies.
+
+**Conclusion.** The two physical roots have weak derivatives of finite unweighted energy on every positive-time strip.
+
+**Formal proof.** Extract almost everywhere convergence of price densities and use reciprocal tests converging strongly in L² on interior boxes. Pair them with the bounded scaled gradients and identify the weak derivatives.
+
+**Scope.** This estimate concerns the selected limit and gives no bound independent of the left endpoint of the strip.
+
+Lean declaration `LSV.Calibration.CIR.Regularization.Family.Narrow.Joint.strip_energy`
+after `import LSV.Calibration.CIR.FamilyEnergy`. [Lean source](../LSV/Calibration/CIR/FamilyEnergy.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Variational characterization of the two conditional CIR entropies
 
 `dfm.calibration.cir-gibbs` · Level B · Certified

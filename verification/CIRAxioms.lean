@@ -711,3 +711,5 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.Regularization.Family.Narrow.Joint.generator_fluxes
 #print axioms LSV.Calibration.CIR.Regularization.Family.Narrow.Joint.equation
 #print axioms LSV.Calibration.CIR.Regularization.Family.Narrow.Joint.price_subsequence
+#print axioms LSV.Calibration.CIR.Regularization.Family.Narrow.Joint.root_energy
+#print axioms LSV.Calibration.CIR.Regularization.Family.Narrow.Joint.strip_energy

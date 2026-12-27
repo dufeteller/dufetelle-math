@@ -2920,6 +2920,30 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-regular-energy",
+      "title": "Unweighted strip dissipation of the limiting CIR roots",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Regularization.Family.Narrow.Joint.strip_energy",
+      "import_module": "LSV.Calibration.CIR.FamilyEnergy",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "weighted gradient",
+        "lower semicontinuity"
+      ],
+      "status": "certified",
+      "hypotheses": "A selected joint limit, a finite initial factor second moment, a canonical target price density and uniformly bounded regularized energies.",
+      "conclusion": "The two physical roots have weak derivatives of finite unweighted energy on every positive-time strip.",
+      "proof": "Extract almost everywhere convergence of price densities and use reciprocal tests converging strongly in L² on interior boxes. Pair them with the bounded scaled gradients and identify the weak derivatives.",
+      "limits": "This estimate concerns the selected limit and gives no bound independent of the left endpoint of the strip.",
+      "related": [
+        "dfm.calibration.cir-regular-joint",
+        "dfm.calibration.cir-regular-balance"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

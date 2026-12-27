@@ -50,6 +50,7 @@ import LSV.Calibration.CIR.DynamicEnergy
 import LSV.Calibration.CIR.InteriorEnergy
 import LSV.Calibration.CIR.FamilyCalibration
 import LSV.Calibration.CIR.FamilyMarginal
+import LSV.Calibration.CIR.FamilyEnergy
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line
