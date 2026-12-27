@@ -19,7 +19,7 @@ variable {D : Market} {P : Parameters} {μ : ProbabilityMeasure (ℝ × ℝ)} {m
   {p K : ℝ} {k : ℝ≥0}
 
 namespace Family
-variable (F : Family D P μ m) {n : ℕ} {t x δ R : ℝ}
+variable {reg : Regime} (F : Family D P μ m reg) {n : ℕ} {t x δ R : ℝ}
 
 
 abbrev Q (n : ℕ) := (F.U n).F.Z.Q

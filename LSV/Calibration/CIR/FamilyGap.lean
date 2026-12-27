@@ -19,12 +19,12 @@ variable {D : Market} {P : Parameters} {μ : ProbabilityMeasure (ℝ × ℝ)} {m
   {p K : ℝ} {k : ℝ≥0}
 
 namespace Family
-variable (F : Family D P μ m) {n : ℕ} {t x δ R : ℝ}
+variable {reg : Regime} (F : Family D P μ m reg) {n : ℕ} {t x δ R : ℝ}
 
 open Sequence.Limit.WeakSolution (secondBudget)
-variable (hi : Integrable (fun z => z.2^2) (μ : Measure (ℝ × ℝ)))
+variable (hi : Integrable (fun z => reg.moment z.2) (μ : Measure (ℝ × ℝ)))
 
-open Quadratic.Construction (Admissible incrementScale incrementScale_pos ballConstant variationCap uniform_toll)
+open Quadratic.Construction (Admissible incrementScale incrementScale_pos ballConstant variationCapFor uniform_toll)
 variable (hm : P.ν ≤ m) (hm₁ : 1 ≤ (m:ℝ)) (hN : F.Bounded)
 
 
@@ -45,7 +45,7 @@ theorem axis_small {ε : ℝ} (hε : 0 < ε) :
   have he : D.T*(η+η) = ε/4 := by unfold η; field_simp; ring
   obtain ⟨R,hR,htail⟩ := F.price_tail hη
   obtain ⟨b,B,hb,hB,hq⟩ := F.strips hδ (R+2+1)
-  let A := (δ^m*b)⁻¹*(D.T*ballConstant P D.T m+variationCap P μ m D.T C J)
+  let A := (δ^m*b)⁻¹*(D.T*ballConstant P D.T m+variationCapFor reg P μ m D.T C J)
   let H (r : ℝ) := 2*δ + (3*B*(2+2*(R+2))*(A*r^P.ν)+D.T*(η+η))
   have hh : Continuous H := by
     have := P.positive

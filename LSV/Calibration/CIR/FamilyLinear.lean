@@ -19,7 +19,7 @@ variable {D : Market} {P : Parameters} {μ : ProbabilityMeasure (ℝ × ℝ)} {m
   {p K : ℝ} {k : ℝ≥0}
 
 namespace Family
-variable (F : Family D P μ m) {n : ℕ} {t x δ R : ℝ}
+variable {reg : Regime} (F : Family D P μ m reg) {n : ℕ} {t x δ R : ℝ}
 
 namespace Narrow
 variable {F} (L : F.Narrow) {s : ℝ}
@@ -30,19 +30,20 @@ open Sequence.Limit.WeakSolution (secondBudget)
 namespace Joint
 variable {L} (H : L.Joint)
 
-variable (hi : Integrable (fun z => z.2^2) (μ : Measure (ℝ × ℝ)))
+variable (hi : Integrable (fun z => reg.moment z.2) (μ : Measure (ℝ × ℝ)))
 
 include hi
 
-theorem linear_limit {c : Cylinder → ℝ} (hc : Measurable c)
+omit hi in
+theorem linear_limit (_hi : Integrable (fun z => reg.moment z.2) (μ : Measure (ℝ × ℝ))) {c : Cylinder → ℝ} (hc : Measurable c)
     {C : ℝ} (hC : 0 < C) (hb : ∀ z : Cylinder, 0 < z.2 → |c z| ≤ C*(1+z.2)) :
     Strong (D.model P).cylinder (fun n z => c z * F.density (L.σ n) z) (fun z => c z*H.p z) := by
-  have hi' := (F.U 0).F.linear_integrable hC hb hc H.measurable H.nonnegative (H.weight_budget hi).1
+  have hi' := (F.U 0).F.linear_integrable hC hb hc H.measurable H.nonnegative (H.common_weight_budget).1
   have hj (n) : Integrable (fun z => c z*F.density (L.σ n) z) (D.model P).cylinder := (F.U 0).F.linear_integrable hC hb hc ((F.U (L.σ n)).h.measurable)
-    ((F.U (L.σ n)).h.nonnegative) (weight_bound (F := F) hi (L.σ n)).1
+    ((F.U (L.σ n)).h.nonnegative) (common_weight_bound (F := F) (L.σ n)).1
   refine ⟨hi',hj,Metric.tendsto_nhds.mpr ?_⟩
   intro ε he
-  let b := cap P μ D.T
+  let b := (F.U 0).F.totalBudget
   have ht : Tendsto (fun δ => δ*(b+b)) (𝓝[>] (0:ℝ)) (𝓝 0) := by
     simpa only [zero_mul,id_eq] using
       (show Tendsto id (𝓝[>] (0:ℝ)) (𝓝 0) from tendsto_nhdsWithin_of_tendsto_nhds tendsto_id).mul_const
@@ -52,8 +53,8 @@ theorem linear_limit {c : Cylinder → ℝ} (hc : Measurable c)
   filter_upwards [H.density.2.2.eventually (gt_mem_nhds (show 0 < ε/2/K by positivity))] with n hn
   rw [Real.dist_eq,sub_zero,abs_of_nonneg (integral_nonneg (fun _ => abs_nonneg _))]
   have ha := ((H.density.2.1 n).sub H.density.1).abs
-  have hw := weight_bound (F := F) hi (L.σ n)
-  have hl := (H.weight_budget hi)
+  have hw := common_weight_bound (F := F) (L.σ n)
+  have hl := (H.common_weight_budget)
   have hg := hw.1.fun_add hl.1
   refine (integral_mono_ae ((hj n).sub hi').abs
     ((ha.const_mul K).fun_add (hg.const_mul δ)) ?_).trans_lt ?_

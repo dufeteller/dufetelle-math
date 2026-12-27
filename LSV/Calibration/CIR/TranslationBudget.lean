@@ -17,7 +17,7 @@ open Sequence.Limit (WeakSolution)
 open LSV.Interval (Cylinder Model)
 namespace Quadratic.Construction
 variable {D : Market} {P : Parameters} {μ : ProbabilityMeasure (ℝ × ℝ)} {m : ℕ}
-  (U : Construction D P μ m) {z : ℝ × ℝ} {K p : ℝ}
+  {reg : Regime} (U : Construction D P μ m reg) {z : ℝ × ℝ} {K p : ℝ}
 
 open LSV.Interval (SectionDerivative)
 open Sequence.Limit (expense)
@@ -60,26 +60,30 @@ theorem strip_budget (hb : 0 < b) (hq : ∀ z ∈ S.box, b ≤ U.F.q.q z)
 def variationCap (P : Parameters) (μ : ProbabilityMeasure (ℝ × ℝ)) (m : ℕ) (T C K : ℝ) :=
   ((|P.ν-1|+2)*mass T m + secondCost P μ T m)+(C+C)+K
 
-theorem cost_budget (hi : Integrable (fun z => z.2^2) (μ : Measure (ℝ × ℝ)))
+def variationCapFor (reg : Regime) (P : Parameters) (μ : ProbabilityMeasure (ℝ × ℝ))
+    (m : ℕ) (T C K : ℝ) :=
+  ((|P.ν-1|+2)*mass T m + momentCost reg P μ T m)+(C+C)+K
+
+theorem cost_budget (hi : Integrable (fun z => reg.moment z.2) (μ : Measure (ℝ × ℝ)))
     (hb : Budget U.law (U.toll 2) K) :
-    Budget U.law U.variationCost (variationCap P μ m D.T U.N K) :=
+    Budget U.law U.variationCost (variationCapFor reg P μ m D.T U.N K) :=
   (((U.one_budget.scale (by positivity : 0 ≤ |P.ν-1|+2)).add
-    (U.conditional_second hi)).add (U.energy_budget.1.add U.energy_budget.2)).add hb
+    (U.conditional_cost hi)).add (U.energy_budget.1.add U.energy_budget.2)).add hb
 
 theorem translation_budget {C : ℝ} (hm : P.ν ≤ m) (hr : 0 < r)
-    (hi : Integrable (fun z => z.2^2) (μ : Measure (ℝ × ℝ)))
+    (hi : Integrable (fun z => reg.moment z.2) (μ : Measure (ℝ × ℝ)))
     (ht : Budget U.law (U.toll 2) K) (hC : U.N ≤ C)
     (hb : 0 < b) (hq : ∀ z ∈ S.box, b ≤ U.F.q.q z) :
     Integrable U.variationCost S.area ∧ Budget S.area (U.translationWeight r (r^P.ν))
-      ((S.δ^m*b)⁻¹*(D.T*ballConstant P D.T m+variationCap P μ m D.T C K)*r^P.ν) := by
+      ((S.δ^m*b)⁻¹*(D.T*ballConstant P D.T m+variationCapFor reg P μ m D.T C K)*r^P.ν) := by
   have h := U.strip_budget hb hq (U.translationWeight_meas r (r^P.ν))
     (fun _ hz => U.translationWeight_pos r (by positivity) hz)
     (U.translationWeight_budget hm hr hi ht)
   refine ⟨(U.strip_budget hb hq U.cost_meas (fun _ _ => (U.cost_pos _).le)
     (U.cost_budget hi ht)).integrable,h.integrable,h.upper.trans ?_⟩
   have := S.start
-  rw [mul_assoc ((S.δ^m*b)⁻¹) _ (r^P.ν),add_mul (D.T*ballConstant P D.T m),mul_comm (variationCap ..)]
-  unfold variationCap
+  rw [mul_assoc ((S.δ^m*b)⁻¹) _ (r^P.ν),add_mul (D.T*ballConstant P D.T m),mul_comm (variationCapFor ..)]
+  unfold variationCapFor
   gcongr
 end Quadratic.Construction
 end

@@ -738,6 +738,23 @@ after `import LSV.Calibration.CIR.FluxLimit`. [Lean source](../LSV/Calibration/C
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### CIR calibration with a common superlinear potential and one initial moment
+
+`dfm.calibration.cir-linear-family` · Level B · Certified
+
+**Hypotheses.** A spatially Lipschitz target and correlation, integrable initial price, nonnegative initial factor with finite first moment and time power at least two.
+
+**Conclusion.** A single potential and signed energy bound (44) work for solutions at every spatially averaged target.
+
+**Formal proof.** Use the same potential throughout, pass to the rank limit at each fixed target and retain the signed pairing with its time score.
+
+**Scope.** Uniform control of the signed pairing is a separate step. The strong limit theorem requires bounded energy and time power at least the CIR index.
+
+Lean declaration `LSV.Calibration.CIR.Regularization.select_linear`
+after `import LSV.Calibration.CIR.LinearFamily`. [Lean source](../LSV/Calibration/CIR/LinearFamily.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### CIR calibration with unweighted strip energy under the temporal score condition
 
 `dfm.calibration.cir-time-score-energy` · Level B · Certified

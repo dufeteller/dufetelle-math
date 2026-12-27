@@ -64,15 +64,6 @@ theorem weightedToll_nonneg (H : Interior D c d) (N : ℕ) (z : ℝ × ℝ) :
       (U.clip_nonneg H (fun x => zero_le_one.trans (U.toll_bounds N x).1) z)
   simp [weightedToll,clip,indicator_of_notMem hz]
 
-theorem paid_plane (f : Field) :
-    (Integrable f U.law ↔ Integrable (fun z => z.1^m*(U.F.q.q z*f z)) (Fisher.plane D.T)) ∧
-    (∫ z, f z ∂U.law) = ∫ z, z.1^m*(U.F.q.q z*f z) ∂Fisher.plane D.T := by
-  rw [law,(U.F.paid_transfer _).1,(U.F.paid_transfer _).2,Sequence.prices,
-    (Fisher.density_transfer U.F.q U.F.equation.1 _).1,
-    (Fisher.density_transfer U.F.q U.F.equation.1 _).2,U.power]
-  simp only [mul_left_comm (U.F.q.q _) (_ ^ m)]
-  exact ⟨trivial,trivial⟩
-
 theorem weightedToll_budget (H : Interior D c d) (h : Budget U.law (U.toll N) K) :
     Budget volume (U.weightedToll c d N) K := by
   let f (z : ℝ × ℝ) := z.1^m*(U.F.q.q z*U.toll N z)

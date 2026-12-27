@@ -1,3 +1,4 @@
+import LSV.Calibration.CIR.ConfinementChoice
 import LSV.Calibration.CIR.InitialInequality
 import LSV.Calibration.CIR.QuadraticSequence
 
@@ -20,12 +21,13 @@ open LSV.Interval.Clock (Paths)
 open V5.Parabolic (Field)
 variable (D : Market) {m : ℕ} {K : ℝ≥0}
 
-structure Construction (D : Market) (P : Parameters) (μ : ProbabilityMeasure (ℝ × ℝ)) (m : ℕ) where
+structure Construction (D : Market) (P : Parameters) (μ : ProbabilityMeasure (ℝ × ℝ)) (m : ℕ)
+    (reg : Regime := .quadratic) where
   φ : ℕ → smoothCompactTests
   core : V5.Tests.Core φ
   F : Sequence D P μ φ
   plain : F.U.mode = .plain
-  confinement : F.U.U = potential.U
+  confinement : F.U.U = reg.potential.U
   power : F.m = m
   β : Field
   score : Score.TimeScore D.T F.Z.Q β
@@ -35,7 +37,7 @@ structure Construction (D : Market) (P : Parameters) (μ : ProbabilityMeasure (�
   energy : h.Gradients
 
 namespace Construction
-variable {D P} (U : Construction D P μ m)
+variable {D P} {reg : Regime} (U : Construction D P μ m reg)
 
 def N := U.energy.N
 

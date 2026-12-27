@@ -237,6 +237,12 @@ open LSV.Calibration.CIR
 #check Reference.Curve.proposition_four
 #check Extension.theorem_two_i
 #check Extension.corollary_one
+#check Transition.marginal_unique
+#check Transition.first_exact
+#check Sequence.Limit.WeakSolution.exact_first
+#check Quadratic.uniform_linear
+#check Regularization.select_linear
+#check Regularization.Family.strong
 ~~~
 
 ## Le bord du demi-axe
@@ -902,9 +908,21 @@ Pour le lemme 6, on suppose le critère (78) sur chaque bande. Pour la propositi
 
 La [même application borélienne](../LSV/Calibration/CIR/FixedInput.lean) de l’état initial et des deux browniens restitue toute solution de cette classe. [Determines](../LSV/Calibration/CIR/FixedLaw.lean) identifie la loi conjointe de l’entrée et des trajectoires, ainsi que la loi sur les chemins. La réalisation forte vaut pour chaque convention admissible. Le [théorème 2(i) et le corollaire 1](../LSV/Calibration/CIR/FixedExistence.lean) donnent ces conclusions avec un premier moment du facteur. L’unicité lorsque les champs $M$ diffèrent reste ouverte.
 
+## Texte anglais sur le CIR, premier moment et estimation (44)
+
+Pour deux solutions de mêmes paramètres et de même loi initiale, la [transformée de Laplace identifie la loi du facteur](../LSV/Calibration/CIR/FactorDetermination.lean) à chaque date positive. Les polynômes en $e^{-y}$ distinguent les mesures après transport sur $[0,1]$. Les [quotients de différences à droite](../LSV/Calibration/CIR/FactorFirst.lean) donnent ensuite la [formule exacte](../LSV/Calibration/CIR/FactorFirstBudget.lean)
+$$
+\mathbb E Y_t=\theta+(\mathbb E Y_0-\theta)e^{-\kappa t}.
+$$
+Elle vaut pour toute date de $[0,T]$, y compris quand la loi initiale charge zéro.
+
+La [sélection des solutions](../LSV/Calibration/CIR/LinearFamily.lean) fixe un potentiel superlinéaire intégrable pour la loi initiale, puis construit une famille de solutions pour les moyennes spatiales de la cible. [L’estimation (44)](../LSV/Calibration/CIR/LinearConstruction.lean) contrôle leur énergie par $B+J\int t^m(\partial_tq_n)\log M_n$, avec $B,J>0$ indépendants de $n$. Le score temporel de chaque cible lisse suffit pour prendre la limite en rang à $n$ fixé.
+
+[Family.strong](../LSV/Calibration/CIR/LinearFamily.lean) donne l’existence forte et l’unicité à moyenne fixée **si les énergies sont uniformément bornées**, pour $m\ge\max(1,\nu)$. La première puissance de $M$ suffit pour les [translations en prix](../LSV/Calibration/CIR/TranslationCompare.lean). La [loi commune du facteur](../LSV/Calibration/CIR/CommonConfinement.lean) fournit une même borne pour le coût du potentiel, d’où la [convergence forte des densités pondérées par $y$](../LSV/Calibration/CIR/FamilyLinear.lean). La version quadratique reste celle du théorème 4 français.
+
 ## Portée et vérification
 
-Les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les trois propositions du §9 sont démontrées. Pour le théorème 4, la construction quadratique, (10.1) et la séparation du terme régulier sous (M) sont établies uniformément sur les cibles régularisées. La sommation et le transfert donnent la borne uniforme en énergie sous (M) à partir de l’équation faible du prix. Le lemme 6 est établi sous ses hypothèses locales et le lemme 7 uniformément pour les densités classiques des cibles lisses. Les bornes (10.2) à (10.8), le double télescopage et les estimations (10.10) à (10.13) sont démontrés. Au §10.5, la convergence étroite, la projection en prix, la convergence forte des densités et le passage dans l’équation jointe sont établis. La borne (1.4) est établie sur la limite. Le théorème 4 est démontré sous (M), y compris la construction sur les trajectoires et la réalisation forte. Sa variante du §10.6 est établie sous (M) et (10.16). Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
+Dans le texte français, les théorèmes 1 et 2, dans les deux cas (i) et (ii), sont établis, y compris les estimations (1.3) et (1.4). Le lemme 5 et le théorème 3 sont démontrés pour les lois construites. Les trois propositions du §9 sont démontrées. Pour le théorème 4, la construction quadratique, (10.1) et la séparation du terme régulier sous (M) sont établies uniformément sur les cibles régularisées. La sommation et le transfert donnent la borne uniforme en énergie sous (M) à partir de l’équation faible du prix. Le lemme 6 est établi sous ses hypothèses locales et le lemme 7 uniformément pour les densités classiques des cibles lisses. Les bornes (10.2) à (10.8), le double télescopage et les estimations (10.10) à (10.13) sont démontrés. Au §10.5, la convergence étroite, la projection en prix, la convergence forte des densités et le passage dans l’équation jointe sont établis. La borne (1.4) est établie sur la limite. Le théorème 4 est démontré sous (M), y compris la construction sur les trajectoires et la réalisation forte. Sa variante du §10.6 est établie sous (M) et (10.16). Le traitement du §6.3 utilise des noyaux centrés et la borne intérieure à second membre borné de la V5. La version générale de l’estimation (3.4) pour un second membre seulement dans $L^p$ et la formule de translation (6.6) ne sont pas isolées comme lemmes. La [V5](CALIBRATION_V5.md) impose la non-sortie d’un intervalle ouvert, ce qui empêche d’appliquer directement son théorème au bord accessible.
 
 Le [client Lean](../verification/CIRAxioms.lean) vérifie les indices $1$ et $1/2$, la constante de compensation, une évolution à trois tests, les bornes (5.3) et (6.7) sous leurs hypothèses à tout rang et l’existence faible et la réalisation forte sous (T) et sous 2(ii) depuis $(0,0)$ pour $\nu=1/2$. Il contrôle aussi les dépendances axiomatiques de chaque déclaration.
 

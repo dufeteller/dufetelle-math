@@ -2,7 +2,7 @@ import LSV.Calibration.CIR.InteriorEnergy
 import LSV.Calibration.CIR.PriceRegularization
 
 /-!
-# Quadratic solutions along approximations of a spatially Lipschitz target
+# Calibrated solutions along approximations of a spatially Lipschitz target
 -/
 
 open MeasureTheory Set Real Filter
@@ -21,16 +21,17 @@ variable {D : Market} {P : Parameters} {μ : ProbabilityMeasure (ℝ × ℝ)} {m
 
 
 /-- The convergence is uniform in price for all dates. No time modulus is required. -/
-structure Family (D : Market) (P : Parameters) (μ : ProbabilityMeasure (ℝ × ℝ)) (m : ℕ) where
+structure Family (D : Market) (P : Parameters) (μ : ProbabilityMeasure (ℝ × ℝ)) (m : ℕ)
+    (reg : Regime := .quadratic) where
   a : ℕ → Field
   target : ∀ n, V5.Elliptic (a n) D.T
   same : ∀ n, D.H.SameBounds (target n)
   second : ∀ n, Fisher.SpatialSecond D.T (a n)
   error : ∀ n t, t ∈ Icc 0 D.T → ∀ x, |a n (t,x)-D.a (t,x)| ≤ D.H.K*Flux.radius n
-  U : ∀ n, Construction (D.withTarget (target n)) P μ m
+  U : ∀ n, Construction (D.withTarget (target n)) P μ m reg
 
 namespace Family
-variable (F : Family D P μ m)
+variable {reg : Regime} (F : Family D P μ m reg)
 
 def Moment (p K : ℝ) := ∀ n, (F.U n).InverseMoment p K
 

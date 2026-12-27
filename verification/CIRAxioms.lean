@@ -728,3 +728,11 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.Reference.Curve.proposition_four
 #print axioms LSV.Calibration.CIR.Extension.theorem_two_i
 #print axioms LSV.Calibration.CIR.Extension.corollary_one
+#print axioms LSV.Calibration.CIR.Transition.marginal_unique
+#print axioms LSV.Calibration.CIR.Transition.first_exact
+#print axioms LSV.Calibration.CIR.Sequence.Limit.WeakSolution.exact_first
+#print axioms LSV.Calibration.CIR.Quadratic.uniform_linear
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.common_bound
+#print axioms LSV.Calibration.CIR.Regularization.select_linear
+#print axioms LSV.Calibration.CIR.Regularization.Family.absorb
+#print axioms LSV.Calibration.CIR.Regularization.Family.strong

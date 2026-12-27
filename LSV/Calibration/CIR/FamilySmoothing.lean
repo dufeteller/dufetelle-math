@@ -19,10 +19,10 @@ variable {D : Market} {P : Parameters} {μ : ProbabilityMeasure (ℝ × ℝ)} {m
   {p K : ℝ} {k : ℝ≥0}
 
 namespace Family
-variable (F : Family D P μ m) {n : ℕ} {t x δ R : ℝ}
+variable {reg : Regime} (F : Family D P μ m reg) {n : ℕ} {t x δ R : ℝ}
 
 open Sequence.Limit.WeakSolution (secondBudget)
-variable (hi : Integrable (fun z => z.2^2) (μ : Measure (ℝ × ℝ)))
+variable (hi : Integrable (fun z => reg.moment z.2) (μ : Measure (ℝ × ℝ)))
 
 open Quadratic.Construction (Admissible incrementScale incrementScale_pos ballConstant variationCap uniform_toll)
 variable (hm : P.ν ≤ m) (hm₁ : 1 ≤ (m:ℝ)) (hN : F.Bounded)

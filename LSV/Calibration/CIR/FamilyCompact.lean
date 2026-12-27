@@ -19,6 +19,7 @@ variable {D : Market} {P : Parameters} {μ : ProbabilityMeasure (ℝ × ℝ)} {m
   {p K : ℝ} {k : ℝ≥0}
 
 namespace Family
+section
 variable (F : Family D P μ m) {n : ℕ} {t x δ R : ℝ}
 
 open Sequence.Limit.WeakSolution (secondBudget)
@@ -45,13 +46,32 @@ theorem controlled (n : ℕ) (ht : t ∈ Icc 0 D.T) :
   rw [integral_add (integrable_const _) hj,integral_const,probReal_univ,one_smul]
   exact add_le_add le_rfl hb
 
+end
+
+variable {reg : Regime} (F : Family D P μ m reg) {n : ℕ} {t x δ R : ℝ}
+
+open Sequence.Limit.WeakSolution (secondBudget)
+variable (hi : Integrable (fun z => reg.moment z.2) (μ : Measure (ℝ × ℝ)))
+
+
+include hi
+
+theorem absolute_first (n : ℕ) (ht : t ∈ Icc 0 D.T) :
+    Integrable (fun z => |z.2|) (F.ν n t : Measure (ℝ × ℝ)) ∧
+    (∫ z, |z.2| ∂(F.ν n t : Measure (ℝ × ℝ))) ≤ 1+reg.bound P μ := by
+  cases reg with
+  | quadratic => exact F.first hi n ht
+  | linear _ =>
+    obtain ⟨hj,hb⟩ := (F.U n).solution.linear_moment (F.U n).core hi ht
+    exact ⟨hj,hb.trans (le_add_of_nonneg_left zero_le_one)⟩
+
 theorem joint_tail (ε : ℝ≥0∞) (hε : 0 < ε) :
     ∃ K : Set (ℝ × ℝ), IsCompact K ∧ (∀ z ∈ K, 0 ≤ z.2) ∧
       ∀ n t, t ∈ Icc 0 D.T → (F.ν n t : Measure (ℝ × ℝ)) Kᶜ ≤ ε := by
   obtain ⟨r,_,hr,hr'⟩ := ENNReal.lt_iff_exists_real_btwn.mp hε
   have hh := half_pos (ENNReal.ofReal_pos.mp hr)
   obtain ⟨R,_,hR⟩ := F.price_tail hh
-  let M := 2+secondBudget P μ
+  let M := 1+reg.bound P μ
   let J := Icc (-R) R
   let K := Icc 0 ((|M|+1)/(r/2))
   refine ⟨J ×ˢ K,isCompact_Icc.prod isCompact_Icc,fun _ hz => hz.2.1,?_⟩
@@ -62,21 +82,22 @@ theorem joint_tail (ε : ℝ≥0∞) (hε : 0 < ε) :
   have hsnd : (F.ν n t : Measure (ℝ × ℝ)) (Prod.snd ⁻¹' Kᶜ) ≤ ENNReal.ofReal (r/2) := by
     let ν := (F.ν n t : Measure (ℝ × ℝ))
     have hN : 0 < (|M|+1)/(r/2) := by positivity
-    obtain ⟨hl,_,_,_,hj,hb⟩ := F.controlled hi n ht
-    have hg : 0 ≤ᵐ[ν] (fun z => Quadratic.potential.U z.2) :=
-      ae_of_all _ fun z => by change 0 ≤ 2+z.2^2; positivity
+    have hl := F.joint_lives n t
+    obtain ⟨hj,hb⟩ := F.absolute_first hi n ht
+    have hg : 0 ≤ᵐ[ν] (fun z => |z.2|) :=
+      ae_of_all _ fun z => abs_nonneg _
     have hu := (mul_meas_ge_le_integral_of_nonneg hg hj ((|M|+1)/(r/2))).trans hb
-    have hx : ν.real {z | (|M|+1)/(r/2) ≤ Quadratic.potential.U z.2} ≤ r/2 := by
+    have hx : ν.real {z | (|M|+1)/(r/2) ≤ |z.2|} ≤ r/2 := by
       refine (mul_le_mul_iff_right₀ hN).mp (hu.trans ?_)
       rw [div_mul_cancel₀ _ hh.ne']
       exact (le_abs_self M).trans (le_add_of_nonneg_right one_pos.le)
-    apply le_trans _ (show ν {z | (|M|+1)/(r/2) ≤ Quadratic.potential.U z.2} ≤ _ from by
+    apply le_trans _ (show ν {z | (|M|+1)/(r/2) ≤ |z.2|} ≤ _ from by
       simpa only [measureReal_def,ENNReal.ofReal_toReal (measure_ne_top ν _)] using
         ENNReal.ofReal_le_ofReal hx)
     apply measure_mono_ae
     filter_upwards [hl] with z hz h'
     exact le_of_not_ge fun h'' => h' (show z.2 ∈ K from
-      ⟨hz,by linarith [Quadratic.potential.growth z.2 hz]⟩)
+      ⟨hz,by linarith [le_abs_self z.2]⟩)
   have hu : (J ×ˢ K)ᶜ ⊆ Prod.fst ⁻¹' Jᶜ ∪ Prod.snd ⁻¹' Kᶜ :=
     fun z hz => or_iff_not_imp_left.mpr fun h h' => hz ⟨not_not.mp h,h'⟩
   refine (measure_mono hu).trans ((measure_union_le _ _).trans

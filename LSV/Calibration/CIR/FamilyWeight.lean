@@ -1,3 +1,4 @@
+import LSV.Calibration.CIR.CommonConfinement
 import LSV.Calibration.CIR.FamilyJoint
 
 /-!
@@ -19,7 +20,8 @@ variable {D : Market} {P : Parameters} {μ : ProbabilityMeasure (ℝ × ℝ)} {m
   {p K : ℝ} {k : ℝ≥0}
 
 namespace Family
-variable (F : Family D P μ m) {n : ℕ} {t x δ R : ℝ}
+section
+variable {reg : Regime} (F : Family D P μ m reg) {n : ℕ} {t x δ R : ℝ}
 
 namespace Narrow
 variable {F} (L : F.Narrow) {s : ℝ}
@@ -30,9 +32,6 @@ open Sequence.Limit.WeakSolution (secondBudget)
 namespace Joint
 variable {L} (H : L.Joint)
 
-variable (hi : Integrable (fun z => z.2^2) (μ : Measure (ℝ × ℝ)))
-
-
 abbrev pn (L : F.Narrow) (n : ℕ) := F.density (L.σ n)
 
 theorem positive (L : F.Narrow) (n : ℕ) :
@@ -40,7 +39,7 @@ theorem positive (L : F.Narrow) (n : ℕ) :
 
 theorem limit_nonnegative : ∀ᵐ z ∂(D.model P).cylinder, 0 ≤ H.p z := ae_of_all _ H.nonnegative
 
-theorem density_mass (F : Family D P μ m) (n : ℕ) :
+theorem density_mass (F : Family D P μ m reg) (n : ℕ) :
     (∫ z, F.density n z ∂(D.model P).cylinder) ≤ D.T := by
   let U := F.U n
   have hh : (∫ _ : ℝ, (1:ℝ) ∂(D.model P).clock) = D.T := by
@@ -53,10 +52,35 @@ theorem density_mass (F : Family D P μ m) (n : ℕ) :
   exact (integral_mono_ae hu.integral_prod_left (integrable_const _)
     (U.good_times.mono fun _ ht => U.plane_mass ht)).trans_eq hh
 
-abbrev weight (F : Family D P μ m) := (F.U 0).F.weight
+abbrev weight (F : Family D P μ m reg) := (F.U 0).F.weight
 
 def cap (P : Parameters) (μ : ProbabilityMeasure (ℝ × ℝ)) (T : ℝ) :=
   2*T+T*secondBudget P μ
+
+theorem common_weight_bound (n : ℕ) :
+    Integrable (fun z => weight F z*F.density n z) (D.model P).cylinder ∧
+    (∫ z, weight F z*F.density n z ∂(D.model P).cylinder) ≤ (F.U 0).F.totalBudget := by
+  rw [weight,← (F.U 0).expense_eq]
+  exact ⟨(F.U n).expense_int,(F.U n).common_bound (F.U 0) rfl⟩
+
+theorem common_weight_budget :
+    Integrable (fun z => weight F z * H.p z) (D.model P).cylinder ∧
+      (∫ z, weight F z * H.p z ∂(D.model P).cylinder) ≤ (F.U 0).F.totalBudget := by
+  obtain ⟨ns,_,hae⟩ := LSV.exists_subsequence_ae_of_L1 _ _ H.density.2.1
+    H.density.1 H.density.2.2
+  exact LSV.nonnegative_fatou_bound (fun n z => weight F z * F.density (L.σ (ns n)) z)
+    _ _ (fun n => (common_weight_bound (F := F) _).1)
+    ((F.U 0).F.weight_measurable.mul H.measurable).aestronglyMeasurable
+    (fun n => ae_of_all _ fun z => mul_nonneg (abs_nonneg _) ((F.U _).h.nonnegative z))
+    (ae_of_all _ fun z => mul_nonneg (abs_nonneg _) (H.nonnegative z))
+    (fun n => (common_weight_bound (F := F) _).2) (hae.mono fun z hz => hz.const_mul (weight F z))
+end Joint
+end Narrow
+end
+
+namespace Narrow.Joint
+variable {F : Family D P μ m} {L : F.Narrow} (H : L.Joint)
+variable (hi : Integrable (fun z => z.2^2) (μ : Measure (ℝ × ℝ)))
 
 include hi in
 theorem weight_bound (n : ℕ) :
@@ -86,9 +110,7 @@ theorem weight_budget :
     (fun n => ae_of_all _ fun z => mul_nonneg (abs_nonneg _) ((F.U _).h.nonnegative z))
     (ae_of_all _ fun z => mul_nonneg (abs_nonneg _) (H.nonnegative z))
     (fun n => (weight_bound (F := F) hi _).2) (hae.mono fun z hz => hz.const_mul (weight F z))
-end Joint
-
-end Narrow
+end Narrow.Joint
 
 end Family
 

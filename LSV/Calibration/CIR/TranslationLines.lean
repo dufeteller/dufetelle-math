@@ -18,7 +18,7 @@ open Sequence.Limit (WeakSolution)
 open LSV.Interval (Cylinder Model)
 namespace Quadratic.Construction
 variable {D : Market} {P : Parameters} {μ : ProbabilityMeasure (ℝ × ℝ)} {m : ℕ}
-  (U : Construction D P μ m) {z : ℝ × ℝ} {K p : ℝ}
+  {reg : Regime} (U : Construction D P μ m reg) {z : ℝ × ℝ} {K p : ℝ}
 
 open LSV.Interval (SectionDerivative)
 open Sequence.Limit (expense)
@@ -71,7 +71,7 @@ theorem slopeField_le (z : ℝ × ℝ) :
     apply integral_congr_ae
     exact ae_of_all _ fun y => by simp [expense,Axis.cost,Mode.w]
   have hx : 0 ≤ U.X z := U.energy.row_positive _ _
-  nlinarith [ (U.cost_lower z).1 ]
+  nlinarith [(U.cost_lower z).1,reg.nonnegative (show 0 ≤ U.M z from (Physical.mean_pos _ _).le)]
 
 theorem line_increment (hl : U.OnLine S t)
     (hx : x ∈ Icc (-S.K) S.K) (hu : u ∈ Icc (-S.K) S.K)

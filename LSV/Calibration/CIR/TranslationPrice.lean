@@ -17,7 +17,7 @@ open Sequence.Limit (WeakSolution)
 open LSV.Interval (Cylinder Model)
 namespace Quadratic.Construction
 variable {D : Market} {P : Parameters} {μ : ProbabilityMeasure (ℝ × ℝ)} {m : ℕ}
-  (U : Construction D P μ m) {z : ℝ × ℝ} {K p : ℝ}
+  {reg : Regime} (U : Construction D P μ m reg) {z : ℝ × ℝ} {K p : ℝ}
 
 open LSV.Interval (SectionDerivative)
 open Sequence.Limit (expense)
@@ -52,7 +52,7 @@ theorem price_increment (hl : U.OnLine S t) (hs : 0 < s) (hB : 0 < B)
     refine mul_le_mul (hb _ (hi hy)) ?_ (abs_nonneg _) hB.le
     have hg : U.F.q.score (t,y)^2 ≤ U.variationCost (t,y) := by
       have hh : 0 ≤ U.X (t,y) := U.energy.row_positive _ _
-      nlinarith [(U.cost_lower (t,y)).1]
+      nlinarith [(U.cost_lower (t,y)).1,reg.nonnegative (show 0 ≤ U.M (t,y) from (Physical.mean_pos _ _).le)]
     refine le_trans ?_ (add_le_add le_rfl (mul_le_mul_of_nonneg_left hg hs.le))
     apply le_of_mul_le_mul_left _ hs
     rw [mul_add,mul_inv_cancel₀ hs.ne']

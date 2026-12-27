@@ -18,7 +18,7 @@ open Sequence.Limit (WeakSolution)
 open LSV.Interval (Cylinder Model)
 namespace Quadratic.Construction
 variable {D : Market} {P : Parameters} {μ : ProbabilityMeasure (ℝ × ℝ)} {m : ℕ}
-  (U : Construction D P μ m) {z : ℝ × ℝ} {K p : ℝ}
+  {reg : Regime} (U : Construction D P μ m reg) {z : ℝ × ℝ} {K p : ℝ}
 
 open LSV.Interval (SectionDerivative)
 open Sequence.Limit (expense)
@@ -56,7 +56,7 @@ theorem ratio_meas : Measurable (U.ratio n) := (U.layer_meas n).div U.ℒ_meas
 theorem response_meas : Measurable (U.response n) :=
   (U.dS_meas _).div (U.S_meas _)
 
-structure Values (U : Construction D P μ m) (z : ℝ × ℝ) : Prop where
+structure Values (U : Construction D P μ m reg) (z : ℝ × ℝ) : Prop where
   fibre : U.h.Fibre z
   profile : ∃ Q : Profile P.ν,
     Q.M = U.M z ∧ Q.I = U.I z ∧ (∀ j, SmoothCut.L Q j = U.layer j z) ∧

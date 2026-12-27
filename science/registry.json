@@ -3018,6 +3018,30 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-linear-family",
+      "title": "CIR calibration with a common superlinear potential and one initial moment",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Regularization.select_linear",
+      "import_module": "LSV.Calibration.CIR.LinearFamily",
+      "keywords": [
+        "CIR",
+        "first moment",
+        "regularization",
+        "signed energy"
+      ],
+      "status": "certified",
+      "hypotheses": "A spatially Lipschitz target and correlation, integrable initial price, nonnegative initial factor with finite first moment and time power at least two.",
+      "conclusion": "A single potential and signed energy bound (44) work for solutions at every spatially averaged target.",
+      "proof": "Use the same potential throughout, pass to the rank limit at each fixed target and retain the signed pairing with its time score.",
+      "limits": "Uniform control of the signed pairing is a separate step. The strong limit theorem requires bounded energy and time power at least the CIR index.",
+      "related": [
+        "dfm.calibration.cir-prescribed-mean",
+        "dfm.calibration.cir-regular-family"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

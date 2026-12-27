@@ -17,7 +17,7 @@ open Sequence.Limit (WeakSolution)
 open LSV.Interval (Cylinder Model)
 namespace Quadratic.Construction
 variable {D : Market} {P : Parameters} {μ : ProbabilityMeasure (ℝ × ℝ)} {m : ℕ}
-  (U : Construction D P μ m) {z : ℝ × ℝ} {K p : ℝ}
+  {reg : Regime} (U : Construction D P μ m reg) {z : ℝ × ℝ} {K p : ℝ}
 
 open LSV.Interval (SectionDerivative)
 open Sequence.Limit (expense)
@@ -44,7 +44,7 @@ theorem weight_ge (hz : U.h.Fibre z) (r : ℝ) (hs : 0 < s) : s ≤ U.translatio
   have hx : 0 ≤ U.X z := U.energy.row_positive _ _
   refine le_trans ?_ (U.translationWeight_lower r hs z)
   refine le_add_of_nonneg_of_le (U.smallMass_bounds r hz).1 (le_mul_of_one_le_right hs.le ?_)
-  nlinarith
+  nlinarith [reg.nonnegative (show 0 ≤ U.M z from (Physical.mean_pos _ _).le)]
 
 theorem row_bound (hl : U.OnLine S t) (hr : 0 < r) (hs : 0 < s) (hB : 0 < B)
     (hb : ∀ y ∈ Icc (-S.K) S.K, U.F.q.q (t,y) ≤ B)

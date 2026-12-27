@@ -19,7 +19,7 @@ variable {D : Market} {P : Parameters} {μ : ProbabilityMeasure (ℝ × ℝ)} {m
   {p K : ℝ} {k : ℝ≥0}
 
 namespace Family
-variable (F : Family D P μ m) {n : ℕ} {t x δ R : ℝ}
+variable {reg : Regime} (F : Family D P μ m reg) {n : ℕ} {t x δ R : ℝ}
 
 namespace Narrow
 variable {F} (L : F.Narrow) {s : ℝ}
@@ -30,7 +30,7 @@ open Sequence.Limit.WeakSolution (secondBudget)
 namespace Joint
 variable {L} (H : L.Joint)
 
-variable (hi : Integrable (fun z => z.2^2) (μ : Measure (ℝ × ℝ)))
+variable (hi : Integrable (fun z => reg.moment z.2) (μ : Measure (ℝ × ℝ)))
 
 
 abbrev dataAt (L : F.Narrow) (n : ℕ) := (D.withTarget (F.target (L.σ n))).data P

@@ -20,7 +20,7 @@ variable {D : Market} {P : Parameters} {μ : ProbabilityMeasure (ℝ × ℝ)} {m
   {p K : ℝ} {k : ℝ≥0}
 
 namespace Family
-variable (F : Family D P μ m) {n : ℕ} {t x δ R : ℝ}
+variable {reg : Regime} (F : Family D P μ m reg) {n : ℕ} {t x δ R : ℝ}
 
 
 theorem price_cost {B₁ B₂ : ℝ} (hb₁ : 0 ≤ B₁) (hb₂ : 0 ≤ B₂)
