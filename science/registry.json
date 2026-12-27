@@ -3042,6 +3042,30 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-direct-criterion",
+      "title": "Strong CIR calibration by the direct moment criterion",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Extension.corollary_two",
+      "import_module": "LSV.Calibration.CIR.DirectCriterion",
+      "keywords": [
+        "CIR",
+        "positive moment",
+        "prescribed mean",
+        "exact calibration"
+      ],
+      "status": "certified",
+      "hypotheses": "Lipschitz target and spatially Lipschitz correlation, finite initial price expectation and nonnegative initial variance with finite b-moment for b>1, ν>1 and 1/b+1/ν<1.",
+      "conclusion": "A calibrated weak solution satisfies the unweighted strip dissipation and admits a strong realization and uniqueness for the prescribed mean.",
+      "proof": "Use the Mellin bound, a shifted power potential, conditional Jensen and the centred derivative estimate (83) to absorb the signed term in (44).",
+      "limits": "No conclusion at equality or for uniqueness between distinct conditional means.",
+      "related": [
+        "dfm.calibration.cir-linear-family",
+        "dfm.calibration.cir-prescribed-mean"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

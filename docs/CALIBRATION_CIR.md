@@ -243,6 +243,10 @@ open LSV.Calibration.CIR
 #check Quadratic.uniform_linear
 #check Regularization.select_linear
 #check Regularization.Family.strong
+#check Quadratic.Construction.estimate_eighty_two
+#check Quadratic.Construction.estimate_eighty_three
+#check Quadratic.Construction.signed_square
+#check Extension.corollary_two
 ~~~
 
 ## Le bord du demi-axe
@@ -919,6 +923,14 @@ Elle vaut pour toute date de $[0,T]$, y compris quand la loi initiale charge zé
 La [sélection des solutions](../LSV/Calibration/CIR/LinearFamily.lean) fixe un potentiel superlinéaire intégrable pour la loi initiale, puis construit une famille de solutions pour les moyennes spatiales de la cible. [L’estimation (44)](../LSV/Calibration/CIR/LinearConstruction.lean) contrôle leur énergie par $B+J\int t^m(\partial_tq_n)\log M_n$, avec $B,J>0$ indépendants de $n$. Le score temporel de chaque cible lisse suffit pour prendre la limite en rang à $n$ fixé.
 
 [Family.strong](../LSV/Calibration/CIR/LinearFamily.lean) donne l’existence forte et l’unicité à moyenne fixée **si les énergies sont uniformément bornées**, pour $m\ge\max(1,\nu)$. La première puissance de $M$ suffit pour les [translations en prix](../LSV/Calibration/CIR/TranslationCompare.lean). La [loi commune du facteur](../LSV/Calibration/CIR/CommonConfinement.lean) fournit une même borne pour le coût du potentiel, d’où la [convergence forte des densités pondérées par $y$](../LSV/Calibration/CIR/FamilyLinear.lean). La version quadratique reste celle du théorème 4 français.
+
+## Critère direct du corollaire 2 anglais
+
+[Extension.corollary_two](../LSV/Calibration/CIR/DirectCriterion.lean) donne l’existence faible, la dissipation (6), la réalisation forte et l’unicité à moyenne prescrite dès que $\nu>1$, $b>1$, $1/b+1/\nu<1$ et $\mathbb E Y_0^b<\infty$, sous les hypothèses usuelles de la version forte sur le marché et sur le prix initial. Le facteur initial peut être nul. Le cas d’égalité des exposants reste ouvert. Le client Lean applique le résultat avec $\nu=4$, $b=3/2$ et départ en $(0,0)$.
+
+* Pour (82), [la formule de Mellin](../LSV/Calibration/CIR/MellinBound.lean) et [l’intégration en temps](../LSV/Calibration/CIR/MellinTime.lean) contrôlent le moment inverse d’ordre $p<\nu$. Le [potentiel auxiliaire](../LSV/Calibration/CIR/ShiftedPower.lean) $(1+y)^b$ est admissible même pour $1<b<2$. Une [solution témoin](../LSV/Calibration/CIR/ShiftedSequence.lean) et l’[identité des lois du facteur](../LSV/Calibration/CIR/FactorTransfer.lean) suffisent pour le moment positif intégré. On applique [Jensen sur chaque fibre](../LSV/Calibration/CIR/ConditionalPower.lean), puis [l’inégalité à trois exposants](../LSV/Calibration/CIR/DirectExponents.lean). La [borne obtenue](../LSV/Calibration/CIR/DirectBudget.lean) porte sur l’intégrale de $(1+J^2)(1+M)(1+D)$ pour $D=\mathbb E[Y^{-1}\mid X]$.
+* Pour (83), soit $B=\int h^2/(y+\varepsilon)$. Les multiplicateurs normalisés $a=M/y$ et $x=1/(B(y+\varepsilon))$ ont même moyenne un sous $h^2\,dy$. L’identité $x-(1-MB)/(\varepsilon B)=(y/\varepsilon)(a-x)$ donne la [contraction des variances](../LSV/Calibration/CIR/ReciprocalVariance.lean). Le [centrage de la dérivée](../LSV/Calibration/CIR/ReciprocalGradient.lean) donne $|\partial_x\log B|^2\le(MD-1)X$.
+* La [limite de $B$](../LSV/Calibration/CIR/Reciprocal.lean) vaut $1/M$. L’[intégration par parties et le passage à la limite](../LSV/Calibration/CIR/ReciprocalPairing.lean) donnent $4|\int t^m(\partial_t q)\log M|^2\le C N$ uniformément. L’absorption dans (44) fournit la borne d’énergie de la famille.
 
 ## Portée et vérification
 

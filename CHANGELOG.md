@@ -95,6 +95,8 @@
   of inputs and paths. Apply this to Theorem 2(i) and Corollary 1.
   Prove the exact first moment and (44). Extend the compactness and strong
   limit argument to one initial factor moment under bounded energy.
+  Prove Corollary 2 of the CIR extension, including (82) and (83), for
+  real positive moment orders with 1/b + 1/ν < 1.
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale
   kernel comparison, dyadic score estimates, normalized coefficients,
   penalized conditional entropy and comparison at a fixed law.

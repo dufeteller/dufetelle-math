@@ -1894,6 +1894,23 @@ after `import LSV.Calibration.CIR.TimeDerivative`. [Lean source](../LSV/Calibrat
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Strong CIR calibration by the direct moment criterion
+
+`dfm.calibration.cir-direct-criterion` · Level B · Certified
+
+**Hypotheses.** Lipschitz target and spatially Lipschitz correlation, finite initial price expectation and nonnegative initial variance with finite b-moment for b>1, ν>1 and 1/b+1/ν<1.
+
+**Conclusion.** A calibrated weak solution satisfies the unweighted strip dissipation and admits a strong realization and uniqueness for the prescribed mean.
+
+**Formal proof.** Use the Mellin bound, a shifted power potential, conditional Jensen and the centred derivative estimate (83) to absorb the signed term in (44).
+
+**Scope.** No conclusion at equality or for uniqueness between distinct conditional means.
+
+Lean declaration `LSV.Calibration.CIR.Extension.corollary_two`
+after `import LSV.Calibration.CIR.DirectCriterion`. [Lean source](../LSV/Calibration/CIR/DirectCriterion.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Strong CIR calibration under the time score condition
 
 `dfm.calibration.cir-strong-time-score` · Level B · Certified

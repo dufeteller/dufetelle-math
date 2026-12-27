@@ -736,3 +736,27 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.Regularization.select_linear
 #print axioms LSV.Calibration.CIR.Regularization.Family.absorb
 #print axioms LSV.Calibration.CIR.Regularization.Family.strong
+
+namespace CIRClient
+
+open scoped NNReal
+def indexFour : Parameters := ⟨1,2,1,by norm_num,by norm_num,by norm_num⟩
+
+example (D : Market) {K : ℝ≥0} (hr : D.Spatial K) :
+    Extension.StrongCalibration.{0} D indexFour atZero := by
+  have he : (atZero : Measure (ℝ × ℝ)) = Measure.dirac (0,0) := rfl
+  exact Extension.corollary_two D indexFour hr (b := 3/2)
+    (by norm_num [Parameters.ν,indexFour]) (by norm_num)
+    (by norm_num [Parameters.ν,indexFour])
+    (by rw [he]; exact integrable_dirac (by simp))
+    (zero_initial weighted.U).1
+    (by rw [he]; exact integrable_dirac (by simp))
+
+end CIRClient
+#print axioms LSV.Calibration.CIR.Transition.mellin_upper
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.conditional_inverse
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.uniform_positive
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_eighty_two
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_eighty_three
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.signed_square
+#print axioms LSV.Calibration.CIR.Extension.corollary_two
