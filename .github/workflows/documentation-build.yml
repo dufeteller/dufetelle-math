@@ -9,10 +9,13 @@ on:
 permissions:
   contents: read
 
+# Each phase runs on a fresh hosted runner. Exact-revision cache keys keep
+# Lean build objects and verified documentation checkpoints resumable.
 jobs:
-  documentation:
+  compile:
+    name: Compile pinned Lean libraries
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 350
     env:
       LEAN_NUM_THREADS: "4"
     steps:
@@ -54,22 +57,368 @@ jobs:
           free -h
           df -h /mnt .
 
-      - name: Compile the complete documentation import before starting doc-gen4
+      - name: Prepare the pinned documentation workspace
         run: |
           python3 -m py_compile scripts/build_documentation.py
           python3 scripts/build_documentation.py --prepare-only
+          lake -d docbuild env true
+
+      - name: Restore compiled Lean objects
+        id: compiled
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            .lake/build
+            docbuild/.lake/build/lib
+            docbuild/.lake/build/ir
+          key: dfm-docs-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-compiled
+
+      - name: Compile or verify restored Lean objects
+        run: |
           lake -d docbuild build +FullDocumentation
+          du -sh .lake/build docbuild/.lake/build
+          df -h .
+
+      - name: Save compiled Lean objects
+        if: steps.compiled.outputs.cache-hit != 'true'
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            .lake/build
+            docbuild/.lake/build/lib
+            docbuild/.lake/build/ir
+          key: dfm-docs-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-compiled
+
+
+  cold:
+    name: Collect cold dependency metadata
+    needs: compile
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: "4"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned Lean toolchain
+        uses: leanprover/lean-action@f061402b660e0c34644504b324e830f2991d4865 # v1.6.1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+
+      - name: Fetch pinned Mathlib and its cache
+        run: |
+          ./scripts/bootstrap.sh
+          lake exe cache get
+
+      - name: Install documentation build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsqlite3-dev
+
+      - name: Reserve memory for documentation generation
+        run: |
+          swap="/mnt/dufetellemath-docs.swap"
+          # Leave space for the project oleans, SQLite database and Pages archive.
+          available=$(df -BG --output=avail /mnt | tail -1 | tr -dc 0-9)
+          reserve=$(( available > 29 ? 16 : available - 13 ))
+          test "$reserve" -ge 4
+          sudo fallocate -l "${reserve}G" "$swap"
+          sudo chmod 600 "$swap"
+          sudo mkswap "$swap"
+          sudo swapon "$swap"
+          free -h
           df -h /mnt .
 
-      - name: Generate and check the Lean API documentation
+      - name: Prepare the pinned documentation workspace
+        run: |
+          python3 -m py_compile scripts/build_documentation.py
+          python3 scripts/build_documentation.py --prepare-only
+          lake -d docbuild env true
+
+      - name: Restore compiled Lean objects
+        id: compiled
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            .lake/build
+            docbuild/.lake/build/lib
+            docbuild/.lake/build/ir
+          key: dfm-docs-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-compiled
+
+      - name: Compile or verify restored Lean objects
+        run: |
+          lake -d docbuild build +FullDocumentation
+          du -sh .lake/build docbuild/.lake/build
+          df -h .
+
+      - name: Restore existing cold metadata checkpoint
+        id: cold
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            docbuild/.lake/build/api-docs.db
+            docbuild/.lake/build/doc-data
+            docbuild/.lake/build/dfm-doc-checkpoint.json
+            .lake/packages/doc-gen4/.lake/build
+            .lake/packages/leansqlite/.lake/build
+            .lake/packages/Cli/.lake/build
+            .lake/packages/UnicodeBasic/.lake/build
+            .lake/packages/MD4Lean/.lake/build
+            .lake/packages/BibtexQuery/.lake/build
+          key: dfm-docs-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-cold
+
+      - name: Collect and validate first metadata batch
+        if: steps.cold.outputs.cache-hit != 'true'
         env:
           LEAN_NUM_THREADS: "1"
         run: |
-          # Collect module metadata in batches, then render from the database.
+          free -h
+          df -h .
+          /usr/bin/time -v python3 scripts/build_documentation.py --staged --staged-phase cold
+
+      - name: Record checkpoint disk usage
+        run: |
+          du -sh docbuild/.lake/build/api-docs.db docbuild/.lake/build/doc-data .lake/packages/doc-gen4/.lake/build
+          df -h .
+
+      - name: Save cold metadata checkpoint
+        if: steps.cold.outputs.cache-hit != 'true'
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            docbuild/.lake/build/api-docs.db
+            docbuild/.lake/build/doc-data
+            docbuild/.lake/build/dfm-doc-checkpoint.json
+            .lake/packages/doc-gen4/.lake/build
+            .lake/packages/leansqlite/.lake/build
+            .lake/packages/Cli/.lake/build
+            .lake/packages/UnicodeBasic/.lake/build
+            .lake/packages/MD4Lean/.lake/build
+            .lake/packages/BibtexQuery/.lake/build
+          key: dfm-docs-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-cold
+
+
+  remaining:
+    name: Resume remaining metadata
+    needs: cold
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: "4"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned Lean toolchain
+        uses: leanprover/lean-action@f061402b660e0c34644504b324e830f2991d4865 # v1.6.1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+
+      - name: Fetch pinned Mathlib and its cache
+        run: |
+          ./scripts/bootstrap.sh
+          lake exe cache get
+
+      - name: Install documentation build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsqlite3-dev
+
+      - name: Reserve memory for documentation generation
+        run: |
+          swap="/mnt/dufetellemath-docs.swap"
+          # Leave space for the project oleans, SQLite database and Pages archive.
+          available=$(df -BG --output=avail /mnt | tail -1 | tr -dc 0-9)
+          reserve=$(( available > 29 ? 16 : available - 13 ))
+          test "$reserve" -ge 4
+          sudo fallocate -l "${reserve}G" "$swap"
+          sudo chmod 600 "$swap"
+          sudo mkswap "$swap"
+          sudo swapon "$swap"
           free -h
           df -h /mnt .
-          /usr/bin/time -v python3 scripts/build_documentation.py --staged
-          jq '{checked_modules, rendered_declarations}' verification/local/api-doc-coverage.json
+
+      - name: Prepare the pinned documentation workspace
+        run: |
+          python3 -m py_compile scripts/build_documentation.py
+          python3 scripts/build_documentation.py --prepare-only
+          lake -d docbuild env true
+
+      - name: Restore completed metadata checkpoint
+        id: complete
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            docbuild/.lake/build/api-docs.db
+            docbuild/.lake/build/doc-data
+            docbuild/.lake/build/dfm-doc-checkpoint.json
+            .lake/packages/doc-gen4/.lake/build
+            .lake/packages/leansqlite/.lake/build
+            .lake/packages/Cli/.lake/build
+            .lake/packages/UnicodeBasic/.lake/build
+            .lake/packages/MD4Lean/.lake/build
+            .lake/packages/BibtexQuery/.lake/build
+          key: dfm-docs-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-complete
+
+      - name: Restore verified cold metadata checkpoint
+        id: cold
+        if: steps.complete.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            docbuild/.lake/build/api-docs.db
+            docbuild/.lake/build/doc-data
+            docbuild/.lake/build/dfm-doc-checkpoint.json
+            .lake/packages/doc-gen4/.lake/build
+            .lake/packages/leansqlite/.lake/build
+            .lake/packages/Cli/.lake/build
+            .lake/packages/UnicodeBasic/.lake/build
+            .lake/packages/MD4Lean/.lake/build
+            .lake/packages/BibtexQuery/.lake/build
+          key: dfm-docs-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-cold
+          fail-on-cache-miss: true
+
+      - name: Restore compiled Lean objects
+        id: compiled
+        if: steps.complete.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            .lake/build
+            docbuild/.lake/build/lib
+            docbuild/.lake/build/ir
+          key: dfm-docs-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-compiled
+
+      - name: Compile or verify restored Lean objects
+        if: steps.complete.outputs.cache-hit != 'true'
+        run: |
+          lake -d docbuild build +FullDocumentation
+          du -sh .lake/build docbuild/.lake/build
+          df -h .
+
+      - name: Resume collection from verified SQLite checkpoint
+        if: steps.complete.outputs.cache-hit != 'true'
+        env:
+          LEAN_NUM_THREADS: "1"
+        run: |
+          free -h
+          df -h .
+          /usr/bin/time -v python3 scripts/build_documentation.py --staged --staged-phase remaining
+
+      - name: Record checkpoint disk usage
+        run: |
+          du -sh docbuild/.lake/build/api-docs.db docbuild/.lake/build/doc-data .lake/packages/doc-gen4/.lake/build
+          df -h .
+
+      - name: Save complete metadata checkpoint
+        if: steps.complete.outputs.cache-hit != 'true'
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            docbuild/.lake/build/api-docs.db
+            docbuild/.lake/build/doc-data
+            docbuild/.lake/build/dfm-doc-checkpoint.json
+            .lake/packages/doc-gen4/.lake/build
+            .lake/packages/leansqlite/.lake/build
+            .lake/packages/Cli/.lake/build
+            .lake/packages/UnicodeBasic/.lake/build
+            .lake/packages/MD4Lean/.lake/build
+            .lake/packages/BibtexQuery/.lake/build
+          key: dfm-docs-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-complete
+
+
+  render:
+    name: Generate and verify HTML reference
+    needs: remaining
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: "4"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned Lean toolchain
+        uses: leanprover/lean-action@f061402b660e0c34644504b324e830f2991d4865 # v1.6.1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+
+      - name: Fetch pinned Mathlib and its cache
+        run: |
+          ./scripts/bootstrap.sh
+          lake exe cache get
+
+      - name: Install documentation build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsqlite3-dev
+
+      - name: Reserve memory for documentation generation
+        run: |
+          swap="/mnt/dufetellemath-docs.swap"
+          # Leave space for the project oleans, SQLite database and Pages archive.
+          available=$(df -BG --output=avail /mnt | tail -1 | tr -dc 0-9)
+          reserve=$(( available > 29 ? 16 : available - 13 ))
+          test "$reserve" -ge 4
+          sudo fallocate -l "${reserve}G" "$swap"
+          sudo chmod 600 "$swap"
+          sudo mkswap "$swap"
+          sudo swapon "$swap"
+          free -h
+          df -h /mnt .
+
+      - name: Prepare the pinned documentation workspace
+        run: |
+          python3 -m py_compile scripts/build_documentation.py
+          python3 scripts/build_documentation.py --prepare-only
+          lake -d docbuild env true
+
+      - name: Restore complete verified documentation database
+        id: complete
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            docbuild/.lake/build/api-docs.db
+            docbuild/.lake/build/doc-data
+            docbuild/.lake/build/dfm-doc-checkpoint.json
+            .lake/packages/doc-gen4/.lake/build
+            .lake/packages/leansqlite/.lake/build
+            .lake/packages/Cli/.lake/build
+            .lake/packages/UnicodeBasic/.lake/build
+            .lake/packages/MD4Lean/.lake/build
+            .lake/packages/BibtexQuery/.lake/build
+          key: dfm-docs-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-complete
+          fail-on-cache-miss: true
+
+      - name: Render and check the Lean API documentation
+        env:
+          LEAN_NUM_THREADS: "1"
+        run: |
+          free -h
+          df -h .
+          /usr/bin/time -v python3 scripts/build_documentation.py --staged --staged-phase render
+
+      - name: Report checked coverage
+        run: jq '{checked_modules, rendered_declarations}' verification/local/api-doc-coverage.json
 
       - name: Record and package the verified reference
         run: |
@@ -92,3 +441,4 @@ jobs:
             docbuild/.lake/build/doc
             docbuild/.lake/build/api-docs.db
             verification/local/api-doc-coverage.json
+
