@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Construct adjoint solutions for dense continuous tests and bound their
+  spatial derivatives uniformly in the number of modes for every q > 2.
+
 - Prove the interior divergence estimate in CIR Lemma 2 for p ≥ 2
   on the unit box. The constant is independent of the suprema of
   the solution and forcing.

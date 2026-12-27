@@ -170,6 +170,8 @@ open LSV.Calibration.CIR
 #check Morrey.pair_bounds
 #check DensityWindow.estimate_fifteen
 #check InteriorLp.interior_ge_two
+#check InteriorLp.Dual.approximate
+#check InteriorLp.Dual.bounded_profile
 #check Morrey.estimate_six_six
 #check Morrey.uniform_translations
 #check Morrey.approximation
@@ -827,6 +829,8 @@ Sur chaque rectangle élargi, les [extrema](../LSV/Calibration/CIR/DensityExtrem
 [InteriorLp.interior_ge_two](../LSV/Calibration/CIR/InteriorHigh.lean) donne (3.4) et (16) pour $2\le p<\infty$ sur la fenêtre normalisée. Dans la classe de flux réguliers de la V5, l’équation est $\partial_t Z=\partial_x(A\partial_x Z+DZ+F)$. La constante dépend des bornes d’ellipticité, de la constante de Lipschitz spatiale de $A$, de la borne de $D$ et de $p$. Le membre de droite fait intervenir uniquement les intégrales de $|Z|^p$ et $|F|^p$.
 
 La preuve de [l’estimation d’oscillation](../LSV/Calibration/CIR/InteriorSharp.lean) utilise les moyennes quadratiques sur les rectangles plus grands. Le [recouvrement de Vitali](../LSV/Calibration/CIR/InteriorVitali.lean) et la [descente dyadique](../LSV/Calibration/CIR/InteriorDescent.lean) donnent une [inégalité de distribution](../LSV/Calibration/CIR/InteriorDistribution.lean). Son [intégration](../LSV/Calibration/CIR/InteriorAbsorb.lean) traite les exposants strictement supérieurs à deux. Le cas $p=2$ découle de Caccioppoli.
+
+Pour $1<p<2$, l’exposant conjugué $q=p/(p-1)$ est supérieur à deux. [Dual.approximate](../LSV/Calibration/CIR/DualDensity.lean) approche tout test continu par des sommes de cosinus et construit la solution adjointe correspondante, à bord nul. Le coefficient de diffusion gelé peut dépendre mesurablement du temps. [Dual.bounded_profile](../LSV/Calibration/CIR/DualBudget.lean) majore les intégrales de $|V|^q$ et $|V_x|^q$ par celle de la force, avec une constante indépendante du nombre de modes.
 
 ## Régularité spatiale du prix et tests d’intégrale nulle (§6.3)
 
