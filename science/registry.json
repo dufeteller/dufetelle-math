@@ -14594,6 +14594,79 @@
         "dfm.finance.cir-perturbed-coordinate-law",
         "dfm.finance.cir-perturbed-fourth-projection"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-physical-perturbed-evolution",
+      "title": "Physical generator and unique signed evolution for the perturbed four-term adjoint",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirPhysicalPerturbedEvolution",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPhysicalPricingEvolution",
+      "keywords": [
+        "CIR",
+        "four-term adjoint",
+        "moving reference",
+        "physical evolution"
+      ],
+      "hypotheses": "Shape above one, positive rate and duration, locally finite central light measure, order at least two for the scalar price jets, a pricing reference with spatially C1 covariance, compatible correction directions and the unique four-term form adjoint at the chosen parameter.",
+      "conclusion": "One evolution realizes the interval operators, uniquely among steps of the chosen forms. It is positive, preserves signed mass, composes and satisfies the integrated generator equation with the two scalar fields and the original physical perturbations.",
+      "proof": "Read the moving ratio from the reference, separate the four form terms and use the single-date generator identity. Apply the mass and generator balances to every step.",
+      "limits": "Uniqueness is for operators representing these forms. It does not assert uniqueness among arbitrary weak solutions.",
+      "related": [
+        "dfm.finance.cir-four-term-generator-at",
+        "dfm.finance.cir-perturbed-pricing-evolution"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-perturbed-marked-expectation",
+      "title": "Signed marked propagation equals the continuous path expectation for a perturbed market",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.IsCIRPerturbedRealizedPath.marked_expectation",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPerturbedRealizedPath",
+      "keywords": [
+        "CIR",
+        "continuous path",
+        "signed marks",
+        "expectation"
+      ],
+      "hypotheses": "Shape above one, positive rate and duration, locally finite central light measure, regular reference, a realized perturbed path law, a pivot representative of one, a nondecreasing finite date grid from zero, measurable essentially bounded signed marks and form steps for that grid.",
+      "conclusion": "The final reference integral of the marked propagation equals the path expectation of the product of the marks. The same law applies to all grids including repeated dates.",
+      "proof": "Identify each step with the unique evolution, use its kernel representation and transfer the expectation from coordinates to continuous paths.",
+      "limits": "This identifies finite products. A reset payoff outside the finite-product class requires a separate integration argument.",
+      "related": [
+        "dfm.finance.cir-perturbed-continuous-path-law",
+        "dfm.finance.cir-physical-perturbed-evolution"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-perturbed-path-family",
+      "title": "Analytic perturbed path prices, marked adjoints and quadratic remainders for one family of laws",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirPerturbedPathFamily",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPerturbedPathFamily",
+      "keywords": [
+        "CIR",
+        "analytic price",
+        "adjoint",
+        "quadratic remainder",
+        "path law"
+      ],
+      "hypotheses": "Shape above one, positive rate and duration, locally finite central light measure, regular reference, bounded measurable covariance and price fields, and a neighborhood of unique form adjoints with the corresponding perturbed pricing evolutions and unique form steps.",
+      "conclusion": "One family of continuous path laws works on a neighborhood of zero. At each nearby base point and for every finite ordered product of bounded measurable signed marks, its expectation is analytic, has the marked propagation adjoint as derivative, and has a quadratic remainder on a positive radius.",
+      "proof": "Choose the laws before the schedules. Use the same forms for all nearby steps, identify the price with the marked propagation and apply the analytic marked price estimate.",
+      "limits": "This statement requires the evolution and its agreement with the form steps. Their joint realization on each concrete market branch is a separate specialization.",
+      "related": [
+        "dfm.finance.cir-perturbed-marked-expectation",
+        "dfm.finance.cir-physical-perturbed-evolution"
+      ]
     }
   ],
   "open_questions": [

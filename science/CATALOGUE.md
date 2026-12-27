@@ -5546,6 +5546,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPerturbedPhysicalBranches`. [
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analytic perturbed path prices, marked adjoints and quadratic remainders for one family of laws
+
+`dfm.finance.cir-perturbed-path-family` · Level B · Certified
+
+**Hypotheses.** Shape above one, positive rate and duration, locally finite central light measure, regular reference, bounded measurable covariance and price fields, and a neighborhood of unique form adjoints with the corresponding perturbed pricing evolutions and unique form steps.
+
+**Conclusion.** One family of continuous path laws works on a neighborhood of zero. At each nearby base point and for every finite ordered product of bounded measurable signed marks, its expectation is analytic, has the marked propagation adjoint as derivative, and has a quadratic remainder on a positive radius.
+
+**Formal proof.** Choose the laws before the schedules. Use the same forms for all nearby steps, identify the price with the marked propagation and apply the analytic marked price estimate.
+
+**Scope.** This statement requires the evolution and its agreement with the form steps. Their joint realization on each concrete market branch is a separate specialization.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPerturbedPathFamily`
+after `import DufetelleMath.MathematicalFinance.CIRPerturbedPathFamily`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedPathFamily.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic propagation of a frozen CIR physical pivot
 
 `dfm.finance.cir-frozen-analytic-pivot-propagation` · Level B · Certified
@@ -7654,6 +7671,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPriceKernel`. [Lean source](.
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Physical generator and unique signed evolution for the perturbed four-term adjoint
+
+`dfm.finance.cir-physical-perturbed-evolution` · Level B · Certified
+
+**Hypotheses.** Shape above one, positive rate and duration, locally finite central light measure, order at least two for the scalar price jets, a pricing reference with spatially C1 covariance, compatible correction directions and the unique four-term form adjoint at the chosen parameter.
+
+**Conclusion.** One evolution realizes the interval operators, uniquely among steps of the chosen forms. It is positive, preserves signed mass, composes and satisfies the integrated generator equation with the two scalar fields and the original physical perturbations.
+
+**Formal proof.** Read the moving ratio from the reference, separate the four form terms and use the single-date generator identity. Apply the mass and generator balances to every step.
+
+**Scope.** Uniqueness is for operators representing these forms. It does not assert uniqueness among arbitrary weak solutions.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPhysicalPerturbedEvolution`
+after `import DufetelleMath.MathematicalFinance.CIRPhysicalPricingEvolution`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalPricingEvolution.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Physical generator identity between arbitrary CIR fixing dates
 
 `dfm.finance.cir-band-steps-generator` · Level B · Certified
@@ -8518,6 +8552,23 @@ after `import DufetelleMath.MathematicalFinance.CIRWeakMarketBranches`. [Lean so
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirLightFluxDecomposition_ae`
 after `import DufetelleMath.MathematicalFinance.CIRLightFluxDecomposition`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightFluxDecomposition.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Signed marked propagation equals the continuous path expectation for a perturbed market
+
+`dfm.finance.cir-perturbed-marked-expectation` · Level B · Certified
+
+**Hypotheses.** Shape above one, positive rate and duration, locally finite central light measure, regular reference, a realized perturbed path law, a pivot representative of one, a nondecreasing finite date grid from zero, measurable essentially bounded signed marks and form steps for that grid.
+
+**Conclusion.** The final reference integral of the marked propagation equals the path expectation of the product of the marks. The same law applies to all grids including repeated dates.
+
+**Formal proof.** Identify each step with the unique evolution, use its kernel representation and transfer the expectation from coordinates to continuous paths.
+
+**Scope.** This identifies finite products. A reset payoff outside the finite-product class requires a separate integration argument.
+
+Lean declaration `DufetelleMath.MathematicalFinance.IsCIRPerturbedRealizedPath.marked_expectation`
+after `import DufetelleMath.MathematicalFinance.CIRPerturbedRealizedPath`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedRealizedPath.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
