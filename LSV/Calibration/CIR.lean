@@ -80,6 +80,7 @@ import LSV.Calibration.CIR.ProjectionLimit
 import LSV.Calibration.CIR.CompensationCompact
 import LSV.Calibration.CIR.CenteredIdentity
 import LSV.Calibration.CIR.JointExistence
+import LSV.Calibration.CIR.JointPaths
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line

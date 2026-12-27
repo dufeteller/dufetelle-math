@@ -985,3 +985,7 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.FirstMoment.Young.generator_limit
 #print axioms LSV.Calibration.CIR.FirstMoment.Young.time_balance
 #print axioms LSV.Calibration.CIR.FirstMoment.joint_existence
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.density_slices
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.density_mean
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.curve_balance
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.paths_of_ac

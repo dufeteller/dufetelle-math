@@ -371,6 +371,10 @@ open LSV.Calibration.CIR
 #check FirstMoment.Young.generator_limit
 #check FirstMoment.Young.time_balance
 #check FirstMoment.joint_existence
+#check FirstMoment.Young.density_slices
+#check FirstMoment.Young.density_mean
+#check FirstMoment.Young.curve_balance
+#check FirstMoment.Young.paths_of_ac
 ~~~
 
 ## Le bord du demi-axe
@@ -1265,7 +1269,13 @@ $$
 \mu_t(\varphi)=\mu_0(\varphi)+\int_0^t\int L_{M(s,\cdot)}\varphi(x,y)\,\mu_s(dx,dy)\,ds.
 $$
 
-Le test $\varphi$ est lisse à support compact sur tout le plan, y compris au bord $y=0$. Le résultat porte ici sur la courbe de lois. La densité d’occupation et la réalisation sur les trajectoires sous ces seules hypothèses sont les étapes supplémentaires du théorème 1(i) anglais.
+Le test $\varphi$ est lisse à support compact sur tout le plan, y compris au bord $y=0$. Le résultat porte ici sur la courbe de lois. La dernière étape du théorème 1(i) anglais concerne la densité d’occupation et les trajectoires.
+
+## De l’absolue continuité aux trajectoires au §7.9
+
+[Young.paths_of_ac](../LSV/Calibration/CIR/JointPaths.lean) donne une solution faible calibrée de même courbe marginale que la sous-suite limite, **sous l’hypothèse supplémentaire** $dt\,\mu_t(dx,dy)\ll dt\,dx\,dy$ sur le cylindre. La preuve utilise [le représentant de Radon–Nikodym](../LSV/Calibration/CIR/JointRadon.lean) dans les coordonnées $((t,x),y)$. Le changement d’ordre des coordonnées et les rectangles rationnels identifient les lois à presque toute date.
+
+[Young.density_moment](../LSV/Calibration/CIR/JointMoments.lean) compare les deux désintégrations sur tous les ensembles boréliens de la base. Pour les tests $1$ et $y$, il donne $\int p\,dy=q$ et $\int yp\,dy=qM$. La stricte positivité de $q$ permet d’identifier la moyenne conditionnelle calculée à partir de $p$. Le bilan du §7.9 devient ainsi celui de [Reference.Curve](../LSV/Calibration/CIR/PhysicalCurve.lean), ce qui donne accès à la superposition, aux browniens et à la propriété de vraie martingale. L’absolue continuité reste à prouver pour conclure le théorème 1(i) sous son seul premier moment.
 
 ## Portée et vérification
 
