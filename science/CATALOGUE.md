@@ -5954,6 +5954,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingCenteredKernel`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Centered fourth-power estimate for the perturbed CIR generator
+
+`dfm.finance.cir-perturbed-fourth-generator-bound` · Level B · Certified
+
+**Hypotheses.** The reference covariance and both price fields are bounded measurable multipliers. The factor and joint directions belong to their perturbation spaces. Smooth compact tests have a common bound for the five spatial derivatives used by the generator.
+
+**Conclusion.** One nonnegative constant works for every date, test, center and duration h in (0,T]. The generator applied to the centered fourth power with its constant removed is bounded above by the centered fourth power divided by 2h plus the constant times h times the fourth power of one plus the absolute factor.
+
+**Formal proof.** Use closure of linear growth under multiplication by bounded coefficients, the five jet estimates and the quadratic and cubic Young inequalities.
+
+**Scope.** No common bound on the test values is needed. This pointwise estimate requires a separate integration argument.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirPerturbedFourthGeneratorBound`
+after `import DufetelleMath.MathematicalFinance.CIRPerturbedFourthGeneratorBound`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedFourthGeneratorBound.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Centered horizontal energy on a tilted gamma pivot
 
 `dfm.finance.cir-tilted-horizontal-coercivity` · Level B · Certified
@@ -6257,6 +6274,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPathBranches`. [Lean source](
 
 Lean declaration `DufetelleMath.MathematicalFinance.IsCIRPricingEvolution.continuousPathLaw`
 after `import DufetelleMath.MathematicalFinance.CIRContinuousPhysicalLaw`. [Lean source](../DufetelleMath/MathematicalFinance/CIRContinuousPhysicalLaw.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Continuous realization of the perturbed CIR pricing evolution
+
+`dfm.finance.cir-perturbed-continuous-path-law` · Level B · Certified
+
+**Hypotheses.** Shape above one, positive rate and horizon, locally finite central light measure, regular moving reference and a perturbed pricing evolution. The reference covariance and both price fields are bounded measurable multipliers.
+
+**Conclusion.** There is a probability on continuous paths whose coordinate law realizes the kernel flow of the signed evolution, the initial price-gamma law, absolute continuity at each date, the history evolution and all finite-history perturbed generator identities.
+
+**Formal proof.** Take the coordinate law of the transition kernels. The uniform factor moment gives fourth-moment increment bounds for both coordinates. Lift their continuous modifications while preserving the original coordinate measure.
+
+**Scope.** This is existence for the stated pricing evolution. Identifying that evolution for each market and identifying its prices are separate steps. No uniqueness in law for arbitrary weak solutions is asserted.
+
+Lean declaration `DufetelleMath.MathematicalFinance.IsCIRPerturbedPricingEvolution.continuousPathLaw`
+after `import DufetelleMath.MathematicalFinance.CIRPerturbedContinuousPhysicalLaw`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedContinuousPhysicalLaw.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
@@ -6699,6 +6733,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCenteredTimeInverse`. [Lean s
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirGeneratorEquation_forward`
 after `import DufetelleMath.MathematicalFinance.CIRGeneratorForward`. [Lean source](../DufetelleMath/MathematicalFinance/CIRGeneratorForward.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Fourth moment of increments of linear projections of the perturbed coordinates
+
+`dfm.finance.cir-perturbed-fourth-projection` · Level B · Certified
+
+**Hypotheses.** A probability on the coordinate space satisfies the finite-history perturbed generator identity and has uniformly bounded fourth moments of one plus the absolute factor. The reference covariance and price fields are bounded measurable multipliers.
+
+**Conclusion.** For each continuous real linear projection of the two coordinates, the fourth moment of its increment between any two dates is bounded by a common nonnegative constant times their squared time difference.
+
+**Formal proof.** Restrict the generator identity to an initial event. Bound the centered fourth powers of compact observables, approximate the projection by cutoffs with common derivative bounds and apply Fatou’s lemma.
+
+**Scope.** The constant may depend on the projection. No prior continuity of the coordinate process is assumed.
+
+Lean declaration `DufetelleMath.MathematicalFinance.HasCIRPerturbedHistoryGenerator.fourth_projection`
+after `import DufetelleMath.MathematicalFinance.CIRPerturbedFourthProjection`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedFourthProjection.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

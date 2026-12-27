@@ -14523,6 +14523,77 @@
       "related": [
         "dfm.finance.cir-perturbed-coordinate-law"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-perturbed-fourth-generator-bound",
+      "title": "Centered fourth-power estimate for the perturbed CIR generator",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirPerturbedFourthGeneratorBound",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPerturbedFourthGeneratorBound",
+      "keywords": [
+        "CIR",
+        "fourth power",
+        "generator",
+        "measurable perturbations"
+      ],
+      "hypotheses": "The reference covariance and both price fields are bounded measurable multipliers. The factor and joint directions belong to their perturbation spaces. Smooth compact tests have a common bound for the five spatial derivatives used by the generator.",
+      "conclusion": "One nonnegative constant works for every date, test, center and duration h in (0,T]. The generator applied to the centered fourth power with its constant removed is bounded above by the centered fourth power divided by 2h plus the constant times h times the fourth power of one plus the absolute factor.",
+      "proof": "Use closure of linear growth under multiplication by bounded coefficients, the five jet estimates and the quadratic and cubic Young inequalities.",
+      "limits": "No common bound on the test values is needed. This pointwise estimate requires a separate integration argument.",
+      "related": [
+        "dfm.finance.cir-perturbed-coordinate-law"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-perturbed-fourth-projection",
+      "title": "Fourth moment of increments of linear projections of the perturbed coordinates",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.HasCIRPerturbedHistoryGenerator.fourth_projection",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPerturbedFourthProjection",
+      "keywords": [
+        "CIR",
+        "increments",
+        "projections",
+        "continuity"
+      ],
+      "hypotheses": "A probability on the coordinate space satisfies the finite-history perturbed generator identity and has uniformly bounded fourth moments of one plus the absolute factor. The reference covariance and price fields are bounded measurable multipliers.",
+      "conclusion": "For each continuous real linear projection of the two coordinates, the fourth moment of its increment between any two dates is bounded by a common nonnegative constant times their squared time difference.",
+      "proof": "Restrict the generator identity to an initial event. Bound the centered fourth powers of compact observables, approximate the projection by cutoffs with common derivative bounds and apply Fatou’s lemma.",
+      "limits": "The constant may depend on the projection. No prior continuity of the coordinate process is assumed.",
+      "related": [
+        "dfm.finance.cir-perturbed-fourth-generator-bound",
+        "dfm.finance.cir-perturbed-factor-fourth"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-perturbed-continuous-path-law",
+      "title": "Continuous realization of the perturbed CIR pricing evolution",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.IsCIRPerturbedPricingEvolution.continuousPathLaw",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPerturbedContinuousPhysicalLaw",
+      "keywords": [
+        "CIR",
+        "continuous paths",
+        "transition law",
+        "perturbed evolution"
+      ],
+      "hypotheses": "Shape above one, positive rate and horizon, locally finite central light measure, regular moving reference and a perturbed pricing evolution. The reference covariance and both price fields are bounded measurable multipliers.",
+      "conclusion": "There is a probability on continuous paths whose coordinate law realizes the kernel flow of the signed evolution, the initial price-gamma law, absolute continuity at each date, the history evolution and all finite-history perturbed generator identities.",
+      "proof": "Take the coordinate law of the transition kernels. The uniform factor moment gives fourth-moment increment bounds for both coordinates. Lift their continuous modifications while preserving the original coordinate measure.",
+      "limits": "This is existence for the stated pricing evolution. Identifying that evolution for each market and identifying its prices are separate steps. No uniqueness in law for arbitrary weak solutions is asserted.",
+      "related": [
+        "dfm.finance.cir-perturbed-coordinate-law",
+        "dfm.finance.cir-perturbed-fourth-projection"
+      ]
     }
   ],
   "open_questions": [
