@@ -40,6 +40,8 @@ def read_registry() -> dict:
             raise ValueError(f"Invalid permanent identifier {row['id']}")
         if row["tier"] not in "ABCD" or row["status"] not in ("certified", "conditional"):
             raise ValueError(f"Unknown tier or certification state in {row['id']}")
+        if row.get("kind", "theorem") not in ("theorem", "definition"):
+            raise ValueError(f"Unknown declaration kind in {row['id']}")
         if set(row["related"]) - ids:
             raise ValueError(f"Unknown related result in {row['id']}")
         for key in ("title", "hypotheses", "conclusion", "proof", "limits"):
@@ -59,8 +61,9 @@ def verify_registry(registry: dict, declarations: dict) -> None:
     for row in registry["results"]:
         name = row["name"]
         info = declarations.get(name)
-        if not info or info["kind"] != "theorem" or info["visibility"] != "public":
-            raise ValueError(f"Missing public theorem {name}")
+        expected = row.get("kind", "theorem")
+        if not info or info["kind"] != expected or info["visibility"] != "public":
+            raise ValueError(f"Missing public {expected} {name}")
         if info["module"] != row["import_module"]:
             raise ValueError(f"Wrong registry import for {name}: actual owner is {info['module']}")
 

@@ -54,6 +54,8 @@ run_logged dependency-versions python3 scripts/check_dependency_versions.py
 run_logged library-inventory python3 scripts/library_inventory.py
 run_logged architecture-boundary python3 scripts/check_architecture.py
 
+run_logged recalibration-v13-manifest python3 scripts/check_recalibration_v13.py
+run_logged recalibration-v13-axioms lake env lean verification/RecalibrationV13.lean
 run_logged scientific-catalogue python3 scripts/render_science_catalogue.py --check
 run_logged permanent-scientific-ids python3 scripts/check_scientific_ids.py
 run_logged knowledge-index python3 scripts/knowledge_index.py --check-imports

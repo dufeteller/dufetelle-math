@@ -17,6 +17,8 @@ TITLES = {
     "partial-differential-equations": "Partial differential equations",
     "numerical-analysis": "Numerical analysis",
     "mathematical-finance": "Mathematical finance",
+    "finance": "Finance",
+    "calibration": "Calibration",
 }
 
 
@@ -25,6 +27,8 @@ def render() -> str:
     buckets = defaultdict(list)
     for result in registry["results"]:
         buckets[result["domain"]].append(result)
+    if missing := buckets.keys() - TITLES.keys():
+        raise ValueError(f"Unmapped scientific domains: {sorted(missing)}")
     lines = [
         "# Scientific catalogue",
         "",
@@ -48,10 +52,11 @@ def render() -> str:
         lines.extend(["", f"## {title}", ""])
         for entry in sorted(buckets[domain], key=lambda row: (row["tier"], row["title"])):
             module = entry["import_module"]
+            label = " · Definition" if entry.get("kind") == "definition" else ""
             source = "../" + module.replace(".", "/") + ".lean"
             lines.extend([
                 f"### {entry['title']}", "",
-                f"`{entry['id']}` · Level {entry['tier']} · {entry['status'].capitalize()}", "",
+                f"`{entry['id']}` · Level {entry['tier']} · {entry['status'].capitalize()}{label}", "",
                 f"**Hypotheses.** {entry['hypotheses']}", "",
                 f"**Conclusion.** {entry['conclusion']}", "",
                 f"**Formal proof.** {entry['proof']}", "",
