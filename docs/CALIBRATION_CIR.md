@@ -315,6 +315,15 @@ open LSV.Calibration.CIR
 #check Quadratic.Construction.signedCost_small
 #check Regularization.Family.estimate_seventy_seven
 #check Extension.theorem_three
+#check FirstMoment.steps
+#check FirstMoment.Step.estimate_thirty_seven
+#check FirstMoment.extract
+#check FirstMoment.Narrow.price
+#check FirstMoment.Narrow.transition
+#check FirstMoment.Narrow.projected_limit
+#check FirstMoment.Step.estimate_thirty_nine
+#check FirstMoment.Step.mean_tails
+#check FirstMoment.approximate
 ~~~
 
 ## Le bord du demi-axe
@@ -1105,6 +1114,16 @@ Le facteur peut partir de zéro. Ni (M) du texte français, ni (T), ni moment in
 * [charge_sum](../LSV/Calibration/CIR/MassChoice.lean) choisit $l=c s^\gamma$. La sommation sur les deux indices absorbe les facteurs polynomiaux en $n+i+1$ grâce aux cinq exposants strictement positifs.
 * [signed_truncated](../LSV/Calibration/CIR/MassRecovery.lean) revient à la correction localisée par (67), réintroduit la partie écartée par (65), puis utilise (60) et la borne grossière (59).
 * [signedCost_small](../LSV/Calibration/CIR/MassAbsorption.lean) choisit $c$ à partir de la seule somme des sources, avant de majorer les puissances sous-linéaires. [estimate_seventy_seven](../LSV/Calibration/CIR/MassFamily.lean) donne ainsi $|I_n|\le \varepsilon N_n+C_\varepsilon$ pour tout $\varepsilon>0$, uniformément en lissage. L’inégalité (44) borne alors les énergies et [Family.strong](../LSV/Calibration/CIR/LinearFamily.lean) effectue le passage à la limite.
+
+## Premier moment et troncature de la loi initiale au §7.7 anglais
+
+[FirstMoment.approximate](../LSV/Calibration/CIR/FirstApproximation.lean) suppose (H), (R), $Y_0\ge0$ et $\mathbb E(e^{X_0}+Y_0)<\infty$. La dépendance initiale est arbitraire. On [remplace seulement $Y_0$ par $Y_0\wedge n$](../LSV/Calibration/CIR/FirstInitial.lean). Chaque [Step](../LSV/Calibration/CIR/FirstStep.lean) contient déjà une solution faible exactement calibrée à cette loi initiale. La limite en rang du théorème 1(ii) précède la limite en $n$.
+
+* [L’estimation (37)](../LSV/Calibration/CIR/FirstTails.lean) est uniforme sur $0\le t\le T$ et sur tous les indices. La preuve compare $y$ à $(1-e^{-sy})/s$ pour $s>0$. Pour $y>2/s$, la différence est au moins $y/2$. L’identité du premier moment et la [borne du reste affine](../LSV/Calibration/CIR/FirstPrice.lean) ramènent le contrôle à une convergence dominée sous la loi initiale.
+* [extract](../LSV/Calibration/CIR/FirstExtraction.lean) donne une sous-suite commune à toutes les dates et une courbe limite continue pour la convergence étroite. [La projection en prix et la transformée du facteur](../LSV/Calibration/CIR/FirstMarginals.lean) identifient les deux marginales. À toute date positive le facteur n’a aucun atome en zéro. [La convergence de la marginale du facteur](../LSV/Calibration/CIR/FirstLimit.lean) vaut pour la suite entière.
+* [La mesure commune](../LSV/Calibration/CIR/FirstBase.lean) est $\beta(dt,dx)=dt\,Q_t(dx)$. [L’estimation (39)](../LSV/Calibration/CIR/FirstConditional.lean) donne $\int_{\{M_n>2r\}}M_n\,d\beta\le2\int_{\{y>r\}}y p_n\,dt\,dx\,dy$ pour $r\ge0$, puis l’intégrabilité uniforme des moyennes conditionnelles.
+
+La convergence étroite des lois jointes et ces estimations de queues ne suffisent pas à identifier les quotients conditionnels dans l’équation limite. Cette étape du théorème 1(i) anglais reste distincte de l’existence avec moment supérieur du théorème 1(ii).
 
 ## Portée et vérification
 

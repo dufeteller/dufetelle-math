@@ -16,6 +16,8 @@
   time derivative, sum the five powers and absorb the source in (77).
   Prove English Theorem 3 for b > max(3, 1 + 1/ν), including strong
   realization and uniqueness with a fixed mean field.
+  Prove the initial truncation bounds (37) and (39), joint narrow
+  extraction and identification of both marginals with one initial moment.
 
 - Add [CIR boundary estimates](docs/CALIBRATION_CIR.md), the sharp inverse
   moment threshold, the trace obstruction, conditional mass compensation

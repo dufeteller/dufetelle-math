@@ -907,3 +907,14 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.signedCost_small
 #print axioms LSV.Calibration.CIR.Regularization.Family.estimate_seventy_seven
 #print axioms LSV.Calibration.CIR.Extension.theorem_three
+#print axioms LSV.Calibration.CIR.Transition.largePart_bound
+#print axioms LSV.Calibration.CIR.FirstMoment.steps
+#print axioms LSV.Calibration.CIR.FirstMoment.Step.estimate_thirty_seven
+#print axioms LSV.Calibration.CIR.FirstMoment.extract
+#print axioms LSV.Calibration.CIR.FirstMoment.Narrow.price
+#print axioms LSV.Calibration.CIR.FirstMoment.Narrow.transition
+#print axioms LSV.Calibration.CIR.FirstMoment.Narrow.projected_limit
+#print axioms LSV.Calibration.CIR.FirstMoment.Narrow.first
+#print axioms LSV.Calibration.CIR.FirstMoment.Step.estimate_thirty_nine
+#print axioms LSV.Calibration.CIR.FirstMoment.Step.mean_tails
+#print axioms LSV.Calibration.CIR.FirstMoment.approximate
