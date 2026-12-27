@@ -1673,6 +1673,23 @@ after `import LSV.Calibration.V5.Physical`. [Lean source](../LSV/Calibration/V5/
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Selection of a quadratic family before imposing the inverse moment condition
+
+`dfm.calibration.cir-regular-family` · Level B · Certified
+
+**Hypotheses.** Spatially Lipschitz target and correlation under the market bounds, finite initial exponential price and second factor moments, nonnegative initial factor. Fix p above two and a sufficiently large integer time power.
+
+**Conclusion.** Select weak calibrated solutions for the one-sided spatial averages of the target. For every common constant in (M), the family of energies is bounded if (M) holds.
+
+**Formal proof.** The derivative of the Steklov average is a Lipschitz difference quotient. Apply the weak price energy theorem with the original coefficient bounds.
+
+**Scope.** The inverse moment condition remains an assumption. The law at the original target requires passage to the limit.
+
+Lean declaration `LSV.Calibration.CIR.Regularization.select`
+after `import LSV.Calibration.CIR.RegularFamily`. [Lean source](../LSV/Calibration/CIR/RegularFamily.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Signed energy estimate for the limiting CIR gradients
 
 `dfm.calibration.cir-signed-energy` · Level B · Certified
@@ -2078,6 +2095,23 @@ after `import LSV.Calibration.CIR.ReferenceSpatial`. [Lean source](../LSV/Calibr
 
 Lean declaration `LSV.Calibration.CIR.Quadratic.Construction.estimate_twelve`
 after `import LSV.Calibration.CIR.DynamicFlowJump`. [Lean source](../LSV/Calibration/CIR/DynamicFlowJump.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### The narrow limit has the original price marginals at every date
+
+`dfm.calibration.cir-regular-projection` · Level B · Certified
+
+**Hypotheses.** A family of quadratic regularizations with the displayed uniform approximation and coefficient bounds. Finite initial second factor moment for the extraction theorem.
+
+**Conclusion.** Extract one subsequence of joint laws converging at every date. Every such limit has the prescribed price law at all dates including zero.
+
+**Formal proof.** Control tails by a scalar cutoff and the CIR second moment. Apply Arzelà–Ascoli on a compact set of probability measures using the uniform modulus for smooth tests. Pass to the scalar equation by uniform coefficient approximation and use uniqueness.
+
+**Scope.** Convergence of the projected laws alone does not identify the conditional variance in the joint equation.
+
+Lean declaration `LSV.Calibration.CIR.Regularization.Family.Narrow.projected`
+after `import LSV.Calibration.CIR.FamilyCalibration`. [Lean source](../LSV/Calibration/CIR/FamilyCalibration.lean)
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 

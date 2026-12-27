@@ -80,6 +80,8 @@
   energy bound of Theorem 4 under (M) for classical price regularizations.
   Extend the estimate to weak price equations by interior convolution
   and local convergence of the logarithmic time derivative.
+  Construct a Steklov family and prove narrow extraction and calibration
+  of every limiting price marginal in §10.5.
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale
   kernel comparison, dyadic score estimates, normalized coefficients,
   penalized conditional entropy and comparison at a fixed law.

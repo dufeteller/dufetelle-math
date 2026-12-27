@@ -699,3 +699,10 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.uniform_resolutions
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.weak_uniform_signed
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.energy_under_M
+#print axioms LSV.Calibration.CIR.Regularization.second
+#print axioms LSV.Calibration.CIR.Regularization.select
+#print axioms LSV.Calibration.CIR.Regularization.Family.strips
+#print axioms LSV.Calibration.CIR.Regularization.Family.compact_laws
+#print axioms LSV.Calibration.CIR.Regularization.Family.extract
+#print axioms LSV.Calibration.CIR.Regularization.Family.Narrow.price_equation
+#print axioms LSV.Calibration.CIR.Regularization.Family.Narrow.projected

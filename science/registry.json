@@ -2824,6 +2824,52 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-regular-family",
+      "title": "Selection of a quadratic family before imposing the inverse moment condition",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Regularization.select",
+      "import_module": "LSV.Calibration.CIR.RegularFamily",
+      "keywords": [
+        "CIR",
+        "Steklov averages",
+        "energy",
+        "quadratic approximation"
+      ],
+      "status": "certified",
+      "hypotheses": "Spatially Lipschitz target and correlation under the market bounds, finite initial exponential price and second factor moments, nonnegative initial factor. Fix p above two and a sufficiently large integer time power.",
+      "conclusion": "Select weak calibrated solutions for the one-sided spatial averages of the target. For every common constant in (M), the family of energies is bounded if (M) holds.",
+      "proof": "The derivative of the Steklov average is a Lipschitz difference quotient. Apply the weak price energy theorem with the original coefficient bounds.",
+      "limits": "The inverse moment condition remains an assumption. The law at the original target requires passage to the limit.",
+      "related": [
+        "dfm.calibration.cir-weak-price-energy"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-regular-projection",
+      "title": "The narrow limit has the original price marginals at every date",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Regularization.Family.Narrow.projected",
+      "import_module": "LSV.Calibration.CIR.FamilyCalibration",
+      "keywords": [
+        "CIR",
+        "narrow convergence",
+        "scalar Fokker Planck equation",
+        "calibration"
+      ],
+      "status": "certified",
+      "hypotheses": "A family of quadratic regularizations with the displayed uniform approximation and coefficient bounds. Finite initial second factor moment for the extraction theorem.",
+      "conclusion": "Extract one subsequence of joint laws converging at every date. Every such limit has the prescribed price law at all dates including zero.",
+      "proof": "Control tails by a scalar cutoff and the CIR second moment. Apply Arzelà–Ascoli on a compact set of probability measures using the uniform modulus for smooth tests. Pass to the scalar equation by uniform coefficient approximation and use uniqueness.",
+      "limits": "Convergence of the projected laws alone does not identify the conditional variance in the joint equation.",
+      "related": [
+        "dfm.calibration.cir-regular-family"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",
