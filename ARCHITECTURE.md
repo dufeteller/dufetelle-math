@@ -16,6 +16,7 @@ attribution and context.
 | Stochastic differential equations | Realization and uniqueness arguments whose signatures and dependencies are independent of specific models. |
 | Partial differential equations | Weak formulations, parabolic scalar equations, trace and energy estimates, and entropy comparison. |
 | Numerical analysis | Approximation schemes, consistency, local defects, compactness and limits of discrete laws. |
+| Optimization | Finite linear inequalities and executable certificates with ordered-algebra proofs. |
 | Mathematical finance | Calibration, local stochastic volatility, model-specific regularity, Heston and applications of the general tools. |
 | Vendored material | The third-party fixed-point formalization with its provenance and license. |
 | Examples and verification | Client exercises, compatibility checks, audited declarations and compiled environment tooling. |

@@ -88,6 +88,36 @@ theorem IsFiniteEnergyItoIntegral.actual_square_compensator
   intro t
   exact (hAe t).mono (fun ω h=>by change (J t ω)^2-A t ω=(J t ω)^2-_; rw [h])
 
+/-- The raw time integral of the product of two integrands is the
+cross compensator of their actual Itô integrals on the common driver,
+after relative completion. -/
+theorem IsFiniteEnergyItoIntegral.actual_cross_compensator
+    {d : OriginalLSVCoefficientValues} {hT : 0 < d.T}
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {ℱ : Filtration (Icc (0 : ℝ) d.T) (inferInstance : MeasurableSpace Ω)}
+    {W : Icc (0 : ℝ) d.T → Ω → ℝ} {F G : ℝ → Ω → ℝ}
+    {J K : Icc (0 : ℝ) d.T → Ω → ℝ}
+    (hJ : d.IsFiniteEnergyItoIntegral hT.le μ ℱ W F J)
+    (hK : d.IsFiniteEnergyItoIntegral hT.le μ ℱ W G K)
+    (hJa : StronglyAdapted ℱ J) (hKa : StronglyAdapted ℱ K)
+    (hW : Martingale W ℱ μ) (hQ : Martingale (fun t ω => (W t ω)^2-t.1) ℱ μ)
+    (hW₂ : ∀ t, MemLp (W t) 2 μ) :
+    let C := fun (t : Icc (0 : ℝ) d.T) ω => ∫ r in Ioc (0 : ℝ) t.1,F r ω*G r ω
+    StronglyAdapted (relativeCompletedFiltration μ ℱ) C ∧
+      Martingale (fun t ω => J t ω*K t ω-C t ω) (relativeCompletedFiltration μ ℱ) μ := by
+  intro C
+  obtain ⟨A,hAa,_,hAe,hAM⟩ := hJ.exists_cross_compensator (hT := hT) hK hJa hKa hW hQ hW₂
+  have hCa : StronglyAdapted (relativeCompletedFiltration μ ℱ) C := by
+    apply stronglyAdapted_relativeCompleted_of_ae μ ℱ C
+    · intro t
+      exact (hJ.integrand_measurable.mul hK.integrand_measurable).stronglyMeasurable.integral_prod_left'.measurable
+    · intro t
+      exact (hAa t).aestronglyMeasurable.congr (hAe t)
+  refine ⟨hCa,(martingale_relativeCompleted μ ℱ _ hAM).congr (fun t => ?_) (fun t => ?_)⟩
+  · exact (((hJa t).mono (le_relativeCompletedFiltration μ ℱ t)).mul
+      ((hKa t).mono (le_relativeCompletedFiltration μ ℱ t))).sub (hCa t)
+  · exact (hAe t).mono (fun ω h => by change J t ω*K t ω-A t ω = _; rw [h])
+
 end OriginalLSVCoefficientValues
 end
 end LSV
