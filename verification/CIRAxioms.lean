@@ -790,3 +790,27 @@ end CIRLoadingClient
 
 example : ∃ m : ℕ, Nonempty (LSV.Calibration.CIR.Gain.Choice (1/2) (9/20) m) :=
   LSV.Calibration.CIR.Gain.choose (by norm_num) (by norm_num [Set.mem_Ioo])
+
+namespace CIRClient
+
+open scoped NNReal
+example (D : Market) {K : ℝ≥0} (hr : D.Spatial K)
+    (ha : Morrey.SpatialHolder D.T D.a (9/20)) :
+    Extension.StrongCalibration.{0} D accessible atZero := by
+  have he : (atZero : Measure (ℝ × ℝ)) = Measure.dirac (0,0) := rfl
+  exact Extension.theorem_two_ii D accessible hr
+    (by rw [he]; exact integrable_dirac (by simp))
+    (zero_initial weighted.U).1
+    (by rw [he]; exact integrable_dirac (by simp))
+    (by norm_num [Set.mem_Ioo,Parameters.ν,accessible]) ha
+
+end CIRClient
+#print axioms LSV.Calibration.CIR.Gain.eventually_admissible
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.boundary_gain
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_forty_seven
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_forty_eight
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.action_limit
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_forty_nine
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.signed_sublinear
+#print axioms LSV.Calibration.CIR.Regularization.Family.proposition_three
+#print axioms LSV.Calibration.CIR.Extension.theorem_two_ii

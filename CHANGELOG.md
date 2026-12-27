@@ -3,7 +3,8 @@
 ## Unreleased
 
 - Prove both weighted flux bounds of English CIR Lemma 3 on dyadic
-  scales and choose the exponents above the threshold 1/(2+ν).
+  scales. Prove Proposition 3 and Theorem 2(ii) above 1/(2+ν) with a
+  first factor moment, including uniqueness for a prescribed mean field.
 
 - Add [CIR boundary estimates](docs/CALIBRATION_CIR.md), the sharp inverse
   moment threshold, the trace obstruction, conditional mass compensation

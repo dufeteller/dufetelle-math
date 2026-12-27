@@ -2047,6 +2047,23 @@ after `import LSV.Calibration.CIR.StrongTimeScore`. [Lean source](../LSV/Calibra
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Strong CIR calibration with a first moment above the improved spatial threshold
+
+`dfm.calibration.cir-sharp-holder` · Level B · Certified
+
+**Hypotheses.** The market assumptions (H), (R) and (R′), integrable initial asset, nonnegative integrable initial factor and spatial derivative of the target uniformly Hölder of order s with 1/(2+ν) < s < 1.
+
+**Conclusion.** A calibrated weak solution satisfies the strip dissipation bound and has strong realizations and uniqueness for the same conditional mean under each applicable noise convention.
+
+**Formal proof.** Apply simultaneous weighted flux bounds, the exact marginal estimate for small factors and the two-scale summation of Proposition 3, then absorb the signed term before taking the limit.
+
+**Scope.** Strict exponent threshold. No uniqueness for distinct conditional mean fields is asserted.
+
+Lean declaration `LSV.Calibration.CIR.Extension.theorem_two_ii`
+after `import LSV.Calibration.CIR.GainExistence`. [Lean source](../LSV/Calibration/CIR/GainExistence.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Strong CIR realization under either derivative bound of Corollary 1
 
 `dfm.calibration.cir-strong-regular` · Level B · Certified

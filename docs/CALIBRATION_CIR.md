@@ -258,6 +258,12 @@ open LSV.Calibration.CIR
 #check Regularization.Family.smooth_flux
 #check Quadratic.Construction.estimate_seventeen
 #check Gain.choose
+#check Gain.eventually_admissible
+#check Quadratic.Construction.estimate_forty_seven
+#check Quadratic.Construction.estimate_forty_eight
+#check Quadratic.Construction.estimate_forty_nine
+#check Regularization.Family.proposition_three
+#check Extension.theorem_two_ii
 ~~~
 
 ## Le bord du demi-axe
@@ -956,6 +962,16 @@ Le module [LoadingTransform](../LSV/Calibration/CIR/LoadingTransform.lean) appli
 Le [lemme 3](../LSV/Calibration/CIR/GainFields.lean) donne les deux estimations de (17) pour les échelles dyadiques, tout entier $m>1$ et $0<s<1$. Les constantes dépendent des bornes communes sur la cible et sa dérivée spatiale höldérienne. La [construction simultanée](../LSV/Calibration/CIR/GainFamily.lean) fournit des versions boréliennes du flux lissé et de sa dérivée, après division par la densité du prix. [estimate_seventeen](../LSV/Calibration/CIR/GainBudget.lean) contrôle les deux moments d’ordre $m$ pour la mesure $t^m q(t,x)\,dt\,dx$.
 
 Si $1/(2+\nu)<s<1$, [Gain.choose](../LSV/Calibration/CIR/GainScales.lean) donne un entier $m>\max(2,\nu)$ et un réel $b$ tels que $bs>\beta$ et $b(1-s)<\eta$, avec $\beta=1/2+\max(1,\nu)/m$ et $\eta=1/2+\nu(1/2-1/m)$. L’échelle de prix d’indice $\lfloor nb\rfloor$ appartient à $[r^b,2r^b]$ pour $r=2^{-n}$. Le client vérifie ce choix pour $\nu=1/2$ et $s=9/20$.
+
+## Théorème 2(ii) anglais et proposition 3
+
+[Extension.theorem_two_ii](../LSV/Calibration/CIR/GainExistence.lean) donne l’existence faible, (6), la réalisation forte et l’unicité **à champ de moyenne conditionnelle fixé** sous (H), (R), (R′), avec $\mathbb E e^{X_0}<\infty$, $Y_0\ge0$ et $\mathbb E Y_0<\infty$. La dérivée en prix de $a$ doit être uniformément $s$-höldérienne pour presque tout temps avec $1/(2+\nu)<s<1$. Le client applique ce théorème à $\nu=1/2$, $s=9/20$, $(X_0,Y_0)=(0,0)$. Aucune estimation sur le score temporel de la cible limite n’est requise.
+
+La [proposition 3](../LSV/Calibration/CIR/GainExistence.lean) établit (45) en valeur absolue, uniformément sur la famille des cibles régularisées. Le [choix reste admissible](../LSV/Calibration/CIR/GainThreshold.lean) quand on augmente la puissance entière $m$. Voici les étapes du passage de (44) à (45).
+
+* On reprend les coupures lisses de la preuve française. La [borne (46)](../LSV/Calibration/CIR/GainCost.lean) contrôle leur masse conditionnelle près du bord, après division par $r^\nu$. Avec le premier moment de $M$ et les deux dissipations normalisées par $N$, on obtient une fonction positive d’intégrale uniformément bornée.
+* Les [estimations ponctuelles](../LSV/Calibration/CIR/GainEnvelope.lean) traitent séparément les deux côtés du seuil $\nu=1$ pour le dénominateur. Le [calcul de la dérivée faible](../LSV/Calibration/CIR/GainSections.lean) s’applique à $\log(r^{\max(1,\nu)}+N_r)$, soit $-F_r$ avec les signes de l’article. Les [formes ponctuelles de (47) et (48)](../LSV/Calibration/CIR/GainTests.lean) comportent la puissance $1-1/m$ du même majorant intégrable. On les [couple directement](../LSV/Calibration/CIR/GainPairs.lean) aux deux champs de (17).
+* L’[intégration par parties](../LSV/Calibration/CIR/GainIdentity.lean) fait apparaître un terme commun aux deux échelles qui s’annule dans la différence. Les [deux séries](../LSV/Calibration/CIR/GainLoss.lean) de la [borne (49)](../LSV/Calibration/CIR/GainIncrement.lean) convergent. La [sommation](../LSV/Calibration/CIR/GainSum.lean) donne une borne en $N^{1-1/m}$ après passage à la limite contre le score de chaque cible lisse. Le caractère sous-linéaire permet l’absorption dans (44).
 
 ## Portée et vérification
 
