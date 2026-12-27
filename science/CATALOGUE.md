@@ -9337,6 +9337,40 @@ after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPhysicalFo
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Weak physical forward equation under compensated Gaussian perturbations
+
+`dfm.finance.cir-compensated-forward-perturbed-markets` · Level B · Certified
+
+**Hypotheses.** The hypotheses of the compensated perturbed generator theorem. The same positive variance cap and any order n at least two apply on the prescribed horizon.
+
+**Conclusion.** The analytic solution, its probability curve starting at the prescribed product, and the five physical coefficients satisfy the joint weak forward equation for every smooth compact test on the plane. The generator integral is absolutely integrable in time and its primitive gives the change in the test expectation at every date.
+
+**Formal proof.** Freeze the factor for the horizontal adjoint. For the factor adjoint use interior graph tests multiplied by the variance increment, then close the graph using the bounded Euler derivative. On moving probes the three extra currents recover the physical generator. Pair with the same pivot trace and integrate in time.
+
+**Scope.** The result is a statement on time marginals. A path law and the analytic pricing conclusions under perturbations are separate steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_forwardPerturbedMarkets`
+after `import DufetelleMath.MathematicalFinance.CIRForwardPerturbedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRForwardPerturbedBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Weak physical forward equation under stationary reference perturbations
+
+`dfm.finance.cir-stationary-forward-perturbed-markets` · Level B · Certified
+
+**Hypotheses.** The stationary perturbed generator hypotheses with s at least four, pointwise continuity in time of the prescribed correlation and the same order-independent variance threshold.
+
+**Conclusion.** On every positive initial interval of the common local duration, the projected perturbed probability curve solves the joint weak forward equation for the physical drift and covariance. Compact tests may meet the factor boundary. The identity holds at every time including the initial date.
+
+**Formal proof.** Read the full scalar profiles and both derivatives in the three source terms on a common light band. Shift the dual derivative by this extra source in the signed moving equation. The horizontal and mixed adjoints differentiate only in price. The vertical adjoint uses the bounded Euler derivative of the factor diffusion increment.
+
+**Scope.** The positive duration can depend on the order. The weak equation does not establish a perturbed path law or its pricing identities.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_forwardPerturbedMarkets`
+after `import DufetelleMath.MathematicalFinance.CIRForwardPerturbedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRForwardPerturbedBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Weak price derivative from bounded differences in the Bochner CIR graph
 
 `dfm.finance.cir-bochner-price-derivative-closure` · Level B · Certified

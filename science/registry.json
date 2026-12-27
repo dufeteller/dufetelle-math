@@ -14085,6 +14085,55 @@
         "dfm.finance.cir-stationary-projected-perturbed-markets",
         "dfm.finance.cir-compensated-generator-perturbed-markets"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-compensated-forward-perturbed-markets",
+      "title": "Weak physical forward equation under compensated Gaussian perturbations",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirCompensatedGaussian_forwardPerturbedMarkets",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRForwardPerturbedBranches",
+      "keywords": [
+        "CIR",
+        "forward equation",
+        "Gaussian reference",
+        "perturbation",
+        "physical generator"
+      ],
+      "hypotheses": "The hypotheses of the compensated perturbed generator theorem. The same positive variance cap and any order n at least two apply on the prescribed horizon.",
+      "conclusion": "The analytic solution, its probability curve starting at the prescribed product, and the five physical coefficients satisfy the joint weak forward equation for every smooth compact test on the plane. The generator integral is absolutely integrable in time and its primitive gives the change in the test expectation at every date.",
+      "proof": "Freeze the factor for the horizontal adjoint. For the factor adjoint use interior graph tests multiplied by the variance increment, then close the graph using the bounded Euler derivative. On moving probes the three extra currents recover the physical generator. Pair with the same pivot trace and integrate in time.",
+      "limits": "The result is a statement on time marginals. A path law and the analytic pricing conclusions under perturbations are separate steps.",
+      "related": [
+        "dfm.finance.cir-compensated-generator-perturbed-markets"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-stationary-forward-perturbed-markets",
+      "title": "Weak physical forward equation under stationary reference perturbations",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirPointwiseStationary_forwardPerturbedMarkets",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRForwardPerturbedBranches",
+      "keywords": [
+        "CIR",
+        "forward equation",
+        "stationary reference",
+        "perturbation",
+        "physical generator"
+      ],
+      "hypotheses": "The stationary perturbed generator hypotheses with s at least four, pointwise continuity in time of the prescribed correlation and the same order-independent variance threshold.",
+      "conclusion": "On every positive initial interval of the common local duration, the projected perturbed probability curve solves the joint weak forward equation for the physical drift and covariance. Compact tests may meet the factor boundary. The identity holds at every time including the initial date.",
+      "proof": "Read the full scalar profiles and both derivatives in the three source terms on a common light band. Shift the dual derivative by this extra source in the signed moving equation. The horizontal and mixed adjoints differentiate only in price. The vertical adjoint uses the bounded Euler derivative of the factor diffusion increment.",
+      "limits": "The positive duration can depend on the order. The weak equation does not establish a perturbed path law or its pricing identities.",
+      "related": [
+        "dfm.finance.cir-stationary-generator-perturbed-markets",
+        "dfm.finance.cir-compensated-forward-perturbed-markets"
+      ]
     }
   ],
   "open_questions": [
