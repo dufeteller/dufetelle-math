@@ -7,7 +7,7 @@ function spaces and integration theory. The project maintains its own
 mathematical interfaces, checked proofs and scientific documentation.
 
 [DufetelleMath 2.4.0 release](https://github.com/dufeteller/dufetelle-math/releases/tag/v2.4.0) ·
-[Version 2.0.0 API reference](https://dufeteller.github.io/dufetelle-math/)
+[Version 2.4.0 API reference](https://dufeteller.github.io/dufetelle-math/)
 
 ## Start here
 
@@ -102,7 +102,7 @@ example {f : ℝ → ℝ} {a b : ℝ} (hf : AbsolutelyContinuousOnInterval f a b
 
 [Selected results and their imports](FORMALIZED_RESULTS_CATALOG.md#selected-results) ·
 [Full catalogue by topic](FORMALIZED_RESULTS_CATALOG.md#contents) ·
-[Version 2.0.0 API reference](https://dufeteller.github.io/dufetelle-math/)
+[Version 2.4.0 API reference](https://dufeteller.github.io/dufetelle-math/)
 
 ## Follow the proofs
 

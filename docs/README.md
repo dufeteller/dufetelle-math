@@ -25,7 +25,7 @@ It writes the local reference below `docbuild/.lake/build/doc`.
 - **Explore the source.** Move from a mathematical topic to its implementation
   or a compiled example using the table below. The searchable API includes
   full signatures and declaration links.
-  [API reference for release 1.0.0](https://dufeteller.github.io/dufetelle-math/) ·
+  [API reference for release 2.4.0](https://dufeteller.github.io/dufetelle-math/) ·
   [Generate the API for this checkout](../docbuild/README.md)
 
 ## Topics and examples

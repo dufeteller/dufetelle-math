@@ -194,6 +194,14 @@ def main():
         if not any(module_file(dependency).as_posix() in link for link in page.links):
             raise SystemExit(f"Missing dependency link from {name} to {dependency}")
     if not args.smoke:
+        index = docs / "index.html"
+        for href in Page(index).links:
+            url = urlsplit(href)
+            if url.scheme or url.netloc:
+                continue
+            target = docs / unquote(url.path) if url.path else index
+            if not target.is_file() or (url.fragment and unquote(url.fragment) not in Page(target).anchors):
+                raise SystemExit(f"Broken API index link: {href}")
         registry = ROOT / "science/registry.json"
         if registry.is_file() and "DufetelleMath" in expected:
             for entry in json.loads(registry.read_text(encoding="utf-8"))["results"]:

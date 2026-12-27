@@ -9,9 +9,9 @@ permissions:
 jobs:
   documentation:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 330
     env:
-      LEAN_NUM_THREADS: "2"
+      LEAN_NUM_THREADS: "4"
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,14 +40,29 @@ jobs:
       - name: Reserve memory for documentation generation
         run: |
           swap="/mnt/dufetellemath-docs.swap"
-          sudo fallocate -l 4G "$swap"
+          # Leave space for the project oleans, SQLite database and Pages archive.
+          available=$(df -BG --output=avail /mnt | tail -1 | tr -dc 0-9)
+          reserve=$(( available > 29 ? 16 : available - 13 ))
+          test "$reserve" -ge 4
+          sudo fallocate -l "${reserve}G" "$swap"
           sudo chmod 600 "$swap"
           sudo mkswap "$swap"
           sudo swapon "$swap"
           free -h
+          df -h /mnt .
+
+      - name: Compile the complete documentation import before starting doc-gen4
+        run: |
+          python3 scripts/build_documentation.py --prepare-only
+          lake -d docbuild build +FullDocumentation
+          df -h /mnt .
 
       - name: Generate and check the Lean API documentation
-        run: python3 scripts/build_documentation.py
+        env:
+          LEAN_NUM_THREADS: "3"
+        run: |
+          python3 scripts/build_documentation.py
+          jq '{checked_modules, rendered_declarations}' verification/local/api-doc-coverage.json
 
       - name: Record and package the verified reference
         run: |
@@ -58,3 +73,15 @@ jobs:
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
         with:
           path: docbuild/.lake/build/doc
+
+      - name: Preserve the renderer output for troubleshooting a failed check
+        if: failure() && hashFiles('docbuild/.lake/build/doc/index.html') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: documentation-diagnostics
+          include-hidden-files: true
+          retention-days: 1
+          path: |
+            docbuild/.lake/build/doc
+            docbuild/.lake/build/api-docs.db
+            verification/local/api-doc-coverage.json
