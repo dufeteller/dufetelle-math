@@ -2994,6 +2994,30 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-prescribed-mean",
+      "title": "Uniqueness for calibrated solutions with the same conditional mean",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Reference.Curve.proposition_four",
+      "import_module": "LSV.Calibration.CIR.PrescribedMean",
+      "keywords": [
+        "CIR",
+        "conditional mean",
+        "pathwise uniqueness",
+        "uniqueness in law"
+      ],
+      "status": "certified",
+      "hypotheses": "A calibrated reference law with unweighted root dissipation on each positive time strip, Lipschitz spatial correlation with a uniform gap, and a fixed driver convention. Competitors have the same initial law, scalar price law and conditional mean almost everywhere for the price occupation measure.",
+      "conclusion": "Pathwise comparison on a common completed basis, uniqueness of the joint law of inputs and paths, and strong realization.",
+      "proof": "The deterministic error costs depend on the joint law only through q and qM. Pull the same estimates back under both laws, compare factors and prices, then recover every solution by the reference solution map.",
+      "limits": "The competing law needs no dissipation estimate. Nonlinear uniqueness across different mean fields remains open.",
+      "related": [
+        "dfm.calibration.cir-comparison",
+        "dfm.calibration.cir-strong-time-score"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

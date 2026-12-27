@@ -231,6 +231,12 @@ open LSV.Calibration.CIR
 #check Quadratic.Construction.dispersion_twelve
 #check Quadratic.Construction.dispersion_energy
 #check Regularization.theorem_four_dispersion
+#check Reference.Curve.SharedBudget.compare
+#check Reference.Curve.SolutionMap.joint_law
+#check Reference.Curve.lemma_six
+#check Reference.Curve.proposition_four
+#check Extension.theorem_two_i
+#check Extension.corollary_one
 ~~~
 
 ## Le bord du demi-axe
@@ -887,6 +893,14 @@ L’unicité porte sur les solutions de la loi sélectionnée dans la convention
 [Regularization.theorem_four_dispersion](../LSV/Calibration/CIR/TheoremDispersion.lean) abaisse le seuil à $p_*>1$ quand les mêmes approximations vérifient (M) et (10.16). La seconde condition porte sur la densité conditionnelle physique $u$ et exige $\int y^2u(y)\,dy\le c M^2$ presque partout, avec une seule constante $c>0$ pour toute la suite. Les deux constantes sont quantifiées après le choix de la famille.
 
 L’[identité au premier niveau](../LSV/Calibration/CIR/DispersionFibre.lean) donne $Z_1=1-L/M\le cL$ à l’échelle $r=1$, d’indice zéro dans Lean. La borne $M/L\le1+cM$ et le [quatrième moment du flux](../LSV/Calibration/CIR/DispersionBudget.lean) donnent une borne uniforme dans (10.2). La [dérivée de la masse totale](../LSV/Calibration/CIR/DispersionTurn.lean) est nulle. Il en résulte un [facteur $\sqrt L$](../LSV/Calibration/CIR/DispersionFlow.lean) dans le flux à l’échelle un. Sur chaque niveau actif, [l’estimation (10.12)](../LSV/Calibration/CIR/DispersionJump.lean) ne coûte alors que $\sqrt B$. La [sommation et l’absorption](../LSV/Calibration/CIR/DispersionEnergy.lean) donnent la borne d’énergie nécessaire pour appliquer le même passage à la limite qu’au §10.5.
+
+## Texte anglais sur le CIR, unicité à moyenne fixée (§10)
+
+Le [lemme 6 et la proposition 4](../LSV/Calibration/CIR/PrescribedMean.lean) comparent des solutions calibrées dont les lois jointes peuvent être différentes. [SameMean](../LSV/Calibration/CIR/FixedMean.lean) exprime exactement l’égalité des champs $M$ presque partout pour $q(t,x)\,dt\,dx$. La référence scalaire $F$ fixe les données du prix. Chaque concurrent a sa propre courbe, sa densité et sa loi sur les chemins.
+
+Pour le lemme 6, on suppose le critère (78) sur chaque bande. Pour la proposition 4, seule la solution de référence doit vérifier la dissipation (6). L’[égalité des intégrandes d’Itô](../LSV/Calibration/CIR/FixedCash.lean) le long de chaque chemin permet de calculer les deux coefficients avec le même champ. L’[intégrale du coût](../LSV/Calibration/CIR/FixedCharge.lean) ne dépend que de $q$ et $qM$. On peut donc [comparer les trajectoires](../LSV/Calibration/CIR/FixedComparison.lean) sur un même espace filtré complété avant de connaître leurs lois jointes.
+
+La [même application borélienne](../LSV/Calibration/CIR/FixedInput.lean) de l’état initial et des deux browniens restitue toute solution de cette classe. [Determines](../LSV/Calibration/CIR/FixedLaw.lean) identifie la loi conjointe de l’entrée et des trajectoires, ainsi que la loi sur les chemins. La réalisation forte vaut pour chaque convention admissible. Le [théorème 2(i) et le corollaire 1](../LSV/Calibration/CIR/FixedExistence.lean) donnent ces conclusions avec un premier moment du facteur. L’unicité lorsque les champs $M$ diffèrent reste ouverte.
 
 ## Portée et vérification
 

@@ -2438,6 +2438,23 @@ after `import LSV.Calibration.CIR.WeightedUniform`. [Lean source](../LSV/Calibra
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Uniqueness for calibrated solutions with the same conditional mean
+
+`dfm.calibration.cir-prescribed-mean` · Level B · Certified
+
+**Hypotheses.** A calibrated reference law with unweighted root dissipation on each positive time strip, Lipschitz spatial correlation with a uniform gap, and a fixed driver convention. Competitors have the same initial law, scalar price law and conditional mean almost everywhere for the price occupation measure.
+
+**Conclusion.** Pathwise comparison on a common completed basis, uniqueness of the joint law of inputs and paths, and strong realization.
+
+**Formal proof.** The deterministic error costs depend on the joint law only through q and qM. Pull the same estimates back under both laws, compare factors and prices, then recover every solution by the reference solution map.
+
+**Scope.** The competing law needs no dissipation estimate. Nonlinear uniqueness across different mean fields remains open.
+
+Lean declaration `LSV.Calibration.CIR.Reference.Curve.proposition_four`
+after `import LSV.Calibration.CIR.PrescribedMean`. [Lean source](../LSV/Calibration/CIR/PrescribedMean.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Unweighted CIR dissipation under the temporal score condition
 
 `dfm.calibration.cir-plain-uniform` · Level B · Certified

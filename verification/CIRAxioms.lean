@@ -722,3 +722,9 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.dispersion_twelve
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.dispersion_energy
 #print axioms LSV.Calibration.CIR.Regularization.theorem_four_dispersion
+#print axioms LSV.Calibration.CIR.Reference.Curve.SharedBudget.compare
+#print axioms LSV.Calibration.CIR.Reference.Curve.SolutionMap.joint_law
+#print axioms LSV.Calibration.CIR.Reference.Curve.lemma_six
+#print axioms LSV.Calibration.CIR.Reference.Curve.proposition_four
+#print axioms LSV.Calibration.CIR.Extension.theorem_two_i
+#print axioms LSV.Calibration.CIR.Extension.corollary_one

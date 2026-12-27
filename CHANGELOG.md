@@ -90,6 +90,9 @@
   realization for both admissible noise conventions.
   Prove the variant in §10.6 with inverse exponent above one under
   the uniform conditional dispersion bound (10.16).
+  Prove Lemma 6 and Proposition 4 of the CIR extension. Compare calibrated
+  paths sharing the reference conditional mean and identify the joint law
+  of inputs and paths. Apply this to Theorem 2(i) and Corollary 1.
 - Add [V5 calibration results](docs/CALIBRATION_V5.md) on multiscale
   kernel comparison, dyadic score estimates, normalized coefficients,
   penalized conditional entropy and comparison at a fixed law.
