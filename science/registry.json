@@ -3434,6 +3434,31 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-price-projection-first-moment",
+      "title": "The projected price balance (40) before and after the Young limit",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.FirstMoment.Young.equation_forty",
+      "import_module": "LSV.Calibration.CIR.ProjectionLimit",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "Young measure",
+        "price equation",
+        "mixed derivative"
+      ],
+      "status": "certified",
+      "hypotheses": "A calibrated Young limit as in (38) with integrable initial factor, a Borel correlation, compact smooth price and factor tests and any maturity in the horizon.",
+      "conclusion": "The increment of the joint test is the integral over the common price base of the four averaged conditional coordinates in (40). The truncated and centered equations also hold at every maturity.",
+      "proof": "Disintegrate the tensor balance with respect to the price. Express the mixed coefficient using a bounded multiplier of the ordinary and biased coordinates. Take weak limits on every Borel part of the price occupation measure.",
+      "limits": "The resulting balance holds for a mixture. It is not by itself a proof of (41) or of a calibrated nonlinear weak solution.",
+      "related": [
+        "dfm.calibration.cir-young-criterion",
+        "dfm.calibration.cir-young-admissible"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

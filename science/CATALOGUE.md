@@ -2455,6 +2455,23 @@ after `import LSV.Calibration.CIR.FamilyCalibration`. [Lean source](../LSV/Calib
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### The projected price balance (40) before and after the Young limit
+
+`dfm.calibration.cir-price-projection-first-moment` · Level B · Certified
+
+**Hypotheses.** A calibrated Young limit as in (38) with integrable initial factor, a Borel correlation, compact smooth price and factor tests and any maturity in the horizon.
+
+**Conclusion.** The increment of the joint test is the integral over the common price base of the four averaged conditional coordinates in (40). The truncated and centered equations also hold at every maturity.
+
+**Formal proof.** Disintegrate the tensor balance with respect to the price. Express the mixed coefficient using a bounded multiplier of the ordinary and biased coordinates. Take weak limits on every Borel part of the price occupation measure.
+
+**Scope.** The resulting balance holds for a mixture. It is not by itself a proof of (41) or of a calibrated nonlinear weak solution.
+
+Lean declaration `LSV.Calibration.CIR.FirstMoment.Young.equation_forty`
+after `import LSV.Calibration.CIR.ProjectionLimit`. [Lean source](../LSV/Calibration/CIR/ProjectionLimit.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### The source integral in the layer summation (10.13)
 
 `dfm.calibration.cir-dynamic-source` · Level B · Certified

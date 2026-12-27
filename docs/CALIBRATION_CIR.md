@@ -346,6 +346,12 @@ open LSV.Calibration.CIR
 #check FirstMoment.Young.weak_product
 #check FirstMoment.Young.weighted_covariance
 #check FirstMoment.Young.criterion
+#check FirstMoment.Step.equation_forty
+#check FirstMoment.Projection.cross_bound
+#check FirstMoment.Young.weak_mixed
+#check FirstMoment.Young.tested_projection
+#check FirstMoment.Young.equation_forty
+#check FirstMoment.Young.difference
 ~~~
 
 ## Le bord du demi-axe
@@ -1177,6 +1183,22 @@ Sur l’espace fermé choisi pour (38), la [quantité continue bornée](../LSV/C
 Pour $f,g$ continus à support compact, on pose $R_f=K(f)$ et $S_g=K(yg)/m$ aux états admissibles. [Les deux coordonnées et le produit $R_f S_g$](../LSV/Calibration/CIR/YoungCoordinates.lean) convergent faiblement contre tout $w\in L^1(\beta)$ vers leurs moyennes respectives sous $\mathcal Y_z$. La preuve [approche le poids dans $L^1$](../LSV/Calibration/CIR/YoungWeights.lean), puis [compare les intégrales sur les états admissibles](../LSV/Calibration/CIR/YoungCompare.lean). Le remplacement de $m$ par $m+\delta$ dans [le quotient](../LSV/Calibration/CIR/YoungQuotient.lean) coûte au plus $\|g\|_\infty\delta/(m+\delta)$ pour $S_g$. Cette erreur tend vers zéro presque sûrement sous la mesure limite.
 
 [Young.weighted_covariance](../LSV/Calibration/CIR/YoungCross.lean) identifie la limite de l’intégrale du produit centré contre $w$ à l’intégrale de la covariance contre le même poids. [Young.criterion](../LSV/Calibration/CIR/YoungCriterion.lean) établit l’équivalence entre la concentration de $\mathcal Y_z$ en un seul couple presque partout et l’annulation de cette limite pour tous les poids intégrables et tous les tests lisses à support compact. Dans le sens direct, on évalue les moyennes au point de concentration. Dans le sens réciproque, on prend la covariance elle-même comme poids avant [le passage à la famille dénombrable](../LSV/Calibration/CIR/YoungDiagonal.lean). Le critère sépare cette identification de l’estimation de compensation (41) à déduire du bilan (40).
+
+## Équation scalaire (40) et passage à la limite avant la rigidité
+
+Pour les tests lisses à support compact $u(x)$ et $f(y)$, [Step.equation_forty](../LSV/Calibration/CIR/ProjectionBalance.lean) donne, à chaque date $t\in[0,T]$, la variation de $\mu_t^n(uf)$ entre $0$ et $t$. Elle est égale à l’intégrale sur $(0,t]\times\mathbb R$ contre $\beta$ de
+
+$
+u R_{L_Y f,n} + (u''-u')\frac a2 S_{f,n} + u'\rho\sigma\sqrt a\,\frac{R_{yf',n}}{\sqrt{m_n}}.
+$$
+
+Le [bilan sur un produit](../LSV/Calibration/CIR/ProjectionTensor.lean) et [l’intégration sur chaque loi conditionnelle](../LSV/Calibration/CIR/ProjectionTerms.lean) expliquent les signes du terme de dérive et du terme mixte. L’identité
+
+$$
+\frac{R_{yf'}}{\sqrt m}=\frac{\sqrt m}{1+m}\big(R_{yf'}+S_{f'}\big)
+$$
+
+donne [une borne uniforme](../LSV/Calibration/CIR/ProjectionMixed.lean) et [la convergence faible du terme mixte](../LSV/Calibration/CIR/ProjectionWeak.lean). La corrélation intervient comme poids borélien. [Les trois termes intégrés](../LSV/Calibration/CIR/ProjectionSet.lean) convergent sur chaque partie borélienne de la base. [Young.equation_forty et Young.difference](../LSV/Calibration/CIR/ProjectionLimit.lean) donnent le bilan moyenné sous $\mathcal Y_z$ et celui de l’écart entre l’approximation et la limite. À ce stade, le bilan limite peut encore faire intervenir un mélange de couples $(K,m)$.
 
 ## Portée et vérification
 

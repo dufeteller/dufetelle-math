@@ -76,6 +76,7 @@ import LSV.Calibration.CIR.RigidityState
 import LSV.Calibration.CIR.YoungLimit
 import LSV.Calibration.CIR.YoungRigidity
 import LSV.Calibration.CIR.YoungCriterion
+import LSV.Calibration.CIR.ProjectionLimit
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line
