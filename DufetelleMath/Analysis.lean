@@ -140,6 +140,7 @@ import Foundations.Analysis.AnalyticLeibnizAction
 import Foundations.Analysis.IncompleteParameterBranch
 import Foundations.Analysis.QuadraticSlice
 import Foundations.Analysis.AnalyticPerturbationOfQuadratic
+import Foundations.Analysis.PositivePairContinuation
 import Foundations.Analysis.LinearRelations
 import Foundations.Analysis.AnalyticFluxCombination
 import Foundations.Analysis.UniformQuadraticBranch

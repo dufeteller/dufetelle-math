@@ -5478,6 +5478,40 @@ after `import DufetelleMath.MathematicalFinance.CIRAnalyticVerticalFlux`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analytic perturbation of the compensated Gaussian normalized system
+
+`dfm.finance.cir-compensated-perturbed-branch` · Level B · Certified
+
+**Hypotheses.** Shape ν above one, positive rate, volatility, variance and horizon, b above one and variance below the compensated higher inverse cap. Integer order n at least two.
+
+**Conclusion.** Every positive initial interval admits a locally unique analytic normalized state for small relative market and coefficient parameters, with a common state radius. The scalar denominator, quotient and principal root are positive. The marked variance moment is realized on each band at every time.
+
+**Formal proof.** Use the compensated inverse with negative sign on the normalized divergence, the vanishing center and the three analytic flux corrections. Continue the scalar identities at zero perturbation and use positivity to eliminate the scalar pair from local uniqueness.
+
+**Scope.** The parameter neighborhood can depend on the interval. Positivity of the total density, construction of the law and perturbed prices are separate steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_perturbedPhysicalBranches`
+after `import DufetelleMath.MathematicalFinance.CIRPerturbedPhysicalBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedPhysicalBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Analytic perturbation of the stationary normalized system with variable correlation
+
+`dfm.finance.cir-stationary-perturbed-branch` · Level B · Certified
+
+**Hypotheses.** Shape ν and b above one, positive rate, volatility, horizon and variance below the pointwise stationary cap. Order s at least four. Correlation is continuous in time at each price, bounded by r below one in absolute value, with bounded price derivatives through s+3.
+
+**Conclusion.** There is a positive duration with a common state radius for all shorter positive initial intervals. Each admits an analytic normalized state and positive scalar quotient and root near zero perturbation. Local uniqueness of the state does not require a separate smallness bound on competing positive scalar profiles.
+
+**Formal proof.** Apply the two-weight inverse to the signed sum of the reference source, the stationary center and the perturbed fluxes. The square-root duration estimate controls the center independently of the shorter interval. Use the marked moment and positivity to select the scalar profiles.
+
+**Scope.** The parameter neighborhood can depend on the interval. Positivity of the density, the law and pricing for the perturbed model are separate steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_perturbedPhysicalBranches`
+after `import DufetelleMath.MathematicalFinance.CIRPerturbedPhysicalBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedPhysicalBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic propagation of a frozen CIR physical pivot
 
 `dfm.finance.cir-frozen-analytic-pivot-propagation` · Level B · Certified
