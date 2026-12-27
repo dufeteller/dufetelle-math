@@ -310,6 +310,11 @@ open LSV.Calibration.CIR
 #check Quadratic.Construction.mass_resolutions
 #check Quadratic.Construction.mass_transfer
 #check Quadratic.Construction.localPair_charge
+#check Quadratic.Construction.charge_sum
+#check Quadratic.Construction.signed_truncated
+#check Quadratic.Construction.signedCost_small
+#check Regularization.Family.estimate_seventy_seven
+#check Extension.theorem_three
 ~~~
 
 ## Le bord du demi-axe
@@ -1067,7 +1072,7 @@ Pour une direction $v$ indépendante du prix, [diffIncrement](../LSV/Calibration
 
 * [Les deux formes directionnelles de (75)](../LSV/Calibration/CIR/LocalisedBounds.lean) utilisent le même majorant pour chaque rapport $T_j$ multiplié par $|v_j|$, avec en plus le majorant des dérivées logarithmiques dans la seconde forme. La [récurrence](../LSV/Calibration/CIR/LocalisedSecond.lean) donne une perte au plus quadratique en nombre d’échelles. La dérivée du coefficient [s’annule hors de la région active](../LSV/Calibration/CIR/LocalisedJacobian.lean).
 * [L’interpolation de (72)](../LSV/Calibration/CIR/LocalisedInterpolation.lean) contrôle $T_j/\sqrt j$ pour une échelle physique $j$. Pour le terme de flux, [le calcul des trois carrés](../LSV/Calibration/CIR/LocalisedSourceTerms.lean) conserve la relation entre les masses avant de majorer. Le [coût commun](../LSV/Calibration/CIR/LocalisedLoss.lean) est intégrable par (58) à l’échelle initiale car $L_1\le 3 L_j$.
-* [L’estimation (74)](../LSV/Calibration/CIR/LocalisedSourceBudget.lean) borne l’intégrale de la valeur absolue de massSource par $C(1+|\log s|)^2 s^{-(1+\alpha)/2}N$. La sommation des estimations et le passage à la limite au §9.6 restent à établir.
+* [L’estimation (74)](../LSV/Calibration/CIR/LocalisedSourceBudget.lean) borne l’intégrale de la valeur absolue de massSource par $C(1+|\log s|)^2 s^{-(1+\alpha)/2}N$. La sommation et le passage à la limite sont détaillés ci-dessous.
 
 ## Règle de dérivation homogène pour plusieurs masses
 
@@ -1088,6 +1093,18 @@ Pour une direction $v$ indépendante du prix, [diffIncrement](../LSV/Calibration
 On fixe les deux indices avant de choisir la longueur $0<l\le1$. [mass_resolutions](../LSV/Calibration/CIR/MassResolutions.lean) construit les approximations locales sous l’équation faible du prix. La constante des deux budgets est uniforme quand on lisse la cible, avec $2k\le m$ et $k$ l’exposant choisi en (56).
 
 [Les coupures](../LSV/Calibration/CIR/MassTrimming.lean) contrôlent séparément le défaut du score, la perte en temps et le flux spatial. [mass_transfer](../LSV/Calibration/CIR/MassTransfer.lean) utilise (68) et la variation du poids temporel pour borner le coût des extrémités par $C l$ sans trace de l’incrément en temps. [localPair_charge](../LSV/Calibration/CIR/MassPairing.lean) rassemble les trois termes de (76), la source de (74) et ce dernier coût.
+
+## Théorème 3 anglais et absorption dans (77)
+
+[Extension.theorem_three](../LSV/Calibration/CIR/MassExistence.lean) donne, pour tout $\nu>0$, une solution calibrée vérifiant (6), sa réalisation forte dans chaque convention applicable et l’unicité en loi et trajectorielle **à moyenne conditionnelle fixée**. Sous (H), (R), (R′), on demande $\mathbb E e^{X_0}<\infty$, $Y_0\ge0$ et $\mathbb E Y_0^b<\infty$ pour un exposant réel
+
+$$b>\max\{3,1+1/\nu\}.$$
+
+Le facteur peut partir de zéro. Ni (M) du texte français, ni (T), ni moment inverse de $Y_0$ ne sont des hypothèses de ce théorème. Pour $\nu=1/4$, le seuil vaut $5$. [Le client](../verification/CIRAxioms.lean) utilise $b=11/2$ depuis $(0,0)$ et laisse le marché arbitraire sous les hypothèses indiquées.
+
+* [charge_sum](../LSV/Calibration/CIR/MassChoice.lean) choisit $l=c s^\gamma$. La sommation sur les deux indices absorbe les facteurs polynomiaux en $n+i+1$ grâce aux cinq exposants strictement positifs.
+* [signed_truncated](../LSV/Calibration/CIR/MassRecovery.lean) revient à la correction localisée par (67), réintroduit la partie écartée par (65), puis utilise (60) et la borne grossière (59).
+* [signedCost_small](../LSV/Calibration/CIR/MassAbsorption.lean) choisit $c$ à partir de la seule somme des sources, avant de majorer les puissances sous-linéaires. [estimate_seventy_seven](../LSV/Calibration/CIR/MassFamily.lean) donne ainsi $|I_n|\le \varepsilon N_n+C_\varepsilon$ pour tout $\varepsilon>0$, uniformément en lissage. L’inégalité (44) borne alors les énergies et [Family.strong](../LSV/Calibration/CIR/LinearFamily.lean) effectue le passage à la limite.
 
 ## Portée et vérification
 

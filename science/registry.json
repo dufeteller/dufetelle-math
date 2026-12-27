@@ -3309,6 +3309,31 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-positive-moment",
+      "title": "Strong calibration for every positive CIR index from a positive initial moment",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.Extension.theorem_three",
+      "import_module": "LSV.Calibration.CIR.MassExistence",
+      "keywords": [
+        "CIR",
+        "LSV",
+        "strong existence",
+        "conditional mean",
+        "truncated moments"
+      ],
+      "status": "certified",
+      "hypotheses": "Assumptions (H), (R) and (R′), integrable initial asset, nonnegative initial factor and finite moment of order b > max(3, 1 + 1/ν).",
+      "conclusion": "A calibrated weak solution satisfies the strip dissipation estimate (6). Its law has strong realizations under each applicable noise convention, with pathwise uniqueness and uniqueness in law at fixed conditional mean.",
+      "proof": "Use truncated masses and two nested dyadic limits. Transfer the time derivative with (68), sum the five powers and absorb the source with a small prefactor before removing the smoothing.",
+      "limits": "The inequality on b is strict. The conditional mean is fixed for the uniqueness conclusion. No inverse moment of the initial factor is required.",
+      "related": [
+        "dfm.calibration.cir-sharp-holder",
+        "dfm.calibration.cir-direct-criterion"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

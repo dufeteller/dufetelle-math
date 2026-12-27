@@ -2149,6 +2149,23 @@ after `import LSV.Calibration.CIR.StrongHolder`. [Lean source](../LSV/Calibratio
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Strong calibration for every positive CIR index from a positive initial moment
+
+`dfm.calibration.cir-positive-moment` · Level B · Certified
+
+**Hypotheses.** Assumptions (H), (R) and (R′), integrable initial asset, nonnegative initial factor and finite moment of order b > max(3, 1 + 1/ν).
+
+**Conclusion.** A calibrated weak solution satisfies the strip dissipation estimate (6). Its law has strong realizations under each applicable noise convention, with pathwise uniqueness and uniqueness in law at fixed conditional mean.
+
+**Formal proof.** Use truncated masses and two nested dyadic limits. Transfer the time derivative with (68), sum the five powers and absorb the source with a small prefactor before removing the smoothing.
+
+**Scope.** The inequality on b is strict. The conditional mean is fixed for the uniqueness conclusion. No inverse moment of the initial factor is required.
+
+Lean declaration `LSV.Calibration.CIR.Extension.theorem_three`
+after `import LSV.Calibration.CIR.MassExistence`. [Lean source](../LSV/Calibration/CIR/MassExistence.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Strong calibration for the selected V5 law with given scalar score
 
 `dfm.calibration.strong-score` · Level B · Certified

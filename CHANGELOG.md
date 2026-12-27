@@ -12,7 +12,10 @@
   prove the second telescoping limit (67) for the retained terms.
   Derive the mass, flux and source estimates (69)–(75) and both
   pairings in (76). Prove the local homogeneous chain rule for a
-  finite family of CIR mass equations.
+  finite family of CIR mass equations. Derive (68), transfer the
+  time derivative, sum the five powers and absorb the source in (77).
+  Prove English Theorem 3 for b > max(3, 1 + 1/ν), including strong
+  realization and uniqueness with a fixed mean field.
 
 - Add [CIR boundary estimates](docs/CALIBRATION_CIR.md), the sharp inverse
   moment threshold, the trace obstruction, conditional mass compensation

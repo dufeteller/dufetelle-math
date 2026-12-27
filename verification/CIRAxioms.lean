@@ -883,3 +883,27 @@ example : Nonempty (LSV.Calibration.CIR.Truncated.Orders (1/4) (11/2)) :=
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.mass_resolutions
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.mass_transfer
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.localPair_charge
+
+namespace CIRClient
+
+open scoped NNReal
+noncomputable def quarter : Parameters := ⟨1,1/2,2,by norm_num,by norm_num,by norm_num⟩
+
+theorem strong_quarter (D : Market) {K : ℝ≥0} (hr : D.Spatial K) :
+    Extension.StrongCalibration.{0} D quarter atZero := by
+  have he : (atZero : Measure (ℝ × ℝ)) = Measure.dirac (0,0) := rfl
+  exact Extension.theorem_three D quarter hr (b := 11/2)
+    (by norm_num [Parameters.ν,quarter,max_lt_iff])
+    (by rw [he]; exact integrable_dirac (by simp))
+    (zero_initial weighted.U).1
+    (by rw [he]; exact integrable_dirac (by simp))
+
+end CIRClient
+
+#print axioms CIRClient.strong_quarter
+#print axioms LSV.Calibration.CIR.Truncated.Mild.mul
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.charge_sum
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.signed_truncated
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.signedCost_small
+#print axioms LSV.Calibration.CIR.Regularization.Family.estimate_seventy_seven
+#print axioms LSV.Calibration.CIR.Extension.theorem_three
