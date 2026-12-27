@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Prove the interior divergence estimate in CIR Lemma 2 for p ≥ 2
+  on the unit box. The constant is independent of the suprema of
+  the solution and forcing.
+
 - Prove the covering estimate in CIR Lemma 2, French (3.3) and
   English (15), for all positive real exponents and all initial laws.
 

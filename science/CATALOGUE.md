@@ -1979,6 +1979,23 @@ after `import LSV.Calibration.V5.Rotation`. [Lean source](../LSV/Calibration/V5/
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Parabolic interior gradient estimate with divergence forcing in Lp for p ≥ 2
+
+`dfm.calibration.cir-interior-lp` · Level B · Certified
+
+**Hypotheses.** A regular scalar flow on the unit backward box with elliptic diffusion Lipschitz in space, bounded drift, spatial flux A Zₓ + D Z + F, and real p ≥ 2.
+
+**Conclusion.** The pth power of the interior gradient norm is controlled by a constant times the sum of the pth powers of the solution and forcing norms on the outer box.
+
+**Formal proof.** Use Caccioppoli and spatial freezing on every larger window. A disjoint Vitali selection controls the exceptional set. Dyadic descent and integration of the quadratic tails give the result above two, with the energy bound at two.
+
+**Scope.** Normalized interior windows. The flow has bounded measurable representatives and continuous gradient. The estimate does not depend on their pointwise bounds.
+
+Lean declaration `LSV.Calibration.CIR.InteriorLp.interior_ge_two`
+after `import LSV.Calibration.CIR.InteriorHigh`. [Lean source](../LSV/Calibration/CIR/InteriorHigh.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Pathwise comparison of two nonnegative CIR factors on the same input
 
 `dfm.calibration.cir-factor-unique` · Level B · Certified

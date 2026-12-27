@@ -1120,3 +1120,8 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.DensityWindow.covered
 #print axioms LSV.Calibration.CIR.DensityWindow.overlap
 #print axioms LSV.Calibration.CIR.DensityWindow.estimate_fifteen
+#print axioms LSV.Calibration.CIR.InteriorLp.sharp
+#print axioms LSV.Calibration.CIR.InteriorLp.weak_type
+#print axioms LSV.Calibration.CIR.InteriorLp.distribution
+#print axioms LSV.Calibration.CIR.InteriorLp.high_power
+#print axioms LSV.Calibration.CIR.InteriorLp.interior_ge_two

@@ -3405,6 +3405,30 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-interior-lp",
+      "title": "Parabolic interior gradient estimate with divergence forcing in Lp for p ≥ 2",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.InteriorLp.interior_ge_two",
+      "import_module": "LSV.Calibration.CIR.InteriorHigh",
+      "keywords": [
+        "parabolic regularity",
+        "divergence form",
+        "interior gradient",
+        "CIR",
+        "level sets"
+      ],
+      "status": "certified",
+      "hypotheses": "A regular scalar flow on the unit backward box with elliptic diffusion Lipschitz in space, bounded drift, spatial flux A Zₓ + D Z + F, and real p ≥ 2.",
+      "conclusion": "The pth power of the interior gradient norm is controlled by a constant times the sum of the pth powers of the solution and forcing norms on the outer box.",
+      "proof": "Use Caccioppoli and spatial freezing on every larger window. A disjoint Vitali selection controls the exceptional set. Dyadic descent and integration of the quadratic tails give the result above two, with the energy bound at two.",
+      "limits": "Normalized interior windows. The flow has bounded measurable representatives and continuous gradient. The estimate does not depend on their pointwise bounds.",
+      "related": [
+        "dfm.calibration.cir-density-cover"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.cir-sharp-holder",
       "title": "Strong CIR calibration with a first moment above the improved spatial threshold",
       "domain": "mathematical-finance",
