@@ -2744,6 +2744,23 @@ after `import LSV.Calibration.CIR.DynamicEnergy`. [Lean source](../LSV/Calibrati
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Three-halves occupation density and local Sobolev regularity
+
+`dfm.calibration.three-halves-density` · Level B · Certified
+
+**Hypotheses.** A calibrated CIR loading solution with g₁ zero and g₂ positive. Positive time slab and an allowed exponent r.
+
+**Conclusion.** The joint occupation density at variance v is g₂²/v² times the original density at g₂²/v. On any compact positive variance interval, the root and density admit extensions with the spatial and mixed time norms of (14).
+
+**Formal proof.** Use the one-dimensional Jacobian, test pullback and product rule on a smooth cutoff supported away from zero. Bound both derivatives after substitution.
+
+**Scope.** The extension may depend on the variance interval. No global derivative estimate for the reciprocal coordinate is asserted.
+
+Lean declaration `LSV.Calibration.V5.CIRLoading.canonical3`
+after `import LSV.Calibration.V5.ThreeHalvesDensity`. [Lean source](../LSV/Calibration/V5/ThreeHalvesDensity.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
 ### Time evolution of the finite-rank CIR calibration energy
 
 `dfm.calibration.cir-energy-identity` · Level B · Certified

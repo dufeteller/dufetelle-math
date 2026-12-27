@@ -3804,6 +3804,30 @@
       "guide": "docs/CALIBRATION_V5.md"
     },
     {
+      "id": "dfm.calibration.three-halves-density",
+      "title": "Three-halves occupation density and local Sobolev regularity",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.CIRLoading.canonical3",
+      "import_module": "LSV.Calibration.V5.ThreeHalvesDensity",
+      "keywords": [
+        "3/2",
+        "change of variables",
+        "weak derivative",
+        "local Sobolev"
+      ],
+      "status": "certified",
+      "hypotheses": "A calibrated CIR loading solution with g₁ zero and g₂ positive. Positive time slab and an allowed exponent r.",
+      "conclusion": "The joint occupation density at variance v is g₂²/v² times the original density at g₂²/v. On any compact positive variance interval, the root and density admit extensions with the spatial and mixed time norms of (14).",
+      "proof": "Use the one-dimensional Jacobian, test pullback and product rule on a smooth cutoff supported away from zero. Bound both derivatives after substitution.",
+      "limits": "The extension may depend on the variance interval. No global derivative estimate for the reciprocal coordinate is asserted.",
+      "related": [
+        "dfm.calibration.three-halves",
+        "dfm.calibration.cir-loadings"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

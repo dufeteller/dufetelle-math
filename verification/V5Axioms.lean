@@ -404,3 +404,18 @@ example (H : CIRLoading.Inputs) (O : CIRLoading.Orders H) (hz : H.g₁ = 0)
       S.Calibrated ∧ CIRLoading.Strong3.{0} S := by
   obtain ⟨B,_,S,_,hc,_,h⟩ := O.reciprocal_existence.{0} hz A μ hi
   exact ⟨B,S,hc,h⟩
+
+#print axioms LSV.Calibration.V5.CIRLoading.canonical3
+#print axioms LSV.Calibration.V5.CIRLoading.occupation3
+#print axioms LSV.Calibration.V5.CIRLoading.regular3
+#print axioms LSV.Calibration.V5.CIRLoading.Change.transport
+
+example (H : CIRLoading.Inputs) (O : CIRLoading.Orders H) (hz : H.g₁ = 0)
+    (A : Target (CIRLoading.data H)) (μ : ProbabilityMeasure (ℝ × ℝ)) (hi : O.Initial μ) :
+    ∃ (B : Bounds O.potential (CIRLoading.directions H)) (S : Solution A B μ (A.prices μ)),
+      CIRLoading.Strong3.{0} S ∧ ∀ δ r : ℝ, 0 < δ → 1 < r →
+        r < 2*O.endpoint/(1+O.endpoint) →
+        CIRLoading.Change.LocalSobolev ((CIRLoading.data H).scalarModel.late δ) r
+          (CIRLoading.density3 S) := by
+  obtain ⟨B,hB,S,_,_,_,h⟩ := O.reciprocal_existence.{0} hz A μ hi
+  exact ⟨B,S,h,fun _ r hd hr hu => CIRLoading.regular3 S hz hd ((hB r).mpr ⟨hr,hu⟩)⟩

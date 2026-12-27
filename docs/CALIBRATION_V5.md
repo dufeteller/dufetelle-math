@@ -25,6 +25,8 @@ open LSV.Calibration.V5
 #check CIRLoading.Orders.reciprocal_existence
 #check CIRLoading.three_halves
 #check CIRLoading.exact_reciprocal
+#check CIRLoading.canonical3
+#check CIRLoading.regular3
 #check CIRLoading.deterministic
 #check Bergomi.existence
 #check Bergomi.unleveraged
@@ -497,6 +499,14 @@ dD_t=\left(\kappa D_t-\frac{\kappa\theta-\sigma^2}{g_2^2}D_t^2\right)dt
 $$
 
 La [preuve par sommes stochastiques](../LSV/Calibration/V5/ReciprocalLimit.lean) contrôle les restes de l’identité réciproque. On [retire les arrêts](../LSV/Calibration/V5/ReciprocalIto.lean) pour établir [l’EDS à toutes les dates simultanément](../LSV/Calibration/V5/ThreeHalves.lean), sans hypothèse de troisième moment. Le [dénominateur physique](../LSV/Calibration/V5/ThreeHalvesDrivers.lean) coïncide avec l’espérance de $D_t$ conditionnelle à $X_t$ à presque toute date. Les estimations globales de Sobolev portent sur la coordonnée CIR.
+
+Le [transport de la densité](../LSV/Calibration/V5/ThreeHalvesDensity.lean) donne, en coordonnée réciproque, pour $v>0$,
+
+$$
+p_{X,D}(t,x,v)=\frac{g_2^2}{v^2}\,p_{X,Y}(t,x,g_2^2/v).
+$$
+
+La formule vaut pour la loi canonique et pour toute réalisation de cette loi. Sur chaque bande $0<a\le v\le b$, sans restriction sur le prix, [Change.LocalSobolev](../LSV/Calibration/V5/ReciprocalRegularity.lean) fournit des prolongements de la racine dans $L^r_t W^{1,r}$ et de la densité dans $L^r_t W^{1,1}$ après chaque date $\delta>0$. Le [jacobien](../LSV/Calibration/V5/ReciprocalMeasure.lean) intervient dans le transport de la mesure. La dérivée verticale utilise le signe négatif de la dérivée de l’inversion. On le retrouve dans les [tests faibles](../LSV/Calibration/V5/ReciprocalWeak.lean). La [borne des normes](../LSV/Calibration/V5/ReciprocalNorm.lean) dépend de la bande.
 
 ### Bergomi à un facteur (§2.5.3)
 

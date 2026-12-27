@@ -147,6 +147,8 @@
   with real moment orders and a deterministic-start corollary.
   Prove the reciprocal Itô formula and the strong three-halves SDE
   on prescribed factor-first Brownian inputs, including the sign change.
+  Transport the occupation density and both Sobolev estimates locally
+  on positive variance strips in the new coordinates.
 - Prove weak and strong lognormal SABR calibration in §2.5.2 and equality
   of European call prices across calibrated models in (E2).
 
