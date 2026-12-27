@@ -65,6 +65,7 @@ import LSV.Calibration.CIR.MomentTelescope
 import LSV.Calibration.CIR.LocalisedPair
 import LSV.Calibration.CIR.LocalisedTime
 import LSV.Calibration.CIR.LocalisedFlux
+import LSV.Calibration.CIR.LocalisedSourceBudget
 
 /-!
 # LSV calibration with a CIR factor on the closed half-line

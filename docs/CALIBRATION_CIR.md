@@ -291,6 +291,12 @@ open LSV.Calibration.CIR
 #check Quadratic.Construction.variation_bound
 #check Quadratic.Construction.estimate_seventy_three
 #check Quadratic.Construction.estimate_seventy_six_flux
+#check Quadratic.Construction.diffIncrement_good
+#check Quadratic.Construction.diffIncrement_value
+#check Quadratic.Construction.estimate_seventy_five
+#check Quadratic.Construction.estimate_seventy_five_dx
+#check Truncated.flux_loss
+#check Quadratic.Construction.estimate_seventy_four
 ~~~
 
 ## Le bord du demi-axe
@@ -1041,6 +1047,14 @@ On évalue la variation sur un champ $f$ de directions, avec $v_j=f_j/L_j$ dans 
 * [La borne de variation](../LSV/Calibration/CIR/LocalisedVariation.lean) conserve ensemble les deux flux voisins. Les autres termes sont proportionnels à $\Delta_s$ grâce à (69) et au [support des variations de la coupure](../LSV/Calibration/CIR/LocalisedSupport.lean). Le facteur directionFee est affine en $i$, nombre d’étapes après le premier incrément.
 * [La majoration (73)](../LSV/Calibration/CIR/LocalisedCurrent.lean) utilise le poids de bord $\sqrt{\max(U^0_{2s},V_{2s})}$ du texte français. Son carré a une intégrale en $O(s^\xi)$. L’autre poids est $\Delta_s$, dont le carré a une [intégrale majorée par $CsN$](../LSV/Calibration/CIR/LocalisedFluxBudget.lean).
 * [La seconde ligne de (76)](../LSV/Calibration/CIR/LocalisedFlux.lean) vaut pour tout champ de norme $L^P(\mathcal Q)$ bornée. Les deux puissances de $s$ sont $\xi d$ et $d-\alpha$, celles de $N$ sont $1/2$ et $1-1/P$. Les résultats sur massFlux emploient la construction quadratique du texte français. Elle est disponible ici puisque $b>3$.
+
+## Terme source des incréments dans le théorème 3 anglais
+
+Pour une direction $v$ indépendante du prix, [diffIncrement](../LSV/Calibration/CIR/LocalisedCoefficients.lean) construit une fonction de test de valeur $\sum_j c_j v_j$ et de dérivée $\sum_j (\partial_x c_j)v_j$. La propriété de dérivée faible en prix utilise l’intégrabilité de la charge de l’échelle initiale, donnée par (58). [L’identité de valeur](../LSV/Calibration/CIR/LocalisedRecovery.lean) retrouve transported. On peut alors [évaluer les deux composantes au point courant](../LSV/Calibration/CIR/LocalisedSource.lean), la première en $v_j=R_j/q$, la seconde en $v_j=F_j/q$. Cette construction garde la direction fixe pendant la dérivation.
+
+* [Les deux formes directionnelles de (75)](../LSV/Calibration/CIR/LocalisedBounds.lean) utilisent le même majorant pour chaque rapport $T_j$ multiplié par $|v_j|$, avec en plus le majorant des dérivées logarithmiques dans la seconde forme. La [récurrence](../LSV/Calibration/CIR/LocalisedSecond.lean) donne une perte au plus quadratique en nombre d’échelles. La dérivée du coefficient [s’annule hors de la région active](../LSV/Calibration/CIR/LocalisedJacobian.lean).
+* [L’interpolation de (72)](../LSV/Calibration/CIR/LocalisedInterpolation.lean) contrôle $T_j/\sqrt j$ pour une échelle physique $j$. Pour le terme de flux, [le calcul des trois carrés](../LSV/Calibration/CIR/LocalisedSourceTerms.lean) conserve la relation entre les masses avant de majorer. Le [coût commun](../LSV/Calibration/CIR/LocalisedLoss.lean) est intégrable par (58) à l’échelle initiale car $L_1\le 3 L_j$.
+* [L’estimation (74)](../LSV/Calibration/CIR/LocalisedSourceBudget.lean) borne l’intégrale de la valeur absolue de massSource par $C(1+|\log s|)^2 s^{-(1+\alpha)/2}N$. Pour conclure le théorème 3, il reste à établir l’identité temporelle (68) pour ces expressions puis à effectuer la sommation et le passage à la limite du §9.6.
 
 ## Portée et vérification
 

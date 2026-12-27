@@ -864,3 +864,9 @@ example : Nonempty (LSV.Calibration.CIR.Truncated.Orders (1/4) (11/2)) :=
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.variation_bound
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_seventy_three
 #print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_seventy_six_flux
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.diffIncrement_good
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.diffIncrement_value
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_seventy_five
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_seventy_five_dx
+#print axioms LSV.Calibration.CIR.Truncated.flux_loss
+#print axioms LSV.Calibration.CIR.Quadratic.Construction.estimate_seventy_four
