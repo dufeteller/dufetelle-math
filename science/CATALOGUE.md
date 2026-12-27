@@ -1656,6 +1656,23 @@ after `import LSV.Calibration.CIR.SmallBall`. [Lean source](../LSV/Calibration/C
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### One-factor Bergomi calibration for a positive Borel forward curve
+
+`dfm.calibration.bergomi` · Level B · Certified
+
+**Hypotheses.** (H), positive mean reversion and volatility of volatility, constant correlation of modulus below one, any finite positive Borel curve, zero initial factor and finite initial price expectation.
+
+**Conclusion.** Weak and strong calibration for every exponential Lyapunov order above twice the volatility of volatility.
+
+**Formal proof.** Compute the geometric scale, cancel the forward curve pointwise, then control both tails by a sum of exponentials.
+
+**Scope.** Exponential kernel in one Markov factor only. The unleveraged model needs an integrable input curve.
+
+Lean declaration `LSV.Calibration.V5.Bergomi.existence`
+after `import LSV.Calibration.V5.BergomiTheorem`. [Lean source](../LSV/Calibration/V5/BergomiTheorem.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
 ### Optimality of the penalized conditional Gibbs density
 
 `dfm.calibration.penalized-conditional-entropy` · Level B · Certified

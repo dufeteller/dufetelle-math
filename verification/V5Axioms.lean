@@ -320,3 +320,22 @@ example (H : CIRLoading.Inputs) (A : Target (CIRLoading.data H))
   apply CIRLoading.deterministic H A _ hf (y := 1) one_pos
   · exact (ae_dirac_iff (by measurability)).mpr rfl
   · exact integrable_dirac (by simp)
+
+#print axioms LSV.Calibration.V5.Bergomi.existence
+#print axioms LSV.Calibration.V5.Bergomi.scale_eq
+#print axioms LSV.Calibration.V5.Bergomi.unleveraged
+
+example (H : Bergomi.Inputs) (A : Target (Bergomi.data H)) (μ : ProbabilityMeasure (ℝ × ℝ))
+    (hs : ∀ᵐ w ∂(μ : Measure (ℝ × ℝ)), w.2 = 0)
+    (hx : Integrable (fun w => Real.exp w.1) (μ : Measure (ℝ × ℝ))) :
+    ∃ (B : Bounds (Bergomi.potential H (show 0 < 4*H.γ by linarith [H.hg]))
+      (Bergomi.directions H)) (S : Solution A B μ (A.prices μ)),
+      StronglyRealizable.{0} S ∧ B.Allows (5/4) ∧ S.Calibrated := by
+  obtain ⟨B,hB,S,_,hc,h⟩ := Bergomi.existence.{0} H
+    (by linarith [H.hg] : 2*H.γ < 4*H.γ) A μ hs hx
+  have he : Bergomi.endpoint H (4*H.γ) = 2 := by
+    have := H.hg
+    unfold Bergomi.endpoint
+    field_simp
+    ring
+  exact ⟨B,S,h,(hB _).mpr (by rw [he]; norm_num),hc⟩

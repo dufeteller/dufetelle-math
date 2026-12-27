@@ -3137,6 +3137,30 @@
       "guide": "docs/CALIBRATION_V5.md"
     },
     {
+      "id": "dfm.calibration.bergomi",
+      "title": "One-factor Bergomi calibration for a positive Borel forward curve",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.Bergomi.existence",
+      "import_module": "LSV.Calibration.V5.BergomiTheorem",
+      "keywords": [
+        "Bergomi",
+        "OU",
+        "forward variance",
+        "calibration"
+      ],
+      "status": "certified",
+      "hypotheses": "(H), positive mean reversion and volatility of volatility, constant correlation of modulus below one, any finite positive Borel curve, zero initial factor and finite initial price expectation.",
+      "conclusion": "Weak and strong calibration for every exponential Lyapunov order above twice the volatility of volatility.",
+      "proof": "Compute the geometric scale, cancel the forward curve pointwise, then control both tails by a sum of exponentials.",
+      "limits": "Exponential kernel in one Markov factor only. The unleveraged model needs an integrable input curve.",
+      "related": [
+        "dfm.calibration.strong-v5",
+        "dfm.calibration.sabr-lognormal"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

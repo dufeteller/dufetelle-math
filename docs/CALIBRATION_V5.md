@@ -23,6 +23,8 @@ open LSV.Calibration.V5
 #check Solution.same_calls
 #check CIRLoading.Orders.existence
 #check CIRLoading.deterministic
+#check Bergomi.existence
+#check Bergomi.unleveraged
 #check Multiplicative.existence
 #check Target.price_density
 #check multiscale_comparison
@@ -472,6 +474,12 @@ Le théorème 1 et le corollaire 1 du texte anglais général reposent sur les m
 Pour $\nu=2\kappa\theta/\sigma^2$, les [ordres](../LSV/Calibration/V5/CIRLoadingOrders.lean) satisfont $0<p<\nu-1$ et $m>(1+p)/p$. On demande $Y_0>0$ presque sûrement et $\mathbb E[e^{X_0}+Y_0^m+Y_0^{-p}]<\infty$. Le [potentiel](../LSV/Calibration/V5/CIRLoadingPotential.lean) fournit une puissance inverse supplémentaire. La [majoration des rapports](../LSV/Calibration/V5/CIRLoadingRatio.lean) dans les deux sens donne $\beta^*=(1/m+1/(1+p))^{-1}$ et la plage $1<r<2\beta^*/(1+\beta^*)$. [CIRLoading.deterministic](../LSV/Calibration/V5/CIRLoadingTheorem.lean) choisit les ordres pour tout $\nu>1$ si $Y_0$ est une constante strictement positive et $\mathbb E e^{X_0}<\infty$.
 
 [ReciprocalCIR](../LSV/Calibration/V5/ReciprocalCIR.lean) établit le minimum de la variance mixte, les dérivées du changement de variable réciproque, les identités de dérive et de diffusion et la correspondance des paramètres. Le théorème d’existence est formulé en coordonnée CIR. Ces identités algébriques ne réalisent à elles seules ni le changement de processus par Itô, ni le transport des densités de Sobolev.
+
+### Bergomi à un facteur (§2.5.3)
+
+[Bergomi.existence](../LSV/Calibration/V5/BergomiTheorem.lean) donne, sous (H), une loi calibrée faible et sa réalisation forte lorsque $dY_t=-\kappa Y_t\,dt+dB_t$, $Y_0=0$, $\kappa,\gamma>0$, $|\rho|<1$ et $\mathbb E e^{X_0}<\infty$. Pour toute courbe borélienne finie strictement positive $\xi_0$ sur $[0,T]$, [scale_eq et normalized](../LSV/Calibration/V5/Bergomi.lean) calculent l’échelle $\xi_0(t)e^{-\gamma^2 v(t)/2}$ et la variance normalisée $e^{\gamma y}$. La condition (9) se vérifie séparément à chaque date. [unleveraged](../LSV/Calibration/V5/Bergomi.lean) montre que l’intégrabilité temporelle de la variance d’entrée le long de toute trajectoire continue du facteur équivaut à celle de $\xi_0$.
+
+Pour tout $\lambda>2\gamma$, le [potentiel à deux exponentielles](../LSV/Calibration/V5/BergomiPotential.lean) fournit $U=R=1+e^{\lambda y}+e^{-\lambda y}$. Les [coefficients d’entropie](../LSV/Calibration/V5/BergomiDirections.lean) valent $-\kappa y$ et $\rho\gamma/2$. La [borne sur les rapports](../LSV/Calibration/V5/BergomiBounds.lean) donne $\beta^*=\lambda/(2\gamma)$. L’énoncé concerne le noyau exponentiel markovien. Le calcul de la loi gaussienne conditionnelle du facteur ne fait pas partie de cette preuve.
 
 ## Portée exacte de l’API d’existence
 
