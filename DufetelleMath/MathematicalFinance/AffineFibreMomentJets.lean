@@ -1,3 +1,13 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+
+Author: Romain Dufetelle
+https://github.com/dufeteller/dufetelle-math
+-/
+
 import Foundations.Analysis.CalendarVarianceJets
 import Mathlib.RingTheory.PowerSeries.Log
 import Mathlib.Analysis.Complex.Basic

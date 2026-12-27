@@ -1,3 +1,13 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+
+Author: Romain Dufetelle
+https://github.com/dufeteller/dufetelle-math
+-/
+
 import Mathlib.MeasureTheory.Measure.LevyConvergence
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 import Mathlib.MeasureTheory.Function.L2Space

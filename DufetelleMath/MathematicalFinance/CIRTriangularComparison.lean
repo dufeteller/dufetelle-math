@@ -1,3 +1,13 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+
+Author: Romain Dufetelle
+https://github.com/dufeteller/dufetelle-math
+-/
+
 import LSV.StrongExistence.TriangularLogRealization
 
 /-! Uniqueness of the joint path law for the correlated triangular log-price equation. -/

@@ -1,3 +1,13 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+
+Author: Romain Dufetelle
+https://github.com/dufeteller/dufetelle-math
+-/
+
 import Foundations.MeasureTheory.ProductL2Mean
 
 /-! Fibre integration is the Hilbert adjoint of the corresponding tensor lift. -/

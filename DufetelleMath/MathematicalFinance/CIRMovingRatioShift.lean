@@ -1,3 +1,13 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+
+Author: Romain Dufetelle
+https://github.com/dufeteller/dufetelle-math
+-/
+
 import DufetelleMath.MathematicalFinance.CIRGeneratorBalance
 
 /-! Shift the reference density ratio and its derivative to a pricing interval. -/

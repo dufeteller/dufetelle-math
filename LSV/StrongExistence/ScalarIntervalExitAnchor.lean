@@ -1,3 +1,13 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+
+Author: Romain Dufetelle
+https://github.com/dufeteller/dufetelle-math
+-/
+
 import LSV.StrongExistence.ScalarIntervalExit
 
 /-! Initial localization at an anchor that stays fixed during interval exhaustion. -/

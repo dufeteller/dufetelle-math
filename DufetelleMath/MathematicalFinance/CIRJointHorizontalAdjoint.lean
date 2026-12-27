@@ -1,3 +1,13 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+
+Author: Romain Dufetelle
+https://github.com/dufeteller/dufetelle-math
+-/
+
 import DufetelleMath.MathematicalFinance.CIRPriceMultiplierAdjoint
 import DufetelleMath.MathematicalFinance.CIRJointCurrentRealization
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric

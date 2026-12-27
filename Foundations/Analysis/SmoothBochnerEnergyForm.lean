@@ -1,3 +1,13 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+
+Author: Romain Dufetelle
+https://github.com/dufeteller/dufetelle-math
+-/
+
 import Foundations.Analysis.BochnerEnergyFormClass
 
 /-! A bundled smooth energy form on the product of bounded coefficient fields. -/

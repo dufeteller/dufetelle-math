@@ -1,3 +1,13 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+
+Author: Romain Dufetelle
+https://github.com/dufeteller/dufetelle-math
+-/
+
 import Foundations.Analysis.ComplexPriceCauchy
 
 /-! Uniform complex discs for real analytic prices restricted to real lines. -/

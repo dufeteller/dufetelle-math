@@ -1,3 +1,13 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+
+Author: Romain Dufetelle
+https://github.com/dufeteller/dufetelle-math
+-/
+
 import Foundations.Probability.FactorialMomentExponential
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.MeasureTheory.Measure.WithDensity

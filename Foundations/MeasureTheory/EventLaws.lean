@@ -1,3 +1,13 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+
+Author: Romain Dufetelle
+https://github.com/dufeteller/dufetelle-math
+-/
+
 import Foundations.MeasureTheory.BimeasureRatCDF
 import Foundations.MeasureTheory.BimeasureKernel
 import Mathlib.MeasureTheory.Constructions.Polish.EmbeddingReal

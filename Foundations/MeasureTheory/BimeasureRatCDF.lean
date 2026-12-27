@@ -1,3 +1,13 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+
+Author: Romain Dufetelle
+https://github.com/dufeteller/dufetelle-math
+-/
+
 import Mathlib.Probability.Kernel.Disintegration.CDFToKernel
 
 /-! Rational distribution functions from finite laws indexed by measurable events. -/

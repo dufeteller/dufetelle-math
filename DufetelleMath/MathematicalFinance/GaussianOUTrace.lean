@@ -1,3 +1,13 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+
+Author: Romain Dufetelle
+https://github.com/dufeteller/dufetelle-math
+-/
+
 import Mathlib.Probability.Distributions.Gaussian.Fernique
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
