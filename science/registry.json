@@ -14960,6 +14960,80 @@
         "dfm.finance.cir-perturbed-factor-probes",
         "dfm.finance.cir-calibrated-path-transfer"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-compensated-interior-forward",
+      "title": "Interior martingale law and analytic marked prices on the compensated Gaussian branch",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirCompensatedGaussian_interiorForwardMarkets",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRInteriorForwardBranches",
+      "keywords": [
+        "CIR",
+        "perturbed market",
+        "martingale problem",
+        "analytic prices",
+        "compensated"
+      ],
+      "hypotheses": "Positive price scale below the order-independent frozen Gaussian cap, initial exponent and gamma shape above one, positive rate, volatility and horizon, jet index n at least two.",
+      "conclusion": "For each sufficiently small parameter the marked price expectations, adjoint, quadratic remainder and all evaluation marginals of the calibrated analytic state are realized on one continuous law solving the physical martingale problem with strictly positive factor throughout the interval.",
+      "proof": "Use the coefficient ball and bounded covariance jet to transfer the martingale and nonattainment properties to the calibrated branch. The coefficient projection is continuous at the origin. Keep the same analytic map, corrections, radii, path measures and price identities.",
+      "limits": "The parameter neighborhood can depend on the initial interval. The separate coefficient conditions for the positive-factor profile include a variance independent of the price. This theorem does not claim general uniqueness in law.",
+      "related": [
+        "dfm.finance.cir-compensated-calibrated-forward",
+        "dfm.finance.cir-perturbed-interior-law"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-stationary-interior-forward",
+      "title": "Interior martingale law and analytic marked prices on the pointwise stationary branch",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirPointwiseStationary_interiorForwardMarkets",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRInteriorForwardBranches",
+      "keywords": [
+        "CIR",
+        "perturbed market",
+        "martingale problem",
+        "analytic prices",
+        "stationary"
+      ],
+      "hypotheses": "Positive price scale below the stationary local cap, exponent and gamma shape above one, positive rate, volatility and horizon. Reference correlation strictly bounded away from unit modulus, continuous in time at each price, with bounded spatial derivatives through s+3, s at least four.",
+      "conclusion": "For each sufficiently small parameter the marked price expectations, adjoint, quadratic remainder and all evaluation marginals of the calibrated analytic state are realized on one continuous law solving the physical martingale problem with strictly positive factor throughout the interval.",
+      "proof": "Use the coefficient ball and bounded covariance jet to transfer the martingale and nonattainment properties to the calibrated branch. The coefficient projection is continuous at the origin. Keep the same analytic map, corrections, radii, path measures and price identities.",
+      "limits": "The duration is local, with a parameter neighborhood for each interval. The separate coefficient conditions for the positive-factor profile include a variance independent of the price. This theorem does not claim general uniqueness in law.",
+      "related": [
+        "dfm.finance.cir-stationary-calibrated-forward",
+        "dfm.finance.cir-perturbed-interior-law"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-perturbed-interior-law",
+      "title": "Physical martingales and strict positivity for the continuous perturbed pricing law",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.IsCIRPerturbedRealizedPath.interior",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPerturbedInteriorLaw",
+      "keywords": [
+        "CIR",
+        "martingale problem",
+        "positive factor",
+        "pricing law"
+      ],
+      "hypotheses": "Positive duration and rate, locally finite central light measure, physical directions in the coefficient ball, bounded measurable covariance and scalar fields and a continuous path law realizing the perturbed pricing evolution.",
+      "conclusion": "Almost surely the factor is positive at all dates. For every smooth compact spatial test the process compensated by the physical planar generator is a continuous martingale in the natural filtration.",
+      "proof": "Construct the Borel planar field and identify its generator. Compact support absorbs linear growth. Apply Fubini to the finite-history identities, extend to the natural filtration, and invoke nonattainment for the same measure.",
+      "limits": "This is existence of a martingale solution for the realized pricing law. No general uniqueness or strong stochastic solution is asserted.",
+      "related": [
+        "dfm.finance.cir-perturbed-factor-positive",
+        "dfm.finance.cir-calibrated-path-transfer"
+      ]
     }
   ],
   "open_questions": [
