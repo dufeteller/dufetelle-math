@@ -392,3 +392,15 @@ example (H : Jacobi.Inputs) (O : Jacobi.Orders H) (A : Target (Jacobi.data H))
       S.Calibrated ∧ FactorDrivers.StronglyRealizable.{0} S := by
   obtain ⟨B,_,S,_,hc,_,h⟩ := O.both_drivers.{0} A μ hi
   exact ⟨B,S,hc,h⟩
+
+#print axioms LSV.Calibration.V5.CIRLoading.Orders.reciprocal_existence
+#print axioms LSV.Calibration.V5.CIRLoading.three_halves
+#print axioms LSV.Calibration.V5.CIRLoading.exact_reciprocal
+#print axioms LSV.Calibration.V5.CIRLoading.signed_price
+
+example (H : CIRLoading.Inputs) (O : CIRLoading.Orders H) (hz : H.g₁ = 0)
+    (A : Target (CIRLoading.data H)) (μ : ProbabilityMeasure (ℝ × ℝ)) (hi : O.Initial μ) :
+    ∃ (B : Bounds O.potential (CIRLoading.directions H)) (S : Solution A B μ (A.prices μ)),
+      S.Calibrated ∧ CIRLoading.Strong3.{0} S := by
+  obtain ⟨B,_,S,_,hc,_,h⟩ := O.reciprocal_existence.{0} hz A μ hi
+  exact ⟨B,S,hc,h⟩

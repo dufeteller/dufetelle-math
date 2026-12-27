@@ -3779,6 +3779,31 @@
       "guide": "docs/CALIBRATION_V5.md"
     },
     {
+      "id": "dfm.calibration.three-halves",
+      "title": "Strong calibration of the three-halves model on a prescribed factor driver",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.V5.CIRLoading.Orders.reciprocal_existence",
+      "import_module": "LSV.Calibration.V5.ThreeHalvesTheorem",
+      "keywords": [
+        "3/2",
+        "Itô formula",
+        "reflected Brownian driver",
+        "CIR",
+        "leverage"
+      ],
+      "status": "certified",
+      "hypotheses": "The CIR loading assumptions with g₁ zero and g₂ positive, initial price integrable and factor moments of orders m and −p with 0 < p < ν−1 and m > (1+p)/p.",
+      "conclusion": "A strong solution of the calibrated three-halves equation on any prescribed independent factor-first Brownian pair. The factor D=g₂²/Y has positive diffusion amplitude with reflected driver and price correlation −ρ.",
+      "proof": "Prove the reciprocal Itô identity by stochastic sums on bounded stops and exhaust the horizon. Reflect the Brownian input and the actual Itô approximations of the integrand.",
+      "limits": "The solution map retains the CIR state Y. The transformed diffusion needs only pathwise finite energy.",
+      "related": [
+        "dfm.calibration.cir-loadings",
+        "dfm.calibration.cir-reciprocal-energy"
+      ],
+      "guide": "docs/CALIBRATION_V5.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

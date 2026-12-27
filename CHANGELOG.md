@@ -145,6 +145,8 @@
   and the mean calibrated variance.
 - Prove §2.5.1 for Heston, 3/2 and mixed 4/2 in the CIR coordinate,
   with real moment orders and a deterministic-start corollary.
+  Prove the reciprocal Itô formula and the strong three-halves SDE
+  on prescribed factor-first Brownian inputs, including the sign change.
 - Prove weak and strong lognormal SABR calibration in §2.5.2 and equality
   of European call prices across calibrated models in (E2).
 

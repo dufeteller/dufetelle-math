@@ -2455,6 +2455,23 @@ after `import LSV.Calibration.V5.StrongSolution`. [Lean source](../LSV/Calibrati
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Strong calibration of the three-halves model on a prescribed factor driver
+
+`dfm.calibration.three-halves` · Level B · Certified
+
+**Hypotheses.** The CIR loading assumptions with g₁ zero and g₂ positive, initial price integrable and factor moments of orders m and −p with 0 < p < ν−1 and m > (1+p)/p.
+
+**Conclusion.** A strong solution of the calibrated three-halves equation on any prescribed independent factor-first Brownian pair. The factor D=g₂²/Y has positive diffusion amplitude with reflected driver and price correlation −ρ.
+
+**Formal proof.** Prove the reciprocal Itô identity by stochastic sums on bounded stops and exhaust the horizon. Reflect the Brownian input and the actual Itô approximations of the integrand.
+
+**Scope.** The solution map retains the CIR state Y. The transformed diffusion needs only pathwise finite energy.
+
+Lean declaration `LSV.Calibration.V5.CIRLoading.Orders.reciprocal_existence`
+after `import LSV.Calibration.V5.ThreeHalvesTheorem`. [Lean source](../LSV/Calibration/V5/ThreeHalvesTheorem.lean)
+
+[Related Lean applications](../docs/CALIBRATION_V5.md)
+
 ### Strong calibration under the dyadic flux criterion
 
 `dfm.calibration.cir-strong-flux` · Level B · Certified

@@ -5,6 +5,7 @@ import LSV.Calibration.V5.BergomiTheorem
 import LSV.Calibration.V5.BergomiGaussian
 import LSV.Calibration.V5.MeanVariance
 import LSV.Calibration.V5.ReciprocalCIR
+import LSV.Calibration.V5.ThreeHalvesTheorem
 import LSV.Calibration.V5.SABRTheorem
 import LSV.Calibration.V5.CallPrices
 import LSV.Calibration.V5.Obstructions

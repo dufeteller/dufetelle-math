@@ -22,6 +22,9 @@ open LSV.Calibration.V5
 #check Solution.call_price
 #check Solution.same_calls
 #check CIRLoading.Orders.existence
+#check CIRLoading.Orders.reciprocal_existence
+#check CIRLoading.three_halves
+#check CIRLoading.exact_reciprocal
 #check CIRLoading.deterministic
 #check Bergomi.existence
 #check Bergomi.unleveraged
@@ -484,7 +487,16 @@ Le théorème 1 et le corollaire 1 du texte anglais général reposent sur les m
 
 Pour $\nu=2\kappa\theta/\sigma^2$, les [ordres](../LSV/Calibration/V5/CIRLoadingOrders.lean) satisfont $0<p<\nu-1$ et $m>(1+p)/p$. On demande $Y_0>0$ presque sûrement et $\mathbb E[e^{X_0}+Y_0^m+Y_0^{-p}]<\infty$. Le [potentiel](../LSV/Calibration/V5/CIRLoadingPotential.lean) fournit une puissance inverse supplémentaire. La [majoration des rapports](../LSV/Calibration/V5/CIRLoadingRatio.lean) dans les deux sens donne $\beta^*=(1/m+1/(1+p))^{-1}$ et la plage $1<r<2\beta^*/(1+\beta^*)$. [CIRLoading.deterministic](../LSV/Calibration/V5/CIRLoadingTheorem.lean) choisit les ordres pour tout $\nu>1$ si $Y_0$ est une constante strictement positive et $\mathbb E e^{X_0}<\infty$.
 
-[ReciprocalCIR](../LSV/Calibration/V5/ReciprocalCIR.lean) établit le minimum de la variance mixte, les dérivées du changement de variable réciproque, les identités de dérive et de diffusion et la correspondance des paramètres. Le théorème d’existence est formulé en coordonnée CIR. Ces identités algébriques ne réalisent à elles seules ni le changement de processus par Itô, ni le transport des densités de Sobolev.
+[ReciprocalCIR](../LSV/Calibration/V5/ReciprocalCIR.lean) établit le minimum de la variance mixte, les dérivées du changement de variable réciproque, les identités de dérive et de diffusion et la correspondance des paramètres.
+
+Pour $g_1=0$, [CIRLoading.Orders.reciprocal_existence](../LSV/Calibration/V5/ThreeHalvesTheorem.lean) réalise la loi choisie sur un couple indépendant prescrit $(\widehat B,B')$. La [réflexion](../LSV/Calibration/V5/ReciprocalSign.lean) porte à la fois sur le brownien et les approximations de l’intégrale. Le prix a pour bruit $-\rho\,d\widehat B+\sqrt{1-\rho^2}\,dB'$. La carte borélienne conserve $Y$ et la transformation $D=g_2^2/Y$ est adaptée et presque sûrement continue.
+
+$$
+dD_t=\left(\kappa D_t-\frac{\kappa\theta-\sigma^2}{g_2^2}D_t^2\right)dt
++\frac{\sigma}{g_2}D_t^{3/2}\,d\widehat B_t.
+$$
+
+La [preuve par sommes stochastiques](../LSV/Calibration/V5/ReciprocalLimit.lean) contrôle les restes de l’identité réciproque. On [retire les arrêts](../LSV/Calibration/V5/ReciprocalIto.lean) pour établir [l’EDS à toutes les dates simultanément](../LSV/Calibration/V5/ThreeHalves.lean), sans hypothèse de troisième moment. Le [dénominateur physique](../LSV/Calibration/V5/ThreeHalvesDrivers.lean) coïncide avec l’espérance de $D_t$ conditionnelle à $X_t$ à presque toute date. Les estimations globales de Sobolev portent sur la coordonnée CIR.
 
 ### Bergomi à un facteur (§2.5.3)
 
