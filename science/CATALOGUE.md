@@ -6311,6 +6311,40 @@ after `import DufetelleMath.MathematicalFinance.CIRContinuousPhysicalLaw`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Continuous path prices on the compensated Gaussian forward branch
+
+`dfm.finance.cir-compensated-path-forward` · Level B · Certified
+
+**Hypotheses.** Positive price scale below the order-independent frozen Gaussian cap, initial exponent and gamma shape above one, positive rate, volatility and horizon, jet index n at least two.
+
+**Conclusion.** The analytic forward state and its two scalar fields admit a joint realization with analytic corrections and continuous path laws. For each sufficiently small parameter the same law prices all finite grids of bounded signed marks, with the adjoint derivative and a quadratic remainder.
+
+**Formal proof.** Use the priced forward branch, verify the pricing reference on the initial intervals, and specialize the covariance jet identities to transfer the adjoint to path expectations.
+
+**Scope.** The parameter neighborhood can depend on the initial interval. The identity of one-date marginals with the calibrated states is a separate step. This makes no general uniqueness claim for path laws.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_pathForwardMarkets`
+after `import DufetelleMath.MathematicalFinance.CIRPathForwardBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPathForwardBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Continuous path prices on the pointwise stationary forward branch
+
+`dfm.finance.cir-stationary-path-forward` · Level B · Certified
+
+**Hypotheses.** Positive price scale below the stationary local cap, exponent and gamma shape above one, positive rate, volatility and horizon. Reference correlation strictly bounded away from unit modulus, continuous in time at each price, with bounded spatial derivatives through s+3, s at least four.
+
+**Conclusion.** The analytic forward state and its two scalar fields admit a joint realization with analytic corrections and continuous path laws. For each sufficiently small parameter the same law prices all finite grids of bounded signed marks, with the adjoint derivative and a quadratic remainder.
+
+**Formal proof.** Use the priced forward branch, verify the pricing reference on the initial intervals, and specialize the covariance jet identities to transfer the adjoint to path expectations.
+
+**Scope.** The duration is local, with a parameter neighborhood for each interval. The identity of one-date marginals with the calibrated states is a separate step. This makes no general uniqueness claim for path laws.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_pathForwardMarkets`
+after `import DufetelleMath.MathematicalFinance.CIRPathForwardBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPathForwardBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Continuous realization of the perturbed CIR pricing evolution
 
 `dfm.finance.cir-perturbed-continuous-path-law` · Level B · Certified
@@ -7328,6 +7362,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLocalPhysicalGarding`. [Lean 
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirFullLightEvolution_changeCenter`
 after `import DufetelleMath.MathematicalFinance.CIRFullLightEvolutionPriceCenters`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFullLightEvolutionPriceCenters.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Marginals of the price observation from the perturbed total trace
+
+`dfm.finance.cir-perturbed-market-marginal` · Level B · Certified
+
+**Hypotheses.** Shape above one, positive rate and duration, locally finite central light measure, field order at least two, a pricing reference positive in the interior with differentiable covariance, a joint correction profile and unique form adjoint at the parameter. A continuous path realizes that evolution and the proposed marginal family has a perturbed total trace.
+
+**Conclusion.** At this parameter the pushforward of the path law by evaluation is the prescribed state measure at every date, including the endpoints.
+
+**Formal proof.** Recover the time form profile and regularity from the pricing data, then identify the weak trace with the evolved unit density and use its formula for the state measures.
+
+**Scope.** A sufficient condition for marginal identification. The total trace can be constructed for a signed perturbed state with the prescribed physical data. Unrelated path laws are not covered.
+
+Lean declaration `DufetelleMath.MathematicalFinance.HasCIRPerturbedTotalTrace.marginal`
+after `import DufetelleMath.MathematicalFinance.CIRPerturbedMarketMarginal`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedMarketMarginal.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

@@ -14739,6 +14739,81 @@
         "dfm.finance.cir-perturbed-derivative-unique",
         "dfm.finance.cir-perturbed-jet-path-transfer"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-compensated-path-forward",
+      "title": "Continuous path prices on the compensated Gaussian forward branch",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirCompensatedGaussian_pathForwardMarkets",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPathForwardBranches",
+      "keywords": [
+        "CIR",
+        "forward state",
+        "continuous paths",
+        "analytic prices",
+        "compensated"
+      ],
+      "hypotheses": "Positive price scale below the order-independent frozen Gaussian cap, initial exponent and gamma shape above one, positive rate, volatility and horizon, jet index n at least two.",
+      "conclusion": "The analytic forward state and its two scalar fields admit a joint realization with analytic corrections and continuous path laws. For each sufficiently small parameter the same law prices all finite grids of bounded signed marks, with the adjoint derivative and a quadratic remainder.",
+      "proof": "Use the priced forward branch, verify the pricing reference on the initial intervals, and specialize the covariance jet identities to transfer the adjoint to path expectations.",
+      "limits": "The parameter neighborhood can depend on the initial interval. The identity of one-date marginals with the calibrated states is a separate step. This makes no general uniqueness claim for path laws.",
+      "related": [
+        "dfm.finance.cir-compensated-priced-forward",
+        "dfm.finance.cir-perturbed-jet-path-transfer"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-stationary-path-forward",
+      "title": "Continuous path prices on the pointwise stationary forward branch",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.cirPointwiseStationary_pathForwardMarkets",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPathForwardBranches",
+      "keywords": [
+        "CIR",
+        "forward state",
+        "continuous paths",
+        "analytic prices",
+        "stationary"
+      ],
+      "hypotheses": "Positive price scale below the stationary local cap, exponent and gamma shape above one, positive rate, volatility and horizon. Reference correlation strictly bounded away from unit modulus, continuous in time at each price, with bounded spatial derivatives through s+3, s at least four.",
+      "conclusion": "The analytic forward state and its two scalar fields admit a joint realization with analytic corrections and continuous path laws. For each sufficiently small parameter the same law prices all finite grids of bounded signed marks, with the adjoint derivative and a quadratic remainder.",
+      "proof": "Use the priced forward branch, verify the pricing reference on the initial intervals, and specialize the covariance jet identities to transfer the adjoint to path expectations.",
+      "limits": "The duration is local, with a parameter neighborhood for each interval. The identity of one-date marginals with the calibrated states is a separate step. This makes no general uniqueness claim for path laws.",
+      "related": [
+        "dfm.finance.cir-stationary-priced-forward",
+        "dfm.finance.cir-perturbed-jet-path-transfer"
+      ]
+    },
+    {
+      "id": "dfm.finance.cir-perturbed-market-marginal",
+      "title": "Marginals of the price observation from the perturbed total trace",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "status": "certified",
+      "guide": "docs/RECALIBRATION_V13.md",
+      "name": "DufetelleMath.MathematicalFinance.HasCIRPerturbedTotalTrace.marginal",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPerturbedMarketMarginal",
+      "keywords": [
+        "CIR",
+        "path marginal",
+        "total state",
+        "pricing reference",
+        "weak equation"
+      ],
+      "hypotheses": "Shape above one, positive rate and duration, locally finite central light measure, field order at least two, a pricing reference positive in the interior with differentiable covariance, a joint correction profile and unique form adjoint at the parameter. A continuous path realizes that evolution and the proposed marginal family has a perturbed total trace.",
+      "conclusion": "At this parameter the pushforward of the path law by evaluation is the prescribed state measure at every date, including the endpoints.",
+      "proof": "Recover the time form profile and regularity from the pricing data, then identify the weak trace with the evolved unit density and use its formula for the state measures.",
+      "limits": "A sufficient condition for marginal identification. The total trace can be constructed for a signed perturbed state with the prescribed physical data. Unrelated path laws are not covered.",
+      "related": [
+        "dfm.finance.cir-perturbed-total-marginal",
+        "dfm.finance.cir-perturbed-jet-path-transfer"
+      ]
     }
   ],
   "open_questions": [
