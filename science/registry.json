@@ -3536,6 +3536,80 @@
       "guide": "docs/CALIBRATION_CIR.md"
     },
     {
+      "id": "dfm.calibration.cir-young-measure-convergence",
+      "title": "Convergence in measure of the conditional CIR law and mean",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.FirstMoment.Young.in_measure",
+      "import_module": "LSV.Calibration.CIR.YoungConvergence",
+      "keywords": [
+        "CIR",
+        "Young measure",
+        "convergence in measure",
+        "first moment"
+      ],
+      "status": "certified",
+      "hypotheses": "A Young limit of the truncated sequence and an integrable initial factor.",
+      "conclusion": "The pairs of conditional laws and means converge in measure for the common price occupation measure to a Borel representative of the point of concentration.",
+      "proof": "Test the distance truncated at one against each value of a simple function approximating the limit and use the triangle inequality.",
+      "limits": "The selected subsequence and a compatible metric on the Polish space of pairs are used.",
+      "related": [
+        "dfm.calibration.cir-young-concentration",
+        "dfm.calibration.cir-young-limit"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-young-strong-mean",
+      "title": "Strong convergence of the CIR conditional means in L¹",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.FirstMoment.Young.strong_mean",
+      "import_module": "LSV.Calibration.CIR.YoungStrong",
+      "keywords": [
+        "CIR",
+        "conditional mean",
+        "strong convergence",
+        "uniform integrability"
+      ],
+      "status": "certified",
+      "hypotheses": "A Young limit and an integrable initial factor.",
+      "conclusion": "The integral of the absolute error of the conditional mean tends to zero.",
+      "proof": "Pass to almost everywhere convergent subsequences for the error capped by a constant plus the limiting mean. Bound the remainder by (39).",
+      "limits": "The conclusion concerns the first conditional moment of the chosen subsequence.",
+      "related": [
+        "dfm.calibration.cir-young-measure-convergence",
+        "dfm.calibration.cir-young-concentration"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
+      "id": "dfm.calibration.cir-first-joint-existence",
+      "title": "Calibrated CIR Fokker–Planck evolution with a first initial factor moment",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.CIR.FirstMoment.joint_existence",
+      "import_module": "LSV.Calibration.CIR.JointExistence",
+      "keywords": [
+        "CIR",
+        "Fokker–Planck",
+        "calibration",
+        "first moment",
+        "Borel correlation"
+      ],
+      "status": "certified",
+      "hypotheses": "A market satisfying (H) and (R), positive CIR parameters and an initial joint law with integrable exponential price and nonnegative integrable factor.",
+      "conclusion": "There is a narrowly continuous curve of laws with the prescribed prices, the conditional first moment and the nonlinear joint balance on every ambient smooth compact test at every date.",
+      "proof": "Combine the truncation construction and concentration with strong convergence of the conditional generator. Disintegrate the space-time law and integrate over every past time interval.",
+      "limits": "This is the measure-valued equation in Section 7.9. It does not assert absolute continuity of the joint occupation measure or a path realization.",
+      "related": [
+        "dfm.calibration.cir-young-measure-convergence",
+        "dfm.calibration.cir-young-strong-mean",
+        "dfm.calibration.cir-young-concentration"
+      ],
+      "guide": "docs/CALIBRATION_CIR.md"
+    },
+    {
       "id": "dfm.calibration.relative-variance-existence",
       "title": "Calibrated existence for a price rescaling of the interval model",
       "domain": "mathematical-finance",

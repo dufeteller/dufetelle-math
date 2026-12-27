@@ -964,3 +964,24 @@ end CIRClient
 #print axioms LSV.Calibration.CIR.FirstMoment.Young.calibration
 #print axioms LSV.Calibration.CIR.FirstMoment.Young.full_forty_one
 #print axioms LSV.Calibration.CIR.FirstMoment.Young.equation_forty_two
+
+namespace CIRClient
+
+theorem evolution_quarter (D : Market) :
+    Nonempty (FirstMoment.Evolution D quarter atZero) := by
+  have he : (atZero : Measure (ℝ × ℝ)) = Measure.dirac (0,0) := rfl
+  exact FirstMoment.joint_existence D quarter
+    (by rw [he]; exact integrable_dirac (by simp))
+    (zero_initial weighted.U).1
+    (by rw [he]; exact integrable_dirac (by simp))
+
+end CIRClient
+
+#print axioms CIRClient.evolution_quarter
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.point_ae
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.in_measure
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.strong_mean
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.strong_observable
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.generator_limit
+#print axioms LSV.Calibration.CIR.FirstMoment.Young.time_balance
+#print axioms LSV.Calibration.CIR.FirstMoment.joint_existence

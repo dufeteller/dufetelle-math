@@ -857,6 +857,23 @@ after `import LSV.Calibration.CIR.LimitCurve`. [Lean source](../LSV/Calibration/
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
+### Calibrated CIR Fokker–Planck evolution with a first initial factor moment
+
+`dfm.calibration.cir-first-joint-existence` · Level B · Certified
+
+**Hypotheses.** A market satisfying (H) and (R), positive CIR parameters and an initial joint law with integrable exponential price and nonnegative integrable factor.
+
+**Conclusion.** There is a narrowly continuous curve of laws with the prescribed prices, the conditional first moment and the nonlinear joint balance on every ambient smooth compact test at every date.
+
+**Formal proof.** Combine the truncation construction and concentration with strong convergence of the conditional generator. Disintegrate the space-time law and integrate over every past time interval.
+
+**Scope.** This is the measure-valued equation in Section 7.9. It does not assert absolute continuity of the joint occupation measure or a path realization.
+
+Lean declaration `LSV.Calibration.CIR.FirstMoment.joint_existence`
+after `import LSV.Calibration.CIR.JointExistence`. [Lean source](../LSV/Calibration/CIR/JointExistence.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
 ### Calibrated path law for a scalar price curve with score estimates
 
 `dfm.calibration.weak-score` · Level B · Certified
@@ -1041,6 +1058,23 @@ after `import LSV.Calibration.CIR.DynamicProfiles`. [Lean source](../LSV/Calibra
 
 Lean declaration `LSV.Calibration.CIR.Sequence.lowMass_strip`
 after `import LSV.Calibration.CIR.LowMass`. [Lean source](../LSV/Calibration/CIR/LowMass.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### Convergence in measure of the conditional CIR law and mean
+
+`dfm.calibration.cir-young-measure-convergence` · Level B · Certified
+
+**Hypotheses.** A Young limit of the truncated sequence and an integrable initial factor.
+
+**Conclusion.** The pairs of conditional laws and means converge in measure for the common price occupation measure to a Borel representative of the point of concentration.
+
+**Formal proof.** Test the distance truncated at one against each value of a simple function approximating the limit and use the triangle inequality.
+
+**Scope.** The selected subsequence and a compatible metric on the Polish space of pairs are used.
+
+Lean declaration `LSV.Calibration.CIR.FirstMoment.Young.in_measure`
+after `import LSV.Calibration.CIR.YoungConvergence`. [Lean source](../LSV/Calibration/CIR/YoungConvergence.lean)
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 
@@ -2350,6 +2384,23 @@ after `import LSV.Calibration.V5.StrongSolution`. [Lean source](../LSV/Calibrati
 
 Lean declaration `LSV.Calibration.CIR.Regularization.Family.Narrow.joint`
 after `import LSV.Calibration.CIR.FamilyJoint`. [Lean source](../LSV/Calibration/CIR/FamilyJoint.lean)
+
+[Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### Strong convergence of the CIR conditional means in L¹
+
+`dfm.calibration.cir-young-strong-mean` · Level B · Certified
+
+**Hypotheses.** A Young limit and an integrable initial factor.
+
+**Conclusion.** The integral of the absolute error of the conditional mean tends to zero.
+
+**Formal proof.** Pass to almost everywhere convergent subsequences for the error capped by a constant plus the limiting mean. Bound the remainder by (39).
+
+**Scope.** The conclusion concerns the first conditional moment of the chosen subsequence.
+
+Lean declaration `LSV.Calibration.CIR.FirstMoment.Young.strong_mean`
+after `import LSV.Calibration.CIR.YoungStrong`. [Lean source](../LSV/Calibration/CIR/YoungStrong.lean)
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
 

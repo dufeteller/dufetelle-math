@@ -364,6 +364,13 @@ open LSV.Calibration.CIR
 #check FirstMoment.Young.calibration
 #check FirstMoment.Young.full_forty_one
 #check FirstMoment.Young.equation_forty_two
+#check FirstMoment.Young.point_ae
+#check FirstMoment.Young.in_measure
+#check FirstMoment.Young.strong_mean
+#check FirstMoment.Young.strong_observable
+#check FirstMoment.Young.generator_limit
+#check FirstMoment.Young.time_balance
+#check FirstMoment.joint_existence
 ~~~
 
 ## Le bord du demi-axe
@@ -1194,7 +1201,7 @@ Sur l’espace fermé choisi pour (38), la [quantité continue bornée](../LSV/C
 
 Pour $f,g$ continus à support compact, on pose $R_f=K(f)$ et $S_g=K(yg)/m$ aux états admissibles. [Les deux coordonnées et le produit $R_f S_g$](../LSV/Calibration/CIR/YoungCoordinates.lean) convergent faiblement contre tout $w\in L^1(\beta)$ vers leurs moyennes respectives sous $\mathcal Y_z$. La preuve [approche le poids dans $L^1$](../LSV/Calibration/CIR/YoungWeights.lean), puis [compare les intégrales sur les états admissibles](../LSV/Calibration/CIR/YoungCompare.lean). Le remplacement de $m$ par $m+\delta$ dans [le quotient](../LSV/Calibration/CIR/YoungQuotient.lean) coûte au plus $\|g\|_\infty\delta/(m+\delta)$ pour $S_g$. Cette erreur tend vers zéro presque sûrement sous la mesure limite.
 
-[Young.weighted_covariance](../LSV/Calibration/CIR/YoungCross.lean) identifie la limite de l’intégrale du produit centré contre $w$ à l’intégrale de la covariance contre le même poids. [Young.criterion](../LSV/Calibration/CIR/YoungCriterion.lean) établit l’équivalence entre la concentration de $\mathcal Y_z$ en un seul couple presque partout et l’annulation de cette limite pour tous les poids intégrables et tous les tests lisses à support compact. Dans le sens direct, on évalue les moyennes au point de concentration. Dans le sens réciproque, on prend la covariance elle-même comme poids avant [le passage à la famille dénombrable](../LSV/Calibration/CIR/YoungDiagonal.lean). Le critère sépare cette identification de l’estimation de compensation (41) à déduire du bilan (40).
+[Young.weighted_covariance](../LSV/Calibration/CIR/YoungCross.lean) identifie la limite de l’intégrale du produit centré contre $w$ à l’intégrale de la covariance contre le même poids. [Young.criterion](../LSV/Calibration/CIR/YoungCriterion.lean) établit l’équivalence entre la concentration de $\mathcal Y_z$ en un seul couple presque partout et l’annulation de cette limite pour tous les poids intégrables et tous les tests lisses à support compact. Dans le sens direct, on évalue les moyennes au point de concentration. Dans le sens réciproque, on prend la covariance elle-même comme poids avant [le passage à la famille dénombrable](../LSV/Calibration/CIR/YoungDiagonal.lean). La preuve de (41) à partir de (40) est donnée ci-dessous.
 
 ## Équation scalaire (40) et passage à la limite avant la rigidité
 
@@ -1243,6 +1250,22 @@ M(z)=\int y\,K(z,dy)>0,\qquad S(z,dy)=\frac{y}{M(z)}K(z,dy)
 $$
 
 pour $\beta$-presque tout $z$. [Young.full_forty_one et Young.equation_forty_two](../LSV/Calibration/CIR/CenteredIdentity.lean) donnent ensuite (41) pour toute coupure continue à support compact en temps strictement positif et (42) simultanément pour tous les tests. La concentration concerne la sous-suite choisie. Elle n’établit pas l’unicité de la loi non linéaire.
+
+## Convergence en mesure et équation non linéaire du §7.9
+
+[FirstMoment.joint_existence](../LSV/Calibration/CIR/JointExistence.lean) construit une courbe de probabilités $\mu_t$ continue pour la convergence étroite, avec la bonne loi initiale, la marginale de prix prescrite à chaque date et une seconde coordonnée strictement positive presque sûrement à chaque date positive. Les hypothèses sur la loi initiale sont $E[e^{X_0}]<\infty$, $Y_0\ge0$ presque sûrement et $E[Y_0]<\infty$. La corrélation peut dépendre de $(t,x)$ de façon borélienne sous (R).
+
+1. [Young.point](../LSV/Calibration/CIR/YoungPoint.lean) fournit une version borélienne de $(K,M)$ à partir du barycentre de la mesure de Young. On pose $(K,M)=(\delta_1,1)$ sur un ensemble exceptionnel mesurable. Pour la mesure commune $\beta$, on a $dt\,\mu_t(dx,dy)=\beta(dt,dx) K(t,x,dy)$ et $M(t,x)=\int y\,K(t,x,dy)$ presque partout.
+2. On approche ce couple par des fonctions simples. [Les tests de distance tronquée à chaque valeur](../LSV/Calibration/CIR/YoungDistance.lean), pondérés par les indicatrices des fibres, passent à la limite par (38). L’inégalité triangulaire donne [la convergence en mesure du couple](../LSV/Calibration/CIR/YoungConvergence.lean). La preuve utilise une métrique compatible sur l’espace polonais des couples.
+3. [Young.strong_mean](../LSV/Calibration/CIR/YoungStrong.lean) établit $\int |M_n-M|\,d\beta\to0$. On [plafonne cette différence à $r+M$](../LSV/Calibration/CIR/YoungMean.lean). La partie écartée est majorée par $M_n1_{\{M_n>r\}}$, dont l’intégrale est uniformément petite par (39).
+4. [Young.strong_observable](../LSV/Calibration/CIR/YoungObservable.lean) donne la convergence dans $L^1(\beta)$ pour les observables bornées et continues le long des états admissibles, avec dépendance borélienne en $(t,x)$. Elle s’applique aux [trois types de tests de la loi conditionnelle](../LSV/Calibration/CIR/JointTests.lean). Dans [le générateur](../LSV/Calibration/CIR/JointGenerator.lean), l’identité du terme mixte du §7.8 donne une borne uniforme parce que $y f(x,y)$ reste borné pour les dérivées des tests à support compact.
+5. [Young.generator_limit](../LSV/Calibration/CIR/JointEquation.lean) contrôle l’erreur intégrée sur tout l’horizon. Les [poids $y/M$ et $y/\sqrt M$](../LSV/Calibration/CIR/JointMass.lean) ont pour moyennes conditionnelles $1$ et $\sqrt M$. On en déduit [l’intégrabilité du générateur](../LSV/Calibration/CIR/JointAction.lean) et [Young.time_balance](../LSV/Calibration/CIR/JointEvolution.lean) donne pour chaque $t\in[0,T]$
+
+$$
+\mu_t(\varphi)=\mu_0(\varphi)+\int_0^t\int L_{M(s,\cdot)}\varphi(x,y)\,\mu_s(dx,dy)\,ds.
+$$
+
+Le test $\varphi$ est lisse à support compact sur tout le plan, y compris au bord $y=0$. Le résultat porte ici sur la courbe de lois. La densité d’occupation et la réalisation sur les trajectoires sous ces seules hypothèses sont les étapes supplémentaires du théorème 1(i) anglais.
 
 ## Portée et vérification
 

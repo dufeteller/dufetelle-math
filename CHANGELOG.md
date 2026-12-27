@@ -23,6 +23,9 @@
   Prove the projected equation (40), the local compensation identity
   (41) and the covariance identities (42). Deduce concentration of the
   conditional law and mean along the extracted sequence.
+  Prove convergence in measure of this pair and strong convergence of
+  the means in L¹. Construct a calibrated solution to the nonlinear
+  Fokker–Planck equation with a first initial factor moment.
 
 - Add [CIR boundary estimates](docs/CALIBRATION_CIR.md), the sharp inverse
   moment threshold, the trace obstruction, conditional mass compensation
