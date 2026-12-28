@@ -197,3 +197,5 @@ This proof does not derive the remaining exponential price
 integral from the primitive assumptions. The weighted score
 condition still restricts the far wings. The proof is analytical,
 not a Lean certificate.
+
+[A moving price tail criterion](MOVING_PRICE_TAIL.md) separates mean regularity from intermittent score growth.
