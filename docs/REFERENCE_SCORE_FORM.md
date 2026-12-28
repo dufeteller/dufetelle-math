@@ -146,3 +146,5 @@ as a hypothesis on the model coefficients.
 None of these sufficient reference tests has been derived from
 (H), (L), (C) alone. Unbounded and degenerate joint models are
 not covered. This argument is analytical and not Lean-certified.
+
+[Local Gaussian tilting](LOCAL_GAUSSIAN_TILT.md) replaces the logarithmic moment uplift by a sufficiently large exponential parameter using polynomial score moments.
