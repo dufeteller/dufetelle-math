@@ -105,3 +105,5 @@ The scalar mass bound and the transformed supporting condition
 are not proved here from (H), (L), (C). This is an alternative
 conditional result, not a verification for the six applications.
 The proof is analytical and has not been checked by Lean.
+
+[Scalar upper hazard](SCALAR_UPPER_HAZARD.md) removes the scalar mass assumption with bounded transformed defect.
