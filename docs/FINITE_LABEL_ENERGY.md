@@ -171,3 +171,5 @@ This is an analytical argument without Lean verification. It
 strengthens the reference concentration rate relative to the
 single-center proof. It does not derive (1), (2) or the strip
 approximation from (H), (L), (C).
+
+[A variable spatial resolvent](VARIABLE_FACTOR_RESOLVENT.md) treats factor variance depending on price and factor under additional regularity.
