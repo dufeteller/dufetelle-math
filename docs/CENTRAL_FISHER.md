@@ -1,5 +1,7 @@
 # A uniform central scale estimate from positive-time energy
 
+[Price-current comparison](PRICE_CURRENT.md) uses this estimate for the joint initial trace under additional hypotheses.
+
 ## Result
 
 Use (H), a real factor, $X_0=x_0$ and any initial probability

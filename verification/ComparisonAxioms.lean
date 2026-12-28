@@ -299,3 +299,6 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.score_mean
 #check @LSV.Calibration.Comparison.BlowUp.score_gap
 #check @LSV.Calibration.Comparison.BlowUp.score_scaling
+#check @LSV.Calibration.Comparison.BlowUp.tilted_factor_generator
+#check @LSV.Calibration.Comparison.BlowUp.tilted_price_production
+#check @LSV.Calibration.Comparison.BlowUp.tilted_price_absorb

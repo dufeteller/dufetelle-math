@@ -573,4 +573,31 @@ theorem score_scaling {r : ℝ} (hr : 0 < r) (g : ℝ) :
   field_simp
   <;> ring
 
+
+/-- The factor generator's two mixed derivatives cancel after tilting.
+Here g and j are the first and second derivatives of the log ratio. -/
+theorem tilted_factor_generator (v w u d b f l m g j : ℝ) :
+    f * (d * (u*l + 2*w*g + v*j) + 2*b*(w*l + v*g)) -
+      (d * (u*(f-m) + 2*w*(f*g) + v*(f*(j+g^2))) +
+        2*b*(w*(f-m) + v*(f*g))) =
+    (d*u + 2*b*w)*(f*l-f+m) - d*v*f*g^2 := by
+  ring
+
+/-- Integrated price production. H is the integral of hD, R that
+of hs, and the zero mass of the residual current gives aH = -R. -/
+theorem tilted_price_production {a H R : ℝ} (ha : 0 < a)
+    (hc : a*H = -R) (Q W b e L Z : ℝ) :
+    -a*Q - b*e*H + e*W + b*e^2/a*R + L*Z =
+      -a*Q + b*e/a*R + e*W + b*e^2/a*R + L*Z := by
+  have hr : R = -(a*H) := by linarith
+  rw [hr]
+  field_simp
+  <;> ring
+
+/-- Absorb the mixed current error while retaining half the dissipation. -/
+theorem tilted_price_absorb {c : ℝ} (hc : 0 < c) (X B S K : ℝ) :
+    -c*X^2 + K*B*S*X ≤ -(c/2)*X^2 + K^2*B^2*S^2/(2*c) := by
+  field_simp
+  <;> nlinarith [sq_nonneg (c*X-K*B*S)]
+
 end LSV.Calibration.Comparison.BlowUp
