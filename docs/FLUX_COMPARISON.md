@@ -136,6 +136,8 @@ The [log-variance coordinate](LOG_VARIANCE.md) improves the ratio range for fixe
 
 The [rank-one correction](RANK_ONE.md) extends the range beyond the common diagonal obstruction.
 
+The [shifted price resolvent](VARIABLE_DIFFUSION.md) allows spatially varying, uniformly elliptic factor variance.
+
 ## Verification and provenance
 
 ```sh

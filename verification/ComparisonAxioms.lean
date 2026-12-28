@@ -63,3 +63,5 @@ open LSV.Calibration.Comparison
 
 #check @LSV.Calibration.Comparison.Fredholm.uniform
 #check @LSV.Calibration.Comparison.Fredholm.mixture_stability
+
+#check @LSV.Calibration.Comparison.VariableDiffusion.uniform_reserve

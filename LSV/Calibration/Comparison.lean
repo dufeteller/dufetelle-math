@@ -25,6 +25,7 @@ import LSV.Calibration.Comparison.TailIdentity
 import LSV.Calibration.Comparison.SymmetricTail
 import LSV.Calibration.Comparison.TotalVariation
 import LSV.Calibration.Comparison.V5Flux
+import LSV.Calibration.Comparison.VariableDiffusion
 
 /-! Comparison of calibrated laws, local coercivity and conditional initial estimates.
 The scope and separate analytical inputs are described in `docs/FLUX_COMPARISON.md`. -/
