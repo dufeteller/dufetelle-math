@@ -91,3 +91,6 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.ReferenceMetric.price_reserve
 #check @LSV.Calibration.Comparison.ReferenceMetric.averaged_gap
 #check @LSV.Calibration.Comparison.ReferenceMetric.derivative_contraction
+
+#check @LSV.Calibration.Comparison.ApproximateReference.split
+#check @LSV.Calibration.Comparison.ApproximateReference.perturbation_reserve

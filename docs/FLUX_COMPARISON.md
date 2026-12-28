@@ -154,6 +154,8 @@ The [signed mixed derivative split](ENTROPY_SPLIT.md) gives a relative entropy c
 
 The [reference-density metric](REFERENCE_METRIC.md) compares arbitrary calibrated weak competitors with a log-Lipschitz reference, including path laws.
 
+The [approximate reference](APPROXIMATE_REFERENCE.md) permits a point initial factor and needs no derivatives of the actual conditional density.
+
 ## Verification and provenance
 
 ```sh
