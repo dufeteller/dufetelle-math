@@ -9,6 +9,7 @@ https://github.com/dufeteller/dufetelle-math
 import LSV.Calibration.Comparison.AffineTail
 import LSV.Calibration.Comparison.BoundaryDiffusion
 import LSV.Calibration.Comparison.Coercivity
+import LSV.Calibration.Comparison.EntropySplit
 import LSV.Calibration.Comparison.ExponentialTails
 import LSV.Calibration.Comparison.FluxStability
 import LSV.Calibration.Comparison.FluxVariation

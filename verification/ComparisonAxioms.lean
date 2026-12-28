@@ -84,3 +84,6 @@ open LSV.Calibration.Comparison
 
 #check @LSV.Calibration.Comparison.ThreeLevel.no_common_metric
 #check @LSV.Calibration.Comparison.ThreeLevel.chord_pair
+
+#check @LSV.Calibration.Comparison.EntropySplit.signed_split
+#check @LSV.Calibration.Comparison.EntropySplit.section_estimate

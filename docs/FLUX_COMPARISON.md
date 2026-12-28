@@ -150,6 +150,8 @@ The [one-sided comparison](ONE_SIDED_TAIL.md) clips the power weight and control
 
 The [three-level certificate](THREE_LEVEL.md) rules out a fixed positive definite quadratic flux pairing on arbitrary sections even for a bounded smooth multiplier.
 
+The [signed mixed derivative split](ENTROPY_SPLIT.md) gives a relative entropy comparison under conditional score bounds, with a smooth calibrated example.
+
 ## Verification and provenance
 
 ```sh
