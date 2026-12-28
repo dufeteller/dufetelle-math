@@ -1,5 +1,7 @@
 # An integrated variance bound via exponential tilts of the price
 
+[Normalized tilts](NORMALIZED_TILTS.md) give an estimate averaged over tilted laws for general (H).
+
 ## Scope and estimate
 
 Here specialize the target to $a(t,x)=a_0(t)b(x)$ with positive

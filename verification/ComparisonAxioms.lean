@@ -376,3 +376,6 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.wing_tilt_gaussian
 #check @LSV.Calibration.Comparison.BlowUp.wing_tilt_integrated
 #check @LSV.Calibration.Comparison.BlowUp.wing_spike_fraction
+#check @LSV.Calibration.Comparison.BlowUp.target_tilt_split
+#check @LSV.Calibration.Comparison.BlowUp.target_tilt_absorb
+#check @LSV.Calibration.Comparison.BlowUp.target_tilt_average
