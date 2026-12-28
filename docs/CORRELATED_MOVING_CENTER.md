@@ -167,3 +167,5 @@ has infinite price supremum for nonzero correlation. This verifies
 the relevance of the center but does not establish (1) for
 general nonlinear data. The proof is analytical without Lean
 verification and does not settle the six families under (H), (L), (C).
+
+[Common projection of both fluxes](COMMON_MIXED_PROJECTION.md) removes condition (2) globally and weakens the strip regularity assumption.
