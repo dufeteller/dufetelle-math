@@ -120,3 +120,8 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.LevelMetric.mass_sq
 #check @LSV.Calibration.Comparison.LevelMetric.cdf_coercivity
 #check @LSV.Calibration.Comparison.LevelMetric.absorb_cutoff
+#check @LSV.Calibration.Comparison.LogLevel.riccati
+#check @LSV.Calibration.Comparison.LogLevel.one_sided_gap
+#check @LSV.Calibration.Comparison.LogLevel.transformed_product
+#check @LSV.Calibration.Comparison.LogLevel.cut_gap
+#check @LSV.Calibration.Comparison.LogLevel.uniform_frequency

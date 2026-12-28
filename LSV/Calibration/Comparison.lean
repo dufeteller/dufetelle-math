@@ -24,6 +24,7 @@ import LSV.Calibration.Comparison.HeatPotential
 import LSV.Calibration.Comparison.InitialTrace
 import LSV.Calibration.Comparison.LawComparison
 import LSV.Calibration.Comparison.LevelMetric
+import LSV.Calibration.Comparison.LogLevel
 import LSV.Calibration.Comparison.LogVariance
 import LSV.Calibration.Comparison.MomentObstruction
 import LSV.Calibration.Comparison.OneSidedTail

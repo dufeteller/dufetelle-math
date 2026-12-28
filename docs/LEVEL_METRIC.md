@@ -1,5 +1,7 @@
 # Ancient rigidity by cumulative levels
 
+The [logarithmic metric](LOG_LEVEL.md) extends the theorem below to logarithmic contrast less than pi.
+
 For the [frozen problem](BLOW_UP.md), assume $0<a\le V_0\le b$
 and $\log(b/a)<2$. Here $a,b$ denote level bounds only.
 Every ancient probability kernel solution on the whole price line is
