@@ -152,3 +152,5 @@ linear metric transfer. This is a section-level obstruction only,
 not a pair of solutions of the calibrated equations.
 
 These are analytical calculations. They have not been checked in Lean.
+
+[Factor primitive transfer](FACTOR_PRIMITIVE.md) uses factor dissipation instead of the conditional inverse mean cost.
