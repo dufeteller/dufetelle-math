@@ -222,3 +222,8 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.SplitPrice.profile_restart
 #check @LSV.Calibration.Comparison.SplitPrice.profile_pressure
 #check @LSV.Calibration.Comparison.SplitPrice.profile_margin
+#check @LSV.Calibration.Comparison.SplitPrice.feedback_product
+#check @LSV.Calibration.Comparison.SplitPrice.level_product
+#check @LSV.Calibration.Comparison.SplitPrice.level_shift
+#check @LSV.Calibration.Comparison.SplitPrice.noise_commutator
+#check @LSV.Calibration.Comparison.SplitPrice.feedback_margin

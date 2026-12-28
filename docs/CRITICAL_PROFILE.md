@@ -1,5 +1,7 @@
 # Nonmonotone multiplier perturbations at the critical first weight
 
+[Nonlinear factor dynamics](NONLINEAR_FACTOR.md) allow price feedback and level-dependent noise.
+
 ## Statement
 
 Keep the assumptions of [the pairwise comparison](SEGMENT_COMPARISON.md)

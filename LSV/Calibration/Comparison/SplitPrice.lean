@@ -209,4 +209,28 @@ theorem profile_margin {x y k a e : ℝ} (he : 0 ≤ e)
     mul_nonneg he (sq_nonneg y),
     mul_le_mul_of_nonneg_right hk (add_nonneg (sq_nonneg x) (sq_nonneg y))]
 
+
+/-- Product rule for the feedback term in the price primitive. -/
+theorem feedback_product (f df u du r dr s : ℝ) :
+    (df*u+f*du-(dr+s))-(df*u-dr) = f*du-s := by ring
+
+/-- Principal diffusion product in the lower split test. -/
+theorem level_product (w z dz : ℝ) :
+    (dz+z)*((1-w)*dz-(1+w)*z) =
+    (1-w)*dz^2-2*w*z*dz-(1+w)*z^2 := by ring
+
+/-- Shift of the exponential convolution after integration by parts. -/
+theorem level_shift (p k u a : ℝ) :
+    u-(p-1+k)*a+k*a = u+(1-p)*a := by ring
+
+/-- Cancellation of the local term in the Euler commutator. -/
+theorem noise_commutator (p h f a b c : ℝ) :
+    -p*((h*f-p*b-c)-h*(f-p*a)) = -p*(p*h*a-p*b-c) := by ring
+
+/-- The extra feedback cost can use an arbitrarily small reserve. -/
+theorem feedback_margin {t : ℝ} (ht : 0 < t) (u v C : ℝ) :
+    2*C*u*v ≤ t*v^2+(C*u)^2/t := by
+  have h := cutoff_absorb ht (C*u) v
+  linarith
+
 end LSV.Calibration.Comparison.SplitPrice
