@@ -1,5 +1,7 @@
 # Returning Gaussian windows to Lebesgue measure under (H)
 
+[The reciprocal-tail test](RECIPROCAL_TAIL.md) gives a quantitative rate and controls the radius dependence.
+
 ## Result
 
 In the bounded real-factor setting of [Gaussian windows](GAUSSIAN_WINDOWS.md)

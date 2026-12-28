@@ -1284,4 +1284,48 @@ theorem hazard_test_transfer {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   simp only [abs_mul]
   exact mul_le_mul_of_nonneg_right (hf x) (abs_nonneg _)
 
+
+/-- Leading terms after testing the joint first moment by the
+reciprocal of the price tail, including its time derivative. -/
+theorem reciprocal_tail_split (a b e n w r g s : ℝ) :
+    r*(a*w*(r^2+s*g-e*s*r)-n*(a*r^2-s*a*g-s*b*r)) =
+      a*r^3*(w-n)+s*a*r*(w+n)*g+s*(b*n-e*a*w)*r^2 := by
+  ring
+
+/-- The outgoing cutoff makes the transport entropy flux nonpositive. -/
+theorem reciprocal_tail_outflow {a d p r L : ℝ} (ha : 0 ≤ a)
+    (hd : d ≤ 0) (hp : p ≤ r^2*L) :
+    a*d*(r^2*L-p) ≤ 0 :=
+  mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonneg_of_nonpos ha hd)
+    (sub_nonneg.mpr hp)
+
+/-- Split the spatial derivative cost into the entropy dissipation
+and a cubic moment. -/
+theorem reciprocal_tail_young {r : ℝ} (hr : 0 ≤ r) (g : ℝ) :
+    2*r*|g| ≤ g^2/(1+r)+(1+r)^3 := by
+  have hp : 0 < 1+r := by linarith
+  have hs := sq_nonneg (|g|-r*(1+r))
+  rw [sub_sq, sq_abs] at hs
+  have hx : 0 ≤ (1+r)^2*(1+2*r) := by positivity
+  have h : 2*r*|g|-(1+r)^3 ≤ g^2/(1+r) := by
+    apply (le_div_iff₀ hp).2
+    linarith
+  linarith
+
+/-- From a cubic-weighted estimate to an unweighted variance bound. -/
+theorem reciprocal_tail_remove {c r d : ℝ} (hc : 0 ≤ c)
+    (hr : c ≤ r) (hd : 0 ≤ d) : c^3*d ≤ r^3*d := by
+  gcongr
+
+/-- Integrate the pointwise lower bound on the weighted cost. -/
+theorem reciprocal_tail_integral {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    {f r : Ω → ℝ} {c : ℝ} (hc : 0 < c)
+    (hf : Integrable f μ) (hr : ∀ x, c ≤ r x) (hp : ∀ x, 0 ≤ f x)
+    (hi : Integrable (fun x => (r x)^3*f x) μ) :
+    (∫ x, f x ∂μ) ≤ (∫ x, (r x)^3*f x ∂μ)/c^3 := by
+  apply (le_div_iff₀ (by positivity : 0 < c^3)).2
+  rw [mul_comm, ← integral_const_mul]
+  exact integral_mono (hf.const_mul _) hi
+    (fun x => reciprocal_tail_remove hc.le (hr x) (hp x))
+
 end LSV.Calibration.Comparison.BlowUp

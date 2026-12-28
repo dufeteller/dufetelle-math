@@ -395,3 +395,8 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.hazard_inverse_difference
 #check @LSV.Calibration.Comparison.BlowUp.hazard_window_square
 #check @LSV.Calibration.Comparison.BlowUp.hazard_test_transfer
+#check @LSV.Calibration.Comparison.BlowUp.reciprocal_tail_split
+#check @LSV.Calibration.Comparison.BlowUp.reciprocal_tail_outflow
+#check @LSV.Calibration.Comparison.BlowUp.reciprocal_tail_young
+#check @LSV.Calibration.Comparison.BlowUp.reciprocal_tail_remove
+#check @LSV.Calibration.Comparison.BlowUp.reciprocal_tail_integral
