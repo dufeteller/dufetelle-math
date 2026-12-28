@@ -449,3 +449,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.outward_first_order
 #check @LSV.Calibration.Comparison.BlowUp.outward_time_square
 #check @LSV.Calibration.Comparison.BlowUp.outward_score_square
+#check @LSV.Calibration.Comparison.BlowUp.forecast_split
+#check @LSV.Calibration.Comparison.BlowUp.forecast_upper
+#check @LSV.Calibration.Comparison.BlowUp.forecast_scale
+#check @LSV.Calibration.Comparison.BlowUp.forecast_contradiction

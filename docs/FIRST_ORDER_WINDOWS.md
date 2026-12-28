@@ -107,3 +107,5 @@ reference solution, not model examples.
 Lean checks the first-order cancellation and the scalar weight
 arithmetic. The weak identity, score estimates and comparison
 remain analytical.
+
+[The finite-step criterion](SCALAR_FORECAST.md) uses increments and scalar price transitions instead of derivative envelopes.

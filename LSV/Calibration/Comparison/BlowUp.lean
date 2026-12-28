@@ -1753,4 +1753,30 @@ theorem outward_score_square {s z X m b E : ℝ}
         (mul_le_mul hm hk hb (sq_nonneg _)) (by positivity)
     _ = _ := by field_simp
 
+/-- Split the endpoint product using a conditional covariance.
+Only the forecast increment has to be controlled from above. -/
+theorem forecast_split (joint w1 w0 n1 n0 c : ℝ) :
+    joint-c*w1-w0*(n0-c) =
+      (joint-w1*n1)+w1*(n1-n0)+(w1-w0)*(n0-c) := by ring
+
+/-- A nonnegative test preserves a one-sided forecast error. -/
+theorem forecast_upper {w1 w0 n1 n0 c eps osc : ℝ}
+    (hw : 0 ≤ w1) (hm : w0 ≤ w1) (hn : n1-n0 ≤ eps)
+    (hc : n0-c ≤ osc) :
+    w1*(n1-n0)+(w1-w0)*(n0-c) ≤ w1*eps+(w1-w0)*osc :=
+  add_le_add (mul_le_mul_of_nonneg_left hn hw)
+    (mul_le_mul_of_nonneg_left hc (sub_nonneg.mpr hm))
+
+/-- The covariance costs one power of radius, the forecast two. -/
+theorem forecast_scale {t R : ℝ} (hr : 0 < R) (eps : ℝ) :
+    (t/R)*t*(eps/R)+t^2*(eps/R^2) = 2*eps*(t/R)^2 := by
+  field_simp
+  ring
+
+/-- Local curvature production contradicts the endpoint budget. -/
+theorem forecast_contradiction {delta mass gain loss : ℝ}
+    (hm : 0 < mass) (hl : loss < delta)
+    (h1 : delta*mass ≤ gain) (h2 : gain ≤ loss*mass) : False :=
+  (not_lt_of_ge (h1.trans h2)) (mul_lt_mul_of_pos_right hl hm)
+
 end LSV.Calibration.Comparison.BlowUp
