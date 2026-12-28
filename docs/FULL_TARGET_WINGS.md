@@ -1,5 +1,7 @@
 # Initial comparison for the full price target (H)
 
+[The level-set comparison](INITIAL_LEVEL_SET.md) removes injectivity and explains the necessary restriction on initial laws.
+
 ## Statement
 
 In [the initial wings theorem](INITIAL_WINGS.md) drop the assumption

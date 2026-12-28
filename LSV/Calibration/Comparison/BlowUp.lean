@@ -386,4 +386,42 @@ theorem wing_affine_slope {a b : ℝ}
     constructor <;> linarith
   exact abs_eq_zero.mp hz
 
+
+/-- The inverse moment defect controls the multiplier dispersion,
+even when the level set contains several factor values. -/
+theorem level_dispersion {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} [IsProbabilityMeasure μ] {v : Ω → ℝ} {m : ℝ}
+    (hv : ∀ x, 0 < v x) (hi : Integrable v μ)
+    (hj : Integrable (fun x => 1 / v x) μ)
+    (hm : (∫ x, v x ∂μ) = m) :
+    (∫ x, (v x-m)^2/v x ∂μ) = m*(m*(∫ x, 1 / v x ∂μ)-1) := by
+  have hf : (fun x => (v x-m)^2/v x) =
+      (fun x => (v x-2*m)+m^2*(1/v x)) :=
+    funext fun x => wing_square (hv x) m
+  have h₁ := hi.sub (integrable_const (μ := μ) (2*m))
+  have h₂ := hj.const_mul (m^2)
+  rw [hf, integral_add h₁ h₂, integral_sub hi (integrable_const (2*m)),
+    integral_const_mul, hm]
+  have hc : (∫ _ : Ω, 2*m ∂μ) = 2*m := by simp
+  rw [hc]
+  ring
+
+/-- Dual estimate for the mean term against the level weight. -/
+theorem level_dual (r u d : ℝ) :
+    (u-r*d)^2 ≤ (u^2+r^2)*(1+d^2) := by
+  linarith [sq_nonneg (u*d+r)]
+
+/-- A translated profile with increment b preserves the weight
+up to a quadratic loss in the rescaled shift. -/
+theorem level_shift_bound {r u b t : ℝ} (hb : b^2 ≤ r^2*t^2) :
+    r^2+(u+b)^2 ≤ 2*(1+t^2)*(r^2+u^2) := by
+  linarith [sq_nonneg (u-b), sq_nonneg r, sq_nonneg (t*u)]
+
+/-- Combine two estimates on the overlap with a common mixed flux. -/
+theorem level_blend {s a b c d : ℝ} (hs : 0 ≤ s) (hu : s ≤ 1)
+    (ha : a ≤ b) (hc : c ≤ d) :
+    (1-s)*a+s*c ≤ (1-s)*b+s*d :=
+  add_le_add (mul_le_mul_of_nonneg_left ha (sub_nonneg.mpr hu))
+    (mul_le_mul_of_nonneg_left hc hs)
+
 end LSV.Calibration.Comparison.BlowUp

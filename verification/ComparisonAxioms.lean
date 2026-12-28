@@ -279,3 +279,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.wing_strip
 #check @LSV.Calibration.Comparison.BlowUp.wing_time_ratio
 #check @LSV.Calibration.Comparison.BlowUp.wing_affine_slope
+#check @LSV.Calibration.Comparison.BlowUp.level_dispersion
+#check @LSV.Calibration.Comparison.BlowUp.level_dual
+#check @LSV.Calibration.Comparison.BlowUp.level_shift_bound
+#check @LSV.Calibration.Comparison.BlowUp.level_blend
