@@ -715,4 +715,42 @@ theorem orthogonal_mean_derivative {m : ℝ} (hm : 0 < m) (n u w : ℝ) :
   field_simp
   <;> ring
 
+
+/-- Both integrations by parts have the same integrated value. -/
+theorem signed_mixed_integral {x y t : ℝ} (hx : x = t) (hy : y = t) :
+    4*x-2*y = 2*t := by
+  linarith
+
+/-- Here s is the positive square root of n/m. The derivative
+remainder e is kept explicit for the conditional estimate. -/
+theorem signed_mixed_coefficient {s g b e : ℝ} (hs : 0 < s)
+    (hg : 2*s*g = s^2*b+e) (c : ℝ) :
+    4*c*g = 2*(s*c)*b+2*c*e/s := by
+  have he : e = 2*s*g-s^2*b := by linarith
+  rw [he]
+  field_simp
+  <;> ring
+
+/-- Both quadratic terms now involve exactly the same price score. -/
+theorem signed_mixed_center (a c d u z b : ℝ) :
+    -a*u^2-2*c*u*z-d*z^2+a*b*u+2*c*b*z =
+      -(a*(u-b)^2+2*c*(u-b)*z+d*z^2)-b*(a*(u-b)) := by
+  ring
+
+/-- Taking the conditional expectation of the adjusted price score. -/
+theorem signed_marginal_center {m : ℝ} (hm : 0 < m)
+    (a vu u b : ℝ) (hb : m*b = vu-m*u) :
+    a/m*(vu-b*m) = a*u := by
+  have hv : vu = m*b+m*u := by linarith
+  rw [hv]
+  field_simp
+  <;> ring
+
+/-- Retain half of the strict correlation gap. -/
+theorem signed_mixed_absorb {k : ℝ} (hk : k < 1) (D r : ℝ) :
+    -(1-k)*D^2+r*D ≤ -((1-k)/2)*D^2+r^2/(2*(1-k)) := by
+  have hp : 0 < 1-k := sub_pos.mpr hk
+  field_simp
+  <;> linarith [sq_nonneg ((1-k)*D-r)]
+
 end LSV.Calibration.Comparison.BlowUp

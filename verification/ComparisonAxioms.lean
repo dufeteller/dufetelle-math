@@ -319,3 +319,8 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.orthogonal_factor_square
 #check @LSV.Calibration.Comparison.BlowUp.orthogonal_flux_cost
 #check @LSV.Calibration.Comparison.BlowUp.orthogonal_mean_derivative
+#check @LSV.Calibration.Comparison.BlowUp.signed_mixed_integral
+#check @LSV.Calibration.Comparison.BlowUp.signed_mixed_coefficient
+#check @LSV.Calibration.Comparison.BlowUp.signed_mixed_center
+#check @LSV.Calibration.Comparison.BlowUp.signed_marginal_center
+#check @LSV.Calibration.Comparison.BlowUp.signed_mixed_absorb

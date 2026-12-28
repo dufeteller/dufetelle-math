@@ -1,5 +1,7 @@
 # Ordinary relative entropy with an orthogonal price projection
 
+The [signed mixed flux proof](SIGNED_MIXED.md) removes the dispersion threshold below while retaining the score assumption.
+
 ## Conditional path uniqueness
 
 Use [the joint trace hypotheses](MIXED_TRACE.md) for two calibrated
