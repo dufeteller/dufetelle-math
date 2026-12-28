@@ -147,3 +147,5 @@ $Q(t,x)\le C_{a_*}tq(t,x)/(1+x)$ for small times. Consequently
 that alternative comparison applies under its own assumptions,
 including the joint score bound and mean gradient requirement,
 without differentiability of $\sigma$ beyond Lipschitz continuity.
+
+[Switching profiles](SWITCHING_PRICE.md) allow infinitely many spatial profile changes at the initial date using a conditional variance in the score calculation.
