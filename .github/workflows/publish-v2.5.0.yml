@@ -1,0 +1,63 @@
+name: Publish verified DufetelleMath 2.5.0 release
+
+on:
+  push:
+    branches: [release/v2.5.0]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.repository == 'dufeteller/dufetelle-math' && github.ref == 'refs/heads/release/v2.5.0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RELEASE_SHA: 64c22a5a4e81f0fa30f3696a3dde344c87f41c0d
+      RELEASE_TAG: v2.5.0
+    steps:
+      - name: Check out verified release source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 64c22a5a4e81f0fa30f3696a3dde344c87f41c0d
+          persist-credentials: false
+      - name: Validate release version and exact target
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$RELEASE_SHA"
+          test "$(git rev-parse HEAD^{tree})" = "9b0e8aa1d852cec026d24b565f056b61ae4276a7"
+          grep -Fx 'version = "2.5.0"' lakefile.toml
+          grep -Fx 'version: "2.5.0"' CITATION.cff
+      - name: Publish release on the verified commit
+        shell: bash
+        run: |
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Release already exists; not overwriting"
+          else
+            if gh api "repos/$GH_REPO/git/ref/tags/$RELEASE_TAG" >/dev/null 2>&1; then
+              echo "Tag already exists; refusing to overwrite or publish an unexpected ref" >&2
+              exit 1
+            fi
+            gh release create "$RELEASE_TAG" --target "$RELEASE_SHA" --title "DufetelleMath 2.5.0" --notes-file - --latest <<'NOTES'
+          ## Recalibration LSV V13
+          
+          DufetelleMath 2.5.0 integrates 580 selected scientific catalogue entries from Recalibration LSV V13: **572 theorems and 8 definitions**, in addition to the 194 existing entries (774 in total).
+          
+          - Common import: `DufetelleMath.MathematicalFinance.RecalibrationV13`.
+          - [Scientific scope and hypotheses](https://github.com/dufeteller/dufetelle-math/blob/64c22a5a4e81f0fa30f3696a3dde344c87f41c0d/docs/RECALIBRATION_V13.md).
+          - [Exact Lean declarations and import paths](https://github.com/dufeteller/dufetelle-math/blob/64c22a5a4e81f0fa30f3696a3dde344c87f41c0d/docs/RECALIBRATION_V13_RESULTS.tsv).
+          - Historical public interfaces and pinned Lean/Mathlib dependencies preserved.
+          
+          ## Verification
+          
+          The full [integration audit](https://github.com/dufeteller/dufetelle-math/actions/runs/52228832619) and the [final release-candidate audit](https://github.com/dufeteller/dufetelle-math/actions/runs/52334712083) passed, including all 6,190 configured modules, V13 checks, transitive axiom checks, compatibility and independent Git installation. The merged source tree is identical to the validated candidate.
+          
+          This release contains a selected set of main and auxiliary results, not a certificate of every numbered theorem in V13. Nonlinear uniqueness across distinct calibrated mean fields is not claimed.
+          
+          Citation: use this tag or exact commit. The project concept DOI is [10.5281/zenodo.24694795](https://doi.org/10.5281/zenodo.24694795); the version-specific Zenodo archive for 2.5.0 is not yet assigned.
+          NOTES
+          fi
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/$RELEASE_TAG" --jq .object.sha)" = "$RELEASE_SHA"
+          gh release view "$RELEASE_TAG" --json tagName,name,isDraft,isPrerelease,url
