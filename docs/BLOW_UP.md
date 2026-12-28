@@ -4,6 +4,8 @@ This is a partial rigidity result for the [parabolic metric](PARABOLIC_METRIC.md
 approach. It applies to arbitrary finite contrast. It neither assumes a
 finite set of factor values nor differentiates the multiplier in the factor.
 
+[An entropy comparison](ANCIENT_ENTROPY.md) gives another rigidity test without similarity, under quantitative decay in the past.
+
 ## The frozen problem
 
 Let $P$ be a probability kernel on the real factor line and let $V_0$

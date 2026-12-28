@@ -250,3 +250,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.SplitPrice.atom_price_loss
 #check @LSV.Calibration.Comparison.SplitPrice.atom_generator
 #check @LSV.Calibration.Comparison.SplitPrice.atom_lyapunov
+#check @LSV.Calibration.Comparison.BlowUp.entropy_ratio
+#check @LSV.Calibration.Comparison.BlowUp.entropy_flux
+#check @LSV.Calibration.Comparison.BlowUp.entropy_young
+#check @LSV.Calibration.Comparison.BlowUp.gaussian_reserve

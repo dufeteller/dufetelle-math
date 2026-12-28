@@ -114,4 +114,35 @@ theorem tangent_vanishes {Ω : Type*} [MeasurableSpace Ω]
     rw [he]
     exact integral_nonneg (fun _ => abs_nonneg _)
 
+
+/-- Weighted entropy comparison after division by the mean. -/
+theorem entropy_ratio {a b m f g : ℝ} (ha : 0 < a) (hm : a ≤ m)
+    (hb : m ≤ b) (hg : 0 ≤ g) (hl : a*f ≤ m*g) (hu : m*g ≤ b*f) :
+    a/b*f ≤ g ∧ g ≤ b/a*f := by
+  have hp := lt_of_lt_of_le (lt_of_lt_of_le ha hm) hb
+  rw [div_mul_eq_mul_div, div_mul_eq_mul_div, div_le_iff₀ hp, le_div_iff₀ ha]
+  constructor
+  · linarith [mul_le_mul_of_nonneg_right hb hg]
+  · linarith [mul_le_mul_of_nonneg_right hm hg]
+
+/-- The entropy flux uses a derivative of the weighted numerator
+and a compensating derivative of the normalizer. -/
+theorem entropy_flux (A m r dm dA : ℝ) :
+    ((dA-dm)*m-(A-m+r)*dm)+(r-m)*dm = dA*m-A*dm-m*dm := by ring
+
+/-- Scalar cancellation for the regularized entropy dissipation. -/
+theorem entropy_young {a : ℝ} (ha : 0 < a) (x y : ℝ) :
+    -(y^2)/(4*a) ≤ a*x^2-y*x := by
+  have hp : 0 < 4*a := by positivity
+  apply (div_le_iff₀ hp).2
+  linarith [sq_nonneg (2*a*x-y)]
+
+/-- Sign of the Gaussian supersolution residual after multiplication
+by the positive denominator 4 u² r². -/
+theorem gaussian_reserve {l c u r : ℝ} (hu : 0 < u) (hr : 0 < r)
+    (hl : l ≤ c) (hc : c ≤ u) (x : ℝ) :
+    0 ≤ -2*l*u*r+u*x^2-c*(x^2-2*u*r) := by
+  linarith [mul_nonneg (sub_nonneg.mpr hc) (sq_nonneg x),
+    mul_nonneg (sub_nonneg.mpr hl) (mul_pos hu hr).le]
+
 end LSV.Calibration.Comparison.BlowUp
