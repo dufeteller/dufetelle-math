@@ -166,3 +166,5 @@ and continuity yield the trajectory conclusion.
 This proof is analytical and not Lean-certified. The joint
 regularity and score assumptions, bounded multiplier and
 terminal time structure have not been deduced from (H), (L), (C).
+
+[Scalar curvature](SCALAR_CURVATURE.md) removes the restriction on temporal switching under stronger spatial assumptions.
