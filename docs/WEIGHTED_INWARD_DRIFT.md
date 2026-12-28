@@ -174,3 +174,5 @@ positive-strip continuation.
 The result is analytical without Lean verification. It leaves
 the conditional mean and reference hypotheses open and retains
 uniform ellipticity of the factor variance.
+
+[Moving exponential scale](MOVING_EXPONENTIAL_SCALE.md) allows both means to track a common price-dependent exponential profile in a separate unit-noise setting.
