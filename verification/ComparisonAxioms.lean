@@ -361,3 +361,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.local_rise_persist
 #check @LSV.Calibration.Comparison.BlowUp.local_rise_forced
 #check @LSV.Calibration.Comparison.BlowUp.local_rise_duration
+#check @LSV.Calibration.Comparison.BlowUp.excess_clock_ratio
+#check @LSV.Calibration.Comparison.BlowUp.excess_clock_length
+#check @LSV.Calibration.Comparison.BlowUp.excess_clock_persist
+#check @LSV.Calibration.Comparison.BlowUp.excess_clock_transfer

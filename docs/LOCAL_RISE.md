@@ -1,5 +1,7 @@
 # Local balance on blocks of length proportional to time
 
+[Squared excess clock](EXCESS_CLOCK.md) gives an alternative using only threshold moment moduli.
+
 ## Conditional theorem for the full price hypothesis
 
 Use [the price tail theorem](PRICE_TAIL_H.md) **without its moment

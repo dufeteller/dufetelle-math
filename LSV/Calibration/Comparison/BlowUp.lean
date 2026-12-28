@@ -1042,4 +1042,37 @@ theorem local_rise_duration {r K c M u : ℝ} (hr : 0 < r)
     (hk : 2*M < c*K) (hl : c*K*r ≤ u) (hu : u ≤ 2*M*r) : False := by
   exact (not_lt_of_ge (hl.trans hu)) (mul_lt_mul_of_pos_right hk hr)
 
+
+/-- In the squared-excess clock the denominator derivative is
+one plus a small relative error. -/
+theorem excess_clock_ratio {c p : ℝ} (hc : 0 < c) (hp : 0 < p)
+    (n w e b : ℝ) :
+    (c/p)*((p*(w+e)*c-(n*c)*(p*(1+b)))/c^2) =
+      w-n+e-n*b := by
+  field_simp
+  <;> ring
+
+/-- Enough intrinsic time elapses before physical time t+t^2. -/
+theorem excess_clock_length {t : ℝ} (ht : 0 < t) (hu : t ≤ 1) :
+    (1:ℝ)/2 ≤ 1/t-1/(t+t^2) := by
+  have he : 1/t-1/(t+t^2) = 1/(1+t) := by
+    field_simp
+    <;> ring
+  rw [he]
+  have hp : 0 < 1+t := by linarith
+  apply (le_div_iff₀ hp).2
+  linarith
+
+/-- A high tilted variance ratio persists in a Lipschitz clock. -/
+theorem excess_clock_persist {u v d k r : ℝ}
+    (hu : d ≤ u) (hv : u-v ≤ k*r) (hr : k*r ≤ d/2) :
+    d/2 ≤ v := by
+  linarith
+
+/-- Transfer a forced increase to the unweighted conditional mean. -/
+theorem excess_clock_transfer {N₀ N₁ n₀ n₁ e a : ℝ}
+    (h₀ : n₀-N₀ ≤ e) (h₁ : N₁-n₁ ≤ e)
+    (hr : a ≤ N₁-N₀) : a-2*e ≤ n₁-n₀ := by
+  linarith
+
 end LSV.Calibration.Comparison.BlowUp
