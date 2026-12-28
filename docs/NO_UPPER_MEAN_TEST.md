@@ -204,3 +204,5 @@ The fixed result removes all competitor tests but still requires
 the reference estimates. Neither version proves general uniqueness
 under (H), (L), (C). The argument is analytical without Lean
 verification.
+
+[Inward drift with a variable gap](INWARD_VARIABLE_GAP.md) retains the removal of the upper mean test for variable factor noise and inward transport.
