@@ -1495,4 +1495,34 @@ theorem ray_count_cancel {R s : ℝ} (hr : 0 < R) (hs : 0 < s) (k : ℝ) :
     (R*k)^2*(s/R)^2/s = s*k^2 := by
   field_simp
 
+/-- Only upward increments need to be transported to a finite price.
+The proxy can be chosen after observing both dates. -/
+theorem ray_increment_proxy {u v a b A B d : ℝ} (rise : d ≤ v-u)
+    (proxy : v-u ≤ b-a+d/4) (left : |A-a| ≤ d/8)
+    (right : |B-b| ≤ d/8) : d/2 ≤ B-A := by
+  linarith [(abs_le.mp left).2, (abs_le.mp right).1]
+
+/-- Compactness modulo spatial offsets suffices for increment transfer.
+The offset cancels even if it has no limit at infinity. -/
+theorem ray_offset_cancel {u v a b offset d : ℝ}
+    (left : |u-a-offset| ≤ d/8) (right : |v-b-offset| ≤ d/8) :
+    v-u ≤ b-a+d/4 := by
+  linarith [(abs_le.mp left).1, (abs_le.mp right).2]
+
+/-- Integrated detection allows a time-dependent choice of price
+and a family of tests whose cardinality may depend on the slab. -/
+theorem ray_increment_budget {Ω ι : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    (I : Finset ι) (f : Ω → ℝ) (g : ι → Ω → ℝ) (d cost : ℝ)
+    (hf : Integrable f μ) (hg : ∀ i ∈ I, Integrable (g i) μ)
+    (hpos : ∀ i ∈ I, ∀ x, 0 ≤ g i x)
+    (budget : ∀ i ∈ I, (∫ x, g i x ∂μ) ≤ cost)
+    (det : ∀ x, f x ≤ 0 ∨ (f x ≤ d/2 ∧ ∃ i ∈ I, d/2 ≤ g i x)) :
+    (∫ x, f x ∂μ) ≤ I.card * cost := by
+  have H := ray_finite_detection (μ := μ) I f g hf hg hpos (by
+    intro x
+    rcases det x with h | ⟨h, i, hi, hgi⟩
+    · exact Or.inl h
+    · exact Or.inr ⟨i, hi, h.trans hgi⟩)
+  exact H.trans ((Finset.sum_le_sum budget).trans (by simp))
+
 end LSV.Calibration.Comparison.BlowUp

@@ -419,3 +419,6 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.ray_excess_step
 #check @LSV.Calibration.Comparison.BlowUp.ray_negative_cost
 #check @LSV.Calibration.Comparison.BlowUp.ray_count_cancel
+#check @LSV.Calibration.Comparison.BlowUp.ray_increment_proxy
+#check @LSV.Calibration.Comparison.BlowUp.ray_offset_cancel
+#check @LSV.Calibration.Comparison.BlowUp.ray_increment_budget

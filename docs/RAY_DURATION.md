@@ -58,6 +58,55 @@ to the finite sum of variation measures bounds the measure of such
 starts by $C_d s^2$. The full-ray slab average of $\sup D$ tends
 to zero. This proves the averaged variance test.
 
+## Case 1 extension. Transport only positive increments
+
+Use the full target (H) and retain the other bounded-model hypotheses
+and the spatial modulus of $D$ in case 1. Replace equicontinuity in
+the reciprocal coordinate by the following two conditions on each
+slightly enlarged ray.
+
+* The oscillation of $n(t,\cdot)$ over distances at most $t$ tends
+  uniformly to zero. On each compact subinterval the profiles are
+  spatially equicontinuous at small times.
+* For every $\epsilon>0$ there is a compact subinterval $K$ such
+  that for all sufficiently small $t$, all $t\le u\le t+t^2$ and
+  each price $x$ on the ray,
+  $
+  n(u,x)-n(t,x)\le \epsilon+
+    \max_{z\in K}(n(u,z)-n(t,z))_+ .
+  $
+
+This still proves equality of the one-time and trajectory laws.
+Indeed the first condition and the modulus of $D$ give exactly
+the two small-scale moduli in the squared excess argument above.
+A peak forces an increase of size $c_d$ at its own price. Apply
+the second condition with $\epsilon=c_d/4$. The maximum is
+positive and attained by continuity, so the increase somewhere
+in $K$ is at least $3c_d/4$. A finite family of fixed smooth test
+averages approximates the values on $K$ within $c_d/8$ at both
+dates by compact equicontinuity. One test thus increases by at
+least $c_d/2$. Integrate the variation on the moving time intervals
+as in case 1. The choice of maximizing point need not be measurable
+since the final bound is a sum over all tests.
+
+A sufficient condition for the second bullet is total boundedness
+in the uniform norm of the time functions
+$t\mapsto n(t,x)-n(t_*,x)$ on $(0,t_*]$ as $x$ ranges over the ray.
+Choose a finite internal net of radius $\epsilon/2$ and enclose
+its prices in $K$. Subtract the approximations at the two dates.
+The offsets cancel. For instance profiles
+$n(t,x)=b(x)+\sum_{j=1}^m f_j(t)g_j(x)$ with bounded time functions
+and bounded uniformly continuous spatial functions satisfy both
+bullets by total boundedness of the coefficient vectors in finite
+dimension. Even a persistent periodic spatial component is allowed.
+This example tests the conditions on profiles only. It does not
+assert that the nonlinear equation produces such a profile.
+
+The Lean lemmas ray_increment_proxy, ray_offset_cancel and
+ray_increment_budget check the transfer and integrated counting
+steps. The small-scale moduli and increment condition remain extra
+assumptions on the reference solution.
+
 ## Case 2. A moving spatial net with a radius-dependent clock
 
 Write $R\le x\le2R$ with $R\ge a_*$, and let $\ell=t/(1+x)$.
