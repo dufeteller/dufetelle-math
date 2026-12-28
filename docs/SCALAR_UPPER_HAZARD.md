@@ -135,3 +135,5 @@ does it derive the transformed joint supporting inequality from
 the primitive data. Unbounded and degenerate joint coefficients
 remain outside this comparison. The proof is analytical without
 Lean verification.
+
+[Conditional score averages](CONDITIONAL_SCORE_CELLS.md) replace transformed curvature by interval estimates with a Fisher remainder.
