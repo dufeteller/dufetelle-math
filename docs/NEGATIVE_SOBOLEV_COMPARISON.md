@@ -197,3 +197,5 @@ oscillation condition excludes a general autonomous nonconstant
 multiplier. The positive-strip reference derivative bounds and
 independent unit factor noise are additional restrictions. No claim
 of uniqueness under the primitive assumptions alone is made.
+
+[Two negative energies](TWO_NEGATIVE_ENERGIES.md) remove the small oscillation condition with a concentrated reference section.
