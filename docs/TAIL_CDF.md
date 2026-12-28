@@ -26,6 +26,8 @@ Indeed $G(v)^2\le E_P[V^2 1_{V\le v}]/M^2$ by Cauchy-Schwarz,
 and $(1-G)^2\le1-G$. Integrate by Tonelli. The bounds on $M$
 and $1/M$ throughout follow from the moment assumption.
 
+The [moving cutoff proof](TAIL_CUTOFF.md) lowers the moment requirements and gives a family of tail conditions.
+
 ## A noncompact example with room for singular perturbations
 
 For the gamma level law of shape and rate two, $M=1$ and

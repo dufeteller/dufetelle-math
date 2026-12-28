@@ -144,3 +144,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.TailCDF.upper_boundary
 #check @LSV.Calibration.Comparison.TailCDF.mean_cost
 #check @LSV.Calibration.Comparison.TailCDF.absorb_mean
+#check @LSV.Calibration.Comparison.TailCDF.split_mean
+#check @LSV.Calibration.Comparison.TailCDF.power_hardy
+#check @LSV.Calibration.Comparison.TailCDF.truncated_pair
+#check @LSV.Calibration.Comparison.TailCDF.cutoff_exponents
