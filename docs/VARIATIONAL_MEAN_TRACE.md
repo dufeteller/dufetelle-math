@@ -193,3 +193,5 @@ a calibrated solution. In particular it is not a counterexample
 to uniqueness. It shows why proving continuous initial profiles
 for all smooth bounded multipliers would be an invalid general
 route. The argument is analytical without Lean verification.
+
+[Initial mean brackets](INITIAL_MEAN_BRACKET.md) allow jumps and determine the bump discontinuity if the envelopes agree almost everywhere.
