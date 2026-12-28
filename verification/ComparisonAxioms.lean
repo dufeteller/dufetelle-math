@@ -173,3 +173,8 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.MovingPriceWeight.far_flux
 #check @LSV.Calibration.Comparison.MovingPriceWeight.weight_product
 #check @LSV.Calibration.Comparison.MovingPriceWeight.absorb_scale
+#check @LSV.Calibration.Comparison.MovingCorrelation.root_ratio
+#check @LSV.Calibration.Comparison.MovingCorrelation.annulus_gap
+#check @LSV.Calibration.Comparison.MovingCorrelation.power_product
+#check @LSV.Calibration.Comparison.MovingCorrelation.inward_power
+#check @LSV.Calibration.Comparison.MovingCorrelation.mixed_absorption

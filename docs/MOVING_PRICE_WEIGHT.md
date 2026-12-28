@@ -6,6 +6,8 @@ bound on the conditional mean. It is still conditional on a uniform
 shape condition for one solution and on regularity of a comparison
 scale. There is no assertion that these follow from HLC.
 
+The [perturbed power argument](MOVING_CORRELATION.md) allows small nonzero covariance under additional reference moment and scale bounds.
+
 ## Theorem
 
 Use zero covariance, target (H), a price atom and the same autonomous
@@ -166,17 +168,17 @@ strictly monotone bijection from the factor interval to $(0,\infty)$.
 The original factor is autonomous, with drift $\mu$ and volatility
 $\sigma$, and has zero covariance with price. In the new coordinate
 $z=W(y)$ assume the coefficients
-$
+$$
  b(t,z)=W'(y)\mu(t,y)+W''(y)\sigma(t,y)^2/2,\qquad
  d(t,z)=W'(y)^2\sigma(t,y)^2
-$
+$$
 are locally bounded and the scalar level equation is unique in law.
 Assume $d$ is bounded below away from zero on compact interior strips,
 $0<d\le C z(1+z)$, and $b$ is uniformly Lipschitz in $z$ with
 bounded value at zero. Require
-$
+$$
  d(t,z)/z-2b(t,z)\le -c+Cz,\qquad c>0 .
-$
+$$
 Use the stated moment and conditional assumptions on the level process,
 and take paths in the open interval so ordinary localized Ito applies.
 
