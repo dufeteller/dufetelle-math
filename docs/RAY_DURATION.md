@@ -2,6 +2,8 @@
 
 [Counting by tail drops](RAY_DROP.md) replaces the density ratio in case 2 by a probability estimate and covers some nonseparable targets.
 
+[The entropy barrier](SHELL_BARRIER.md) gives another criterion with only compact mean equicontinuity when the multiplier has arbitrarily distant shells of small contrast.
+
 ## Two conditional path criteria
 
 Keep the bounded model, reference score, strip regularity, matching

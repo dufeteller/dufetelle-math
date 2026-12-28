@@ -1525,4 +1525,37 @@ theorem ray_increment_budget {Ω ι : Type*} [MeasurableSpace Ω] {μ : Measure 
     · exact Or.inr ⟨i, hi, h.trans hgi⟩)
   exact H.trans ((Finset.sum_le_sum budget).trans (by simp))
 
+/-- Local score transfer. A conditional entropy cost multiplied
+by the squared Hellinger distance costs at most twice the entropy. -/
+theorem local_score_transfer {g F J A : ℝ} (hg : 0 ≤ g) (hu : g ≤ 2)
+    (hf : 0 ≤ F) (h : J ≤ A+F) : g*J ≤ g*A+2*F := by
+  calc
+    _ ≤ g*(A+F) := mul_le_mul_of_nonneg_left h hg
+    _ ≤ _ := by linarith [mul_le_mul_of_nonneg_right hu hf]
+
+/-- Absorb the logarithm of the normalized spatial supremum
+through a free positive scale. -/
+theorem local_log_absorb {z a b : ℝ} (hz : 0 < z) (ha : 0 < a)
+    (h : z ≤ a*(1+b)) : Real.log z ≤ Real.log a+b := by
+  have hh : z/a ≤ 1+b := (div_le_iff₀ ha).mpr (by linarith)
+  have hl := Real.log_le_sub_one_of_pos (div_pos hz ha)
+  rw [Real.log_div hz.ne' ha.ne'] at hl
+  linarith
+
+/-- On the crossing band the inner region and the shell
+each consume at most a quarter of the scaled entropy. -/
+theorem shell_barrier_slope {t y dy cost inner shell : ℝ}
+    (ht : 0 < t) (h : -(t^2*dy) ≤ inner+shell+t*cost)
+    (hi : 4*inner ≤ t*y) (hs : 4*shell ≤ t*y) (hy : 0 ≤ y) :
+    -cost ≤ y+t*dy := by
+  apply le_of_mul_le_mul_left _ ht
+  nlinarith [mul_nonneg ht.le hy]
+
+/-- An integrated lower derivative bound rules out a downward
+crossing in forward time even with exceptional score times. -/
+theorem shell_no_crossing {lo early late loss : ℝ}
+    (hl : 2*lo ≤ early) (hr : late ≤ lo) (he : loss < lo)
+    (hi : early ≤ late+loss) : False := by
+  linarith
+
 end LSV.Calibration.Comparison.BlowUp
