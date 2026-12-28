@@ -179,4 +179,38 @@ theorem frozen_flat {x : ℝ} (hx : 0 ≤ x)
   have hp := lt_of_le_of_ne hx (Ne.symm hn)
   linarith [h (x/2) (half_pos hp)]
 
+
+/-- The nonnegative defect of the squared norm vanishes by testing
+against arbitrarily close constant reference sections. -/
+theorem cdf_defect {d n C : ℝ} (hd : n ≤ d) (hc : 0 ≤ C)
+    (ht : ∀ r : ℝ, 0 < r → ∃ z : ℝ, 0 ≤ z ∧ d-n+z ≤ C*r) :
+    d = n := by
+  have hh : d-n = 0 := by
+    apply frozen_flat (sub_nonneg.mpr hd)
+    intro e he
+    have hp : 0 < C+1 := by linarith
+    obtain ⟨z, hz, h⟩ := ht (e/(C+1)) (div_pos he hp)
+    have hq : (C+1)*(e/(C+1)) = e := by field_simp
+    linarith [div_pos he hp]
+  linarith
+
+/-- With the same denominator the tilt commutes with averaging. -/
+theorem common_mean_tilt (v m a b t : ℝ) :
+    v*(t*a+(1-t)*b)/m = t*(v*a/m)+(1-t)*(v*b/m) := by
+  simp only [div_eq_mul_inv]
+  ring
+
+/-- Endpoint loss when translating a logarithmic average. -/
+theorem shift_average {T h a b : ℝ} (ht : 0 < T)
+    (ha : |a| ≤ h) (hb : |b| ≤ h) :
+    |(a-b)/T| ≤ 2*h/T := by
+  rw [abs_div, abs_of_pos ht]
+  apply div_le_div_of_nonneg_right _ ht.le
+  rw [abs_le] at ha hb ⊢
+  constructor <;> linarith
+
+/-- Recover mean-square convergence from the three scalar pairings. -/
+theorem cdf_square_error {x y z e : ℝ} (hx : x ≤ z+e)
+    (hy : z-e ≤ y) : x-2*y+z ≤ 3*e := by linarith
+
 end LSV.Calibration.Comparison.BlowUp

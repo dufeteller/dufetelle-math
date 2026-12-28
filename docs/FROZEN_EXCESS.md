@@ -1,5 +1,7 @@
 # Small mean oscillation at one scale for the frozen equation
 
+[Weak limits of the scalar mean](SCALAR_DILATION.md) provide a sufficient test for reaching the threshold.
+
 ## Statement
 
 Let $P_s=H_{xx}$, $H=VP/\int VdP$, on a backward cylinder,

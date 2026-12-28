@@ -259,3 +259,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.frozen_pair
 #check @LSV.Calibration.Comparison.BlowUp.frozen_improvement
 #check @LSV.Calibration.Comparison.BlowUp.frozen_flat
+#check @LSV.Calibration.Comparison.BlowUp.cdf_defect
+#check @LSV.Calibration.Comparison.BlowUp.common_mean_tilt
+#check @LSV.Calibration.Comparison.BlowUp.shift_average
+#check @LSV.Calibration.Comparison.BlowUp.cdf_square_error
