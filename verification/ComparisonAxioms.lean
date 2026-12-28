@@ -453,3 +453,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.forecast_upper
 #check @LSV.Calibration.Comparison.BlowUp.forecast_scale
 #check @LSV.Calibration.Comparison.BlowUp.forecast_contradiction
+#check @LSV.Calibration.Comparison.BlowUp.forecast_directed_covariance
+#check @LSV.Calibration.Comparison.BlowUp.forecast_flank_trap
+#check @LSV.Calibration.Comparison.BlowUp.forecast_flank_variance
+#check @LSV.Calibration.Comparison.BlowUp.forecast_tilted_bound

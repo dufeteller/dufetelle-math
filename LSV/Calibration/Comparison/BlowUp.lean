@@ -1779,4 +1779,30 @@ theorem forecast_contradiction {delta mass gain loss : ℝ}
     (h1 : delta*mass ≤ gain) (h2 : gain ≤ loss*mass) : False :=
   (not_lt_of_ge (h1.trans h2)) (mul_lt_mul_of_pos_right hl hm)
 
+/-- An increasing payoff charges only upward increments in
+the two-copy covariance formula. -/
+theorem forecast_directed_covariance {w v n m e : ℝ} (h : v ≤ w)
+    (hn : n-m ≤ e) : (w-v)*(n-m) ≤ (w-v)*e :=
+  mul_le_mul_of_nonneg_left hn (sub_nonneg.mpr h)
+
+/-- The average on the left controls an upper excursion and
+the average on the right controls a lower excursion. -/
+theorem forecast_flank_trap {l r n c d e : ℝ}
+    (hl : l-c ≤ d) (hr : c-r ≤ d) (hu : n-l ≤ e) (hd : r-n ≤ e) :
+    |n-c| ≤ d+e := by
+  exact abs_le.mpr ⟨by linarith, by linarith⟩
+
+/-- A positive centered second moment leaves a positive
+conditional variance after the two local averages trap the mean. -/
+theorem forecast_flank_variance {v m d b : ℝ} (h : d ≤ v+m)
+    (hm : m ≤ b) (hb : 2*b ≤ d) : d/2 ≤ v := by
+  linarith
+
+/-- Averaging the positive forecast error under the tilted
+starting law suffices for the middle endpoint term. -/
+theorem forecast_tilted_bound {mass defect cost eps : ℝ}
+    (hm : mass ≤ cost) (he : 0 ≤ eps) (hd : defect ≤ mass*eps) :
+    defect ≤ cost*eps :=
+  hd.trans (mul_le_mul_of_nonneg_right hm he)
+
 end LSV.Calibration.Comparison.BlowUp

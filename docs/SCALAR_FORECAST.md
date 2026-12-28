@@ -155,3 +155,5 @@ and path identification as in averaged variance.
 Lean verifies the endpoint splitting, one-sided transfer, scale
 identity and scalar contradiction. The stochastic estimates and
 comparison remain analytical.
+
+[Two flanking averages](ONE_SIDED_FORECAST.md) allow one-sided spatial control and signed averages of the forecast error.
