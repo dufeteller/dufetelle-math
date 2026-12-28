@@ -14,6 +14,7 @@ import LSV.Calibration.Comparison.Coercivity
 import LSV.Calibration.Comparison.CriticalWeight
 import LSV.Calibration.Comparison.CriticalProxy
 import LSV.Calibration.Comparison.EntropySplit
+import LSV.Calibration.Comparison.EulerBoundary
 import LSV.Calibration.Comparison.ExponentialTails
 import LSV.Calibration.Comparison.FluxStability
 import LSV.Calibration.Comparison.FluxVariation

@@ -190,3 +190,8 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.LogCorrelation.complete_square
 #check @LSV.Calibration.Comparison.LogCorrelation.sector_reserve
 #check @LSV.Calibration.Comparison.LogCorrelation.strict_gap
+#check @LSV.Calibration.Comparison.EulerBoundary.factor_numerator
+#check @LSV.Calibration.Comparison.EulerBoundary.factor_margin
+#check @LSV.Calibration.Comparison.EulerBoundary.mixed_shift
+#check @LSV.Calibration.Comparison.EulerBoundary.shift_cost
+#check @LSV.Calibration.Comparison.EulerBoundary.mixed_margin

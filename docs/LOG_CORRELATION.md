@@ -4,6 +4,8 @@ This is an analytical refinement of the [price feedback argument](PRICE_FEEDBACK
 It keeps the signed square in the price pairing when estimating the
 mixed derivative. It still needs the reference assumptions.
 
+The [second boundary energy](EULER_BOUNDARY.md) gives the threshold one for a narrower factor class with an additional competing-mean bound.
+
 ## Statement
 
 Take that theorem for $V=Y$ with all its hypotheses except smallness
