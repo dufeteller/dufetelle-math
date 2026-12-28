@@ -9,6 +9,8 @@ checks the Hilbert space commutator identity, norm identity and final
 zero-pair theorem. The Fourier, singular integral and PDE arguments
 below are outside Lean.
 
+[A one-sided inverse moment test](INVERSE_MOMENT_COMPACTNESS.md) supplies the oscillation assumption on interior regions.
+
 ## Statement
 
 Keep the bounded uniformly elliptic real-line coefficient assumptions,

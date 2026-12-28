@@ -253,4 +253,48 @@ theorem inverse_level_cube {x m b : ℝ} (hx : 0 < x) (hm : 0 < m)
   rw [← mul_div_assoc, le_div_iff₀ hd]
   linarith [mul_le_mul_of_nonneg_left h (sq_nonneg (x-m))]
 
+
+/-- The diagonal covariance removes the denominator of each cell.
+Here x is the weighted second moment and y the mean tilted mass. -/
+theorem cell_covariance {x y z v m : ℝ} (hv : 0 < v) (hm : 0 < m)
+    (hl : v*x ≤ z) (hc : z = m*y) : x/m ≤ y/v := by
+  apply (div_le_div_iff₀ hm hv).2
+  linarith
+
+/-- Summing the diagonal bounds over a finite level partition. -/
+theorem partition_covariance {ι : Type*} (s : Finset ι)
+    (x y z v m : ι → ℝ) (hv : ∀ i ∈ s, 0 < v i)
+    (hm : ∀ i ∈ s, 0 < m i) (hl : ∀ i ∈ s, v i*x i ≤ z i)
+    (hc : ∀ i ∈ s, z i = m i*y i) :
+    (∑ i ∈ s, x i/m i) ≤ ∑ i ∈ s, y i/v i := by
+  exact Finset.sum_le_sum fun i hi =>
+    cell_covariance (hv i hi) (hm i hi) (hl i hi) (hc i hi)
+
+/-- Subtracting the unit mass converts the raw square to a
+nonnegative sum of squared deviations. -/
+theorem partition_square {ι : Type*} (s : Finset ι) (p m : ι → ℝ)
+    (hm : ∀ i ∈ s, 0 < m i) (hp : (∑ i ∈ s, p i) = 1)
+    (hn : (∑ i ∈ s, m i) = 1) :
+    (∑ i ∈ s, (p i-m i)^2/m i) = (∑ i ∈ s, (p i)^2/m i) - 1 := by
+  calc
+    _ = ∑ i ∈ s, ((p i)^2/m i - 2*p i + m i) := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      have h := hm i hi
+      field_simp
+      <;> ring
+    _ = _ := by
+      rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, hp, hn]
+      ring
+
+/-- Arbitrarily fine partitions force the variance of a fixed test
+event to vanish. -/
+theorem cell_variance_zero {x C : ℝ} (hx : 0 ≤ x) (hc : 0 < C)
+    (h : ∀ e : ℝ, 0 < e → x ≤ C*e) : x = 0 := by
+  apply frozen_flat hx
+  intro e he
+  have hu := h (e/C) (div_pos he hc)
+  have heq : C*(e/C) = e := by field_simp
+  exact hu.trans_eq heq
+
 end LSV.Calibration.Comparison.BlowUp
