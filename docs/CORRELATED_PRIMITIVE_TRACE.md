@@ -163,3 +163,5 @@ The result does not supply (1) from the primitive assumptions,
 cover arbitrary measurable initial coefficient behavior, or
 identify the positive-time laws. It is an analytical argument
 without Lean verification.
+
+[Strong conditional traces](STRONG_CONDITIONAL_TRACE.md) remove the variation assumption by a strict terminal cost gap and positivity.
