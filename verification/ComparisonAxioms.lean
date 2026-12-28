@@ -368,3 +368,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.excess_average_cost
 #check @LSV.Calibration.Comparison.BlowUp.excess_coordinate_step
 #check @LSV.Calibration.Comparison.BlowUp.excess_mesh_gap
+#check @LSV.Calibration.Comparison.BlowUp.linear_clock_smoothing
+#check @LSV.Calibration.Comparison.BlowUp.linear_clock_tilt
+#check @LSV.Calibration.Comparison.BlowUp.linear_clock_speed
+#check @LSV.Calibration.Comparison.BlowUp.linear_clock_one_sided

@@ -1103,4 +1103,33 @@ theorem excess_mesh_gap {a g : ℝ} (ha : 0 < a)
   apply (div_lt_iff₀ ha).2
   linarith
 
+
+/-- Absorb the endpoint smoothing term on the last short time interval. -/
+theorem linear_clock_smoothing {s c k : ℝ} (hs : 0 ≤ s)
+    (hk : k ≤ 1/2) (hb : s ≤ c+k*s) : s ≤ 2*c := by
+  linarith [mul_le_mul_of_nonneg_right hk hs]
+
+/-- Cutting the derivative flow before taking the threshold limit. -/
+theorem linear_clock_tilt (x K p : ℝ) (hp : 1 ≤ p) :
+    Real.exp x ≤ Real.exp K + Real.exp (-(p-1)*K+p*x) := by
+  by_cases h : x ≤ K
+  · exact (Real.exp_le_exp.mpr h).trans (le_add_of_nonneg_right (Real.exp_pos _).le)
+  · have hx : x ≤ -(p-1)*K+p*x := by
+      linarith [mul_nonneg (sub_nonneg.mpr hp) (sub_nonneg.mpr (le_of_not_ge h))]
+    exact (Real.exp_le_exp.mpr hx).trans (le_add_of_nonneg_left (Real.exp_pos _).le)
+
+/-- The two successive tail bounds imply a quadratic time scale. -/
+theorem linear_clock_speed {C Q P k t : ℝ} (hc : 0 < C)
+    (hk : 0 < k) (ht : 0 < t)
+    (h1 : C ≤ k*t*Q) (h2 : Q ≤ k*t*P) :
+    1/(k*t)^2 ≤ P/C := by
+  apply (div_le_div_iff₀ (by positivity : 0 < (k*t)^2) hc).2
+  linarith [mul_le_mul_of_nonneg_left h2 (mul_pos hk ht).le]
+
+/-- Only upward errors of the excess-weighted mean need control. -/
+theorem linear_clock_one_sided {N n D r e : ℝ} (he : N-n ≤ e)
+    (hr : 0 ≤ r) : r*(D-e) ≤ r*(D+n-N) := by
+  apply mul_le_mul_of_nonneg_left _ hr
+  linarith
+
 end LSV.Calibration.Comparison.BlowUp

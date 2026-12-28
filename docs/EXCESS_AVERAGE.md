@@ -1,5 +1,7 @@
 # Integrating the excess clock without a time modulus
 
+[Linear excess](LINEAR_EXCESS.md) removes the fixed-threshold second moment modulus using an endpoint density estimate.
+
 ## A fixed threshold estimate
 
 Use the model and regularity hypotheses of [the squared excess
