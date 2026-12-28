@@ -986,4 +986,34 @@ theorem wing_block_max {M e c Q I : ℝ} (hc : 0 < c) (hQ : c ≤ Q)
       exact (mul_le_mul_of_nonneg_left hQ (by linarith : 0 ≤ M-e)).trans hw
     linarith
 
+
+/-- Separate the cost of the large derivative-flow event. -/
+theorem price_tail_half {d p q good bad : ℝ} (hd : 0 < d)
+    (h : d/2*q ≤ good+bad) (hg : good ≤ d*p/8) (hb : bad ≤ d*p/8) :
+    q ≤ p/2 := by
+  apply le_of_mul_le_mul_left _ hd
+  linarith
+
+/-- Iterate the conditional one-step drop after the hitting-time reset. -/
+theorem price_tail_iterate (Q : ℕ → ℝ) (h : ∀ i, Q (i+1) ≤ Q i/2)
+    (n : ℕ) : Q n ≤ Q 0 * (1/2 : ℝ)^n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [pow_succ]
+    linarith [h n]
+
+/-- Comparison of the first and last interval masses. -/
+theorem price_tail_blocks {start firstEnd lastStart lastEnd z : ℝ}
+    (hz : 0 ≤ z) (hf : firstEnd ≤ start/2)
+    (hl : lastStart ≤ z*start) (he : 0 ≤ lastEnd) :
+    lastStart-lastEnd ≤ 2*z*(start-firstEnd) := by
+  linarith [mul_le_mul_of_nonneg_left hf hz]
+
+/-- Loss caused by the absence of a squared radius in the score bound. -/
+theorem price_tail_radius_cost {r : ℝ} (hr : 0 < r) (s k : ℝ) :
+    s/r*(r^2+k) = s*r+s*k/r := by
+  field_simp
+  <;> ring
+
 end LSV.Calibration.Comparison.BlowUp

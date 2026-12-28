@@ -1,5 +1,7 @@
 # Replacing the pointwise price slope by a displacement estimate
 
+[The hitting-time argument](PRICE_TAIL_H.md) covers the full price hypothesis with a stronger moment gradient assumption.
+
 ## Conditional theorem
 
 In [first moment balance](WING_BALANCE.md) remove the lower bound on

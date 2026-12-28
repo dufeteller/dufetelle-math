@@ -353,3 +353,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.wing_gaussian_drop
 #check @LSV.Calibration.Comparison.BlowUp.wing_block_slope
 #check @LSV.Calibration.Comparison.BlowUp.wing_block_max
+#check @LSV.Calibration.Comparison.BlowUp.price_tail_half
+#check @LSV.Calibration.Comparison.BlowUp.price_tail_iterate
+#check @LSV.Calibration.Comparison.BlowUp.price_tail_blocks
+#check @LSV.Calibration.Comparison.BlowUp.price_tail_radius_cost
