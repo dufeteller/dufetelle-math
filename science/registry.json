@@ -15645,6 +15645,84 @@
         "dfm.finance.cir-moving-penalty-test"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-forced-evolution",
+      "title": "Causal evolution with a second prescribed field and strongly continuous forcing",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.exists_forcedOrbitInverse",
+      "import_module": "Foundations.Analysis.ForcedOrbitInverse",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "The homogeneous operator has a graph equivalence with a common bound for its inverse on initial intervals. A second family of operators is continuous on each fixed vector with a uniform norm bound.",
+      "conclusion": "A single bounded linear operator solves the equation uniquely as a function of the primary source and the second field. Its restricted norm is controlled by the local norms of both inputs. Agreement of both inputs on an initial interval forces agreement of both graph coordinates.",
+      "proof": "Lift the second family to Bochner spaces by strong measurability on each vector. Restrict its almost-everywhere formula and compose with the given graph inverse.",
+      "limits": "The input field is prescribed independently here. In the application it is supplied by the light equation.",
+      "related": [
+        "dfm.finance.cir-moving-light-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-heavy-forced-inverse",
+      "title": "Heavy moving inverse at order zero driven by the two original-gamma light moments",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirMovingHeavyForcedInverse",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingHeavyForced",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Assume the price path and common interval hypotheses of the heavy local inverse, with positive factor volatility and shape above one. Prescribe a heavy dual source and a light energy field in Bochner square norm.",
+      "conclusion": "The heavy solution depends continuously and linearly on both inputs and is uniquely characterized by the local equation with the two rank terms as forcing. Bounds on initial intervals are uniform in price localization and duration.",
+      "proof": "Lift the normalized moments of the light field and its price derivative to the heavy pivot. Pair the resulting current with the corrected horizontal test. Check the operator norm and continuity on every vector before invoking the forced evolution theorem.",
+      "limits": "The prescribed light field need not be the restriction of the solution for arbitrary independent inputs. This requires compatible sources.",
+      "related": [
+        "dfm.finance.cir-moving-forced-evolution",
+        "dfm.finance.cir-moving-light-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-light-local-comparison",
+      "title": "Uniqueness for the local moving light equation with prescribed rank moments",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingLightLocalComparison",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingLightLocal",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "On the common interval with positive factor volatility let a centered solution of the full light equation be given. Its state supplies both moments to the local equation.",
+      "conclusion": "A zero-trace graph field solves that local equation if and only if it equals the given solution. No centering constraint on the comparison field is required.",
+      "proof": "Remove the two rank terms from the light operator and move them to the load. Apply the local principal lower bound, the affine diagonal inequality and the same tail budget. Use the fixed graph energy estimate on differences.",
+      "limits": "Heavy-to-light transport of compatible weak solutions still requires the test and measure identities.",
+      "related": [
+        "dfm.finance.cir-moving-forced-evolution",
+        "dfm.finance.cir-moving-heavy-forced-inverse",
+        "dfm.finance.cir-moving-light-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

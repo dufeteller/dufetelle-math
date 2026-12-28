@@ -6041,6 +6041,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingLightInverse`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Causal evolution with a second prescribed field and strongly continuous forcing
+
+`dfm.finance.cir-moving-forced-evolution` · Level B · Certified
+
+**Hypotheses.** The homogeneous operator has a graph equivalence with a common bound for its inverse on initial intervals. A second family of operators is continuous on each fixed vector with a uniform norm bound.
+
+**Conclusion.** A single bounded linear operator solves the equation uniquely as a function of the primary source and the second field. Its restricted norm is controlled by the local norms of both inputs. Agreement of both inputs on an initial interval forces agreement of both graph coordinates.
+
+**Formal proof.** Lift the second family to Bochner spaces by strong measurability on each vector. Restrict its almost-everywhere formula and compose with the given graph inverse.
+
+**Scope.** The input field is prescribed independently here. In the application it is supplied by the light equation.
+
+Lean declaration `DufetelleMath.Analysis.exists_forcedOrbitInverse`
+after `import Foundations.Analysis.ForcedOrbitInverse`. [Lean source](../Foundations/Analysis/ForcedOrbitInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Causal two-weight physical inverse at a compensated Gaussian reference
 
 `dfm.finance.cir-compensated-higher-physical-inverse` · Level B · Certified
@@ -7228,6 +7245,23 @@ after `import DufetelleMath.MathematicalFinance.CIRHeavyRankOrbitFromGraph`. [Le
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirLightToHeavyRankForcing_norm_le`
 after `import DufetelleMath.MathematicalFinance.CIRLightHeavyRankForcing`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightHeavyRankForcing.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Heavy moving inverse at order zero driven by the two original-gamma light moments
+
+`dfm.finance.cir-moving-heavy-forced-inverse` · Level B · Certified
+
+**Hypotheses.** Assume the price path and common interval hypotheses of the heavy local inverse, with positive factor volatility and shape above one. Prescribe a heavy dual source and a light energy field in Bochner square norm.
+
+**Conclusion.** The heavy solution depends continuously and linearly on both inputs and is uniquely characterized by the local equation with the two rank terms as forcing. Bounds on initial intervals are uniform in price localization and duration.
+
+**Formal proof.** Lift the normalized moments of the light field and its price derivative to the heavy pivot. Pair the resulting current with the corrected horizontal test. Check the operator norm and continuity on every vector before invoking the forced evolution theorem.
+
+**Scope.** The prescribed light field need not be the restriction of the solution for arbitrary independent inputs. This requires compatible sources.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirMovingHeavyForcedInverse`
+after `import DufetelleMath.MathematicalFinance.CIRMovingHeavyForced`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingHeavyForced.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
@@ -10118,6 +10152,23 @@ after `import DufetelleMath.MathematicalFinance.CIRFrozenBranches`. [Lean source
 
 Lean declaration `DufetelleMath.MathematicalFinance.HasCIRBandPriceAdjoint.evolution`
 after `import DufetelleMath.MathematicalFinance.CIRBandEvolution`. [Lean source](../DufetelleMath/MathematicalFinance/CIRBandEvolution.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Uniqueness for the local moving light equation with prescribed rank moments
+
+`dfm.finance.cir-moving-light-local-comparison` · Level B · Certified
+
+**Hypotheses.** On the common interval with positive factor volatility let a centered solution of the full light equation be given. Its state supplies both moments to the local equation.
+
+**Conclusion.** A zero-trace graph field solves that local equation if and only if it equals the given solution. No centering constraint on the comparison field is required.
+
+**Formal proof.** Remove the two rank terms from the light operator and move them to the load. Apply the local principal lower bound, the affine diagonal inequality and the same tail budget. Use the fixed graph energy estimate on differences.
+
+**Scope.** Heavy-to-light transport of compatible weak solutions still requires the test and measure identities.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingLightLocalComparison`
+after `import DufetelleMath.MathematicalFinance.CIRMovingLightLocal`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingLightLocal.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

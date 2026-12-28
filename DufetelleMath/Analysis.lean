@@ -40,6 +40,9 @@ import Foundations.Analysis.TimeMeshApproximation
 import Foundations.Analysis.TimeEnergyOperator
 import Foundations.Analysis.FixedPivotGalerkinExistence
 import Foundations.Analysis.FixedPivotEmbedding
+import Foundations.Analysis.ForcedOrbitEquation
+import Foundations.Analysis.ForcedOrbitInverse
+import Foundations.Analysis.OrbitUniqueness
 import Foundations.Analysis.DampedPrimitive
 import Foundations.Analysis.DampedObservation
 import Foundations.Analysis.CompactDamping
