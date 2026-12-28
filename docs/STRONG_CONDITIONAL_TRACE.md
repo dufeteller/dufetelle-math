@@ -176,3 +176,5 @@ The explicit profile is the one in
 The chart hypothesis and primitive limits remain extra.
 Identifying a strong trace still does not identify laws at
 positive times. This proof is analytical without Lean verification.
+
+[Common tangent charts](COMMON_TANGENT_CHART.md) compare nonseparable multipliers and allow measurable time oscillations for the weak comparison.
