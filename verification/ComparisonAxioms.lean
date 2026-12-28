@@ -152,3 +152,8 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.TailCDF.trace_square
 #check @LSV.Calibration.Comparison.TailCDF.signed_trace_gap
 #check @LSV.Calibration.Comparison.TailCDF.moment_margin
+#check @LSV.Calibration.Comparison.PointCumulative.affine_reserve
+#check @LSV.Calibration.Comparison.PointCumulative.projection_reserve
+#check @LSV.Calibration.Comparison.PointCumulative.kernel_reserve
+#check @LSV.Calibration.Comparison.PointCumulative.covariance_gap
+#check @LSV.Calibration.Comparison.PointCumulative.absorb

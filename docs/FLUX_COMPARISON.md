@@ -1,5 +1,7 @@
 # Comparing calibrated laws
 
+The [direct point-start argument](POINT_CUMULATIVE.md) gives an analytical path-law comparison for two bounded multiplier classes. Its Lean lemmas cover only the algebraic estimates.
+
 The comparison estimates use the public hypotheses in
 [V5](../LSV/Calibration/V5/Hypotheses.lean) for the target, potential,
 directions and bounds. In particular the target may depend measurably on

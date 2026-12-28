@@ -1,0 +1,83 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+https://github.com/dufeteller/dufetelle-math
+-/
+
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Analysis.MeanInequalities
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.GCongr
+
+import Mathlib.Analysis.InnerProductSpace.Basic
+
+/-!
+# Scalar estimates for cumulative point-start comparison
+
+The analytical assumptions and the passage to path laws are detailed
+in docs/POINT_CUMULATIVE.md.
+-/
+
+open scoped RealInnerProductSpace
+set_option autoImplicit false
+
+namespace LSV.Calibration.Comparison.PointCumulative
+
+/-- Adding a nonnegative factor-independent part to the multiplier
+preserves the section reserve. -/
+theorem affine_reserve {a b k n p q : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hp : k * n ≤ p) (hq : k * n ≤ q) :
+    (a + b) * k * n ≤ a * p + b * q := by
+  linarith [mul_le_mul_of_nonneg_left hp ha, mul_le_mul_of_nonneg_left hq hb]
+
+/-- Preserve the actual multiplication coefficient on the complement
+of the smooth projection. -/
+theorem projection_reserve {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (A K : E →L[ℝ] E) (l h : E) {c err : ℝ}
+    (hl : c * ‖l‖^2 ≤ ⟪l,A l + K l⟫)
+    (ha : ⟪l,A h⟫ = ⟪h,A l⟫)
+    (hm : -err ≤ ⟪l,A h⟫)
+    (hk : -err ≤ ⟪h,K l⟫)
+    (ht : -err ≤ ⟪l + h,K h⟫) :
+    c * ‖l‖^2 + ⟪h,A h⟫ - 4 * err ≤ ⟪l + h,A (l + h) + K (l + h)⟫ := by
+  rw [map_add, map_add]
+  simp only [inner_add_left, inner_add_right] at hl ht ⊢
+  linarith
+
+/-- A small integral operator permits a nonmonotone factor profile. -/
+theorem kernel_reserve {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (x a k : E) {m r : ℝ} (ha : m * ‖x‖^2 ≤ ⟪x,a⟫)
+    (hk : ‖k‖ ≤ r * ‖x‖) :
+    (m - r) * ‖x‖^2 ≤ ⟪x,a + k⟫ := by
+  have h := (abs_le.mp (abs_real_inner_le_norm x k)).1
+  rw [inner_add_right]
+  linarith [mul_le_mul_of_nonneg_left hk (norm_nonneg x)]
+
+/-- The covariance only spends the complement's price reserve and
+the factor reserve. -/
+theorem covariance_gap {k X Y : ℝ} (hk : 0 ≤ k) :
+    (1 - k) * (X^2 + Y^2) ≤ X^2 + Y^2 - 2 * k * X * Y := by
+  linarith [mul_nonneg hk (sq_nonneg (X - Y))]
+
+/-- Scalar absorption after the low and high frequency estimates.
+The last term on the right is a multiple of the primitive energy. -/
+theorem absorb {c D E L B : ℝ} (hd : 0 ≤ D)
+    (he : 0 ≤ E) (hl : 0 ≤ L)
+    (hb : B^2 ≤ L * E * D) :
+    c^2 * D ≤ 2 * c * (c * D - B) + L * E := by
+  rcases hd.eq_or_lt with h | h
+  · have hz : B = 0 := by
+      rw [← h, mul_zero] at hb
+      nlinarith
+    rw [← h, hz]
+    nlinarith [mul_nonneg hl he]
+  · apply le_of_mul_le_mul_left _ h
+    linarith [sq_nonneg (c * D - B)]
+
+end LSV.Calibration.Comparison.PointCumulative
