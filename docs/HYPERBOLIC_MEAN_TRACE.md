@@ -171,3 +171,5 @@ center $\gamma^{-1}\log m_0$. The formula is a necessary
 condition. It does not establish convergence of the means,
 the reference density bounds, or equality at positive times.
 This is an analytical argument without Lean verification.
+
+[Variational initial profiles](VARIATIONAL_MEAN_TRACE.md) treat nonmonotone multipliers and exhibit a smooth obstruction to continuous traces.
