@@ -34,6 +34,7 @@ import LSV.Calibration.Comparison.PastPotential
 import LSV.Calibration.Comparison.PointCumulative
 import LSV.Calibration.Comparison.PowerTail
 import LSV.Calibration.Comparison.PrimitivePairing
+import LSV.Calibration.Comparison.RadialComparison
 import LSV.Calibration.Comparison.RadonNikodym
 import LSV.Calibration.Comparison.RankOne
 import LSV.Calibration.Comparison.ReferenceMetric

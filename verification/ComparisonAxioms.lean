@@ -157,3 +157,8 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.PointCumulative.kernel_reserve
 #check @LSV.Calibration.Comparison.PointCumulative.covariance_gap
 #check @LSV.Calibration.Comparison.PointCumulative.absorb
+#check @LSV.Calibration.Comparison.RadialComparison.regularized_drift
+#check @LSV.Calibration.Comparison.RadialComparison.boundary_gap
+#check @LSV.Calibration.Comparison.RadialComparison.radial_reserve
+#check @LSV.Calibration.Comparison.RadialComparison.radial_commutator
+#check @LSV.Calibration.Comparison.RadialComparison.cutoff_reserve

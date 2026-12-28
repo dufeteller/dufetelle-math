@@ -4,6 +4,8 @@ This is a sufficient nonlinear path-law uniqueness theorem for the
 calibrated equation itself. It does not use a Liouville implication
 or a regularity assumption on a reference conditional law.
 
+The [positive-factor extension](RADIAL_COMPARISON.md) treats a degenerate square-root diffusion with these bounded multiplier classes.
+
 ## Statement
 
 On a finite horizon use log price and a real factor. Write $d=\eta^2$,
