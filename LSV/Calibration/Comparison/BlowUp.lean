@@ -1238,4 +1238,50 @@ theorem gaussian_window_cost {s r : ℝ} (hs : 0 < s)
   field_simp
   linarith
 
+
+/-- The entropy derivative for the scaled price hazard. -/
+theorem hazard_entropy_flux {r : ℝ} (hr : 0 ≤ r) (s a b g : ℝ) :
+    (2/(1+r)^3)*g*(s*a*g+s*b*r-a*r^2) =
+      2*s*a*g^2/(1+r)^3 + 2*s*b*r*g/(1+r)^3 -
+      2*a*r*g/(1+r)^2 + 2*a*r*g/(1+r)^3 := by
+  have hp : 0 < 1+r := by linarith
+  field_simp
+  ring
+
+/-- A primitive of the quadratic transport contribution is controlled
+by a function of linear growth. -/
+theorem hazard_transport_bound {r : ℝ} (hr : 0 ≤ r) :
+    2*r^2/(1+r)^3 ≤ 2 := by
+  have hp : 0 < 1+r := by linarith
+  apply (div_le_iff₀ (by positivity : 0 < (1+r)^3)).2
+  linarith [sq_nonneg r, pow_nonneg hr 3]
+
+/-- Recover the hazard difference where both hazards are bounded. -/
+theorem hazard_inverse_difference {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
+    x-y = (1+x)*(1+y)*(1/(1+y)-1/(1+x)) := by
+  have ha : 0 < 1+x := by linarith
+  have hb : 0 < 1+y := by linarith
+  field_simp
+  ring
+
+/-- An exponential local density times a Gaussian gives a shifted kernel. -/
+theorem hazard_window_square {A : ℝ} (ha : 0 < A) (u r : ℝ) :
+    -u^2/(2*A^2)-r*u = -(u+A^2*r)^2/(2*A^2)+A^2*r^2/2 := by
+  field_simp
+  ring
+
+/-- Averaging translated windows does not require derivatives of the
+tested bounded function. -/
+theorem hazard_test_transfer {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    {f k j : Ω → ℝ} {M : ℝ} (hf : ∀ x, |f x| ≤ M)
+    (hi : Integrable (fun x => f x * (k x-j x)) μ)
+    (hj : Integrable (fun x => |k x-j x|) μ) :
+    |∫ x, f x * (k x-j x) ∂μ| ≤ M * ∫ x, |k x-j x| ∂μ := by
+  rw [← integral_const_mul]
+  apply le_trans (abs_integral_le_integral_abs)
+  apply integral_mono hi.abs (hj.const_mul M)
+  intro x
+  simp only [abs_mul]
+  exact mul_le_mul_of_nonneg_right (hf x) (abs_nonneg _)
+
 end LSV.Calibration.Comparison.BlowUp

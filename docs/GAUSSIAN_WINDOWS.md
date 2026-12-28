@@ -1,5 +1,7 @@
 # Local Gaussian windows for arbitrary (H)
 
+[Spatial dissipation of the price hazard](HAZARD_TRANSFER.md) removes the spatial modulus for local convergence in Lebesgue average.
+
 ## Statement
 
 Take the bounded real-factor setting and smooth multiplier of

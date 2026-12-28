@@ -390,3 +390,8 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.gaussian_window_variance
 #check @LSV.Calibration.Comparison.BlowUp.gaussian_window_hazard
 #check @LSV.Calibration.Comparison.BlowUp.gaussian_window_cost
+#check @LSV.Calibration.Comparison.BlowUp.hazard_entropy_flux
+#check @LSV.Calibration.Comparison.BlowUp.hazard_transport_bound
+#check @LSV.Calibration.Comparison.BlowUp.hazard_inverse_difference
+#check @LSV.Calibration.Comparison.BlowUp.hazard_window_square
+#check @LSV.Calibration.Comparison.BlowUp.hazard_test_transfer
