@@ -131,3 +131,9 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.LevelCorrection.scaled_determinant
 #check @LSV.Calibration.Comparison.LevelCorrection.pole_removal
 #check @LSV.Calibration.Comparison.LevelCorrection.determinant_past_half_pi
+#check @LSV.Calibration.Comparison.ThreeLevelMetric.outer_vertices
+#check @LSV.Calibration.Comparison.ThreeLevelMetric.shear_det
+#check @LSV.Calibration.Comparison.ThreeLevelMetric.lower_det
+#check @LSV.Calibration.Comparison.ThreeLevelMetric.middle_det
+#check @LSV.Calibration.Comparison.ThreeLevelMetric.positive_shear
+#check @LSV.Calibration.Comparison.ThreeLevelMetric.choose_scale

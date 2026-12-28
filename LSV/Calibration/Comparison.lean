@@ -41,6 +41,7 @@ import LSV.Calibration.Comparison.StationaryDissipation
 import LSV.Calibration.Comparison.TailIdentity
 import LSV.Calibration.Comparison.SymmetricTail
 import LSV.Calibration.Comparison.ThreeLevel
+import LSV.Calibration.Comparison.ThreeLevelMetric
 import LSV.Calibration.Comparison.TotalVariation
 import LSV.Calibration.Comparison.TransportProxy
 import LSV.Calibration.Comparison.V5Flux

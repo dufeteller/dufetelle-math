@@ -5,6 +5,8 @@ It concerns the sign of a section pairing for arbitrary input laws.
 It does not establish that the offending laws are solutions of the
 forward equation. It already applies to a bounded smooth multiplier.
 
+The [three-level metric classification](THREE_LEVEL_METRIC.md) gives the sharp uniform threshold for triples and an extension to narrow bands.
+
 ## Exact certificate
 
 Take three levels $V=(1,9,81)$ and let
