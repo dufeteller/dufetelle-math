@@ -11,6 +11,7 @@ import LSV.Calibration.Comparison.ApproximateReference
 import LSV.Calibration.Comparison.BlowUp
 import LSV.Calibration.Comparison.BoundaryDiffusion
 import LSV.Calibration.Comparison.Coercivity
+import LSV.Calibration.Comparison.CriticalWeight
 import LSV.Calibration.Comparison.CriticalProxy
 import LSV.Calibration.Comparison.EntropySplit
 import LSV.Calibration.Comparison.ExponentialTails

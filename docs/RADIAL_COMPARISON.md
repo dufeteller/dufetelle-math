@@ -5,6 +5,8 @@ to a class of square-root diffusions. It is a theorem for the calibrated
 equation itself, conditional on existence. It retains a bounded
 normalized price multiplier. In particular it does not cover $V=Y$.
 
+The [critical-weight argument](CRITICAL_WEIGHT.md) addresses an unbounded price multiplier under a separate conditional tail hypothesis and zero covariance.
+
 ## Coefficients and conclusion
 
 Use the log price, target (H) and correlation convention of the direct

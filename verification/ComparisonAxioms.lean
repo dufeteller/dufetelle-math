@@ -162,3 +162,8 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.RadialComparison.radial_reserve
 #check @LSV.Calibration.Comparison.RadialComparison.radial_commutator
 #check @LSV.Calibration.Comparison.RadialComparison.cutoff_reserve
+#check @LSV.Calibration.Comparison.CriticalWeight.price_test
+#check @LSV.Calibration.Comparison.CriticalWeight.factor_test
+#check @LSV.Calibration.Comparison.CriticalWeight.inward_reserve
+#check @LSV.Calibration.Comparison.CriticalWeight.linear_log_pair
+#check @LSV.Calibration.Comparison.CriticalWeight.drop_price
