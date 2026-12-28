@@ -227,3 +227,8 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.SplitPrice.level_shift
 #check @LSV.Calibration.Comparison.SplitPrice.noise_commutator
 #check @LSV.Calibration.Comparison.SplitPrice.feedback_margin
+#check @LSV.Calibration.Comparison.SplitPrice.variable_local
+#check @LSV.Calibration.Comparison.SplitPrice.variable_drift
+#check @LSV.Calibration.Comparison.SplitPrice.variable_potential
+#check @LSV.Calibration.Comparison.SplitPrice.variable_mixed
+#check @LSV.Calibration.Comparison.SplitPrice.past_pair

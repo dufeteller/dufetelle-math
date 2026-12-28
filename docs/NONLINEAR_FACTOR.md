@@ -1,5 +1,7 @@
 # Nonlinear factor drift, level-dependent noise and price feedback
 
+[The variable boundary theorem](VARIABLE_BOUNDARY.md) removes the flat interval at zero.
+
 This extends [the critical profile result](CRITICAL_PROFILE.md),
 including its pairwise criterion, point price, target (H), unconditional
 moment hypotheses and small, possibly nonmonotone multiplier perturbations.

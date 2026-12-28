@@ -233,4 +233,31 @@ theorem feedback_margin {t : ℝ} (ht : 0 < t) (u v C : ℝ) :
   have h := cutoff_absorb ht (C*u) v
   linarith
 
+
+/-- Local terms after moving the Euler transform through the divergence. -/
+theorem variable_local (g dg a p z u : ℝ) :
+    p*(dg*z+g*u)-a*p*z-p*g*(u+p*z)+p*((p-1)*g+a)*z =
+      p*(dg-g)*z := by ring
+
+/-- Potential after integration of the first derivative term. -/
+theorem variable_drift (k p dg da : ℝ) :
+    (p+k)*dg-(2*k*dg-da)/2 = p*dg+da/2 := by ring
+
+/-- Cancellation at the critical exponent, with a variable inward ratio. -/
+theorem variable_potential (k p g a : ℝ) (hc : 0 < p-1+k) :
+    k*(k*g-a)-p*g+p*((p-1)*g+a)/(p-1+k) =
+      -(a-k*g)*(k-p/(p-1+k)) := by
+  field_simp
+  <;> ring
+
+/-- Extra contribution to the transformed mixed flux. -/
+theorem variable_mixed (p h u z e : ℝ) :
+    h*(u+p*z)-p*(h*z-e) = h*u+p*e := by ring
+
+/-- Two-point bound for the past kernel in a decreasing weight. -/
+theorem past_pair {a b c : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hc : 0 ≤ c)
+    (u v : ℝ) : 2*a*c*u*v ≤ a*c*u^2+b*c*v^2 := by
+  linarith [mul_nonneg (mul_nonneg ha hc) (sq_nonneg (u-v)),
+    mul_nonneg (mul_nonneg (sub_nonneg.mpr hab) hc) (sq_nonneg v)]
+
 end LSV.Calibration.Comparison.SplitPrice
