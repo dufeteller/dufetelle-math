@@ -195,3 +195,9 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.EulerBoundary.mixed_shift
 #check @LSV.Calibration.Comparison.EulerBoundary.shift_cost
 #check @LSV.Calibration.Comparison.EulerBoundary.mixed_margin
+#check @LSV.Calibration.Comparison.SplitPrice.split_identity
+#check @LSV.Calibration.Comparison.SplitPrice.adjoint_square
+#check @LSV.Calibration.Comparison.SplitPrice.dual_shift
+#check @LSV.Calibration.Comparison.SplitPrice.shifted_cost
+#check @LSV.Calibration.Comparison.SplitPrice.choose_loss
+#check @LSV.Calibration.Comparison.SplitPrice.annulus_cost

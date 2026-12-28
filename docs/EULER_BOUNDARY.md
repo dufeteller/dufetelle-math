@@ -5,6 +5,8 @@ equation. It gives the inward threshold one for a narrower coefficient
 class than [the previous mixed estimate](LOG_CORRELATION.md), with
 an additional assumption on the competing conditional mean.
 
+The [split price estimate](SPLIT_PRICE.md) removes the extra competing-mean bound and weakens the moment assumptions.
+
 ## Statement
 
 Take (H), $X_0=x_0$, the same initial factor law, and $V=Y$ up to
