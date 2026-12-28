@@ -2,7 +2,7 @@
 
 [Counting by tail drops](RAY_DROP.md) replaces the density ratio in case 2 by a probability estimate and covers some nonseparable targets.
 
-[The entropy barrier](SHELL_BARRIER.md) gives another criterion with only compact mean equicontinuity when the multiplier has arbitrarily distant shells of small contrast.
+[The entropy barrier](SHELL_BARRIER.md) gives another criterion with only compact mean equicontinuity when arbitrarily distant shells have small time-averaged conditional variance.
 
 ## Two conditional path criteria
 

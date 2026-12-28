@@ -426,3 +426,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.local_log_absorb
 #check @LSV.Calibration.Comparison.BlowUp.shell_barrier_slope
 #check @LSV.Calibration.Comparison.BlowUp.shell_no_crossing
+#check @LSV.Calibration.Comparison.BlowUp.shell_log_drift
+#check @LSV.Calibration.Comparison.BlowUp.shell_dyadic_charge
+#check @LSV.Calibration.Comparison.BlowUp.shell_dyadic_no_cross
+#check @LSV.Calibration.Comparison.BlowUp.shell_flat_interval

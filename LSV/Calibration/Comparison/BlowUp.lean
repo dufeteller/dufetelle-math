@@ -1558,4 +1558,55 @@ theorem shell_no_crossing {lo early late loss : ℝ}
     (hi : early ≤ late+loss) : False := by
   linarith
 
+/-- Taking a logarithm of the scaled entropy leaves a positive
+drift to pay for full dyadic intervals. -/
+theorem shell_log_drift {t z dz k err : ℝ} (ht : 0 < t) (hz : 0 < z)
+    (h : z/2 ≤ t*dz+k*z+t*err) :
+    (1/2-k)/t-err/z ≤ dz/z := by
+  field_simp
+  linarith
+
+/-- Only one incomplete dyadic interval needs to be charged.
+The favorable drift pays for every complete interval. -/
+theorem shell_dyadic_charge {mass duration block : ℝ} {n : ℕ}
+    (hm : mass ≤ (n+1 : ℝ)*block) (hb : block ≤ Real.log 2/2)
+    (hd : (n : ℝ)*Real.log 2 ≤ duration) :
+    mass-duration/2 ≤ block := by
+  have hn := mul_le_mul_of_nonneg_left hb (Nat.cast_nonneg (α := ℝ) n)
+  linarith
+
+/-- No crossing when the last partial interval and the integrated
+localization error cost less than the log width of the band. -/
+theorem shell_dyadic_no_cross {mass duration err early late : ℝ}
+    (h : early-late ≤ mass-duration/2+err)
+    (hc : mass-duration/2 ≤ Real.log 2/4)
+    (he : err < Real.log 2/2) (hw : Real.log 2 ≤ early-late) : False := by
+  have hp := Real.log_pos (show (1 : ℝ) < 2 by norm_num)
+  linarith
+
+/-- Transfer a conditional second moment into a variance bound
+when the multiplier is flat on a large factor interval. -/
+theorem shell_flat_interval {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    (f g : Ω → ℝ) (r b : ℝ) (hr : 0 < r)
+    (hf : Integrable (fun x => f x ^ 2) μ)
+    (hg : Integrable (fun x => g x ^ 2) μ)
+    (flat : ∀ x, |g x| ≤ r → f x = 0)
+    (bound : ∀ x, |f x| ≤ b) :
+    r^2 * (∫ x, f x ^ 2 ∂μ) ≤ b^2 * (∫ x, g x ^ 2 ∂μ) := by
+  rw [← integral_const_mul, ← integral_const_mul]
+  apply integral_mono (hf.const_mul _) (hg.const_mul _)
+  intro x
+  change r^2 * f x ^ 2 ≤ b^2 * g x ^ 2
+  by_cases h : |g x| ≤ r
+  · rw [flat x h, zero_pow (by decide : 2 ≠ 0), mul_zero]
+    positivity
+  · have h1 : r^2 ≤ g x ^ 2 := by
+      rw [← sq_abs (g x)]
+      exact pow_le_pow_left₀ hr.le (le_of_not_ge h) 2
+    have h2 : f x ^ 2 ≤ b^2 := by
+      rw [← sq_abs (f x)]
+      exact pow_le_pow_left₀ (abs_nonneg _) (bound x) 2
+    rw [mul_comm (b^2)]
+    exact mul_le_mul h1 h2 (sq_nonneg _) (sq_nonneg _)
+
 end LSV.Calibration.Comparison.BlowUp

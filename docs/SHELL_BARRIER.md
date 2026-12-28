@@ -118,3 +118,73 @@ uniqueness and continuity at zero then give path equality.
 Lean checks scalar score transfer, logarithmic absorption and
 the two barrier inequalities. The spatial derivative estimate,
 entropy argument and stochastic comparison are analytical.
+
+## Extension to intermittent variance on sparse shells
+
+Keep all assumptions above except the shell contrast condition.
+For the same sufficiently large fixed $M$, let $v_R(t)$ be the
+essential supremum of the reference conditional variance of $V$
+over $R\le w\le MR$. It suffices that along an unbounded sequence
+of radii
+$$
+ \sup_{0<s\le b/2}\int_s^{2s}v_R(t)\,\frac{dt}{t}\longrightarrow0 .
+$$
+A sufficiently small fixed upper bound works as well. This does
+not require a small global oscillation in the factor at any price.
+
+Indeed use the fixed tilt of [averaged variance](AVERAGED_VARIANCE.md)
+on the shell only. The integrals of $qFJ$ on that region are
+bounded by their full-line values. Its contribution to $-t^2 y'$
+is at most $Ct^2+k_R(t)(z+tB_0(t))$, where
+$k_R=C_*(u^{-1/2}+e^{u/2}\sqrt{v_R})$ and $B_0=1+L+\log(1+N)$
+has bounded dyadic averages as in that proof. The interior still
+absorbs a fraction of the signed dissipation. Fix $u$ large, then
+take the radii sufficiently large so that Cauchy-Schwarz gives
+$\int_s^{2s}k_R\,dt/t\le(\log 2)/4$ on every such slab.
+The coefficients $k_R$ are uniformly bounded for this fixed tilt.
+
+On the crossing band from the preceding proof we therefore have
+$$
+ (\log z)'\ge (1/2-k_R)/t-
+ C_u(1+h+B_0+\log(1+2D_0R^2/t))/(D_0R^2).
+$$
+The last term costs $o(1)$ in absolute integral over $(0,b]$.
+For any crossing interval ending at $b'\le b$, partition backwards
+from $b'$ into full dyadic intervals and one possible remainder.
+Each full interval contributes nonnegatively to the drift integral.
+The remainder lies in one additional dyadic interval ending at
+most at $b$, so costs at most $(\log 2)/4$ by nonnegativity of
+$k_R$. Hence the log drop is strictly less than $\log 2$ for
+large radii. This excludes the crossing and the same compact
+argument closes the proof.
+
+### A multiplier with the same full contrast at every price
+
+Take the cutoff $\chi$ above and an odd smooth function $f$ that
+vanishes on $[-1,1]$, equals one on $[2,\infty)$ and has values
+in $[-1,1]$. For factor coordinate $v$ set
+$$
+ V=2+\chi(x)f(v)+(1-\chi(x))f(v/(1+w^2)).
+$$
+The range at every price is $[1,3]$. The spatial derivatives
+through order two are uniformly bounded since derivatives of $f$
+are supported where the scaled argument has magnitude at most two,
+and the first two derivatives of $\log(1+w^2)$ are bounded.
+For deterministic initial factor, the matched-level condition holds.
+On the chosen shells $[R_j,MR_j]$ with $j\ge M$, $V=2$ whenever
+$|v|\le1+w^2$. The conditional second moment estimate of averaged
+variance gives
+$$
+ \operatorname{Var}(V\mid x)\le
+ \frac{E_r[Y_t^2\mid x]}{(1+w^2)^2}
+ \le C\frac{1+w^2+t(1+h)}{(1+w^2)^2}.
+$$
+The same estimate holds for finitely many starting sites by
+adding a constant depending on their largest absolute value.
+Thus the required slab supremum is $O(R_j^{-2})$. Outside these
+shells no variance estimate is needed. This example verifies
+the new shell test under the reference score assumptions. It
+does not establish the strip, score or compact mean assumptions.
+
+Lean additionally verifies the log drift, dyadic accounting,
+crossing contradiction and integrated flat-interval estimate.
