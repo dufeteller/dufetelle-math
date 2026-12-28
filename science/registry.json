@@ -15490,6 +15490,83 @@
         "dfm.finance.cir-moving-light-penalty"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-transport-current",
+      "title": "Exact identification of the inverse-tilted light current with the physical gamma current",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingHorizontalCurrent_inverseTilt",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingTiltCurrent",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Gamma shape exceeds one and rate is positive. The nonnegative tilt is at most one quarter of the rate. The drift covariance satisfies c divided by the square root of rate over shape equals correlation times the square root of variance times factor volatility. Use the specified price representatives of a, D and c.",
+      "conclusion": "For every light graph state the damped moving horizontal current is the original physical linearized horizontal flux applied to the inverse-tilted state.",
+      "proof": "Compute the state, price and vertical coordinates after damping. Identify both original-gamma observations by Fubini, then cancel the exponential factors in the two rank lifts and combine the affine terms.",
+      "limits": "This is an identity of spatial currents in the light pivot. It imposes no centering hypothesis on the state.",
+      "related": [
+        "dfm.finance.cir-moving-extended-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-constant-test",
+      "title": "Annihilation of moving constant tests by the entire corrected light spatial form",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingCorrectedForm_light_constantTest_zero",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingConstantTest",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Use the same covariance identity and admissible tilt as in the identification of the light current. The trial field is arbitrary and the test before inverse tilt belongs to the graph of fields constant in the factor.",
+      "conclusion": "The corrected light spatial form evaluated against the inverse-tilted constant test vanishes for every trial field.",
+      "proof": "Move the damping onto the horizontal current by pivot symmetry. Its normalized gamma moment vanishes by the physical current theorem. The opposite vertical shift cancels the vertical derivative of the damped constant test and the light factor score is zero.",
+      "limits": "The time potential and the penalty are excluded from this spatial identity. The next assertion retains both.",
+      "related": [
+        "dfm.finance.cir-moving-transport-current"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-penalty-test",
+      "title": "Exact marginal pairing for the extended moving light equation",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingExtendedLightForm_constantTest",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingPenaltyTest",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "At a date in the common interval use the covariance identity, the extended light form and the inverse-tilted lift of a factor-constant test.",
+      "conclusion": "On such tests the extended form consists of the moving time potential plus the marginal graph inner product with scalar coefficient equal to the penalty times the gamma Laplace transform at the full tilt. The coefficient is nonnegative for positive factor volatility.",
+      "proof": "Compose two half-tilts, evaluate the observation on the constant section and use the vanishing spatial pairing. Pivot orthogonality also identifies the observation paired with a constant test.",
+      "limits": "Identifying this pairing does not by itself prove the time product rule or preservation of the moving constraint.",
+      "related": [
+        "dfm.finance.cir-moving-transport-current",
+        "dfm.finance.cir-moving-constant-test",
+        "dfm.finance.cir-moving-extended-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

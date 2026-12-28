@@ -5735,6 +5735,23 @@ after `import DufetelleMath.MathematicalFinance.CIRFactorSquare`. [Lean source](
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Annihilation of moving constant tests by the entire corrected light spatial form
+
+`dfm.finance.cir-moving-constant-test` · Level B · Certified
+
+**Hypotheses.** Use the same covariance identity and admissible tilt as in the identification of the light current. The trial field is arbitrary and the test before inverse tilt belongs to the graph of fields constant in the factor.
+
+**Conclusion.** The corrected light spatial form evaluated against the inverse-tilted constant test vanishes for every trial field.
+
+**Formal proof.** Move the damping onto the horizontal current by pivot symmetry. Its normalized gamma moment vanishes by the physical current theorem. The opposite vertical shift cancels the vertical derivative of the damped constant test and the light factor score is zero.
+
+**Scope.** The time potential and the penalty are excluded from this spatial identity. The next assertion retains both.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingCorrectedForm_light_constantTest_zero`
+after `import DufetelleMath.MathematicalFinance.CIRMovingConstantTest`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingConstantTest.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Assembly of normalized weak fluxes in the two-weight CIR source space
 
 `dfm.finance.cir-paired-flux-assembly` · Level B · Certified
@@ -6803,6 +6820,40 @@ after `import DufetelleMath.MathematicalFinance.CIRFixedPivotConjugation`. [Lean
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirLightLinearizedSpatialForm_diagonal`
 after `import DufetelleMath.MathematicalFinance.CIRLightSpatialEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightSpatialEnergy.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Exact identification of the inverse-tilted light current with the physical gamma current
+
+`dfm.finance.cir-moving-transport-current` · Level B · Certified
+
+**Hypotheses.** Gamma shape exceeds one and rate is positive. The nonnegative tilt is at most one quarter of the rate. The drift covariance satisfies c divided by the square root of rate over shape equals correlation times the square root of variance times factor volatility. Use the specified price representatives of a, D and c.
+
+**Conclusion.** For every light graph state the damped moving horizontal current is the original physical linearized horizontal flux applied to the inverse-tilted state.
+
+**Formal proof.** Compute the state, price and vertical coordinates after damping. Identify both original-gamma observations by Fubini, then cancel the exponential factors in the two rank lifts and combine the affine terms.
+
+**Scope.** This is an identity of spatial currents in the light pivot. It imposes no centering hypothesis on the state.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingHorizontalCurrent_inverseTilt`
+after `import DufetelleMath.MathematicalFinance.CIRMovingTiltCurrent`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingTiltCurrent.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Exact marginal pairing for the extended moving light equation
+
+`dfm.finance.cir-moving-penalty-test` · Level B · Certified
+
+**Hypotheses.** At a date in the common interval use the covariance identity, the extended light form and the inverse-tilted lift of a factor-constant test.
+
+**Conclusion.** On such tests the extended form consists of the moving time potential plus the marginal graph inner product with scalar coefficient equal to the penalty times the gamma Laplace transform at the full tilt. The coefficient is nonnegative for positive factor volatility.
+
+**Formal proof.** Compose two half-tilts, evaluate the observation on the constant section and use the vanishing spatial pairing. Pivot orthogonality also identifies the observation paired with a constant test.
+
+**Scope.** Identifying this pairing does not by itself prove the time product rule or preservation of the moving constraint.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingExtendedLightForm_constantTest`
+after `import DufetelleMath.MathematicalFinance.CIRMovingPenaltyTest`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingPenaltyTest.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
