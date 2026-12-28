@@ -148,3 +148,5 @@ the initial data. To conclude nonlinear uniqueness one still needs
 an estimate closing the evolution of the law difference with this
 flux control. The calculation is analytical and is not certified
 in Lean. It does not cover unbounded multipliers.
+
+[A bounded transform of the multiplier](BOUNDED_FLUX_TEST.md) gives exponential occupation for unbounded multipliers with a weighted Hellinger metric.
