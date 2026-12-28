@@ -24,8 +24,8 @@ must be strictly below the limit. No optimality claim is made.
 
 [RankOne.lean](../LSV/Calibration/Comparison/RankOne.lean) checks the mean
 reserve, determinant, elimination and uniform exclusion of nonzero modes
-given the four scalar identities below. The operator reduction, uniform
-coercivity and stochastic application are analytical arguments outside Lean.
+given the four scalar identities below. The abstract coercivity argument is formalized separately below.
+The reduction to these operators and the stochastic application are analytical arguments outside Lean.
 
 ## Section form
 
@@ -151,3 +151,67 @@ For the cylinder induction the denominator is already common, so the
 step at zero gives exactly the needed flux even for unequal masses.
 This yields path-law equality. The profile and factor restrictions remain
 additional to the general existence hypotheses.
+
+## Mixtures, reflection and perturbations
+
+The same comparison applies to a larger class, including nonmonotone
+profiles. Keep the assumptions above on the price, drift, initial law and
+factor diffusion and take zero correlation. After removing a common
+positive section scale, use the probability coordinate $r=F(y)$ and allow
+
+$$
+V(s,x,y)=W_{s,x}(r)+R_{s,x}(r),\qquad
+W_{s,x}(r)=\int e^{T r_\sigma}\,\nu_{s,x}(dT,d\sigma),
+\quad r_+=r,\quad r_-=1-r.
+$$
+
+Here $\nu$ is any measurable probability kernel on
+$[0,2Z]\times\{+,-\}$. Assume measurable Lipschitz remainders with
+$\|R\|_\infty+\|R'\|_\infty\le\epsilon<\min(1,\delta)$ uniformly,
+where the derivative is in the probability coordinate and the derivative
+norm is essential. The constant $\delta$ is the **unweighted** lower bound
+from the preceding argument, since each component is at least one.
+It need not be computed to take $R=0$.
+
+To check the assertion, fix the actual tilted tail $H$ built with the
+full multiplier of the second law, and define on $L^2(0,1)$
+
+$$
+L_H(V)U(r)=V(r)U(r)+
+\int_0^1(1_{r<v}-H(r))V'(v)U(v)\,dv.
+$$
+
+The normalized difference flux equals this expression by integration by
+parts, with $a/M_1$ outside. This formula uses equality of the price
+marginals. For the later path comparison use $H=0$ and the already fixed
+denominator. **Do not recompute the tilted tail for each component.**
+For fixed $H$ the operator is linear in the profile. The previous
+step estimate was uniform over all tilted tails, including steps at both
+endpoints, irrespective of how those tails were produced.
+
+Reflection $S U(r)=U(1-r)$ is unitary and commutes with $Q$. Direct
+substitution gives $S L_H(V) S=L_{1-SH}(SV)$, ignoring the null diagonal.
+The reflected tail remains decreasing in $[0,1]$ and is a mixture of
+steps up to null sets. In particular $H=0$ reflects to the step at one.
+Thus both orientations have the same lower bound $\delta$ for
+$\langle U,Q L_H(V)U\rangle/\|U\|_2^2$. Bounded component derivatives
+justify differentiation under the mixture and Fubini, so the bound
+survives integration against $\nu$. For example equal weights on the two
+orientations at one positive length give a profile with an interior minimum.
+
+Finally $\|Q\|\le1$ and the integral part of $L_H(R)$ has
+Hilbert-Schmidt norm at most $\|R'\|_\infty$ since the square has area
+one and $|1_{r<v}-H(r)|\le1$. Hence the remaining lower bound is
+$\delta-\epsilon$. The multiplier lies between $1-\epsilon$ and
+$e^{2Z}+\epsilon$, with $|V_y|\le(2Z e^{2Z}+\epsilon)w$.
+In the energy proof use $(\delta-\epsilon)/(e^{2Z}+\epsilon)$ as the
+coefficient of $E_0$. All estimates are uniform in the section parameters,
+so the same zero-trace and cylinder arguments apply.
+
+[Fredholm.lean](../LSV/Calibration/Comparison/Fredholm.lean) proves
+the abstract uniform coercivity step for a continuous symmetric family
+of compact perturbations of the identity on a compact connected parameter
+space. It also proves the averaging and operator perturbation estimate
+given the component bounds and scalar integral identities. Instantiating
+these lemmas with the specific integral operators, deriving the kernel
+equations and the stochastic argument remain outside Lean.

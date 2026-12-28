@@ -60,3 +60,6 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.RankOne.means_and_modes_vanish
 #check @LSV.Calibration.Comparison.RankOne.uniform_vanishing
 #check @LSV.Calibration.Comparison.RankOne.uniform_det
+
+#check @LSV.Calibration.Comparison.Fredholm.uniform
+#check @LSV.Calibration.Comparison.Fredholm.mixture_stability
