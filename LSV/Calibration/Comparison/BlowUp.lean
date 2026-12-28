@@ -1465,4 +1465,34 @@ theorem ray_finite_detection {Ω ι : Type*} [MeasurableSpace Ω] {μ : Measure 
   · exact h.trans (Finset.single_le_sum (f := fun j => g j x)
       (fun j hj => hpos j hj x) hi)
 
+
+/-- Transfer a strict tail drop through a coupling. The loss is
+charged against the lower tail at the nearer threshold. -/
+theorem ray_drop_coupling {p q P Q err : ℝ} (hd : q*4 ≤ p) (h2 : Q ≤ q+err)
+    (h1 : p ≤ P+err) (he : 8*err ≤ p) (herr : 0 ≤ err) :
+    2*Q ≤ P := by
+  linarith
+
+/-- After a first passage the available time only decreases. -/
+theorem ray_reset_step {k u t x : ℝ} (hk : 0 ≤ k) (hu : u ≤ t)
+    (hx : 0 < x) : k*u/x ≤ k*t/x := by
+  exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hu hk) hx.le
+
+/-- A geometric drop after one price step bounds the excess
+integral by twice the contribution of the first step. -/
+theorem ray_excess_step {E h q : ℝ} (hE : E ≤ h*q+E/2) :
+    E ≤ 2*h*q := by linarith
+
+/-- A lower bound on the derivative controls total variation
+via the endpoint contribution and the negative variation. -/
+theorem ray_negative_cost {v c : ℝ} (hc : 0 ≤ c) (h : -c ≤ v) :
+    |v| ≤ v+2*c := by
+  exact abs_le.mpr ⟨by linarith, by linarith⟩
+
+/-- The extra spatial net points and variation on distant annuli
+are compensated by the shorter time required for a rise. -/
+theorem ray_count_cancel {R s : ℝ} (hr : 0 < R) (hs : 0 < s) (k : ℝ) :
+    (R*k)^2*(s/R)^2/s = s*k^2 := by
+  field_simp
+
 end LSV.Calibration.Comparison.BlowUp

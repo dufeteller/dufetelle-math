@@ -1,5 +1,7 @@
 # Counting moving peaks on unbounded price rays
 
+[Counting by tail drops](RAY_DROP.md) replaces the density ratio in case 2 by a probability estimate and covers some nonseparable targets.
+
 ## Two conditional path criteria
 
 Keep the bounded model, reference score, strip regularity, matching

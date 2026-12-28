@@ -414,3 +414,8 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.ray_time_scale
 #check @LSV.Calibration.Comparison.BlowUp.ray_detect_rise
 #check @LSV.Calibration.Comparison.BlowUp.ray_finite_detection
+#check @LSV.Calibration.Comparison.BlowUp.ray_drop_coupling
+#check @LSV.Calibration.Comparison.BlowUp.ray_reset_step
+#check @LSV.Calibration.Comparison.BlowUp.ray_excess_step
+#check @LSV.Calibration.Comparison.BlowUp.ray_negative_cost
+#check @LSV.Calibration.Comparison.BlowUp.ray_count_cancel
