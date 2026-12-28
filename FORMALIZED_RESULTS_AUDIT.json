@@ -597,24 +597,24 @@
     {
       "name": "LSV.continuous_martingale_square_maximal",
       "file": "Foundations/Probability/DoobL2Continuous.lean",
-      "line": 72,
+      "line": 96,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "8ccf9288ab69661949912e71b9281d33c6fd36a702337b8e45df395c51587534"
+      "source_sha256": "d1c4f6ca1eecd4b7dc69dc2a2420089b4fdb7aaf1afe77a63197885ddc642111"
     },
     {
       "name": "LSV.continuous_martingale_maximal_probability",
       "file": "Foundations/Probability/DoobL2Continuous.lean",
-      "line": 108,
+      "line": 156,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "source_sha256": "8ccf9288ab69661949912e71b9281d33c6fd36a702337b8e45df395c51587534"
+      "source_sha256": "d1c4f6ca1eecd4b7dc69dc2a2420089b4fdb7aaf1afe77a63197885ddc642111"
     },
     {
       "name": "LSV.OriginalLSVCoefficientValues.continuous_bounded_speed_clock_fourth_bound",

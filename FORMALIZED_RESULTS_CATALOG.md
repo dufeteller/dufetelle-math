@@ -915,8 +915,8 @@ $$
 
 **Lean declarations:**
 
-- `LSV.continuous_martingale_square_maximal` — [Foundations/Probability/DoobL2Continuous.lean:72](Foundations/Probability/DoobL2Continuous.lean#L72).
-- `LSV.continuous_martingale_maximal_probability` — [Foundations/Probability/DoobL2Continuous.lean:108](Foundations/Probability/DoobL2Continuous.lean#L108).
+- `LSV.continuous_martingale_square_maximal` — [Foundations/Probability/DoobL2Continuous.lean:96](Foundations/Probability/DoobL2Continuous.lean#L96).
+- `LSV.continuous_martingale_maximal_probability` — [Foundations/Probability/DoobL2Continuous.lean:156](Foundations/Probability/DoobL2Continuous.lean#L156).
 
 ### 41. Fourth moments from a bounded-speed quadratic clock
 
