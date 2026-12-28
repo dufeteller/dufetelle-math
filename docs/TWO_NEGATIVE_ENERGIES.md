@@ -143,3 +143,5 @@ trajectory laws under the stated uniqueness assumption.
 This is an analytical proof without Lean verification. It does
 not derive (1), remove the strip assumptions, or treat general
 correlated and degenerate factors.
+
+[Moving centers and correlated noise](CORRELATED_MOVING_CENTER.md) extend the initial comparison to any strict correlation gap and give a sufficient global criterion.
