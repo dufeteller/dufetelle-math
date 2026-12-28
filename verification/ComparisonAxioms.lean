@@ -185,3 +185,8 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.ProfilePerturbation.split_secant
 #check @LSV.Calibration.Comparison.ProfilePerturbation.tilt_bound
 #check @LSV.Calibration.Comparison.ProfilePerturbation.preserve_gap
+#check @LSV.Calibration.Comparison.LogCorrelation.derivative_split
+#check @LSV.Calibration.Comparison.LogCorrelation.trace_block
+#check @LSV.Calibration.Comparison.LogCorrelation.complete_square
+#check @LSV.Calibration.Comparison.LogCorrelation.sector_reserve
+#check @LSV.Calibration.Comparison.LogCorrelation.strict_gap

@@ -5,6 +5,8 @@ It works in the original ordering of the factor even if the price
 multiplier changes its order. It does not use a change of state variable
 depending on the price.
 
+The [logarithmic correlation argument](LOG_CORRELATION.md) replaces the small correlation assumption by a boundary drift condition under additional coefficient regularity.
+
 ## Statement
 
 Keep all assumptions of that theorem except the formula $V=Y$.
