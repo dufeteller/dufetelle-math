@@ -111,5 +111,5 @@ entropy trace along a sequence. Osgood yields equality at all dates.
 On positive strips the fixed coefficients admit a locally Lipschitz
 square root by strict correlation, using the triangular representation
 with independent Brownian drivers. This gives path law equality as in
-price comparison. The argument does not address the singular mixed
-profile for a nonzero initial correlation.
+price comparison. The [mixed trace argument](MIXED_TRACE.md) removes correlation decay
+at the trace step, but not from the production estimate.

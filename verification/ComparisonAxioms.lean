@@ -312,3 +312,6 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.mixed_half_restore
 #check @LSV.Calibration.Comparison.BlowUp.mixed_half_mean
 #check @LSV.Calibration.Comparison.BlowUp.mixed_current_gap
+#check @LSV.Calibration.Comparison.BlowUp.trace_fourier_square
+#check @LSV.Calibration.Comparison.BlowUp.trace_fourier_nonneg
+#check @LSV.Calibration.Comparison.BlowUp.trace_covariance_limit

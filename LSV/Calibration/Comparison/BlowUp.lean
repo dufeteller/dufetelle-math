@@ -668,4 +668,24 @@ theorem mixed_current_gap {k : ℝ} (hk : 0 ≤ k) (x y : ℝ) :
     (1-k)*(x^2+y^2) ≤ x^2+y^2-2*k*x*y := by
   linarith [mul_nonneg hk (sq_nonneg (x-y))]
 
+
+/-- Fourier energy in real coordinates. x,y are the components of
+the scaled price derivative and u,v those of the primitive. -/
+theorem trace_fourier_square (x y u v c d f : ℝ) :
+    x^2+y^2+2*f*c*(y*u-x*v)+f^2*d*(u^2+v^2) =
+      (x-f*c*v)^2+(y+f*c*u)^2+f^2*(d-c^2)*(u^2+v^2) := by
+  ring
+
+theorem trace_fourier_nonneg {c d : ℝ} (hc : c^2 ≤ d) (x y u v f : ℝ) :
+    0 ≤ x^2+y^2+2*f*c*(y*u-x*v)+f^2*d*(u^2+v^2) := by
+  rw [trace_fourier_square]
+  exact add_nonneg (add_nonneg (sq_nonneg _) (sq_nonneg _))
+    (mul_nonneg (mul_nonneg (sq_nonneg _) (sub_nonneg.mpr hc))
+      (add_nonneg (sq_nonneg _) (sq_nonneg _)))
+
+/-- Testing the limiting covariance against all scalar directions. -/
+theorem trace_covariance_limit {c d : ℝ}
+    (h : ∀ b : ℝ, 0 ≤ d-2*b*c+b^2) : c^2 ≤ d := by
+  linarith [h c]
+
 end LSV.Calibration.Comparison.BlowUp
