@@ -180,3 +180,5 @@ conditional means. Neither the general (H), (L), (C) conclusion
 nor a specific exponential model application follows from the
 coefficient check alone. This is an analytical proof without
 Lean verification.
+
+[Inward drift and variable factor noise](WEIGHTED_INWARD_DRIFT.md) extend weighted mixed duality to an unbounded transport term and nonconstant variance.
