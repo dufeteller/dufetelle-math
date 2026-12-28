@@ -231,3 +231,5 @@ This proof does not establish (1). In particular large conditional
 gradients in rare price regions remain a possible obstruction.
 Unbounded and degenerate joint models are not covered. The
 argument is analytical, not a Lean certificate.
+
+[An averaged conditional score criterion](AVERAGED_SCORE.md) allows growth in the wings by quantifying the high-order estimates.
