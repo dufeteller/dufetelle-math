@@ -153,3 +153,5 @@ condition on the constant multiplying this time singularity is
 needed. The joint-law assumptions remain independent of (1).
 
 This is an analytical proof. No Lean certificate is claimed.
+
+[Two scalar changes of unknown](SCALAR_COORDINATES.md) remove the third and fourth derivative assumptions under a logarithmic Dini condition on the second derivative.
