@@ -291,3 +291,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.forward_entropy_cancel
 #check @LSV.Calibration.Comparison.BlowUp.forward_perspective
 #check @LSV.Calibration.Comparison.BlowUp.forward_normalize
+#check @LSV.Calibration.Comparison.BlowUp.current_reserve
+#check @LSV.Calibration.Comparison.BlowUp.current_dual
+#check @LSV.Calibration.Comparison.BlowUp.current_dual_eq
+#check @LSV.Calibration.Comparison.BlowUp.scalar_commutator

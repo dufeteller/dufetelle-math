@@ -506,4 +506,34 @@ theorem forward_normalize {a b c : ℝ} (ha : 0 < a) (hb : a ≤ b) :
         <;> ring
       rw [← he, abs_mul, abs_of_pos hp]
 
+
+/-- Weighted product of true and reconstructed currents. -/
+theorem current_reserve {w : ℝ} (hw : 0 ≤ w) (j r : ℝ) :
+    w*j^2/2-w*r^2/2 ≤ w*j*(j-r) := by
+  linarith [mul_nonneg hw (sq_nonneg (j-r))]
+
+/-- Dual test proving lower semicontinuity of the action. -/
+theorem current_dual {h : ℝ} (hh : 0 < h) (j u : ℝ) :
+    2*j*u-h*u^2 ≤ j^2/h := by
+  apply (le_div_iff₀ hh).2
+  linarith [sq_nonneg (j-h*u)]
+
+/-- The optimal dual input recovers the action. -/
+theorem current_dual_eq {h : ℝ} (hh : 0 < h) (j : ℝ) :
+    2*j*(j/h)-h*(j/h)^2 = j^2/h := by
+  field_simp
+  <;> ring
+
+/-- Scalar commutator on a finite partition, including the derivative
+of the normalization term. -/
+theorem scalar_commutator {ι : Type*} (s : Finset ι) (k b p : ι → ℝ)
+    (m d u : ℝ) :
+    (∑ i ∈ s, k i*(b i*p i)) - (m*(∑ i ∈ s, k i*p i)+d*u) =
+    (∑ i ∈ s, k i*(b i-m)*p i)-d*u := by
+  rw [sub_add_eq_sub_sub, Finset.mul_sum, ← Finset.sum_sub_distrib]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro i hi
+  ring
+
 end LSV.Calibration.Comparison.BlowUp

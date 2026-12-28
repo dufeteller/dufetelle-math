@@ -1,5 +1,7 @@
 # Automatic forward similarity by a weighted flux entropy
 
+[Scalar regularity and central dilations](FORWARD_SCALAR_ENERGY.md) replaces the joint derivative by a condition on the mean alone.
+
 ## Theorem
 
 Use the [forward frozen problem](FORWARD_CENTER.md) on $0<t<T$
