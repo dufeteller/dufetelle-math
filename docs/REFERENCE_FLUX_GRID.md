@@ -108,3 +108,5 @@ The missing step is a bound on (1) from primitive data, or
 another argument bypassing this test. This is an analytical
 conditional result, not a Lean certificate or a resolution of
 the general (H), (L), (C) problem.
+
+[Logarithmic time comparison](LOG_TIME_FLUX.md) replaces conditional factor concentration by unconditional displacement estimates and a growth test averaged in time.
