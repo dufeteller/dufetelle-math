@@ -45,3 +45,4 @@ open LSV.Calibration.Comparison
 #check @Frequency.tilt_error
 #check @Frequency.law_eq_of_tilted_energy
 #check @LSV.Examples.cosine_conditional_law_eq
+#check @Frequency.law_eq_of_spectral_evolution

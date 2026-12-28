@@ -126,6 +126,8 @@ argument. The theorem gives neither equality at exceptional dates nor
 equality on path space. The finite spectrum and smallness restrictions
 apply only to this conditional reduction.
 
+See [Spectral comparison](SPECTRAL_COMPARISON.md) for the mode evolution proof and the separate analytical application.
+
 ## Verification and provenance
 
 ```sh
