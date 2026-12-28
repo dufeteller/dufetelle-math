@@ -350,3 +350,6 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.wing_moment_balance
 #check @LSV.Calibration.Comparison.BlowUp.wing_score_variance
 #check @LSV.Calibration.Comparison.BlowUp.wing_interval_mass
+#check @LSV.Calibration.Comparison.BlowUp.wing_gaussian_drop
+#check @LSV.Calibration.Comparison.BlowUp.wing_block_slope
+#check @LSV.Calibration.Comparison.BlowUp.wing_block_max

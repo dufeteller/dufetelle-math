@@ -1,5 +1,7 @@
 # Conditional variance from the first moment equation
 
+[Price blocks](PRICE_BLOCKS.md) replace the pointwise lower slope for separable and some nonseparable targets.
+
 ## Statement
 
 Take [the finite price moment theorem](WING_MOMENTS.md) without

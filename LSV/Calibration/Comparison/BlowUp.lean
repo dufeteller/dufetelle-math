@@ -957,4 +957,33 @@ theorem wing_interval_mass {u i r M k : ℝ} (hr : 0 < r)
     _ ≤ M*(i/r)+2*k*i := by linarith
     _ = (M/r+2*k)*i := by ring
 
+
+/-- Gaussian density drop between two separated outward endpoints. -/
+theorem wing_gaussian_drop {x y r d : ℝ} (hr : 0 ≤ r) (hd : 0 ≤ d)
+    (hx : r ≤ x) (hg : d ≤ y-x) :
+    2*r*d ≤ y^2-x^2 := by
+  have hs : 2*r ≤ y+x := by linarith
+  have h := mul_le_mul hs hg hd (by linarith : 0 ≤ y+x)
+  linarith
+
+/-- Integrated squared slope from a lower log ratio and the
+Cauchy-Schwarz estimate on a block of length four h. -/
+theorem wing_block_slope {h r l Q : ℝ} (hh : 0 < h) (hr : 0 ≤ r)
+    (hl : r*h ≤ l) (hq : l^2 ≤ 4*h*Q) :
+    r^2*h ≤ 4*Q := by
+  have hs := mul_self_le_mul_self (mul_nonneg hr hh.le) hl
+  apply le_of_mul_le_mul_left _ hh
+  linarith
+
+/-- Move a spatial supremum through the weighted block integral. -/
+theorem wing_block_max {M e c Q I : ℝ} (hc : 0 < c) (hQ : c ≤ Q)
+    (hi : 0 ≤ I) (hw : (M-e)*Q ≤ I) :
+    M ≤ e+I/c := by
+  by_cases hm : M ≤ e
+  · exact hm.trans (le_add_of_nonneg_right (div_nonneg hi hc.le))
+  · have h : M-e ≤ I/c := by
+      apply (le_div_iff₀ hc).2
+      exact (mul_le_mul_of_nonneg_left hQ (by linarith : 0 ≤ M-e)).trans hw
+    linarith
+
 end LSV.Calibration.Comparison.BlowUp
