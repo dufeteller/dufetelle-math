@@ -128,3 +128,5 @@ equality at every date and then on trajectory space.
 
 This is an analytical reduction. It is not a Lean certification
 or a derivation of the two-date test from the primitive assumptions.
+
+[Exponential occupation along weighted thresholds](THRESHOLD_OCCUPATION.md) integrates the variance term without differentiating the conditional mean.
