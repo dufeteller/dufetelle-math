@@ -178,3 +178,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.MovingCorrelation.power_product
 #check @LSV.Calibration.Comparison.MovingCorrelation.inward_power
 #check @LSV.Calibration.Comparison.MovingCorrelation.mixed_absorption
+#check @LSV.Calibration.Comparison.PriceFeedback.resolvent_price
+#check @LSV.Calibration.Comparison.PriceFeedback.absorb_error
+#check @LSV.Calibration.Comparison.PriceFeedback.finite_range
+#check @LSV.Calibration.Comparison.PriceFeedback.annular_transfer

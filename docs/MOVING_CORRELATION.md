@@ -5,6 +5,8 @@ The result concerns the full calibrated equation from a price atom.
 The correlation threshold is existential and depends on the uniform
 bounds below. In particular it need not approach one.
 
+The [price-dependent extension](PRICE_FEEDBACK.md) replaces autonomy by price regularity and uses an exponential factor moment.
+
 ## Data
 
 Use (H), $X_0=x_0$, the same initial factor law, and positive levels
