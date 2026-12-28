@@ -1,0 +1,117 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+https://github.com/dufeteller/dufetelle-math
+-/
+
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Analysis.MeanInequalities
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.GCongr
+
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
+
+/-!
+# Rigidity on a similarity ray
+
+A lower supporting function suffices, even for a nondifferentiable norm.
+-/
+
+open Set MeasureTheory
+
+set_option autoImplicit false
+
+namespace LSV.Calibration.Comparison.BlowUp
+
+/-- Linear growth excludes a positive value when lower supports have
+slope at least c x f(x) on the positive ray. -/
+theorem ray_rigidity (f : ℝ → ℝ) (hf : ContinuousOn f (Ioi 0))
+    {c C : ℝ} (hc : 0 < c)
+    (growth : ∀ x > 0, f x ≤ C + x)
+    (support : ∀ x > 0, ∃ (g : ℝ → ℝ) (d : ℝ), g x = f x ∧
+      (∀ y > 0, g y ≤ f y) ∧ HasDerivAt g d x ∧ c * x * f x ≤ d)
+    (a : ℝ) (ha : 0 < a) : f a ≤ 0 := by
+  by_contra! h
+  obtain ⟨e, he, he'⟩ := exists_between (show (0 : ℝ) < min (f a / (2 * a ^ 2))
+    (c * f a / 4) by positivity)
+  obtain ⟨he₁, he₂⟩ := lt_min_iff.mp he'
+  have hu := (lt_div_iff₀ (by positivity : 0 < 2 * a ^ 2)).mp he₁
+  obtain ⟨R, hR⟩ := exists_gt (max a (max C (2 / e)))
+  obtain ⟨haR, hCR, heR⟩ := (show a < R ∧ C < R ∧ 2 / e < R by
+    simpa only [max_lt_iff] using hR)
+  have hsub : Icc a R ⊆ Ioi 0 := fun _ hy => ha.trans_le hy.1
+  obtain ⟨x, hx, hm⟩ := isCompact_Icc.exists_isMaxOn (nonempty_Icc.mpr haR.le)
+    ((hf.mono hsub).sub (show ContinuousOn (fun t => e * t ^ 2) (Icc a R) by fun_prop))
+  have hx0 : 0 < x := hsub hx
+  have hh : f a - e * a ^ 2 ≤ f x - e * x ^ 2 := hm (left_mem_Icc.mpr haR.le)
+  have hxR : x < R := by
+    apply lt_of_le_of_ne hx.2
+    rintro rfl
+    nlinarith [growth x hx0, (div_lt_iff₀ he).mp heR,
+      mul_lt_mul_of_pos_right ((div_lt_iff₀ he).mp heR) hx0]
+  obtain ⟨g, d, heq, hle, hd, hd'⟩ := support x hx0
+  have hm' : IsMaxOn (fun t => g t - e * t ^ 2) (Icc a R) x := by
+    intro y hy
+    change g y - e * y ^ 2 ≤ g x - e * x ^ 2
+    rw [heq]
+    exact (sub_le_sub (hle y (hsub hy)) (le_refl (e * y ^ 2))).trans (hm hy)
+  have ht := sub_mem_posTangentConeAt_of_segment_subset
+    ((convex_Icc a R).segment_subset hx (right_mem_Icc.mpr haR.le))
+  have hl := hm'.isLocalMaxOn.hasFDerivWithinAt_nonpos
+    (hd.sub (((hasDerivAt_id' x).pow 2).const_mul e)).hasFDerivAt.hasFDerivWithinAt ht
+  simp only [ContinuousLinearMap.toSpanSingleton_apply, smul_eq_mul] at hl
+  have hw : f a < 2 * f x := by nlinarith [mul_nonneg he.le (sq_nonneg x)]
+  have hw' : 2 * e < c * f x := by nlinarith
+  exact (not_lt_of_ge hl) (mul_pos (sub_pos.mpr hxR) (by
+    simp only [Nat.cast_ofNat, Nat.reduceSub, pow_one, mul_one]
+    nlinarith [mul_lt_mul_of_pos_right hw' hx0]))
+
+/-- Inverse normalization on a zero-mass tangent k. The scalar b is the
+mean of a norming test under the normalized probability. -/
+theorem inverse_pairing {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    {k w : Ω → ℝ} {b l : ℝ} (hb : |b| ≤ 1) (hw : ∀ᵐ y ∂μ, l ≤ w y)
+    (hk : Integrable k μ) (hz : ∫ y, k y ∂μ = 0)
+    (hi : Integrable (fun y => w y * (|k y| - b * k y)) μ) :
+    l * (∫ y, |k y| ∂μ) ≤ ∫ y, w y * (|k y| - b * k y) ∂μ := by
+  have h := integral_mono_ae ((hk.abs.sub (hk.const_mul b)).const_mul l) hi (by
+    filter_upwards [hw] with y hy
+    have hu : b * k y ≤ |k y| := by
+      refine (le_abs_self _).trans ?_
+      rw [abs_mul]
+      exact (mul_le_mul_of_nonneg_right hb (abs_nonneg _)).trans (one_mul _).le
+    exact mul_le_mul_of_nonneg_right hy (sub_nonneg.mpr hu))
+  simpa only [Pi.sub_apply, integral_const_mul, integral_sub hk.abs (hk.const_mul b), hz,
+    mul_zero, sub_zero] using h
+
+/-- Vanishing of a similarity tangent from the scalar tested ODE.
+The measure may depend on the contact point. -/
+theorem tangent_vanishes {Ω : Type*} [MeasurableSpace Ω]
+    (f : ℝ → ℝ) (hf : ContinuousOn f (Ioi 0)) {l C : ℝ} (hl : 0 < l)
+    (growth : ∀ x > 0, f x ≤ C + x)
+    (tested : ∀ x > 0, ∃ (μ : Measure Ω) (k w : Ω → ℝ) (b : ℝ) (g : ℝ → ℝ),
+      |b| ≤ 1 ∧ (∀ᵐ y ∂μ, l ≤ w y) ∧ Integrable k μ ∧ (∫ y, k y ∂μ) = 0 ∧
+      Integrable (fun y => w y * (|k y| - b * k y)) μ ∧
+      f x = (∫ y, |k y| ∂μ) ∧ g x = f x ∧ (∀ y > 0, g y ≤ f y) ∧
+      HasDerivAt g (x / 2 * ∫ y, w y * (|k y| - b * k y) ∂μ) x)
+    (a : ℝ) (ha : 0 < a) : f a = 0 := by
+  apply le_antisymm
+  · refine ray_rigidity f hf (half_pos hl) growth ?_ a ha
+    intro x hx
+    obtain ⟨μ, k, w, b, g, hb, hw, hk, hz, hi, he, hg, hu, hd⟩ := tested x hx
+    refine ⟨g, _, hg, hu, hd, ?_⟩
+    rw [he]
+    convert mul_le_mul_of_nonneg_left (inverse_pairing hb hw hk hz hi)
+      (half_pos hx).le using 1
+    ring
+  · obtain ⟨_, _, _, _, _, _, _, _, _, _, he, _⟩ := tested a ha
+    rw [he]
+    exact integral_nonneg (fun _ => abs_nonneg _)
+
+end LSV.Calibration.Comparison.BlowUp

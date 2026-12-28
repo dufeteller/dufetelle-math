@@ -112,3 +112,7 @@ open LSV.Calibration.Comparison
 
 #check @LSV.Calibration.Comparison.ParabolicMetric.identity
 #check @LSV.Calibration.Comparison.ParabolicMetric.zero_pair
+
+#check @LSV.Calibration.Comparison.BlowUp.ray_rigidity
+#check @LSV.Calibration.Comparison.BlowUp.inverse_pairing
+#check @LSV.Calibration.Comparison.BlowUp.tangent_vanishes

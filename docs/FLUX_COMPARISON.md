@@ -168,6 +168,8 @@ The [past potential test](PAST_POTENTIAL.md) connects a local entropy balance wi
 
 The [parabolic commutator](PARABOLIC_METRIC.md) avoids time and price differentiation of the metric and removes the Dini condition in the entropy application.
 
+The [frozen profile argument](BLOW_UP.md) excludes nonconstant backward similarity profiles at arbitrary finite contrast.
+
 ## Verification and provenance
 
 ```sh
