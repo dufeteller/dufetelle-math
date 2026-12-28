@@ -5,6 +5,8 @@ autonomy. It uses an exponential upper tail and a logarithmic
 uniqueness estimate. The comparison is for the original calibrated
 equation, from a price atom to equality of path laws.
 
+The [profile perturbation argument](PROFILE_PERTURBATION.md) permits nonmonotone unbounded multipliers depending on time and price.
+
 ## Assumptions
 
 Keep the target, initial law, $V=Y$ in level coordinates, scale $B$,

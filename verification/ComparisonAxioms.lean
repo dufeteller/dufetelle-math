@@ -182,3 +182,6 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.PriceFeedback.absorb_error
 #check @LSV.Calibration.Comparison.PriceFeedback.finite_range
 #check @LSV.Calibration.Comparison.PriceFeedback.annular_transfer
+#check @LSV.Calibration.Comparison.ProfilePerturbation.split_secant
+#check @LSV.Calibration.Comparison.ProfilePerturbation.tilt_bound
+#check @LSV.Calibration.Comparison.ProfilePerturbation.preserve_gap
