@@ -688,4 +688,31 @@ theorem trace_covariance_limit {c d : ℝ}
     (h : ∀ b : ℝ, 0 ≤ d-2*b*c+b^2) : c^2 ≤ d := by
   linarith [h c]
 
+
+/-- The normalized price score and its centered multiplier correction
+are orthogonal directions. Use their variance bound before absorption. -/
+theorem orthogonal_price_bound {theta u b Q : ℝ} (ht : 0 < theta)
+    (hb : b^2 ≤ theta^2*(Q-u^2)) :
+    2*u*b ≤ theta*Q := by
+  apply le_of_mul_le_mul_left _ ht
+  linarith [sq_nonneg (theta*u-b)]
+
+/-- Square completion in the factor score keeps the full price
+coercivity margin 1-c^2. -/
+theorem orthogonal_factor_square (x y c : ℝ) :
+    x^2+2*c*x*y+y^2 = (y+c*x)^2+(1-c^2)*x^2 := by
+  ring
+
+/-- After removal of the conditional mean derivative the only
+unabsorbed cost is quadratic in the weighted reference score. -/
+theorem orthogonal_flux_cost {gap : ℝ} (hg : 0 < gap) (x K H : ℝ) :
+    -gap*x^2+K*H*x ≤ K^2*H^2/(4*gap) := by
+  field_simp
+  <;> linarith [sq_nonneg (2*gap*x-K*H)]
+
+theorem orthogonal_mean_derivative {m : ℝ} (hm : 0 < m) (n u w : ℝ) :
+    n*u/m^2-w/m = n*(u-w)/m^2-(1-n/m)*w/m := by
+  field_simp
+  <;> ring
+
 end LSV.Calibration.Comparison.BlowUp

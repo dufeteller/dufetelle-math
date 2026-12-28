@@ -1,5 +1,7 @@
 # Joint initial trace with nonvanishing correlation
 
+[Ordinary entropy comparison](ORTHOGONAL_PRICE.md) uses this trace for path uniqueness under extra conditional score and dispersion bounds.
+
 ## Result and scope
 
 Take the assumptions of [central Fisher](CENTRAL_FISHER.md) for two

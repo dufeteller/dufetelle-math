@@ -315,3 +315,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.trace_fourier_square
 #check @LSV.Calibration.Comparison.BlowUp.trace_fourier_nonneg
 #check @LSV.Calibration.Comparison.BlowUp.trace_covariance_limit
+#check @LSV.Calibration.Comparison.BlowUp.orthogonal_price_bound
+#check @LSV.Calibration.Comparison.BlowUp.orthogonal_factor_square
+#check @LSV.Calibration.Comparison.BlowUp.orthogonal_flux_cost
+#check @LSV.Calibration.Comparison.BlowUp.orthogonal_mean_derivative
