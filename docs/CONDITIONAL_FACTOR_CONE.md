@@ -91,3 +91,5 @@ regularity of solutions have not been deduced from primitive
 coefficients. The restriction (2) generally fails for a nonconstant
 autonomous $V(y)$ and cannot cover the six general applications.
 This analytical argument has not been verified by Lean.
+
+[Joint density height](JOINT_DENSITY_HEIGHT.md) gives a separate criterion allowing autonomous nonconstant multipliers.
