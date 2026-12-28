@@ -70,3 +70,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BoundaryDiffusion.loss_tends_to_zero
 
 #check @LSV.Calibration.Comparison.AffineTail.affine_reserve
+
+#check @LSV.Calibration.Comparison.PowerTail.lower_gain
+#check @LSV.Calibration.Comparison.PowerTail.reserve
+#check @LSV.Calibration.Comparison.PowerTail.conjugated_density

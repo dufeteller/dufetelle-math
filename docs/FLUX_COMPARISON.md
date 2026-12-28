@@ -142,6 +142,8 @@ The [measure commutator](BOUNDARY_DIFFUSION.md) handles autonomous degenerate fa
 
 The [affine tail estimate](AFFINE_TAIL.md) allows an unbounded price multiplier under conditional tail bounds.
 
+The [two power weights](POWER_TAIL.md) allow a vanishing intercept under conditional concentration.
+
 ## Verification and provenance
 
 ```sh

@@ -18,6 +18,7 @@ import LSV.Calibration.Comparison.ForcedEnergy
 import LSV.Calibration.Comparison.InitialTrace
 import LSV.Calibration.Comparison.LawComparison
 import LSV.Calibration.Comparison.LogVariance
+import LSV.Calibration.Comparison.PowerTail
 import LSV.Calibration.Comparison.PrimitivePairing
 import LSV.Calibration.Comparison.RadonNikodym
 import LSV.Calibration.Comparison.RankOne
