@@ -1,5 +1,7 @@
 # One inverse conditional moment suffices for interior comparison
 
+[Initial price wings](INITIAL_WINGS.md) treats a nonlinear region reaching time zero under additional assumptions.
+
 ## Result and limitations
 
 Use the bounded real-factor coefficient assumptions, price atom and

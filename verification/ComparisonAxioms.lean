@@ -271,3 +271,6 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.partition_covariance
 #check @LSV.Calibration.Comparison.BlowUp.partition_square
 #check @LSV.Calibration.Comparison.BlowUp.cell_variance_zero
+#check @LSV.Calibration.Comparison.BlowUp.wing_square
+#check @LSV.Calibration.Comparison.BlowUp.wing_collapse
+#check @LSV.Calibration.Comparison.BlowUp.wing_normalize

@@ -297,4 +297,49 @@ theorem cell_variance_zero {x C : ℝ} (hx : 0 ≤ x) (hc : 0 < C)
   have heq : C*(e/C) = e := by field_simp
   exact hu.trans_eq heq
 
+
+/-- Weighted square detecting collapse in a tilted price-density limit. -/
+theorem wing_square {v : ℝ} (hv : 0 < v) (m : ℝ) :
+    (v-m)^2/v = (v-2*m)+m^2*(1/v) := by
+  field_simp
+  <;> ring
+
+/-- Equality in the inverse moment inequality forces the multiplier
+to be constant under the conditional law. -/
+theorem wing_collapse {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} [IsProbabilityMeasure μ] {v : Ω → ℝ} {m : ℝ}
+    (hv : ∀ x, 0 < v x) (hi : Integrable v μ)
+    (hj : Integrable (fun x => 1 / v x) μ)
+    (hm : (∫ x, v x ∂μ) = m)
+    (he : m*(∫ x, 1 / v x ∂μ) = 1) :
+    ∀ᵐ x ∂μ, v x = m := by
+  have hf : (fun x => (v x-m)^2/v x) =
+      (fun x => (v x-2*m)+m^2*(1/v x)) :=
+    funext fun x => wing_square (hv x) m
+  have h₁ := hi.sub (integrable_const (μ := μ) (2*m))
+  have h₂ := hj.const_mul (m^2)
+  have hg : Integrable (fun x => (v x-m)^2/v x) μ := by
+    rw [hf]
+    exact h₁.add h₂
+  have hz : (∫ x, (v x-m)^2/v x ∂μ) = 0 := by
+    rw [hf, integral_add h₁ h₂, integral_sub hi (integrable_const (2*m)),
+      integral_const_mul, hm]
+    have hc : (∫ _ : Ω, 2*m ∂μ) = 2*m := by simp
+    rw [hc]
+    have he' : m*(m*(∫ x, 1 / v x ∂μ)) = m*1 := congrArg (fun z : ℝ => m*z) he
+    linarith
+  have hn : 0 ≤ᵐ[μ] (fun x => (v x-m)^2/v x) :=
+    Filter.Eventually.of_forall fun x => div_nonneg (sq_nonneg _) (hv x).le
+  have ha := (integral_eq_zero_iff_of_nonneg_ae hn hg).mp hz
+  filter_upwards [ha] with x hx
+  change (v x-m)^2/v x = 0 at hx
+  have hs : (v x-m)^2 = 0 := (div_eq_zero_iff.mp hx).resolve_right (hv x).ne'
+  exact sub_eq_zero.mp (sq_eq_zero_iff.mp hs)
+
+/-- Spatial Lamperti normalization for the initial target. -/
+theorem wing_normalize {s : ℝ} (hs : 0 < s) (d : ℝ) :
+    s^2*(-1/s-d/s^2) = -(s+d) := by
+  field_simp
+  <;> ring
+
 end LSV.Calibration.Comparison.BlowUp
