@@ -434,3 +434,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.hazard_cube_split
 #check @LSV.Calibration.Comparison.BlowUp.hazard_mixed_square
 #check @LSV.Calibration.Comparison.BlowUp.hazard_variance_absorb
+#check @LSV.Calibration.Comparison.BlowUp.peak_fixed_center
+#check @LSV.Calibration.Comparison.BlowUp.peak_recenter_loss
+#check @LSV.Calibration.Comparison.BlowUp.peak_net_rise
+#check @LSV.Calibration.Comparison.BlowUp.narrow_peak_count

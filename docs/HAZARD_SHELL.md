@@ -113,3 +113,5 @@ for these tests. No claim under (H), (L), (C) alone is made.
 Lean checks scalar estimates for the hazard, cubic integral,
 mixed product and absorption. The PDE estimates and path
 comparison remain analytical.
+
+[Counting narrow peaks](NARROW_PEAK.md) replaces the width condition by a first mean gradient estimate and a growth exponent restriction.

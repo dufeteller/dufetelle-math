@@ -1645,4 +1645,30 @@ theorem hazard_variance_absorb {s r D v : ℝ} (hr : 0 < r) (hd : 0 ≤ D) :
   field_simp
   nlinarith [mul_nonneg hd (sq_nonneg (r^2-s*v))]
 
+/-- A fixed center survives a displacement with bounded quadratic
+cost. This allows a curvature-weighted moment to persist. -/
+theorem peak_fixed_center {x y c : ℝ} :
+    (x-c)^2 / 2 - (y-x)^2 ≤ (y-c)^2 := by
+  nlinarith [sq_nonneg (2*y-x-c)]
+
+/-- Recenter the persistent curvature moment at the current mean. -/
+theorem peak_recenter_loss {J D offset loss : ℝ}
+    (hj : J ≤ D+offset) (ho : offset ≤ loss) : J-loss ≤ D := by
+  linarith
+
+/-- A loss small relative to the inverse square of the radius
+can be paid before transferring the rise to a spatial net. -/
+theorem peak_net_rise {A B a b c R : ℝ}
+    (h : c ≤ R^2*(b-a)) (ha : R^2*|A-a| ≤ c/4)
+    (hb : R^2*|B-b| ≤ c/4) : c/2 ≤ R^2*(B-A) := by
+  have h1 := mul_le_mul_of_nonneg_left (le_abs_self (A-a)) (sq_nonneg R)
+  have h2 := mul_le_mul_of_nonneg_left (neg_le_abs (B-b)) (sq_nonneg R)
+  linarith
+
+/-- Inverse-square rise, cubic net size and quadratic variation
+budget on one shell, with gradient bound L. -/
+theorem narrow_peak_count {R s : ℝ} (hr : 0 < R) (hs : 0 < s) (L : ℝ) :
+    (R^3*L)*(R^2*L)*(s/R)^2*R^2/s = s*R^5*L^2 := by
+  field_simp
+
 end LSV.Calibration.Comparison.BlowUp
