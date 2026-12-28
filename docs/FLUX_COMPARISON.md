@@ -144,6 +144,8 @@ The [affine tail estimate](AFFINE_TAIL.md) allows an unbounded price multiplier 
 
 The [two power weights](POWER_TAIL.md) allow a vanishing intercept under conditional concentration.
 
+The [one-sided comparison](ONE_SIDED_TAIL.md) clips the power weight and controls only the negative part of the pairing.
+
 ## Verification and provenance
 
 ```sh

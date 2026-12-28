@@ -74,3 +74,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.PowerTail.lower_gain
 #check @LSV.Calibration.Comparison.PowerTail.reserve
 #check @LSV.Calibration.Comparison.PowerTail.conjugated_density
+
+#check @LSV.Calibration.Comparison.OneSidedTail.zero_limit
+#check @LSV.Calibration.Comparison.OneSidedTail.lower_loss
+#check @LSV.Calibration.Comparison.OneSidedTail.clipped_potential
