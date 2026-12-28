@@ -217,3 +217,8 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.SplitPrice.mixture_square
 #check @LSV.Calibration.Comparison.SplitPrice.mixture_tail
 #check @LSV.Calibration.Comparison.SplitPrice.mixture_reweight
+#check @LSV.Calibration.Comparison.SplitPrice.profile_lower
+#check @LSV.Calibration.Comparison.SplitPrice.profile_mixed
+#check @LSV.Calibration.Comparison.SplitPrice.profile_restart
+#check @LSV.Calibration.Comparison.SplitPrice.profile_pressure
+#check @LSV.Calibration.Comparison.SplitPrice.profile_margin

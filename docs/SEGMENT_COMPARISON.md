@@ -1,5 +1,7 @@
 # A pairwise criterion with no designated reference solution
 
+[The critical profile comparison](CRITICAL_PROFILE.md) also permits nonmonotone perturbations.
+
 In [the localized Euler theorem](CUTOFF_EULER.md) retain the
 coefficient, target, unconditional moment, initial law and scale
 assumptions. Replace the signed test on the second solution by the

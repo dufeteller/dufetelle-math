@@ -181,4 +181,32 @@ theorem mixture_reweight {a b s : ℝ} (ha : 0 < a) (hb : 0 < b)
   field_simp
   <;> ring
 
+
+/-- Lower primitive cancellation after the product rule.
+Here r is the derivative of the rescaled primitive, u its derivative. -/
+theorem profile_lower (v h r u a : ℝ) :
+    v*h*(u+r) = (v*h*u+v*a*r)-v*(a-h)*r := by ring
+
+/-- Derivative plus integrable remainder in the mixed distribution. -/
+theorem profile_mixed (b db r dr : ℝ) :
+    b*(dr+r) = (db*r+b*dr)+(b-db)*r := by ring
+
+/-- Weighted product rule at a positive restart exponent. -/
+theorem profile_restart (b db f df s : ℝ) :
+    b*(df+s*f) = (db*f+b*df+s*(b*f))-db*f := by ring
+
+/-- Preserve a strict reserve under a relative price error. -/
+theorem profile_pressure {q e z a : ℝ} (hq : 0 ≤ q)
+    (he : e ≤ a/2) (hz : -e*q ≤ z) :
+    a*q/2 ≤ a*q+z := by
+  linarith [mul_le_mul_of_nonneg_right he hq]
+
+/-- Joint absorption of price and mixed restart errors. -/
+theorem profile_margin {x y k a e : ℝ} (he : 0 ≤ e)
+    (hk : k+2*e ≤ a) (hc : 0 ≤ k) :
+    k*(2*x*y)+e*(x^2+2*x*y) ≤ a*(x^2+y^2) := by
+  linarith [mul_nonneg (add_nonneg hc he) (sq_nonneg (x-y)),
+    mul_nonneg he (sq_nonneg y),
+    mul_le_mul_of_nonneg_right hk (add_nonneg (sq_nonneg x) (sq_nonneg y))]
+
 end LSV.Calibration.Comparison.SplitPrice
