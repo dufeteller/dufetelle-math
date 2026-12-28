@@ -1,5 +1,7 @@
 # Two growth estimates instead of uniform conditional concentration
 
+[Averaged reference variance](AVERAGED_VARIANCE.md) replaces small global oscillation by a condition away from the starting price.
+
 ## Conditional theorem
 
 Use the model and solution assumptions of [score lower bound](SCORE_LOWER.md)

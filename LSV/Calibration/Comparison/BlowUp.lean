@@ -872,4 +872,33 @@ theorem two_growth_contradiction {t y f : ℕ → ℝ} {C : ℝ}
   have hhi := (lt_div_iff₀ hc).mp hsmall
   linarith [mul_le_mul_of_nonneg_left (hu n) hc.le]
 
+
+/-- Keep the Hellinger weight until after transfer of the variance.
+Here h is the squared Hellinger distance and z the entropy square root. -/
+theorem variance_hellinger_transfer {h z : ℝ} (hz : 0 ≤ z)
+    (hf : h ≤ z^2) (hb : h ≤ 2) : h*z ≤ 2*z^2 := by
+  by_cases hs : z ≤ 1
+  · have h1 := mul_le_mul_of_nonneg_right hf hz
+    linarith [mul_nonneg (sq_nonneg z) (sub_nonneg.mpr hs)]
+  · have h2 := mul_le_mul_of_nonneg_right hb hz
+    linarith [mul_nonneg hz (sub_nonneg.mpr (le_of_not_ge hs))]
+
+/-- Divide the fixed-tilt bound only after controlling the log moment. -/
+theorem variance_fixed_tilt {u p f v : ℝ} (hu : 1 ≤ u) (hv : 0 ≤ v)
+    (hp : u*p ≤ f+(Real.exp u-1)*v) :
+    p ≤ f/u+Real.exp u*v := by
+  have hpos : 0 < u := by linarith
+  have hmul := mul_nonneg (sub_nonneg.mpr hu)
+    (mul_nonneg (Real.exp_pos u).le hv)
+  have h : p - Real.exp u*v ≤ f/u := by
+    apply (le_div_iff₀ hpos).2
+    linarith
+  linarith
+  
+/-- The gap between the reciprocal lower bound and a backward
+power bound still absorbs a logarithmic loss. -/
+theorem variance_log_gap (x : ℝ) :
+    Real.log x ≤ 8*(Real.exp (Real.log x / 8)-1) := by
+  linarith [Real.add_one_le_exp (Real.log x / 8)]
+
 end LSV.Calibration.Comparison.BlowUp

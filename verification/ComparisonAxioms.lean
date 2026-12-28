@@ -339,3 +339,6 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.two_growth_reciprocal
 #check @LSV.Calibration.Comparison.BlowUp.two_growth_weight
 #check @LSV.Calibration.Comparison.BlowUp.two_growth_contradiction
+#check @LSV.Calibration.Comparison.BlowUp.variance_hellinger_transfer
+#check @LSV.Calibration.Comparison.BlowUp.variance_fixed_tilt
+#check @LSV.Calibration.Comparison.BlowUp.variance_log_gap
