@@ -166,6 +166,8 @@ The [heat potential test](HEAT_POTENTIAL.md) permits integrable losses with unif
 
 The [past potential test](PAST_POTENTIAL.md) connects a local entropy balance with the critical comparison argument.
 
+The [parabolic commutator](PARABOLIC_METRIC.md) avoids time and price differentiation of the metric and removes the Dini condition in the entropy application.
+
 ## Verification and provenance
 
 ```sh

@@ -109,3 +109,6 @@ open LSV.Calibration.Comparison
 
 #check @LSV.Calibration.Comparison.PastPotential.causal_estimate
 #check @LSV.Calibration.Comparison.PastPotential.entropy_principal
+
+#check @LSV.Calibration.Comparison.ParabolicMetric.identity
+#check @LSV.Calibration.Comparison.ParabolicMetric.zero_pair
