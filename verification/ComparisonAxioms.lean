@@ -232,3 +232,8 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.SplitPrice.variable_potential
 #check @LSV.Calibration.Comparison.SplitPrice.variable_mixed
 #check @LSV.Calibration.Comparison.SplitPrice.past_pair
+#check @LSV.Calibration.Comparison.SplitPrice.law_pullback
+#check @LSV.Calibration.Comparison.SplitPrice.chart_scale
+#check @LSV.Calibration.Comparison.SplitPrice.chart_variance
+#check @LSV.Calibration.Comparison.SplitPrice.chart_drift
+#check @LSV.Calibration.Comparison.SplitPrice.chart_inward

@@ -260,4 +260,44 @@ theorem past_pair {a b c : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hc : 0 ≤ c)
   linarith [mul_nonneg (mul_nonneg ha hc) (sq_nonneg (u-v)),
     mul_nonneg (mul_nonneg (sub_nonneg.mpr hab) hc) (sq_nonneg v)]
 
+
+/-- Pull back a pushforward law along a measurable left inverse.
+This applies separately to state spaces and to trajectory spaces. -/
+theorem law_pullback {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
+    {f : X → Y} {g : Y → X} (hf : Measurable f) (hg : Measurable g)
+    (hi : Function.LeftInverse g f) (μ ν : MeasureTheory.Measure X)
+    (h : μ.map f = ν.map f) : μ = ν := by
+  have he : g ∘ f = id := funext hi
+  have hh := congrArg (fun m : MeasureTheory.Measure Y => m.map g) h
+  change (μ.map f).map g = (ν.map f).map g at hh
+  rw [MeasureTheory.Measure.map_map hg hf, MeasureTheory.Measure.map_map hg hf,
+    he, MeasureTheory.Measure.map_id, MeasureTheory.Measure.map_id] at hh
+  exact hh
+
+/-- Time and price scaling cancels before any factor comparison. -/
+theorem chart_scale {c : ℝ} (hc : 0 < c) (v m : ℝ) :
+    c*v/(c*m) = v/m := by
+  exact mul_div_mul_left v m hc.ne'
+
+/-- The factor variance in the new coordinate. -/
+theorem chart_variance {z : ℝ} (hz : 0 < z) (g j y : ℝ) :
+    z*(g*j*(y*j/z)) = j^2*(y*g) := by
+  field_simp
+  <;> ring
+
+/-- Normalized drift after the time-dependent change of variable. -/
+theorem chart_drift {z j : ℝ} (hz : 0 < z) (hj : 0 < j)
+    (g y a f t u h : ℝ) :
+    j*(a-2*t*y+f)+y*g*h+2*u =
+      j*(a+g*(y*h/j))+j*f+z*(2*(u/z)-2*t*(y*j/z)) := by
+  field_simp
+  <;> ring
+
+/-- A strictly smaller inward ratio survives a uniform coordinate error. -/
+theorem chart_inward {v e d r c : ℝ} (he : 0 < e) (hr : 0 < r)
+    (hd : -c ≤ d) (hu : e ≤ 1+c) (hv : r*(1+c)+c < v) :
+    r < (v+d)/e := by
+  apply (lt_div_iff₀ he).2
+  linarith [mul_le_mul_of_nonneg_left hu hr.le]
+
 end LSV.Calibration.Comparison.SplitPrice

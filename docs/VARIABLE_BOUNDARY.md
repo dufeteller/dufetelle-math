@@ -1,5 +1,7 @@
 # Variable inward ratio and noise down to zero
 
+[Time-dependent factor coordinates](TIME_FACTOR_CHART.md) allow arbitrary slope contrast for a class of monotone multipliers.
+
 ## Statement
 
 In [the nonlinear factor comparison](NONLINEAR_FACTOR.md) replace
