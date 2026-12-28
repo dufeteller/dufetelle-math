@@ -1016,4 +1016,30 @@ theorem price_tail_radius_cost {r : ℝ} (hr : 0 < r) (s k : ℝ) :
   field_simp
   <;> ring
 
+
+/-- Local score absorption with a positive lower bound on the variance ratio. -/
+theorem local_rise_absorb {c : ℝ} (hc : 0 < c) (x g : ℝ) :
+    c*x^2/2-g^2/(2*c) ≤ c*x^2-x*g := by
+  field_simp
+  <;> linarith [sq_nonneg (c*x-g)]
+
+/-- A small gradient cost forces a high value to persist on the block. -/
+theorem local_rise_persist {x y d a : ℝ} (hd : 0 < d)
+    (hx : 2*d < x) (hxy : (x-y)^2 ≤ a) (ha : a ≤ d^2) :
+    d ≤ y := by
+  by_contra h
+  have hp : 0 < (x-y-d)*(x-y+d) := mul_pos (by linarith) (by linarith)
+  linarith
+
+/-- After paying for the cutoff and gradients, a positive increase
+is forced in the conditional first moment. -/
+theorem local_rise_forced {c b a k : ℝ} (h : c ≤ 2*b+a+k)
+    (ha : a ≤ c/4) (hk : k ≤ c/4) : c/4 ≤ b := by
+  linarith
+
+/-- A bounded mean cannot sustain the forced increase over a long block. -/
+theorem local_rise_duration {r K c M u : ℝ} (hr : 0 < r)
+    (hk : 2*M < c*K) (hl : c*K*r ≤ u) (hu : u ≤ 2*M*r) : False := by
+  exact (not_lt_of_ge (hl.trans hu)) (mul_lt_mul_of_pos_right hk hr)
+
 end LSV.Calibration.Comparison.BlowUp

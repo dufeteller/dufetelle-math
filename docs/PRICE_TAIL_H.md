@@ -1,5 +1,7 @@
 # An interval mass comparison under the full price hypothesis (H)
 
+[Local rise](LOCAL_RISE.md) replaces spatial gradient decay by local space and time controls.
+
 ## Conditional theorem
 
 In [first moment balance](WING_BALANCE.md) remove the lower price

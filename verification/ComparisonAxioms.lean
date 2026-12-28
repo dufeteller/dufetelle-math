@@ -357,3 +357,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.price_tail_iterate
 #check @LSV.Calibration.Comparison.BlowUp.price_tail_blocks
 #check @LSV.Calibration.Comparison.BlowUp.price_tail_radius_cost
+#check @LSV.Calibration.Comparison.BlowUp.local_rise_absorb
+#check @LSV.Calibration.Comparison.BlowUp.local_rise_persist
+#check @LSV.Calibration.Comparison.BlowUp.local_rise_forced
+#check @LSV.Calibration.Comparison.BlowUp.local_rise_duration
