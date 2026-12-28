@@ -172,3 +172,5 @@ law difference together with the original difference. The
 section obstruction above rules out a particular uniform
 shortcut, not a dynamical argument. This note is analytical
 and has not been certified in Lean.
+
+[Lyapunov-weighted entropy](LYAPUNOV_PAIR.md) absorbs the factor-side power cost into the dissipation and isolates the conditional mean cost.
