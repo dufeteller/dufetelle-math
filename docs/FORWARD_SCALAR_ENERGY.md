@@ -1,5 +1,7 @@
 # Automatic forward similarity from scalar regularity alone
 
+[The central Fisher estimate](CENTRAL_FISHER.md) derives the required scale bound from positive-time energy.
+
 ## Statement
 
 In [the weighted forward entropy theorem](FORWARD_ENTROPY.md)

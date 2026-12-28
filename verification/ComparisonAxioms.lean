@@ -295,3 +295,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.current_dual
 #check @LSV.Calibration.Comparison.BlowUp.current_dual_eq
 #check @LSV.Calibration.Comparison.BlowUp.scalar_commutator
+#check @LSV.Calibration.Comparison.BlowUp.score_center
+#check @LSV.Calibration.Comparison.BlowUp.score_mean
+#check @LSV.Calibration.Comparison.BlowUp.score_gap
+#check @LSV.Calibration.Comparison.BlowUp.score_scaling

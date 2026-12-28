@@ -536,4 +536,41 @@ theorem scalar_commutator {ι : Type*} (s : Finset ι) (k b p : ι → ℝ)
   intro i hi
   ring
 
+
+/-- Removing the conditional center in the integrated mixed term
+uses only the zero mass of the factor derivative. -/
+theorem score_center {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} {s j : Ω → ℝ} (m : ℝ)
+    (hi : Integrable (fun x => s x*j x) μ) (hj : Integrable j μ)
+    (hz : (∫ x, j x ∂μ) = 0) :
+    (∫ x, (s x-m)*j x ∂μ) = ∫ x, s x*j x ∂μ := by
+  have he : (fun x => (s x-m)*j x) = (fun x => s x*j x-m*j x) :=
+    funext fun x => sub_mul (s x) m (j x)
+  rw [he, integral_sub hi (hj.const_mul m), integral_const_mul, hz, mul_zero, sub_zero]
+
+/-- Recover the size of the centering term from the scalar score. -/
+theorem score_mean {q m Q u : ℝ} (hq : 0 < q)
+    (hm : q*m = q*Q-u) :
+    q*m^2 ≤ 2*q*Q^2+2*u^2/q := by
+  have hu : u = q*(Q-m) := by linarith
+  rw [hu]
+  have h : 2*(q*(Q-m))^2/q = 2*q*(Q-m)^2 := by
+    field_simp
+    <;> ring
+  rw [h]
+  linarith [mul_nonneg hq.le (sq_nonneg (m-2*Q))]
+
+/-- Strict correlation leaves a positive centered quadratic form. -/
+theorem score_gap {k c : ℝ} (hp : -k ≤ c) (hu : c ≤ k) (x y : ℝ) :
+    (1-k)*(x^2+y^2) ≤ x^2+2*c*x*y+y^2 := by
+  linarith [mul_nonneg (sub_nonneg.mpr hu) (sq_nonneg (x-y)),
+    mul_nonneg (sub_nonneg.mpr hp) (sq_nonneg (x+y))]
+
+/-- In a parabolic price box the scalar gradient integral gains one
+power of the spatial radius. -/
+theorem score_scaling {r : ℝ} (hr : 0 < r) (g : ℝ) :
+    r^2*r*(g/r)^2 = r*g^2 := by
+  field_simp
+  <;> ring
+
 end LSV.Calibration.Comparison.BlowUp
