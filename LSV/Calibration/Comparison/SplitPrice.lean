@@ -66,4 +66,27 @@ theorem annulus_cost {M N A X C : ℝ} (hm : 0 < M) (hc : 0 ≤ C)
   apply le_of_mul_le_mul_left _ hm
   linarith [mul_le_mul_of_nonneg_left ha hc]
 
+
+/-- The endpoint retains the principal square with coefficient one. -/
+theorem critical_trace {P X l u A S K d : ℝ}
+    (hs : S = l+u)
+    (hp : P = X + (l^2+u^2)/2 + S*A*l - S^2*K/4)
+    (hg : d*(1+A)^2 ≤ (1+A)^2-2*A^2-K) :
+    X + (l+(A-1)*S/2)^2 + d*(1+A)^2*S^2/4 ≤ P := by
+  rw [hp, show u = S-l by linarith]
+  linarith [mul_le_mul_of_nonneg_right hg (sq_nonneg S)]
+
+/-- Only the upper derivative energy is needed. -/
+theorem upper_primitive {u b L X : ℝ} (hb : b^2 ≤ L*X) :
+    (u-b)^2 ≤ 2*u^2+2*L*X := by
+  linarith [sq_nonneg (u+b)]
+
+/-- A logarithmic tail bound suffices at the small-mean annulus. -/
+theorem log_annulus {p L C : ℝ} (hl : 0 < L)
+    (hb : p^2*L ≤ C) (hc : 16*C ≤ L) : p ≤ 1/4 := by
+  have h : p^2 ≤ (1/4 : ℝ)^2 := by
+    apply le_of_mul_le_mul_right _ hl
+    linarith
+  linarith [sq_nonneg (p-1/4)]
+
 end LSV.Calibration.Comparison.SplitPrice

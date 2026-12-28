@@ -201,3 +201,6 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.SplitPrice.shifted_cost
 #check @LSV.Calibration.Comparison.SplitPrice.choose_loss
 #check @LSV.Calibration.Comparison.SplitPrice.annulus_cost
+#check @LSV.Calibration.Comparison.SplitPrice.critical_trace
+#check @LSV.Calibration.Comparison.SplitPrice.upper_primitive
+#check @LSV.Calibration.Comparison.SplitPrice.log_annulus

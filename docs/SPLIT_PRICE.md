@@ -5,6 +5,8 @@ It does not assume a lower bound on the competing conditional mean,
 an exponential factor moment or a uniform conditional upper moment
 of order greater than one.
 
+[The critical first weight](PHYSICAL_INVERSE.md) further weakens the reference condition to a physical inverse moment.
+
 ## Theorem
 
 Use the target (H), common initial law with $X_0=x_0$, positive
