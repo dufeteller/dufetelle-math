@@ -844,4 +844,32 @@ theorem conditional_slab_product (h p : ℝ) :
     (1+h)*(1+h+p) ≤ 2*(1+h)^2+p^2 := by
   linarith [sq_nonneg (1+h-p), sq_nonneg (1+h), sq_nonneg p]
 
+
+/-- Reciprocal logarithmic energy after the quadratic growth estimate. -/
+theorem two_growth_reciprocal {y L C : ℝ} (hy : 1 ≤ y) (hc : 0 ≤ C) :
+    C*(y^2+L^2) ≤ C*(1+L^2)*y^2 := by
+  have h : 0 ≤ y^2-1 := by nlinarith
+  linarith [mul_nonneg (mul_nonneg hc (sq_nonneg L)) h]
+
+/-- Integrating-factor sign in the subcritical linear estimate. -/
+theorem two_growth_weight {a b y L t v c : ℝ}
+    (hab : a ≤ b) (hy : 0 ≤ y) (hl : 0 ≤ L)
+    (hv : -(c*t)-a*(y+L) ≤ t*v) :
+    -(c*t)-b*L ≤ t*v+b*y := by
+  linarith [mul_nonneg (sub_nonneg.mpr hab) (add_nonneg hy hl)]
+
+/-- The lower estimate on t times the logarithmic energy contradicts
+any vanishing upper envelope along a sequence of positive times. -/
+theorem two_growth_contradiction {t y f : ℕ → ℝ} {C : ℝ}
+    (hc : 0 < C) (hy : ∀ n, 0 < y n)
+    (hl : ∀ n, 1 / y n ≤ C*t n)
+    (hu : ∀ n, t n*y n ≤ f n)
+    (hf : Filter.Tendsto f Filter.atTop (nhds 0)) : False := by
+  have hp : 0 < 1 / C := by positivity
+  obtain ⟨n, hn⟩ := (hf.eventually (gt_mem_nhds hp)).exists
+  have hsmall : f n < 1 / C := hn
+  have hlo := (div_le_iff₀ (hy n)).mp (hl n)
+  have hhi := (lt_div_iff₀ hc).mp hsmall
+  linarith [mul_le_mul_of_nonneg_left (hu n) hc.le]
+
 end LSV.Calibration.Comparison.BlowUp

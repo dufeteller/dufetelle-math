@@ -1,5 +1,7 @@
 # Replacing conditional concentration by a condition on the multiplier
 
+[Two growth estimates](TWO_GROWTH.md) remove the cone condition for small oscillation, including autonomous multipliers.
+
 ## Conditional theorem
 
 Use [score lower bound](SCORE_LOWER.md) with its underlying bounded,

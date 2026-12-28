@@ -336,3 +336,6 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.conditional_tail_slope
 #check @LSV.Calibration.Comparison.BlowUp.conditional_tail_recenter
 #check @LSV.Calibration.Comparison.BlowUp.conditional_slab_product
+#check @LSV.Calibration.Comparison.BlowUp.two_growth_reciprocal
+#check @LSV.Calibration.Comparison.BlowUp.two_growth_weight
+#check @LSV.Calibration.Comparison.BlowUp.two_growth_contradiction
