@@ -173,3 +173,5 @@ This removes a regularity requirement on the primitive factor
 variance in time. It does not derive the reference estimates,
 allow arbitrary initial factor laws or remove uniform ellipticity.
 The proof is analytical without Lean verification.
+
+[Unbounded factor transport](UNBOUNDED_FACTOR_TRANSPORT.md) allows a globally Lipschitz unbounded drift plus a bounded Borel term.
