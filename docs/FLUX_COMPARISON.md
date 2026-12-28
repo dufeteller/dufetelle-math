@@ -156,6 +156,8 @@ The [reference-density metric](REFERENCE_METRIC.md) compares arbitrary calibrate
 
 The [approximate reference](APPROXIMATE_REFERENCE.md) permits a point initial factor and needs no derivatives of the actual conditional density.
 
+The [factor resolvent](FACTOR_RESOLVENT.md) replaces density regularity by a continuity condition on conditional measures.
+
 ## Verification and provenance
 
 ```sh

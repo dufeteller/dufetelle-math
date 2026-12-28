@@ -14,6 +14,7 @@ import LSV.Calibration.Comparison.EntropySplit
 import LSV.Calibration.Comparison.ExponentialTails
 import LSV.Calibration.Comparison.FluxStability
 import LSV.Calibration.Comparison.FluxVariation
+import LSV.Calibration.Comparison.FactorResolvent
 import LSV.Calibration.Comparison.Frequency
 import LSV.Calibration.Comparison.Fredholm
 import LSV.Calibration.Comparison.ForcedEnergy

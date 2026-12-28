@@ -94,3 +94,6 @@ open LSV.Calibration.Comparison
 
 #check @LSV.Calibration.Comparison.ApproximateReference.split
 #check @LSV.Calibration.Comparison.ApproximateReference.perturbation_reserve
+
+#check @LSV.Calibration.Comparison.FactorResolvent.law_shift
+#check @LSV.Calibration.Comparison.FactorResolvent.average_bound
