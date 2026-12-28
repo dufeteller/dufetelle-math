@@ -165,3 +165,5 @@ still required for the centers.
 This result does not cover singular boundary drifts in general,
 prove the reference hypotheses or remove the bounds on the
 multiplier. It is an analytical proof without Lean verification.
+
+[Weighted price duality](UNBOUNDED_PRICE_MULTIPLIER.md) gives a separate conditional comparison for unbounded multipliers with independent drivers.
