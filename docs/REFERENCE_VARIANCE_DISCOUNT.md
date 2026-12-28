@@ -96,3 +96,5 @@ not claims about the actual dynamics. The proof does not derive
 (1) from (H), (L), (C), remove the matched-level restriction,
 or handle degenerate and unbounded families. It is analytical
 and has not been verified by Lean.
+
+[Conditional factor tails](CONDITIONAL_FACTOR_CONE.md) give a primitive sufficient restriction on the multiplier under a polynomial score envelope.
