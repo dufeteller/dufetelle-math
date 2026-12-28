@@ -342,4 +342,48 @@ theorem wing_normalize {s : ℝ} (hs : 0 < s) (d : ℝ) :
   field_simp
   <;> ring
 
+
+/-- Separate the exceptional-event contribution before dividing
+by the rare-event tail. -/
+theorem wing_interval_lower {c d t p q e y : ℝ} (ht : 0 < t)
+    (hc : 0 < c) (hl : d*p ≤ y) (hu : y ≤ c*t*q+e) :
+    (d*p-e)/(c*t) ≤ q := by
+  apply (div_le_iff₀ (mul_pos hc ht)).2
+  linarith
+
+/-- Upper integrated density bound for the other side of the comparison. -/
+theorem wing_interval_upper {c d t p q e y : ℝ} (ht : 0 < t)
+    (hc : 0 < c) (hl : c*t*q-e ≤ y) (hu : y ≤ d*p) :
+    q ≤ (d*p+e)/(c*t) := by
+  apply (le_div_iff₀ (mul_pos hc ht)).2
+  linarith
+
+/-- The Gaussian strip cost dominates the exponential tail ratio. -/
+theorem wing_strip {a b j : ℝ} (ha : 0 < a) :
+    b*j-a*j^2 ≤ b^2/(2*a)-a*j^2/2 := by
+  have h : b*j-a*j^2+a*j^2/2 ≤ b^2/(2*a) := by
+    apply (le_div_iff₀ (by positivity : 0 < 2*a)).2
+    linarith [sq_nonneg (a*j-b)]
+  linarith
+
+/-- The natural time scale is negligible compared with elapsed time
+precisely when the squared distance dominates elapsed time. -/
+theorem wing_time_ratio {t d : ℝ} (ht : 0 < t) (hd : 0 < d) :
+    (t/d)^2/t = t/d^2 := by
+  field_simp
+  <;> ring
+
+/-- Vanishing of an affine defect at two far points with fixed
+separation forces the slope to vanish. -/
+theorem wing_affine_slope {a b : ℝ}
+    (h : ∀ e : ℝ, 0 < e → ∃ x : ℝ, |a*x+b| ≤ e ∧ |a*(x+1)+b| ≤ e) :
+    a = 0 := by
+  have hz : |a| = 0 := by
+    apply frozen_flat (abs_nonneg a)
+    intro e he
+    obtain ⟨x, hx, hy⟩ := h (e/2) (half_pos he)
+    rw [abs_le] at hx hy ⊢
+    constructor <;> linarith
+  exact abs_eq_zero.mp hz
+
 end LSV.Calibration.Comparison.BlowUp

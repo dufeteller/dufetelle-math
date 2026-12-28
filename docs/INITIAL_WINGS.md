@@ -1,5 +1,7 @@
 # Inverse moment comparison at an initial price atom
 
+[The full price target extension](FULL_TARGET_WINGS.md) removes the initial separability assumption.
+
 ## Scope
 
 Use the bounded elliptic real-factor assumptions of
