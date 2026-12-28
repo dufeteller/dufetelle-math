@@ -123,3 +123,5 @@ Controlling that moment directly from the evolution remains an
 additional task. In particular the calculation does not justify
 exponentiating an arbitrary distributional residual. This proof
 is analytical and has not been verified by Lean.
+
+[Separate factor and price exponents](MIXED_RESIDUAL_MOMENTS.md) allow an arbitrarily small conditional exponent and include an explicit nonconstant calibrated example.
