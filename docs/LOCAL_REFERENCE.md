@@ -191,3 +191,5 @@ under the strengthened temporal version (1). It does not derive
 that score test under (H), (L), (C), and does not cover the
 unbounded or degenerate families. This is an analytical note,
 not a Lean verification.
+
+[A reference-only score form](REFERENCE_SCORE_FORM.md) absorbs a small relative Fisher cost and avoids testing the score under the competing law.
