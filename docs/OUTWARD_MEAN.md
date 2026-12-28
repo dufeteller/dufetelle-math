@@ -101,3 +101,5 @@ multipliers.
 Lean checks scalar product expansion, the signs of the one-sided
 bounds, overshoot absorption and the inward tangent estimate.
 The weak testing and comparison arguments remain analytical.
+
+[The moving interval criterion](FIRST_ORDER_WINDOWS.md) replaces the curvature assumption with local first derivative integrals.

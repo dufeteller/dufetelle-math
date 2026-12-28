@@ -446,3 +446,6 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.outward_one_sided
 #check @LSV.Calibration.Comparison.BlowUp.outward_overshoot
 #check @LSV.Calibration.Comparison.BlowUp.inward_upper_tangent
+#check @LSV.Calibration.Comparison.BlowUp.outward_first_order
+#check @LSV.Calibration.Comparison.BlowUp.outward_time_square
+#check @LSV.Calibration.Comparison.BlowUp.outward_score_square

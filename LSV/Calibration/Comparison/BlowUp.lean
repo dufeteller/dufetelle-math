@@ -1723,4 +1723,34 @@ theorem inward_upper_tangent {n m nx h K M : ℝ} (hh : 0 < h)
   field_simp
   linarith
 
+/-- After one spatial integration by parts the derivative of
+the test cancels, leaving only the first derivative of the mean. -/
+theorem outward_first_order (a q da dq w v nx : ℝ) :
+    a*q*(1+v)*nx-(w*(da*q+a*dq)+v*a*q)*nx =
+      (a*q-w*(da*q+a*dq))*nx := by ring
+
+/-- Weighted Cauchy estimate for the temporal term. -/
+theorem outward_time_square {s z X m b E : ℝ}
+    (hz : 0 < z) (he : 0 ≤ E)
+    (hb : 0 ≤ b) (hm : m ≤ s^2) (hk : b ≤ s*z)
+    (hx : X^2 ≤ m*b*(E/z)) : X^2 ≤ s^3*E := by
+  calc
+    _ ≤ m*b*(E/z) := hx
+    _ ≤ (s^2)*(s*z)*(E/z) :=
+      mul_le_mul_of_nonneg_right
+        (mul_le_mul hm hk hb (sq_nonneg _)) (div_nonneg he hz.le)
+    _ = _ := by field_simp
+
+/-- The spatial score term has one less power of time in norm. -/
+theorem outward_score_square {s z X m b E : ℝ}
+    (hz : 0 < z) (he : 0 ≤ E) (hb : 0 ≤ b)
+    (hm : m ≤ z^2) (hk : b ≤ s*z)
+    (hx : X^2 ≤ m*b*(E/z^3)) : X^2 ≤ s*E := by
+  calc
+    _ ≤ m*b*(E/z^3) := hx
+    _ ≤ z^2*(s*z)*(E/z^3) :=
+      mul_le_mul_of_nonneg_right
+        (mul_le_mul hm hk hb (sq_nonneg _)) (by positivity)
+    _ = _ := by field_simp
+
 end LSV.Calibration.Comparison.BlowUp
