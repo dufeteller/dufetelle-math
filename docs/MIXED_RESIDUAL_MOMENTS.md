@@ -124,3 +124,5 @@ Uniqueness by the comparison above still requires the retained
 competitor hypotheses. The example is not a verification of the
 six families or a deduction of (1) from (H), (L), (C).
 This calculation is analytical without Lean certification.
+
+[Negative Sobolev comparison](NEGATIVE_SOBOLEV_COMPARISON.md) removes all competitor regularity assumptions for this example and a larger class.
