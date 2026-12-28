@@ -143,3 +143,5 @@ not the comparison assumptions on joint densities. In particular
 this is not a counterexample to nonlinear uniqueness.
 
 This note is analytical and has not been verified in Lean.
+
+[The bridge estimate](LIPSCHITZ_BRIDGE.md) verifies scalar absorption for separable spatially Lipschitz targets.
