@@ -15342,6 +15342,80 @@
         "dfm.finance.cir-moving-corrected-garding"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.analysis.orbit-garding-evolution",
+      "title": "Evolution inverse for spatial forms measurable on each vector",
+      "domain": "analysis",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.exists_orbitGardingEvolutionEquiv",
+      "import_module": "Foundations.Analysis.OrbitGardingInverse",
+      "keywords": [
+        "Gårding",
+        "Bochner",
+        "time evolution",
+        "method of continuity",
+        "theorem 19.3"
+      ],
+      "status": "certified",
+      "hypotheses": "An injective bounded Hilbert pivot with separable complete trial space, bounded forms on the closed interval, strong measurability on each vector, and a uniform Gårding estimate with positive margin and nonnegative mass coefficient.",
+      "conclusion": "There is a continuous linear equivalence from the zero-trace time graph to the square-integrable dual loads realizing the specified forms almost everywhere. The inverse bound can be taken at a common upper time horizon.",
+      "proof": "Construct the bounded action on Bochner states by simple-function approximation. Continue from the constant form at the initial date along the segment of time-space operators using a common graph estimate.",
+      "limits": "The spatial inequality is required on the whole trial space. A bound on a varying kernel alone does not satisfy this hypothesis.",
+      "related": [],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-heavy-inverse",
+      "title": "Local heavy evolution inverse for the corrected moving CIR form",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirMovingHeavyInverse",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingHeavyInverse",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Shape above one, positive rate and factor volatility, bounded elliptic variance and correlation separated from unit modulus, bounded C1 drift data with bounded derivatives, a bounded fixed score and pointwise time continuity of the price coefficients. The interval ends within the common positive duration.",
+      "conclusion": "The corrected heavy form including the moving potential defines a zero-trace graph equivalence onto square-integrable dual loads. The inverse bound depends only on the common coefficient and factor data.",
+      "proof": "Evaluate both currents on fixed vectors by dominated convergence. Bound the operator norm uniformly and apply the orbit evolution theorem with the heavy energy inequality and the injective state embedding.",
+      "limits": "The local equation takes the rank-one forcing as part of the load. Building that forcing from a centered light solution and identifying the two physical solutions are separate steps.",
+      "related": [
+        "dfm.finance.cir-moving-corrected-uniform",
+        "dfm.analysis.orbit-garding-evolution"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-heavy-causal",
+      "title": "Causality of the local heavy inverse on the moving time interval",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingHeavyInverse_causal",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingHeavyCausal",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "The same coefficient conditions as for the local heavy evolution inverse, and two loads with the same restriction to an initial subinterval.",
+      "conclusion": "Both coordinates of the inverse agree on that subinterval. The restricted graph norm is controlled by the norm of the restricted load with the original uniform constant.",
+      "proof": "Restrict the coefficient data and the weak equation, identify the inverse by injectivity and apply the short-interval bound to the difference of the sources.",
+      "limits": "This does not assert compatibility with the light equation, transport between centers or higher-order price estimates.",
+      "related": [
+        "dfm.analysis.orbit-garding-evolution",
+        "dfm.finance.cir-moving-heavy-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

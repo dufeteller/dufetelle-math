@@ -40,6 +40,12 @@ import Foundations.Analysis.TimeMeshApproximation
 import Foundations.Analysis.TimeEnergyOperator
 import Foundations.Analysis.FixedPivotGalerkinExistence
 import Foundations.Analysis.FixedPivotEmbedding
+import Foundations.Analysis.LpOrbitFamily
+import Foundations.Analysis.TimeSpatialGarding
+import Foundations.Analysis.TimeSpatialContinuation
+import Foundations.Analysis.FrozenGarding
+import Foundations.Analysis.OrbitGardingInverse
+import Foundations.Analysis.OrbitEvolutionRestriction
 import Foundations.Analysis.DensityPivotPayoff
 import Foundations.Analysis.DensityPivotLawContinuity
 import Foundations.Analysis.WeightedDensityPivotLawContinuity

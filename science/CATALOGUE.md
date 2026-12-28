@@ -993,6 +993,23 @@ after `import Foundations.Analysis.GalerkinStrongConvergence`. [Lean source](../
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Evolution inverse for spatial forms measurable on each vector
+
+`dfm.analysis.orbit-garding-evolution` · Level B · Certified
+
+**Hypotheses.** An injective bounded Hilbert pivot with separable complete trial space, bounded forms on the closed interval, strong measurability on each vector, and a uniform Gårding estimate with positive margin and nonnegative mass coefficient.
+
+**Conclusion.** There is a continuous linear equivalence from the zero-trace time graph to the square-integrable dual loads realizing the specified forms almost everywhere. The inverse bound can be taken at a common upper time horizon.
+
+**Formal proof.** Construct the bounded action on Bochner states by simple-function approximation. Continue from the constant form at the initial date along the segment of time-space operators using a common graph estimate.
+
+**Scope.** The spatial inequality is required on the whole trial space. A bound on a varying kernel alone does not satisfy this hypothesis.
+
+Lean declaration `DufetelleMath.Analysis.exists_orbitGardingEvolutionEquiv`
+after `import Foundations.Analysis.OrbitGardingInverse`. [Lean source](../Foundations/Analysis/OrbitGardingInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Explicit dissipative bounds for an energy given by a time primitive
 
 `dfm.analysis.dissipative-energy-integral-budget` · Level B · Certified
@@ -5990,6 +6007,23 @@ after `import DufetelleMath.MathematicalFinance.CIRHigherPhysicalInverse`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Causality of the local heavy inverse on the moving time interval
+
+`dfm.finance.cir-moving-heavy-causal` · Level B · Certified
+
+**Hypotheses.** The same coefficient conditions as for the local heavy evolution inverse, and two loads with the same restriction to an initial subinterval.
+
+**Conclusion.** Both coordinates of the inverse agree on that subinterval. The restricted graph norm is controlled by the norm of the restricted load with the original uniform constant.
+
+**Formal proof.** Restrict the coefficient data and the weak equation, identify the inverse by injectivity and apply the short-interval bound to the difference of the sources.
+
+**Scope.** This does not assert compatibility with the light equation, transport between centers or higher-order price estimates.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingHeavyInverse_causal`
+after `import DufetelleMath.MathematicalFinance.CIRMovingHeavyCausal`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingHeavyCausal.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Center transport of the stationary physical CIR solves
 
 `dfm.finance.cir-stationary-physical-solve-center-transport` · Level B · Certified
@@ -7466,6 +7500,23 @@ after `import DufetelleMath.MathematicalFinance.CIRDiffusionBranches`. [Lean sou
 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_individualPutQuoteChart_of_compactSmileJacobian`
 after `import DufetelleMath.MathematicalFinance.CompactSmileSelectedQuoteChart`. [Lean source](../DufetelleMath/MathematicalFinance/CompactSmileSelectedQuoteChart.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Local heavy evolution inverse for the corrected moving CIR form
+
+`dfm.finance.cir-moving-heavy-inverse` · Level B · Certified
+
+**Hypotheses.** Shape above one, positive rate and factor volatility, bounded elliptic variance and correlation separated from unit modulus, bounded C1 drift data with bounded derivatives, a bounded fixed score and pointwise time continuity of the price coefficients. The interval ends within the common positive duration.
+
+**Conclusion.** The corrected heavy form including the moving potential defines a zero-trace graph equivalence onto square-integrable dual loads. The inverse bound depends only on the common coefficient and factor data.
+
+**Formal proof.** Evaluate both currents on fixed vectors by dominated convergence. Bound the operator norm uniformly and apply the orbit evolution theorem with the heavy energy inequality and the injective state embedding.
+
+**Scope.** The local equation takes the rank-one forcing as part of the load. Building that forcing from a centered light solution and identifying the two physical solutions are separate steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirMovingHeavyInverse`
+after `import DufetelleMath.MathematicalFinance.CIRMovingHeavyInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingHeavyInverse.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
