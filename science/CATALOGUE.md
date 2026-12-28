@@ -19,6 +19,8 @@ index also covers structural and technical declarations.
 - [Partial differential equations](#partial-differential-equations)
 - [Numerical analysis](#numerical-analysis)
 - [Mathematical finance](#mathematical-finance)
+- [Finance](#finance)
+- [Calibration](#calibration)
 
 ## Analysis
 
@@ -551,7 +553,7 @@ after `import Foundations.Analysis.RadialCalibrationCapacity`. [Lean source](../
 
 ### Schur inversion and adjoint of a mixed curve and strike market
 
-`dfm.analysis.mixed-market-schur-inverse` · Level A · Certified
+`dfm.analysis.mixed-market-schur-inverse` · Level A · Certified · Definition
 
 **Hypotheses.** The derivative in curve coordinates is a continuous linear equivalence, and the strike Schur complement is a continuous linear equivalence.
 
@@ -568,7 +570,7 @@ after `import Foundations.Analysis.MixedSchurComplement`. [Lean source](../Found
 
 ### Schwartz exponential of a temperate exponent with quadratic decay
 
-`dfm.analysis.schwartz-negative-quadratic-exponential` · Level A · Certified
+`dfm.analysis.schwartz-negative-quadratic-exponential` · Level A · Certified · Definition
 
 **Hypotheses.** The real exponent is smooth with temperate growth, and a negative multiple of the square of the norm bounds it from above.
 
@@ -6007,7 +6009,7 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryInitialPricePhysica
 
 ### Centered CIR kernel transport under gamma tilt
 
-`dfm.finance.cir-moving-centered-kernel` · Level B · Certified
+`dfm.finance.cir-moving-centered-kernel` · Level B · Certified · Definition
 
 **Hypotheses.** The CIR shape exceeds one, the rate is positive and the stationary gamma tilt is nonnegative.
 
@@ -6262,7 +6264,7 @@ after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianFullLightI
 
 ### Complete two-weight data space for normalized CIR fluxes
 
-`dfm.finance.cir-reinforced-two-weight-flux-space` · Level B · Certified
+`dfm.finance.cir-reinforced-two-weight-flux-space` · Level B · Certified · Definition
 
 **Hypotheses.** The CIR shape is greater than one and the gamma rate is positive. Both horizontal and vertical normalized currents carry weak price jets, with one additional order at the light weight.
 
@@ -6466,7 +6468,7 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformFluxInitialIntervalExt
 
 ### Contractive time extension of physical weak flux price jets
 
-`dfm.lsv.uniform-flux-price-jet-extension` · Level B · Certified
+`dfm.lsv.uniform-flux-price-jet-extension` · Level B · Certified · Definition
 
 **Hypotheses.** A finite weak normalized flux price jet at a stationary factor weight and an extension to a longer initial horizon.
 
@@ -8625,7 +8627,7 @@ after `import DufetelleMath.MathematicalFinance.CIRCollectedScalarEvolutionInver
 
 ### Scalar and centered decomposition of the light CIR time graph
 
-`dfm.finance.cir-light-scalar-centered-decomposition` · Level B · Certified
+`dfm.finance.cir-light-scalar-centered-decomposition` · Level B · Certified · Definition
 
 **Hypotheses.** The CIR shape exceeds one and the rate is positive. The light physical spatial graph uses the original stationary gamma factor law.
 
@@ -8982,7 +8984,7 @@ after `import DufetelleMath.MathematicalFinance.CIRBochnerMomentBandOperator`. [
 
 ### Square-root factor observation in the CIR price Sobolev graph
 
-`dfm.finance.cir-square-root-fibre-price-sobolev` · Level B · Certified
+`dfm.finance.cir-square-root-fibre-price-sobolev` · Level B · Certified · Definition
 
 **Hypotheses.** Fixed stationary gamma parameters and either stationary factor weight in the closed price-factor energy graph.
 
@@ -10269,6 +10271,1015 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingHorizontalGradient`. [L
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirCenteredEvolutionOperator_graph_le`
 after `import DufetelleMath.MathematicalFinance.CIRCenteredTimeEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCenteredTimeEnergy.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+
+## Finance
+
+### All inverse moments from the affine Laplace law of integrated CIR variance
+
+`dfm.finance.cir-integrated-variance-inverse-moments` · Level A · Certified
+
+**Hypotheses.** The integrated factor is positive almost surely and its Laplace transform has the affine CIR form. The physical CIR parameters and the positive lower bound on maturity are given.
+
+**Conclusion.** Every strictly negative moment is integrable with an explicit bound uniform over maturities separated from zero.
+
+**Formal proof.** Verify the affine Riccati coefficient and the backward equation for the factor and its cumulative integral. Use the coefficient's square-root lower bound to obtain stretched exponential decay at large Laplace parameters. Integrate the Laplace envelope using the Gamma identity and Fubini.
+
+**Scope.** The affine law follows from the tested expected Itô balance. The CIR law still needs to supply that balance.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirIntegratedVariance_inverse_moment_of_laplace`
+after `import DufetelleMath.MathematicalFinance.CIRIntegratedVarianceLaplace`. [Lean source](../DufetelleMath/MathematicalFinance/CIRIntegratedVarianceLaplace.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Almost-everywhere Volterra rate of the ordered log-square maturity price
+
+`dfm.finance.log-square-maturity-volterra-rate` · Level A · Certified
+
+**Hypotheses.** The diagonal contribution is interval integrable, and the two-time contribution is integrable on the product of the full maturity interval with itself.
+
+**Conclusion.** The diagonal-plus-ordered-kernel price is absolutely continuous. Its maturity derivative equals the leverage multiplied by the sum of the factor mean and the earlier-time kernel integral.
+
+**Formal proof.** Apply Fubini on the strict time triangle and remove the single endpoint of the inner integral by atomlessness. Rewrite the cumulative price as the integral of the rate. Apply the Lebesgue differentiation theorem.
+
+**Scope.** The inputs are the two price kernels. Their stochastic identification requires the corresponding martingale isometry and chronological covariance.
+
+Lean declaration `DufetelleMath.MathematicalFinance.ae_hasDerivAt_logSquareMaturity_eq_volterra`
+after `import DufetelleMath.MathematicalFinance.OrderedSquarePriceKernels`. [Lean source](../DufetelleMath/MathematicalFinance/OrderedSquarePriceKernels.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Analytic local inverse of the log-square Volterra market rate
+
+`dfm.finance.log-square-volterra-analytic-inverse` · Level A · Certified
+
+**Hypotheses.** The measurable market inputs satisfy the positive Volterra bands. The reference leverage class has a measurable representative in the positive invariant band.
+
+**Conclusion.** There is a positive analytic local inverse in bounded market-rate coordinates. Its derivative has the exponential inverse-Jacobian bound in Theorem 22.2.
+
+**Formal proof.** Compose bounded multiplication, chronological integral operators and the analytic positive square root. Normalize the differentiated equation by the positive rate factor. Invert the Volterra part by its factorial resolvent and apply the analytic inverse theorem.
+
+**Scope.** The local inverse concerns the market-rate map for fixed deterministic factor kernels.
+
+Lean declaration `DufetelleMath.MathematicalFinance.LogSquareVolterraData.exists_analytic_marketRateLp_localInverse`
+after `import DufetelleMath.MathematicalFinance.LogSquareVolterraAnalytic`. [Lean source](../DufetelleMath/MathematicalFinance/LogSquareVolterraAnalytic.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Analyticity of a finite Markov path payoff under marked propagation
+
+`dfm.finance.marked-path-price-analyticity` · Level A · Certified
+
+**Hypotheses.** The adapted process has the stated Markov transition kernels. The initial density, mark multipliers and analytic forward operators pair with bounded measurable tests by the same initial law, marks and kernels.
+
+**Conclusion.** The expectation of the product of finitely many bounded real marks is analytic in the parameter on the specified open region.
+
+**Formal proof.** Use the conditional expectation pull-out property to integrate the last marked payoff against its transition kernel. Iterate on the smaller calendar and identify the result with the bounded linear forward compositions.
+
+**Scope.** The Markov conditional expectations and the pairing of each forward operator with its transition kernel are hypotheses.
+
+Lean declaration `DufetelleMath.MathematicalFinance.analyticOnNhd_markedPathExpectation`
+after `import DufetelleMath.MathematicalFinance.MarkedKernelPropagation`. [Lean source](../DufetelleMath/MathematicalFinance/MarkedKernelPropagation.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Backward L² adjoint for a calibrated payoff with an L²-bounded leverage derivative
+
+`dfm.finance.volterra-payoff-l2-adjoint` · Level A · Certified
+
+**Hypotheses.** The reference leverage has a measurable representative in the positive band. The payoff has a Fréchet derivative in bounded leverage coordinates, bounded also in the L² time norm.
+
+**Conclusion.** The leverage derivative has an L² source. The backward Jacobian equation has an L² solution even for unbounded sources, and its integral pairing with the rate shock gives the locally calibrated derivative.
+
+**Formal proof.** Extend the bounded derivative on embedded time classes using Hahn–Banach and take its Riesz representative. The normalized backward integral maps integrable fields into bounded fields. Solve the bounded correction using the earlier backward resolvent. Fubini transposes the differentiated market equation and the local inverse gives the derivative in rate coordinates.
+
+**Scope.** The leverage derivative and its L² bound are supplied. The result does not require a bounded source.
+
+Lean declaration `DufetelleMath.MathematicalFinance.LogSquareVolterraData.exists_calibrated_payoff_L2_adjoint_of_derivative_bound`
+after `import DufetelleMath.MathematicalFinance.LogSquareVolterraL2Adjoint`. [Lean source](../DufetelleMath/MathematicalFinance/LogSquareVolterraL2Adjoint.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Backward adjoint for a calibrated portfolio of marked squares
+
+`dfm.finance.log-square-volterra-calibrated-adjoint` · Level A · Certified
+
+**Hypotheses.** The reference leverage lies in the positive invariant band and has a measurable representative. The signed observation kernel is measurable and bounded on the triangle and diagonal.
+
+**Conclusion.** The local calibrated marked price is analytic. Its strict derivative is the integral pairing against the backward adjoint with the exact diagonal and two ordered terms of its source.
+
+**Formal proof.** Differentiate multiplication and the ordered price kernels in L-infinity and transpose the derivative by Fubini. Reflect the normalized Volterra operator in time to construct the backward resolvent. Pair the backward solution with the differentiated market equation to remove the leverage derivative.
+
+**Scope.** The factor and price kernels are prescribed. The stochastic law is a separate input.
+
+Lean declaration `DufetelleMath.MathematicalFinance.LogSquareVolterraData.exists_calibratedMarkedPrice_adjoint`
+after `import DufetelleMath.MathematicalFinance.LogSquareVolterraAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/LogSquareVolterraAdjoint.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Butterfly price extrema with several knots per cell and shared vertices
+
+`dfm.finance.fragmented-butterfly-grid-extrema` · Level A · Certified
+
+**Hypotheses.** An admissible law realizes the exact vanilla quotes. The given static portfolio replicates the reference spline. The residual is affine between finitely many interior knots, with prescribed point values and lateral limits and continuity at the quoted vertices.
+
+**Conclusion.** The physical price infimum and supremum equal the spline price minus and plus the respective vertex-capacity program values, with shared resources at common vertices.
+
+**Formal proof.** Select the physical point column at a knot and the adjacent lateral columns on each open fragment. Their interpolated rewards recover the residual and their charges are bounded by the quoted hats. Apply the butterfly realization theorem in both directions.
+
+**Scope.** The static portfolio for the reference spline is supplied. Lateral extrema may be reached as limits of physical prices.
+
+Lean declaration `DufetelleMath.MathematicalFinance.OneFixingMarket.FragmentedButterflyGrid.exact_price_extrema`
+after `import DufetelleMath.MathematicalFinance.FragmentedButterflyGrid`. [Lean source](../DufetelleMath/MathematicalFinance/FragmentedButterflyGrid.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Certified calendar price envelope for squared log returns
+
+`dfm.finance.realized-squared-return-calendar` · Level A · Certified
+
+**Hypotheses.** Each fixing has a centered L² martingale increment and an integrable L²-valued variance process. The second moment and mean variance agree with the rational budget. The integrated instantaneous standard deviation obeys its budget.
+
+**Conclusion.** The expected sum of squared log returns is in the verified rational interval.
+
+**Formal proof.** Use the exact L² expansion, Cauchy–Schwarz and the Bochner triangle inequality to bound each squared return. Check rational upper bounds on square roots and sum the resulting inequalities.
+
+**Scope.** The increment decomposition and the mean and dispersion inputs are hypotheses on the price law.
+
+Lean declaration `DufetelleMath.MathematicalFinance.verifySquaredReturnCalendar_sum_variance_process`
+after `import DufetelleMath.MathematicalFinance.RealizedSquaredReturnCalendar`. [Lean source](../DufetelleMath/MathematicalFinance/RealizedSquaredReturnCalendar.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Certified squared-return variance budget for the stationary gamma factor
+
+`dfm.finance.gamma-factor-calendar-budget` · Level A · Certified
+
+**Hypotheses.** The positive factor has the gamma law with shape 12 and rate 12 on a standard Borel probability space. Conditioning is on a sub-sigma-algebra.
+
+**Conclusion.** The normalized conditional variance averaged over the price law is at most the rational factor budget used by the stationary gamma row of the verified calendar.
+
+**Formal proof.** Integrate positive and negative powers against the gamma density. The centered fourth moment and inverse fourth moment yield the bound by conditional Jensen and Cauchy–Schwarz. Check its outward rational square root with the calendar verifier.
+
+**Scope.** The stationary marginal law is a hypothesis. The result holds for any coupling with the price.
+
+Lean declaration `DufetelleMath.MathematicalFinance.publishedGammaFactorVariance_le_calendar`
+after `import DufetelleMath.MathematicalFinance.SquaredReturnMomentLaws`. [Lean source](../DufetelleMath/MathematicalFinance/SquaredReturnMomentLaws.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Chronological factor covariance of a two-driver marked Itô return
+
+`dfm.finance.marked-ito-chronological-covariance` · Level A · Certified
+
+**Hypotheses.** The return and the future factor value admit their specified finite-energy Itô representations with a random initial term measurable at time zero. The two drivers have martingale product.
+
+**Conclusion.** The expected product of the marked return martingale and the weighted factor value is the negative of the integral of the signed covariance kernel up to the factor observation time.
+
+**Formal proof.** Condition on the factor observation time and use zero initial value to cancel the initial term. Apply the bilinear Itô isometry to the same-driver leg and use the product martingale to cancel the orthogonal leg. Fubini gives the signed kernel.
+
+**Scope.** The proposition uses a factor representation and integrands on a given probability space.
+
+Lean declaration `DufetelleMath.MathematicalFinance.integral_markedIto_mul_factor_eq_kernel`
+after `import DufetelleMath.MathematicalFinance.MarkedItoChronologicalCovariance`. [Lean source](../DufetelleMath/MathematicalFinance/MarkedItoChronologicalCovariance.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Existence and uniqueness for log-square maturity calibration
+
+`dfm.finance.log-square-volterra-maturity-calibration` · Level A · Certified
+
+**Hypotheses.** The prescribed maturity curve is absolutely continuous and starts at zero. Its derivative and the factor mean have positive bounded bands. Both measurable price kernels are nonnegative and essentially bounded on the chronological triangle.
+
+**Conclusion.** A positive bounded measurable leverage reproduces the prescribed price at each maturity through the diagonal and ordered kernels. Any nonnegative measurable solution of the same maturity-rate equation equals it almost everywhere.
+
+**Formal proof.** Use bounded representatives of the coefficients and solve the fixed-point equation by factorial Picard convergence. Recover the original kernels almost everywhere by Fubini. Integrate the calibrated rate and apply the fundamental theorem of calculus for the market curve.
+
+**Scope.** The statement uses the prescribed two-time price kernels. It does not construct the stochastic factor law.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_logSquareVolterra_maturity_calibration`
+after `import DufetelleMath.MathematicalFinance.LogSquareVolterraMaturity`. [Lean source](../DufetelleMath/MathematicalFinance/LogSquareVolterraMaturity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Explicit Heston price kernels from the mild CIR factor
+
+`dfm.finance.cir-mild-two-time-price-kernels` · Level A · Certified
+
+**Hypotheses.** The nonnegative CIR factor starts at its long-run mean and has the displayed integrating-factor representation by a unit-clock finite-energy martingale.
+
+**Conclusion.** The half-moment and crossed kernel have the stated Heston formulas at the two observation times.
+
+**Formal proof.** Use the martingale mean and its bilinear chronological pairing, evaluate the finite-energy isometry with the physical square-root coefficient, and integrate the exponential weight exactly.
+
+**Scope.** The mild stochastic representation is a hypothesis.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cir_mild_priceKernels`
+after `import DufetelleMath.MathematicalFinance.CIRTimeMomentKernels`. [Lean source](../DufetelleMath/MathematicalFinance/CIRTimeMomentKernels.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Explicit exp-OU half-moment and cross kernels
+
+`dfm.finance.expou-two-time-price-kernels` · Level A · Certified
+
+**Hypotheses.** The initial log-factor coordinate and the transition innovation have the given centered Gaussian product law, with the OU variances for either initial regime.
+
+**Conclusion.** The factor has mean theta, its half-moment and crossed price kernel are the exponential formulas in the two-time Ornstein-Uhlenbeck calculation.
+
+**Formal proof.** Evaluate the affine Gaussian exponential moments, then substitute the OU variance propagation identity and normalize each factor by its own log variance.
+
+**Scope.** The Gaussian transition law and the crossed integrand are specified. The OU stochastic representation is separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.expOU_priceKernels_at_times`
+after `import DufetelleMath.MathematicalFinance.ExpOUMomentPriceKernels`. [Lean source](../DufetelleMath/MathematicalFinance/ExpOUMomentPriceKernels.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Explicit quadratic market remainder for a calibrated portfolio of marked squares
+
+`dfm.finance.log-square-volterra-marked-price-remainder` · Level A · Certified
+
+**Hypotheses.** Both leverage classes have measurable representatives in the positive invariant band. The signed observation kernel is measurable and bounded on the triangle and diagonal. The reference inverse Jacobian exists with the published exponential bound, as furnished by the analytic inverse theorem.
+
+**Conclusion.** In observed maturity-rate coordinates the absolute error of the linearized marked-price increment is bounded by the squared rate shock times the explicit Theorem 22.2 constant.
+
+**Formal proof.** Normalize the exact two-leverage secant and use the factorial resolvent to bound the leverage shock. Control the square-root remainder in the leverage band and integrate the weighted chronological kernels. Apply the portfolio derivative bound to the inverse linearization error.
+
+**Scope.** The deterministic factor kernels and the weight are prescribed. The stochastic law is a separate input.
+
+Lean declaration `DufetelleMath.MathematicalFinance.LogSquareVolterraData.abs_markedPriceLp_market_linear_remainder_le`
+after `import DufetelleMath.MathematicalFinance.LogSquareVolterraPriceBounds`. [Lean source](../DufetelleMath/MathematicalFinance/LogSquareVolterraPriceBounds.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Factorial estimate for positive log-square Volterra calibration
+
+`dfm.finance.log-square-volterra-picard-estimate` · Level A · Certified
+
+**Hypotheses.** The mean and target rate are bounded above and strictly bounded away from zero. The nonnegative kernels are bounded on the time triangle. Both input leverages lie in the invariant band.
+
+**Conclusion.** The difference of the two n-fold quotient iterates at time t is bounded by the initial uniform difference times the nth power of the rate constant times t, divided by n factorial.
+
+**Formal proof.** Bound the square-root increment using the lower leverage bound. Subtract the quotient updates and integrate the previous bound only over the time prefix. Integrating the nth power gives the next factorial.
+
+**Scope.** This is a sup-norm comparison of the iterates on the invariant leverage band.
+
+Lean declaration `DufetelleMath.MathematicalFinance.LogSquareVolterraData.abs_iterate_bandUpdate_sub_le`
+after `import DufetelleMath.MathematicalFinance.LogSquareVolterraPicard`. [Lean source](../DufetelleMath/MathematicalFinance/LogSquareVolterraPicard.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Fourth-moment bound for normalized conditional factor variance
+
+`dfm.finance.normalized-conditional-factor-variance` · Level A · Certified
+
+**Hypotheses.** A positive real factor with direct and inverse fourth moments is given on a standard Borel probability space, with conditioning on a sub-sigma-algebra.
+
+**Conclusion.** The average conditional variance divided by the squared conditional mean is bounded by the square root of the product of the direct centered and inverse fourth moments.
+
+**Formal proof.** Use the regular conditional probability to apply the centered second-moment inequality and the reciprocal-square Jensen inequality on almost every fibre. Apply Cauchy–Schwarz and conditional L² contraction to the two moment fields.
+
+**Scope.** The factor is positive almost surely and the centering reference is deterministic.
+
+Lean declaration `DufetelleMath.MathematicalFinance.integral_normalized_condVar_le_fourth_moments`
+after `import DufetelleMath.MathematicalFinance.NormalizedConditionalFactorVariance`. [Lean source](../DufetelleMath/MathematicalFinance/NormalizedConditionalFactorVariance.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Global spot inversion on a positive local smile chart
+
+`dfm.finance.compact-smile-spot-deformation` · Level A · Certified
+
+**Hypotheses.** The finite family of payoff profiles is compactly supported with two continuous derivatives, and the time cutoffs are bounded in absolute value by one.
+
+**Conclusion.** An explicit positive radius gives a globally invertible map of log-price at every time. The spatial derivative at its inverse takes values between one half and three halves.
+
+**Formal proof.** Integrate the compact generator test using the derivative and payoff as a bounded primitive. Bound the derivative perturbation by the finite sum of the generator suprema. Strict monotonicity and bounded displacement give bijectivity.
+
+**Scope.** The construction is deterministic. The law under the transformed Brownian dynamics and the market Jacobian need additional arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.smileSpotDeformation_compact_profiles`
+after `import DufetelleMath.MathematicalFinance.LocalSmileDeformation`. [Lean source](../DufetelleMath/MathematicalFinance/LocalSmileDeformation.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Integrated second variation for conditional Gaussian return densities
+
+`dfm.finance.conditional-gaussian-path-score-bound` · Level A · Certified
+
+**Hypotheses.** The conditional return coordinates have a product Gaussian law with given positive scales. The score coefficients and normalized second mean derivatives are fixed on the conditional slice.
+
+**Conclusion.** The absolute second variation divided by the product density is integrable under the return law and bounded in aggregate by the sum of the coordinate budgets in (S) of Theorem 23.1.
+
+**Formal proof.** Differentiate the Gaussian location-scale log density at fixed returns. Obtain standard normal moments through the fourth order from the moment-generating function. Use independence to sum the score variances and bound the absolute score slopes, then transfer along the affine location-scale map.
+
+**Scope.** The statement applies to the conditional Gaussian slice. Stochastic coefficient bounds and differentiation of its outer expectation are separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.conditionalGaussianJointDensity_secondVariation_returnLaw_bound`
+after `import DufetelleMath.MathematicalFinance.ConditionalGaussianPathScores`. [Lean source](../DufetelleMath/MathematicalFinance/ConditionalGaussianPathScores.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Moment budgets for Gaussian location, scale and curvature scores
+
+`dfm.finance.conditional-gaussian-moment-budgets` · Level A · Certified
+
+**Hypotheses.** The conditional variance lies above its positive band lower bound times the accumulated factor. The weighted quotient integrals of the deterministic and Brownian terms satisfy the stated deterministic budgets.
+
+**Conclusion.** The squares of the normalized location and scale coefficients and the absolute curvature are integrable, with the three explicit Theorem 23.1 constants.
+
+**Formal proof.** Use the leverage lower bound in each denominator. Apply the quadratic inequality to the location split, then Cauchy-Schwarz to the curvature expectation. The associated even Itô moment estimate follows from Hölder and the regularized fractional-power differential inequality.
+
+**Scope.** The quotient budgets and stopped expected Itô differential inequality are supplied.
+
+Lean declaration `DufetelleMath.MathematicalFinance.stochastic_score_published_budgets`
+after `import DufetelleMath.MathematicalFinance.ConditionalGaussianMomentBudgets`. [Lean source](../DufetelleMath/MathematicalFinance/ConditionalGaussianMomentBudgets.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Positive conditional variance projection onto the time and log-price law
+
+`dfm.finance.log-price-time-conditional-variance` · Level A · Certified
+
+**Hypotheses.** The log-price is measurable on the time-path product, the factor there is positive almost everywhere and integrable, and the deterministic leverage is positive and bounded.
+
+**Conclusion.** There is a positive measurable conditional factor on time and log-price. Multiplying by the deterministic leverage supplies a local variance. The LSV normalized variance agrees along the original paths, and its weak pairing projects onto the same observed time-price law.
+
+**Formal proof.** Prove almost-everywhere positivity of conditional expectation by testing its zero set. Factor the conditional expectation through the observed state and choose a positive version. Pull out the bounded state test and use the pushforward integration identity.
+
+**Scope.** The time and path law are given. The assertion needs no density for the projected law.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_logPriceTime_conditionalVariance`
+after `import DufetelleMath.MathematicalFinance.LogPriceTimeProjection`. [Lean source](../DufetelleMath/MathematicalFinance/LogPriceTimeProjection.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Quadratic Taylor remainder for bounded Borel payoffs of conditional Gaussian returns
+
+`dfm.finance.conditional-gaussian-borel-payoff-taylor` · Level A · Certified
+
+**Hypotheses.** The conditional return variances are positive and affine along the parameter segment. The mean jets have the stated derivatives. The weighted density and first variation are absolutely continuous along almost all segments, and the averaged score budget is finite and uniform.
+
+**Conclusion.** The absolute integrated error of the linearized portfolio price is at most half the product of the payoff bound and the averaged second-variation budget.
+
+**Formal proof.** Identify the joint Gaussian return density. Integrate the pointwise second variation in the fixed return coordinates and use the averaged score bound. Apply integration by parts on the parameter segment and Fubini to retain the factor one half.
+
+**Scope.** The conditional Gaussian representation and the absolute continuity along the parameter segments are supplied. The statement permits discontinuous bounded Borel payoffs.
+
+Lean declaration `DufetelleMath.MathematicalFinance.ConditionalGaussianSegment.abs_integral_payoff_taylor_remainder_le`
+after `import DufetelleMath.MathematicalFinance.ConditionalGaussianSegment`. [Lean source](../DufetelleMath/MathematicalFinance/ConditionalGaussianSegment.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Rational squared-return price interval for a finite-energy Itô increment
+
+`dfm.finance.finite-energy-squared-return-price-interval` · Level A · Certified
+
+**Hypotheses.** The log increment is the difference of a finite-energy stochastic integral and half the variance drift. The instantaneous variance has an integrable L² representative and its mean and dispersion obey a verified daily rational budget.
+
+**Conclusion.** The expected squared log increment lies between the verified rational price endpoints.
+
+**Formal proof.** Obtain the interval Itô isometry by subtracting deterministic prefix isometries and using martingale orthogonality. Match the Bochner integral to the variance on each path by testing measurable sets before applying the squared-return envelope.
+
+**Scope.** The log dynamics and the bounds on the variance process are hypotheses.
+
+Lean declaration `DufetelleMath.MathematicalFinance.SquaredReturnDailyBudget.interval_of_finiteEnergy_logIncrement`
+after `import DufetelleMath.MathematicalFinance.RealizedItoIncrement`. [Lean source](../DufetelleMath/MathematicalFinance/RealizedItoIncrement.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Replication of finite put splines on the whole price line
+
+`dfm.finance.put-spline-replication` · Level A · Certified
+
+**Hypotheses.** A real payoff is affine on every closed interval whose open interior has no knot from a given finite set.
+
+**Conclusion.** One portfolio of cash, underlying and puts struck at those knots replicates the payoff on the whole real line.
+
+**Formal proof.** Subtract the put position matching the slope jump at one knot. The remaining payoff is affine across that knot. Induct over the finite set.
+
+**Scope.** The payoff uses affine tails and agrees with each affine segment at its endpoints.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_put_spline_replication`
+after `import DufetelleMath.MathematicalFinance.PutSplineReplication`. [Lean source](../DufetelleMath/MathematicalFinance/PutSplineReplication.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Scalar forward equation for the prescribed lognormal mixture
+
+`dfm.finance.prescribed-lognormal-mixture-forward-law` · Level A · Certified
+
+**Hypotheses.** Both accumulated variances are positive and differentiable at the observation time. The two component log densities are normal with the minus-half-variance drift from the same starting price.
+
+**Conclusion.** The time derivative of the mixture density equals half the sum of the first and second price derivatives of its local-variance flux.
+
+**Formal proof.** Reflect the backward Gaussian variance identity to obtain its forward form. Use the mixture flux identity and linearity of differentiation.
+
+**Scope.** The derivative is at times when the accumulated variances are differentiable. This is a scalar marginal statement.
+
+Lean declaration `DufetelleMath.MathematicalFinance.prescribedLognormalMixture_hasDerivAt_forward`
+after `import DufetelleMath.MathematicalFinance.PrescribedLognormalMixture`. [Lean source](../DufetelleMath/MathematicalFinance/PrescribedLognormalMixture.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Static vanilla replication of the expected squared logarithmic return
+
+`dfm.finance.log-square-vanilla-replication` · Level A · Certified
+
+**Hypotheses.** The spot is positive. Under the probability law the terminal asset is positive almost surely and its first moment and squared logarithmic return are integrable.
+
+**Conclusion.** The expected squared logarithmic return equals the integral of put prices below spot and call prices above spot against the exact signed strike weight.
+
+**Formal proof.** Use Taylor integration on the active interval of strikes. Integrable powers dominate the call weight at large strike. The nonnegative put strip is controlled by the pathwise square and the absolute call bound. Apply Fubini to both integrable product payoffs.
+
+**Scope.** The formula uses undiscounted option values and a continuum of strikes.
+
+Lean declaration `DufetelleMath.MathematicalFinance.integral_logSquared_eq_vanillaPriceStrip`
+after `import DufetelleMath.MathematicalFinance.LogSquaredVanillaReplication`. [Lean source](../DufetelleMath/MathematicalFinance/LogSquaredVanillaReplication.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Uniform first and second derivatives of the prescribed mixture local variance
+
+`dfm.finance.prescribed-lognormal-mixture-spatial-regularity` · Level A · Certified
+
+**Hypotheses.** The two accumulated variances are ordered and belong to a fixed compact strictly positive interval.
+
+**Conclusion.** Explicit bounds control the first and second spatial derivatives of the local variance on the whole log-price line.
+
+**Formal proof.** Write the local variance as an affine function of the logistic posterior weight. Bound the derivatives using exponential decay of the quadratic log-odds tail.
+
+**Scope.** The derivative constants also depend on the difference of the two component variance levels.
+
+Lean declaration `DufetelleMath.MathematicalFinance.prescribedLognormalMixtureVariance_uniform_deriv_bounds`
+after `import DufetelleMath.MathematicalFinance.PrescribedMixtureRegularity`. [Lean source](../DufetelleMath/MathematicalFinance/PrescribedMixtureRegularity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Uniform inverse moments of the time-averaged exp-OU factor
+
+`dfm.finance.expou-averaged-factor-inverse-moments` · Level A · Certified
+
+**Hypotheses.** The jointly measurable log-factor has centered Gaussian marginals with a uniform variance bound. The factor is normalized with a positive scale and the time interval has positive length.
+
+**Conclusion.** Every inverse power of the time-averaged factor is integrable with the uniform lognormal bound.
+
+**Formal proof.** Compute the exact real-order moments of each normalized lognormal marginal. Apply Hölder to obtain Jensen's inequality for inverse powers of a positive average. Average over the path law by Fubini.
+
+**Scope.** The centered Gaussian marginals are given. The statement applies in both the point-start and stationary regimes.
+
+Lean declaration `DufetelleMath.MathematicalFinance.expOU_interval_average_inverse_moment`
+after `import DufetelleMath.MathematicalFinance.ExpOUFactorPowerMoments`. [Lean source](../DufetelleMath/MathematicalFinance/ExpOUFactorPowerMoments.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+
+## Calibration
+
+### Agreement of weak and higher terminal traces and source pairings
+
+`dfm.calibration.periodic-terminal-trace-compatibility` · Level A · Certified
+
+**Hypotheses.** The spatial periods are one. The higher equation and the weak equation intertwine via the graph and source coordinate maps, and the weak integral adjoint represents the terminal payoff.
+
+**Conclusion.** The weak integral adjoint evaluated against a higher source equals the terminal payoff on the order-zero value of the higher graph's trace.
+
+**Formal proof.** The pivot traces agree almost everywhere and have the same zero initial value. Their continuous representatives therefore agree. Apply the weak transposition to the graph embedding.
+
+**Scope.** The source intertwining is supplied by the operator construction. The result uses the weak energy pairing.
+
+Lean declaration `DufetelleMath.MathematicalFinance.periodicEnergyTerminalAdjoint_pairs_higher_source`
+after `import DufetelleMath.MathematicalFinance.PeriodicTerminalTraceCompatibility`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicTerminalTraceCompatibility.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Bochner synthesis of differentiated torus coefficients
+
+`dfm.calibration.torus-bochner-fourier-derivative-synthesis` · Level A · Certified
+
+**Hypotheses.** The torus field is Bochner L². Its axial difference quotients satisfy a uniform squared norm bound near zero.
+
+**Conclusion.** A Bochner L² field has exactly the differentiated Fourier coefficient paths and its squared norm obeys the same bound. The full collection of coefficient paths determines the field.
+
+**Formal proof.** Embed each coefficient path in its isometric single-mode component, synthesize the orthogonal series, and apply the integrated mode budget.
+
+**Scope.** This constructs the field in Fourier coordinates. Its identification with a derivative in the physical Sobolev graph is separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_unitTorusBochner_derivative_field_of_differenceBound`
+after `import DufetelleMath.MathematicalFinance.PeriodicBochnerFourierSynthesis`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicBochnerFourierSynthesis.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Bounded continuous pivot trace of the periodic weak energy graph
+
+`dfm.calibration.periodic-weak-energy-pivot-trace` · Level A · Certified
+
+**Hypotheses.** The spatial periods are positive. A state is in the zero-initial-trace periodic weak energy graph.
+
+**Conclusion.** The pivot L² representative is continuous in time, agrees almost everywhere with the graph value and is zero initially. Evaluation at the terminal time defines a bounded linear map.
+
+**Formal proof.** Use the constant diffusion inverse and identify the original graph value and dual rate of the constructed solution. The continuous representative is unique and the closed graph theorem gives boundedness.
+
+**Scope.** The trace is measured in the pivot L² norm of the spatial field.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_periodicEnergyGraph_bounded_trace`
+after `import DufetelleMath.MathematicalFinance.PeriodicEnergyPivotTrace`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicEnergyPivotTrace.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Bounded periodic Bochner operator for the local-variance risk density
+
+`dfm.calibration.periodic-bochner-variance-risk-density` · Level A · Certified
+
+**Hypotheses.** The factor cell has unit length and the two physical multiplier fields are jointly continuous on the closed unit cylinder.
+
+**Conclusion.** The risk density is a bounded linear map from the second Sobolev Bochner source to a price-only L2 class. It agrees with the physical fibre formula on smooth jets.
+
+**Formal proof.** Express the formula as bounded multiplication of weak derivative coordinates followed by a contractive fibre integral. Lift the continuously varying spatial operators to the Bochner space.
+
+**Scope.** The construction takes an order-two adjoint field as input. The additional derivative of the terminal adjoint is a separate estimate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_periodicPhysicalBochnerVarianceRiskOperator`
+after `import DufetelleMath.MathematicalFinance.PeriodicLocalVarianceRiskLp`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicLocalVarianceRiskLp.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Combined spectral and temporal error in the conforming periodic graph
+
+`dfm.calibration.periodic-fourier-time-trial-error` · Level A · Certified
+
+**Hypotheses.** The periods are one. The state belongs to the higher zero-trace graph, its first time derivative has a representative in the value Sobolev space, and its second time derivative lies in the source Bochner space.
+
+**Conclusion.** A conforming Fourier and affine-time candidate satisfies the sum of the exact spectral error estimate and the first-order time mesh estimate.
+
+**Formal proof.** Project the first time derivative and average it on every cell. Commutation with Sobolev restriction and the zero-trace primitive relation identify both graph coordinates. Apply the time estimates and the spatial spectral tail.
+
+**Scope.** This is an estimate for a conforming candidate. The exact least-squares minimizer obeys the residual certificate in a separate theorem.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_periodicFourierTime_spatial_temporal_error`
+after `import DufetelleMath.MathematicalFinance.PeriodicFourierTimeRate`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicFourierTimeRate.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Conforming density with independent periodic space and time refinements
+
+`dfm.calibration.periodic-fourier-time-independent-density` · Level A · Certified
+
+**Hypotheses.** The spatial periods are one. The target belongs to the zero-trace parabolic graph.
+
+**Conclusion.** For any positive tolerance there are independent spatial and temporal thresholds such that every trial space beyond both thresholds contains an approximation within that tolerance.
+
+**Formal proof.** Choose a fixed frequency box for half of the tolerance, use density in time within that box, then use inclusion for every larger frequency box.
+
+**Scope.** The statement gives approximation in the state norm. A separate least-squares estimate transfers this convergence to minimizers.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_periodicConformingFourierTimeSpace_dist_lt`
+after `import DufetelleMath.MathematicalFinance.PeriodicFourierTimeDensity`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicFourierTimeDensity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Conforming time approximation at a fixed periodic Fourier cutoff
+
+`dfm.calibration.periodic-fourier-time-density-at-cutoff` · Level A · Certified
+
+**Hypotheses.** The trajectory is in the periodic zero-trace parabolic graph and the spatial Fourier cutoff is fixed.
+
+**Conclusion.** For each positive tolerance and every sufficiently fine uniform time mesh, a conforming trajectory lies within the tolerance of the spatially truncated trajectory.
+
+**Formal proof.** Restricting the Sobolev order is an isomorphism between the finite trial spaces of the same modes. Lift the truncated derivative through this inverse and approximate its Bochner rate by step functions. The lifted graph map is continuous.
+
+**Scope.** The error is measured against the spatially truncated trajectory. The separate box exhaustion result controls the spatial error.
+
+Lean declaration `DufetelleMath.MathematicalFinance.eventually_exists_periodicConformingFourierTimeSpace_dist_lt_cutoff`
+after `import DufetelleMath.MathematicalFinance.PeriodicFourierTimeDensity`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicFourierTimeDensity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Conjugation by physical translation on the weak periodic energy graph
+
+`dfm.calibration.periodic-weak-energy-adjoint-translation` · Level A · Certified
+
+**Hypotheses.** The graph has unit periods, zero initial trace and nonnegative time horizon. The original weak state operator is invertible.
+
+**Conclusion.** The translated graph operator and terminal payoff produce the source adjoint obtained by pulling tests back through the physical translation of the primal energy jet.
+
+**Formal proof.** The mass pairing is equivariant when the value and dual source are translated together. The Bochner primitive and terminal trace commute with the same transformation. Apply the exact transposition conjugation identity.
+
+**Scope.** The conjugacy formula gives the shifted operator. Bounding its increment in terms of the shift remains a separate estimate for the physical coefficients.
+
+Lean declaration `DufetelleMath.MathematicalFinance.periodicUnitEnergyTerminalAdjoint_translate`
+after `import DufetelleMath.MathematicalFinance.PeriodicWeakEnergyTranslation`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicWeakEnergyTranslation.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Conservation of the integral of the compensated price pivot
+
+`dfm.calibration.compensated-price-transport-pivot` · Level A · Certified
+
+**Hypotheses.** The price characteristic is monotone and onto, and its derivative satisfies pointwise conservation of density times Jacobian.
+
+**Conclusion.** The two weighted integrals agree for every test function. Integrability is equivalent in both coordinates.
+
+**Formal proof.** Apply the one-dimensional Bochner change-of-variables theorem on the whole real line and replace the transported density times Jacobian by the initial density.
+
+**Scope.** The characteristic and its differentiability are inputs. Separate lemmas verify conservation and its Jacobian bounds from the characteristic equations.
+
+Lean declaration `DufetelleMath.MathematicalFinance.compensatedPriceTransport_integral_eq`
+after `import DufetelleMath.MathematicalFinance.CompensatedPriceTransport`. [Lean source](../DufetelleMath/MathematicalFinance/CompensatedPriceTransport.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Energy inequality from the tested compensated-product tangent balance
+
+`dfm.calibration.compensated-product-tangent-energy` · Level A · Certified
+
+**Hypotheses.** The tested energy balance holds with the stated coercivity, lower-order current bound and dual source estimate. The ellipticity floor is positive and the correlation bound is below one.
+
+**Conclusion.** The inequality retains one quarter of the correlation margin in the dissipation and has the explicit source constant in equation (9).
+
+**Formal proof.** Apply Young’s inequality to the product of the dual source norm with the square root of the dissipation, then use the tested balance.
+
+**Scope.** The balance on a noncompact closed graph and the variational inverse require further arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.compensatedProduct_tangentEnergy_le`
+after `import DufetelleMath.MathematicalFinance.CompensatedTangentCurrents`. [Lean source](../DufetelleMath/MathematicalFinance/CompensatedTangentCurrents.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Exact dual weak price defect for a pair of calibrated laws
+
+`dfm.calibration.exact-weak-dual-price-defect` · Level A · Certified
+
+**Hypotheses.** The two tested weak balances give the stated difference of horizontal fluxes. All linear and remainder pairings on the finitely many marked lines are integrable.
+
+**Conclusion.** The price change minus the direct source pairing is the residual of the state-only linear pairing plus the sum of the diagonal and crossed flux defects.
+
+**Formal proof.** Expand the calibrated quotient and its square root. Split the direct market variation from the linear part of the weak flux. Integrate the exact remainder identities over every line.
+
+**Scope.** The common balance includes time, factor, trace and marking terms. The weak balance for a specific diffusion and the convergence of noncompact test cutoffs are inputs.
+
+Lean declaration `DufetelleMath.MathematicalFinance.calibratedWeakPrice_defect_eq`
+after `import DufetelleMath.MathematicalFinance.ExactDualFluxDefect`. [Lean source](../DufetelleMath/MathematicalFinance/ExactDualFluxDefect.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Exact marginals and tilted mass of a separated CIR density score
+
+`dfm.calibration.cir-concentrating-product-marginals` · Level A · Certified
+
+**Hypotheses.** The factor law is a probability and the reference price density integrates to one. The separated factor score and the price-density-weighted amplitude each have zero mean, with the indicated integrability.
+
+**Conclusion.** The perturbed density has both original marginals and its tilted factor mass is exactly the original price density times one plus the amplitude times the tilted factor score.
+
+**Formal proof.** Integrate the two separated terms in each coordinate and use the exact zero means. Multiplying by the reference normalized variance extracts the tilted score moment.
+
+**Scope.** This is a law admissibility and fibre identity. The strong-norm concentration bounds for the whole generator require additional estimates.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirConcentratingProduct_marginals_eq`
+after `import DufetelleMath.MathematicalFinance.CIRConcentrationProfile`. [Lean source](../DufetelleMath/MathematicalFinance/CIRConcentrationProfile.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Failure of the exponential multiplier bound in Gaussian energy
+
+`dfm.calibration.exponential-ou-energy-multiplier-obstruction` · Level A · Certified
+
+**Hypotheses.** The Gaussian variance is positive and the exponential slope is nonzero. The Gaussian mean is arbitrary.
+
+**Conclusion.** No constant bounds the exponential weighted square integral by the Gaussian square norm and gradient energy on every smooth compact test.
+
+**Formal proof.** Translate a smooth compact bump of fixed width smaller than the absolute slope times the Gaussian variance. The maximum possible Gaussian decay across the strip is slower than the exponential weight grows. Reflection and translation handle the other slope sign and mean.
+
+**Scope.** The estimate concerns the Gaussian energy of the factor tests. It does not settle differentiability of market-selected prices.
+
+Lean declaration `DufetelleMath.MathematicalFinance.not_expOUGaussian_energyMultiplier_bound_mean`
+after `import DufetelleMath.MathematicalFinance.ExponentialOUEnergyObstruction`. [Lean source](../DufetelleMath/MathematicalFinance/ExponentialOUEnergyObstruction.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Fourier derivative budget from Bochner torus translations
+
+`dfm.calibration.torus-bochner-fourier-difference-quotient` · Level A · Certified
+
+**Hypotheses.** The complex field is Bochner L² on the unit torus and axial difference quotients have a uniform squared norm bound near zero.
+
+**Conclusion.** The sum of the squares of the differentiated spatial Fourier amplitudes integrated over the Bochner measure is bounded by the same constant.
+
+**Formal proof.** The torus translation is measure preserving and each Fourier coefficient acquires its character phase. Bessel's inequality controls every finite family of modes. Integration in time and the modal difference quotient limit preserve the bound.
+
+**Scope.** The difference quotient bound is a hypothesis. Deriving it from the physical generator and identifying the higher Sobolev representative are separate steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.unitTorusBochner_derivativeModes_of_differenceQuotient_bound`
+after `import DufetelleMath.MathematicalFinance.PeriodicFourierTranslation`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicFourierTranslation.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Fréchet price derivative from weak fibre displacement rates
+
+`dfm.calibration.price-derivative-from-fibre-displacement-rates` · Level A · Certified
+
+**Hypotheses.** The normalized fibre displacements have order α greater than one half. The relative market increment has order one and the adjoint price pairing gives the stated remainder budget.
+
+**Conclusion.** The candidate continuous linear price sensitivity is the Fréchet derivative.
+
+**Formal proof.** Apply Cauchy–Schwarz to the tested flux remainders, then bound the norm products by powers of orders 2α, 1+α and 2. Each has order strictly greater than one.
+
+**Scope.** The selected-law rates, cancellation in the weak identity and convergence of the noncompact cutoffs are external inputs.
+
+Lean declaration `DufetelleMath.MathematicalFinance.hasFDerivAt_of_fibreDisplacement_rates`
+after `import DufetelleMath.MathematicalFinance.MarkedFibrePriceRemainder`. [Lean source](../DufetelleMath/MathematicalFinance/MarkedFibrePriceRemainder.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Integrated Hölder loss for the centered calibration defect
+
+`dfm.calibration.centered-defect-holder-loss` · Level A · Certified
+
+**Hypotheses.** The nonnegative fibre loss J−1 has a finite rth moment for r at least one, the centered weighted variance V is integrable, and the squared defect d is at most (J−1)V almost everywhere.
+
+**Conclusion.** The squared L^(2r/(r+1)) seminorm of d is bounded by the L^r seminorm of J−1 times the integral of V.
+
+**Formal proof.** Raise the pointwise inequality to r/(r+1), apply Hölder with exponents r+1 and (r+1)/r, and raise the resulting integral bound to (r+1)/r.
+
+**Scope.** In a normalized fibre the coefficient J−1 is attained by the inverse-weight score. The result requires the stated moment budget on the marginal measure.
+
+Lean declaration `DufetelleMath.MathematicalFinance.centered_defect_holder_loss`
+after `import DufetelleMath.MathematicalFinance.CenteredMomentSharpness`. [Lean source](../DufetelleMath/MathematicalFinance/CenteredMomentSharpness.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Interior flux balance for the compensated product reference
+
+`dfm.calibration.compensated-product-reference-flux-balance` · Level A · Certified
+
+**Hypotheses.** The scalar price density obeys the price current equation and the vertical compensating primitive has derivative equal to the centered variance multiplier times the stationary density.
+
+**Conclusion.** The sum of the diagonal price flux and the crossed flux equals the time derivative of the product density.
+
+**Formal proof.** Differentiate the separated factors. The diagonal price term carries the multiplier m, and the crossed term carries 1 minus m, so their sum gives the full time derivative of the product.
+
+**Scope.** This identity holds for the interior derivatives. A distributional equation at a natural boundary and a stochastic realization require further hypotheses.
+
+Lean declaration `DufetelleMath.MathematicalFinance.compensatedProductReference_fluxBalance`
+after `import DufetelleMath.MathematicalFinance.CIRProductCompensation`. [Lean source](../DufetelleMath/MathematicalFinance/CIRProductCompensation.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Inverse-width lower bound for the concentrated physical diagonal pairing
+
+`dfm.calibration.cir-concentrating-diagonal-pairing` · Level A · Certified
+
+**Hypotheses.** The price density and market variance are continuous and strictly positive at the centre, the compact profile keeps the perturbed moment positive, and the centre test has positive Dirichlet energy.
+
+**Conclusion.** For all sufficiently small widths the rescaled physical diagonal pairing has magnitude at least the centre coefficients times half the Dirichlet energy divided by the strip width, uniformly on the time plateau.
+
+**Formal proof.** Use the exact price-coordinate rescaling and uniform convergence on the compact rescaled strip. At constant centre coefficients integrate the second derivative against its own profile by parts.
+
+**Scope.** This is the diagonal physical pairing. Identification with the full generator in the transported energy graph is a further step.
+
+Lean declaration `DufetelleMath.MathematicalFinance.eventually_cirConcentration_physicalDiagonal_ge`
+after `import DufetelleMath.MathematicalFinance.CIRConcentrationCoefficientLimit`. [Lean source](../DufetelleMath/MathematicalFinance/CIRConcentrationCoefficientLimit.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Isometric spatial translation on periodic Sobolev jets
+
+`dfm.calibration.periodic-sobolev-jet-translation` · Level A · Certified · Definition
+
+**Hypotheses.** The spatial periods are positive and the derivative order is an integer.
+
+**Conclusion.** Physical translation of each derivative coordinate is an isometric equivalence of the full Sobolev space. The inverse is the opposite shift, and restriction to a lower order commutes with the equivalence.
+
+**Formal proof.** On smooth periodic fields, translating a mixed derivative equals taking that derivative of the translated field. The componentwise isometry preserves the closed Sobolev subspace by density.
+
+**Scope.** The spatial translation of the full parabolic graph also requires the dual rate transformation.
+
+Lean declaration `DufetelleMath.MathematicalFinance.periodicSobolevHnTranslateEquiv`
+after `import DufetelleMath.MathematicalFinance.PeriodicSobolevTranslation`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicSobolevTranslation.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### One-order Sobolev gain for the physical terminal adjoint
+
+`dfm.calibration.periodic-physical-terminal-adjoint-h2` · Level A · Certified
+
+**Hypotheses.** The unit-periodic physical path has jointly continuous second-order spatial jets of the primitive data, and its weak parabolic graph operator is invertible. The terminal payoff belongs to periodic H¹.
+
+**Conclusion.** The weak Bochner H¹ adjoint is the exact first-order restriction of a Bochner H² field on the same time interval.
+
+**Formal proof.** Translate the physical coefficients, the weak equation, and the terminal payoff. The coefficient and payoff increments bound the adjoint difference quotients on both axes. Assemble the differentiated Fourier modes in the closed periodic Sobolev graph.
+
+**Scope.** The graph inverse and the compact physical coefficient path are required. The conclusion is periodic spatial regularity.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_tangentParabolicFamily_terminalAdjoint_H2`
+after `import DufetelleMath.MathematicalFinance.PeriodicPhysicalAdjointRegularity`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicPhysicalAdjointRegularity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Periodic Fourier and affine-time conforming least squares
+
+`dfm.calibration.periodic-fourier-time-least-squares` · Level A · Certified
+
+**Hypotheses.** The spatial periods are one and the time horizon is nonnegative. A bounded linear operator from the periodic zero-trace graph to its source is invertible with an upper bound on its inverse norm.
+
+**Conclusion.** The exact Hilbert least-squares residual has a unique minimizer in the finite-dimensional Fourier and affine-time trial space. Its graph error is bounded by the Hilbert residual times the inverse bound, with the corresponding error estimate against every trial trajectory.
+
+**Formal proof.** Integrate the piecewise constant Sobolev Fourier slopes and restrict them to the derivative coordinate. The range is finite-dimensional, and exact minimization uses the Hilbert source product.
+
+**Scope.** The theorem is for exact products and any invertible operator. Approximation rates for the trial space are a separate estimate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.existsUnique_periodicFourierTime_leastSquares`
+after `import DufetelleMath.MathematicalFinance.PeriodicConformingSpaceTime`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicConformingSpaceTime.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Physical spatial energy bound for the concentrated CIR score
+
+`dfm.calibration.cir-concentrating-score-spatial-energy` · Level A · Certified
+
+**Hypotheses.** The smooth price profile and its derivative have finite square integrals, the stated factor moments exist, and the density inverse and logarithmic price derivative are bounded on the support of the localized profiles.
+
+**Conclusion.** The spatial energy in the physical reference density is integrable. The exact width powers multiplying its lower-order and horizontal derivative budgets are one and minus one.
+
+**Formal proof.** Integrate the factor profile moments first, bound the squared horizontal derivative using Young’s inequality, and use the exact dilation formula on the real price line.
+
+**Scope.** The bound uses the physical score and its explicit derivatives. The identification of the transported tangent graph and its full generator is separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirConcentration_scoreSpatialEnergy_integral_le`
+after `import DufetelleMath.MathematicalFinance.CIRConcentrationScoreEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/CIRConcentrationScoreEnergy.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Physical variance source pairing on the weak and higher Bochner jets
+
+`dfm.calibration.periodic-bochner-variance-source-pairing` · Level A · Certified
+
+**Hypotheses.** The two bounded risk coefficients, the spatial source and the variance direction agree almost everywhere with the physical smooth-in-space representatives. The weak adjoint is the first-order restriction of the second-order Bochner field.
+
+**Conclusion.** The original time-integrated energy pairing with the variance source equals the time-integrated price-coordinate pairing with the risk density of equation (7).
+
+**Formal proof.** Extend the smooth integration by parts to all value jets in H² by continuity and density. Use Bochner multiplication and fibre integration to identify the two sides almost everywhere in time.
+
+**Scope.** The physical variance direction is smooth in space on each represented time slice. Values are taken on the unit periodic rectangle.
+
+Lean declaration `DufetelleMath.MathematicalFinance.periodicBochnerVarianceSource_pairing_H2`
+after `import DufetelleMath.MathematicalFinance.PeriodicBochnerVarianceSourcePairing`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicBochnerVarianceSourcePairing.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Quantitative coefficient dependence of the weak periodic tangent generator
+
+`dfm.calibration.periodic-weak-generator-coefficient-increment` · Level A · Certified
+
+**Hypotheses.** The nine spatial coefficients of each current pair are bounded by C in supremum norm, and corresponding coefficients differ by at most epsilon.
+
+**Conclusion.** The negative divergences of the two current pairs differ by at most 2(3+6C) times epsilon in the operator norm from periodic H¹ to its dual.
+
+**Formal proof.** Use the contraction of multiplication in the coefficient supremum norm, the fibre projection and the three jet coordinates. Expand each two-coefficient difference and bound the negative divergence by 2 using the flux pairings.
+
+**Scope.** The estimate concerns unit periods and the original maximum norms of the jets and currents.
+
+Lean declaration `DufetelleMath.MathematicalFinance.norm_tangentSpatialOperatorFromCoefficients_sub_le`
+after `import DufetelleMath.MathematicalFinance.TangentCoefficientOperators`. [Lean source](../DufetelleMath/MathematicalFinance/TangentCoefficientOperators.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Real periodic rectangle translation and its torus Fourier chart
+
+`dfm.calibration.periodic-real-rectangle-translation` · Level A · Certified
+
+**Hypotheses.** The rectangle has positive periods and normalized product measure.
+
+**Conclusion.** Real L² translation is isometric and corresponds to the torus translation after complexification. It agrees almost everywhere with ordinary translation of a continuous periodic representative.
+
+**Formal proof.** Normalize to the torus by a measure-preserving isomorphism. Translation and complexification commute by their pointwise formulas. The periodic representative descends continuously to the quotient.
+
+**Scope.** The result concerns spatial L². Applying the same shift to a Sobolev jet requires compatibility with weak spatial derivatives.
+
+Lean declaration `DufetelleMath.MathematicalFinance.periodicRectangleRealTranslate_fourier_chart`
+after `import DufetelleMath.MathematicalFinance.PeriodicRectangleTorusTranslation`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicRectangleTorusTranslation.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Spectral tail bound in the periodic parabolic graph norm
+
+`dfm.calibration.periodic-fourier-graph-tail-bound` · Level A · Certified
+
+**Hypotheses.** The periods are one and the state belongs to the zero-trace parabolic graph of integer order s+j.
+
+**Conclusion.** The rectangular Fourier tail in the lower graph norm is bounded by the higher graph norm times (1+4 pi^2 N^2)^(-j/2) and the graph coordinate comparison factor sqrt(3^(s+j+3)).
+
+**Formal proof.** Parseval identifies the Fourier remainder on each derivative coordinate. The high-order jets control the weighted mode budget. Apply the spatial estimates to both Bochner coordinates.
+
+**Scope.** The bound concerns spatial truncation. A conforming time interpolation is a separate step.
+
+Lean declaration `DufetelleMath.MathematicalFinance.norm_periodicHigherEnergyGraphFourierBox_restrict_sub_le`
+after `import DufetelleMath.MathematicalFinance.PeriodicFourierGraphTail`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicFourierGraphTail.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Strong convergence of periodic Fourier truncations on the parabolic graph
+
+`dfm.calibration.periodic-fourier-truncation-graph-convergence` · Level A · Certified
+
+**Hypotheses.** The rectangle has positive periods. The trajectory is in the periodic zero-trace parabolic graph and the frequency boxes exhaust the rectangular Fourier basis.
+
+**Conclusion.** Truncating the value and time derivative with the same Fourier box preserves the graph condition and converges in its original norm.
+
+**Formal proof.** The spatial jets of the finite Fourier polynomials live in the selected finite-dimensional Sobolev trial space. Truncation commutes with Sobolev restriction and the time primitive, and contraction yields convergence of both Bochner coordinates.
+
+**Scope.** The convergence theorem uses an exhausting sequence. The quantitative combined time and spatial approximation is a separate estimate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tendsto_periodicHigherEnergyGraphFourierBox`
+after `import DufetelleMath.MathematicalFinance.PeriodicFourierGraphTruncation`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicFourierGraphTruncation.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Total variation bounds for the weak flux defects in one factor fibre
+
+`dfm.calibration.physical-marked-fibre-flux-bounds` · Level A · Certified
+
+**Hypotheses.** Both laws have positive mass and positive tilted mass on the fibre. The signed marks are dominated by their total densities, and the weighted displacement is integrable.
+
+**Conclusion.** The diagonal, crossed and CIR-weighted defects after subtraction of the fixed-surface linear variations have explicit quadratic bounds in the weighted mass displacements.
+
+**Formal proof.** Control the mass ratios by the same weighted displacement, apply Cauchy–Schwarz to the crossed field, and use the exact flux cancellation identities before restoring the physical density units.
+
+**Scope.** The estimate is on a single fibre. The market law, the rates of displacement across price and time and the adjoint pairings have to be established separately.
+
+Lean declaration `DufetelleMath.MathematicalFinance.physicalMarkedFibreFlux_integral_bounds`
+after `import DufetelleMath.MathematicalFinance.PhysicalMarkedFibreFlux`. [Lean source](../DufetelleMath/MathematicalFinance/PhysicalMarkedFibreFlux.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Unbounded compensated correlation for an exponential OU factor
+
+`dfm.calibration.exponential-ou-compensation-obstruction` · Level A · Certified
+
+**Hypotheses.** The centered Gaussian factor law has positive variance, the exponential tilt is nonzero and the price transport current is nonzero.
+
+**Conclusion.** The compensated factor flux multiplied by the price current cannot be bounded by a constant times the square root of the normalized variance factor.
+
+**Formal proof.** Identify the tilted density as a translated Gaussian and use a tail strip of width one over the factor value for a lower bound. The exponential growth divided by the factor value diverges. Reflection handles negative tilt.
+
+**Scope.** This concerns the compensated product reference. It does not assert an obstruction to every nonproduct calibration.
+
+Lean declaration `DufetelleMath.MathematicalFinance.not_expOUCompensatingFactor_bounded`
+after `import DufetelleMath.MathematicalFinance.ExponentialOUProductObstruction`. [Lean source](../DufetelleMath/MathematicalFinance/ExponentialOUProductObstruction.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Unbounded conditional moment product under a Gaussian price marginal
+
+`dfm.calibration.gaussian-ou-trace-moment-obstruction` · Level A · Certified
+
+**Hypotheses.** The price has the standard Gaussian law. The two conditional factor means have opposite slopes b and −b and a common variance. The variance profile is exp(beta y), with b and beta nonzero.
+
+**Conclusion.** The direct and inverse conditional variance moments have an essentially unbounded product under the Gaussian price law.
+
+**Formal proof.** Compute the conditional Gaussian Laplace transforms. The product is the square of a hyperbolic cosine times a fixed positive constant. A strict superlevel set is open, nonempty and has positive Gaussian measure.
+
+**Scope.** This is a statement about an initial trace. The construction does not assert that a point-start diffusion attains it at a later time.
+
+Lean declaration `DufetelleMath.MathematicalFinance.gaussianOUTrace_not_ae_bounded_moment_product`
+after `import DufetelleMath.MathematicalFinance.GaussianOUTrace`. [Lean source](../DufetelleMath/MathematicalFinance/GaussianOUTrace.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Uniform price convergence with a fixed Dupire variance gap
+
+`dfm.calibration.dupire-uniform-price-obstruction` · Level A · Certified
+
+**Hypotheses.** The prices have the prescribed maturity and strike derivatives. The maturity derivative is positive, the strike slope and curvature have strict margins, and a bounded strike cutoff with bounded first and second derivatives equals one at the central strike with vanishing second derivative.
+
+**Conclusion.** There are uniformly vanishing price perturbations preserving maturity growth, strike decrease and convexity on the domain, with the same strictly positive Dupire variance gap at the central strike for every frequency.
+
+**Formal proof.** Multiply a centered cosine by the strike cutoff and the inverse square frequency. Differentiate twice, use uniform derivative budgets and evaluate the resulting curvature shift at the center.
+
+**Scope.** The statement concerns the Dupire quotient on its price domain and leaves the design of complete price surface reconstructions to separate results.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_dupire_uniform_price_obstruction`
+after `import DufetelleMath.MathematicalFinance.DupireUniformPriceObstruction`. [Lean source](../DufetelleMath/MathematicalFinance/DupireUniformPriceObstruction.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Unique periodic terminal adjoint in the weak Bochner energy space
+
+`dfm.calibration.periodic-energy-bochner-terminal-adjoint` · Level A · Certified
+
+**Hypotheses.** The spatial periods are positive and the periodic weak state operator is invertible. The observation is a bounded functional of the terminal pivot trace.
+
+**Conclusion.** The terminal payoff has a unique integral representative in Bochner L² of the periodic first Sobolev jets. Its original norm is bounded by the terminal observation and inverse operator bounds times the factor sqrt(3).
+
+**Formal proof.** The three original jet coordinates give a Hilbert chart with forward bound sqrt(3) and inverse bound one. Apply the integral Bochner representation to the weak graph's terminal pivot trace.
+
+**Scope.** The result certifies the weak energy regularity H¹. An additional argument is needed for H² along the physical coefficient path.
+
+Lean declaration `DufetelleMath.MathematicalFinance.existsUnique_periodicEnergyTerminalAdjoint`
+after `import DufetelleMath.MathematicalFinance.PeriodicEnergyBochnerAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicEnergyBochnerAdjoint.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

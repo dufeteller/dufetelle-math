@@ -5631,6 +5631,7 @@
     },
     {
       "id": "dfm.analysis.schwartz-negative-quadratic-exponential",
+      "kind": "definition",
       "title": "Schwartz exponential of a temperate exponent with quadratic decay",
       "domain": "analysis",
       "tier": "A",
@@ -6013,6 +6014,7 @@
     },
     {
       "id": "dfm.calibration.periodic-sobolev-jet-translation",
+      "kind": "definition",
       "title": "Isometric spatial translation on periodic Sobolev jets",
       "domain": "calibration",
       "tier": "A",
@@ -6949,6 +6951,7 @@
     },
     {
       "id": "dfm.analysis.mixed-market-schur-inverse",
+      "kind": "definition",
       "title": "Schur inversion and adjoint of a mixed curve and strike market",
       "domain": "analysis",
       "tier": "A",
@@ -9181,6 +9184,7 @@
     },
     {
       "id": "dfm.finance.cir-moving-centered-kernel",
+      "kind": "definition",
       "title": "Centered CIR kernel transport under gamma tilt",
       "domain": "mathematical-finance",
       "tier": "B",
@@ -9250,6 +9254,7 @@
     },
     {
       "id": "dfm.finance.cir-light-scalar-centered-decomposition",
+      "kind": "definition",
       "title": "Scalar and centered decomposition of the light CIR time graph",
       "domain": "mathematical-finance",
       "tier": "B",
@@ -9619,6 +9624,7 @@
     },
     {
       "id": "dfm.finance.cir-reinforced-two-weight-flux-space",
+      "kind": "definition",
       "title": "Complete two-weight data space for normalized CIR fluxes",
       "domain": "mathematical-finance",
       "tier": "B",
@@ -10264,6 +10270,7 @@
     },
     {
       "id": "dfm.finance.cir-square-root-fibre-price-sobolev",
+      "kind": "definition",
       "title": "Square-root factor observation in the CIR price Sobolev graph",
       "domain": "mathematical-finance",
       "tier": "B",
@@ -11532,6 +11539,7 @@
     },
     {
       "id": "dfm.lsv.uniform-flux-price-jet-extension",
+      "kind": "definition",
       "title": "Contractive time extension of physical weak flux price jets",
       "domain": "mathematical-finance",
       "tier": "B",
