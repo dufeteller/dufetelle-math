@@ -1609,4 +1609,40 @@ theorem shell_flat_interval {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     rw [mul_comm (b^2)]
     exact mul_le_mul h1 h2 (sq_nonneg _) (sq_nonneg _)
 
+/-- Local comparison on an outward interval of length s/B
+gives an upper bound on the scaled hazard. -/
+theorem hazard_local_upper {s B q Q C : ℝ} (hQ : 0 < Q) (hB : 0 < B)
+    (h : s/B*q ≤ C*Q) : s*q/Q ≤ C*B := by
+  rw [div_mul_eq_mul_div, div_le_iff₀ hB] at h
+  rw [div_le_iff₀ hQ]
+  exact h.trans_eq (by ring)
+
+/-- Use the spatial mass and the square of the hazard bound,
+keeping the exceptional score term linear. -/
+theorem hazard_cube_split {r R u : ℝ} (hr : 0 ≤ r)
+    (h : r ≤ R+u) : r^3 ≤ (2*R^2+2*u^2)*r := by
+  have hh : r^2 ≤ (R+u)^2 := pow_le_pow_left₀ hr h 2
+  have ha : r^2 ≤ 2*R^2+2*u^2 := by nlinarith [sq_nonneg (R-u)]
+  exact (show r^3 = r^2*r by ring).trans_le (mul_le_mul_of_nonneg_right ha hr)
+
+/-- Product of the cubic moment and the weighted gradient cost. -/
+theorem hazard_mixed_square {s R X A B : ℝ} (hs : 0 ≤ s)
+    (ha : 0 ≤ A) (hb : 0 ≤ B) (hX : X^2 ≤ A*B)
+    (hA : s*A ≤ R^3) (hB : B ≤ R^4) :
+    (s*X)^2 ≤ s*R^7 := by
+  have h := mul_le_mul hA hB hb ((mul_nonneg hs ha).trans hA)
+  calc
+    _ = s*(s*X^2) := by ring
+    _ ≤ s*(s*(A*B)) := by gcongr
+    _ = s*((s*A)*B) := by ring
+    _ ≤ s*(R^3*R^4) := mul_le_mul_of_nonneg_left h hs
+    _ = _ := by ring
+
+/-- Absorb the variance-dependent part of the hazard derivative
+against the main cubic production and the scalar dissipation. -/
+theorem hazard_variance_absorb {s r D v : ℝ} (hr : 0 < r) (hd : 0 ≤ D) :
+    s*r*D*v ≤ r^3*D/2 + s^2*D*v^2/(2*r) := by
+  field_simp
+  nlinarith [mul_nonneg hd (sq_nonneg (r^2-s*v))]
+
 end LSV.Calibration.Comparison.BlowUp

@@ -430,3 +430,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.shell_dyadic_charge
 #check @LSV.Calibration.Comparison.BlowUp.shell_dyadic_no_cross
 #check @LSV.Calibration.Comparison.BlowUp.shell_flat_interval
+#check @LSV.Calibration.Comparison.BlowUp.hazard_local_upper
+#check @LSV.Calibration.Comparison.BlowUp.hazard_cube_split
+#check @LSV.Calibration.Comparison.BlowUp.hazard_mixed_square
+#check @LSV.Calibration.Comparison.BlowUp.hazard_variance_absorb

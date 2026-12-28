@@ -188,3 +188,5 @@ does not establish the strip, score or compact mean assumptions.
 
 Lean additionally verifies the log drift, dyadic accounting,
 crossing contradiction and integrated flat-interval estimate.
+
+[Quantitative shell estimates](HAZARD_SHELL.md) restrict the variance test to possible crossing times and give two sufficient peak-width conditions.
