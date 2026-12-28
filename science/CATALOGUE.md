@@ -5905,6 +5905,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPairedMomentLinear`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Bounded transport of a zero-trace time graph by moving tests
+
+`dfm.finance.cir-moving-observation-graph` · Level B · Certified
+
+**Hypotheses.** A Lipschitz path on the form domain intertwines the mass pairings. Every scalar pivot pairing with a moving test has the stated derivative on the open time interval.
+
+**Conclusion.** The observed field belongs to the target zero-trace time graph by a continuous linear map. Its weak derivative includes the derivative of the moving test.
+
+**Formal proof.** Integrate against each moving test using the continuous pivot trace, then use the primitive characterization of the graph. The compact path and the transpose on the dual give bounded Bochner operators.
+
+**Scope.** The derivative assumption is on tests only. Identifying the scalar equation needs the physical spatial form.
+
+Lean declaration `DufetelleMath.Analysis.exists_movingObservationGraph`
+after `import Foundations.Analysis.MovingObservationGraph`. [Lean source](../Foundations/Analysis/MovingObservationGraph.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### CIR Gårding estimates at the compensated Gaussian reference
 
 `dfm.finance.cir-compensated-gaussian-garding` · Level B · Certified
@@ -7384,6 +7401,23 @@ after `import DufetelleMath.MathematicalFinance.CIRReferenceSources`. [Lean sour
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Identification of a prescribed original gamma marginal by the damped equation
+
+`dfm.finance.cir-moving-prescribed-marginal` · Level B · Certified
+
+**Hypotheses.** The moving light parameters obey the common duration and covariance conditions, with positive factor volatility. A scalar zero-trace graph satisfies the same damped test identity as the penalized light field on lifted constant tests.
+
+**Conclusion.** The scalar graph is exactly the original gamma marginal after inverse tilt, with the compensated weak time derivative.
+
+**Formal proof.** Construct the actual marginal graph using the moving tests. Its difference from the prescribed graph has zero trace and nonnegative damping. The primitive energy identity forces the difference to vanish.
+
+**Scope.** The scalar graph must satisfy the damped row. The assertion alone does not solve for it from general loads.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingPrescribedMarginal`
+after `import DufetelleMath.MathematicalFinance.CIRMovingPrescribedMarginal`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingPrescribedMarginal.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Individual quoted puts from a compact smile Jacobian
 
 `dfm.finance.compact-smile-quoted-put-grid` · Level B · Certified
@@ -8163,6 +8197,23 @@ after `import DufetelleMath.MathematicalFinance.CIRSpatialPriceCommutator`. [Lea
 
 Lean declaration `DufetelleMath.MathematicalFinance.continuous_cirLinearizedSpatialForm`
 after `import DufetelleMath.MathematicalFinance.CIRSpatialFormContinuity`. [Lean source](../DufetelleMath/MathematicalFinance/CIRSpatialFormContinuity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Original scalar price form of the moving marginal rank correction
+
+`dfm.finance.cir-moving-scalar-rank-row` · Level B · Certified
+
+**Hypotheses.** The physical price classes represent the surface, drift, covariance coefficient and test score. The covariance matches the mixed diffusion and the tilt is between zero and a quarter of the gamma rate.
+
+**Conclusion.** The physical rank correction on a constant marginal, tested against an inverse-tilted constant, gives exactly the collected scalar price form with zero reaction.
+
+**Formal proof.** Remove the output exponential, identify the zero-tilt local current and use cancellation of the corrected form on constant tests. The original constant marginal formula supplies the price operator.
+
+**Scope.** This identifies the spatial term in the scalar row. Construction of the solution operator on general sources is a separate step.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingPhysicalRankLoad_scalar`
+after `import DufetelleMath.MathematicalFinance.CIRMovingScalarRow`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingScalarRow.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

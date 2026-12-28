@@ -40,6 +40,10 @@ import Foundations.Analysis.TimeMeshApproximation
 import Foundations.Analysis.TimeEnergyOperator
 import Foundations.Analysis.FixedPivotGalerkinExistence
 import Foundations.Analysis.FixedPivotEmbedding
+import Foundations.Analysis.MovingTestGraph
+import Foundations.Analysis.MovingObservationGraph
+import Foundations.Analysis.MovingSubmoduleGraph
+import Foundations.Analysis.DampedGraphUniqueness
 import Foundations.Analysis.ForcedOrbitRestriction
 import Foundations.Analysis.TriangularOrbitInverse
 import Foundations.Analysis.ForcedOrbitEquation

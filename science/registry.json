@@ -15879,6 +15879,83 @@
         "dfm.finance.cir-moving-two-weight-inverse"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-observation-graph",
+      "title": "Bounded transport of a zero-trace time graph by moving tests",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.exists_movingObservationGraph",
+      "import_module": "Foundations.Analysis.MovingObservationGraph",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "A Lipschitz path on the form domain intertwines the mass pairings. Every scalar pivot pairing with a moving test has the stated derivative on the open time interval.",
+      "conclusion": "The observed field belongs to the target zero-trace time graph by a continuous linear map. Its weak derivative includes the derivative of the moving test.",
+      "proof": "Integrate against each moving test using the continuous pivot trace, then use the primitive characterization of the graph. The compact path and the transpose on the dual give bounded Bochner operators.",
+      "limits": "The derivative assumption is on tests only. Identifying the scalar equation needs the physical spatial form.",
+      "related": [
+        "dfm.finance.cir-moving-center-agreement"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-prescribed-marginal",
+      "title": "Identification of a prescribed original gamma marginal by the damped equation",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingPrescribedMarginal",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingPrescribedMarginal",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "The moving light parameters obey the common duration and covariance conditions, with positive factor volatility. A scalar zero-trace graph satisfies the same damped test identity as the penalized light field on lifted constant tests.",
+      "conclusion": "The scalar graph is exactly the original gamma marginal after inverse tilt, with the compensated weak time derivative.",
+      "proof": "Construct the actual marginal graph using the moving tests. Its difference from the prescribed graph has zero trace and nonnegative damping. The primitive energy identity forces the difference to vanish.",
+      "limits": "The scalar graph must satisfy the damped row. The assertion alone does not solve for it from general loads.",
+      "related": [
+        "dfm.finance.cir-moving-observation-graph",
+        "dfm.finance.cir-moving-center-agreement"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-scalar-rank-row",
+      "title": "Original scalar price form of the moving marginal rank correction",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingPhysicalRankLoad_scalar",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingScalarRow",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "The physical price classes represent the surface, drift, covariance coefficient and test score. The covariance matches the mixed diffusion and the tilt is between zero and a quarter of the gamma rate.",
+      "conclusion": "The physical rank correction on a constant marginal, tested against an inverse-tilted constant, gives exactly the collected scalar price form with zero reaction.",
+      "proof": "Remove the output exponential, identify the zero-tilt local current and use cancellation of the corrected form on constant tests. The original constant marginal formula supplies the price operator.",
+      "limits": "This identifies the spatial term in the scalar row. Construction of the solution operator on general sources is a separate step.",
+      "related": [
+        "dfm.finance.cir-moving-prescribed-marginal",
+        "dfm.finance.cir-moving-center-agreement"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
