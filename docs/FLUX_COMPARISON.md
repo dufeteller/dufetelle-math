@@ -148,6 +148,8 @@ The [two power weights](POWER_TAIL.md) allow a vanishing intercept under conditi
 
 The [one-sided comparison](ONE_SIDED_TAIL.md) clips the power weight and controls only the negative part of the pairing.
 
+The [three-level certificate](THREE_LEVEL.md) rules out a fixed positive definite quadratic flux pairing on arbitrary sections even for a bounded smooth multiplier.
+
 ## Verification and provenance
 
 ```sh

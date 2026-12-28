@@ -28,6 +28,7 @@ import LSV.Calibration.Comparison.SpectralEnergy
 import LSV.Calibration.Comparison.StationaryDissipation
 import LSV.Calibration.Comparison.TailIdentity
 import LSV.Calibration.Comparison.SymmetricTail
+import LSV.Calibration.Comparison.ThreeLevel
 import LSV.Calibration.Comparison.TotalVariation
 import LSV.Calibration.Comparison.V5Flux
 import LSV.Calibration.Comparison.VariableDiffusion

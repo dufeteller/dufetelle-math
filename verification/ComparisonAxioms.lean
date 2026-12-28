@@ -81,3 +81,6 @@ open LSV.Calibration.Comparison
 
 #check @LSV.Calibration.Comparison.MomentObstruction.ae_budget
 #check @LSV.Calibration.Comparison.MomentObstruction.integrated_factor_cap
+
+#check @LSV.Calibration.Comparison.ThreeLevel.no_common_metric
+#check @LSV.Calibration.Comparison.ThreeLevel.chord_pair
