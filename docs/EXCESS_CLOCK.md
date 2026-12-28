@@ -1,5 +1,7 @@
 # Conditional moments in a clock defined by a squared price excess
 
+[Integrated excess clock](EXCESS_AVERAGE.md) removes the temporal modulus under spatial compactness.
+
 ## Alternative conditional theorem
 
 Use [the full price hypothesis comparison](PRICE_TAIL_H.md) without

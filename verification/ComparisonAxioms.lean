@@ -365,3 +365,6 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.excess_clock_length
 #check @LSV.Calibration.Comparison.BlowUp.excess_clock_persist
 #check @LSV.Calibration.Comparison.BlowUp.excess_clock_transfer
+#check @LSV.Calibration.Comparison.BlowUp.excess_average_cost
+#check @LSV.Calibration.Comparison.BlowUp.excess_coordinate_step
+#check @LSV.Calibration.Comparison.BlowUp.excess_mesh_gap

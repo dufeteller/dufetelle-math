@@ -1075,4 +1075,32 @@ theorem excess_clock_transfer {N₀ N₁ n₀ n₁ e a : ℝ}
     (hr : a ≤ N₁-N₀) : a-2*e ≤ n₁-n₀ := by
   linarith
 
+
+/-- Integrating the relative error against the excess clock. -/
+theorem excess_average_cost {s D B R k e : ℝ} (hs : 0 < s)
+    (he : 0 ≤ e) (hclock : k ≤ R/s) (hm : D/s^2 ≤ B+e*k) :
+    D/s ≤ s*B+e*R := by
+  have hh : D/s^2 ≤ B+e*(R/s) :=
+    by linarith [mul_le_mul_of_nonneg_left hclock he]
+  calc
+    D/s = s*(D/s^2) := by field_simp <;> ring
+    _ ≤ s*(B+e*(R/s)) := mul_le_mul_of_nonneg_left hh hs.le
+    _ = s*B+e*R := by field_simp <;> ring
+
+/-- Spatial increment of the compactified outward coordinate. -/
+theorem excess_coordinate_step {l h : ℝ} (hl : 0 ≤ l) (hh : 0 ≤ h) :
+    1/(1+l)-1/(1+(l+h)) ≤ h/(1+l)^2 := by
+  have hp : 0 < 1+l := by linarith
+  have hq : 0 < 1+(l+h) := by linarith
+  field_simp
+  <;> linarith [sq_nonneg h]
+
+/-- Compatibility of the two mesh inequalities. -/
+theorem excess_mesh_gap {a g : ℝ} (ha : 0 < a)
+    (hg : g < a^2/(1+a)) : g/a < a-g := by
+  have hp : 0 < 1+a := by linarith
+  have h := (lt_div_iff₀ hp).mp hg
+  apply (div_lt_iff₀ ha).2
+  linarith
+
 end LSV.Calibration.Comparison.BlowUp
