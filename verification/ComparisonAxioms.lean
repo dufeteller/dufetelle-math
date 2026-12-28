@@ -212,3 +212,8 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.SplitPrice.cutoff_resolvent
 #check @LSV.Calibration.Comparison.SplitPrice.cutoff_reserve
 #check @LSV.Calibration.Comparison.SplitPrice.cutoff_absorb
+#check @LSV.Calibration.Comparison.SplitPrice.mixture_flux
+#check @LSV.Calibration.Comparison.SplitPrice.mixture_cross
+#check @LSV.Calibration.Comparison.SplitPrice.mixture_square
+#check @LSV.Calibration.Comparison.SplitPrice.mixture_tail
+#check @LSV.Calibration.Comparison.SplitPrice.mixture_reweight

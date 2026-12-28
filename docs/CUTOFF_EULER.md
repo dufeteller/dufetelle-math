@@ -1,5 +1,7 @@
 # Localizing the Euler transform removes the extra tail condition
 
+[The pairwise criterion](SEGMENT_COMPARISON.md) allows a different convex mixture at each section.
+
 ## Statement and distinction
 
 Use [the split theorem](SPLIT_PRICE.md) with **no conditional inverse

@@ -142,4 +142,43 @@ theorem cutoff_absorb {c : ℝ} (hc : 0 < c) (x z : ℝ) :
     linarith [sq_nonneg (x-c*z)]
   linarith
 
+
+/-- The mixture may vary measurably from section to section. -/
+theorem mixture_flux (m n t u v : ℝ) :
+    n*u-m*v = (t*m+(1-t)*n)*(u-v)+(n-m)*(t*u+(1-t)*v) := by
+  ring
+
+/-- Decomposition of the mixed flux with reciprocal square roots. -/
+theorem mixture_cross (a b t u v : ℝ) :
+    a*u-b*v = ((1-t)*a+t*b)*(u-v)+(a-b)*(t*u+(1-t)*v) := by
+  ring
+
+/-- The mixed coefficient does not increase the correlation loss. -/
+theorem mixture_square {t : ℝ} (ht : 0 ≤ t) (hu : t ≤ 1) (a b : ℝ) :
+    ((1-t)*a+t*b)^2 ≤ (1-t)*a^2+t*b^2 := by
+  linarith [mul_nonneg (mul_nonneg ht (sub_nonneg.mpr hu)) (sq_nonneg (a-b))]
+
+/-- Small effective mean, ordered original means. -/
+theorem mixture_tail {m n h : ℝ} (hh : 0 < h) (hm : m ≤ h/2)
+    (hn : h ≤ n) : h*(m+n) ≤ 6*(n-m)^2 := by
+  have ha : m+n ≤ 3*(n-m) := by linarith
+  have hb : h ≤ 2*(n-m) := by linarith
+  linarith [mul_le_mul_of_nonneg_left ha hh.le,
+    mul_le_mul_of_nonneg_right hb (show 0 ≤ n-m by linarith)]
+
+/-- Change from the CDF mixing parameter to the probability parameter. -/
+theorem mixture_reweight {a b s : ℝ} (ha : 0 < a) (hb : 0 < b)
+    (hs : 0 ≤ s) (hu : s ≤ 1) :
+    let t := s*b/((1-s)*a+s*b)
+    t*a = s*(t*a+(1-t)*b) := by
+  have hd : 0 < (1-s)*a+s*b := by
+    rcases lt_or_eq_of_le hu with h | h
+    · exact add_pos_of_pos_of_nonneg (mul_pos (sub_pos.mpr h) ha)
+        (mul_nonneg hs hb.le)
+    · subst s
+      simpa using hb
+  dsimp
+  field_simp
+  <;> ring
+
 end LSV.Calibration.Comparison.SplitPrice
