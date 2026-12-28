@@ -81,3 +81,5 @@ The envelope is illustrative, not a construction of a solution.
 The separate mean regularity condition still applies. In particular
 this argument does not give uniqueness under (H), (L), (C) alone.
 This is an analytical proof without Lean verification.
+
+[Dispersion weighting](DISPERSION_WEIGHTED_TAIL.md) uses the joint score with a multiplier-dependent cost.
