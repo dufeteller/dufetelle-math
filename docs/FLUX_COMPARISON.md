@@ -97,6 +97,35 @@ the stochastic hypotheses of the initial comparison. The sublinear
 exponent does not yield a Grönwall estimate. Nonlinear uniqueness in law
 under (H), (L) and (C) remains outside these theorems.
 
+## Conditional comparison by characteristic functions
+
+[Frequency](../LSV/Calibration/Comparison/Frequency.lean) treats a separate
+small-contrast class. The theorem `Frequency.law_eq_of_tilted_energy`
+takes two families of probability measures on the real line over a finite
+base measure. At each base point the same positive profile has the form
+$V(y)=1+\sum_i c_i e^{i\omega_i y}$, with fixed finitely many shifts and
+$|c_i|\le w_i$. Put $d=\sum_i w_i$. The two tilted measures use their own
+integrals of $V$ as denominators.
+
+For each real frequency $k$, let $u_k$ be the modulus of the difference
+of the original characteristic functions and $e_k$ the modulus of the
+change in this difference after tilting. Assume a common $C\ge 0$ with
+
+$$
+\int u_k^2 \le C\int e_k u_k, \qquad 3Cd<1-d.
+$$
+
+Lean proves that the two original measures agree almost everywhere on
+the base. The proof estimates shifts, takes the supremum of the squared
+norms and uses the rational frequencies to obtain a common full-measure
+set. The [cosine example](../Examples/FluxComparison.lean) derives the
+spectral assumptions from a uniform amplitude bound.
+
+The displayed energy comparison must still be supplied by an evolution
+argument. The theorem gives neither equality at exceptional dates nor
+equality on path space. The finite spectrum and smallness restrictions
+apply only to this conditional reduction.
+
 ## Verification and provenance
 
 ```sh

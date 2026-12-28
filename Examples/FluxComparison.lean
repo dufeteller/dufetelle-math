@@ -6,6 +6,7 @@ Part of the DufetelleMath library.
 https://github.com/dufeteller/dufetelle-math
 -/
 
+import LSV.Calibration.Comparison.Frequency
 import LSV.Calibration.Comparison.TotalVariation
 
 /-!
@@ -78,5 +79,49 @@ theorem integrated_flux_exp_of_joint_tv
   refine ⟨hint, hflux.trans ?_⟩
   have he := interpolate_le_exp hα.le hα'.le hA hL hK measureReal_nonneg htv
   simpa only [mul_assoc] using mul_le_mul_of_nonneg_left he hC.le
+
+
+open LSV.Calibration.Comparison.Frequency
+
+/-- Two Fourier shifts suffice for a cosine with base-dependent amplitude.
+The energy estimate is an explicit assumption on the two evolutions. -/
+theorem cosine_conditional_law_eq {X : Type*} [MeasurableSpace X] {m : Measure X}
+    [IsFiniteMeasure m] (p q : X → Measure ℝ)
+    [∀ x, IsProbabilityMeasure (p x)] [∀ x, IsProbabilityMeasure (q x)]
+    (a : X → ℝ) (b : ℝ) {δ C : ℝ} (hd : 0 ≤ δ) (hC : 0 ≤ C)
+    (ha : ∀ x, |a x| ≤ δ) (small : 3*C*δ < 1-δ)
+    (hm : ∀ k, AEStronglyMeasurable (fun x => gap (p x) (q x) k) m)
+    (energy : ∀ k,
+      let V := fun x y => 1 + a x * Real.cos (b*y)
+      let u := fun x => gap (p x) (q x) k
+      let e := fun x => error (p x) (q x) (tilted (V x) (p x)) (tilted (V x) (q x)) k
+      Integrable (fun x => e x * u x) m ∧
+      (∫ x, u x * u x ∂m) ≤ C * ∫ x, e x * u x ∂m) :
+    p =ᵐ[m] q := by
+  let V := fun x y => 1 + a x * Real.cos (b*y)
+  have hV (x) : Measurable (V x) := by unfold V; fun_prop
+  have hh (x y) : |a x * Real.cos (b*y)| ≤ δ := by
+    rw [abs_mul]
+    exact (mul_le_of_le_one_right (abs_nonneg _) (Real.abs_cos_le_one _)).trans (ha x)
+  have hi (x) (ν : Measure ℝ) [IsProbabilityMeasure ν] : Integrable (V x) ν := by
+    refine (integrable_const (1 + δ)).mono' (hV x).aestronglyMeasurable (ae_of_all _ fun y => ?_)
+    rw [Real.norm_eq_abs]
+    exact (abs_add_le _ _).trans (add_le_add (by simp) (hh x y))
+  refine law_eq_of_tilted_energy (ω := fun i : Bool => if i then b else -b)
+    (w := fun _ => δ / 2) p q hC (fun _ => by positivity) ?_ hm V
+    (fun x _ => (a x : ℂ) / 2) hV ?_ (fun x => hi x _) (fun x => hi x _) ?_ ?_ energy
+  · rw [Fintype.sum_bool, add_halves]
+    exact small
+  · intro x y
+    unfold V
+    linarith [(abs_le.mp (hh x y)).1, mul_nonneg hC hd]
+  · intro x i
+    rw [norm_div, Complex.norm_real, Real.norm_eq_abs, Complex.norm_ofNat]
+    exact div_le_div_of_nonneg_right (ha x) (by norm_num)
+  · intro x y
+    simp only [V, Fintype.sum_bool, ite_true, Bool.false_eq_true, ite_false, Complex.ofReal_add,
+      Complex.ofReal_one, Complex.ofReal_mul, Complex.ofReal_neg, Complex.ofReal_cos,
+      Complex.cos, neg_mul]
+    ring
 
 end LSV.Examples

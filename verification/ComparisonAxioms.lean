@@ -41,3 +41,7 @@ open LSV.Calibration.Comparison
 #check @stationary_excess_eq_zero_iff
 #check @ancient_dissipation_rigidity
 #check @LSV.Examples.integrated_flux_exp_of_joint_tv
+#check @Frequency.tilted_spec
+#check @Frequency.tilt_error
+#check @Frequency.law_eq_of_tilted_energy
+#check @LSV.Examples.cosine_conditional_law_eq
