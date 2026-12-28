@@ -1,5 +1,7 @@
 # A reference-only replacement for the conditional score test
 
+[The spatial score estimate](SCORE_LOWER.md) derives the lower bound and weakens uniform score control to logarithmic time averages.
+
 ## Statement
 
 Use [signed mixed comparison](SIGNED_MIXED.md), dropping its $K$

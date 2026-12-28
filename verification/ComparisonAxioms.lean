@@ -328,3 +328,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.reference_product_large
 #check @LSV.Calibration.Comparison.BlowUp.reference_exp_tangent
 #check @LSV.Calibration.Comparison.BlowUp.reference_exp_average
+#check @LSV.Calibration.Comparison.BlowUp.score_log_shift
+#check @LSV.Calibration.Comparison.BlowUp.score_large_gradient
+#check @LSV.Calibration.Comparison.BlowUp.score_anchor_growth
+#check @LSV.Calibration.Comparison.BlowUp.score_density_lower

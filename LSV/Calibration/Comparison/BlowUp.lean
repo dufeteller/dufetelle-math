@@ -10,6 +10,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Analysis.MeanInequalities
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
@@ -784,5 +785,39 @@ theorem reference_exp_average {α : Type*} [MeasurableSpace α] {μ : Measure α
       ∫ x, Real.exp (f x-b) ∂μ := by
   rw [← integral_add hb he]
   exact integral_mono hf (hb.add he) (fun x => reference_exp_tangent (f x) b)
+
+
+/-- On the large gradient set the shifted logarithm absorbs the
+loss from the density weight. Here v is the squared transformed
+logarithm and z the scaled squared gradient. -/
+theorem score_log_shift {v z : ℝ} (hv : 1 ≤ v) (hz : 1 ≤ 2*z) :
+    2*z ≤ 1-v+4*v*z := by
+  linarith [mul_nonneg (sub_nonneg.mpr hv) (sub_nonneg.mpr hz)]
+
+theorem score_large_gradient {v z : ℝ} (hv : 1 ≤ v) (hz : 1 ≤ 2*z) :
+    z^2 ≤ Real.exp (1-v+4*v*z) := by
+  have hp : 0 ≤ z := by linarith
+  have he : z ≤ Real.exp z := by linarith [Real.add_one_le_exp z]
+  calc
+    z^2 ≤ Real.exp z * Real.exp z := by
+      rw [sq]
+      exact mul_self_le_mul_self hp he
+    _ = Real.exp (2*z) := by rw [two_mul, Real.exp_add]
+    _ ≤ _ := Real.exp_le_exp.mpr (score_log_shift hv hz)
+
+/-- Squared growth after chaining the local oscillation estimate. -/
+theorem score_anchor_growth {u a d h : ℝ} (hu : 0 ≤ u)
+    (hc : u ≤ a+d) (ha : a^2 ≤ h) :
+    u^2 ≤ 2*h+2*d^2 := by
+  have hs := mul_self_le_mul_self hu hc
+  linarith [sq_nonneg (a-d)]
+
+/-- Return from a bound on the negative logarithm to the density. -/
+theorem score_density_lower {g b : ℝ} (hg : 0 < g)
+    (hb : -Real.log g ≤ b) : Real.exp (-b) ≤ g := by
+  calc
+    Real.exp (-b) ≤ Real.exp (Real.log g) :=
+      Real.exp_le_exp.mpr (by linarith)
+    _ = g := Real.exp_log hg
 
 end LSV.Calibration.Comparison.BlowUp
