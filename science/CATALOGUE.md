@@ -1282,6 +1282,23 @@ after `import Foundations.Analysis.FejerTensorCharacteristicConvergence`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform Gårding extension from a kernel by an observation penalty
+
+`dfm.analysis.kernel-penalty-garding` · Level B · Certified
+
+**Hypotheses.** A bounded form controls the trial norm up to a mass term on the kernel of an observation. The mass embedding is contractive. A contractive section followed by observation is a scalar multiple of the identity with a positive lower bound.
+
+**Conclusion.** Adding an explicit multiple of the squared observation gives a Gårding estimate on the full trial space with one quarter of the kernel margin and twice the mass cost.
+
+**Formal proof.** Subtract the scaled lift of the observation to enter the kernel, bound both cross terms by the form norm, and use the lower bound for the section scalar.
+
+**Scope.** The penalty changes the equation outside the kernel. Recovering a constrained evolution requires a separate invariance argument.
+
+Lean declaration `DufetelleMath.Analysis.garding_of_kernel_penalty`
+after `import Foundations.Analysis.KernelPenalty`. [Lean source](../Foundations/Analysis/KernelPenalty.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform weighted Sobolev band trace for Hilbert-valued price states
 
 `dfm.analysis.weighted-hilbert-price-sobolev-band` · Level B · Certified
@@ -5786,6 +5803,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalBochnerFluxIncrement`
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Bounded inverse for the penalized moving light evolution with pointwise price paths
+
+`dfm.finance.cir-moving-extended-inverse` · Level B · Certified
+
+**Hypotheses.** The surface, correlation and drift data are continuous in time at each price, with the fixed score and uniform bounds of the corrected light form. Factor parameters and time window satisfy the light extension hypotheses.
+
+**Conclusion.** The penalized equation admits a continuous linear graph inverse with an explicit bound common to all price centers and admissible initial intervals.
+
+**Formal proof.** Establish continuity on each vector for both moving rank profiles, the mass and gradient observations, the two currents and the penalty. Apply continuation from the frozen form to the full light graph.
+
+**Scope.** This inverse acts on general loads for the penalized equation. Preservation of the moving constraint for centered loads and the physical two-weight inverse are separate assertions.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirMovingExtendedInverse`
+after `import DufetelleMath.MathematicalFinance.CIRMovingExtendedInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingExtendedInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Bounded linear action of the joint price and covariance currents
 
 `dfm.finance.cir-joint-current-action` · Level B · Certified
@@ -6123,6 +6157,23 @@ after `import DufetelleMath.MathematicalFinance.CIRClosedPrincipalEnergy`. [Lean
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirLocalPhysicalEvolution_changeCenter`
 after `import DufetelleMath.MathematicalFinance.CIRLocalEvolutionCenterTransport`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLocalEvolutionCenterTransport.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Coercive extension of the conjugated light form at every admissible date
+
+`dfm.finance.cir-moving-light-penalty` · Level B · Certified
+
+**Hypotheses.** The moving surface and drift data satisfy the pointwise bounds of the corrected energy theorem. Gamma shape exceeds one and rate and factor volatility are positive. The date belongs to the common interval.
+
+**Conclusion.** The corrected light form including the moving potential has a bounded extension from the moving centered kernel to the full graph with explicit uniform Gårding constants. The restriction agrees on all centered inputs.
+
+**Formal proof.** Bound inverse conjugation on the graph. The original-gamma observation of a constant section is its Laplace transform times the section, uniformly bounded below. Apply the abstract penalty estimate.
+
+**Scope.** The resulting form is auxiliary and has an additional marginal penalty outside the centered kernel.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingExtendedLightForm_garding`
+after `import DufetelleMath.MathematicalFinance.CIRMovingLightPenalty`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingLightPenalty.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
