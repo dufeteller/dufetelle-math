@@ -302,3 +302,6 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.tilted_factor_generator
 #check @LSV.Calibration.Comparison.BlowUp.tilted_price_production
 #check @LSV.Calibration.Comparison.BlowUp.tilted_price_absorb
+#check @LSV.Calibration.Comparison.BlowUp.proxy_price_split
+#check @LSV.Calibration.Comparison.BlowUp.proxy_factor_split
+#check @LSV.Calibration.Comparison.BlowUp.proxy_velocity_bound

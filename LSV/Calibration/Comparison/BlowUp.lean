@@ -600,4 +600,24 @@ theorem tilted_price_absorb {c : ℝ} (hc : 0 < c) (X B S K : ℝ) :
   field_simp
   <;> nlinarith [sq_nonneg (c*X-K*B*S)]
 
+
+/-- Moving Gaussian proxy. The term b*m-a*g*N is common to all labels. -/
+theorem proxy_price_split (v j b m a g N ratio a₀ : ℝ) :
+    v*j + b*m - v*b - a*g*N*ratio + a*v*g =
+      v*j + (b*m-a*g*N) + v*((a-a₀)*g-(b-a₀*g)) +
+        a*g*N*(1-ratio) := by
+  ring
+
+/-- After integrating the Gaussian second derivative and moving the
+derivative off the density in the term with the weight derivative. -/
+theorem proxy_factor_split (v w d D B u L R e : ℝ) :
+    -v*L*(d*(L+u)+B) + R*e + d*w*L - B*w*e + D*(w+v*L)*u =
+      -d*v*L^2 + v*L*((D-d)*u-B) + d*w*L + (R-B*w)*e + D*w*u := by
+  ring
+
+/-- Price entropy production controls the squared velocity mismatch. -/
+theorem proxy_velocity_bound (a U R : ℝ) :
+    (a*U+R)^2 ≤ 2*a*(U*(a*U+R)) + R^2 := by
+  linarith [sq_nonneg (a*U)]
+
 end LSV.Calibration.Comparison.BlowUp

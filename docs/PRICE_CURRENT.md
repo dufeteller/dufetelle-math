@@ -2,6 +2,8 @@
 
 This is an analytical argument. Only some algebra is supplied in Lean.
 
+An [integrated current estimate](RESIDUAL_CURRENT.md) is available under label regularity.
+
 ## Statement and additional assumptions
 
 Keep (H) and the point price. Take a real factor with zero correlation,
