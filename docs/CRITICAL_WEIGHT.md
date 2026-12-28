@@ -5,6 +5,8 @@ itself. It uses the [signed logarithmic calculation](SIGNED_TAIL.md),
 without an ancient-limit argument. There is also a separate unconditional
 **linear** comparison once the joint marginals have been identified.
 
+The [moving price weight](MOVING_PRICE_WEIGHT.md) allows a globally unbounded conditional mean under a rescaled shape test.
+
 ## Statement and limitations
 
 Keep (H) and the price atom. Use zero covariance. On the positive

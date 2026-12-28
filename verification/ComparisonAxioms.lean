@@ -167,3 +167,9 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.CriticalWeight.inward_reserve
 #check @LSV.Calibration.Comparison.CriticalWeight.linear_log_pair
 #check @LSV.Calibration.Comparison.CriticalWeight.drop_price
+#check @LSV.Calibration.Comparison.MovingPriceWeight.separated_mean
+#check @LSV.Calibration.Comparison.MovingPriceWeight.cdf_square
+#check @LSV.Calibration.Comparison.MovingPriceWeight.near_flux
+#check @LSV.Calibration.Comparison.MovingPriceWeight.far_flux
+#check @LSV.Calibration.Comparison.MovingPriceWeight.weight_product
+#check @LSV.Calibration.Comparison.MovingPriceWeight.absorb_scale

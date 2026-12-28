@@ -28,6 +28,7 @@ import LSV.Calibration.Comparison.LevelCorrection
 import LSV.Calibration.Comparison.LevelMetric
 import LSV.Calibration.Comparison.LogLevel
 import LSV.Calibration.Comparison.LogVariance
+import LSV.Calibration.Comparison.MovingPriceWeight
 import LSV.Calibration.Comparison.MomentObstruction
 import LSV.Calibration.Comparison.OneSidedTail
 import LSV.Calibration.Comparison.ParabolicMetric
