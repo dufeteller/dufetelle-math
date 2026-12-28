@@ -5820,6 +5820,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMarkedActionAdjoint`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Band independence of both moving zero-trace solution graphs at order zero
+
+`dfm.finance.cir-moving-center-agreement` · Level B · Certified
+
+**Hypotheses.** Two solution pairs on a common admissible interval have related drifts, the same surface and matching sources under the dual action in each weight. The light solutions are centered. The target path has the prescribed time regularity and factor volatility is positive.
+
+**Conclusion.** The target light and heavy graphs equal the changes of center of the original graphs, including the weak derivatives in space and time.
+
+**Formal proof.** Transport both equations and use injectivity of the extended light evolution on centered solutions. Its state determines the heavy forcing, so uniqueness for the forced heavy equation identifies the second graph.
+
+**Scope.** The two weights are compared across centers for the conjugated equations at order zero. General marginal reconstruction and higher price regularity require further arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingCenterAgreement`
+after `import DufetelleMath.MathematicalFinance.CIRMovingCenterAgreement`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingCenterAgreement.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Bochner price increments of the normalized physical CIR flux source
 
 `dfm.finance.cir-bochner-physical-flux-price-increment` · Level B · Certified
@@ -6242,6 +6259,23 @@ after `import DufetelleMath.MathematicalFinance.CIRClosedPrincipalEnergy`. [Lean
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirLocalPhysicalEvolution_changeCenter`
 after `import DufetelleMath.MathematicalFinance.CIRLocalEvolutionCenterTransport`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLocalEvolutionCenterTransport.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Change of price band for the moving gamma rank load
+
+`dfm.finance.cir-moving-center-rank` · Level B · Certified
+
+**Hypotheses.** The two drifts have matching physical coefficients and test scores differing by the price weight score difference. Both moments use the light state. The half tilt is nonnegative with full exponent at most a quarter of the gamma rate.
+
+**Conclusion.** For either target weight, evaluating the transported rank load gives the original load on the test multiplied by the price density ratio.
+
+**Formal proof.** Commute the inverse exponential tilt with the band transfer. Identify both original gamma moments as Lebesgue classes and lift them to the new pivot. The derivative of the price ratio cancels the score difference.
+
+**Scope.** This identity transports the two moment terms. The local part and the weak time derivative are treated separately.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingRankLoad_changeCenter`
+after `import DufetelleMath.MathematicalFinance.CIRMovingCenterRank`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingCenterRank.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
@@ -9642,6 +9676,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPathJetTransfer`. [Lean sourc
 
 Lean declaration `DufetelleMath.MathematicalFinance.IsCIRPerturbedPricingEvolution.coordinateLaw`
 after `import DufetelleMath.MathematicalFinance.CIRPerturbedCoordinateLaw`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedCoordinateLaw.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Transport of a centered moving light solution between price bands
+
+`dfm.finance.cir-moving-center-light` · Level B · Certified
+
+**Hypotheses.** Use the same bounded elliptic surface, tilt and time interval, with related drifts. Transport the source by the adjoint of the weighted test map.
+
+**Conclusion.** The image of the whole light time graph is centered and solves the unpenalized equation in the target band.
+
+**Formal proof.** The inverse tilt and the constant projection commute with band transfer. Combine the local and rank identities with the dual action on the time derivative.
+
+**Scope.** This is a statement on given solutions. It does not assert existence for general noncentered loads.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingLightTransport`
+after `import DufetelleMath.MathematicalFinance.CIRMovingCenterLight`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingCenterLight.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

@@ -15801,6 +15801,84 @@
         "dfm.finance.cir-moving-light-local-comparison"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-center-rank",
+      "title": "Change of price band for the moving gamma rank load",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingRankLoad_changeCenter",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingCenterRank",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "The two drifts have matching physical coefficients and test scores differing by the price weight score difference. Both moments use the light state. The half tilt is nonnegative with full exponent at most a quarter of the gamma rate.",
+      "conclusion": "For either target weight, evaluating the transported rank load gives the original load on the test multiplied by the price density ratio.",
+      "proof": "Commute the inverse exponential tilt with the band transfer. Identify both original gamma moments as Lebesgue classes and lift them to the new pivot. The derivative of the price ratio cancels the score difference.",
+      "limits": "This identity transports the two moment terms. The local part and the weak time derivative are treated separately.",
+      "related": [
+        "dfm.finance.cir-moving-two-weight-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-center-light",
+      "title": "Transport of a centered moving light solution between price bands",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingLightTransport",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingCenterLight",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Use the same bounded elliptic surface, tilt and time interval, with related drifts. Transport the source by the adjoint of the weighted test map.",
+      "conclusion": "The image of the whole light time graph is centered and solves the unpenalized equation in the target band.",
+      "proof": "The inverse tilt and the constant projection commute with band transfer. Combine the local and rank identities with the dual action on the time derivative.",
+      "limits": "This is a statement on given solutions. It does not assert existence for general noncentered loads.",
+      "related": [
+        "dfm.finance.cir-moving-center-rank",
+        "dfm.finance.cir-moving-two-weight-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-center-agreement",
+      "title": "Band independence of both moving zero-trace solution graphs at order zero",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingCenterAgreement",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingCenterAgreement",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Two solution pairs on a common admissible interval have related drifts, the same surface and matching sources under the dual action in each weight. The light solutions are centered. The target path has the prescribed time regularity and factor volatility is positive.",
+      "conclusion": "The target light and heavy graphs equal the changes of center of the original graphs, including the weak derivatives in space and time.",
+      "proof": "Transport both equations and use injectivity of the extended light evolution on centered solutions. Its state determines the heavy forcing, so uniqueness for the forced heavy equation identifies the second graph.",
+      "limits": "The two weights are compared across centers for the conjugated equations at order zero. General marginal reconstruction and higher price regularity require further arguments.",
+      "related": [
+        "dfm.finance.cir-moving-center-rank",
+        "dfm.finance.cir-moving-center-light",
+        "dfm.finance.cir-moving-two-weight-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
