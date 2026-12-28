@@ -105,3 +105,5 @@ control of the time variation of the comparison weights. Neither
 the cutoff estimate nor the bounded elliptic assumptions follow
 here from general (H), (L), (C). This is an analytical argument
 without Lean verification.
+
+[Integrated residual moment](INTEGRATED_FLUX_MOMENT.md) replaces the local cutoff tests by one upper-tail integral under the reference law.
