@@ -241,3 +241,6 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.PointCumulative.right_anchor
 #check @LSV.Calibration.Comparison.PointCumulative.half_primitive_reserve
 #check @LSV.Calibration.Comparison.PointCumulative.cut_reserve
+#check @LSV.Calibration.Comparison.PointCumulative.centered_primitive
+#check @LSV.Calibration.Comparison.PointCumulative.centered_loss
+#check @LSV.Calibration.Comparison.PointCumulative.centered_reserve

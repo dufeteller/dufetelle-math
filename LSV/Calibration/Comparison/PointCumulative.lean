@@ -108,4 +108,31 @@ theorem half_primitive_reserve {E : Type*} [NormedAddCommGroup E]
 theorem cut_reserve {a b x y c : ℝ} (ha : c*x ≤ a) (hb : c*y ≤ b) :
     c*(x+y) ≤ a+b := by linarith
 
+
+/-- The mean component is the only one affected by the CDF. -/
+theorem centered_primitive (a m s H : ℝ) :
+    a-H*m = (a-s*m)+(s-H)*m := by ring
+
+/-- Sharp scalar loss when combining the zero-mean primitive with
+the deviation of the tilted distribution from uniform. -/
+theorem centered_loss {z a b x y : ℝ} (hz : 0 ≤ z)
+    (hu : z ≤ a*x+b*y) :
+    z^2 ≤ (a^2+b^2)*(x^2+y^2) := by
+  linarith [mul_self_le_mul_self hz hu, sq_nonneg (a*y-b*x)]
+
+/-- Use the centered primitive on a normed space with a bound on
+the squared input norm and the section operator. -/
+theorem centered_reserve {E : Type*} [NormedAddCommGroup E]
+    (h u : E) {t a b x y : ℝ} (ht : 0 ≤ t) (hu : t < 1)
+    (hz : 2*‖u‖ ≤ a*x+b*y)
+    (hg : (a^2+b^2)*(x^2+y^2) ≤ 4*(t*‖h‖)^2) :
+    (1-t)/(1+t) * ‖h+u‖^2 ≤ ‖h‖^2 - ‖u‖^2 := by
+  apply half_primitive_reserve h u ht hu
+  have hs := centered_loss (by positivity : 0 ≤ 2*‖u‖) hz
+  by_contra! hlt
+  have hp := mul_pos (sub_pos.mpr hlt)
+    (add_pos_of_pos_of_nonneg (lt_of_le_of_lt (by positivity : 0 ≤ t*‖h‖) hlt)
+      (by positivity : 0 ≤ t*‖h‖))
+  linarith
+
 end LSV.Calibration.Comparison.PointCumulative

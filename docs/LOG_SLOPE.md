@@ -1,5 +1,7 @@
 # A logarithmic slope test for nonmonotone real-factor models
 
+[The centered primitive](CENTERED_PRIMITIVE.md) extends the slope range under a conditional distribution test.
+
 ## Theorem
 
 Use the real factor assumptions of [direct cumulative comparison](POINT_CUMULATIVE.md).
