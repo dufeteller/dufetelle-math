@@ -17,6 +17,7 @@ import Foundations
 import FixedPointTheorems
 import LSV.Analysis.WholeSpaceRegularity
 import LSV.Heston.CIR.DefectWithoutInitialInverse
+import LSV.Calibration.Comparison
 import LSV.Calibration.ConditioningAndFlux
 import LSV.Time.EntropyAndCompactness
 import LSV.Scalar.TargetDiffusion

@@ -17,6 +17,7 @@ import LSV.Calibration.V5
 import LSV.MainTheorems.CalibratedWeakExistence
 import LSV.MainTheorems.HestonCalibratedWeakExistence
 import LSV.MainTheorems.PositiveFactorCalibratedWeakExistence
+import DufetelleMath.MathematicalFinance.FluxComparison
 import DufetelleMath.MathematicalFinance.MomentRegularity
 import DufetelleMath.MathematicalFinance.PeriodicComparison
 import DufetelleMath.MathematicalFinance.StrongRealization

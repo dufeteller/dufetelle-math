@@ -1,0 +1,691 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+https://github.com/dufeteller/dufetelle-math
+-/
+
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Analysis.MeanInequalities
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.GCongr
+
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
+
+/-!
+# Rigidity on a similarity ray
+
+A lower supporting function suffices, even for a nondifferentiable norm.
+-/
+
+open Set MeasureTheory
+
+set_option autoImplicit false
+
+namespace LSV.Calibration.Comparison.BlowUp
+
+/-- Linear growth excludes a positive value when lower supports have
+slope at least c x f(x) on the positive ray. -/
+theorem ray_rigidity (f : ℝ → ℝ) (hf : ContinuousOn f (Ioi 0))
+    {c C : ℝ} (hc : 0 < c)
+    (growth : ∀ x > 0, f x ≤ C + x)
+    (support : ∀ x > 0, ∃ (g : ℝ → ℝ) (d : ℝ), g x = f x ∧
+      (∀ y > 0, g y ≤ f y) ∧ HasDerivAt g d x ∧ c * x * f x ≤ d)
+    (a : ℝ) (ha : 0 < a) : f a ≤ 0 := by
+  by_contra! h
+  obtain ⟨e, he, he'⟩ := exists_between (show (0 : ℝ) < min (f a / (2 * a ^ 2))
+    (c * f a / 4) by positivity)
+  obtain ⟨he₁, he₂⟩ := lt_min_iff.mp he'
+  have hu := (lt_div_iff₀ (by positivity : 0 < 2 * a ^ 2)).mp he₁
+  obtain ⟨R, hR⟩ := exists_gt (max a (max C (2 / e)))
+  obtain ⟨haR, hCR, heR⟩ := (show a < R ∧ C < R ∧ 2 / e < R by
+    simpa only [max_lt_iff] using hR)
+  have hsub : Icc a R ⊆ Ioi 0 := fun _ hy => ha.trans_le hy.1
+  obtain ⟨x, hx, hm⟩ := isCompact_Icc.exists_isMaxOn (nonempty_Icc.mpr haR.le)
+    ((hf.mono hsub).sub (show ContinuousOn (fun t => e * t ^ 2) (Icc a R) by fun_prop))
+  have hx0 : 0 < x := hsub hx
+  have hh : f a - e * a ^ 2 ≤ f x - e * x ^ 2 := hm (left_mem_Icc.mpr haR.le)
+  have hxR : x < R := by
+    apply lt_of_le_of_ne hx.2
+    rintro rfl
+    nlinarith [growth x hx0, (div_lt_iff₀ he).mp heR,
+      mul_lt_mul_of_pos_right ((div_lt_iff₀ he).mp heR) hx0]
+  obtain ⟨g, d, heq, hle, hd, hd'⟩ := support x hx0
+  have hm' : IsMaxOn (fun t => g t - e * t ^ 2) (Icc a R) x := by
+    intro y hy
+    change g y - e * y ^ 2 ≤ g x - e * x ^ 2
+    rw [heq]
+    exact (sub_le_sub (hle y (hsub hy)) (le_refl (e * y ^ 2))).trans (hm hy)
+  have ht := sub_mem_posTangentConeAt_of_segment_subset
+    ((convex_Icc a R).segment_subset hx (right_mem_Icc.mpr haR.le))
+  have hl := hm'.isLocalMaxOn.hasFDerivWithinAt_nonpos
+    (hd.sub (((hasDerivAt_id' x).pow 2).const_mul e)).hasFDerivAt.hasFDerivWithinAt ht
+  simp only [ContinuousLinearMap.toSpanSingleton_apply, smul_eq_mul] at hl
+  have hw : f a < 2 * f x := by nlinarith [mul_nonneg he.le (sq_nonneg x)]
+  have hw' : 2 * e < c * f x := by nlinarith
+  exact (not_lt_of_ge hl) (mul_pos (sub_pos.mpr hxR) (by
+    simp only [Nat.cast_ofNat, Nat.reduceSub, pow_one, mul_one]
+    nlinarith [mul_lt_mul_of_pos_right hw' hx0]))
+
+/-- Inverse normalization on a zero-mass tangent k. The scalar b is the
+mean of a norming test under the normalized probability. -/
+theorem inverse_pairing {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    {k w : Ω → ℝ} {b l : ℝ} (hb : |b| ≤ 1) (hw : ∀ᵐ y ∂μ, l ≤ w y)
+    (hk : Integrable k μ) (hz : ∫ y, k y ∂μ = 0)
+    (hi : Integrable (fun y => w y * (|k y| - b * k y)) μ) :
+    l * (∫ y, |k y| ∂μ) ≤ ∫ y, w y * (|k y| - b * k y) ∂μ := by
+  have h := integral_mono_ae ((hk.abs.sub (hk.const_mul b)).const_mul l) hi (by
+    filter_upwards [hw] with y hy
+    have hu : b * k y ≤ |k y| := by
+      refine (le_abs_self _).trans ?_
+      rw [abs_mul]
+      exact (mul_le_mul_of_nonneg_right hb (abs_nonneg _)).trans (one_mul _).le
+    exact mul_le_mul_of_nonneg_right hy (sub_nonneg.mpr hu))
+  simpa only [Pi.sub_apply, integral_const_mul, integral_sub hk.abs (hk.const_mul b), hz,
+    mul_zero, sub_zero] using h
+
+/-- Vanishing of a similarity tangent from the scalar tested ODE.
+The measure may depend on the contact point. -/
+theorem tangent_vanishes {Ω : Type*} [MeasurableSpace Ω]
+    (f : ℝ → ℝ) (hf : ContinuousOn f (Ioi 0)) {l C : ℝ} (hl : 0 < l)
+    (growth : ∀ x > 0, f x ≤ C + x)
+    (tested : ∀ x > 0, ∃ (μ : Measure Ω) (k w : Ω → ℝ) (b : ℝ) (g : ℝ → ℝ),
+      |b| ≤ 1 ∧ (∀ᵐ y ∂μ, l ≤ w y) ∧ Integrable k μ ∧ (∫ y, k y ∂μ) = 0 ∧
+      Integrable (fun y => w y * (|k y| - b * k y)) μ ∧
+      f x = (∫ y, |k y| ∂μ) ∧ g x = f x ∧ (∀ y > 0, g y ≤ f y) ∧
+      HasDerivAt g (x / 2 * ∫ y, w y * (|k y| - b * k y) ∂μ) x)
+    (a : ℝ) (ha : 0 < a) : f a = 0 := by
+  apply le_antisymm
+  · refine ray_rigidity f hf (half_pos hl) growth ?_ a ha
+    intro x hx
+    obtain ⟨μ, k, w, b, g, hb, hw, hk, hz, hi, he, hg, hu, hd⟩ := tested x hx
+    refine ⟨g, _, hg, hu, hd, ?_⟩
+    rw [he]
+    convert mul_le_mul_of_nonneg_left (inverse_pairing hb hw hk hz hi)
+      (half_pos hx).le using 1
+    ring
+  · obtain ⟨_, _, _, _, _, _, _, _, _, _, he, _⟩ := tested a ha
+    rw [he]
+    exact integral_nonneg (fun _ => abs_nonneg _)
+
+
+/-- Weighted entropy comparison after division by the mean. -/
+theorem entropy_ratio {a b m f g : ℝ} (ha : 0 < a) (hm : a ≤ m)
+    (hb : m ≤ b) (hg : 0 ≤ g) (hl : a*f ≤ m*g) (hu : m*g ≤ b*f) :
+    a/b*f ≤ g ∧ g ≤ b/a*f := by
+  have hp := lt_of_lt_of_le (lt_of_lt_of_le ha hm) hb
+  rw [div_mul_eq_mul_div, div_mul_eq_mul_div, div_le_iff₀ hp, le_div_iff₀ ha]
+  constructor
+  · linarith [mul_le_mul_of_nonneg_right hb hg]
+  · linarith [mul_le_mul_of_nonneg_right hm hg]
+
+/-- The entropy flux uses a derivative of the weighted numerator
+and a compensating derivative of the normalizer. -/
+theorem entropy_flux (A m r dm dA : ℝ) :
+    ((dA-dm)*m-(A-m+r)*dm)+(r-m)*dm = dA*m-A*dm-m*dm := by ring
+
+/-- Scalar cancellation for the regularized entropy dissipation. -/
+theorem entropy_young {a : ℝ} (ha : 0 < a) (x y : ℝ) :
+    -(y^2)/(4*a) ≤ a*x^2-y*x := by
+  have hp : 0 < 4*a := by positivity
+  apply (div_le_iff₀ hp).2
+  linarith [sq_nonneg (2*a*x-y)]
+
+/-- Sign of the Gaussian supersolution residual after multiplication
+by the positive denominator 4 u² r². -/
+theorem gaussian_reserve {l c u r : ℝ} (hu : 0 < u) (hr : 0 < r)
+    (hl : l ≤ c) (hc : c ≤ u) (x : ℝ) :
+    0 ≤ -2*l*u*r+u*x^2-c*(x^2-2*u*r) := by
+  linarith [mul_nonneg (sub_nonneg.mpr hc) (sq_nonneg x),
+    mul_nonneg (sub_nonneg.mpr hl) (mul_pos hu hr).le]
+
+
+/-- Secant with the reference tilt held fixed. -/
+theorem frozen_secant {m n f g u v j k r : ℝ}
+    (hu : m*u = r*f-j) (hv : n*v = r*g-k) :
+    m*(u-v) = r*(f-g)-(j-k)+(n-m)*v := by
+  linarith
+
+/-- Linearization error from the scalar denominator alone. -/
+theorem frozen_residual {m n : ℝ} (hm : 0 < m) (hn : 0 < n) (z : ℝ) :
+    z/m-z/n = (n-m)*z/(m*n) := by
+  field_simp
+  <;> ring
+
+/-- Real quadratic pairing from the Lyapunov identity. -/
+theorem frozen_pair {m b x : ℝ} (hm : 0 < m) (h : m*b+b*m = x) :
+    b = x/(2*m) := by
+  apply (eq_div_iff (by positivity : 2*m ≠ 0)).2
+  linarith
+
+/-- Budget for one improvement step, after fixing the cylinder radius
+and smoothing radius in that order. -/
+theorem frozen_improvement {e f a b c : ℝ} (he : 0 ≤ e)
+    (hf : f ≤ e*(a+b+c)) (ha : a ≤ 1/8) (hb : b ≤ 1/8)
+    (hc : c ≤ 1/4) : f ≤ e/2 := by
+  have h : a+b+c ≤ 1/2 := by linarith
+  linarith [mul_le_mul_of_nonneg_left h he]
+
+/-- Restricting after arbitrarily many improvements forces zero excess. -/
+theorem frozen_flat {x : ℝ} (hx : 0 ≤ x)
+    (h : ∀ eps : ℝ, 0 < eps → x ≤ eps) : x = 0 := by
+  by_contra hn
+  have hp := lt_of_le_of_ne hx (Ne.symm hn)
+  linarith [h (x/2) (half_pos hp)]
+
+
+/-- The nonnegative defect of the squared norm vanishes by testing
+against arbitrarily close constant reference sections. -/
+theorem cdf_defect {d n C : ℝ} (hd : n ≤ d) (hc : 0 ≤ C)
+    (ht : ∀ r : ℝ, 0 < r → ∃ z : ℝ, 0 ≤ z ∧ d-n+z ≤ C*r) :
+    d = n := by
+  have hh : d-n = 0 := by
+    apply frozen_flat (sub_nonneg.mpr hd)
+    intro e he
+    have hp : 0 < C+1 := by linarith
+    obtain ⟨z, hz, h⟩ := ht (e/(C+1)) (div_pos he hp)
+    have hq : (C+1)*(e/(C+1)) = e := by field_simp
+    linarith [div_pos he hp]
+  linarith
+
+/-- With the same denominator the tilt commutes with averaging. -/
+theorem common_mean_tilt (v m a b t : ℝ) :
+    v*(t*a+(1-t)*b)/m = t*(v*a/m)+(1-t)*(v*b/m) := by
+  simp only [div_eq_mul_inv]
+  ring
+
+/-- Endpoint loss when translating a logarithmic average. -/
+theorem shift_average {T h a b : ℝ} (ht : 0 < T)
+    (ha : |a| ≤ h) (hb : |b| ≤ h) :
+    |(a-b)/T| ≤ 2*h/T := by
+  rw [abs_div, abs_of_pos ht]
+  apply div_le_div_of_nonneg_right _ ht.le
+  rw [abs_le] at ha hb ⊢
+  constructor <;> linarith
+
+/-- Recover mean-square convergence from the three scalar pairings. -/
+theorem cdf_square_error {x y z e : ℝ} (hx : x ≤ z+e)
+    (hy : z-e ≤ y) : x-2*y+z ≤ 3*e := by linarith
+
+
+/-- Tangent remainder for the inverse-level observable. -/
+theorem inverse_level_remainder {x m : ℝ} (hx : 0 < x) (hm : 0 < m) :
+    (x-m)^2/(m^2*x) = (1/x-1/m) + (1/m^2)*(x-m) := by
+  field_simp
+  <;> ring
+
+/-- Exact defect for a probability average on a logarithmic window. -/
+theorem inverse_level_average {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} [IsProbabilityMeasure μ] {f : Ω → ℝ} {m : ℝ}
+    (hf : Integrable f μ) (hr : Integrable (fun x => 1 / f x) μ)
+    (hp : ∀ x, 0 < f x) (hm : 0 < m) (hmean : (∫ x, f x ∂μ) = m) :
+    (∫ x, (f x-m)^2/(m^2*f x) ∂μ) = (∫ x, 1 / f x ∂μ) - 1/m := by
+  have he : (fun x => (f x-m)^2/(m^2*f x)) =
+      (fun x => (1/f x-1/m) + (1/m^2)*(f x-m)) :=
+    funext fun x => inverse_level_remainder (hp x) hm
+  rw [he, integral_add (hr.sub (integrable_const (1/m)))
+    ((hf.sub (integrable_const m)).const_mul (1/m^2)),
+    integral_sub hr (integrable_const (1/m)), integral_const_mul,
+    integral_sub hf (integrable_const m), hmean]
+  simp
+
+/-- Nonnegative remainder yields the supporting line for weak limits. -/
+theorem inverse_level_support {x m : ℝ} (hx : 0 < x) (hm : 0 < m) :
+    1/m - (1/m^2)*(x-m) ≤ 1/x := by
+  have h : 0 ≤ (x-m)^2/(m^2*x) := by positivity
+  rw [inverse_level_remainder hx hm] at h
+  linarith
+
+/-- Variance is bounded by the inverse defect times the upper cube. -/
+theorem inverse_level_cube {x m b : ℝ} (hx : 0 < x) (hm : 0 < m)
+    (hu : x ≤ b) (hv : m ≤ b) :
+    (x-m)^2 ≤ b^3*((x-m)^2/(m^2*x)) := by
+  have hd : 0 < m^2*x := by positivity
+  have h : m^2*x ≤ b^3 := by
+    rw [pow_succ b 2]
+    gcongr
+  rw [← mul_div_assoc, le_div_iff₀ hd]
+  linarith [mul_le_mul_of_nonneg_left h (sq_nonneg (x-m))]
+
+
+/-- The diagonal covariance removes the denominator of each cell.
+Here x is the weighted second moment and y the mean tilted mass. -/
+theorem cell_covariance {x y z v m : ℝ} (hv : 0 < v) (hm : 0 < m)
+    (hl : v*x ≤ z) (hc : z = m*y) : x/m ≤ y/v := by
+  apply (div_le_div_iff₀ hm hv).2
+  linarith
+
+/-- Summing the diagonal bounds over a finite level partition. -/
+theorem partition_covariance {ι : Type*} (s : Finset ι)
+    (x y z v m : ι → ℝ) (hv : ∀ i ∈ s, 0 < v i)
+    (hm : ∀ i ∈ s, 0 < m i) (hl : ∀ i ∈ s, v i*x i ≤ z i)
+    (hc : ∀ i ∈ s, z i = m i*y i) :
+    (∑ i ∈ s, x i/m i) ≤ ∑ i ∈ s, y i/v i := by
+  exact Finset.sum_le_sum fun i hi =>
+    cell_covariance (hv i hi) (hm i hi) (hl i hi) (hc i hi)
+
+/-- Subtracting the unit mass converts the raw square to a
+nonnegative sum of squared deviations. -/
+theorem partition_square {ι : Type*} (s : Finset ι) (p m : ι → ℝ)
+    (hm : ∀ i ∈ s, 0 < m i) (hp : (∑ i ∈ s, p i) = 1)
+    (hn : (∑ i ∈ s, m i) = 1) :
+    (∑ i ∈ s, (p i-m i)^2/m i) = (∑ i ∈ s, (p i)^2/m i) - 1 := by
+  calc
+    _ = ∑ i ∈ s, ((p i)^2/m i - 2*p i + m i) := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      have h := hm i hi
+      field_simp
+      <;> ring
+    _ = _ := by
+      rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, hp, hn]
+      ring
+
+/-- Arbitrarily fine partitions force the variance of a fixed test
+event to vanish. -/
+theorem cell_variance_zero {x C : ℝ} (hx : 0 ≤ x) (hc : 0 < C)
+    (h : ∀ e : ℝ, 0 < e → x ≤ C*e) : x = 0 := by
+  apply frozen_flat hx
+  intro e he
+  have hu := h (e/C) (div_pos he hc)
+  have heq : C*(e/C) = e := by field_simp
+  exact hu.trans_eq heq
+
+
+/-- Weighted square detecting collapse in a tilted price-density limit. -/
+theorem wing_square {v : ℝ} (hv : 0 < v) (m : ℝ) :
+    (v-m)^2/v = (v-2*m)+m^2*(1/v) := by
+  field_simp
+  <;> ring
+
+/-- Equality in the inverse moment inequality forces the multiplier
+to be constant under the conditional law. -/
+theorem wing_collapse {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} [IsProbabilityMeasure μ] {v : Ω → ℝ} {m : ℝ}
+    (hv : ∀ x, 0 < v x) (hi : Integrable v μ)
+    (hj : Integrable (fun x => 1 / v x) μ)
+    (hm : (∫ x, v x ∂μ) = m)
+    (he : m*(∫ x, 1 / v x ∂μ) = 1) :
+    ∀ᵐ x ∂μ, v x = m := by
+  have hf : (fun x => (v x-m)^2/v x) =
+      (fun x => (v x-2*m)+m^2*(1/v x)) :=
+    funext fun x => wing_square (hv x) m
+  have h₁ := hi.sub (integrable_const (μ := μ) (2*m))
+  have h₂ := hj.const_mul (m^2)
+  have hg : Integrable (fun x => (v x-m)^2/v x) μ := by
+    rw [hf]
+    exact h₁.add h₂
+  have hz : (∫ x, (v x-m)^2/v x ∂μ) = 0 := by
+    rw [hf, integral_add h₁ h₂, integral_sub hi (integrable_const (2*m)),
+      integral_const_mul, hm]
+    have hc : (∫ _ : Ω, 2*m ∂μ) = 2*m := by simp
+    rw [hc]
+    have he' : m*(m*(∫ x, 1 / v x ∂μ)) = m*1 := congrArg (fun z : ℝ => m*z) he
+    linarith
+  have hn : 0 ≤ᵐ[μ] (fun x => (v x-m)^2/v x) :=
+    Filter.Eventually.of_forall fun x => div_nonneg (sq_nonneg _) (hv x).le
+  have ha := (integral_eq_zero_iff_of_nonneg_ae hn hg).mp hz
+  filter_upwards [ha] with x hx
+  change (v x-m)^2/v x = 0 at hx
+  have hs : (v x-m)^2 = 0 := (div_eq_zero_iff.mp hx).resolve_right (hv x).ne'
+  exact sub_eq_zero.mp (sq_eq_zero_iff.mp hs)
+
+/-- Spatial Lamperti normalization for the initial target. -/
+theorem wing_normalize {s : ℝ} (hs : 0 < s) (d : ℝ) :
+    s^2*(-1/s-d/s^2) = -(s+d) := by
+  field_simp
+  <;> ring
+
+
+/-- Separate the exceptional-event contribution before dividing
+by the rare-event tail. -/
+theorem wing_interval_lower {c d t p q e y : ℝ} (ht : 0 < t)
+    (hc : 0 < c) (hl : d*p ≤ y) (hu : y ≤ c*t*q+e) :
+    (d*p-e)/(c*t) ≤ q := by
+  apply (div_le_iff₀ (mul_pos hc ht)).2
+  linarith
+
+/-- Upper integrated density bound for the other side of the comparison. -/
+theorem wing_interval_upper {c d t p q e y : ℝ} (ht : 0 < t)
+    (hc : 0 < c) (hl : c*t*q-e ≤ y) (hu : y ≤ d*p) :
+    q ≤ (d*p+e)/(c*t) := by
+  apply (le_div_iff₀ (mul_pos hc ht)).2
+  linarith
+
+/-- The Gaussian strip cost dominates the exponential tail ratio. -/
+theorem wing_strip {a b j : ℝ} (ha : 0 < a) :
+    b*j-a*j^2 ≤ b^2/(2*a)-a*j^2/2 := by
+  have h : b*j-a*j^2+a*j^2/2 ≤ b^2/(2*a) := by
+    apply (le_div_iff₀ (by positivity : 0 < 2*a)).2
+    linarith [sq_nonneg (a*j-b)]
+  linarith
+
+/-- The natural time scale is negligible compared with elapsed time
+precisely when the squared distance dominates elapsed time. -/
+theorem wing_time_ratio {t d : ℝ} (ht : 0 < t) (hd : 0 < d) :
+    (t/d)^2/t = t/d^2 := by
+  field_simp
+  <;> ring
+
+/-- Vanishing of an affine defect at two far points with fixed
+separation forces the slope to vanish. -/
+theorem wing_affine_slope {a b : ℝ}
+    (h : ∀ e : ℝ, 0 < e → ∃ x : ℝ, |a*x+b| ≤ e ∧ |a*(x+1)+b| ≤ e) :
+    a = 0 := by
+  have hz : |a| = 0 := by
+    apply frozen_flat (abs_nonneg a)
+    intro e he
+    obtain ⟨x, hx, hy⟩ := h (e/2) (half_pos he)
+    rw [abs_le] at hx hy ⊢
+    constructor <;> linarith
+  exact abs_eq_zero.mp hz
+
+
+/-- The inverse moment defect controls the multiplier dispersion,
+even when the level set contains several factor values. -/
+theorem level_dispersion {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} [IsProbabilityMeasure μ] {v : Ω → ℝ} {m : ℝ}
+    (hv : ∀ x, 0 < v x) (hi : Integrable v μ)
+    (hj : Integrable (fun x => 1 / v x) μ)
+    (hm : (∫ x, v x ∂μ) = m) :
+    (∫ x, (v x-m)^2/v x ∂μ) = m*(m*(∫ x, 1 / v x ∂μ)-1) := by
+  have hf : (fun x => (v x-m)^2/v x) =
+      (fun x => (v x-2*m)+m^2*(1/v x)) :=
+    funext fun x => wing_square (hv x) m
+  have h₁ := hi.sub (integrable_const (μ := μ) (2*m))
+  have h₂ := hj.const_mul (m^2)
+  rw [hf, integral_add h₁ h₂, integral_sub hi (integrable_const (2*m)),
+    integral_const_mul, hm]
+  have hc : (∫ _ : Ω, 2*m ∂μ) = 2*m := by simp
+  rw [hc]
+  ring
+
+/-- Dual estimate for the mean term against the level weight. -/
+theorem level_dual (r u d : ℝ) :
+    (u-r*d)^2 ≤ (u^2+r^2)*(1+d^2) := by
+  linarith [sq_nonneg (u*d+r)]
+
+/-- A translated profile with increment b preserves the weight
+up to a quadratic loss in the rescaled shift. -/
+theorem level_shift_bound {r u b t : ℝ} (hb : b^2 ≤ r^2*t^2) :
+    r^2+(u+b)^2 ≤ 2*(1+t^2)*(r^2+u^2) := by
+  linarith [sq_nonneg (u-b), sq_nonneg r, sq_nonneg (t*u)]
+
+/-- Combine two estimates on the overlap with a common mixed flux. -/
+theorem level_blend {s a b c d : ℝ} (hs : 0 ≤ s) (hu : s ≤ 1)
+    (ha : a ≤ b) (hc : c ≤ d) :
+    (1-s)*a+s*c ≤ (1-s)*b+s*d :=
+  add_le_add (mul_le_mul_of_nonneg_left ha (sub_nonneg.mpr hu))
+    (mul_le_mul_of_nonneg_left hc hs)
+
+
+/-- The two center laws, written relative to the common factor law,
+give the opposite sign to the Laplace pairing. -/
+theorem center_sign {v a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
+    v*(a-b)*(1/a-1/b) = -(v*(a-b)^2/(a*b)) := by
+  field_simp
+  <;> ring
+
+/-- Rigidity once the nonnegative Laplace pairing has been transferred
+to its expression in the two center normalizers. -/
+theorem center_rigidity {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} {v a b : Ω → ℝ}
+    (hv : ∀ x, 0 < v x) (ha : ∀ x, 0 < a x) (hb : ∀ x, 0 < b x)
+    (hi : Integrable (fun x => v x*(a x-b x)^2/(a x*b x)) μ)
+    (hs : 0 ≤ ∫ x, v x*(a x-b x)*(1/a x-1/b x) ∂μ) :
+    ∀ᵐ x ∂μ, a x = b x := by
+  have he : (fun x => v x*(a x-b x)*(1/a x-1/b x)) =
+      (fun x => -(v x*(a x-b x)^2/(a x*b x))) :=
+    funext fun x => center_sign (ha x) (hb x)
+  rw [he, integral_neg] at hs
+  have hn : 0 ≤ᵐ[μ] (fun x => v x*(a x-b x)^2/(a x*b x)) :=
+    Filter.Eventually.of_forall fun x =>
+      div_nonneg (mul_nonneg (hv x).le (sq_nonneg _)) (mul_pos (ha x) (hb x)).le
+  have hz : (∫ x, v x*(a x-b x)^2/(a x*b x) ∂μ) = 0 :=
+    le_antisymm (by linarith) (integral_nonneg_of_ae hn)
+  have heq := (integral_eq_zero_iff_of_nonneg_ae hn hi).mp hz
+  filter_upwards [heq] with x hx
+  change v x*(a x-b x)^2/(a x*b x) = 0 at hx
+  have hp := (div_eq_zero_iff.mp hx).resolve_right (mul_pos (ha x) (hb x)).ne'
+  exact sub_eq_zero.mp (sq_eq_zero_iff.mp ((mul_eq_zero.mp hp).resolve_left (hv x).ne'))
+
+/-- Bound on the square root of the inverse center moment. -/
+theorem center_moment {r m : ℝ} (hr : 0 < r) (h : r^2 ≤ r*m) :
+    r ≤ m := by
+  apply le_of_mul_le_mul_left _ hr
+  linarith
+
+/-- Spatial cutoff estimate for the scalar cumulative equation. -/
+theorem center_cutoff {a : ℝ} (ha : 0 ≤ a) (u v : ℝ) :
+    4*a*u*v ≤ a*u^2+4*a*v^2 := by
+  linarith [mul_nonneg ha (sq_nonneg (u-2*v))]
+
+
+/-- The extra drift term is independent of the level after testing
+with the variance-weighted logarithm. -/
+theorem forward_entropy_point {v h j : ℝ} (hv : 0 < v) (c : ℝ) :
+    v*j*(j/h+c/v) = v*j^2/h+c*j := by
+  rw [mul_add]
+  have hc : v*j*(c/v) = c*j := by
+    field_simp
+    <;> ring
+  rw [hc]
+  ring
+
+/-- Calibration annihilates the signed drift after factor integration. -/
+theorem forward_entropy_cancel {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} {v h j : Ω → ℝ} (hv : ∀ x, 0 < v x)
+    (hj : Integrable j μ) (hc : (∫ x, j x ∂μ) = 0)
+    (hd : Integrable (fun x => v x*j x^2/h x) μ) (c : ℝ) :
+    (∫ x, v x*j x*(j x/h x+c/v x) ∂μ) =
+      ∫ x, v x*j x^2/h x ∂μ := by
+  have he : (fun x => v x*j x*(j x/h x+c/v x)) =
+      (fun x => v x*j x^2/h x+c*j x) :=
+    funext fun x => forward_entropy_point (hv x) c
+  rw [he, integral_add hd (hj.const_mul c), integral_const_mul, hc, mul_zero, add_zero]
+
+/-- Algebra of the perspective derivative of the regularized entropy. -/
+theorem forward_perspective (dS dA A B r e : ℝ) :
+    dS*(A+e*B)+dA-dS*A+r-r = dA+e*dS*B := by ring
+
+/-- Normalizing the integrating factor using the fixed factor marginal. -/
+theorem forward_normalize {a b c : ℝ} (ha : 0 < a) (hb : a ≤ b) :
+    a*|c-1/b| ≤ |c*b-1| := by
+  have hp := lt_of_lt_of_le ha hb
+  calc
+    _ ≤ b*|c-1/b| := mul_le_mul_of_nonneg_right hb (abs_nonneg _)
+    _ = |c*b-1| := by
+      have he : b*(c-1/b) = c*b-1 := by
+        field_simp
+        <;> ring
+      rw [← he, abs_mul, abs_of_pos hp]
+
+
+/-- Weighted product of true and reconstructed currents. -/
+theorem current_reserve {w : ℝ} (hw : 0 ≤ w) (j r : ℝ) :
+    w*j^2/2-w*r^2/2 ≤ w*j*(j-r) := by
+  linarith [mul_nonneg hw (sq_nonneg (j-r))]
+
+/-- Dual test proving lower semicontinuity of the action. -/
+theorem current_dual {h : ℝ} (hh : 0 < h) (j u : ℝ) :
+    2*j*u-h*u^2 ≤ j^2/h := by
+  apply (le_div_iff₀ hh).2
+  linarith [sq_nonneg (j-h*u)]
+
+/-- The optimal dual input recovers the action. -/
+theorem current_dual_eq {h : ℝ} (hh : 0 < h) (j : ℝ) :
+    2*j*(j/h)-h*(j/h)^2 = j^2/h := by
+  field_simp
+  <;> ring
+
+/-- Scalar commutator on a finite partition, including the derivative
+of the normalization term. -/
+theorem scalar_commutator {ι : Type*} (s : Finset ι) (k b p : ι → ℝ)
+    (m d u : ℝ) :
+    (∑ i ∈ s, k i*(b i*p i)) - (m*(∑ i ∈ s, k i*p i)+d*u) =
+    (∑ i ∈ s, k i*(b i-m)*p i)-d*u := by
+  rw [sub_add_eq_sub_sub, Finset.mul_sum, ← Finset.sum_sub_distrib]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro i hi
+  ring
+
+
+/-- Removing the conditional center in the integrated mixed term
+uses only the zero mass of the factor derivative. -/
+theorem score_center {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} {s j : Ω → ℝ} (m : ℝ)
+    (hi : Integrable (fun x => s x*j x) μ) (hj : Integrable j μ)
+    (hz : (∫ x, j x ∂μ) = 0) :
+    (∫ x, (s x-m)*j x ∂μ) = ∫ x, s x*j x ∂μ := by
+  have he : (fun x => (s x-m)*j x) = (fun x => s x*j x-m*j x) :=
+    funext fun x => sub_mul (s x) m (j x)
+  rw [he, integral_sub hi (hj.const_mul m), integral_const_mul, hz, mul_zero, sub_zero]
+
+/-- Recover the size of the centering term from the scalar score. -/
+theorem score_mean {q m Q u : ℝ} (hq : 0 < q)
+    (hm : q*m = q*Q-u) :
+    q*m^2 ≤ 2*q*Q^2+2*u^2/q := by
+  have hu : u = q*(Q-m) := by linarith
+  rw [hu]
+  have h : 2*(q*(Q-m))^2/q = 2*q*(Q-m)^2 := by
+    field_simp
+    <;> ring
+  rw [h]
+  linarith [mul_nonneg hq.le (sq_nonneg (m-2*Q))]
+
+/-- Strict correlation leaves a positive centered quadratic form. -/
+theorem score_gap {k c : ℝ} (hp : -k ≤ c) (hu : c ≤ k) (x y : ℝ) :
+    (1-k)*(x^2+y^2) ≤ x^2+2*c*x*y+y^2 := by
+  linarith [mul_nonneg (sub_nonneg.mpr hu) (sq_nonneg (x-y)),
+    mul_nonneg (sub_nonneg.mpr hp) (sq_nonneg (x+y))]
+
+/-- In a parabolic price box the scalar gradient integral gains one
+power of the spatial radius. -/
+theorem score_scaling {r : ℝ} (hr : 0 < r) (g : ℝ) :
+    r^2*r*(g/r)^2 = r*g^2 := by
+  field_simp
+  <;> ring
+
+
+/-- The factor generator's two mixed derivatives cancel after tilting.
+Here g and j are the first and second derivatives of the log ratio. -/
+theorem tilted_factor_generator (v w u d b f l m g j : ℝ) :
+    f * (d * (u*l + 2*w*g + v*j) + 2*b*(w*l + v*g)) -
+      (d * (u*(f-m) + 2*w*(f*g) + v*(f*(j+g^2))) +
+        2*b*(w*(f-m) + v*(f*g))) =
+    (d*u + 2*b*w)*(f*l-f+m) - d*v*f*g^2 := by
+  ring
+
+/-- Integrated price production. H is the integral of hD, R that
+of hs, and the zero mass of the residual current gives aH = -R. -/
+theorem tilted_price_production {a H R : ℝ} (ha : 0 < a)
+    (hc : a*H = -R) (Q W b e L Z : ℝ) :
+    -a*Q - b*e*H + e*W + b*e^2/a*R + L*Z =
+      -a*Q + b*e/a*R + e*W + b*e^2/a*R + L*Z := by
+  have hr : R = -(a*H) := by linarith
+  rw [hr]
+  field_simp
+  <;> ring
+
+/-- Absorb the mixed current error while retaining half the dissipation. -/
+theorem tilted_price_absorb {c : ℝ} (hc : 0 < c) (X B S K : ℝ) :
+    -c*X^2 + K*B*S*X ≤ -(c/2)*X^2 + K^2*B^2*S^2/(2*c) := by
+  field_simp
+  <;> nlinarith [sq_nonneg (c*X-K*B*S)]
+
+
+/-- Moving Gaussian proxy. The term b*m-a*g*N is common to all labels. -/
+theorem proxy_price_split (v j b m a g N ratio a₀ : ℝ) :
+    v*j + b*m - v*b - a*g*N*ratio + a*v*g =
+      v*j + (b*m-a*g*N) + v*((a-a₀)*g-(b-a₀*g)) +
+        a*g*N*(1-ratio) := by
+  ring
+
+/-- After integrating the Gaussian second derivative and moving the
+derivative off the density in the term with the weight derivative. -/
+theorem proxy_factor_split (v w d D B u L R e : ℝ) :
+    -v*L*(d*(L+u)+B) + R*e + d*w*L - B*w*e + D*(w+v*L)*u =
+      -d*v*L^2 + v*L*((D-d)*u-B) + d*w*L + (R-B*w)*e + D*w*u := by
+  ring
+
+/-- Price entropy production controls the squared velocity mismatch. -/
+theorem proxy_velocity_bound (a U R : ℝ) :
+    (a*U+R)^2 ≤ 2*a*(U*(a*U+R)) + R^2 := by
+  linarith [sq_nonneg (a*U)]
+
+
+/-- Variation of R*(u-1)^2 when the reference log derivative is
+s and the log likelihood derivative is l. -/
+theorem cell_hellinger_variation (R u s l : ℝ) :
+    R*s*(u-1)^2 + R*2*(u-1)*(u*l/2) =
+      R*(u-1)*u*l + R*(u-1)^2*s := by
+  ring
+
+/-- Absorb the mixed term in the integrated price cell estimate.
+The variables m and d stand for square roots of cell integrals. -/
+theorem cell_current_young {e : ℝ} (he : 0 < e) (w m d : ℝ) :
+    w*m*d ≤ e*d^2 + w^2*m^2/(4*e) := by
+  field_simp
+  <;> linarith [sq_nonneg (2*e*d-w*m)]
+
+/-- Scaling of a time pulse in the square of the cell mass. -/
+theorem cell_pulse_cost {r : ℝ} (hr : 0 < r) :
+    r^6 * (r / r^5)^2 = 1/r^2 := by
+  field_simp
+  <;> ring
+
+
+/-- Mixed flux with the same covariance coefficient in both terms.
+Here m is the conditional-mean ratio and p = r*f. -/
+theorem mixed_common_flux (r f m v w x y j u : ℝ) :
+    r*f*(v*j+w*x) -
+      r*(v*(f*j+f*(x+u)*y)+w*(f*(x+u)-m*u)) =
+      -(v*(r*f)*y*(x+u)+w*(r*f-m*r)*u) := by
+  ring
+
+/-- The derivative of the inverse square root in the mismatch
+restores half of the two normalization terms. -/
+theorem mixed_half_restore (c p v w B x y u g : ℝ) :
+    -c*(v*p*y*(x+u)+w*B*u)+(g+c*u/2)*(v*p*y+w*B) =
+      -c*v*p*y*(x+u/2)-c*w*B*u/2+g*(v*p*y+w*B) := by
+  ring
+
+/-- The unweighted second moment after subtracting half the mean. -/
+theorem mixed_half_mean (second mean : ℝ) :
+    second - 2*(mean/2)*mean + (mean/2)^2 =
+      second - 3*mean^2/4 := by
+  ring
+
+/-- Remaining dissipation after bounding the principal mixed term. -/
+theorem mixed_current_gap {k : ℝ} (hk : 0 ≤ k) (x y : ℝ) :
+    (1-k)*(x^2+y^2) ≤ x^2+y^2-2*k*x*y := by
+  linarith [mul_nonneg hk (sq_nonneg (x-y))]
+
+
+/-- Fourier energy in real coordinates. x,y are the components of
+the scaled price derivative and u,v those of the primitive. -/
+theorem trace_fourier_square (x y u v c d f : ℝ) :
+    x^2+y^2+2*f*c*(y*u-x*v)+f^2*d*(u^2+v^2) =
+      (x-f*c*v)^2+(y+f*c*u)^2+f^2*(d-c^2)*(u^2+v^2) := by
+  ring
+
+theorem trace_fourier_nonneg {c d : ℝ} (hc : c^2 ≤ d) (x y u v f : ℝ) :
+    0 ≤ x^2+y^2+2*f*c*(y*u-x*v)+f^2*d*(u^2+v^2) := by
+  rw [trace_fourier_square]
+  exact add_nonneg (add_nonneg (sq_nonneg _) (sq_nonneg _))
+    (mul_nonneg (mul_nonneg (sq_nonneg _) (sub_nonneg.mpr hc))
+      (add_nonneg (sq_nonneg _) (sq_nonneg _)))
+
+/-- Testing the limiting covariance against all scalar directions. -/
+theorem trace_covariance_limit {c d : ℝ}
+    (h : ∀ b : ℝ, 0 ≤ d-2*b*c+b^2) : c^2 ≤ d := by
+  linarith [h c]
+
+end LSV.Calibration.Comparison.BlowUp

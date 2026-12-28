@@ -1537,6 +1537,23 @@ after `import LSV.Calibration.V5.IntegratedRate`. [Lean source](../LSV/Calibrati
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
 
+### Integrated variation of the four calibration fluxes
+
+`dfm.calibration.v5-flux-stability` · Level B · Certified
+
+**Hypotheses.** V5 target and bounds with h < β < β*. Two conditional probability laws share the same base point. The Lyapunov costs are integrable and both variation norms are almost everywhere strongly measurable over the base.
+
+**Conclusion.** The integrated sum of the four variation masses is bounded by a constant times the integrated cost to the power 1 − α and the integrated variation of the laws to the power α, where α = min(1 − 1/h, (1 − 1/(2h))(1 − 1/β)).
+
+**Formal proof.** Take both Radon–Nikodym derivatives against the sum of the laws. Estimate powers of each normalized profile by the ratio bound. Order the two conditional moments, separate the covariance correction, and apply Hölder over the base.
+
+**Scope.** The estimate compares disintegrated laws. Deriving the cost and disintegrations from an arbitrary weak solution is a separate step. The power is below one and the estimate alone gives no nonlinear uniqueness.
+
+Lean declaration `LSV.Calibration.Comparison.v5_law_flux_stability`
+after `import LSV.Calibration.Comparison.LawComparison`. [Lean source](../LSV/Calibration/Comparison/LawComparison.lean)
+
+[Related Lean applications](../docs/FLUX_COMPARISON.md)
+
 ### Interior gradient estimate at every finite exponent
 
 `dfm.calibration.interior-gradient` · Level B · Certified
@@ -1689,6 +1706,23 @@ Lean declaration `LSV.Calibration.V5.Sequence.Limit.log_regular`
 after `import LSV.Calibration.V5.LogRegularity`. [Lean source](../LSV/Calibration/V5/LogRegularity.lean)
 
 [Related Lean applications](../docs/CALIBRATION_V5.md)
+
+### Local coercivity of the tilted tail difference with correlation
+
+`dfm.calibration.local-tail-coercivity` · Level B · Certified
+
+**Hypotheses.** Two probability laws on the real line. The extended profile has a positive lower bound b and an integral representation with slope bounded by L on [l,u]. The correlation bound r satisfies L(u − l)/b < 1 − r². The mixed test is square integrable.
+
+**Conclusion.** The tilted tail comparison with its principal mixed term retains a strictly positive fraction of the two quadratic energies.
+
+**Formal proof.** Use Fubini to express the difference of the tilted tails as a principal term and a correction. Apply weighted Cauchy–Schwarz and bound the loss by the interval width.
+
+**Scope.** This is a fixed-section inequality. The evolution inequality, the boundary terms and the initial trace of a stochastic solution require separate arguments.
+
+Lean declaration `LSV.Calibration.Comparison.calibratedTailDifference_mixed_Icc`
+after `import LSV.Calibration.Comparison.TailIdentity`. [Lean source](../LSV/Calibration/Comparison/TailIdentity.lean)
+
+[Related Lean applications](../docs/FLUX_COMPARISON.md)
 
 ### Local compensation via an even spatial potential
 
@@ -3134,6 +3168,23 @@ Lean declaration `LSV.Calibration.CIR.Regularization.Family.Narrow.Joint.strip_e
 after `import LSV.Calibration.CIR.FamilyEnergy`. [Lean source](../LSV/Calibration/CIR/FamilyEnergy.lean)
 
 [Related Lean applications](../docs/CALIBRATION_CIR.md)
+
+### Variation of the calibrated price variance for two conditional laws
+
+`dfm.calibration.v5-price-stability` · Level B · Certified
+
+**Hypotheses.** V5 target and bounds with h < β < β*. The pair of probability laws has integrable Lyapunov costs. The variations of the laws and price fluxes are almost everywhere strongly measurable over the common base.
+
+**Conclusion.** For the price variance component the integrated variation estimate holds with exponent 1 − 1/β, including the target variance.
+
+**Formal proof.** Compare the two normalized probability densities in the order of their moments. Transfer the estimate to signed measures and integrate against the common base measure.
+
+**Scope.** The larger exponent concerns only the price variance. Neither equality of the two conditional moments nor equality of the laws is assumed or deduced.
+
+Lean declaration `LSV.Calibration.Comparison.v5_law_price_stability`
+after `import LSV.Calibration.Comparison.LawComparison`. [Lean source](../LSV/Calibration/Comparison/LawComparison.lean)
+
+[Related Lean applications](../docs/FLUX_COMPARISON.md)
 
 ### Variational characterization of the two conditional CIR entropies
 
