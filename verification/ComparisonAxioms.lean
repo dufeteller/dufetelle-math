@@ -125,3 +125,6 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.LogLevel.transformed_product
 #check @LSV.Calibration.Comparison.LogLevel.cut_gap
 #check @LSV.Calibration.Comparison.LogLevel.uniform_frequency
+#check @LSV.Calibration.Comparison.LevelCorrection.lift_zeros
+#check @LSV.Calibration.Comparison.LevelCorrection.lower_moments
+#check @LSV.Calibration.Comparison.LevelCorrection.upper_moments

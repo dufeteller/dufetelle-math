@@ -82,6 +82,8 @@ norm tends to $Q_b(d)/(b\|d\|_{dv/v}^2)$. Uniform positive coercivity
 fails at equality and even monotonicity fails above it. This concerns
 one particular metric and does not disprove uniqueness.
 
+The [rank-one correction](LEVEL_CORRECTION.md) changes the metric and exceeds this threshold.
+
 ## Formal scope
 
 The Lean module LogLevel verifies the Riccati equation, the one-sided
