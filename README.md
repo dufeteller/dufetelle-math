@@ -6,7 +6,8 @@ stochastic models. It builds on Mathlib’s measures, probability spaces,
 function spaces and integration theory. The project maintains its own
 mathematical interfaces, checked proofs and scientific documentation.
 
-[DufetelleMath 2.4.0 release](https://github.com/dufeteller/dufetelle-math/releases/tag/v2.4.0) ·
+**Version 2.5.0:** [release notes](docs/RELEASE_2.5.0.md) ·
+[Previous 2.4.0 release](https://github.com/dufeteller/dufetelle-math/releases/tag/v2.4.0) ·
 [Version 2.0.0 API reference](https://dufeteller.github.io/dufetelle-math/)
 
 ## Start here
@@ -17,6 +18,7 @@ mathematical interfaces, checked proofs and scientific documentation.
 | Use a Lean theorem | [Minimal example](#reuse-a-result-in-lean) and [import guide](docs/IMPORTS.md) |
 | Understand the calibrated models | [Model assumptions and conclusions](#lsv-theorems) |
 | Find a numbered result from the LSV calibration papers | [French and English statements mapped to Lean proofs](docs/RESULTATS_CALIBRATION.md) |
+| Explore Recalibration LSV V13 | [Scope of §19.1](docs/RECALIBRATION_V13.md) and [580 results by section](docs/RECALIBRATION_V13_RESULTS.tsv) |
 | Retrieve and verify results from an assistant | [Local knowledge interface](AI/README.md) |
 | Migrate an existing proof | [Compatibility and migration](docs/MIGRATION_2.0.md) |
 
@@ -57,7 +59,13 @@ marginals. The fixed-moment law comparison establishes equality of path
 distributions in its prescribed marginal class. The nonlinear comparisons
 cover the certified regular or entropy classes on periodic domains.
 
-Version 2.4.0 adds [general LSV calibration](docs/CALIBRATION_V5.md)
+Version 2.5.0 integrates 580 selected scientific catalogue entries from
+Recalibration LSV V13 (572 theorems and 8 definitions), bringing the curated
+catalogue to 774 entries. Import `DufetelleMath.MathematicalFinance.RecalibrationV13`
+for the common entry point, or use the module in each [catalogue entry](docs/RECALIBRATION_V13.md).
+The selection is not a claim that the entire V13 manuscript has been formalized.
+
+Version 2.4.0 added [general LSV calibration](docs/CALIBRATION_V5.md)
 and [CIR calibration without the Feller condition](docs/CALIBRATION_CIR.md).
 The [result guide](docs/RESULTATS_CALIBRATION.md) connects the numbered
 results in four texts to their Lean declarations. Use
@@ -141,8 +149,11 @@ Install Git, Python 3.11 or later and Elan. The [toolchain](lean-toolchain) and
 ZIP supports the build. For the full verification script, use a Git checkout
 so the audit can read the commit and the list of tracked files.
 
+After publication of the v2.5.0 tag, use the following reproducible checkout.
+Before publication, use the exact verified candidate commit instead.
+
 ```sh
-git clone --branch v2.4.0 https://github.com/dufeteller/dufetelle-math.git
+git clone --branch v2.5.0 https://github.com/dufeteller/dufetelle-math.git
 cd dufetelle-math
 ./scripts/bootstrap.sh
 lake exe cache get
@@ -157,14 +168,14 @@ configured modules and audits transitive axioms using the standard list
 Generate a local API reference with `python3 scripts/build_documentation.py`.
 The [documentation notes](docs/README.md) give the entry paths.
 
-To use DufetelleMath 2.4.0 in another Lean project with the same toolchain,
+Once the v2.5.0 tag is published, to use DufetelleMath 2.5.0 in another Lean project with the same toolchain,
 add this dependency to `lakefile.toml` and run `lake update`.
 
 ```toml
 [[require]]
 name = "DufetelleMath"
 git = "https://github.com/dufeteller/dufetelle-math.git"
-rev = "v2.4.0"
+rev = "v2.5.0"
 ```
 
 ## Citation and licence
@@ -175,7 +186,9 @@ or commit used. To identify the paper behind a result, run
 See [result citations](science/BIBLIOGRAPHY.md) and
 [download BibTeX](science/DufetelleMath.bib).
 
-[CITATION.cff](CITATION.cff) describes [version 2.4.0 on Zenodo](https://doi.org/10.5281/zenodo.25682936). Earlier releases have
+[CITATION.cff](CITATION.cff) describes version 2.5.0. Until a version-specific
+Zenodo record is assigned, cite the exact Git release or commit and the concept DOI.
+The [2.4.0 record](https://doi.org/10.5281/zenodo.25682936) is for that earlier version only. Earlier releases have
 their own Zenodo records, including [2.3.0](https://doi.org/10.5281/zenodo.25446612), [2.0.0](https://zenodo.org/records/24922730)
 (DOI `10.5281/zenodo.24922730`) and [1.0.0](https://doi.org/10.5281/zenodo.24694796).
 Use the [concept DOI](https://doi.org/10.5281/zenodo.24694795) to refer to the project across releases.

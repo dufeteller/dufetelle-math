@@ -1,0 +1,100 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+
+Author: Romain Dufetelle
+https://github.com/dufeteller/dufetelle-math
+-/
+
+import DufetelleMath.MathematicalFinance.CIRMovingLightForward
+import DufetelleMath.MathematicalFinance.CIRPhysicalProbability
+
+/-! The physical joint equation with the scalar and covariance representatives of the solution. -/
+open Filter MeasureTheory Set
+open scoped ENNReal
+
+set_option autoImplicit false
+set_option quotPrecheck false
+set_option Elab.async false
+set_option backward.isDefEq.respectTransparency false
+
+namespace DufetelleMath.MathematicalFinance
+
+open BanachLSV
+
+attribute [local instance] cirUniformRankedHeavyGraphGroup cirUniformRankedHeavyGraphSpace
+
+open DufetelleMath.Analysis
+
+variable {ν rate T : ℝ} (hν : 1 < ν) (hr : 0 < rate) (hT : 0 < T)
+  [ι₀ : ∀ i : ℤ, IsLocallyFiniteMeasure (cirEnergyMeasure ν rate (i : ℝ) false)]
+  [ι₁ : ∀ i : ℤ, IsLocallyFiniteMeasure (cirEnergyMeasure ν rate (i : ℝ) true)]
+  (n : ℕ) (a : ℝ) (q c : ℕ → ℝ → ℝ → ℝ)
+
+local notation "τ" => volume.restrict (Ioc 0 T)
+local notation "Θ" => Icc (0 : ℝ) T
+local notation "μ" => cirEnergyMeasure ν rate ((0 : ℤ) : ℝ) false
+local notation "Z" => cirScalarBochnerJetDomain hT.le (n+1)
+local notation "X" => @cirPairedEnergyJet ν rate T hν hr hT.le ι₀ ι₁ n
+local notation "J" => @cirPairedFluxJet ν rate T hν hr ι₀ ι₁ n
+local notation "E" => cirCovarianceSourceValueJet c q
+local notation "F[" U "]" => cirFluxJetCoord hν hr false (n+1) (U).val.1 0 (0 : ℤ)
+local notation "G[" x "]" => (cirEnergyJetCoord hν hr hT.le false (n+1) 0 (0 : ℤ) (x).val.1).val.2
+local notation "Rep[" hs "," z "," t "]" =>
+  scalarPriceRepresentative hT.le hs z (clampTimeInterval hT.le t)
+
+local notation "Eqn" => (∀ i : ℤ, CIRPhysicalJetEquation ν rate (i : ℝ) T)
+local notation "U" => @IsCIRPhysicalStateSolution ν rate T hν hr hT.le ι₀ ι₁ n
+local notation "L[" x "]" => cirEnergyJetCoord hν hr hT.le false (n+1) 0 (0 : ℤ) (x).val.1
+local notation "Graph" => cirEnergyJetGraph (ν := ν) (rate := rate) hT.le false (0 : ℤ)
+local notation "Zero" => cirJetZeroGraph (T := T) (ν := ν) (rate := rate) false (0 : ℤ)
+local notation "Tr" => cirJetTrace (ν := ν) (rate := rate) hT.le false (0 : ℤ)
+
+/-- The joint equation uses exactly the profiles read from the two scalar jets. -/
+def IsCIRStateForwardEquation (hs : 2 ≤ n+1) (ξ : ℝ) (p : ℝ → ℝ → ℝ)
+    (x : X) (w y : Z) : Prop :=
+  IsCIRPhysicalForwardEquation hT ν rate ξ
+    (fun t z => a * (1 + Rep[hs,w,t] z))
+    (fun t z => c 0 t z * (1 + Rep[hs,y,t] z))
+    (cirPhysicalStateLaw hν hr hT n p x)
+
+theorem IsCIRPhysicalStateSolution.forward_of_signed (hs : 2 ≤ n+1) (ξ : ℝ) {Q C : ℝ} (p : ℝ → ℝ → ℝ)
+    (stationary : Bool) (R : Eqn)
+    (hq : IsCIRBoundedPriceJet τ q (n+1) Q) (hc : IsCIRBoundedPriceJet τ c (n+2) C)
+    (hrf : HasCIRMovingLightReference hν hr ξ ((0 : ℤ) : ℝ) a q c stationary p (R (0 : ℤ)))
+    (hp : ∀ t : Θ, IsCIRProbabilityReference ν rate (p t.val))
+    (x : X) (w y : Z) (center f : J) (hsol : U R f x)
+    (hn : IsCIRNonnegativeState hν hr hT n x)
+    (hdef : ∀ᵐ t ∂τ, IsCIRLightCenterAt hν hr ξ ((0 : ℤ) : ℝ) a (q 0 t) (c 0 t) stationary (F[center] t))
+    (hpair : ∀ᵐ t ∂τ, IsCIRLightFluxDecomposition hν hr ((0 : ℤ) : ℝ) a (q 0 t) (c 0 t) (E 0 t)
+      Rep[hs,w,t] Rep[hs,y,t] (G[x] t) (F[center] t) (F[f] t)) :
+    IsCIRStateForwardEquation hν hr hT n a c hs ξ p x w y := by
+  have h₀ := IsCIRPhysicalStateSolution.light hν hr hT.le n R hsol (0 : ℤ)
+  let g : Zero := h₀.choose
+  have hx : L[x] = Tr g := h₀.choose_spec.1
+  have h₁ := (congrArg (fun u : Graph => ∀ᵐ t ∂τ,
+    IsCIRLightFluxDecomposition hν hr ((0 : ℤ) : ℝ) a (q 0 t) (c 0 t) (E 0 t) Rep[hs,w,t] Rep[hs,y,t]
+      (u.val.2 t) (F[center] t) (F[f] t)) hx).mp hpair
+  let K := 2 * (Real.sqrt (Real.exp (-Real.sqrt 2)))⁻¹
+  let b := fun z : Z => K * cirScalarTimeJetNorm (s := n+1) hT.le z
+  refine HasCIRMovingLightReference.forward hν hr ξ ((0 : ℤ) : ℝ) hT n a q c
+    (ε := max (b w) (b y)) p stationary (R 0) hq hc hrf
+    (fun t => Rep[hs,w,t]) (fun t => Rep[hs,y,t]) g F[center] F[f] h₀.choose_spec.2
+    (fun t => contDiff_scalarPriceRepresentative hT.le hs w (clampTimeInterval hT.le t))
+    (fun t => contDiff_scalarPriceRepresentative hT.le hs y (clampTimeInterval hT.le t))
+    ?_ hdef h₁ Int.cast_zero (cirPhysicalStateLaw hν hr hT n p x) ?_
+  · intro t z
+    have hw := scalarPriceRepresentative_value_deriv_le hT.le hs w (clampTimeInterval hT.le t) z
+    have hy := scalarPriceRepresentative_value_deriv_le hT.le hs y (clampTimeInterval hT.le t) z
+    have h₁' := le_max_left (b w) (b y)
+    have h₂' := le_max_right (b w) (b y)
+    exact ⟨hw.1.trans h₁',hw.2.trans h₁',hy.1.trans h₂',hy.2.trans h₂'⟩
+  · intro t
+    refine ⟨hp t,?_,?_⟩
+    · exact (congrArg (fun u : Graph => ∀ᵐ z ∂μ, 0 ≤ 1 + u.val.1 t z) hx).mp (hn t 0).1
+    · exact congrArg (fun u : Graph => (cirPriceGammaLaw ν rate (p t.val)).withDensity
+        (fun z => ENNReal.ofReal (1 + u.val.1 t z))) hx
+
+end DufetelleMath.MathematicalFinance

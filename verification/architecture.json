@@ -13,6 +13,7 @@
     "DufetelleMath.MathematicalFinance": "finance",
     "Foundations": "foundation-entry",
     "Foundations.FiniteSums": "algebra",
+    "Foundations.Optimization": "algebra",
     "Foundations.Analysis": "analysis",
     "Foundations.MeasureTheory": "measure-theory",
     "Foundations.Probability": "probability",
