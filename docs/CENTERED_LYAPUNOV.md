@@ -150,3 +150,5 @@ The result is conditional. In particular a singular reference
 price score can violate both tests in the wings. No implication
 from (H), (L), (C) alone or verification for all six families
 is asserted. These calculations are analytical, not Lean-certified.
+
+[Marginal score cancellation](PRICE_SCORE_CANCEL.md) integrates the exact ratio derivative and handles a nonseparable scalar family under additional comparison hypotheses.
