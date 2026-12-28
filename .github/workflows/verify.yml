@@ -15,9 +15,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify:
+  compile-1:
+    name: Compile library batch 1/6
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: 4
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -38,8 +41,478 @@ jobs:
           ./scripts/bootstrap.sh
           lake exe cache get
 
+      - name: Compile batch 1 in dependency order
+        env:
+          BUILD_BATCH: "1"
+          BUILD_BATCH_COUNT: "6"
+        shell: bash
+        run: |
+          python3 scripts/audit_sources.py
+          python3 - <<'PY' 2>&1 | tee verification/local/ci-compile-batch.log
+          import graphlib
+          import json
+          import os
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, "scripts")
+          from library_inventory import build, project_sources
+          sources = project_sources()
+          audit = json.loads(Path("verification/local/source-audit/module-dependency-graph.json").read_text())
+          imports = {row["module"]: row["imports"] for row in audit["modules"]}
+          graph = {module: sorted(dep for dep in imports[module] if dep in sources)
+                   for module in sources}
+          order = list(graphlib.TopologicalSorter(graph).static_order())
+          assert len(order) == len(sources) and set(order) == set(sources)
+          batch = int(os.environ["BUILD_BATCH"])
+          batches = int(os.environ["BUILD_BATCH_COUNT"])
+          lo, hi = len(order) * (batch - 1) // batches, len(order) * batch // batches
+          print(f"Compiling batch {batch}/{batches}: modules {lo + 1}–{hi} of {len(order)}", flush=True)
+          build({module: sources[module] for module in order[lo:hi]})
+          print(f"Verified compilation batch {batch}/{batches}: {hi}/{len(order)} modules", flush=True)
+          PY
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          log = Path('verification/local/ci-compile-batch.log').read_text(encoding='utf-8')
+          if re.search(r"warning: [^\n]*declaration uses .?sorry\b", log) or 'PANIC' in log:
+              raise SystemExit('Compile batch contains a proof hole or compiler PANIC')
+          PY
+
+      - name: Save compiled Lean checkpoint
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/build
+          key: dfm-verify-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-batch-1
+
+  compile-2:
+    name: Compile library batch 2/6
+    needs: compile-1
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: 4
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned Lean toolchain
+        uses: leanprover/lean-action@f061402b660e0c34644504b324e830f2991d4865 # v1.6.1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+
+      - name: Fetch pinned Mathlib and its cache
+        run: |
+          ./scripts/bootstrap.sh
+          lake exe cache get
+
+      - name: Restore preceding verified build checkpoint
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/build
+          key: dfm-verify-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-batch-1
+          fail-on-cache-miss: true
+
+      - name: Compile batch 2 in dependency order
+        env:
+          BUILD_BATCH: "2"
+          BUILD_BATCH_COUNT: "6"
+        shell: bash
+        run: |
+          python3 scripts/audit_sources.py
+          python3 - <<'PY' 2>&1 | tee verification/local/ci-compile-batch.log
+          import graphlib
+          import json
+          import os
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, "scripts")
+          from library_inventory import build, project_sources
+          sources = project_sources()
+          audit = json.loads(Path("verification/local/source-audit/module-dependency-graph.json").read_text())
+          imports = {row["module"]: row["imports"] for row in audit["modules"]}
+          graph = {module: sorted(dep for dep in imports[module] if dep in sources)
+                   for module in sources}
+          order = list(graphlib.TopologicalSorter(graph).static_order())
+          assert len(order) == len(sources) and set(order) == set(sources)
+          batch = int(os.environ["BUILD_BATCH"])
+          batches = int(os.environ["BUILD_BATCH_COUNT"])
+          lo, hi = len(order) * (batch - 1) // batches, len(order) * batch // batches
+          print(f"Compiling batch {batch}/{batches}: modules {lo + 1}–{hi} of {len(order)}", flush=True)
+          build({module: sources[module] for module in order[lo:hi]})
+          print(f"Verified compilation batch {batch}/{batches}: {hi}/{len(order)} modules", flush=True)
+          PY
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          log = Path('verification/local/ci-compile-batch.log').read_text(encoding='utf-8')
+          if re.search(r"warning: [^\n]*declaration uses .?sorry\b", log) or 'PANIC' in log:
+              raise SystemExit('Compile batch contains a proof hole or compiler PANIC')
+          PY
+
+      - name: Save compiled Lean checkpoint
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/build
+          key: dfm-verify-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-batch-2
+
+  compile-3:
+    name: Compile library batch 3/6
+    needs: compile-2
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: 4
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned Lean toolchain
+        uses: leanprover/lean-action@f061402b660e0c34644504b324e830f2991d4865 # v1.6.1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+
+      - name: Fetch pinned Mathlib and its cache
+        run: |
+          ./scripts/bootstrap.sh
+          lake exe cache get
+
+      - name: Restore preceding verified build checkpoint
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/build
+          key: dfm-verify-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-batch-2
+          fail-on-cache-miss: true
+
+      - name: Compile batch 3 in dependency order
+        env:
+          BUILD_BATCH: "3"
+          BUILD_BATCH_COUNT: "6"
+        shell: bash
+        run: |
+          python3 scripts/audit_sources.py
+          python3 - <<'PY' 2>&1 | tee verification/local/ci-compile-batch.log
+          import graphlib
+          import json
+          import os
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, "scripts")
+          from library_inventory import build, project_sources
+          sources = project_sources()
+          audit = json.loads(Path("verification/local/source-audit/module-dependency-graph.json").read_text())
+          imports = {row["module"]: row["imports"] for row in audit["modules"]}
+          graph = {module: sorted(dep for dep in imports[module] if dep in sources)
+                   for module in sources}
+          order = list(graphlib.TopologicalSorter(graph).static_order())
+          assert len(order) == len(sources) and set(order) == set(sources)
+          batch = int(os.environ["BUILD_BATCH"])
+          batches = int(os.environ["BUILD_BATCH_COUNT"])
+          lo, hi = len(order) * (batch - 1) // batches, len(order) * batch // batches
+          print(f"Compiling batch {batch}/{batches}: modules {lo + 1}–{hi} of {len(order)}", flush=True)
+          build({module: sources[module] for module in order[lo:hi]})
+          print(f"Verified compilation batch {batch}/{batches}: {hi}/{len(order)} modules", flush=True)
+          PY
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          log = Path('verification/local/ci-compile-batch.log').read_text(encoding='utf-8')
+          if re.search(r"warning: [^\n]*declaration uses .?sorry\b", log) or 'PANIC' in log:
+              raise SystemExit('Compile batch contains a proof hole or compiler PANIC')
+          PY
+
+      - name: Save compiled Lean checkpoint
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/build
+          key: dfm-verify-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-batch-3
+
+  compile-4:
+    name: Compile library batch 4/6
+    needs: compile-3
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: 4
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned Lean toolchain
+        uses: leanprover/lean-action@f061402b660e0c34644504b324e830f2991d4865 # v1.6.1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+
+      - name: Fetch pinned Mathlib and its cache
+        run: |
+          ./scripts/bootstrap.sh
+          lake exe cache get
+
+      - name: Restore preceding verified build checkpoint
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/build
+          key: dfm-verify-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-batch-3
+          fail-on-cache-miss: true
+
+      - name: Compile batch 4 in dependency order
+        env:
+          BUILD_BATCH: "4"
+          BUILD_BATCH_COUNT: "6"
+        shell: bash
+        run: |
+          python3 scripts/audit_sources.py
+          python3 - <<'PY' 2>&1 | tee verification/local/ci-compile-batch.log
+          import graphlib
+          import json
+          import os
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, "scripts")
+          from library_inventory import build, project_sources
+          sources = project_sources()
+          audit = json.loads(Path("verification/local/source-audit/module-dependency-graph.json").read_text())
+          imports = {row["module"]: row["imports"] for row in audit["modules"]}
+          graph = {module: sorted(dep for dep in imports[module] if dep in sources)
+                   for module in sources}
+          order = list(graphlib.TopologicalSorter(graph).static_order())
+          assert len(order) == len(sources) and set(order) == set(sources)
+          batch = int(os.environ["BUILD_BATCH"])
+          batches = int(os.environ["BUILD_BATCH_COUNT"])
+          lo, hi = len(order) * (batch - 1) // batches, len(order) * batch // batches
+          print(f"Compiling batch {batch}/{batches}: modules {lo + 1}–{hi} of {len(order)}", flush=True)
+          build({module: sources[module] for module in order[lo:hi]})
+          print(f"Verified compilation batch {batch}/{batches}: {hi}/{len(order)} modules", flush=True)
+          PY
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          log = Path('verification/local/ci-compile-batch.log').read_text(encoding='utf-8')
+          if re.search(r"warning: [^\n]*declaration uses .?sorry\b", log) or 'PANIC' in log:
+              raise SystemExit('Compile batch contains a proof hole or compiler PANIC')
+          PY
+
+      - name: Save compiled Lean checkpoint
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/build
+          key: dfm-verify-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-batch-4
+
+  compile-5:
+    name: Compile library batch 5/6
+    needs: compile-4
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: 4
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned Lean toolchain
+        uses: leanprover/lean-action@f061402b660e0c34644504b324e830f2991d4865 # v1.6.1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+
+      - name: Fetch pinned Mathlib and its cache
+        run: |
+          ./scripts/bootstrap.sh
+          lake exe cache get
+
+      - name: Restore preceding verified build checkpoint
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/build
+          key: dfm-verify-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-batch-4
+          fail-on-cache-miss: true
+
+      - name: Compile batch 5 in dependency order
+        env:
+          BUILD_BATCH: "5"
+          BUILD_BATCH_COUNT: "6"
+        shell: bash
+        run: |
+          python3 scripts/audit_sources.py
+          python3 - <<'PY' 2>&1 | tee verification/local/ci-compile-batch.log
+          import graphlib
+          import json
+          import os
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, "scripts")
+          from library_inventory import build, project_sources
+          sources = project_sources()
+          audit = json.loads(Path("verification/local/source-audit/module-dependency-graph.json").read_text())
+          imports = {row["module"]: row["imports"] for row in audit["modules"]}
+          graph = {module: sorted(dep for dep in imports[module] if dep in sources)
+                   for module in sources}
+          order = list(graphlib.TopologicalSorter(graph).static_order())
+          assert len(order) == len(sources) and set(order) == set(sources)
+          batch = int(os.environ["BUILD_BATCH"])
+          batches = int(os.environ["BUILD_BATCH_COUNT"])
+          lo, hi = len(order) * (batch - 1) // batches, len(order) * batch // batches
+          print(f"Compiling batch {batch}/{batches}: modules {lo + 1}–{hi} of {len(order)}", flush=True)
+          build({module: sources[module] for module in order[lo:hi]})
+          print(f"Verified compilation batch {batch}/{batches}: {hi}/{len(order)} modules", flush=True)
+          PY
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          log = Path('verification/local/ci-compile-batch.log').read_text(encoding='utf-8')
+          if re.search(r"warning: [^\n]*declaration uses .?sorry\b", log) or 'PANIC' in log:
+              raise SystemExit('Compile batch contains a proof hole or compiler PANIC')
+          PY
+
+      - name: Save compiled Lean checkpoint
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/build
+          key: dfm-verify-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-batch-5
+
+  compile-6:
+    name: Compile library batch 6/6
+    needs: compile-5
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: 4
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned Lean toolchain
+        uses: leanprover/lean-action@f061402b660e0c34644504b324e830f2991d4865 # v1.6.1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+
+      - name: Fetch pinned Mathlib and its cache
+        run: |
+          ./scripts/bootstrap.sh
+          lake exe cache get
+
+      - name: Restore preceding verified build checkpoint
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/build
+          key: dfm-verify-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-batch-5
+          fail-on-cache-miss: true
+
+      - name: Compile batch 6 in dependency order
+        env:
+          BUILD_BATCH: "6"
+          BUILD_BATCH_COUNT: "6"
+        shell: bash
+        run: |
+          python3 scripts/audit_sources.py
+          python3 - <<'PY' 2>&1 | tee verification/local/ci-compile-batch.log
+          import graphlib
+          import json
+          import os
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, "scripts")
+          from library_inventory import build, project_sources
+          sources = project_sources()
+          audit = json.loads(Path("verification/local/source-audit/module-dependency-graph.json").read_text())
+          imports = {row["module"]: row["imports"] for row in audit["modules"]}
+          graph = {module: sorted(dep for dep in imports[module] if dep in sources)
+                   for module in sources}
+          order = list(graphlib.TopologicalSorter(graph).static_order())
+          assert len(order) == len(sources) and set(order) == set(sources)
+          batch = int(os.environ["BUILD_BATCH"])
+          batches = int(os.environ["BUILD_BATCH_COUNT"])
+          lo, hi = len(order) * (batch - 1) // batches, len(order) * batch // batches
+          print(f"Compiling batch {batch}/{batches}: modules {lo + 1}–{hi} of {len(order)}", flush=True)
+          build({module: sources[module] for module in order[lo:hi]})
+          print(f"Verified compilation batch {batch}/{batches}: {hi}/{len(order)} modules", flush=True)
+          PY
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          log = Path('verification/local/ci-compile-batch.log').read_text(encoding='utf-8')
+          if re.search(r"warning: [^\n]*declaration uses .?sorry\b", log) or 'PANIC' in log:
+              raise SystemExit('Compile batch contains a proof hole or compiler PANIC')
+          PY
+
+      - name: Save compiled Lean checkpoint
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/build
+          key: dfm-verify-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-batch-6
+
+  verify:
+    needs: compile-6
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: 4
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned Lean toolchain
+        uses: leanprover/lean-action@f061402b660e0c34644504b324e830f2991d4865 # v1.6.1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+
+      - name: Fetch pinned Mathlib and its cache
+        run: |
+          ./scripts/bootstrap.sh
+          lake exe cache get
+
+      - name: Restore fully compiled library
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/build
+          key: dfm-verify-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-batch-6
+          fail-on-cache-miss: true
+
       - name: Build and verify the library
-        run: ./scripts/verify.sh
+        run: |
+          # Keep the existing verifier unchanged; show its latest build output periodically.
+          (while sleep 60; do
+            if [ -f verification/local/build.txt ]; then
+              tail -n 3 verification/local/build.txt
+            fi
+          done) &
+          sampler=$!
+          trap 'kill "$sampler" 2>/dev/null || true' EXIT
+          ./scripts/verify.sh
 
   independent-client:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
