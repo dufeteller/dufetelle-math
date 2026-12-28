@@ -19,6 +19,7 @@ import LSV.Calibration.Comparison.FactorResolvent
 import LSV.Calibration.Comparison.Frequency
 import LSV.Calibration.Comparison.Fredholm
 import LSV.Calibration.Comparison.ForcedEnergy
+import LSV.Calibration.Comparison.HeatPotential
 import LSV.Calibration.Comparison.InitialTrace
 import LSV.Calibration.Comparison.LawComparison
 import LSV.Calibration.Comparison.LogVariance

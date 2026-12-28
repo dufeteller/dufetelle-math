@@ -103,3 +103,6 @@ open LSV.Calibration.Comparison
 
 #check @LSV.Calibration.Comparison.CriticalProxy.critical_loss
 #check @LSV.Calibration.Comparison.CriticalProxy.sixth_moment
+
+#check @LSV.Calibration.Comparison.HeatPotential.potential_estimate
+#check @LSV.Calibration.Comparison.HeatPotential.zero_energy

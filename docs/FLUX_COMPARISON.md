@@ -162,6 +162,8 @@ The [local transport proxy](TRANSPORT_PROXY.md) permits unbounded centers and re
 
 The [critical integral criterion](CRITICAL_PROXY.md) replaces continuity with bounds on conditional test fluxes and identifies the exponent gap.
 
+The [heat potential test](HEAT_POTENTIAL.md) permits integrable losses with uniformly small short-time heat averages.
+
 ## Verification and provenance
 
 ```sh
