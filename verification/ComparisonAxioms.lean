@@ -379,3 +379,9 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.target_tilt_split
 #check @LSV.Calibration.Comparison.BlowUp.target_tilt_absorb
 #check @LSV.Calibration.Comparison.BlowUp.target_tilt_average
+#check @LSV.Calibration.Comparison.BlowUp.bump_slope_bounds
+#check @LSV.Calibration.Comparison.BlowUp.bump_gap_center
+#check @LSV.Calibration.Comparison.BlowUp.bump_gap_near
+#check @LSV.Calibration.Comparison.BlowUp.affine_tilt_gap
+#check @LSV.Calibration.Comparison.BlowUp.tilt_translate_bound
+#check @LSV.Calibration.Comparison.BlowUp.tilt_translate_mass

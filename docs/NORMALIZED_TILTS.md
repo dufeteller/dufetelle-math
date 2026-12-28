@@ -55,6 +55,8 @@ or price.
 
 ## Missing comparison
 
+[An explicit smooth target](TILT_OBSTRUCTION.md) shows that uniform interval coverage by these tilts fails even under (H).
+
 The estimate would control an annulus if the mixture of tilted
 marginals had a suitable lower density there. The bound on the
 average variance of the tilted laws does not itself imply that

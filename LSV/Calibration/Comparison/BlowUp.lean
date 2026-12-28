@@ -26,7 +26,7 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 A lower supporting function suffices, even for a nondifferentiable norm.
 -/
 
-open Set MeasureTheory
+open Set MeasureTheory Filter
 
 set_option autoImplicit false
 
@@ -1152,5 +1152,59 @@ theorem target_tilt_average {Ω : Type*} [MeasurableSpace Ω]
   have ht := integral_mono hd (ha.add (hv.const_mul B)) (fun x => h x)
   simpa only [Pi.add_apply, integral_add ha (hv.const_mul B),
     integral_const, smul_eq_mul, integral_const_mul] using ht
+
+
+/-- The spatial scale used in the obstruction to ordinary price tilts. -/
+noncomputable def bumpScale (x : ℝ) : ℝ :=
+  x + 1/(2*(1+(x-10)^2)) - 1/202
+
+theorem bump_slope_bounds (u : ℝ) :
+    1/2 ≤ 1-u/(1+u^2)^2 ∧ 1-u/(1+u^2)^2 ≤ 3/2 := by
+  constructor <;> field_simp <;>
+    linarith [sq_nonneg (u-1), sq_nonneg (u+1), sq_nonneg u, sq_nonneg (u^2)]
+
+theorem bump_gap_center :
+    3 < (bumpScale 10)^2 -
+      ((bumpScale (10-1))^2+(bumpScale (10+1))^2)/2 := by
+  norm_num [bumpScale]
+
+theorem bump_gap_near :
+    ∀ᶠ x : ℝ in nhds 10, 3 < (bumpScale x)^2 -
+      ((bumpScale (x-1))^2+(bumpScale (x+1))^2)/2 := by
+  have hc : Continuous bumpScale := by
+    unfold bumpScale
+    fun_prop (disch := intro x; positivity)
+  have h : Continuous (fun x : ℝ => (bumpScale x)^2 -
+      ((bumpScale (x-1))^2+(bumpScale (x+1))^2)/2) := by
+    fun_prop
+  exact h.continuousAt.eventually (lt_mem_nhds bump_gap_center)
+
+/-- The affine tilt cancels from the gap between a point and
+the average of its two translates. -/
+theorem affine_tilt_gap {t m l r : ℝ} (ht : 0 < t)
+    (hg : 3 < m-(l+r)/2) (x k : ℝ) :
+    k*x-m/(2*t)+3/(2*t) <
+      ((k*(x-1)-l/(2*t))+(k*(x+1)-r/(2*t)))/2 := by
+  field_simp
+  linarith
+
+theorem tilt_translate_bound {a b c d : ℝ} (h : a+d ≤ (b+c)/2) :
+    Real.exp a ≤ Real.exp (-d) * (Real.exp b + Real.exp c) := by
+  rw [← div_le_iff₀' (Real.exp_pos _), ← Real.exp_sub]
+  rcases le_total b c with hbc | hbc
+  · exact (Real.exp_le_exp.mpr (by linarith : a - -d ≤ c)).trans
+      (le_add_of_nonneg_left (Real.exp_pos _).le)
+  · exact (Real.exp_le_exp.mpr (by linarith : a - -d ≤ b)).trans
+      (le_add_of_nonneg_right (Real.exp_pos _).le)
+
+theorem tilt_translate_mass {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    {f l r : Ω → ℝ} {K : ℝ} (hk : 0 ≤ K) (hf : Integrable f μ)
+    (hl : Integrable l μ) (hr : Integrable r μ)
+    (hp : ∀ x, f x ≤ K*(l x+r x))
+    (hL : (∫ x, l x ∂μ) ≤ 1) (hR : (∫ x, r x ∂μ) ≤ 1) :
+    (∫ x, f x ∂μ) ≤ 2*K := by
+  have h := integral_mono hf ((hl.add hr).const_mul K) hp
+  simp only [Pi.add_apply, integral_const_mul, integral_add hl hr] at h
+  linarith [mul_le_mul_of_nonneg_left hL hk, mul_le_mul_of_nonneg_left hR hk]
 
 end LSV.Calibration.Comparison.BlowUp
