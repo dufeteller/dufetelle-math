@@ -137,3 +137,6 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.ThreeLevelMetric.middle_det
 #check @LSV.Calibration.Comparison.ThreeLevelMetric.positive_shear
 #check @LSV.Calibration.Comparison.ThreeLevelMetric.choose_scale
+#check @LSV.Calibration.Comparison.UnboundedLevel.signed_product
+#check @LSV.Calibration.Comparison.UnboundedLevel.inverse_level_gap
+#check @LSV.Calibration.Comparison.UnboundedLevel.second_spatial_gap

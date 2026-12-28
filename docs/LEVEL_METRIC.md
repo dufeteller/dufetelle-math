@@ -9,6 +9,8 @@ constant almost everywhere. No similarity or initial regularity is needed.
 The case of a constant multiplier follows from the heat equation.
 Take $a<b$ below.
 
+The [inverse-level approach](UNBOUNDED_LEVEL.md) allows an unbounded range under a reference-law condition.
+
 ## Coercivity on the level interval
 
 Write $F(v)=P(V_0\le v)$ and $G(v)=H(V_0\le v)$ for $a<v<b$.
