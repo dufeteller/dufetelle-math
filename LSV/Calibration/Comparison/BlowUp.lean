@@ -820,4 +820,28 @@ theorem score_density_lower {g b : ℝ} (hg : 0 < g)
       Real.exp_le_exp.mpr (by linarith)
     _ = g := Real.exp_log hg
 
+
+/-- Outside the price-dependent interval the squared excess pays
+the entire price penalty in the conditional tail estimate. -/
+theorem conditional_tail_excess {d l : ℝ} (hl : 0 ≤ l) (hd : l ≤ d) :
+    (d-l)^2 ≤ d^2-l^2 := by
+  linarith [mul_nonneg hl (sub_nonneg.mpr hd)]
+
+theorem conditional_tail_slope {b L C : ℝ} (hb : 0 ≤ b)
+    (hs : C ≤ b*L^2) {d z : ℝ} (hl : 0 ≤ L*z) (hd : L*z ≤ d) :
+    Real.exp (b*(d-L*z)^2+C*z^2) ≤ Real.exp (b*d^2) := by
+  apply Real.exp_le_exp.mpr
+  linarith [mul_le_mul_of_nonneg_left (conditional_tail_excess hl hd) hb,
+    mul_le_mul_of_nonneg_right hs (sq_nonneg z)]
+
+/-- Recenter a conditional exponential square bound. -/
+theorem conditional_tail_recenter (v m a : ℝ) :
+    (v-m)^2 ≤ 2*(v-a)^2+2*(m-a)^2 := by
+  linarith [sq_nonneg (v+m-2*a)]
+
+/-- The extra score factor needs only second moments on time slabs. -/
+theorem conditional_slab_product (h p : ℝ) :
+    (1+h)*(1+h+p) ≤ 2*(1+h)^2+p^2 := by
+  linarith [sq_nonneg (1+h-p), sq_nonneg (1+h), sq_nonneg p]
+
 end LSV.Calibration.Comparison.BlowUp

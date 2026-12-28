@@ -332,3 +332,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.score_large_gradient
 #check @LSV.Calibration.Comparison.BlowUp.score_anchor_growth
 #check @LSV.Calibration.Comparison.BlowUp.score_density_lower
+#check @LSV.Calibration.Comparison.BlowUp.conditional_tail_excess
+#check @LSV.Calibration.Comparison.BlowUp.conditional_tail_slope
+#check @LSV.Calibration.Comparison.BlowUp.conditional_tail_recenter
+#check @LSV.Calibration.Comparison.BlowUp.conditional_slab_product

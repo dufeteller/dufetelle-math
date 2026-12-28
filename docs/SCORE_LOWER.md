@@ -1,5 +1,7 @@
 # Gaussian lower bound from the reference score
 
+[Conditional tails](CONDITIONAL_TAIL.md) give an alternative multiplier hypothesis under a second moment bound on the logarithmic score integral.
+
 ## Strengthened conditional comparison
 
 In [reference transfer](REFERENCE_TRANSFER.md) remove the assumed
