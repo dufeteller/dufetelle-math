@@ -251,3 +251,5 @@ The competitor lower bound and at most linear upper loss, the
 reference section estimates, unit factor diffusion and bounded
 drift are additional restrictions. It does not settle the
 primitive (H), (L), (C) question.
+
+[Removing the upper mean test](NO_UPPER_MEAN_TEST.md) avoids the inverse gap on factor terms and gives a fixed-center version without competitor tests.
