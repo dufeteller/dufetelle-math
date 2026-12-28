@@ -1,0 +1,43 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+https://github.com/dufeteller/dufetelle-math
+-/
+
+import DufetelleMath.MathematicalFinance.FluxComparison
+import Examples.FluxComparison
+
+open Lean Elab Command
+
+/-! Audit all declarations in the comparison modules, including helpers. -/
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let allowed := [`propext, `Classical.choice, `Quot.sound]
+  let mut count : Nat := 0
+  for (name, _) in env.constants.toList do
+    if let some index := env.getModuleIdxFor? name then
+      let moduleName := env.allImportedModuleNames[index.toNat]!
+      if (`LSV.Calibration.Comparison).isPrefixOf moduleName || moduleName == `Examples.FluxComparison then
+        count := count + 1
+        for dependency in ← collectAxioms name do
+          unless allowed.contains dependency do
+            logError m!"{name} uses an unexpected axiom: {dependency}"
+  if count == 0 then
+    throwError "No comparison declarations were loaded"
+  logInfo m!"Audited the transitive axioms of {count} comparison declarations"
+
+open LSV.Calibration.Comparison
+
+#check @v5_law_flux_stability
+#check @v5_law_price_stability
+#check @v5_density_flux_stability_tv
+#check @calibratedTailDifference_mixed_Icc
+#check @conditional_localization_of_exponential_tails
+#check @local_density_le_exp_of_rectangle_laws
+#check @conditional_weighted_test_gap_le_exp
+#check @stationary_excess_eq_zero_iff
+#check @ancient_dissipation_rigidity
+#check @LSV.Examples.integrated_flux_exp_of_joint_tv

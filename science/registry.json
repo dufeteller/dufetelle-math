@@ -200,6 +200,77 @@
       "guide": "docs/EXISTENCE_FORTE.md"
     },
     {
+      "id": "dfm.calibration.v5-flux-stability",
+      "title": "Integrated variation of the four calibration fluxes",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.Comparison.v5_law_flux_stability",
+      "import_module": "LSV.Calibration.Comparison.LawComparison",
+      "keywords": [
+        "total variation",
+        "conditional probability",
+        "normalization",
+        "local stochastic volatility",
+        "calibration stability"
+      ],
+      "status": "certified",
+      "hypotheses": "V5 target and bounds with h < β < β*. Two conditional probability laws share the same base point. The Lyapunov costs are integrable and both variation norms are almost everywhere strongly measurable over the base.",
+      "conclusion": "The integrated sum of the four variation masses is bounded by a constant times the integrated cost to the power 1 − α and the integrated variation of the laws to the power α, where α = min(1 − 1/h, (1 − 1/(2h))(1 − 1/β)).",
+      "proof": "Take both Radon–Nikodym derivatives against the sum of the laws. Estimate powers of each normalized profile by the ratio bound. Order the two conditional moments, separate the covariance correction, and apply Hölder over the base.",
+      "limits": "The estimate compares disintegrated laws. Deriving the cost and disintegrations from an arbitrary weak solution is a separate step. The power is below one and the estimate alone gives no nonlinear uniqueness.",
+      "related": [
+        "dfm.calibration.v5-price-stability",
+        "dfm.calibration.lipschitz-price-density"
+      ],
+      "guide": "docs/FLUX_COMPARISON.md"
+    },
+    {
+      "id": "dfm.calibration.v5-price-stability",
+      "title": "Variation of the calibrated price variance for two conditional laws",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.Comparison.v5_law_price_stability",
+      "import_module": "LSV.Calibration.Comparison.LawComparison",
+      "keywords": [
+        "total variation",
+        "conditional moment",
+        "price variance",
+        "Hölder estimate"
+      ],
+      "status": "certified",
+      "hypotheses": "V5 target and bounds with h < β < β*. The pair of probability laws has integrable Lyapunov costs. The variations of the laws and price fluxes are almost everywhere strongly measurable over the common base.",
+      "conclusion": "For the price variance component the integrated variation estimate holds with exponent 1 − 1/β, including the target variance.",
+      "proof": "Compare the two normalized probability densities in the order of their moments. Transfer the estimate to signed measures and integrate against the common base measure.",
+      "limits": "The larger exponent concerns only the price variance. Neither equality of the two conditional moments nor equality of the laws is assumed or deduced.",
+      "related": [
+        "dfm.calibration.v5-flux-stability"
+      ],
+      "guide": "docs/FLUX_COMPARISON.md"
+    },
+    {
+      "id": "dfm.calibration.local-tail-coercivity",
+      "title": "Local coercivity of the tilted tail difference with correlation",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "LSV.Calibration.Comparison.calibratedTailDifference_mixed_Icc",
+      "import_module": "LSV.Calibration.Comparison.TailIdentity",
+      "keywords": [
+        "tilted tails",
+        "correlation",
+        "coercivity",
+        "localization"
+      ],
+      "status": "certified",
+      "hypotheses": "Two probability laws on the real line. The extended profile has a positive lower bound b and an integral representation with slope bounded by L on [l,u]. The correlation bound r satisfies L(u − l)/b < 1 − r². The mixed test is square integrable.",
+      "conclusion": "The tilted tail comparison with its principal mixed term retains a strictly positive fraction of the two quadratic energies.",
+      "proof": "Use Fubini to express the difference of the tilted tails as a principal term and a correction. Apply weighted Cauchy–Schwarz and bound the loss by the interval width.",
+      "limits": "This is a fixed-section inequality. The evolution inequality, the boundary terms and the initial trace of a stochastic solution require separate arguments.",
+      "related": [
+        "dfm.calibration.v5-flux-stability"
+      ],
+      "guide": "docs/FLUX_COMPARISON.md"
+    },
+    {
       "id": "dfm.calibration.lipschitz-price-density",
       "title": "Jointly continuous scalar density for a spatially Lipschitz target",
       "domain": "mathematical-finance",

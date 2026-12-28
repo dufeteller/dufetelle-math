@@ -1,0 +1,23 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+https://github.com/dufeteller/dufetelle-math
+-/
+
+import LSV.Calibration.Comparison.Coercivity
+import LSV.Calibration.Comparison.ExponentialTails
+import LSV.Calibration.Comparison.FluxStability
+import LSV.Calibration.Comparison.FluxVariation
+import LSV.Calibration.Comparison.InitialTrace
+import LSV.Calibration.Comparison.LawComparison
+import LSV.Calibration.Comparison.PrimitivePairing
+import LSV.Calibration.Comparison.RadonNikodym
+import LSV.Calibration.Comparison.StationaryDissipation
+import LSV.Calibration.Comparison.TailIdentity
+import LSV.Calibration.Comparison.TotalVariation
+import LSV.Calibration.Comparison.V5Flux
+
+/-! Comparison of calibrated laws, local coercivity and conditional initial estimates.
+The scope and separate analytical inputs are described in `docs/FLUX_COMPARISON.md`. -/
