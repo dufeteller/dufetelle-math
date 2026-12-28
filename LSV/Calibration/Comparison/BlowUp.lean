@@ -641,4 +641,31 @@ theorem cell_pulse_cost {r : ℝ} (hr : 0 < r) :
   field_simp
   <;> ring
 
+
+/-- Mixed flux with the same covariance coefficient in both terms.
+Here m is the conditional-mean ratio and p = r*f. -/
+theorem mixed_common_flux (r f m v w x y j u : ℝ) :
+    r*f*(v*j+w*x) -
+      r*(v*(f*j+f*(x+u)*y)+w*(f*(x+u)-m*u)) =
+      -(v*(r*f)*y*(x+u)+w*(r*f-m*r)*u) := by
+  ring
+
+/-- The derivative of the inverse square root in the mismatch
+restores half of the two normalization terms. -/
+theorem mixed_half_restore (c p v w B x y u g : ℝ) :
+    -c*(v*p*y*(x+u)+w*B*u)+(g+c*u/2)*(v*p*y+w*B) =
+      -c*v*p*y*(x+u/2)-c*w*B*u/2+g*(v*p*y+w*B) := by
+  ring
+
+/-- The unweighted second moment after subtracting half the mean. -/
+theorem mixed_half_mean (second mean : ℝ) :
+    second - 2*(mean/2)*mean + (mean/2)^2 =
+      second - 3*mean^2/4 := by
+  ring
+
+/-- Remaining dissipation after bounding the principal mixed term. -/
+theorem mixed_current_gap {k : ℝ} (hk : 0 ≤ k) (x y : ℝ) :
+    (1-k)*(x^2+y^2) ≤ x^2+y^2-2*k*x*y := by
+  linarith [mul_nonneg hk (sq_nonneg (x-y))]
+
 end LSV.Calibration.Comparison.BlowUp

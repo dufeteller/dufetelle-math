@@ -308,3 +308,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.cell_hellinger_variation
 #check @LSV.Calibration.Comparison.BlowUp.cell_current_young
 #check @LSV.Calibration.Comparison.BlowUp.cell_pulse_cost
+#check @LSV.Calibration.Comparison.BlowUp.mixed_common_flux
+#check @LSV.Calibration.Comparison.BlowUp.mixed_half_restore
+#check @LSV.Calibration.Comparison.BlowUp.mixed_half_mean
+#check @LSV.Calibration.Comparison.BlowUp.mixed_current_gap

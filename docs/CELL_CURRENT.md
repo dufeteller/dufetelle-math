@@ -5,6 +5,8 @@ Keep its model, strip regularity and initial lower bound. **Replace**
 its pointwise current assumption as follows. Symbols $s,S,h,k,q,\beta$
 are as there. Put $W=S^2+|\beta|S$ and $z=(x-x_0)/\sqrt t$.
 
+[Mixed diffusion](MIXED_CURRENT.md) extends this argument to some correlations vanishing at the initial time.
+
 ## Hypotheses replacing the current bound
 
 At each time partition price into intervals $I$ given by
