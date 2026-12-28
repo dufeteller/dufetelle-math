@@ -411,3 +411,6 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.peak_weighted_persist
 #check @LSV.Calibration.Comparison.BlowUp.peak_test_rise
 #check @LSV.Calibration.Comparison.BlowUp.peak_duration_bound
+#check @LSV.Calibration.Comparison.BlowUp.ray_time_scale
+#check @LSV.Calibration.Comparison.BlowUp.ray_detect_rise
+#check @LSV.Calibration.Comparison.BlowUp.ray_finite_detection

@@ -1,5 +1,7 @@
 # Counting large variance peaks by variation of spatial averages
 
+[Counting on unbounded rays](RAY_DURATION.md) gives two alternatives without a separate variance decay test at infinity.
+
 ## Statement
 
 Take the bounded smooth-multiplier setting of [reciprocal tail](RECIPROCAL_TAIL.md),

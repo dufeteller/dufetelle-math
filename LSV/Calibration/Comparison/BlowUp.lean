@@ -1430,4 +1430,39 @@ theorem peak_duration_bound {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   rw [mul_comm, ← integral_const_mul]
   exact (integral_mono (hf.const_mul a) hg hp).trans hb
 
+
+/-- The radial time scale of a distant price peak is never longer
+than the central one. -/
+theorem ray_time_scale {t x : ℝ} (ht : 0 ≤ t) (hx : 0 ≤ x) :
+    (t/(1+x))^2 ≤ t^2 := by
+  have hp : 0 < 1+x := by linarith
+  have hh : t/(1+x) ≤ t := by
+    apply (div_le_iff₀ hp).2
+    linarith [mul_nonneg ht hx]
+  simpa only [sq] using mul_self_le_mul_self (div_nonneg ht hp.le) hh
+
+/-- Detect an increase using the same representative at both dates. -/
+theorem ray_detect_rise {x y u v d : ℝ}
+    (h : d ≤ y-x) (hx : |x-u| ≤ d/4) (hy : |y-v| ≤ d/4) :
+    d/2 ≤ v-u := by
+  have a := (abs_le.mp hx).1
+  have b := (abs_le.mp hy).2
+  linarith
+
+/-- A finite collection of varying tests controls the measure of
+all starts, regardless of which test detects each start. -/
+theorem ray_finite_detection {Ω ι : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    (I : Finset ι) (f : Ω → ℝ) (g : ι → Ω → ℝ)
+    (hf : Integrable f μ) (hg : ∀ i ∈ I, Integrable (g i) μ)
+    (hpos : ∀ i ∈ I, ∀ x, 0 ≤ g i x)
+    (hdet : ∀ x, f x ≤ 0 ∨ ∃ i ∈ I, f x ≤ g i x) :
+    (∫ x, f x ∂μ) ≤ ∑ i ∈ I, ∫ x, g i x ∂μ := by
+  rw [← integral_finsetSum I hg]
+  apply integral_mono hf (integrable_finsetSum I hg)
+  intro x
+  rcases hdet x with h | ⟨i, hi, h⟩
+  · exact h.trans (Finset.sum_nonneg fun j hj => hpos j hj x)
+  · exact h.trans (Finset.single_le_sum (f := fun j => g j x)
+      (fun j hj => hpos j hj x) hi)
+
 end LSV.Calibration.Comparison.BlowUp
