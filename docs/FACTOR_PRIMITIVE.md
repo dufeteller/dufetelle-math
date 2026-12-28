@@ -167,3 +167,5 @@ density. No small-time price derivatives or reference score
 estimate enter the section inequality. The new condition and
 the weighted balance requirements are not part of (H), (L), (C).
 This note is analytical and has not been verified in Lean.
+
+[Centering the weighted entropy](CENTERED_LYAPUNOV.md) removes the derivative of the competing mean from the remainder and gives two conditional closure tests.
