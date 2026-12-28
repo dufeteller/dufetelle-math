@@ -300,4 +300,55 @@ theorem chart_inward {v e d r c : ℝ} (he : 0 < e) (hr : 0 < r)
   apply (lt_div_iff₀ he).2
   linarith [mul_le_mul_of_nonneg_left hu hr.le]
 
+
+/-- The upper log integral on the interval of length two controls
+the normalization of the weighted CDF. -/
+theorem atom_normalizer {z u : ℝ} (hz : 0 ≤ z)
+    (hu : 2*(1-u)^2 ≤ 1) (hm : z*u ≤ 9) : z ≤ 36 := by
+  have h : 1/4 ≤ u := by
+    by_contra! hlt
+    linarith [sq_nonneg (u-1/4)]
+  linarith [mul_le_mul_of_nonneg_left h hz]
+
+/-- Recover a window estimate in the original probability. -/
+theorem atom_window {z u a b : ℝ} (hz : 0 ≤ z) (hu : z ≤ 36)
+    (ht : 16384*u^2 ≤ 1) (ha : a ≤ z*u) (hb : 16384*b ≤ z) :
+    11/16 ≤ 1-a-b := by
+  have h : u ≤ 1/128 := by
+    linarith [sq_nonneg (u-1/128)]
+  linarith [mul_le_mul_of_nonneg_left h hz]
+
+/-- No measurable choice is needed to pass from the mixture to the sum. -/
+theorem atom_mixture {t a b : ℝ} (ht : 0 ≤ t) (hu : t ≤ 1)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hm : 11/16 ≤ t*a+(1-t)*b) :
+    11/16 ≤ a+b := by
+  linarith [mul_nonneg (sub_nonneg.mpr hu) ha, mul_nonneg ht hb]
+
+/-- Quantitative loss in price mass, allowing a finite-time error. -/
+theorem atom_price_loss {p a b e : ℝ} (hp : 11/16*p ≤ a+b)
+    (ha : a ≤ 1/3+e) (hb : b ≤ 1/3+e) :
+    p ≤ 32/33+(32/11)*e := by linarith
+
+/-- Lyapunov computation for drift 3-y and variance y. -/
+theorem atom_generator {y : ℝ} (hy : 0 < y) :
+    (3-y)*(4*y^3-2/y^3)+y/2*(12*y^2+6/y^4) =
+      18*y^3-4*y^4-3/y^3+2/y^2 := by
+  field_simp
+  <;> ring
+
+/-- The drift plus dissipation is dominated by the potential. -/
+theorem atom_lyapunov {y : ℝ} (hy : 0 < y) :
+    (18*y^3-4*y^4-3/y^3+2/y^2)+(1+y^4+1/y^2+1/y^3) ≤
+      21*(1+y^4+1/y^2) := by
+  have h : y^3 ≤ 1+y^4 := by
+    rcases le_total y 1 with h | h
+    · have h3 : y^3 ≤ (1 : ℝ)^3 := by gcongr
+      linarith [show 0 ≤ y^4 by positivity]
+    · linarith [mul_le_mul_of_nonneg_left h (show 0 ≤ y^3 by positivity)]
+  have he : 3/y^3 = 3*(1/y^3) := by ring
+  have hf : 2/y^2 = 2*(1/y^2) := by ring
+  rw [he, hf]
+  linarith [show 0 ≤ y^4 by positivity, show 0 ≤ 1/y^2 by positivity,
+    show 0 ≤ 1/y^3 by positivity]
+
 end LSV.Calibration.Comparison.SplitPrice

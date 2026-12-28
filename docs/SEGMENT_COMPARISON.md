@@ -1,6 +1,6 @@
 # A pairwise criterion with no designated reference solution
 
-[The critical profile comparison](CRITICAL_PROFILE.md) also permits nonmonotone perturbations.
+[The initial concentration obstruction](ATOM_OBSTRUCTION.md) shows why the criterion cannot follow from HLC alone.
 
 In [the localized Euler theorem](CUTOFF_EULER.md) retain the
 coefficient, target, unconditional moment, initial law and scale

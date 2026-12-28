@@ -244,3 +244,9 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.PointCumulative.centered_primitive
 #check @LSV.Calibration.Comparison.PointCumulative.centered_loss
 #check @LSV.Calibration.Comparison.PointCumulative.centered_reserve
+#check @LSV.Calibration.Comparison.SplitPrice.atom_normalizer
+#check @LSV.Calibration.Comparison.SplitPrice.atom_window
+#check @LSV.Calibration.Comparison.SplitPrice.atom_mixture
+#check @LSV.Calibration.Comparison.SplitPrice.atom_price_loss
+#check @LSV.Calibration.Comparison.SplitPrice.atom_generator
+#check @LSV.Calibration.Comparison.SplitPrice.atom_lyapunov
