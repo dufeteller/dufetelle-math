@@ -17,6 +17,7 @@ import LSV.Calibration.Comparison.LawComparison
 import LSV.Calibration.Comparison.LogVariance
 import LSV.Calibration.Comparison.PrimitivePairing
 import LSV.Calibration.Comparison.RadonNikodym
+import LSV.Calibration.Comparison.RankOne
 import LSV.Calibration.Comparison.SpectralEnergy
 import LSV.Calibration.Comparison.StationaryDissipation
 import LSV.Calibration.Comparison.TailIdentity

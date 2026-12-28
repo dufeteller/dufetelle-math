@@ -134,6 +134,8 @@ The [weighted tail argument](WEIGHTED_TAILS.md) uses monotonicity of the tilted 
 
 The [log-variance coordinate](LOG_VARIANCE.md) improves the ratio range for fixed monotone profiles and identifies an obstruction for diagonal weights.
 
+The [rank-one correction](RANK_ONE.md) extends the range beyond the common diagonal obstruction.
+
 ## Verification and provenance
 
 ```sh

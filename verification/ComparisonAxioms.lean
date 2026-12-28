@@ -56,3 +56,7 @@ open LSV.Calibration.Comparison
 
 #check @LSV.Calibration.Comparison.oriented_volterra
 #check @LSV.Calibration.Comparison.critical_obstruction
+
+#check @LSV.Calibration.Comparison.RankOne.means_and_modes_vanish
+#check @LSV.Calibration.Comparison.RankOne.uniform_vanishing
+#check @LSV.Calibration.Comparison.RankOne.uniform_det
