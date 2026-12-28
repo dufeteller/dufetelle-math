@@ -144,3 +144,5 @@ input energy by the original unweighted entropy. In particular
 one must still control the weight in the two-law problem and
 close the evolution of the law difference. This is an analytical
 estimate, not a Lean certificate or a proof of nonlinear uniqueness.
+
+[Two probability metrics](TILTED_PAIR.md) give an alternative via determinant cancellation, the V5 powers and logarithmic occupation.
