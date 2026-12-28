@@ -164,3 +164,5 @@ $q F^2\le 2\sum_i q_i F_i^2/2$. Adding the two component
 inequalities proves the scalar test with $\lambda=1/4$ and
 $b=2(1/t+1/2)$. No joint conditional score estimate for this
 family is implied.
+
+[A weak spatial test](WEAK_PRICE_TEST.md) avoids the marginal time derivative bound and exhibits a target in (H) failing that bound.
