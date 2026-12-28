@@ -1696,4 +1696,31 @@ theorem corrected_narrow_count {R s : ℝ} (hr : 0 < R) (hs : 0 < s) (L : ℝ) :
     (R^3*L)*(R*L)*(s/R)^2*R^2/s = s*R^4*L^2 := by
   field_simp
 
+/-- Cancellation for an outward test whose derivative is 1+e*w. -/
+theorem outward_product_cancel (w e a nx nxx nt : ℝ) :
+    2*w*nt+a*(2*(1+e*w)*nx+w*nxx-e*w*nx) =
+      w*(2*nt+a*nxx)+a*(1+(1+e*w))*nx := by ring
+
+/-- Only an upper parabolic defect and the positive outward slope
+enter the upper bound. -/
+theorem outward_one_sided {w v a p K nx L : ℝ}
+    (hw : 0 ≤ w) (hv : 0 ≤ v) (ha : 0 ≤ a)
+    (hp : p ≤ K) (hn : nx ≤ L) :
+    w*p+a*(1+v)*nx ≤ w*K+a*(1+v)*L := by
+  have h := mul_le_mul_of_nonneg_left hn (show 0 ≤ a*(1+v) by positivity)
+  linarith [mul_le_mul_of_nonneg_left hp hw]
+
+/-- An exponential overshoot is absorbed by the tail ratio. -/
+theorem outward_overshoot {B Q k : ℝ} (hb : B ≤ k*(Q+B))
+    (hk : k ≤ 1/2) (hB : 0 ≤ B) : B ≤ 2*k*Q := by
+  nlinarith [mul_le_mul_of_nonneg_right hk hB]
+
+/-- An upper tangent bound at an inward point controls positive
+outward slopes without assuming a full gradient bound. -/
+theorem inward_upper_tangent {n m nx h K M : ℝ} (hh : 0 < h)
+    (ht : m ≤ n-h*nx+K*h^2/2) (hm : n-m ≤ M) :
+    nx ≤ M/h+K*h/2 := by
+  field_simp
+  linarith
+
 end LSV.Calibration.Comparison.BlowUp

@@ -104,3 +104,5 @@ the stated comparison.
 Lean verifies the scalar derivative cancellation and selected
 Lipschitz clock and counting estimates. Fractional moment analysis,
 Itô identities and path comparison remain analytical.
+
+[An outward test](OUTWARD_MEAN.md) avoids the growth threshold under alternative one-sided derivative bounds on the reference mean.

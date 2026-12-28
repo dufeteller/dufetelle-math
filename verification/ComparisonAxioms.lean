@@ -442,3 +442,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.excess_ratio_clock
 #check @LSV.Calibration.Comparison.BlowUp.excess_linear_budget
 #check @LSV.Calibration.Comparison.BlowUp.corrected_narrow_count
+#check @LSV.Calibration.Comparison.BlowUp.outward_product_cancel
+#check @LSV.Calibration.Comparison.BlowUp.outward_one_sided
+#check @LSV.Calibration.Comparison.BlowUp.outward_overshoot
+#check @LSV.Calibration.Comparison.BlowUp.inward_upper_tangent
