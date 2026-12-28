@@ -40,6 +40,13 @@ import Foundations.Analysis.TimeMeshApproximation
 import Foundations.Analysis.TimeEnergyOperator
 import Foundations.Analysis.FixedPivotGalerkinExistence
 import Foundations.Analysis.FixedPivotEmbedding
+import Foundations.Analysis.DampedPrimitive
+import Foundations.Analysis.DampedObservation
+import Foundations.Analysis.CompactDamping
+import Foundations.Analysis.MovingKernelEvolution
+import Foundations.Analysis.MovingSubmoduleKernel
+import Foundations.Analysis.TiltIntegralDerivative
+import Foundations.Analysis.KernelSolution
 import Foundations.Analysis.KernelPenalty
 import Foundations.Analysis.KernelPenaltyNorm
 import Foundations.Analysis.SubmodulePenalty

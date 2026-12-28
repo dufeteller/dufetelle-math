@@ -6024,6 +6024,23 @@ after `import DufetelleMath.MathematicalFinance.ThresholdResetPutMarks`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Causal bounded solution map for the centered moving CIR light equation at order zero
+
+`dfm.finance.cir-moving-light-inverse` · Level B · Certified
+
+**Hypotheses.** The surface, correlation and drift data obey the uniform bounds, pointwise time continuity and covariance identity. Gamma shape exceeds one. Rate and factor volatility are positive. Use the common interval and the unshifted gamma centering of the data.
+
+**Conclusion.** A continuous linear map on the ambient load space gives the unique centered solution of the unpenalized light equation for every centered load. Both graph coordinates are causal with the same bound on all initial intervals and price centers.
+
+**Formal proof.** Start with the full graph inverse. Propagation makes its penalty vanish for centered loads. Every centered solution solves the extended equation and is therefore unique. Restriction to initial intervals gives the estimate and causality.
+
+**Scope.** The claim concerns the compensated fixed graph at the light level, before scalar marginal reconstruction, comparison with the heavy weight, higher spatial orders and the analytic branch.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirMovingLightInverse`
+after `import DufetelleMath.MathematicalFinance.CIRMovingLightInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingLightInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Causal two-weight physical inverse at a compensated Gaussian reference
 
 `dfm.finance.cir-compensated-higher-physical-inverse` · Level B · Certified
@@ -6412,6 +6429,23 @@ after `import DufetelleMath.MathematicalFinance.CIRTwoWeightFluxPriceSpace`. [Le
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirCenteredRelativeDensity_calibrates_integrableVariance`
 after `import DufetelleMath.MathematicalFinance.CIRCenteredLawIntegrableCalibration`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCenteredLawIntegrableCalibration.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Conservation of original-gamma centering by the penalized moving CIR evolution
+
+`dfm.finance.cir-moving-center-propagation` · Level B · Certified
+
+**Hypotheses.** Use the light graph on the common time window with the prescribed surface bounds and covariance identity. Factor volatility is positive. The physical load after conjugation annihilates the moving lifts of all factor-constant tests.
+
+**Conclusion.** Every zero-trace solution of the penalized light equation remains centered for the original gamma law after removal of the half tilt.
+
+**Formal proof.** Hardy multiplication supplies an integrable majorant for the scalar derivative against moving tests. The derivative is the moving potential. Invoke the exact marginal pairing and the propagation theorem on the closed constant graph.
+
+**Scope.** This treats the centered light equation. A general load still needs its separate scalar marginal equation.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingCenterPropagation`
+after `import DufetelleMath.MathematicalFinance.CIRMovingCenterPropagation`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingCenterPropagation.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
@@ -8656,6 +8690,23 @@ after `import DufetelleMath.MathematicalFinance.CIRProbabilityPerturbedBranches`
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_probabilityPerturbedMarkets`
 after `import DufetelleMath.MathematicalFinance.CIRProbabilityPerturbedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRProbabilityPerturbedBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Propagation of a moving observation kernel with nonnegative damping
+
+`dfm.finance.cir-moving-kernel-evolution` · Level B · Certified
+
+**Hypotheses.** A zero-trace Hilbert evolution has a Lipschitz family of test lifts paired in the pivot with a bounded observation. The scalar derivative of the moving test agrees with a compensating form. The full form on these tests is the compensating form plus continuous nonnegative damping times the observation pairing.
+
+**Conclusion.** For every load annihilating the lifted tests, the observation vanishes almost everywhere. The damping may vanish.
+
+**Formal proof.** Apply the continuous pivot balance separately to each test. The pairing with the trace equals the pairing with a common vector primitive. Its squared norm has nonpositive derivative. Zero initial value and injectivity of the observed pivot finish the proof.
+
+**Scope.** This abstract propagation lemma is applied to the actual original-gamma observation below.
+
+Lean declaration `DufetelleMath.Analysis.zeroTrace_movingKernel`
+after `import Foundations.Analysis.MovingKernelEvolution`. [Lean source](../Foundations/Analysis/MovingKernelEvolution.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

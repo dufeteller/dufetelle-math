@@ -15567,6 +15567,84 @@
         "dfm.finance.cir-moving-extended-inverse"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-kernel-evolution",
+      "title": "Propagation of a moving observation kernel with nonnegative damping",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.zeroTrace_movingKernel",
+      "import_module": "Foundations.Analysis.MovingKernelEvolution",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "A zero-trace Hilbert evolution has a Lipschitz family of test lifts paired in the pivot with a bounded observation. The scalar derivative of the moving test agrees with a compensating form. The full form on these tests is the compensating form plus continuous nonnegative damping times the observation pairing.",
+      "conclusion": "For every load annihilating the lifted tests, the observation vanishes almost everywhere. The damping may vanish.",
+      "proof": "Apply the continuous pivot balance separately to each test. The pairing with the trace equals the pairing with a common vector primitive. Its squared norm has nonpositive derivative. Zero initial value and injectivity of the observed pivot finish the proof.",
+      "limits": "This abstract propagation lemma is applied to the actual original-gamma observation below.",
+      "related": [
+        "dfm.finance.cir-moving-penalty-test"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-center-propagation",
+      "title": "Conservation of original-gamma centering by the penalized moving CIR evolution",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingCenterPropagation",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingCenterPropagation",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Use the light graph on the common time window with the prescribed surface bounds and covariance identity. Factor volatility is positive. The physical load after conjugation annihilates the moving lifts of all factor-constant tests.",
+      "conclusion": "Every zero-trace solution of the penalized light equation remains centered for the original gamma law after removal of the half tilt.",
+      "proof": "Hardy multiplication supplies an integrable majorant for the scalar derivative against moving tests. The derivative is the moving potential. Invoke the exact marginal pairing and the propagation theorem on the closed constant graph.",
+      "limits": "This treats the centered light equation. A general load still needs its separate scalar marginal equation.",
+      "related": [
+        "dfm.finance.cir-moving-kernel-evolution",
+        "dfm.finance.cir-moving-penalty-test"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-light-inverse",
+      "title": "Causal bounded solution map for the centered moving CIR light equation at order zero",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirMovingLightInverse",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingLightInverse",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "The surface, correlation and drift data obey the uniform bounds, pointwise time continuity and covariance identity. Gamma shape exceeds one. Rate and factor volatility are positive. Use the common interval and the unshifted gamma centering of the data.",
+      "conclusion": "A continuous linear map on the ambient load space gives the unique centered solution of the unpenalized light equation for every centered load. Both graph coordinates are causal with the same bound on all initial intervals and price centers.",
+      "proof": "Start with the full graph inverse. Propagation makes its penalty vanish for centered loads. Every centered solution solves the extended equation and is therefore unique. Restriction to initial intervals gives the estimate and causality.",
+      "limits": "The claim concerns the compensated fixed graph at the light level, before scalar marginal reconstruction, comparison with the heavy weight, higher spatial orders and the analytic branch.",
+      "related": [
+        "dfm.finance.cir-moving-kernel-evolution",
+        "dfm.finance.cir-moving-center-propagation",
+        "dfm.finance.cir-moving-penalty-test"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
