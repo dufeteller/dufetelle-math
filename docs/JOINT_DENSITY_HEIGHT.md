@@ -86,3 +86,5 @@ shape control. Conversely the joint lower curvature bounds alone
 do not force the heights to grow on the outer rays. Neither
 hypothesis is established here for the nonlinear diffusion from
 (H), (L), (C). The argument is analytical and not Lean-certified.
+
+[Moving price chart](MOVING_PRICE_CHART.md) avoids the height and factor log concavity hypotheses with a scalar chart and a joint supporting inequality.
