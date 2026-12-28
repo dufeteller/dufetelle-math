@@ -15108,6 +15108,78 @@
       "related": [
         "dfm.finance.cir-perturbed-factor-positive"
       ]
+    },
+    {
+      "id": "dfm.finance.cir-moving-horizontal-centering",
+      "title": "Zero inverse moment of the horizontal gradient after removing the half tilt",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingCentered_inverseMoment_eq_zero",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingHorizontalGradient",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "horizontal gradient"
+      ],
+      "status": "certified",
+      "hypotheses": "Shape above one, positive rate, either physical weight, locally finite measure and a vector of the closed energy graph centered by the original gamma observation after removing the nonnegative half tilt.",
+      "conclusion": "The inverse-square-root gamma moment of the damped horizontal component vanishes for every real price center.",
+      "proof": "Remove the tilt on the closed graph, commute the horizontal component with the multiplier and apply the stationary centered inverse-moment identity.",
+      "limits": "The centering uses the original gamma law. This identity is spatial.",
+      "related": [
+        "dfm.finance.cir-moving-marginal-time-tangent"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-horizontal-margin",
+      "title": "Uniform control of the closed moving gradient after subtracting a price section",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingCenteredHorizontal_coercivity",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingHorizontalCoercivity",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "horizontal gradient"
+      ],
+      "status": "certified",
+      "hypotheses": "Shape above one, positive rate, either physical weight, locally finite measure and a vector of the closed energy graph centered by the original gamma observation after removing the nonnegative half tilt. The center is integral and the tilt is at most one quarter of the rate.",
+      "conclusion": "For every price profile the norm of the horizontal component is bounded by the norm of its residual against the stationary square-root section times a constant depending only on the gamma parameters.",
+      "proof": "Compute the gamma Laplace transform of the damped section, bound it below, and test the residual with the inverse moment.",
+      "limits": "The constant is uniform but need not be sharp. The section uses the stationary square-root factor.",
+      "related": [
+        "dfm.finance.cir-moving-horizontal-centering"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-surface-square",
+      "title": "Principal correlated square for a variable variance surface on the moving centered graph",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingSurfacePrincipal_coercivity",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingPrincipalSurface",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "horizontal gradient"
+      ],
+      "status": "certified",
+      "hypotheses": "Shape above one, positive rate, either physical weight, locally finite measure and a vector of the closed energy graph centered by the original gamma observation after removing the nonnegative half tilt. The center is integral and the tilt is at most one quarter of the rate. The surface has finite lower and upper bounds with a nonnegative lower bound. The measurable correlation has absolute value at most r, with r at most one.",
+      "conclusion": "At both weights the correlated square of the residual gradient and any vertical input controls the full horizontal energy and the vertical input with the factor (1-r)/2. The horizontal bound uses the lower surface bound and the uniform gradient constant.",
+      "proof": "Multiply the residual by the square root of the surface, use the local correlated energy inequality and insert the uniform horizontal margin.",
+      "limits": "The estimate is for the residual square. The rank-one cross term, the exponential correction and the evolution problem require separate arguments.",
+      "related": [
+        "dfm.finance.cir-moving-horizontal-margin"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

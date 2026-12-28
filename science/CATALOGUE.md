@@ -8368,6 +8368,23 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryEnergyBudgets`. [Le
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Principal correlated square for a variable variance surface on the moving centered graph
+
+`dfm.finance.cir-moving-surface-square` · Level B · Certified
+
+**Hypotheses.** Shape above one, positive rate, either physical weight, locally finite measure and a vector of the closed energy graph centered by the original gamma observation after removing the nonnegative half tilt. The center is integral and the tilt is at most one quarter of the rate. The surface has finite lower and upper bounds with a nonnegative lower bound. The measurable correlation has absolute value at most r, with r at most one.
+
+**Conclusion.** At both weights the correlated square of the residual gradient and any vertical input controls the full horizontal energy and the vertical input with the factor (1-r)/2. The horizontal bound uses the lower surface bound and the uniform gradient constant.
+
+**Formal proof.** Multiply the residual by the square root of the surface, use the local correlated energy inequality and insert the uniform horizontal margin.
+
+**Scope.** The estimate is for the residual square. The rank-one cross term, the exponential correction and the evolution problem require separate arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingSurfacePrincipal_coercivity`
+after `import DufetelleMath.MathematicalFinance.CIRMovingPrincipalSurface`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingPrincipalSurface.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Probability-valued analytic perturbations of the compensated Gaussian branch
 
 `dfm.finance.cir-compensated-probability-perturbed-markets` · Level B · Certified
@@ -9320,6 +9337,23 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformPhysicalClassInverse`.
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform control of the closed moving gradient after subtracting a price section
+
+`dfm.finance.cir-moving-horizontal-margin` · Level B · Certified
+
+**Hypotheses.** Shape above one, positive rate, either physical weight, locally finite measure and a vector of the closed energy graph centered by the original gamma observation after removing the nonnegative half tilt. The center is integral and the tilt is at most one quarter of the rate.
+
+**Conclusion.** For every price profile the norm of the horizontal component is bounded by the norm of its residual against the stationary square-root section times a constant depending only on the gamma parameters.
+
+**Formal proof.** Compute the gamma Laplace transform of the damped section, bound it below, and test the residual with the inverse moment.
+
+**Scope.** The constant is uniform but need not be sharp. The section uses the stationary square-root factor.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingCenteredHorizontal_coercivity`
+after `import DufetelleMath.MathematicalFinance.CIRMovingHorizontalCoercivity`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingHorizontalCoercivity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform fourth moment of the factor under the perturbed CIR history evolution
 
 `dfm.finance.cir-perturbed-factor-fourth` · Level B · Certified
@@ -10150,6 +10184,23 @@ after `import DufetelleMath.MathematicalFinance.CIRHeavyWeakTestWeight`. [Lean s
 
 Lean declaration `DufetelleMath.MathematicalFinance.tendsto_zero_cir_diffusion_flux_of_energy`
 after `import DufetelleMath.MathematicalFinance.CIRStationaryCenteredEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryCenteredEnergy.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Zero inverse moment of the horizontal gradient after removing the half tilt
+
+`dfm.finance.cir-moving-horizontal-centering` · Level B · Certified
+
+**Hypotheses.** Shape above one, positive rate, either physical weight, locally finite measure and a vector of the closed energy graph centered by the original gamma observation after removing the nonnegative half tilt.
+
+**Conclusion.** The inverse-square-root gamma moment of the damped horizontal component vanishes for every real price center.
+
+**Formal proof.** Remove the tilt on the closed graph, commute the horizontal component with the multiplier and apply the stationary centered inverse-moment identity.
+
+**Scope.** The centering uses the original gamma law. This identity is spatial.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingCentered_inverseMoment_eq_zero`
+after `import DufetelleMath.MathematicalFinance.CIRMovingHorizontalGradient`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingHorizontalGradient.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
