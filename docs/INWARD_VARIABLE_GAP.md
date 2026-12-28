@@ -1,5 +1,7 @@
 # Inward transport and variable factor variance without an upper mean test
 
+> **Scope correction.** [Necessary wing growth](NECESSARY_WING_GROWTH.md) rules out a uniformly bounded reference mean on either wing for the exponential examples under its assumptions. This also excludes an affine log-mean scale. The coefficient checks below do not establish applicability to those examples.
+
 ## Statement
 
 In either version of [the no-upper-mean comparison](NO_UPPER_MEAN_TEST.md)

@@ -1,5 +1,7 @@
 # A linear loss in the competing exponential scale
 
+> **Scope correction.** [Necessary wing growth](NECESSARY_WING_GROWTH.md) rules out a uniformly bounded reference mean on either wing for the exponential examples under its assumptions. This also excludes an affine log-mean scale. The coefficient checks below do not establish applicability to those examples.
+
 ## Conditional result
 
 Take [moving exponential scale](MOVING_EXPONENTIAL_SCALE.md)

@@ -1,5 +1,7 @@
 # Comparison with a moving exponential scale in price
 
+> **Scope correction.** [Necessary wing growth](NECESSARY_WING_GROWTH.md) rules out a uniformly bounded reference mean on either wing for the exponential examples under its assumptions. This also excludes an affine log-mean scale. The coefficient checks below do not establish applicability to those examples.
+
 ## Statement
 
 Let $X_0=x_0,Y_0=y_0$ and use (H), unit factor noise, bounded

@@ -1,5 +1,7 @@
 # An unbounded multiplier by conjugation and a weighted price operator
 
+> **Scope correction.** [Necessary wing growth](NECESSARY_WING_GROWTH.md) rules out a uniformly bounded reference mean on either wing for the exponential examples under its assumptions. This also excludes an affine log-mean scale. The coefficient checks below do not establish applicability to those examples.
+
 ## Conditional theorem
 
 Consider the log price with (H), a common point start, independent
