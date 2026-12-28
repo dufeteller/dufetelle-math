@@ -346,3 +346,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.wing_entropy_trim
 #check @LSV.Calibration.Comparison.BlowUp.wing_moment_trim
 #check @LSV.Calibration.Comparison.BlowUp.wing_subsequence_conflict
+#check @LSV.Calibration.Comparison.BlowUp.wing_tilt_variance
+#check @LSV.Calibration.Comparison.BlowUp.wing_moment_balance
+#check @LSV.Calibration.Comparison.BlowUp.wing_score_variance
+#check @LSV.Calibration.Comparison.BlowUp.wing_interval_mass

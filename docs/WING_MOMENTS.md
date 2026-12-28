@@ -1,5 +1,7 @@
 # Finite price moments and a moving cutoff in the reference variance test
 
+[First moment balance](WING_BALANCE.md) derives this criterion from spatial slope estimates without time derivative bounds on conditional means.
+
 ## Statement
 
 Take [averaged variance](AVERAGED_VARIANCE.md) without its wing

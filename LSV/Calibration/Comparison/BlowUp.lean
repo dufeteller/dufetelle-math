@@ -925,4 +925,36 @@ theorem wing_subsequence_conflict {t y C b : ℝ} (ht : 0 < t)
   have hc := (div_le_iff₀ ht).mp hl
   linarith [mul_le_mul_of_nonneg_left hu ht.le]
 
+
+/-- Tilted minus ordinary mean equals variance over mean. -/
+theorem wing_tilt_variance {n : ℝ} (hn : 0 < n) (second : ℝ) :
+    second/n-n = (second-n^2)/n := by
+  field_simp
+  <;> ring
+
+/-- Subtract the marginal equation before taking absolute values. -/
+theorem wing_moment_balance (beta db w dw n dn j dj l : ℝ) :
+    db*w+beta*dw+dj+l*(beta*w+j)-n*(db+l*beta) =
+      db*(w-n)+beta*(dw-dn)+dj+l*(beta*(w-n)+j)+beta*dn := by
+  ring
+
+/-- Keep half the favorable squared price score. -/
+theorem wing_score_variance {a D : ℝ} (ha : 0 < a) (hd : 0 ≤ D)
+    (l c : ℝ) :
+    (a*l^2/2-c^2/(2*a))*D ≤ l*(a*l+c)*D := by
+  apply mul_le_mul_of_nonneg_right _ hd
+  field_simp
+  <;> linarith [sq_nonneg (a*l+c)]
+
+/-- Bound the squared supremum from the interval mass and slope. -/
+theorem wing_interval_mass {u i r M k : ℝ} (hr : 0 < r)
+    (hi : 0 ≤ i) (hm : i/r ≤ M)
+    (hu : u^2 ≤ (i/r)^2+2*k*i) :
+    u^2 ≤ (M/r+2*k)*i := by
+  have hh := mul_le_mul_of_nonneg_right hm (div_nonneg hi hr.le)
+  calc
+    u^2 ≤ (i/r)^2+2*k*i := hu
+    _ ≤ M*(i/r)+2*k*i := by linarith
+    _ = (M/r+2*k)*i := by ring
+
 end LSV.Calibration.Comparison.BlowUp
