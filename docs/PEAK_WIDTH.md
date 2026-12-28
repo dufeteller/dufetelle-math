@@ -1,5 +1,7 @@
 # Width of conditional variance peaks and a fixed power test
 
+[A flat cubic test](FLAT_CUBIC.md) proves the local little-oh estimate with an additional first-moment profile hypothesis.
+
 ## Conditional theorem
 
 Use the hypotheses of [finite price moments](WING_MOMENTS.md)

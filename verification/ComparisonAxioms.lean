@@ -400,8 +400,9 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.reciprocal_tail_young
 #check @LSV.Calibration.Comparison.BlowUp.reciprocal_tail_remove
 #check @LSV.Calibration.Comparison.BlowUp.reciprocal_tail_integral
-#check @LSV.Calibration.Comparison.BlowUp.wing_score_centering
-#check @LSV.Calibration.Comparison.BlowUp.wing_peak_persist
-#check @LSV.Calibration.Comparison.BlowUp.wing_peak_weight
-#check @LSV.Calibration.Comparison.BlowUp.wing_peak_fraction
-#check @LSV.Calibration.Comparison.BlowUp.wing_peak_cube
+#check @LSV.Calibration.Comparison.BlowUp.flat_residual_order
+#check @LSV.Calibration.Comparison.BlowUp.cube_difference_lower
+#check @LSV.Calibration.Comparison.BlowUp.flat_fourth_ordered
+#check @LSV.Calibration.Comparison.BlowUp.flat_fourth
+#check @LSV.Calibration.Comparison.BlowUp.flat_fourth_integral
+#check @LSV.Calibration.Comparison.BlowUp.hazard_cubic_sign

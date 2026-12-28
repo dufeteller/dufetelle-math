@@ -1329,44 +1329,72 @@ theorem reciprocal_tail_integral {Ω : Type*} [MeasurableSpace Ω] {μ : Measure
     (fun x => reciprocal_tail_remove hc.le (hr x) (hp x))
 
 
-/-- The factor-moment derivative uses the centered price score. -/
-theorem wing_score_centering (V n S m : ℝ) :
-    (V-n)*(S-m) = V*S-n*S-m*(V-n) := by
-  ring
+/-- Residual outside a symmetric interval, cubed in the entropy test. -/
+noncomputable def flatResidual (d x : ℝ) : ℝ := x - max (-d) (min d x)
 
-/-- On a short interval, an integrated gradient estimate converts
-the spatial Cauchy-Schwarz bound into persistence above a level. -/
-theorem wing_peak_persist {u v d c I B : ℝ} (hd : 0 < d) (hc : 0 ≤ c)
-    (hu : 2*d < u) (hv : (u-v)^2 ≤ c*I)
-    (hi : I ≤ c*B) (hb : c^2*B ≤ d^2) : d < v := by
-  by_contra h
-  have hp := mul_le_mul_of_nonneg_left hi hc
-  have hs : 0 < (u-v-d)*(u-v+d) := mul_pos (by linarith) (by linarith)
-  linarith
+theorem flat_residual_order {x y d : ℝ} (hd : 0 ≤ d) (hy : y ≤ x) :
+    0 ≤ flatResidual d x - flatResidual d y ∧
+    x-y-2*d ≤ flatResidual d x - flatResidual d y := by
+  unfold flatResidual
+  simp only [max_def, min_def]
+  split_ifs <;> constructor <;> linarith
 
-/-- Cancellation of the radius in the weighted mass of a peak. -/
-theorem wing_peak_weight {x : ℝ} (hx : 0 ≤ x) (t c d : ℝ) :
-    (1+x)*d^2*(c*t/(1+x)) = c*d^2*t := by
-  have h : 0 < 1+x := by linarith
-  field_simp
+theorem cube_difference_lower {a b : ℝ} (h : 0 ≤ a-b) :
+    (a-b)^3 ≤ 4*(a^3-b^3) := by
+  linarith [mul_nonneg h (sq_nonneg (a+b))]
+
+theorem flat_fourth_ordered {x y d : ℝ} (hd : 0 ≤ d) (hy : y ≤ x) :
+    (x-y)^4 ≤ 32*((x-y)*((flatResidual d x)^3-(flatResidual d y)^3)) +
+      16*d^2*(x-y)^2 := by
+  obtain ⟨hp, hl⟩ := flat_residual_order hd hy
+  have hc := cube_difference_lower hp
+  have hx := sub_nonneg.mpr hy
+  by_cases h : 4*d ≤ x-y
+  · have hb : (x-y)^3 ≤ (2*(flatResidual d x-flatResidual d y))^3 := by
+      gcongr
+      linarith
+    have hh : (x-y)^3 ≤ 32*((flatResidual d x)^3-(flatResidual d y)^3) := by
+      linarith
+    linarith [mul_le_mul_of_nonneg_left hh hx,
+      mul_nonneg (sq_nonneg d) (sq_nonneg (x-y))]
+  · have hb : (x-y)^2 ≤ (4*d)^2 := by
+      gcongr
+      linarith
+    have hn : 0 ≤ (flatResidual d x)^3-(flatResidual d y)^3 := by
+      linarith [pow_nonneg hp 3]
+    linarith [mul_nonneg hx hn, mul_le_mul_of_nonneg_right hb (sq_nonneg (x-y))]
+
+theorem flat_fourth {d : ℝ} (hd : 0 ≤ d) (x y : ℝ) :
+    (x-y)^4 ≤ 32*((x-y)*((flatResidual d x)^3-(flatResidual d y)^3)) +
+      16*d^2*(x-y)^2 := by
+  rcases le_total y x with h | h
+  · exact flat_fourth_ordered hd h
+  · linarith [flat_fourth_ordered hd h]
 
 
-/-- The high-variance time fraction is bounded by the mass cost
-and the exceptional times of the logarithmic score test. -/
-theorem wing_peak_fraction {p bad s c mass : ℝ} (hs : 0 < s) (hc : 0 < c)
-    (h : c*s*(p-bad) ≤ mass) :
-    p/s ≤ bad/s+mass/(c*s^2) := by
-  field_simp
-  linarith
+/-- Conditional fourth moment estimate after centering. The first
+integral on the right is a covariance when m is the mean of X. -/
+theorem flat_fourth_integral {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    {d : ℝ} (hd : 0 ≤ d) (X : Ω → ℝ) (m k : ℝ)
+    (h4 : Integrable (fun x => (X x-m)^4) μ)
+    (h2 : Integrable (fun x => (X x-m)^2) μ)
+    (hc : Integrable (fun x => (X x-m)*
+      (flatResidual d (X x-k)^3-flatResidual d (m-k)^3)) μ) :
+    (∫ x, (X x-m)^4 ∂μ) ≤
+      32*(∫ x, (X x-m)*(flatResidual d (X x-k)^3-flatResidual d (m-k)^3) ∂μ)
+      + (16*d^2)*(∫ x, (X x-m)^2 ∂μ) := by
+  rw [← integral_const_mul, ← integral_const_mul,
+    ← integral_add (hc.const_mul 32) (h2.const_mul (16*d^2))]
+  apply integral_mono h4 ((hc.const_mul 32).add (h2.const_mul (16*d^2)))
+  intro x
+  have hh := flat_fourth hd (X x-k) (m-k)
+  rw [show X x-k-(m-k) = X x-m by ring] at hh
+  exact hh
 
-
-/-- With width proportional to height, a squared mass controls
-the cube of the peak, uniformly in its location. -/
-theorem wing_peak_cube {h K t M : ℝ} (hk : 0 < K) (ht : 0 < t)
-    (hm : (h/2)^2*(h*t/(2*K)) ≤ M) :
-    h^3 ≤ 8*K*M/t := by
-  apply (le_div_iff₀ ht).2
-  field_simp at hm
+/-- Exponentially decreasing spatial tests absorb the cubic
+transport cost of the quadratic hazard entropy on the positive ray. -/
+theorem hazard_cubic_sign {a L b : ℝ} (h : -2*L*a ≤ b) :
+    -L*a*(2/3)-b/3 ≤ 0 := by
   linarith
 
 end LSV.Calibration.Comparison.BlowUp
