@@ -154,3 +154,5 @@ of $1/t$. Neither the additional spatial regularity in (1)
 nor the hypotheses on the two joint densities have been
 deduced from (H), (L), (C). This is an analytical argument,
 not a Lean certificate.
+
+[Adjoint curvature correction](ADJOINT_CURVATURE.md) gives the weak spatial test under a logarithmic Dini condition on the first derivative alone.
