@@ -1,5 +1,7 @@
 # One-sided comparison by clipping the energy weight
 
+**Scope correction.** The [price moment obstruction](MOMENT_OBSTRUCTION.md) rules out this concentration hypothesis for autonomous full-support positive factors with independent noises and multiplier $V=y$, including the usual CIR case.
+
 This strengthens [the power-tail comparison](POWER_TAIL.md) in two
 directions. Keep the same autonomous positive factor, independent noises,
 point initial price, scalar marginal bound, (H), multiplier proportional

@@ -140,6 +140,8 @@ The [shifted price resolvent](VARIABLE_DIFFUSION.md) allows spatially varying, u
 
 The [measure commutator](BOUNDARY_DIFFUSION.md) handles autonomous degenerate factor variance at zero correlation.
 
+**Scope correction.** The [price moment obstruction](MOMENT_OBSTRUCTION.md) proves incompatibility of the following conditional criteria with full-support autonomous factors for the unbounded profiles specified there.
+
 The [affine tail estimate](AFFINE_TAIL.md) allows an unbounded price multiplier under conditional tail bounds.
 
 The [two power weights](POWER_TAIL.md) allow a vanishing intercept under conditional concentration.

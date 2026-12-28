@@ -78,3 +78,6 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.OneSidedTail.zero_limit
 #check @LSV.Calibration.Comparison.OneSidedTail.lower_loss
 #check @LSV.Calibration.Comparison.OneSidedTail.clipped_potential
+
+#check @LSV.Calibration.Comparison.MomentObstruction.ae_budget
+#check @LSV.Calibration.Comparison.MomentObstruction.integrated_factor_cap

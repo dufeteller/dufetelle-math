@@ -1,5 +1,7 @@
 # An unbounded affine price multiplier
 
+**Scope correction.** The [price moment obstruction](MOMENT_OBSTRUCTION.md) rules out the uniform tilted mean assumption for autonomous full-support positive factors with independent noises when the slope is uniformly positive on a time set of positive measure.
+
 Use the positive factor interval, independent noises, price target (H),
 point initial price, calibrated scalar marginal and autonomous factor
 assumptions of [boundary diffusion](BOUNDARY_DIFFUSION.md). In particular

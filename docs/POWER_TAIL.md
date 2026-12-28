@@ -1,5 +1,7 @@
 # Vanishing intercept on the half-line
 
+**Scope correction.** The [price moment obstruction](MOMENT_OBSTRUCTION.md) rules out this concentration hypothesis for autonomous full-support positive factors with independent noises and multiplier $V=y$, including the usual CIR case.
+
 This comparison uses an additional conditional concentration assumption.
 It allows the multiplier to vanish at the lower end and grow without bound
 at the other. It does not derive concentration from the existence theorem.
