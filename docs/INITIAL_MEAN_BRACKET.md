@@ -149,3 +149,5 @@ ordering the horizontal variance need not order the full matrices.
 Neither agreement of the envelopes nor uniqueness at positive
 dates follows here. This argument is analytical without Lean
 verification.
+
+[Moving spatial primitives](CORRELATED_PRIMITIVE_TRACE.md) identify a weak trace with nonzero limiting correlation under a chart regularity condition.
