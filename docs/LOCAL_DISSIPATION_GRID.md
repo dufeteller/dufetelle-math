@@ -97,3 +97,5 @@ This isolates the need for information about where dissipation
 occurs if this particular transfer is used. It is not a calibrated
 solution or a counterexample to uniqueness under (H), (L), (C).
 The proof is analytical without Lean verification.
+
+[A one-sided reference flux test](REFERENCE_FLUX_GRID.md) derives the interval comparison from signed local Fokker–Planck residuals.
