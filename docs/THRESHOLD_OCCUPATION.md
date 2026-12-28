@@ -130,3 +130,5 @@ diffusion. It does not bound the time spent by the spatial
 supremum above $d$. A separate transfer argument is required
 before using [averaged variance](AVERAGED_VARIANCE.md).
 The result is analytical and is not a Lean certification.
+
+[Two-law flux stability](PAIR_FLUX_OCCUPATION.md) applies the common threshold process to differences of calibration corrections.
