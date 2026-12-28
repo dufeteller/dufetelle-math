@@ -158,6 +158,8 @@ The [approximate reference](APPROXIMATE_REFERENCE.md) permits a point initial fa
 
 The [factor resolvent](FACTOR_RESOLVENT.md) replaces density regularity by a continuity condition on conditional measures.
 
+The [local transport proxy](TRANSPORT_PROXY.md) permits unbounded centers and removes compactness of the conditional range.
+
 ## Verification and provenance
 
 ```sh

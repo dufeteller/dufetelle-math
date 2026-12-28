@@ -97,3 +97,6 @@ open LSV.Calibration.Comparison
 
 #check @LSV.Calibration.Comparison.FactorResolvent.law_shift
 #check @LSV.Calibration.Comparison.FactorResolvent.average_bound
+
+#check @LSV.Calibration.Comparison.TransportProxy.transport
+#check @LSV.Calibration.Comparison.TransportProxy.normalized_error
