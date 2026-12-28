@@ -385,3 +385,8 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.affine_tilt_gap
 #check @LSV.Calibration.Comparison.BlowUp.tilt_translate_bound
 #check @LSV.Calibration.Comparison.BlowUp.tilt_translate_mass
+#check @LSV.Calibration.Comparison.BlowUp.gaussian_window_shift
+#check @LSV.Calibration.Comparison.BlowUp.gaussian_window_drift
+#check @LSV.Calibration.Comparison.BlowUp.gaussian_window_variance
+#check @LSV.Calibration.Comparison.BlowUp.gaussian_window_hazard
+#check @LSV.Calibration.Comparison.BlowUp.gaussian_window_cost

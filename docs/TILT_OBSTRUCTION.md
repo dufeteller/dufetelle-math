@@ -1,5 +1,7 @@
 # Ordinary exponential price tilts can miss a whole interval
 
+[Gaussian windows](GAUSSIAN_WINDOWS.md) use nonconvex log weights and control the displacement from each center in slab average.
+
 ## What fails
 
 Even with a smooth autonomous target satisfying (H), there exist

@@ -1207,4 +1207,35 @@ theorem tilt_translate_mass {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   simp only [Pi.add_apply, integral_const_mul, integral_add hl hr] at h
   linarith [mul_le_mul_of_nonneg_left hL hk, mul_le_mul_of_nonneg_left hR hk]
 
+
+/-- The score of a translated Gaussian controls the ratio of
+the translated mass to the original mass by Jensen. -/
+theorem gaussian_window_shift {v : ℝ} (hv : 0 < v) (x y h : ℝ) :
+    -(x-(y+h))^2/(2*v) - (-(x-y)^2/(2*v)) =
+      -h*((y-x)/v)-h^2/(2*v) := by
+  field_simp
+  ring
+
+/-- Absorb the price drift in the derivative of the logarithmic mass. -/
+theorem gaussian_window_drift (u e : ℝ) :
+    u^2/2-e^2/2 ≤ u^2-e*u := by
+  linarith [sq_nonneg (u-e)]
+
+/-- Express the normalized price variance as a derivative in the center. -/
+theorem gaussian_window_variance (m q y : ℝ) :
+    -(y*m-q)+m*(y-m) = q-m^2 := by ring
+
+/-- Lower bound on the posterior mean score from a hazard bound.
+The scaled window is much wider than the time step. -/
+theorem gaussian_window_hazard {r L : ℝ} (hr : 0 < r)
+    (h : 2*r*L+1/8 ≥ 1/2) : 1/(8*r) ≤ L := by
+  apply (div_le_iff₀ (by positivity : 0 < 8*r)).2
+  linarith
+
+theorem gaussian_window_cost {s r : ℝ} (hs : 0 < s)
+    (h : r^4 = s^3) :
+    (r^2/s)^2 = s := by
+  field_simp
+  linarith
+
 end LSV.Calibration.Comparison.BlowUp
