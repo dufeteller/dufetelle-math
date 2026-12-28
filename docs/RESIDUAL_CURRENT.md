@@ -127,6 +127,8 @@ Integrate from the joint trace sequence and apply Gronwall to obtain
 $E(T)+c\int_0^T\iint\sum J_i^2/h_i\le C\sqrt T$.
 The unlabeled bound follows by weighted Cauchy-Schwarz.
 
+[Price cell comparison](CELL_CURRENT.md) gives a sufficient local integral criterion using both dissipations.
+
 ## Gap
 
 Even for the reference alone this yields an integral against $q$

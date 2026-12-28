@@ -305,3 +305,6 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.proxy_price_split
 #check @LSV.Calibration.Comparison.BlowUp.proxy_factor_split
 #check @LSV.Calibration.Comparison.BlowUp.proxy_velocity_bound
+#check @LSV.Calibration.Comparison.BlowUp.cell_hellinger_variation
+#check @LSV.Calibration.Comparison.BlowUp.cell_current_young
+#check @LSV.Calibration.Comparison.BlowUp.cell_pulse_cost

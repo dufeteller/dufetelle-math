@@ -620,4 +620,25 @@ theorem proxy_velocity_bound (a U R : ℝ) :
     (a*U+R)^2 ≤ 2*a*(U*(a*U+R)) + R^2 := by
   linarith [sq_nonneg (a*U)]
 
+
+/-- Variation of R*(u-1)^2 when the reference log derivative is
+s and the log likelihood derivative is l. -/
+theorem cell_hellinger_variation (R u s l : ℝ) :
+    R*s*(u-1)^2 + R*2*(u-1)*(u*l/2) =
+      R*(u-1)*u*l + R*(u-1)^2*s := by
+  ring
+
+/-- Absorb the mixed term in the integrated price cell estimate.
+The variables m and d stand for square roots of cell integrals. -/
+theorem cell_current_young {e : ℝ} (he : 0 < e) (w m d : ℝ) :
+    w*m*d ≤ e*d^2 + w^2*m^2/(4*e) := by
+  field_simp
+  <;> linarith [sq_nonneg (2*e*d-w*m)]
+
+/-- Scaling of a time pulse in the square of the cell mass. -/
+theorem cell_pulse_cost {r : ℝ} (hr : 0 < r) :
+    r^6 * (r / r^5)^2 = 1/r^2 := by
+  field_simp
+  <;> ring
+
 end LSV.Calibration.Comparison.BlowUp
