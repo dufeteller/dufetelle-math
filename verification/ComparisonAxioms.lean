@@ -128,3 +128,6 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.LevelCorrection.lift_zeros
 #check @LSV.Calibration.Comparison.LevelCorrection.lower_moments
 #check @LSV.Calibration.Comparison.LevelCorrection.upper_moments
+#check @LSV.Calibration.Comparison.LevelCorrection.scaled_determinant
+#check @LSV.Calibration.Comparison.LevelCorrection.pole_removal
+#check @LSV.Calibration.Comparison.LevelCorrection.determinant_past_half_pi

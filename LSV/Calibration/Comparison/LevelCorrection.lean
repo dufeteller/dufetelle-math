@@ -90,4 +90,27 @@ theorem upper_moments (s : ℝ) :
     all_goals first | rfl | ring
   · exact Continuous.intervalIntegrable (by fun_prop) _ _
 
+/-- Scaled two-moment determinant after inserting the product of the
+diagonal entries of the Gram matrix. -/
+theorem scaled_determinant (C z t u : ℝ) :
+    (z + t + u)^2 - (C * t * u + (t + u)^2) =
+      z^2 + 2 * z * (t + u) - C * t * u := by
+  ring
+
+/-- Eliminate both tangent poles using the sine and cosine addition laws. -/
+theorem pole_removal (C z c d s t : ℝ) :
+    z^2 * (c * d) + 2 * z * (s * d + c * t) - C * s * t =
+    z^2 * (c * d - s * t) + 2 * z * (s * d + c * t) +
+      (z^2 - C) * (s * t) := by
+  ring
+
+/-- Positive determinant for the remaining half-lengths through log 42.
+The variables x,y are cosine and sine of the half-length and p is
+the product of the half-piece sines. -/
+theorem determinant_past_half_pi {C x y p : ℝ} (hu : C ≤ 41^2 / 42)
+    (hx : -(3 / 10 : ℝ) ≤ x) (hy : (191 / 200 : ℝ) ≤ y) (hp : 0 ≤ p) :
+    0 < (127 / 20)^2 * x + 2 * (127 / 20) * y + ((127 / 20)^2 - C) * p := by
+  have h := mul_nonneg (by linarith : 0 ≤ (127 / 20)^2 - C) hp
+  linarith
+
 end LSV.Calibration.Comparison.LevelCorrection

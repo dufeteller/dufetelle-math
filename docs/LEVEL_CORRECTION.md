@@ -5,6 +5,8 @@ holds for $\log(b/a)<\pi+\delta$. This is an existence result for the
 margin, without a numerical value. The [sharpness example](LOG_LEVEL.md)
 applies to the uncorrected metric only.
 
+The [explicit determinant calculation](LEVEL_DETERMINANT.md) now extends the contrast bound to 42.
+
 ## One common correction
 
 Write $x=\log(v/a)$ and $L=\log(b/a)$. In logarithmic coordinates
