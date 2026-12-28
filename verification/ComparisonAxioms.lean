@@ -106,3 +106,6 @@ open LSV.Calibration.Comparison
 
 #check @LSV.Calibration.Comparison.HeatPotential.potential_estimate
 #check @LSV.Calibration.Comparison.HeatPotential.zero_energy
+
+#check @LSV.Calibration.Comparison.PastPotential.causal_estimate
+#check @LSV.Calibration.Comparison.PastPotential.entropy_principal

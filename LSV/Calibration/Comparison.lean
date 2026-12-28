@@ -25,6 +25,7 @@ import LSV.Calibration.Comparison.LawComparison
 import LSV.Calibration.Comparison.LogVariance
 import LSV.Calibration.Comparison.MomentObstruction
 import LSV.Calibration.Comparison.OneSidedTail
+import LSV.Calibration.Comparison.PastPotential
 import LSV.Calibration.Comparison.PowerTail
 import LSV.Calibration.Comparison.PrimitivePairing
 import LSV.Calibration.Comparison.RadonNikodym

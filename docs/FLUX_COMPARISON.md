@@ -164,6 +164,8 @@ The [critical integral criterion](CRITICAL_PROXY.md) replaces continuity with bo
 
 The [heat potential test](HEAT_POTENTIAL.md) permits integrable losses with uniformly small short-time heat averages.
 
+The [past potential test](PAST_POTENTIAL.md) connects a local entropy balance with the critical comparison argument.
+
 ## Verification and provenance
 
 ```sh
