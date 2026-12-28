@@ -1671,4 +1671,29 @@ theorem narrow_peak_count {R s : ℝ} (hr : 0 < R) (hs : 0 < s) (L : ℝ) :
     (R^3*L)*(R^2*L)*(s/R)^2*R^2/s = s*R^5*L^2 := by
   field_simp
 
+/-- Subtract a multiple of the normalized third moment.
+The logarithmic derivative of the denominator cancels. -/
+theorem excess_corrected_derivative {N H k L e f b : ℝ}
+    (hL : 0 ≤ L) (hN : -e - L*k*H ≤ N)
+    (hH : b ≤ f-k*H) : -(e+L*f) ≤ N-L*b := by
+  linarith [mul_le_mul_of_nonneg_left hH hL]
+
+/-- The first overshoot divided by the second moment is
+controlled by the square root of the tail clock. -/
+theorem excess_ratio_clock {q m n : ℝ} (hn : 0 < n)
+    (h : m^2 ≤ q*n) : (m/n)^2 ≤ q/n := by
+  field_simp
+  linarith
+
+/-- Integrated squared ratio and slab length yield linear growth
+in the shell radius. -/
+theorem excess_linear_budget {s R X Y : ℝ} (hr : 0 ≤ R)
+    (h : X^2 ≤ s*Y) (hy : s*Y ≤ R^2) : X ≤ R := by
+  nlinarith
+
+/-- The corrected variation budget saves one power of radius. -/
+theorem corrected_narrow_count {R s : ℝ} (hr : 0 < R) (hs : 0 < s) (L : ℝ) :
+    (R^3*L)*(R*L)*(s/R)^2*R^2/s = s*R^4*L^2 := by
+  field_simp
+
 end LSV.Calibration.Comparison.BlowUp

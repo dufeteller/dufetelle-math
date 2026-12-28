@@ -438,3 +438,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.peak_recenter_loss
 #check @LSV.Calibration.Comparison.BlowUp.peak_net_rise
 #check @LSV.Calibration.Comparison.BlowUp.narrow_peak_count
+#check @LSV.Calibration.Comparison.BlowUp.excess_corrected_derivative
+#check @LSV.Calibration.Comparison.BlowUp.excess_ratio_clock
+#check @LSV.Calibration.Comparison.BlowUp.excess_linear_budget
+#check @LSV.Calibration.Comparison.BlowUp.corrected_narrow_count

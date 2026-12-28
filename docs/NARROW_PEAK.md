@@ -121,3 +121,5 @@ argument give equality of trajectory laws.
 
 Lean checks scalar fixed-center, recentering, net and counting
 inequalities. The probabilistic and analytic steps are not formalized.
+
+[Corrected excess moments](CORRECTED_EXCESS.md) improve the growth threshold and allow spatially Hölder reference means.
