@@ -108,3 +108,5 @@ Lean checks the ordered covariance, flanking bounds, variance
 subtraction and averaged error arithmetic. The stochastic estimates
 and identification of the laws remain analytical. In particular
 this does not derive the reference assumptions from (H), (L), (C).
+
+[A two-date linear excess ratio](EXCESS_SECANT.md) recovers the variance test without a spatial increment assumption on the mean.
