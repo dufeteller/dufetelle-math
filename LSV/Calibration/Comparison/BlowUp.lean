@@ -466,4 +466,44 @@ theorem center_cutoff {a : ℝ} (ha : 0 ≤ a) (u v : ℝ) :
     4*a*u*v ≤ a*u^2+4*a*v^2 := by
   linarith [mul_nonneg ha (sq_nonneg (u-2*v))]
 
+
+/-- The extra drift term is independent of the level after testing
+with the variance-weighted logarithm. -/
+theorem forward_entropy_point {v h j : ℝ} (hv : 0 < v) (c : ℝ) :
+    v*j*(j/h+c/v) = v*j^2/h+c*j := by
+  rw [mul_add]
+  have hc : v*j*(c/v) = c*j := by
+    field_simp
+    <;> ring
+  rw [hc]
+  ring
+
+/-- Calibration annihilates the signed drift after factor integration. -/
+theorem forward_entropy_cancel {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} {v h j : Ω → ℝ} (hv : ∀ x, 0 < v x)
+    (hj : Integrable j μ) (hc : (∫ x, j x ∂μ) = 0)
+    (hd : Integrable (fun x => v x*j x^2/h x) μ) (c : ℝ) :
+    (∫ x, v x*j x*(j x/h x+c/v x) ∂μ) =
+      ∫ x, v x*j x^2/h x ∂μ := by
+  have he : (fun x => v x*j x*(j x/h x+c/v x)) =
+      (fun x => v x*j x^2/h x+c*j x) :=
+    funext fun x => forward_entropy_point (hv x) c
+  rw [he, integral_add hd (hj.const_mul c), integral_const_mul, hc, mul_zero, add_zero]
+
+/-- Algebra of the perspective derivative of the regularized entropy. -/
+theorem forward_perspective (dS dA A B r e : ℝ) :
+    dS*(A+e*B)+dA-dS*A+r-r = dA+e*dS*B := by ring
+
+/-- Normalizing the integrating factor using the fixed factor marginal. -/
+theorem forward_normalize {a b c : ℝ} (ha : 0 < a) (hb : a ≤ b) :
+    a*|c-1/b| ≤ |c*b-1| := by
+  have hp := lt_of_lt_of_le ha hb
+  calc
+    _ ≤ b*|c-1/b| := mul_le_mul_of_nonneg_right hb (abs_nonneg _)
+    _ = |c*b-1| := by
+      have he : b*(c-1/b) = c*b-1 := by
+        field_simp
+        <;> ring
+      rw [← he, abs_mul, abs_of_pos hp]
+
 end LSV.Calibration.Comparison.BlowUp

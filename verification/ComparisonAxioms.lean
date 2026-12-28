@@ -287,3 +287,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.center_rigidity
 #check @LSV.Calibration.Comparison.BlowUp.center_moment
 #check @LSV.Calibration.Comparison.BlowUp.center_cutoff
+#check @LSV.Calibration.Comparison.BlowUp.forward_entropy_point
+#check @LSV.Calibration.Comparison.BlowUp.forward_entropy_cancel
+#check @LSV.Calibration.Comparison.BlowUp.forward_perspective
+#check @LSV.Calibration.Comparison.BlowUp.forward_normalize

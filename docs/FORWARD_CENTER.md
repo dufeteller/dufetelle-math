@@ -1,5 +1,7 @@
 # Forward similarity from a price atom with dispersed factor law
 
+[Weighted flux entropy](FORWARD_ENTROPY.md) gives automatic similarity in a bounded-level spatial energy class.
+
 ## Frozen problem and result
 
 Use a standard Borel factor space, initial probability $\mu$ and
