@@ -116,3 +116,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.ray_rigidity
 #check @LSV.Calibration.Comparison.BlowUp.inverse_pairing
 #check @LSV.Calibration.Comparison.BlowUp.tangent_vanishes
+
+#check @LSV.Calibration.Comparison.LevelMetric.mass_sq
+#check @LSV.Calibration.Comparison.LevelMetric.cdf_coercivity
+#check @LSV.Calibration.Comparison.LevelMetric.absorb_cutoff

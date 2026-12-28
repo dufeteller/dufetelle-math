@@ -170,6 +170,8 @@ The [parabolic commutator](PARABOLIC_METRIC.md) avoids time and price differenti
 
 The [frozen profile argument](BLOW_UP.md) excludes nonconstant backward similarity profiles at arbitrary finite contrast.
 
+The [cumulative level argument](LEVEL_METRIC.md) treats all ancient frozen profiles when the logarithmic contrast is below two.
+
 ## Verification and provenance
 
 ```sh
