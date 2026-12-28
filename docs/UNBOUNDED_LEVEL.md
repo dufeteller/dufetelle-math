@@ -7,6 +7,8 @@ The following result needs no pointwise upper bound or positive
 pointwise lower bound on $V$. It replaces those by assumptions on
 the family of conditional laws. It does not derive these from HLC.
 
+An alternative [cumulative tail criterion](TAIL_CDF.md) works without a common dominating density.
+
 ## Statement
 
 Let $R$ be a fixed probability with $0<V<\infty$ almost surely,

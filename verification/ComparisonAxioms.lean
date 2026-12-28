@@ -140,3 +140,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.UnboundedLevel.signed_product
 #check @LSV.Calibration.Comparison.UnboundedLevel.inverse_level_gap
 #check @LSV.Calibration.Comparison.UnboundedLevel.second_spatial_gap
+#check @LSV.Calibration.Comparison.TailCDF.lower_hardy
+#check @LSV.Calibration.Comparison.TailCDF.upper_boundary
+#check @LSV.Calibration.Comparison.TailCDF.mean_cost
+#check @LSV.Calibration.Comparison.TailCDF.absorb_mean
