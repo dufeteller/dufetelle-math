@@ -9,6 +9,7 @@ https://github.com/dufeteller/dufetelle-math
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Analysis.MeanInequalities
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
@@ -752,5 +753,36 @@ theorem signed_mixed_absorb {k : ℝ} (hk : k < 1) (D r : ℝ) :
   have hp : 0 < 1-k := sub_pos.mpr hk
   field_simp
   <;> linarith [sq_nonneg ((1-k)*D-r)]
+
+
+/-- Conditional transfer from a quadratic bound on a centered log mgf.
+The entropy is represented as the square of r. -/
+theorem reference_transfer {r c K d : ℝ} (hr : 0 < r) (hc : 0 < c)
+    (h : c*r*d ≤ r^2+K*(c*r)^2) :
+    d ≤ (1+K*c^2)*r/c := by
+  apply (le_div_iff₀ hc).2
+  apply le_of_mul_le_mul_left _ hr
+  linarith
+
+/-- Large conditional entropy regime for the centered product. -/
+theorem reference_product_large {F J : ℝ} (h : 1 ≤ F) (hj : 0 ≤ J) :
+    (1+F)*(J+F) ≤ 2*F*(J+F) := by
+  have hf : 0 ≤ F := by linarith
+  exact mul_le_mul_of_nonneg_right (by linarith) (add_nonneg hj hf)
+
+/-- Tangent estimate for exponential averaging under the entropy weight. -/
+theorem reference_exp_tangent (u b : ℝ) :
+    u ≤ b - 1 + Real.exp (u-b) := by
+  linarith [Real.add_one_le_exp (u-b)]
+
+/-- Integrated exponential averaging with a chosen logarithmic cutoff. -/
+theorem reference_exp_average {α : Type*} [MeasurableSpace α] {μ : Measure α}
+    (f : α → ℝ) (b : ℝ) (hf : Integrable f μ)
+    (hb : Integrable (fun _ : α => b - 1) μ)
+    (he : Integrable (fun x => Real.exp (f x-b)) μ) :
+    (∫ x, f x ∂μ) ≤ (∫ _x : α, b - 1 ∂μ) +
+      ∫ x, Real.exp (f x-b) ∂μ := by
+  rw [← integral_add hb he]
+  exact integral_mono hf (hb.add he) (fun x => reference_exp_tangent (f x) b)
 
 end LSV.Calibration.Comparison.BlowUp

@@ -324,3 +324,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.signed_mixed_center
 #check @LSV.Calibration.Comparison.BlowUp.signed_marginal_center
 #check @LSV.Calibration.Comparison.BlowUp.signed_mixed_absorb
+#check @LSV.Calibration.Comparison.BlowUp.reference_transfer
+#check @LSV.Calibration.Comparison.BlowUp.reference_product_large
+#check @LSV.Calibration.Comparison.BlowUp.reference_exp_tangent
+#check @LSV.Calibration.Comparison.BlowUp.reference_exp_average

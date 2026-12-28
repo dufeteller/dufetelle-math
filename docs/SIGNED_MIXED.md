@@ -1,5 +1,7 @@
 # Removing the dispersion threshold by two representations of the mixed flux
 
+[Reference transfer](REFERENCE_TRANSFER.md) replaces the pair score hypothesis by tests on the reference alone.
+
 ## Conditional theorem
 
 In [ordinary entropy comparison](ORTHOGONAL_PRICE.md) delete the
