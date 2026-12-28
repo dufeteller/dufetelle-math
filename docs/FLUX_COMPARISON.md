@@ -152,6 +152,8 @@ The [three-level certificate](THREE_LEVEL.md) rules out a fixed positive definit
 
 The [signed mixed derivative split](ENTROPY_SPLIT.md) gives a relative entropy comparison under conditional score bounds, with a smooth calibrated example.
 
+The [reference-density metric](REFERENCE_METRIC.md) compares arbitrary calibrated weak competitors with a log-Lipschitz reference, including path laws.
+
 ## Verification and provenance
 
 ```sh

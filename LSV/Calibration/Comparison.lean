@@ -25,6 +25,7 @@ import LSV.Calibration.Comparison.PowerTail
 import LSV.Calibration.Comparison.PrimitivePairing
 import LSV.Calibration.Comparison.RadonNikodym
 import LSV.Calibration.Comparison.RankOne
+import LSV.Calibration.Comparison.ReferenceMetric
 import LSV.Calibration.Comparison.SpectralEnergy
 import LSV.Calibration.Comparison.StationaryDissipation
 import LSV.Calibration.Comparison.TailIdentity
