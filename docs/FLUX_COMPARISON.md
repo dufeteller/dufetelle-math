@@ -138,6 +138,8 @@ The [rank-one correction](RANK_ONE.md) extends the range beyond the common diago
 
 The [shifted price resolvent](VARIABLE_DIFFUSION.md) allows spatially varying, uniformly elliptic factor variance.
 
+The [measure commutator](BOUNDARY_DIFFUSION.md) handles autonomous degenerate factor variance at zero correlation.
+
 ## Verification and provenance
 
 ```sh
