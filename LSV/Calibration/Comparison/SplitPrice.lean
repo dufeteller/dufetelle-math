@@ -137,7 +137,9 @@ theorem cutoff_reserve {n w : ℝ} (hn : 1 ≤ n) (hw : w ≤ 1/4) :
 /-- Absorb the lower mixed pairing in the first factor potential. -/
 theorem cutoff_absorb {c : ℝ} (hc : 0 < c) (x z : ℝ) :
     2*x*z ≤ c*z^2 + x^2/c := by
-  rw [← sub_le_iff_le_add, le_div_iff₀ hc]
-  linarith [sq_nonneg (x-c*z)]
+  have h : 2*x*z - c*z^2 ≤ x^2/c := by
+    apply (le_div_iff₀ hc).2
+    linarith [sq_nonneg (x-c*z)]
+  linarith
 
 end LSV.Calibration.Comparison.SplitPrice
