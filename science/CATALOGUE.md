@@ -5310,6 +5310,23 @@ after `import DufetelleMath.MathematicalFinance.CIRHeavyLightLocalForm`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Agreement of the moving heavy and light closed energy fields at order zero
+
+`dfm.finance.cir-moving-weight-agreement` · Level B · Certified
+
+**Hypotheses.** The two loads agree on each smooth compact interior test after division by the heavy density, with a possible null set depending on the test. The centered light solution drives the heavy rank terms. Use the same price path, tilt and positive factor volatility.
+
+**Conclusion.** Restriction of the heavy state and both weak derivative coordinates equals the light field in the Bochner space of the closed light graph.
+
+**Formal proof.** Compute the divided test derivatives. The derivative of the reciprocal density cancels the heavy factor score. Transfer the time potential, both currents and both moment terms. Dense tests reconstruct the light derivative, and local uniqueness identifies the solution.
+
+**Scope.** The assertion compares the two weights at a single localization center. It does not assert equality in a common dual of the two time derivatives.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingWeightAgreement`
+after `import DufetelleMath.MathematicalFinance.CIRMovingWeightAgreement`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingWeightAgreement.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### All one-date marginals of the perturbed continuous path law from its weak total state
 
 `dfm.finance.cir-perturbed-total-marginal` · Level B · Certified
@@ -6038,6 +6055,23 @@ after `import DufetelleMath.MathematicalFinance.ThresholdResetPutMarks`. [Lean s
 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirMovingLightInverse`
 after `import DufetelleMath.MathematicalFinance.CIRMovingLightInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingLightInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Causal centered moving two-weight inverse at order zero on one price band
+
+`dfm.finance.cir-moving-two-weight-inverse` · Level B · Certified
+
+**Hypotheses.** Assume positive volatility and rate, gamma shape above one, the pointwise continuous price paths with their prescribed uniform bounds, covariance identity and common time interval. The light load annihilates the lifted constant tests and the heavy source is compatible on compact tests.
+
+**Conclusion.** One bounded linear solution map on the product of load spaces gives the unique pair solving the centered light and forced heavy equations for admissible inputs. Its two closed energy fields agree. Both graph coordinates are causal with uniform bounds on every initial interval and for all centers.
+
+**Formal proof.** Compose the light inverse with the heavy inverse driven by its state. Apply the weight agreement theorem and the restricted estimates for the two equations.
+
+**Scope.** This concerns the conjugated equations at order zero with centered sources in one band. Scalar marginal reconstruction, changes of center, higher spatial orders and the analytic branch are separate steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirMovingTwoWeightInverse`
+after `import DufetelleMath.MathematicalFinance.CIRMovingTwoWeightInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingTwoWeightInverse.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
@@ -8843,6 +8877,23 @@ after `import DufetelleMath.MathematicalFinance.CIRScalarMarginalInverse`. [Lean
 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirPerturbedFactorProbes`
 after `import DufetelleMath.MathematicalFinance.CIRPerturbedFactorProbe`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedFactorProbe.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Restriction of a forced zero-trace evolution by a dense sequence of lifted tests
+
+`dfm.finance.cir-moving-forced-restriction` · Level B · Certified
+
+**Hypotheses.** A bounded state restriction intertwines the masses and forms on a dense sequence of tests. Both source families agree there, including the prescribed forcing. The target forms and forcing operators are uniformly bounded and continuous on each fixed vector.
+
+**Conclusion.** The restricted state has a zero-trace derivative in the target dual and solves the restricted forced equation.
+
+**Formal proof.** Construct the candidate derivative by subtracting the operator on the restricted state from the target source plus forcing. Test the primitive identity on the countable family and use density.
+
+**Scope.** Continuity of the form in operator norm is not required. This lemma by itself does not identify a given solution in the target space.
+
+Lean declaration `DufetelleMath.Analysis.exists_forcedOrbitRestriction`
+after `import Foundations.Analysis.ForcedOrbitRestriction`. [Lean source](../Foundations/Analysis/ForcedOrbitRestriction.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

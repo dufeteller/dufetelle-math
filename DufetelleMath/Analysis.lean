@@ -40,6 +40,8 @@ import Foundations.Analysis.TimeMeshApproximation
 import Foundations.Analysis.TimeEnergyOperator
 import Foundations.Analysis.FixedPivotGalerkinExistence
 import Foundations.Analysis.FixedPivotEmbedding
+import Foundations.Analysis.ForcedOrbitRestriction
+import Foundations.Analysis.TriangularOrbitInverse
 import Foundations.Analysis.ForcedOrbitEquation
 import Foundations.Analysis.ForcedOrbitInverse
 import Foundations.Analysis.OrbitUniqueness
