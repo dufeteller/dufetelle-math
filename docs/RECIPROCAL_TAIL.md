@@ -1,5 +1,7 @@
 # A quantitative reciprocal-tail test for general (H)
 
+[Peak width](PEAK_WIDTH.md) gives a fixed square-integral test and explains the critical concentration scale.
+
 ## Statement
 
 Use the single calibrated law of [hazard transfer](HAZARD_TRANSFER.md):

@@ -400,3 +400,8 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.reciprocal_tail_young
 #check @LSV.Calibration.Comparison.BlowUp.reciprocal_tail_remove
 #check @LSV.Calibration.Comparison.BlowUp.reciprocal_tail_integral
+#check @LSV.Calibration.Comparison.BlowUp.wing_score_centering
+#check @LSV.Calibration.Comparison.BlowUp.wing_peak_persist
+#check @LSV.Calibration.Comparison.BlowUp.wing_peak_weight
+#check @LSV.Calibration.Comparison.BlowUp.wing_peak_fraction
+#check @LSV.Calibration.Comparison.BlowUp.wing_peak_cube

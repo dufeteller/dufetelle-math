@@ -1328,4 +1328,45 @@ theorem reciprocal_tail_integral {Ω : Type*} [MeasurableSpace Ω] {μ : Measure
   exact integral_mono (hf.const_mul _) hi
     (fun x => reciprocal_tail_remove hc.le (hr x) (hp x))
 
+
+/-- The factor-moment derivative uses the centered price score. -/
+theorem wing_score_centering (V n S m : ℝ) :
+    (V-n)*(S-m) = V*S-n*S-m*(V-n) := by
+  ring
+
+/-- On a short interval, an integrated gradient estimate converts
+the spatial Cauchy-Schwarz bound into persistence above a level. -/
+theorem wing_peak_persist {u v d c I B : ℝ} (hd : 0 < d) (hc : 0 ≤ c)
+    (hu : 2*d < u) (hv : (u-v)^2 ≤ c*I)
+    (hi : I ≤ c*B) (hb : c^2*B ≤ d^2) : d < v := by
+  by_contra h
+  have hp := mul_le_mul_of_nonneg_left hi hc
+  have hs : 0 < (u-v-d)*(u-v+d) := mul_pos (by linarith) (by linarith)
+  linarith
+
+/-- Cancellation of the radius in the weighted mass of a peak. -/
+theorem wing_peak_weight {x : ℝ} (hx : 0 ≤ x) (t c d : ℝ) :
+    (1+x)*d^2*(c*t/(1+x)) = c*d^2*t := by
+  have h : 0 < 1+x := by linarith
+  field_simp
+
+
+/-- The high-variance time fraction is bounded by the mass cost
+and the exceptional times of the logarithmic score test. -/
+theorem wing_peak_fraction {p bad s c mass : ℝ} (hs : 0 < s) (hc : 0 < c)
+    (h : c*s*(p-bad) ≤ mass) :
+    p/s ≤ bad/s+mass/(c*s^2) := by
+  field_simp
+  linarith
+
+
+/-- With width proportional to height, a squared mass controls
+the cube of the peak, uniformly in its location. -/
+theorem wing_peak_cube {h K t M : ℝ} (hk : 0 < K) (ht : 0 < t)
+    (hm : (h/2)^2*(h*t/(2*K)) ≤ M) :
+    h^3 ≤ 8*K*M/t := by
+  apply (le_div_iff₀ ht).2
+  field_simp at hm
+  linarith
+
 end LSV.Calibration.Comparison.BlowUp
