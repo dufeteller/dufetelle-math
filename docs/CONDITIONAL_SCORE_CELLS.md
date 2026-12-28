@@ -103,3 +103,5 @@ score. It is not a construction of a calibrated solution.
 The interval estimates are additional assumptions. They have not
 been derived under (H), (L), (C), and the proof is analytical,
 without Lean verification.
+
+[Local dissipation on dyadic grids](LOCAL_DISSIPATION_GRID.md) gives a stopping test and shows why global polynomial score moments alone cannot imply the transfer.
