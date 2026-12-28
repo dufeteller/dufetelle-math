@@ -1,5 +1,7 @@
 # A uniform price tail-to-density bound and a linear excess clock
 
+[Exponential price tilts](TILTED_WINGS.md) give an integrated estimate without moment regularity for separable targets.
+
 ## Results
 
 Under (H) alone, in either outward coordinate $l$ and for every

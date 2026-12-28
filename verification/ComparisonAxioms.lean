@@ -372,3 +372,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.linear_clock_tilt
 #check @LSV.Calibration.Comparison.BlowUp.linear_clock_speed
 #check @LSV.Calibration.Comparison.BlowUp.linear_clock_one_sided
+#check @LSV.Calibration.Comparison.BlowUp.wing_tilt_generator
+#check @LSV.Calibration.Comparison.BlowUp.wing_tilt_gaussian
+#check @LSV.Calibration.Comparison.BlowUp.wing_tilt_integrated
+#check @LSV.Calibration.Comparison.BlowUp.wing_spike_fraction

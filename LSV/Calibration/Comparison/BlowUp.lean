@@ -1132,4 +1132,32 @@ theorem linear_clock_one_sided {N n D r e : ℝ} (he : N-n ≤ e)
   apply mul_le_mul_of_nonneg_left _ hr
   linarith
 
+
+/-- The antiderivative of the transformed price drift removes
+the first-order tilt term in the generator. -/
+theorem wing_tilt_generator (A B dB l : ℝ) :
+    -l^2/2 + A*(B*(l-B)+((l-B)^2-dB)/2) =
+      (A-1)*l^2/2-A*((B^2+dB)/2) := by
+  ring
+
+/-- Gaussian completion of the square in the corrected price test. -/
+theorem wing_tilt_gaussian {u : ℝ} (hu : 0 < u) (z l : ℝ) :
+    -z^2/(2*u)+l*z-l^2*u/2 = -(z-l*u)^2/(2*u) := by
+  field_simp
+  <;> ring
+
+/-- Integrating the signed balance leaves an inverse squared tilt. -/
+theorem wing_tilt_integrated {l I a b r M : ℝ} (hl : l ≠ 0)
+    (h : b-a = l^2*I/2+r) (ha : 0 ≤ a) (hb : b ≤ M) :
+    I ≤ 2*(M-r)/l^2 := by
+  apply (le_div_iff₀ (sq_pos_of_ne_zero hl)).2
+  linarith
+
+/-- A spatial modulus turns a length estimate into a bound on
+the fraction of exceptional times. -/
+theorem wing_spike_fraction {d h p I : ℝ} (hd : 0 < d) (hh : 0 < h)
+    (hi : d*h*p ≤ I) : p ≤ I/(d*h) := by
+  apply (le_div_iff₀ (mul_pos hd hh)).2
+  linarith
+
 end LSV.Calibration.Comparison.BlowUp
