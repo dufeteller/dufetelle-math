@@ -154,7 +154,7 @@ section Energy
 
 variable {X : Type*} [MeasurableSpace X] {m : Measure X}
 
-private theorem weighted_pairing {u : ℝ → X → ℝ} (k : ℝ) (s : ι → ℝ)
+theorem weighted_pairing {u : ℝ → X → ℝ} (k : ℝ) (s : ι → ℝ)
     (hw : ∀ i, 0 ≤ w i) (hi : ∀ j l, Integrable (fun x => u j x * u l x) m)
     {B : ℝ} (hB : ∀ j, (∫ x, u j x * u j x ∂m) ≤ B) :
     Integrable (fun x => (∑ i, w i * u (s i) x) * u k x) m ∧

@@ -128,6 +128,8 @@ apply only to this conditional reduction.
 
 See [Spectral comparison](SPECTRAL_COMPARISON.md) for the mode evolution proof and the separate analytical application.
 
+The [correlated comparison](CORRELATED_COMPARISON.md) derives a sufficient spectral bound for a price-dependent factor and separates the formal and analytical steps.
+
 ## Verification and provenance
 
 ```sh

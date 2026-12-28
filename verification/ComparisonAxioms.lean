@@ -46,3 +46,7 @@ open LSV.Calibration.Comparison
 #check @Frequency.law_eq_of_tilted_energy
 #check @LSV.Examples.cosine_conditional_law_eq
 #check @Frequency.law_eq_of_spectral_evolution
+
+#check @Frequency.law_eq_of_signed_pairing
+#check @Frequency.forced_pairing
+#check @Frequency.mixed_mode_bound

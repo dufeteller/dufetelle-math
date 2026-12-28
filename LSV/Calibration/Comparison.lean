@@ -11,6 +11,7 @@ import LSV.Calibration.Comparison.ExponentialTails
 import LSV.Calibration.Comparison.FluxStability
 import LSV.Calibration.Comparison.FluxVariation
 import LSV.Calibration.Comparison.Frequency
+import LSV.Calibration.Comparison.ForcedEnergy
 import LSV.Calibration.Comparison.InitialTrace
 import LSV.Calibration.Comparison.LawComparison
 import LSV.Calibration.Comparison.PrimitivePairing
