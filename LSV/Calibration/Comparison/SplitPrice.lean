@@ -118,4 +118,26 @@ theorem log_closure {u v P J c d A B R S t : ℝ}
   linarith [mul_le_mul_of_nonneg_left h₂ ht,
     mul_le_mul_of_nonneg_right hx hp, mul_le_mul_of_nonneg_right hy hj]
 
+
+/-- The derivative of the split weight after conjugation. -/
+theorem cutoff_slope (s t z u : ℝ) :
+    (s-t)*z + (-(s+t)*z+(s-t)*u) = (s-t)*u-2*t*z := by ring
+
+/-- Scalar form of the past resolvent cancellation. -/
+theorem cutoff_resolvent {f a b c p : ℝ} (h : (p-1)*c = a-b) :
+    (f-p*b)+(p-1)*(a-p*c) = f-a := by
+  rw [show a = (p-1)*c+b by linarith]
+  ring
+
+/-- Lower reserve on the portion below half the scale. -/
+theorem cutoff_reserve {n w : ℝ} (hn : 1 ≤ n) (hw : w ≤ 1/4) :
+    3*(n-1)/4 ≤ (n-1)*(1-w) := by
+  linarith [mul_nonneg (sub_nonneg.mpr hn) (sub_nonneg.mpr hw)]
+
+/-- Absorb the lower mixed pairing in the first factor potential. -/
+theorem cutoff_absorb {c : ℝ} (hc : 0 < c) (x z : ℝ) :
+    2*x*z ≤ c*z^2 + x^2/c := by
+  rw [← sub_le_iff_le_add, le_div_iff₀ hc]
+  linarith [sq_nonneg (x-c*z)]
+
 end LSV.Calibration.Comparison.SplitPrice

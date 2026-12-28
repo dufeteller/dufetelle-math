@@ -208,3 +208,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.SplitPrice.log_potential
 #check @LSV.Calibration.Comparison.SplitPrice.log_derivative_cost
 #check @LSV.Calibration.Comparison.SplitPrice.log_closure
+#check @LSV.Calibration.Comparison.SplitPrice.cutoff_slope
+#check @LSV.Calibration.Comparison.SplitPrice.cutoff_resolvent
+#check @LSV.Calibration.Comparison.SplitPrice.cutoff_reserve
+#check @LSV.Calibration.Comparison.SplitPrice.cutoff_absorb

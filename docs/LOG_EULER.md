@@ -1,5 +1,7 @@
 # A logarithmic Euler energy at the boundary
 
+[The localized Euler argument](CUTOFF_EULER.md) removes the extra tail condition.
+
 ## Statement
 
 In [the split theorem](SPLIT_PRICE.md) replace the reference
