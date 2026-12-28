@@ -68,3 +68,5 @@ open LSV.Calibration.Comparison
 
 #check @LSV.Calibration.Comparison.BoundaryDiffusion.source_loss
 #check @LSV.Calibration.Comparison.BoundaryDiffusion.loss_tends_to_zero
+
+#check @LSV.Calibration.Comparison.AffineTail.affine_reserve

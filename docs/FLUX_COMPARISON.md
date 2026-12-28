@@ -140,6 +140,8 @@ The [shifted price resolvent](VARIABLE_DIFFUSION.md) allows spatially varying, u
 
 The [measure commutator](BOUNDARY_DIFFUSION.md) handles autonomous degenerate factor variance at zero correlation.
 
+The [affine tail estimate](AFFINE_TAIL.md) allows an unbounded price multiplier under conditional tail bounds.
+
 ## Verification and provenance
 
 ```sh
