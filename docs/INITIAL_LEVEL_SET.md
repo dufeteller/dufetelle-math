@@ -1,5 +1,7 @@
 # A comparison metric for noninjective initial profiles
 
+[The frozen forward profile](FORWARD_CENTER.md) treats dispersed initial levels without inverse-moment VMO in a similarity class.
+
 ## Result and a necessary initial restriction
 
 In [the full target comparison](FULL_TARGET_WINGS.md) remove initial

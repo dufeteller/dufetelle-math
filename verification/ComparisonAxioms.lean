@@ -283,3 +283,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.level_dual
 #check @LSV.Calibration.Comparison.BlowUp.level_shift_bound
 #check @LSV.Calibration.Comparison.BlowUp.level_blend
+#check @LSV.Calibration.Comparison.BlowUp.center_sign
+#check @LSV.Calibration.Comparison.BlowUp.center_rigidity
+#check @LSV.Calibration.Comparison.BlowUp.center_moment
+#check @LSV.Calibration.Comparison.BlowUp.center_cutoff

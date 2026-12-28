@@ -424,4 +424,46 @@ theorem level_blend {s a b c d : ℝ} (hs : 0 ≤ s) (hu : s ≤ 1)
   add_le_add (mul_le_mul_of_nonneg_left ha (sub_nonneg.mpr hu))
     (mul_le_mul_of_nonneg_left hc hs)
 
+
+/-- The two center laws, written relative to the common factor law,
+give the opposite sign to the Laplace pairing. -/
+theorem center_sign {v a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
+    v*(a-b)*(1/a-1/b) = -(v*(a-b)^2/(a*b)) := by
+  field_simp
+  <;> ring
+
+/-- Rigidity once the nonnegative Laplace pairing has been transferred
+to its expression in the two center normalizers. -/
+theorem center_rigidity {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} {v a b : Ω → ℝ}
+    (hv : ∀ x, 0 < v x) (ha : ∀ x, 0 < a x) (hb : ∀ x, 0 < b x)
+    (hi : Integrable (fun x => v x*(a x-b x)^2/(a x*b x)) μ)
+    (hs : 0 ≤ ∫ x, v x*(a x-b x)*(1/a x-1/b x) ∂μ) :
+    ∀ᵐ x ∂μ, a x = b x := by
+  have he : (fun x => v x*(a x-b x)*(1/a x-1/b x)) =
+      (fun x => -(v x*(a x-b x)^2/(a x*b x))) :=
+    funext fun x => center_sign (ha x) (hb x)
+  rw [he, integral_neg] at hs
+  have hn : 0 ≤ᵐ[μ] (fun x => v x*(a x-b x)^2/(a x*b x)) :=
+    Filter.Eventually.of_forall fun x =>
+      div_nonneg (mul_nonneg (hv x).le (sq_nonneg _)) (mul_pos (ha x) (hb x)).le
+  have hz : (∫ x, v x*(a x-b x)^2/(a x*b x) ∂μ) = 0 :=
+    le_antisymm (by linarith) (integral_nonneg_of_ae hn)
+  have heq := (integral_eq_zero_iff_of_nonneg_ae hn hi).mp hz
+  filter_upwards [heq] with x hx
+  change v x*(a x-b x)^2/(a x*b x) = 0 at hx
+  have hp := (div_eq_zero_iff.mp hx).resolve_right (mul_pos (ha x) (hb x)).ne'
+  exact sub_eq_zero.mp (sq_eq_zero_iff.mp ((mul_eq_zero.mp hp).resolve_left (hv x).ne'))
+
+/-- Bound on the square root of the inverse center moment. -/
+theorem center_moment {r m : ℝ} (hr : 0 < r) (h : r^2 ≤ r*m) :
+    r ≤ m := by
+  apply le_of_mul_le_mul_left _ hr
+  linarith
+
+/-- Spatial cutoff estimate for the scalar cumulative equation. -/
+theorem center_cutoff {a : ℝ} (ha : 0 ≤ a) (u v : ℝ) :
+    4*a*u*v ≤ a*u^2+4*a*v^2 := by
+  linarith [mul_nonneg ha (sq_nonneg (u-2*v))]
+
 end LSV.Calibration.Comparison.BlowUp
