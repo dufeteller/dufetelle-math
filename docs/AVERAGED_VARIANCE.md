@@ -1,5 +1,7 @@
 # Arbitrary bounded contrast via logarithmic averages of reference variance
 
+[Finite price moments](WING_MOMENTS.md) allow a moving price cutoff and a lower logarithmic average.
+
 ## Conditional theorem
 
 Use [two growth estimates](TWO_GROWTH.md), **deleting the small

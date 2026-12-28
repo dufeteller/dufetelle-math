@@ -901,4 +901,28 @@ theorem variance_log_gap (x : ℝ) :
     Real.log x ≤ 8*(Real.exp (Real.log x / 8)-1) := by
   linarith [Real.add_one_le_exp (Real.log x / 8)]
 
+
+/-- The spatial Gaussian cutoff must dominate the growing moment order. -/
+theorem wing_cutoff_gap {m p : ℝ} (hm : (p-1)/2 < m) :
+    0 < 1+2*m-p := by
+  linarith
+
+/-- After division by entropy, an exceptional price set still has
+an exponentially small cost when the moment order dominates y. -/
+theorem wing_entropy_trim {r y : ℝ} (hy : y ≤ r/2) :
+    Real.exp (-r) / Real.exp (1-y) ≤ Real.exp (-r/2) := by
+  rw [← Real.exp_sub]
+  exact Real.exp_le_exp.mpr (by linarith)
+
+/-- Remove the price tail in a high moment test. -/
+theorem wing_moment_trim {r L M : ℝ} (ht : M ≤ Real.exp (-r)) (hp : 0 ≤ L-1+r) :
+    M*(L-1+r)+Real.exp (-r) ≤ Real.exp (-r)*(L+r) := by
+  linarith [mul_le_mul_of_nonneg_right ht hp]
+
+/-- A contradiction requires only a subsequence of small backward bounds. -/
+theorem wing_subsequence_conflict {t y C b : ℝ} (ht : 0 < t)
+    (hl : C/t ≤ y) (hu : y ≤ b) (hs : t*b < C) : False := by
+  have hc := (div_le_iff₀ ht).mp hl
+  linarith [mul_le_mul_of_nonneg_left hu ht.le]
+
 end LSV.Calibration.Comparison.BlowUp

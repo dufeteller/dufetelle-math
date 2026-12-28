@@ -342,3 +342,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.variance_hellinger_transfer
 #check @LSV.Calibration.Comparison.BlowUp.variance_fixed_tilt
 #check @LSV.Calibration.Comparison.BlowUp.variance_log_gap
+#check @LSV.Calibration.Comparison.BlowUp.wing_cutoff_gap
+#check @LSV.Calibration.Comparison.BlowUp.wing_entropy_trim
+#check @LSV.Calibration.Comparison.BlowUp.wing_moment_trim
+#check @LSV.Calibration.Comparison.BlowUp.wing_subsequence_conflict
