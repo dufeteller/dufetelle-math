@@ -254,3 +254,8 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.entropy_flux
 #check @LSV.Calibration.Comparison.BlowUp.entropy_young
 #check @LSV.Calibration.Comparison.BlowUp.gaussian_reserve
+#check @LSV.Calibration.Comparison.BlowUp.frozen_secant
+#check @LSV.Calibration.Comparison.BlowUp.frozen_residual
+#check @LSV.Calibration.Comparison.BlowUp.frozen_pair
+#check @LSV.Calibration.Comparison.BlowUp.frozen_improvement
+#check @LSV.Calibration.Comparison.BlowUp.frozen_flat

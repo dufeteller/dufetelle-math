@@ -8,6 +8,8 @@ Here $P$ is a probability kernel on a standard Borel factor space,
 $V$ is a fixed Borel function, $0<a\le V\le b<\infty$.
 Set $l=a/b$, $u=b/a$, $\gamma=l/(2u)$.
 
+[A one-scale excess estimate](FROZEN_EXCESS.md) removes the prescribed decay rate and density assumptions for a related rigidity test.
+
 ## Result
 
 Let $R$ be a fixed reference probability, $H_R=VR/M_R$.

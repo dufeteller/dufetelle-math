@@ -145,4 +145,38 @@ theorem gaussian_reserve {l c u r : ℝ} (hu : 0 < u) (hr : 0 < r)
   linarith [mul_nonneg (sub_nonneg.mpr hc) (sq_nonneg x),
     mul_nonneg (sub_nonneg.mpr hl) (mul_pos hu hr).le]
 
+
+/-- Secant with the reference tilt held fixed. -/
+theorem frozen_secant {m n f g u v j k r : ℝ}
+    (hu : m*u = r*f-j) (hv : n*v = r*g-k) :
+    m*(u-v) = r*(f-g)-(j-k)+(n-m)*v := by
+  linarith
+
+/-- Linearization error from the scalar denominator alone. -/
+theorem frozen_residual {m n : ℝ} (hm : 0 < m) (hn : 0 < n) (z : ℝ) :
+    z/m-z/n = (n-m)*z/(m*n) := by
+  field_simp
+  <;> ring
+
+/-- Real quadratic pairing from the Lyapunov identity. -/
+theorem frozen_pair {m b x : ℝ} (hm : 0 < m) (h : m*b+b*m = x) :
+    b = x/(2*m) := by
+  apply (eq_div_iff (by positivity : 2*m ≠ 0)).2
+  linarith
+
+/-- Budget for one improvement step, after fixing the cylinder radius
+and smoothing radius in that order. -/
+theorem frozen_improvement {e f a b c : ℝ} (he : 0 ≤ e)
+    (hf : f ≤ e*(a+b+c)) (ha : a ≤ 1/8) (hb : b ≤ 1/8)
+    (hc : c ≤ 1/4) : f ≤ e/2 := by
+  have h : a+b+c ≤ 1/2 := by linarith
+  linarith [mul_le_mul_of_nonneg_left h he]
+
+/-- Restricting after arbitrarily many improvements forces zero excess. -/
+theorem frozen_flat {x : ℝ} (hx : 0 ≤ x)
+    (h : ∀ eps : ℝ, 0 < eps → x ≤ eps) : x = 0 := by
+  by_contra hn
+  have hp := lt_of_le_of_ne hx (Ne.symm hn)
+  linarith [h (x/2) (half_pos hp)]
+
 end LSV.Calibration.Comparison.BlowUp
