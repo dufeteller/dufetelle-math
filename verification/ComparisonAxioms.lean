@@ -53,3 +53,6 @@ open LSV.Calibration.Comparison
 
 #check @LSV.Calibration.Comparison.symmetric_tail_bound
 #check @LSV.Calibration.Comparison.calibratedTailDifference_symmetric
+
+#check @LSV.Calibration.Comparison.oriented_volterra
+#check @LSV.Calibration.Comparison.critical_obstruction

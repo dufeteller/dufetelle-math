@@ -132,6 +132,8 @@ The [correlated comparison](CORRELATED_COMPARISON.md) derives a sufficient spect
 
 The [weighted tail argument](WEIGHTED_TAILS.md) uses monotonicity of the tilted tail to improve coercivity without a finite spectrum.
 
+The [log-variance coordinate](LOG_VARIANCE.md) improves the ratio range for fixed monotone profiles and identifies an obstruction for diagonal weights.
+
 ## Verification and provenance
 
 ```sh
