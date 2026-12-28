@@ -6109,6 +6109,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPerturbedCoefficientBall`. [L
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Common tilt speed and positive time interval for both corrected spatial forms
+
+`dfm.finance.cir-moving-corrected-uniform` · Level B · Certified
+
+**Hypotheses.** The two corrected forms have the same bounds on the surface, correlation, score and drift data. Shape is above one and rate and factor volatility are positive. At each date original-gamma centering is needed for the light form only.
+
+**Conclusion.** A single speed, independent of price center and weight, absorbs both tail costs by the moving potential. The two compensated diagonal inequalities retain a common positive graph margin and a common mass cost throughout the explicit initial time interval.
+
+**Formal proof.** Take the maximum of the two tail and mass costs and zero, keep at least half the initial tilt on the time interval and apply the spatial estimate at each date.
+
+**Scope.** Pointwise energy bounds alone do not construct time-dependent solutions or the analytic calibration branch.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingCorrectedForm_uniform`
+after `import DufetelleMath.MathematicalFinance.CIRMovingTimeWindow`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingTimeWindow.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Compact Galerkin spans of the physical zero-marginal CIR graph
 
 `dfm.finance.cir-physical-centered-galerkin-spans` · Level B · Certified
@@ -6551,6 +6568,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMixedGraphExchange`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Cross-weight bound for the value term of the conjugated CIR rank current
+
+`dfm.finance.cir-moving-state-rank` · Level B · Certified
+
+**Hypotheses.** Gamma shape above one, positive rate, either source and target weight at the same center, tilt between zero and a quarter of the rate, and bounded price drift data.
+
+**Conclusion.** The operator carrying the state moment into the normalized rank current has an explicit norm bound independent of the source weight, center and admissible tilt.
+
+**Formal proof.** Pair the conjugated state with the exponentially damped moment profile. Lift the result with both the direct and inverse square root profiles and bound the price multipliers separately.
+
+**Scope.** This is the value term. The derivative term has a different observation and the resulting current still has to enter a time-dependent equation.
+
+Lean declaration `DufetelleMath.MathematicalFinance.norm_cirMovingStateRank_le`
+after `import DufetelleMath.MathematicalFinance.CIRMovingStateRank`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingStateRank.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Density determination of the closed CIR spatial energy graph
 
 `dfm.finance.cir-closed-weighted-energy-graph` · Level B · Certified
@@ -6939,6 +6973,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLightInverseFromPricePathBloc
 
 Lean declaration `DufetelleMath.MathematicalFinance.isInvertible_cirFullLightEvolution_of_priceEnvelope`
 after `import DufetelleMath.MathematicalFinance.CIRLightPhysicalGardingInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightPhysicalGardingInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Gårding bound with affine transport, rank current and both weight corrections
+
+`dfm.finance.cir-moving-corrected-garding` · Level B · Certified
+
+**Hypotheses.** Shape above one, positive rate and factor volatility, uniformly elliptic bounded variance and correlation separated from unit modulus, bounded price score and bounded C1 drift data with bounded derivatives. The admissible tilt lies in the principal strip. The light vector is centered with respect to the original gamma law.
+
+**Conclusion.** The spatial form controls half the principal margin up to explicit mass and factor-tail costs, uniformly in the integer price center. The heavy estimate holds on the entire local graph.
+
+**Formal proof.** Separate the leading form, integrate the diagonal affine transport in price, and use the state moment bound and the two score estimates on the full currents. Allocate the resulting products by Young inequalities.
+
+**Scope.** The heavy form is local. For the coupled problem, the light rank current must be transferred to the heavy source.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingCorrectedForm_garding`
+after `import DufetelleMath.MathematicalFinance.CIRMovingCorrectedEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingCorrectedEnergy.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

@@ -15265,6 +15265,83 @@
         "dfm.finance.cir-moving-covariance-mass"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-state-rank",
+      "title": "Cross-weight bound for the value term of the conjugated CIR rank current",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.norm_cirMovingStateRank_le",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingStateRank",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "corrected energy",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Gamma shape above one, positive rate, either source and target weight at the same center, tilt between zero and a quarter of the rate, and bounded price drift data.",
+      "conclusion": "The operator carrying the state moment into the normalized rank current has an explicit norm bound independent of the source weight, center and admissible tilt.",
+      "proof": "Pair the conjugated state with the exponentially damped moment profile. Lift the result with both the direct and inverse square root profiles and bound the price multipliers separately.",
+      "limits": "This is the value term. The derivative term has a different observation and the resulting current still has to enter a time-dependent equation.",
+      "related": [
+        "dfm.finance.cir-moving-principal-compensated"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-corrected-garding",
+      "title": "Gårding bound with affine transport, rank current and both weight corrections",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingCorrectedForm_garding",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingCorrectedEnergy",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "corrected energy",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Shape above one, positive rate and factor volatility, uniformly elliptic bounded variance and correlation separated from unit modulus, bounded price score and bounded C1 drift data with bounded derivatives. The admissible tilt lies in the principal strip. The light vector is centered with respect to the original gamma law.",
+      "conclusion": "The spatial form controls half the principal margin up to explicit mass and factor-tail costs, uniformly in the integer price center. The heavy estimate holds on the entire local graph.",
+      "proof": "Separate the leading form, integrate the diagonal affine transport in price, and use the state moment bound and the two score estimates on the full currents. Allocate the resulting products by Young inequalities.",
+      "limits": "The heavy form is local. For the coupled problem, the light rank current must be transferred to the heavy source.",
+      "related": [
+        "dfm.finance.cir-moving-principal-compensated",
+        "dfm.finance.cir-moving-state-rank"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-corrected-uniform",
+      "title": "Common tilt speed and positive time interval for both corrected spatial forms",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingCorrectedForm_uniform",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingTimeWindow",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "corrected energy",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "The two corrected forms have the same bounds on the surface, correlation, score and drift data. Shape is above one and rate and factor volatility are positive. At each date original-gamma centering is needed for the light form only.",
+      "conclusion": "A single speed, independent of price center and weight, absorbs both tail costs by the moving potential. The two compensated diagonal inequalities retain a common positive graph margin and a common mass cost throughout the explicit initial time interval.",
+      "proof": "Take the maximum of the two tail and mass costs and zero, keep at least half the initial tilt on the time interval and apply the spatial estimate at each date.",
+      "limits": "Pointwise energy bounds alone do not construct time-dependent solutions or the analytic calibration branch.",
+      "related": [
+        "dfm.finance.cir-moving-state-rank",
+        "dfm.finance.cir-moving-corrected-garding"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
