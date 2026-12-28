@@ -168,3 +168,5 @@ The borderline $\delta=0$ does not give a contradiction by
 this rate comparison. The scaled mean gradient and averaged
 score assumptions remain additional. This note is analytical,
 not a Lean verification.
+
+[Local reference regularity](LOCAL_REFERENCE.md) removes the separate mean derivative test under a time-uniform version of the price integral.
