@@ -263,3 +263,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.common_mean_tilt
 #check @LSV.Calibration.Comparison.BlowUp.shift_average
 #check @LSV.Calibration.Comparison.BlowUp.cdf_square_error
+#check @LSV.Calibration.Comparison.BlowUp.inverse_level_remainder
+#check @LSV.Calibration.Comparison.BlowUp.inverse_level_average
+#check @LSV.Calibration.Comparison.BlowUp.inverse_level_support
+#check @LSV.Calibration.Comparison.BlowUp.inverse_level_cube

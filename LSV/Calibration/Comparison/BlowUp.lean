@@ -213,4 +213,44 @@ theorem shift_average {T h a b : ℝ} (ht : 0 < T)
 theorem cdf_square_error {x y z e : ℝ} (hx : x ≤ z+e)
     (hy : z-e ≤ y) : x-2*y+z ≤ 3*e := by linarith
 
+
+/-- Tangent remainder for the inverse-level observable. -/
+theorem inverse_level_remainder {x m : ℝ} (hx : 0 < x) (hm : 0 < m) :
+    (x-m)^2/(m^2*x) = (1/x-1/m) + (1/m^2)*(x-m) := by
+  field_simp
+  <;> ring
+
+/-- Exact defect for a probability average on a logarithmic window. -/
+theorem inverse_level_average {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} [IsProbabilityMeasure μ] {f : Ω → ℝ} {m : ℝ}
+    (hf : Integrable f μ) (hr : Integrable (fun x => 1 / f x) μ)
+    (hp : ∀ x, 0 < f x) (hm : 0 < m) (hmean : (∫ x, f x ∂μ) = m) :
+    (∫ x, (f x-m)^2/(m^2*f x) ∂μ) = (∫ x, 1 / f x ∂μ) - 1/m := by
+  have he : (fun x => (f x-m)^2/(m^2*f x)) =
+      (fun x => (1/f x-1/m) + (1/m^2)*(f x-m)) :=
+    funext fun x => inverse_level_remainder (hp x) hm
+  rw [he, integral_add (hr.sub (integrable_const (1/m)))
+    ((hf.sub (integrable_const m)).const_mul (1/m^2)),
+    integral_sub hr (integrable_const (1/m)), integral_const_mul,
+    integral_sub hf (integrable_const m), hmean]
+  simp
+
+/-- Nonnegative remainder yields the supporting line for weak limits. -/
+theorem inverse_level_support {x m : ℝ} (hx : 0 < x) (hm : 0 < m) :
+    1/m - (1/m^2)*(x-m) ≤ 1/x := by
+  have h : 0 ≤ (x-m)^2/(m^2*x) := by positivity
+  rw [inverse_level_remainder hx hm] at h
+  linarith
+
+/-- Variance is bounded by the inverse defect times the upper cube. -/
+theorem inverse_level_cube {x m b : ℝ} (hx : 0 < x) (hm : 0 < m)
+    (hu : x ≤ b) (hv : m ≤ b) :
+    (x-m)^2 ≤ b^3*((x-m)^2/(m^2*x)) := by
+  have hd : 0 < m^2*x := by positivity
+  have h : m^2*x ≤ b^3 := by
+    rw [pow_succ b 2]
+    gcongr
+  rw [← mul_div_assoc, le_div_iff₀ hd]
+  linarith [mul_le_mul_of_nonneg_left h (sq_nonneg (x-m))]
+
 end LSV.Calibration.Comparison.BlowUp

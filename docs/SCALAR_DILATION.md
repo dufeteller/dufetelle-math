@@ -1,5 +1,7 @@
 # Weak scalar limits suffice for ancient rigidity
 
+[A finite-window defect](WINDOW_DEFECT.md) detects nonconstant solutions using one inverse-level observable.
+
 ## Result
 
 Let $P_s=H_{xx}$, $H=VP/\int VdP$, on the whole past $s<0$,
