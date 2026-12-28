@@ -5,6 +5,8 @@ upper moment. All laws below are conditional sections of the ancient
 frozen equation. The cut between low and high levels is normalized to
 one, independently of time and price.
 
+The [signed logarithmic test](SIGNED_TAIL.md) uses cancellation in the normalization term and gives a moving-mean example.
+
 ## Statement
 
 Take $\lambda>2$, $q\ge0$, $p>7/4+q/2$ and set

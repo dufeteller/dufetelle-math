@@ -148,3 +148,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.TailCDF.power_hardy
 #check @LSV.Calibration.Comparison.TailCDF.truncated_pair
 #check @LSV.Calibration.Comparison.TailCDF.cutoff_exponents
+#check @LSV.Calibration.Comparison.TailCDF.log_tail_exchange
+#check @LSV.Calibration.Comparison.TailCDF.trace_square
+#check @LSV.Calibration.Comparison.TailCDF.signed_trace_gap
+#check @LSV.Calibration.Comparison.TailCDF.moment_margin

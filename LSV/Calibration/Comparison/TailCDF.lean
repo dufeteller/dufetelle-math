@@ -95,4 +95,42 @@ theorem cutoff_exponents {p q : ℝ} (h : 7 + 2 * q < 4 * p) :
     3 + 2 * (q + 2 - 2 * p) < 0 := by
   constructor <;> linarith
 
+/-- The lower log primitive exchanges the tilted CDF for the original
+CDF. The cross term integrates to half the squared initial trace. -/
+theorem log_tail_exchange (h g : ℝ) :
+    (h - g)^2 = (h + g)^2 - 4 * h * g := by ring
+
+/-- Completing the square in the two boundary traces. -/
+theorem trace_square (l u a : ℝ) :
+    (l^2 + u^2) / 2 + a * (l + u) * l =
+      (l + (a - 1) * (l + u) / 2)^2 +
+      ((1 + a)^2 - 2 * a^2) * (l + u)^2 / 4 := by ring
+
+/-- Gap in the joint derivative and trace variables. The signed
+functional T has squared norm bounded by B. -/
+theorem signed_trace_gap {l u a X T B gap : ℝ}
+    (hX : 0 ≤ X) (hB : 0 ≤ B)
+    (ht : T^2 ≤ B * X) (hb : B + 2 * a^2 + gap ≤ (1 + a)^2) :
+    (l + (a - 1) * (l + u) / 2)^2 + gap * (l + u)^2 / 4 ≤
+      X + (l^2 + u^2) / 2 + (l + u) * (a * l + T) := by
+  by_cases hx : 0 < X
+  · have hs : 0 ≤ X + (l + u) * T + B * (l + u)^2 / 4 := by
+      apply le_of_mul_le_mul_left _ hx
+      linarith [sq_nonneg (2 * X + (l + u) * T),
+        mul_le_mul_of_nonneg_right ht (sq_nonneg (l + u))]
+    linarith [mul_le_mul_of_nonneg_right hb (sq_nonneg (l + u))]
+  · have hz : X = 0 := by linarith
+    have hu : T = 0 := by rw [hz, mul_zero] at ht; nlinarith
+    rw [hz, hu]
+    linarith [mul_le_mul_of_nonneg_right hb (sq_nonneg (l + u)),
+      mul_nonneg hB (sq_nonneg (l + u))]
+
+/-- The linear lower CDF bound and the tangent bound for the upper
+log moment leave a uniform gap. -/
+theorem moment_margin {M a L U Z : ℝ} (hm : 0 ≤ M) (ha : 0 ≤ a)
+    (hl : L ≤ M * a) (hu : U ≤ 3 * M * (Z + a) / 8 - M^2 / 100)
+    (hz : 3 * Z ≤ 8 * M) :
+    L + U + M^2 / 100 ≤ (M + a)^2 := by
+  linarith [mul_le_mul_of_nonneg_left hz hm, mul_nonneg hm ha, sq_nonneg a]
+
 end LSV.Calibration.Comparison.TailCDF
