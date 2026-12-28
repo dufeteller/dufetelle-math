@@ -181,3 +181,5 @@ weak spatial price proof applies with backward cost $O(1/t)$.
 The result does not treat arbitrary Lipschitz spatial targets or
 remove the joint comparison hypotheses. It is an analytical
 proof, not a Lean certificate.
+
+[The spatial quadratic form](FULL_TARGET_FORM.md) replaces the Dini modulus by local parabolic integrability for the full target (H), retaining the joint comparison hypotheses.
