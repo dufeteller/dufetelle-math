@@ -60,6 +60,8 @@ run_logged knowledge-index python3 scripts/knowledge_index.py --check-imports
 run_logged knowledge-benchmark python3 scripts/benchmark_knowledge.py
 run_logged disciplined-import check_import DufetelleMath.StochasticCalculus.BrownianCharacterization LSV.FiniteHorizonBrownian
 run_logged brownian-compatibility lake env lean verification/BrownianCompatibility.lean
+run_logged brownian-umbrella-compatibility check_import DufetelleMath \
+  '(LSV.FiniteHorizonBrownian.relativeCompleted (mΩ := (inferInstance : MeasurableSpace ℝ)))'
 run_logged foundation-boundary lake env lean scripts/CheckFoundations.lean
 run_logged g0-entry-import check_import LSV.MainTheorems.CalibratedWeakExistence LSV.OriginalLSVCoefficientValues.calibrated_weak_existence_point
 run_logged positive-factor-entry-import check_import LSV.MainTheorems.PositiveFactorCalibratedWeakExistence LSV.PositiveFactor.positive_factor_calibrated_weak_existence

@@ -1,3 +1,16 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+
+Author: Romain Dufetelle
+https://github.com/dufeteller/dufetelle-math
+-/
+
+-- Load the joint-path version before LSV so the public entry point
+-- retains the historical named instance mΩ for relativeCompleted.
+import LSV.StrongExistence.JointFactorPathLaw
 import LSV
 import LSV.StrongExistence
 import LSV.StrongExistence.LocalExponentialExpectation

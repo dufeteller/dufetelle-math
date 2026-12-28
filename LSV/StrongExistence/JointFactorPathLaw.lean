@@ -1,5 +1,15 @@
+/-
+Copyright (c) 2026 Romain Dufetelle.
+All rights reserved.
+
+Part of the DufetelleMath library.
+
+Author: Romain Dufetelle
+https://github.com/dufeteller/dufetelle-math
+-/
+
 import LSV.StrongExistence.CanonicalCouplingBrownian
-import LSV.RelativeCompletedFiltration
+import DufetelleMath.Probability.BrownianFiltrationCompletion
 
 /-! The canonical space of a solution and its driving Brownian pair. -/
 
@@ -88,6 +98,13 @@ theorem indep_map_of_adapted {Ω Ω' E : Type*} [mΩ : MeasurableSpace Ω]
   exact (Indep_iff _ _ _).mp h _ _ (hF hs) (by
     rw [← MeasurableSpace.comap_comp]
     exact comap_measurable Z ht)
+
+theorem FiniteHorizonBrownian.relativeCompleted
+    {Ω : Type*} [MeasurableSpace Ω] {T : ℝ} {hT : 0 ≤ T} {μ : Measure Ω}
+    {ℱ : Filtration (Icc (0 : ℝ) T) (inferInstance : MeasurableSpace Ω)}
+    {W : Icc (0 : ℝ) T → Ω → ℝ} (hW : FiniteHorizonBrownian T hT μ ℱ W) :
+    FiniteHorizonBrownian T hT μ (relativeCompletedFiltration μ ℱ) W :=
+  hW.relativeCompleted_core
 
 /-- Preserve the Brownian increment laws and past independence on the
 joint state-input path space. The statement applies to degenerate factors. -/
