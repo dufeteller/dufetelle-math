@@ -258,3 +258,5 @@ approximation are additional restrictions. This is a separate
 unit-noise bounded-drift result. It does not settle general
 exponential models or the primitive (H), (L), (C) problem.
 It is analytical without Lean verification.
+
+[A linear loss in the competing scale](LINEAR_MEAN_LOSS.md) derives reference comparability and permits an unbounded competing ratio under additional spatial correlation regularity.
