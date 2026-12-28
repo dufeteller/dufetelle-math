@@ -89,4 +89,33 @@ theorem log_annulus {p L C : ℝ} (hl : 0 < L)
     linarith
   linarith [sq_nonneg (p-1/4)]
 
+
+/-- Numerator of twice the log potential after clearing p + b. -/
+theorem log_potential_identity (p b n : ℝ) :
+    p+n-1-(2-n+b)*(p+b) =
+    (n-1)*(p+1)-b*(p+2-n+b) := by ring
+
+/-- A slope small compared to the inward margin preserves dissipation. -/
+theorem log_potential {p b n : ℝ} (hp : 1 < p) (hn : 1 < n)
+    (hb : 0 ≤ b) (hu : b ≤ 1) (hs : 4*b ≤ n-1) :
+    (n-1)*(p+1)/2 ≤ p+n-1-(2-n+b)*(p+b) := by
+  rw [log_potential_identity]
+  linarith [mul_nonneg hb (show 0 ≤ p+n-b by linarith),
+    mul_le_mul_of_nonneg_right hs (show 0 ≤ p+1 by linarith)]
+
+/-- Differentiating the weight in the mixed pairing. -/
+theorem log_derivative_cost {h L b : ℝ} (hh : 0 ≤ h) (hl : 0 < L)
+    (hs : h ≤ b*L) : h^2/L ≤ b*h := by
+  apply (div_le_iff₀ hl).2
+  linarith [mul_le_mul_of_nonneg_left hs hh]
+
+/-- Price and boundary costs are absorbed in opposite directions. -/
+theorem log_closure {u v P J c d A B R S t : ℝ}
+    (ht : 0 ≤ t) (hp : 0 ≤ P) (hj : 0 ≤ J)
+    (h₁ : u+c*P ≤ A*J+R) (h₂ : v+d*J ≤ B*P+S)
+    (hx : t*B ≤ c) (hy : A ≤ t*d) :
+    u+t*v ≤ R+t*S := by
+  linarith [mul_le_mul_of_nonneg_left h₂ ht,
+    mul_le_mul_of_nonneg_right hx hp, mul_le_mul_of_nonneg_right hy hj]
+
 end LSV.Calibration.Comparison.SplitPrice

@@ -1,5 +1,7 @@
 # Physical inverse moments at the critical first weight
 
+[A logarithmic Euler energy](LOG_EULER.md) replaces the conditional inverse moment below by a logarithmic tail test.
+
 This sharpens [the split price comparison](SPLIT_PRICE.md). Keep
 all its assumptions, except replace the uniform conditional inverse
 moment of $Y/B$ for the reference by
