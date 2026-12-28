@@ -7620,6 +7620,23 @@ after `import DufetelleMath.MathematicalFinance.CIRWeightedBandMixedProducts`. [
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Mixed covariance against the mean section on the full light graph
+
+`dfm.finance.cir-moving-covariance-mass` · Level B · Certified
+
+**Hypotheses.** A light energy graph vector at any real center with positive rate and shape above one. The measurable price multiplier has a finite absolute bound.
+
+**Conclusion.** The mixed term with the stationary mean section is bounded by the mass norm times the horizontal gradient norm and a center-independent constant.
+
+**Formal proof.** Commute the multiplier with the gamma pairing. Vertical integration by parts retains the nonzero stationary marginal, which is bounded by the mass norm.
+
+**Scope.** This is a fixed-pivot spatial estimate. The conjugated state need not have zero stationary marginal.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingCovarianceMass_bound`
+after `import DufetelleMath.MathematicalFinance.CIRMovingCovarianceMoment`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingCovarianceMoment.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Negative part in the closed stationary CIR energy graph
 
 `dfm.finance.cir-negative-part-closed-energy-graph` · Level B · Certified
@@ -8365,6 +8382,23 @@ after `import DufetelleMath.MathematicalFinance.CIRFullLightOrbitRegularity`. [L
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirClosedPrincipalTransport_garding`
 after `import DufetelleMath.MathematicalFinance.CIRStationaryEnergyBudgets`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryEnergyBudgets.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Principal Gårding inequality for both conjugated variable-surface forms with tail compensation
+
+`dfm.finance.cir-moving-principal-compensated` · Level B · Certified
+
+**Hypotheses.** Gamma shape above one, positive rate, positive lower and finite upper bounds for the measurable variance surface, absolute correlation bounded strictly below one, tilt in the explicit positive strip, positive factor volatility and speed strictly above twice the vertical shift cost plus one. Original-gamma centering is required only in the light equation.
+
+**Conclusion.** On the common positive time interval with tilt decreasing linearly at the given speed, a positive margin controls the closed graph up to a mass cost. The bounded bilinear forms use both vertical shifts. The light principal flux contains the conjugated rank feedback. The local heavy bound applies on the whole graph.
+
+**Formal proof.** Combine the residual correlated square, price cancellation, vertical mean bound and linear rank error. Absorb the error by the explicit radius. The opposite vertical shifts cancel the mixed diffusion products and the positive time potential pays the remaining tail cost.
+
+**Scope.** The local heavy equation treats the known light rank flux as a source. The price score, affine lower-order currents, heavy factor score and full time evolution are separate from this principal inequality.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingPrincipal_uniform`
+after `import DufetelleMath.MathematicalFinance.CIRMovingPrincipalEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingPrincipalEnergy.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
@@ -9453,6 +9487,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCollectedScalarUniformInverse
 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirUniformMarkedFactorJet`
 after `import DufetelleMath.MathematicalFinance.CIRUniformMarkedFactorJet`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformMarkedFactorJet.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Uniform operator norm error in the original-gamma moving rank flux
+
+`dfm.finance.cir-moving-rank-flux-gap` · Level B · Certified
+
+**Hypotheses.** Gamma shape above one, positive rate, either weight and tilt between zero and one quarter of the rate.
+
+**Conclusion.** The difference between the conjugated rank feedback and the stationary one has norm at most the tilt times a constant independent of the price center.
+
+**Formal proof.** Estimate the two opposite exponential profiles in the factor square norm, bound the tensor lift and the gamma pairing, then split the operator difference.
+
+**Scope.** This identifies the price derivative term in the rank flux. Values of the state entering the lower-order flux require other profiles.
+
+Lean declaration `DufetelleMath.MathematicalFinance.norm_cirMovingRankFlux_sub_le`
+after `import DufetelleMath.MathematicalFinance.CIRMovingRankFlux`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingRankFlux.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

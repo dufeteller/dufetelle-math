@@ -15180,6 +15180,83 @@
         "dfm.finance.cir-moving-horizontal-margin"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-rank-flux-gap",
+      "title": "Uniform operator norm error in the original-gamma moving rank flux",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.norm_cirMovingRankFlux_sub_le",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingRankFlux",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "principal energy",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Gamma shape above one, positive rate, either weight and tilt between zero and one quarter of the rate.",
+      "conclusion": "The difference between the conjugated rank feedback and the stationary one has norm at most the tilt times a constant independent of the price center.",
+      "proof": "Estimate the two opposite exponential profiles in the factor square norm, bound the tensor lift and the gamma pairing, then split the operator difference.",
+      "limits": "This identifies the price derivative term in the rank flux. Values of the state entering the lower-order flux require other profiles.",
+      "related": [
+        "dfm.finance.cir-moving-surface-square"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-covariance-mass",
+      "title": "Mixed covariance against the mean section on the full light graph",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingCovarianceMass_bound",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingCovarianceMoment",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "principal energy",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "A light energy graph vector at any real center with positive rate and shape above one. The measurable price multiplier has a finite absolute bound.",
+      "conclusion": "The mixed term with the stationary mean section is bounded by the mass norm times the horizontal gradient norm and a center-independent constant.",
+      "proof": "Commute the multiplier with the gamma pairing. Vertical integration by parts retains the nonzero stationary marginal, which is bounded by the mass norm.",
+      "limits": "This is a fixed-pivot spatial estimate. The conjugated state need not have zero stationary marginal.",
+      "related": [
+        "dfm.finance.cir-moving-surface-square"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-principal-compensated",
+      "title": "Principal Gårding inequality for both conjugated variable-surface forms with tail compensation",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingPrincipal_uniform",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingPrincipalEnergy",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "principal energy",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Gamma shape above one, positive rate, positive lower and finite upper bounds for the measurable variance surface, absolute correlation bounded strictly below one, tilt in the explicit positive strip, positive factor volatility and speed strictly above twice the vertical shift cost plus one. Original-gamma centering is required only in the light equation.",
+      "conclusion": "On the common positive time interval with tilt decreasing linearly at the given speed, a positive margin controls the closed graph up to a mass cost. The bounded bilinear forms use both vertical shifts. The light principal flux contains the conjugated rank feedback. The local heavy bound applies on the whole graph.",
+      "proof": "Combine the residual correlated square, price cancellation, vertical mean bound and linear rank error. Absorb the error by the explicit radius. The opposite vertical shifts cancel the mixed diffusion products and the positive time potential pays the remaining tail cost.",
+      "limits": "The local heavy equation treats the known light rank flux as a source. The price score, affine lower-order currents, heavy factor score and full time evolution are separate from this principal inequality.",
+      "related": [
+        "dfm.finance.cir-moving-surface-square",
+        "dfm.finance.cir-moving-rank-flux-gap",
+        "dfm.finance.cir-moving-covariance-mass"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
