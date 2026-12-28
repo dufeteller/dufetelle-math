@@ -172,3 +172,5 @@ The result does not cover an arbitrary degeneracy, unbounded
 multipliers or general initial factor laws. The reference
 conditions are still additional. This proof is analytical and
 has not been verified by Lean.
+
+[Backward parabolic duality](BACKWARD_FACTOR_DUALITY.md) removes the time approximation requirement on the factor variance.
