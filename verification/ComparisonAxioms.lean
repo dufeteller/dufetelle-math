@@ -100,3 +100,6 @@ open LSV.Calibration.Comparison
 
 #check @LSV.Calibration.Comparison.TransportProxy.transport
 #check @LSV.Calibration.Comparison.TransportProxy.normalized_error
+
+#check @LSV.Calibration.Comparison.CriticalProxy.critical_loss
+#check @LSV.Calibration.Comparison.CriticalProxy.sixth_moment

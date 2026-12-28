@@ -160,6 +160,8 @@ The [factor resolvent](FACTOR_RESOLVENT.md) replaces density regularity by a con
 
 The [local transport proxy](TRANSPORT_PROXY.md) permits unbounded centers and removes compactness of the conditional range.
 
+The [critical integral criterion](CRITICAL_PROXY.md) replaces continuity with bounds on conditional test fluxes and identifies the exponent gap.
+
 ## Verification and provenance
 
 ```sh

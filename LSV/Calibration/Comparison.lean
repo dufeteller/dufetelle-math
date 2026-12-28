@@ -10,6 +10,7 @@ import LSV.Calibration.Comparison.AffineTail
 import LSV.Calibration.Comparison.ApproximateReference
 import LSV.Calibration.Comparison.BoundaryDiffusion
 import LSV.Calibration.Comparison.Coercivity
+import LSV.Calibration.Comparison.CriticalProxy
 import LSV.Calibration.Comparison.EntropySplit
 import LSV.Calibration.Comparison.ExponentialTails
 import LSV.Calibration.Comparison.FluxStability
