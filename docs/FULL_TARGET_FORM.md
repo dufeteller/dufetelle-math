@@ -264,3 +264,5 @@ This removes the extra scalar target restriction in this
 conditional argument. It does not derive the reference score
 or strip assumptions from (H), (L), (C), and it does not extend
 the entropy comparison to the unbounded or degenerate families.
+
+[Finite score moments](FINITE_SCORE_TRACE.md) replace the joint exponential test by a conditional second moment at the scale 1/t and a local density argument.
