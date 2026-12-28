@@ -1,5 +1,7 @@
 # A flat cubic test and the little-oh estimate on fixed price intervals
 
+[Counting peak times](PEAK_DURATION.md) gives an alternative local result without convergence to a limiting profile.
+
 ## Result
 
 Take the bounded smooth-multiplier hypotheses of

@@ -406,3 +406,8 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.BlowUp.flat_fourth
 #check @LSV.Calibration.Comparison.BlowUp.flat_fourth_integral
 #check @LSV.Calibration.Comparison.BlowUp.hazard_cubic_sign
+#check @LSV.Calibration.Comparison.BlowUp.peak_weighted_split
+#check @LSV.Calibration.Comparison.BlowUp.peak_recenter
+#check @LSV.Calibration.Comparison.BlowUp.peak_weighted_persist
+#check @LSV.Calibration.Comparison.BlowUp.peak_test_rise
+#check @LSV.Calibration.Comparison.BlowUp.peak_duration_bound

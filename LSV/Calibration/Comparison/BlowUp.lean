@@ -1397,4 +1397,37 @@ theorem hazard_cubic_sign {a L b : ℝ} (h : -2*L*a ≤ b) :
     -L*a*(2/3)-b/3 ≤ 0 := by
   linarith
 
+
+/-- Separate the conditional variance in the weighted acceleration. -/
+theorem peak_weighted_split {n : ℝ} (hn : 0 < n) (j N : ℝ) :
+    j/n-N = (j-n^2)/n + (n-N) := by
+  field_simp
+  ring
+
+/-- Recenter the second moment at the current tilted mean. -/
+theorem peak_recenter (j n a : ℝ) :
+    j - 2*a*n+a^2 = (j-n^2)+(n-a)^2 := by ring
+
+/-- A positive initial weighted moment persists on the short interval. -/
+theorem peak_weighted_persist {M M₀ h d e : ℝ}
+    (hi : d ≤ M₀) (hl : M₀-M ≤ h) (hh : h ≤ d/4) (he : e ≤ d/4) :
+    d/2 ≤ M-e := by linarith
+
+/-- Transfer a rise of the localized ratio to a spatial test. -/
+theorem peak_test_rise {x y u v p q d : ℝ}
+    (h : d ≤ y-x) (hx : u-x ≤ d/8) (hy : y-v ≤ d/8)
+    (hu : p-u ≤ d/8) (hv : v-q ≤ d/8) :
+    d/2 ≤ q-p := by linarith
+
+/-- Count starting times of a fixed positive rise via an integrated
+bound on variation over all forward intervals. -/
+theorem peak_duration_bound {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    {f g : Ω → ℝ} {a L : ℝ} (ha : 0 < a)
+    (hf : Integrable f μ) (hg : Integrable g μ)
+    (hp : ∀ x, a*f x ≤ g x) (hb : (∫ x, g x ∂μ) ≤ L) :
+    (∫ x, f x ∂μ) ≤ L/a := by
+  apply (le_div_iff₀ ha).2
+  rw [mul_comm, ← integral_const_mul]
+  exact (integral_mono (hf.const_mul a) hg hp).trans hb
+
 end LSV.Calibration.Comparison.BlowUp
