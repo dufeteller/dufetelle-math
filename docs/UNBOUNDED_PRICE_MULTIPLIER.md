@@ -222,3 +222,5 @@ The bounded conditional means, independent drivers, reference
 concentration and approximation are extra. This does not yet
 cover general unbounded LSV models under (H), (L), (C).
 This argument is analytical and not Lean-certified.
+
+[Weighted mixed duality](WEIGHTED_MIXED_DUALITY.md) includes strict correlation and envelopes that approach zero.
