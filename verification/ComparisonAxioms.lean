@@ -50,3 +50,6 @@ open LSV.Calibration.Comparison
 #check @Frequency.law_eq_of_signed_pairing
 #check @Frequency.forced_pairing
 #check @Frequency.mixed_mode_bound
+
+#check @LSV.Calibration.Comparison.symmetric_tail_bound
+#check @LSV.Calibration.Comparison.calibratedTailDifference_symmetric

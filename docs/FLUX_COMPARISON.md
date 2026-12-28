@@ -130,6 +130,8 @@ See [Spectral comparison](SPECTRAL_COMPARISON.md) for the mode evolution proof a
 
 The [correlated comparison](CORRELATED_COMPARISON.md) derives a sufficient spectral bound for a price-dependent factor and separates the formal and analytical steps.
 
+The [weighted tail argument](WEIGHTED_TAILS.md) uses monotonicity of the tilted tail to improve coercivity without a finite spectrum.
+
 ## Verification and provenance
 
 ```sh
