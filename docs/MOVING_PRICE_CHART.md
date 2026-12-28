@@ -127,3 +127,5 @@ The argument accommodates genuinely time-dependent spatial profiles
 and nonconstant autonomous bounded multipliers. It does not derive
 (1) from the primitive data or supply the chart for arbitrary (H).
 It is an analytical argument without Lean certification.
+
+[A price quantile chart](PRICE_QUANTILE_CHART.md) avoids time differentiation of the price transformation under (H) with separate density tests.
