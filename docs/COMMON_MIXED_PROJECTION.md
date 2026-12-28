@@ -150,3 +150,5 @@ The square-root diffusion on that interval does not meet the
 onto requirement. This argument does not prove (1) or initial
 concentration under (H), (L), (C), and does not handle general
 unbounded multipliers. It is analytical without Lean verification.
+
+[Finite-label negative energy](FINITE_LABEL_ENERGY.md) treats several initial sites with a fourth-power integral condition on the level differences.
