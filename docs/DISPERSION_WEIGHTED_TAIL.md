@@ -95,3 +95,5 @@ may have full quadratic growth after squaring and scaling.
 This is a pair criterion. It neither derives concentration from
 the primitive assumptions nor treats unbounded multipliers.
 The argument is analytical and has not been checked by Lean.
+
+[Reference variance discount](REFERENCE_VARIANCE_DISCOUNT.md) replaces the pair score and mean tests by one reference integral.
