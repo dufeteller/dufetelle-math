@@ -147,3 +147,5 @@ upper test does not remove the obstruction.
 This proof is analytical without Lean verification. It identifies
 a failure of sufficient hypotheses, not a counterexample to
 nonlinear uniqueness under (H), (L), (C).
+
+[The exponential initial profile](HYPERBOLIC_MEAN_TRACE.md) identifies the only possible continuous local mean limit for constant factor volatility and correlation.
