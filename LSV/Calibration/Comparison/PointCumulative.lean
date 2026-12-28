@@ -80,4 +80,32 @@ theorem absorb {c D E L B : ℝ} (hd : 0 ≤ D)
   · apply le_of_mul_le_mul_left _ h
     linarith [sq_nonneg (c * D - B)]
 
+
+/-- Pointwise compensation in the normalized Volterra primitive. -/
+theorem log_slope_square (f z : ℝ) :
+    f * (f - z) = (f - z / 2)^2 - z^2 / 4 := by ring
+
+/-- At the right side of the CDF cut the primitive runs backwards. -/
+theorem right_anchor (v f left right : ℝ) :
+    v*f-left+(left+right) = v*f+right := by ring
+
+/-- Quantitative reserve for the norm of the half primitive.
+The argument applies in particular to each restricted L² interval. -/
+theorem half_primitive_reserve {E : Type*} [NormedAddCommGroup E]
+    (h u : E) {t : ℝ} (ht : 0 ≤ t) (hu : t < 1)
+    (hb : ‖u‖ ≤ t * ‖h‖) :
+    (1-t)/(1+t) * ‖h+u‖^2 ≤ ‖h‖^2 - ‖u‖^2 := by
+  have ha : ‖h+u‖ ≤ (1+t)*‖h‖ := by
+    linarith [norm_add_le h u]
+  have hs := mul_self_le_mul_self (norm_nonneg u) hb
+  have hw := mul_self_le_mul_self (norm_nonneg (h+u)) ha
+  have hp : 0 < 1+t := by linarith
+  rw [div_mul_eq_mul_div, div_le_iff₀ hp]
+  linarith [mul_le_mul_of_nonneg_left hw (sub_nonneg.mpr hu.le),
+    mul_le_mul_of_nonneg_left hs hp.le]
+
+/-- Combine the two endpoint estimates on either side of a cut. -/
+theorem cut_reserve {a b x y c : ℝ} (ha : c*x ≤ a) (hb : c*y ≤ b) :
+    c*(x+y) ≤ a+b := by linarith
+
 end LSV.Calibration.Comparison.PointCumulative

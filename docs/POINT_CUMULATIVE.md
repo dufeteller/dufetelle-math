@@ -212,6 +212,8 @@ gives equality on cylinders, hence equality of continuous path laws.
 
 ## A nonmonotone alternative
 
+[The logarithmic slope test](LOG_SLOPE.md) gives another sufficient condition for this case.
+
 Keep the same target, factor and correlation hypotheses. Instead of the
 affine profile let the normalized multiplier be $v(t,x,s)$ with
 $s=\psi(y)\in(0,1)$, where $\psi$ is a fixed increasing smooth

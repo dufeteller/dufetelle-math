@@ -237,3 +237,7 @@ open LSV.Calibration.Comparison
 #check @LSV.Calibration.Comparison.SplitPrice.chart_variance
 #check @LSV.Calibration.Comparison.SplitPrice.chart_drift
 #check @LSV.Calibration.Comparison.SplitPrice.chart_inward
+#check @LSV.Calibration.Comparison.PointCumulative.log_slope_square
+#check @LSV.Calibration.Comparison.PointCumulative.right_anchor
+#check @LSV.Calibration.Comparison.PointCumulative.half_primitive_reserve
+#check @LSV.Calibration.Comparison.PointCumulative.cut_reserve
