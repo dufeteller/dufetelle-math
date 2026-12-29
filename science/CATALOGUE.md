@@ -8914,6 +8914,23 @@ after `import DufetelleMath.MathematicalFinance.CIRBochnerCoefficientDerivative`
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Price orbit derivatives of the moving rank feedback to both weights
+
+`dfm.finance.cir-moving-physical-rank-jets` · Level B · Certified
+
+**Hypotheses.** Use the same bounded coefficient derivatives, locally finite light and target measures, shape greater than one, positive rate and admissible continuous tilt.
+
+**Conclusion.** The rank load from the light graph to either energy dual has common price derivative bounds on the time spaces. Subtraction on the light side also gives uniform derivative bounds for the varying part of the full light diagonal.
+
+**Formal proof.** Apply the physical deviation after inverse tilt, observe both moments with the original gamma law, and use both uniformly bounded tilted sections. Differentiate the price multipliers and the horizontal test.
+
+**Scope.** The derivatives of the market coefficients must still be supplied. The result is a time operator estimate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingShiftRankAt_jets`
+after `import DufetelleMath.MathematicalFinance.CIRMovingFeedbackJets`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingFeedbackJets.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Price regularity of the heavy CIR rank-one flux
 
 `dfm.finance.cir-heavy-rank-flux-orbit-regularity` · Level B · Certified
@@ -10308,6 +10325,23 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformFullLightPhysicalPrice
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Uniform price derivatives of the varying part of the local moving form
+
+`dfm.finance.cir-moving-local-form-jets` · Level B · Certified
+
+**Hypotheses.** Under the preceding band and tilt assumptions suppose the half variance, correlation cross coefficient, affine and rank coefficients and score have common bounded spatial jets through order n with Lipschitz top derivatives.
+
+**Conclusion.** Differences from the original local form have uniform price derivatives on each weight through the given order, independently of the size of the fixed time potential.
+
+**Formal proof.** Represent both affine terms by price multipliers acting on the two Hardy coordinates. Combine with the principal current, then cancel the reverse vertical pairing and potential in each difference.
+
+**Scope.** This local form excludes the rank feedback. The original gamma shape condition is unchanged.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingShiftLocalAt_jets`
+after `import DufetelleMath.MathematicalFinance.CIRMovingLocalOperatorJets`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingLocalOperatorJets.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Uniform price jets of the centered physical CIR evolution
 
 `dfm.finance.cir-uniform-centered-physical-price-jets` · Level B · Certified
@@ -10322,6 +10356,23 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformFullLightPhysicalPrice
 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_uniform_cirCenteredPhysicalPriceJet_bounds`
 after `import DufetelleMath.MathematicalFinance.CIRUniformCenteredPhysicalPriceJet`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformCenteredPhysicalPriceJet.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Uniform price orbit derivatives of the normalized moving flux load
+
+`dfm.finance.cir-moving-flux-load-jets` · Level B · Certified
+
+**Hypotheses.** For either locally finite weight take shape above one, positive rate, continuous time restrictions and a continuous tilt between zero and one quarter of the gamma rate. Assume common spatial bounds on the score through order n, with the last derivative Lipschitz.
+
+**Conclusion.** The two component source load has uniformly bounded derivatives in price displacement through order n as an operator between time spaces.
+
+**Formal proof.** Move the real score multiplier onto the current by symmetry, keeping the Hardy coordinate in the dual pairing fixed. Add the vertical test with reverse tilt and factor correction.
+
+**Scope.** The input is a pair of normalized currents. The differentiability asserted here concerns the load operator.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingFluxLoad_jets`
+after `import DufetelleMath.MathematicalFinance.CIRMovingFluxJets`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingFluxJets.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
