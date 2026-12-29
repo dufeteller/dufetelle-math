@@ -120,3 +120,5 @@ at large prices. This result removes the special target and temporal
 assumptions of two alternative criteria, without deriving all its
 own hypotheses from (H), (L), (C). The argument is analytical
 and has not been verified in Lean.
+
+[Excess level flux](EXCESS_LEVEL_FLUX.md) weakens the required width using a cancellation in the two derivatives.
