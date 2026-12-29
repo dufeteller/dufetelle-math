@@ -97,3 +97,37 @@ case. In particular an exact inverse conditional density with
 Gaussian factor tails generally exceeds the polynomial weight bound.
 A controlled approximation or a separate tail argument is then
 necessary. No Lean verification is claimed.
+
+
+## 3. Necessary extension to an approximate weight
+
+In fact with bounded factor coefficients an exact polynomial inverse
+on a whole strip is impossible: it would give a polynomial lower
+tail after integration over a bounded price interval of positive
+mass, contradicting the sub-Gaussian factor tail. Sections 1–2
+supply the algebra for the following usable approximate version.
+
+Use the parent approximate density $r$ with error $\epsilon$.
+In the definitions replace $D$ by $d-rJ/n_r$, where $n_r=\int Vr$,
+replace $k$ by $1/n_r-1/(\sqrt{n_2}(\sqrt{n_1}+\sqrt{n_2}))$
+and replace the prefactor $k n_2$ in $L_1$ by $k n_r$.
+The two displayed flux decompositions now have additive errors
+$Z_e,C_e$ of weighted norm at most $C\epsilon\|H\|_2$ by the
+parent approximation estimate. The errors in the energy derivative are
+$$
+ \int w[-d Z_e+2P_y C_e+(\phi_x-1)P Z_e+2\phi_y P C_e].
+$$
+They are bounded above by
+$$
+ C\epsilon(\|H\|_2^2+\|G\|_2^2)
+ +C\epsilon\|H\|_2\|(1+|\nabla\phi|)U\|_2 .
+$$
+Take $\epsilon$ sufficiently small compared with $\eta$ and
+the gap. Young bounds this by half the retained dissipation plus
+$C_*\epsilon^2\eta^{-1}\int(1+|\nabla\phi|)^2U^2$,
+where $C_*$ depends only on the fixed ellipticity, contrast and
+correlation bounds. **Add this last potential to the left of (1)**.
+With that strengthened test the entire cutoff and entrance proof
+applies to approximate weights with polynomial growth. This version
+avoids the incompatible exact-tail requirement. Smallness of the
+approximation alone does not justify dropping the added potential.
