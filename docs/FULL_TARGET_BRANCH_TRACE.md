@@ -164,3 +164,5 @@ the proof.
 This is an analytical trace theorem. Condition (1), the chart
 and mean assumptions and the joint point start remain extra.
 There is no assertion of positive-time uniqueness or Lean verification.
+
+[Local time averages](OPTIMAL_BRANCH_WINDOWS.md) restrict the test to optimal terminal factors.
