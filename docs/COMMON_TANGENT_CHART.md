@@ -245,3 +245,5 @@ The chart regularity (1), local mean bounds, real factor and
 bounded factor volatility are additional restrictions. No
 positive-time uniqueness follows here. This argument is analytical
 without Lean verification.
+
+[Last-interval control comparison](TERMINAL_CONTROL_SPLICE.md) gives strong comparison under (H) with no time limit for price or factor noise and no variation bound.
