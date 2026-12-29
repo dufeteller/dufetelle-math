@@ -18296,6 +18296,84 @@
         "dfm.finance.cir-moving-weak-realized-branch"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-linear-variation",
+      "title": "Linearity of the variation of the moving homogeneous form",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingFrozenVariation_linear",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingLinearFlux",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Fix a light energy chart, the surface, drift, tilt and three admissible increments. The two coefficients and the spatial derivative of the first obey the same linear relation.",
+      "conclusion": "The variations of the bounded forms satisfy the given linear relation, even for different bounds on the increments.",
+      "proof": "Use the linearity of the multiplier actions and pair each flux term with a fixed energy vector.",
+      "limits": "The full frozen form has a nonzero constant part. This identity concerns its variation.",
+      "related": [
+        "dfm.finance.cir-moving-weak-increments"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-linear-scalar-data",
+      "title": "Realization of moving scalar data with the physical jet norm",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingScalarData",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingScalarJetData",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Take the uniform scalar time and price space on a closed initial interval, of order at least two.",
+      "conclusion": "Price evaluation is bounded linear. Each representative has a continuous first spatial derivative, and the values and slopes are continuous in time and controlled by the original norm.",
+      "proof": "Use the scalar price evaluation, the continuous representatives of the first two multiplier components and their uniform estimate.",
+      "limits": "The conclusion concerns evaluation of the jet, before choosing a market perturbation.",
+      "related": [
+        "dfm.finance.cir-moving-linear-variation",
+        "dfm.finance.cir-moving-weak-increments"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-analytic-frozen-flow",
+      "title": "Analyticity of the moving homogeneous transition operators",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingFrozenFlow_analyticAt",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingAnalyticFlow",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Use the common short duration and tolerance, positive volatility of the factor, a continuous price path and a linear family of increments evaluated along a locally analytic parameter. Near the base point each selected evolution solves the form problem with these coefficients.",
+      "conclusion": "At each ordered pair of times the chosen transition operator depends real analytically on the parameter in operator norm.",
+      "proof": "Represent the time action as a constant plus a bounded linear function of the increments. Identify it with each frozen form, verify the shifted coercivity estimate at the base point and apply analytic dependence of the terminal solution.",
+      "limits": "This concerns the light homogeneous evolution. Evaluation of marked prices requires an initial state and a terminal functional.",
+      "related": [
+        "dfm.finance.cir-moving-linear-variation",
+        "dfm.finance.cir-moving-linear-scalar-data",
+        "dfm.finance.cir-moving-weak-increments"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

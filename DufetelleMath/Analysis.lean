@@ -40,6 +40,8 @@ import Foundations.Analysis.TimeMeshApproximation
 import Foundations.Analysis.TimeEnergyOperator
 import Foundations.Analysis.FixedPivotGalerkinExistence
 import Foundations.Analysis.FixedPivotEmbedding
+import Foundations.Analysis.LinearPivotAction
+import Foundations.Analysis.AffineFormTerminal
 import Foundations.Analysis.PivotFormOrbit
 import Foundations.Analysis.PivotMovingOrbit
 import Foundations.Analysis.PivotFormFlow

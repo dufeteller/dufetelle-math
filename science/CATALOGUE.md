@@ -5905,6 +5905,23 @@ after `import DufetelleMath.MathematicalFinance.CIRFactorSquare`. [Lean source](
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analyticity of the moving homogeneous transition operators
+
+`dfm.finance.cir-moving-analytic-frozen-flow` · Level B · Certified
+
+**Hypotheses.** Use the common short duration and tolerance, positive volatility of the factor, a continuous price path and a linear family of increments evaluated along a locally analytic parameter. Near the base point each selected evolution solves the form problem with these coefficients.
+
+**Conclusion.** At each ordered pair of times the chosen transition operator depends real analytically on the parameter in operator norm.
+
+**Formal proof.** Represent the time action as a constant plus a bounded linear function of the increments. Identify it with each frozen form, verify the shifted coercivity estimate at the base point and apply analytic dependence of the terminal solution.
+
+**Scope.** This concerns the light homogeneous evolution. Evaluation of marked prices requires an initial state and a terminal functional.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingFrozenFlow_analyticAt`
+after `import DufetelleMath.MathematicalFinance.CIRMovingAnalyticFlow`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingAnalyticFlow.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Annihilation of moving constant tests by the entire corrected light spatial form
 
 `dfm.finance.cir-moving-constant-test` · Level B · Certified
@@ -8336,6 +8353,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPerturbedMarketBranches`. [Le
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Linearity of the variation of the moving homogeneous form
+
+`dfm.finance.cir-moving-linear-variation` · Level B · Certified
+
+**Hypotheses.** Fix a light energy chart, the surface, drift, tilt and three admissible increments. The two coefficients and the spatial derivative of the first obey the same linear relation.
+
+**Conclusion.** The variations of the bounded forms satisfy the given linear relation, even for different bounds on the increments.
+
+**Formal proof.** Use the linearity of the multiplier actions and pair each flux term with a fixed energy vector.
+
+**Scope.** The full frozen form has a nonzero constant part. This identity concerns its variation.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingFrozenVariation_linear`
+after `import DufetelleMath.MathematicalFinance.CIRMovingLinearFlux`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingLinearFlux.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Local CIR Gårding bound under physical relative coefficient perturbations
 
 `dfm.finance.cir-frozen-relative-multiplier-garding` · Level B · Certified
@@ -10135,6 +10169,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingResolvedFlow`. [Lean so
 
 Lean declaration `DufetelleMath.MathematicalFinance.IsCIRMovingPricingEvolution.realization`
 after `import DufetelleMath.MathematicalFinance.CIRMovingEvolutionLaw`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingEvolutionLaw.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Realization of moving scalar data with the physical jet norm
+
+`dfm.finance.cir-moving-linear-scalar-data` · Level B · Certified
+
+**Hypotheses.** Take the uniform scalar time and price space on a closed initial interval, of order at least two.
+
+**Conclusion.** Price evaluation is bounded linear. Each representative has a continuous first spatial derivative, and the values and slopes are continuous in time and controlled by the original norm.
+
+**Formal proof.** Use the scalar price evaluation, the continuous representatives of the first two multiplier components and their uniform estimate.
+
+**Scope.** The conclusion concerns evaluation of the jet, before choosing a market perturbation.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingScalarData`
+after `import DufetelleMath.MathematicalFinance.CIRMovingScalarJetData`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingScalarJetData.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
