@@ -115,3 +115,5 @@ and the product rule proves (2). This example verifies only the
 density implication. Neither (1) nor the other joint hypotheses
 have been derived from (H), (L), (C). The argument is analytical
 and has not been checked in Lean.
+
+[Conditional translations](CONDITIONAL_TRANSLATIONS.md) proves finite translation bounds and a separate derivative criterion.
