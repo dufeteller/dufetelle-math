@@ -94,3 +94,5 @@ zero derivative cost if the squared-log coefficient is sufficiently
 large (for example take $c=1$ and coefficient at least one).
 The bound alone does not force uniqueness from zero trace.
 This is an analytical estimate without Lean verification.
+
+[Local absorption](LOCAL_HELLINGER_ABSORPTION.md) removes the quartic term on a small interval and avoids differentiating the price density.
