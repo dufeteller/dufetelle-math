@@ -5225,6 +5225,23 @@ after `import DufetelleMath.MathematicalFinance.HestonFibreHierarchy`. [Lean sou
 Lean declaration `DufetelleMath.MathematicalFinance.MarketInformation.midpoint_minimax`
 after `import DufetelleMath.MathematicalFinance.MarketInformation`. [Lean source](../DufetelleMath/MathematicalFinance/MarketInformation.lean)
 
+### A common interval and radii for nonnegative moving market traces
+
+`dfm.finance.cir-moving-positive-intervals` · Level B · Certified
+
+**Hypotheses.** Take a regular market with uniform spatial time paths, positive factor volatility and the corresponding family of jet equations with its higher two-weight inverse.
+
+**Conclusion.** On a positive interval all shorter initial problems have analytic additive branches with common radii, signed witnesses and nonnegative total light traces at every center and date.
+
+**Formal proof.** Choose the spatial tolerance from both forms. Enforce the resulting increment bound before choosing the horizon. Use the same linear solution budget for every shorter interval and transfer the comparison to all fixed points in the ball.
+
+**Scope.** The assertion concerns the density traces and the signed equations on the analytic branch.
+
+Lean declaration `DufetelleMath.MathematicalFinance.HasCIRHigherPhysicalInverse.movingPositive`
+after `import DufetelleMath.MathematicalFinance.CIRMovingPositiveIntervals`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingPositiveIntervals.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### A common moving family of physical graph equations across dates and centers
 
 `dfm.finance.cir-moving-jet-base` · Level B · Certified
@@ -9067,6 +9084,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingPurePointwisePair`. [Le
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Positive analytic branch on a regular weak reference market
+
+`dfm.finance.cir-moving-weak-positive-branch` · Level B · Certified
+
+**Hypotheses.** Assume gamma shape above one, positive rate and volatility, integrable price exponent, bounded uniformly elliptic reference variance with three extra weak price derivatives over the light order, and a fixed regular correlation separated from absolute value one.
+
+**Conclusion.** A positive time window supports the physical two-weight inverse and analytic branches for additive weak market variations, with the signed observations and nonnegative total density traces.
+
+**Formal proof.** Build the lower and upper coefficient data from the same weak market. Restrict its time paths and use the physical inverse and uniform comparison on shorter intervals.
+
+**Scope.** Identification of the physical probability curve and the diffusion, pricing and marked equations require further steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingWeakMarket_positiveBranch`
+after `import DufetelleMath.MathematicalFinance.CIRMovingWeakPositive`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingWeakPositive.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Positive analytic evolution for a frozen CIR triple of relative fields
 
 `dfm.finance.cir-frozen-jet-propagation` · Level B · Certified
@@ -10050,6 +10084,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPerturbedRealizedPath`. [Lean
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirMovingFluxDecomposition_ae`
 after `import DufetelleMath.MathematicalFinance.CIRMovingFluxAssembly`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingFluxAssembly.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Signed observations of the additive moving branch
+
+`dfm.finance.cir-moving-additive-signed` · Level B · Certified
+
+**Hypotheses.** Given the moving analytic branch over the additive market, use an admissible inverse radius with the specified bound on both increments and the strict embedding inequality.
+
+**Conclusion.** All fixed points in the indicated ball satisfy the signed equations and observation identities for the actual additive variation divided by the reference.
+
+**Formal proof.** Specialize the bounded observation and source argument with the two reversed gamma profiles and the additive embedding.
+
+**Scope.** The radius condition is a constraint on the construction, discharged on a shorter initial interval.
+
+Lean declaration `DufetelleMath.MathematicalFinance.HasCIRMovingAdditiveBranch.signed`
+after `import DufetelleMath.MathematicalFinance.CIRMovingSignedBranch`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingSignedBranch.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

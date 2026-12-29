@@ -17360,6 +17360,84 @@
         "dfm.finance.cir-moving-flux-freeze"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-additive-signed",
+      "title": "Signed observations of the additive moving branch",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.HasCIRMovingAdditiveBranch.signed",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingSignedBranch",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Given the moving analytic branch over the additive market, use an admissible inverse radius with the specified bound on both increments and the strict embedding inequality.",
+      "conclusion": "All fixed points in the indicated ball satisfy the signed equations and observation identities for the actual additive variation divided by the reference.",
+      "proof": "Specialize the bounded observation and source argument with the two reversed gamma profiles and the additive embedding.",
+      "limits": "The radius condition is a constraint on the construction, discharged on a shorter initial interval.",
+      "related": [
+        "dfm.finance.cir-moving-signed-market-nonneg"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-positive-intervals",
+      "title": "A common interval and radii for nonnegative moving market traces",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.HasCIRHigherPhysicalInverse.movingPositive",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingPositiveIntervals",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Take a regular market with uniform spatial time paths, positive factor volatility and the corresponding family of jet equations with its higher two-weight inverse.",
+      "conclusion": "On a positive interval all shorter initial problems have analytic additive branches with common radii, signed witnesses and nonnegative total light traces at every center and date.",
+      "proof": "Choose the spatial tolerance from both forms. Enforce the resulting increment bound before choosing the horizon. Use the same linear solution budget for every shorter interval and transfer the comparison to all fixed points in the ball.",
+      "limits": "The assertion concerns the density traces and the signed equations on the analytic branch.",
+      "related": [
+        "dfm.finance.cir-moving-additive-signed",
+        "dfm.finance.cir-moving-signed-market-nonneg"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-weak-positive-branch",
+      "title": "Positive analytic branch on a regular weak reference market",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingWeakMarket_positiveBranch",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingWeakPositive",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Assume gamma shape above one, positive rate and volatility, integrable price exponent, bounded uniformly elliptic reference variance with three extra weak price derivatives over the light order, and a fixed regular correlation separated from absolute value one.",
+      "conclusion": "A positive time window supports the physical two-weight inverse and analytic branches for additive weak market variations, with the signed observations and nonnegative total density traces.",
+      "proof": "Build the lower and upper coefficient data from the same weak market. Restrict its time paths and use the physical inverse and uniform comparison on shorter intervals.",
+      "limits": "Identification of the physical probability curve and the diffusion, pricing and marked equations require further steps.",
+      "related": [
+        "dfm.finance.cir-moving-additive-signed",
+        "dfm.finance.cir-moving-positive-intervals",
+        "dfm.finance.cir-moving-signed-market-nonneg"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
