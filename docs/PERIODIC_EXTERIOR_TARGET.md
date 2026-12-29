@@ -151,3 +151,5 @@ each date and then of the trajectory laws. Periodicity is an extra
 structural assumption, not a consequence of (H). The scalar proof
 does not verify the joint transport and score hypotheses, and the
 argument has not been checked in Lean.
+
+[Approximate periodicity in value](APPROXIMATE_PERIODIC_TARGET.md) allows nonperiodic perturbations with no derivative approximation.
