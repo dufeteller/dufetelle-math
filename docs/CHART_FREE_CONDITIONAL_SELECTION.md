@@ -179,3 +179,5 @@ The estimate concerns dispersion within each law. Distinct laws
 could concentrate at different levels. Neither equality of their
 means nor positive-time uniqueness follows here. This is an
 analytical proof without Lean verification.
+
+[Common local factor slope](COMMON_LOCAL_FACTOR_SLOPE.md) compares different laws near the price start without ordering.
