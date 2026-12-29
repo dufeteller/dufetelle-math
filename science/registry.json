@@ -16814,6 +16814,84 @@
         "dfm.finance.cir-moving-initial-expansion"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-relative-branch",
+      "title": "Local relative fixed point with a moving variance weight",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingWeakMarket_relativeBranch",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingWeakRelative",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Fix gamma shape above one, positive rate and volatility of variance, trace exponent above one and light order s at least four. The positive reference has continuous time dependence in the weak price space through order s+3. Use a fixed correlation with a strict unit gap, pointwise time continuity and bounded classical derivatives through order s+3.",
+      "conclusion": "On a positive interval the physical linearized equations have a uniform inverse. On all sufficiently short initial intervals the normalized source fixed point admits a locally unique analytic branch in the relative scalar parameter, with common positive state and parameter radii.",
+      "proof": "Apply the uniform inverse to the relative flux expansion. The reference term is the image of the two unit scalar profiles. Its square root time estimate puts it inside the forcing radius on all sufficiently short intervals.",
+      "limits": "The scalar parameter represents a relative increment. Density positivity and probabilistic realization require separate arguments.",
+      "related": [
+        "dfm.finance.cir-moving-market-flux"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-uniform-embedding",
+      "title": "Uniform normalization of additive weak price increments",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirMovingUniformEmbedding",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingUniformEmbedding",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Let the reference be uniformly positive with price derivatives through order s+1 continuous in time in the uniform price norm. Take s at least two.",
+      "conclusion": "On every continuous time restriction to a compact interval the weak price perturbations of order s+2 have a bounded linear realization in the scalar algebra with exact value equal to the increment divided by the reference. The bounds have a common coefficient.",
+      "proof": "Use the positive lower bound to control the reciprocal in the uniform norm, differentiate the reciprocal inductively and realize its finite jet in the scalar algebra. Multiply the original bounded linear embedding by this element.",
+      "limits": "The budget depends on the interval length through an explicit nondecreasing function.",
+      "related": [
+        "dfm.finance.cir-moving-relative-branch",
+        "dfm.finance.cir-moving-market-flux"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-additive-branch",
+      "title": "Analytic source fixed point in the additive weak market topology",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingWeakMarket_additiveBranch",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingWeakAdditive",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Use the fixed correlation, reference, trace and CIR parameters of the relative branch, with light order s at least four and no smallness condition on the reference variance.",
+      "conclusion": "There is a positive common duration and a positive additive radius in continuous time with s+2 bounded weak price derivatives. Every shorter positive initial interval has an analytic branch for the normalized source fixed point in the paired moving physical jets, with local state uniqueness and quadratic remainder.",
+      "proof": "Embed additive increments by division by the reference surface. Use monotonicity of the embedding bound to choose one radius and compose the analytic relative branch with the bounded linear map. Retain the physical observations and the same family of inverse problems.",
+      "limits": "This establishes the analytic fixed point. Nonnegativity of the density, the forward-law identification, and the pricing and perturbation conclusions remain separate obligations.",
+      "related": [
+        "dfm.finance.cir-moving-relative-branch",
+        "dfm.finance.cir-moving-uniform-embedding",
+        "dfm.finance.cir-moving-market-flux"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

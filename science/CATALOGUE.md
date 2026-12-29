@@ -5752,6 +5752,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingInitialExpansion`. [Lea
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analytic source fixed point in the additive weak market topology
+
+`dfm.finance.cir-moving-additive-branch` · Level B · Certified
+
+**Hypotheses.** Use the fixed correlation, reference, trace and CIR parameters of the relative branch, with light order s at least four and no smallness condition on the reference variance.
+
+**Conclusion.** There is a positive common duration and a positive additive radius in continuous time with s+2 bounded weak price derivatives. Every shorter positive initial interval has an analytic branch for the normalized source fixed point in the paired moving physical jets, with local state uniqueness and quadratic remainder.
+
+**Formal proof.** Embed additive increments by division by the reference surface. Use monotonicity of the embedding bound to choose one radius and compose the analytic relative branch with the bounded linear map. Retain the physical observations and the same family of inverse problems.
+
+**Scope.** This establishes the analytic fixed point. Nonnegativity of the density, the forward-law identification, and the pricing and perturbation conclusions remain separate obligations.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingWeakMarket_additiveBranch`
+after `import DufetelleMath.MathematicalFinance.CIRMovingWeakAdditive`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingWeakAdditive.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic variance quotient and square root for a joint physical perturbation
 
 `dfm.finance.cir-physical-marked-expansion` · Level B · Certified
@@ -8044,6 +8061,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingHeavyInverse`. [Lean so
 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirLocalPhysicalPriceJet_of_garding`
 after `import DufetelleMath.MathematicalFinance.CIRLocalPhysicalPriceJetGarding`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLocalPhysicalPriceJetGarding.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Local relative fixed point with a moving variance weight
+
+`dfm.finance.cir-moving-relative-branch` · Level B · Certified
+
+**Hypotheses.** Fix gamma shape above one, positive rate and volatility of variance, trace exponent above one and light order s at least four. The positive reference has continuous time dependence in the weak price space through order s+3. Use a fixed correlation with a strict unit gap, pointwise time continuity and bounded classical derivatives through order s+3.
+
+**Conclusion.** On a positive interval the physical linearized equations have a uniform inverse. On all sufficiently short initial intervals the normalized source fixed point admits a locally unique analytic branch in the relative scalar parameter, with common positive state and parameter radii.
+
+**Formal proof.** Apply the uniform inverse to the relative flux expansion. The reference term is the image of the two unit scalar profiles. Its square root time estimate puts it inside the forcing radius on all sufficiently short intervals.
+
+**Scope.** The scalar parameter represents a relative increment. Density positivity and probabilistic realization require separate arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingWeakMarket_relativeBranch`
+after `import DufetelleMath.MathematicalFinance.CIRMovingWeakRelative`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingWeakRelative.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
@@ -10390,6 +10424,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCollectedScalarUniformInverse
 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirUniformMarkedFactorJet`
 after `import DufetelleMath.MathematicalFinance.CIRUniformMarkedFactorJet`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformMarkedFactorJet.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Uniform normalization of additive weak price increments
+
+`dfm.finance.cir-moving-uniform-embedding` · Level B · Certified
+
+**Hypotheses.** Let the reference be uniformly positive with price derivatives through order s+1 continuous in time in the uniform price norm. Take s at least two.
+
+**Conclusion.** On every continuous time restriction to a compact interval the weak price perturbations of order s+2 have a bounded linear realization in the scalar algebra with exact value equal to the increment divided by the reference. The bounds have a common coefficient.
+
+**Formal proof.** Use the positive lower bound to control the reciprocal in the uniform norm, differentiate the reciprocal inductively and realize its finite jet in the scalar algebra. Multiply the original bounded linear embedding by this element.
+
+**Scope.** The budget depends on the interval length through an explicit nondecreasing function.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirMovingUniformEmbedding`
+after `import DufetelleMath.MathematicalFinance.CIRMovingUniformEmbedding`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingUniformEmbedding.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
