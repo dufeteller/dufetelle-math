@@ -7435,6 +7435,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPerturbedFourthProjection`. [
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Freezing the signed balance about the moving reference
+
+`dfm.finance.cir-moving-signed-freeze` · Level B · Certified
+
+**Hypotheses.** Use the light graph at a time in the allowed tilt range, compatible transport and score, and the two scalar profiles with the differentiability and boundedness of the increment identity. Assume the signed balance after cancellation of the projected rank terms, with the indicated reference and increment fluxes.
+
+**Conclusion.** The perturbation solves the frozen balance, with the time potential acting on the perturbation alone.
+
+**Formal proof.** Use the vanishing corrected factor derivative of the moving reference for the unit profiles. Combine the two mixed exchange identities and the linearity of the local weak form.
+
+**Scope.** The projected rank cancellation and the identification with the source fixed point remain separate steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingSignedBalance_freeze`
+after `import DufetelleMath.MathematicalFinance.CIRMovingSignedBalance`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingSignedBalance.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### From the signed light flux decomposition to the frozen equation for the total state
 
 `dfm.finance.cir-signed-light-equation` · Level B · Certified
@@ -8370,6 +8387,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingCovarianceMoment`. [Lea
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Mixed current identity in the conjugated light graph
+
+`dfm.finance.cir-moving-mixed-exchange` · Level B · Certified
+
+**Hypotheses.** Let the shape exceed one, the rate be positive and the tilt be nonnegative. Take a continuously differentiable transport, continuous price score and bounded realizations of the transport, its corrected derivative and the test score.
+
+**Conclusion.** On the closed light graph the vertical mixed current tested against the opposite corrected factor derivative equals the conjugated horizontal covariance current paired with the corrected price test.
+
+**Formal proof.** Apply the stationary mixed identity to the inverse-tilted state. Move the symmetric multiplier onto the test and use the exact derivative formulas. Compactly supported smooth tests are in the range of the inverse tilt, which gives density.
+
+**Scope.** The identity concerns the light weak equation.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingMixedExchange`
+after `import DufetelleMath.MathematicalFinance.CIRMovingMixedExchange`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingMixedExchange.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Moving equations on the two physical flux spaces of the price jet system
 
 `dfm.finance.cir-moving-jet-resolution` · Level B · Certified
@@ -8384,6 +8418,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingCovarianceMoment`. [Lea
 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirMovingJetResolution`
 after `import DufetelleMath.MathematicalFinance.CIRMovingJetResolution`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingJetResolution.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Moving form of the two nonlinear source increments
+
+`dfm.finance.cir-moving-increment-exchange` · Level B · Certified
+
+**Hypotheses.** In the light graph assume the transport matches the covariance, the price score is bounded continuous and the square root profile is continuously differentiable with bounded derivative. The two source components satisfy the price and mixed flux formulas.
+
+**Conclusion.** The sum of their weak pairings equals the horizontal current increment paired with the corrected price test, at every nonnegative tilt.
+
+**Formal proof.** Separate the pure price part of the current, differentiate the product of the transport and the scalar profile, and apply the conjugated mixed current identity.
+
+**Scope.** The assumptions give the pointwise component formulas. They must be identified for the chosen branch.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingIncrement_exchange`
+after `import DufetelleMath.MathematicalFinance.CIRMovingIncrementExchange`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingIncrementExchange.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
