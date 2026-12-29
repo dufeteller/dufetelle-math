@@ -153,3 +153,5 @@ on a distinct off-mean draw at the same price. The classification
 of the limiting off-mean measure does not by itself control this
 cross term. This is a reduction of the uniqueness problem, not
 a proof of the general assertion. No Lean verification is claimed.
+
+[Signed mean production](SIGNED_MEAN_PRODUCTION.md) retains the actual mean difference under a separate coercivity test.
