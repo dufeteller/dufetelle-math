@@ -8013,6 +8013,23 @@ after `import DufetelleMath.MathematicalFinance.CompactSmileQuoteGrid`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Initial density for moving marked evolution
+
+`dfm.finance.cir-moving-marked-initial` · Level B · Certified
+
+**Hypotheses.** Take the central light pivot with stationary price exponent at least one, nonnegative tilt and a vector representing the exponential of half the tilt times the factor.
+
+**Conclusion.** The original product probability is the density of this vector relative to the tilted finite reference.
+
+**Formal proof.** Transport the density by inverse conjugation. The two exponentials cancel almost everywhere under the original reference.
+
+**Scope.** The statement identifies the initial distribution and does not apply to a general noncentral chart.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingWeightedLaw_initial`
+after `import DufetelleMath.MathematicalFinance.CIRMovingMarkedPivot`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingMarkedPivot.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Initial interval agreement for arbitrary moving physical resolutions
 
 `dfm.finance.cir-moving-jet-causal` · Level B · Certified
@@ -10580,6 +10597,23 @@ after `import DufetelleMath.MathematicalFinance.CIRWeakMarketBranches`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Signed Borel marks on the same continuous moving realization
+
+`dfm.finance.cir-moving-marked-prices` · Level B · Certified
+
+**Hypotheses.** Assume the short duration, common tolerance, central light chart, stationary initial distribution and a realization of the moving homogeneous flow. Use the exponential initial vector and a finite ordered schedule starting at zero.
+
+**Conclusion.** One continuous law realizes the given marginals, solves the frozen problem with positive factor and values all products of signed essentially bounded Borel marks by linear propagation and terminal integration.
+
+**Formal proof.** Recover kernel consistency and absolute continuity from the initial density. Propagate signed histories under the prescribed marginals using the positive evolution and bounded multiplication. Pull the identity back to the continuous law.
+
+**Scope.** Repeated dates are allowed. The identity alone does not assert differentiability of the price.
+
+Lean declaration `DufetelleMath.MathematicalFinance.IsCIRMovingRealizedFlow.prices`
+after `import DufetelleMath.MathematicalFinance.CIRMovingMarkedExpectation`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingMarkedExpectation.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Signed light divergence of the unit state, perturbation and projected rank
 
 `dfm.finance.cir-light-flux-decomposition` · Level B · Certified
@@ -10951,6 +10985,23 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformFluxPhysicalOrbits`. [
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirMovingMarginal_tangent_at`
 after `import DufetelleMath.MathematicalFinance.CIRMovingMarginalDerivativeAt`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingMarginalDerivativeAt.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Terminal integration on a central light pivot
+
+`dfm.finance.cir-moving-marked-terminal` · Level B · Certified
+
+**Hypotheses.** Take any light price chart centered at zero with stationary price exponent at least one and nonnegative tilt.
+
+**Conclusion.** The tilted finite reference is absolutely continuous relative to the pivot and integration defines a bounded real linear functional on the pivot.
+
+**Formal proof.** Identify the central measure and apply the pivot estimate for the weighted law.
+
+**Scope.** The functional integrates a conjugated state using the tilted reference.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingWeightedLaw_terminal`
+after `import DufetelleMath.MathematicalFinance.CIRMovingMarkedPivot`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingMarkedPivot.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

@@ -18374,6 +18374,84 @@
         "dfm.finance.cir-moving-weak-increments"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-marked-initial",
+      "title": "Initial density for moving marked evolution",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingWeightedLaw_initial",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingMarkedPivot",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Take the central light pivot with stationary price exponent at least one, nonnegative tilt and a vector representing the exponential of half the tilt times the factor.",
+      "conclusion": "The original product probability is the density of this vector relative to the tilted finite reference.",
+      "proof": "Transport the density by inverse conjugation. The two exponentials cancel almost everywhere under the original reference.",
+      "limits": "The statement identifies the initial distribution and does not apply to a general noncentral chart.",
+      "related": [
+        "dfm.finance.cir-moving-analytic-frozen-flow"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-marked-terminal",
+      "title": "Terminal integration on a central light pivot",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingWeightedLaw_terminal",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingMarkedPivot",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Take any light price chart centered at zero with stationary price exponent at least one and nonnegative tilt.",
+      "conclusion": "The tilted finite reference is absolutely continuous relative to the pivot and integration defines a bounded real linear functional on the pivot.",
+      "proof": "Identify the central measure and apply the pivot estimate for the weighted law.",
+      "limits": "The functional integrates a conjugated state using the tilted reference.",
+      "related": [
+        "dfm.finance.cir-moving-marked-initial",
+        "dfm.finance.cir-moving-analytic-frozen-flow"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-marked-prices",
+      "title": "Signed Borel marks on the same continuous moving realization",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.IsCIRMovingRealizedFlow.prices",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingMarkedExpectation",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Assume the short duration, common tolerance, central light chart, stationary initial distribution and a realization of the moving homogeneous flow. Use the exponential initial vector and a finite ordered schedule starting at zero.",
+      "conclusion": "One continuous law realizes the given marginals, solves the frozen problem with positive factor and values all products of signed essentially bounded Borel marks by linear propagation and terminal integration.",
+      "proof": "Recover kernel consistency and absolute continuity from the initial density. Propagate signed histories under the prescribed marginals using the positive evolution and bounded multiplication. Pull the identity back to the continuous law.",
+      "limits": "Repeated dates are allowed. The identity alone does not assert differentiability of the price.",
+      "related": [
+        "dfm.finance.cir-moving-marked-initial",
+        "dfm.finance.cir-moving-marked-terminal",
+        "dfm.finance.cir-moving-analytic-frozen-flow"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
