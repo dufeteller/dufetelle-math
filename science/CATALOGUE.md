@@ -8863,6 +8863,40 @@ after `import DufetelleMath.MathematicalFinance.CIRPriceKernel`. [Lean source](.
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Physical balance of the total state after removing the exponential tilt
+
+`dfm.finance.cir-moving-untilt-balance` · Level B · Certified
+
+**Hypotheses.** Fix a light band, an admissible tilt, covariance identity, and bounded representatives of the four frozen coefficients. Take the frozen balance and the transformation rules on the perturbation and its dual derivative.
+
+**Conclusion.** The transformed derivative plus the unpenalized local spatial form on the unit reference plus the transformed perturbation vanishes.
+
+**Formal proof.** Recombine the price current, covariance and derivative of the variance increment. Transfer the two tests by symmetry. The derivative of the tilt absorbs the potential and the reference becomes one.
+
+**Scope.** This is a variational identity at one date. The time graph and the coefficient representatives are constructed separately.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingUntilt_balance`
+after `import DufetelleMath.MathematicalFinance.CIRMovingUntiltBalance`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingUntiltBalance.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Physical forward probability law from a nonnegative frozen moving balance
+
+`dfm.finance.cir-moving-untilt-forward` · Level B · Certified
+
+**Hypotheses.** In the central light band assume the common duration, stationary price exponent above one, spatial regularity of variance and increments, drift and score identities, covariance identity, the frozen balance almost everywhere in time and a nonnegative continuous total trace.
+
+**Conclusion.** The measure represented by the inverse-transformed trace times the stationary price and gamma law has the prescribed initial trace, is a probability at every date and satisfies the physical forward equation for the perturbed variance and mixed coefficient.
+
+**Formal proof.** Remove the tilt in the time graph and identify every trace. The transformed currents and the drift product rule give the physical generator. Use its integral identity for all compactly supported smooth tests including those meeting the factor boundary. Test separately with the stationary mass profile to obtain conservation at every date.
+
+**Scope.** Identification with a diffusion and specialization to the full calibrated branch require further steps.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingUntilt_forward`
+after `import DufetelleMath.MathematicalFinance.CIRMovingUntiltForward`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingUntiltForward.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Physical generator and unique signed evolution for the perturbed four-term adjoint
 
 `dfm.finance.cir-physical-perturbed-evolution` · Level B · Certified
@@ -9030,6 +9064,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPivotMassBalance`. [Lean sour
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirProductPivotSections_coefficientMul`
 after `import DufetelleMath.MathematicalFinance.CIRProductPivotSections`. [Lean source](../DufetelleMath/MathematicalFinance/CIRProductPivotSections.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Physical traces under removal of the time-dependent exponential
+
+`dfm.finance.cir-moving-untilt-trace` · Level B · Certified
+
+**Hypotheses.** Use the light energy space in any price band, on the common short time window. Take two zero-initial time graphs whose energy values are related almost everywhere by the inverse tilt.
+
+**Conclusion.** At every date, including both endpoints, the second continuous trace is the inverse exponential multiplier applied to the first trace.
+
+**Formal proof.** Test the two trajectories against a fixed energy vector. Symmetry gives equality of the scalar continuous representatives. Use density of the pivot embedding to identify the two traces.
+
+**Scope.** The energy relation is realized by the preceding moving-test construction. This identity does not require the evolution equation.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingUntilt_trace`
+after `import DufetelleMath.MathematicalFinance.CIRMovingUntiltTrace`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingUntiltTrace.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

@@ -17438,6 +17438,84 @@
         "dfm.finance.cir-moving-signed-market-nonneg"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-untilt-trace",
+      "title": "Physical traces under removal of the time-dependent exponential",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingUntilt_trace",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingUntiltTrace",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Use the light energy space in any price band, on the common short time window. Take two zero-initial time graphs whose energy values are related almost everywhere by the inverse tilt.",
+      "conclusion": "At every date, including both endpoints, the second continuous trace is the inverse exponential multiplier applied to the first trace.",
+      "proof": "Test the two trajectories against a fixed energy vector. Symmetry gives equality of the scalar continuous representatives. Use density of the pivot embedding to identify the two traces.",
+      "limits": "The energy relation is realized by the preceding moving-test construction. This identity does not require the evolution equation.",
+      "related": [
+        "dfm.finance.cir-moving-weak-positive-branch"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-untilt-balance",
+      "title": "Physical balance of the total state after removing the exponential tilt",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingUntilt_balance",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingUntiltBalance",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Fix a light band, an admissible tilt, covariance identity, and bounded representatives of the four frozen coefficients. Take the frozen balance and the transformation rules on the perturbation and its dual derivative.",
+      "conclusion": "The transformed derivative plus the unpenalized local spatial form on the unit reference plus the transformed perturbation vanishes.",
+      "proof": "Recombine the price current, covariance and derivative of the variance increment. Transfer the two tests by symmetry. The derivative of the tilt absorbs the potential and the reference becomes one.",
+      "limits": "This is a variational identity at one date. The time graph and the coefficient representatives are constructed separately.",
+      "related": [
+        "dfm.finance.cir-moving-untilt-trace",
+        "dfm.finance.cir-moving-weak-positive-branch"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-untilt-forward",
+      "title": "Physical forward probability law from a nonnegative frozen moving balance",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingUntilt_forward",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingUntiltForward",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "In the central light band assume the common duration, stationary price exponent above one, spatial regularity of variance and increments, drift and score identities, covariance identity, the frozen balance almost everywhere in time and a nonnegative continuous total trace.",
+      "conclusion": "The measure represented by the inverse-transformed trace times the stationary price and gamma law has the prescribed initial trace, is a probability at every date and satisfies the physical forward equation for the perturbed variance and mixed coefficient.",
+      "proof": "Remove the tilt in the time graph and identify every trace. The transformed currents and the drift product rule give the physical generator. Use its integral identity for all compactly supported smooth tests including those meeting the factor boundary. Test separately with the stationary mass profile to obtain conservation at every date.",
+      "limits": "Identification with a diffusion and specialization to the full calibrated branch require further steps.",
+      "related": [
+        "dfm.finance.cir-moving-untilt-trace",
+        "dfm.finance.cir-moving-untilt-balance",
+        "dfm.finance.cir-moving-weak-positive-branch"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

@@ -40,6 +40,8 @@ import Foundations.Analysis.TimeMeshApproximation
 import Foundations.Analysis.TimeEnergyOperator
 import Foundations.Analysis.FixedPivotGalerkinExistence
 import Foundations.Analysis.FixedPivotEmbedding
+import Foundations.Analysis.MovingInverseGraph
+import Foundations.Analysis.MovingInverseTrace
 import Foundations.Analysis.WholeVolumeMovingTimeGraph
 import Foundations.Analysis.MovingPivotPositivity
 import Foundations.Analysis.WeakMarketJetBounds
