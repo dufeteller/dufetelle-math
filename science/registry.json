@@ -15956,6 +15956,84 @@
         "dfm.finance.cir-moving-center-agreement"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-projected-inverse",
+      "title": "Causal graph solution of an evolution with projected forcing",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.Analysis.exists_projectedOrbitInverse",
+      "import_module": "Foundations.Analysis.ProjectedOrbitInverse",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "The projected equation has a continuous linear equivalence with a uniform inverse estimate on initial intervals. The second equation admits a forced inverse. The source projection is continuous and uniformly bounded.",
+      "conclusion": "One continuous linear map solves the projected system for every source, with uniqueness of the second graph, an explicit initial interval bound and causality.",
+      "proof": "Compose the time projection with the inverse of the projected equation. Feed its first coordinate to the forced inverse and restrict the two bounds in order. Apply the estimate to a difference for causality.",
+      "limits": "This abstract construction does not identify a moving physical observation.",
+      "related": [
+        "dfm.finance.cir-moving-scalar-rank-row"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-scalar-inverse",
+      "title": "Uniform zero-reaction scalar inverse for moving CIR price paths",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirMovingScalarInverse",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingScalarInverse",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "The light fixed graph has locally finite energy measure, shape greater than one and positive rate. Continuous bounded coefficient classes represent variance, price drift and score with the stated bounds. The duration is between zero and the prescribed horizon.",
+      "conclusion": "The scalar price equation has a zero-trace evolution equivalence. Its inverse obeys one graph estimate on all initial intervals with a constant depending only on the ellipticity, coefficient bounds and horizon.",
+      "proof": "Use the collected scalar price equivalence with reaction zero. Restrict its continuous coefficient paths, identify the compact form with its time action and apply uniqueness on each restriction.",
+      "limits": "This inverts only the marginal equation.",
+      "related": [
+        "dfm.finance.cir-moving-projected-inverse",
+        "dfm.finance.cir-moving-scalar-rank-row"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-full-light-inverse",
+      "title": "Causal moving CIR light inverse for arbitrary dual sources at order zero",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirMovingFullLightInverse",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingFullLightInverse",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "The original gamma shape exceeds one and the rate and vol-of-vol are positive. The light measure is locally finite. The path has the prescribed ellipticity, correlation gap, drift, continuity and covariance bounds and admits bounded scalar classes. The interval ends within the common duration.",
+      "conclusion": "Every light dual source has a unique zero-trace graph solution of the conjugated local equation with feedback on the field minus its original gamma marginal. The solution map is linear, continuous and causal with one initial interval bound independent of the localization center.",
+      "proof": "Solve the projected scalar equation. Force the extended equation by the penalty minus the rank contribution of the marginal. The moving tests identify its damped row, hence the actual marginal. Eliminate the penalty and prove the converse using the observed graph of any solution.",
+      "limits": "This is the light problem at derivative order zero. The heavy response to general loads and price differentiation are separate.",
+      "related": [
+        "dfm.finance.cir-moving-projected-inverse",
+        "dfm.finance.cir-moving-scalar-inverse",
+        "dfm.finance.cir-moving-scalar-rank-row"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

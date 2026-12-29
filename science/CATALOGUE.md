@@ -6126,6 +6126,40 @@ after `import Foundations.Analysis.ForcedOrbitInverse`. [Lean source](../Foundat
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Causal graph solution of an evolution with projected forcing
+
+`dfm.finance.cir-moving-projected-inverse` · Level B · Certified
+
+**Hypotheses.** The projected equation has a continuous linear equivalence with a uniform inverse estimate on initial intervals. The second equation admits a forced inverse. The source projection is continuous and uniformly bounded.
+
+**Conclusion.** One continuous linear map solves the projected system for every source, with uniqueness of the second graph, an explicit initial interval bound and causality.
+
+**Formal proof.** Compose the time projection with the inverse of the projected equation. Feed its first coordinate to the forced inverse and restrict the two bounds in order. Apply the estimate to a difference for causality.
+
+**Scope.** This abstract construction does not identify a moving physical observation.
+
+Lean declaration `DufetelleMath.Analysis.exists_projectedOrbitInverse`
+after `import Foundations.Analysis.ProjectedOrbitInverse`. [Lean source](../Foundations/Analysis/ProjectedOrbitInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Causal moving CIR light inverse for arbitrary dual sources at order zero
+
+`dfm.finance.cir-moving-full-light-inverse` · Level B · Certified
+
+**Hypotheses.** The original gamma shape exceeds one and the rate and vol-of-vol are positive. The light measure is locally finite. The path has the prescribed ellipticity, correlation gap, drift, continuity and covariance bounds and admits bounded scalar classes. The interval ends within the common duration.
+
+**Conclusion.** Every light dual source has a unique zero-trace graph solution of the conjugated local equation with feedback on the field minus its original gamma marginal. The solution map is linear, continuous and causal with one initial interval bound independent of the localization center.
+
+**Formal proof.** Solve the projected scalar equation. Force the extended equation by the penalty minus the rank contribution of the marginal. The moving tests identify its damped row, hence the actual marginal. Eliminate the penalty and prove the converse using the observed graph of any solution.
+
+**Scope.** This is the light problem at derivative order zero. The heavy response to general loads and price differentiation are separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirMovingFullLightInverse`
+after `import DufetelleMath.MathematicalFinance.CIRMovingFullLightInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingFullLightInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Causal two-weight physical inverse at a compensated Gaussian reference
 
 `dfm.finance.cir-compensated-higher-physical-inverse` · Level B · Certified
@@ -10254,6 +10288,23 @@ after `import DufetelleMath.MathematicalFinance.CIRTimePriceFactorLocalization`.
 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirStationaryInitialPriceUniformPairedBudget`
 after `import DufetelleMath.MathematicalFinance.CIRStationaryInitialPriceUniformPairedBudget`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryInitialPriceUniformPairedBudget.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Uniform zero-reaction scalar inverse for moving CIR price paths
+
+`dfm.finance.cir-moving-scalar-inverse` · Level B · Certified
+
+**Hypotheses.** The light fixed graph has locally finite energy measure, shape greater than one and positive rate. Continuous bounded coefficient classes represent variance, price drift and score with the stated bounds. The duration is between zero and the prescribed horizon.
+
+**Conclusion.** The scalar price equation has a zero-trace evolution equivalence. Its inverse obeys one graph estimate on all initial intervals with a constant depending only on the ellipticity, coefficient bounds and horizon.
+
+**Formal proof.** Use the collected scalar price equivalence with reaction zero. Restrict its continuous coefficient paths, identify the compact form with its time action and apply uniqueness on each restriction.
+
+**Scope.** This inverts only the marginal equation.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirMovingScalarInverse`
+after `import DufetelleMath.MathematicalFinance.CIRMovingScalarInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingScalarInverse.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
