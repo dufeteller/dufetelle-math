@@ -207,3 +207,5 @@ The argument leaves (1), the global score, strip and trace inputs,
 bounded ellipticity and the stated time condition on the multiplier
 as restrictions. It is not a proof under (H), (L), (C) alone.
 No Lean verification is claimed.
+
+[Direction of variance layers](VARIANCE_LAYER_DIRECTION.md) replaces the second moment derivative by an outward increment test.
