@@ -140,3 +140,5 @@ The kernel estimate controls translations, not the derivatives of
 its error. Condition (5) has not been inferred from (H), (L), (C).
 Neither the translation theorem nor the conditional comparison
 has been checked in Lean.
+
+[Averaged gradients](AVERAGED_CONDITIONAL_GRADIENTS.md) uses local parabolic estimates instead of a second derivative test.
