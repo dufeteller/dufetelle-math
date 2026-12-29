@@ -116,3 +116,5 @@ This does not treat arbitrary critical oscillations on the optimal
 branches themselves. No existence of charts for the example is claimed.
 The argument is analytical and does not identify positive-time laws
 or trajectory laws.
+
+[Critical phase dynamics](CRITICAL_BRANCH_PHASE.md) proves a chart obstruction on the optimal branches themselves.
