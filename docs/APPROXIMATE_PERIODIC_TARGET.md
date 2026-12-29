@@ -152,3 +152,5 @@ variance condition and hence conditional uniqueness.
 The approximation property is not automatic under (H). The scalar
 comparison does not remove any of the joint score, regularity or
 transport inputs. This analytical proof has not been checked in Lean.
+
+[Terminal control length](SCALAR_SUFFIX_CONTROL.md) gives a power improvement under (H) alone.
