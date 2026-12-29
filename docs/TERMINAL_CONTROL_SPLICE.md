@@ -163,3 +163,5 @@ The extra chart and mean hypotheses remain. This is a strong
 small-time comparison, not equality at positive dates, and does
 not prove uniqueness under (H), (L), (C). The argument is
 analytical without Lean verification.
+
+[Averaged conditional factor comparison](AVERAGED_FACTOR_COMPARISON.md) uses both time directions at regular horizons and allows arbitrarily oscillating monotone multipliers.
