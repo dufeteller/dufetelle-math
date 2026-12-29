@@ -6432,6 +6432,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPerturbedCoefficientBall`. [L
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Common bounds for the four moving market coefficients
+
+`dfm.finance.cir-moving-weak-source-jets` · Level B · Certified
+
+**Hypotheses.** Take a weak reference surface in continuous time with bounded weak price derivatives through order n+4, bounded above and separated from zero. The correlation is continuous in time at each price, has a strict unit gap and bounded classical derivatives through order n+4.
+
+**Conclusion.** One constant controls the price derivative coefficient, the normalized price drift, the transport coefficient and the covariance value jet through order n+1 on every initial interval and for every time measure.
+
+**Formal proof.** Use the canonical weak price representatives and the pointwise correlation bounds. Compose the clamped derivatives with the shorter time projection and apply the estimates to the image measure.
+
+**Scope.** These are estimates on the four current coefficients. The operator construction uses gamma shape greater than one and positive rate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingSourceJet_of_weakMarket`
+after `import DufetelleMath.MathematicalFinance.CIRMovingWeakSources`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingWeakSources.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Common low order bounds for the regular reference market
 
 `dfm.finance.cir-moving-market-window-bounds` · Level B · Certified
@@ -7755,6 +7772,23 @@ after `import DufetelleMath.MathematicalFinance.CIRInteriorBranches`. [Lean sour
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_interiorBranch`
 after `import DufetelleMath.MathematicalFinance.CIRInteriorBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRInteriorBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Joint analytic expansion of both currents for a moving market
+
+`dfm.finance.cir-moving-market-flux` · Level B · Certified
+
+**Hypotheses.** Use the common moving tilt on a positive initial interval in the common linear window, positive rate, gamma shape above one, both locally finite physical weights, n at least two, and a common bound for the four source jets.
+
+**Conclusion.** The original marginal and normalized variance moments, the pure current map and the product current map have their physical observations and uniform bounds. The composed current admits a joint analytic expansion with quadratic and difference estimates.
+
+**Formal proof.** Pair the conjugated state with the two inverse-tilted gamma tests. Combine the pure and product current estimates with the relative moment expansion in the scalar algebra.
+
+**Scope.** The parameter is a relative perturbation in the scalar jet space. This expansion precedes the nonlinear fixed point.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingMarketFlux`
+after `import DufetelleMath.MathematicalFinance.CIRMovingMarketFlux`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingMarketFlux.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
@@ -9778,6 +9812,23 @@ after `import DufetelleMath.MathematicalFinance.CIRWeakMarketBranches`. [Lean so
 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirMeasurablePivotAction`
 after `import DufetelleMath.MathematicalFinance.CIRMeasurablePivotAction`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMeasurablePivotAction.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Square root decay of the reference current in the moving norm
+
+`dfm.finance.cir-moving-center-decay` · Level B · Certified
+
+**Hypotheses.** Take shape greater than one, positive rate, both locally finite physical weights, a continuous tilt bounded above by a quarter of the rate, a scalar jet with unit trace, and four coefficient jets bounded through order n+1 by M.
+
+**Conclusion.** Every paired pure current realizing these two unit inputs has norm bounded by the moving center budget times the square root of the interval length.
+
+**Formal proof.** Control the square-time coordinates of the unit scalar jet and lift them with the continuous tilted square-root factor. Identify the resulting paired flux from its zeroth heavy observation.
+
+**Scope.** Smallness comes from the time integral. The scalar trace itself stays equal to one.
+
+Lean declaration `DufetelleMath.MathematicalFinance.IsCIRScalarCenter.norm_movingPureSource_le`
+after `import DufetelleMath.MathematicalFinance.CIRMovingCenterSource`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingCenterSource.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

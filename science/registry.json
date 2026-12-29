@@ -16736,6 +16736,84 @@
         "dfm.finance.cir-moving-weak-market-inverse"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-weak-source-jets",
+      "title": "Common bounds for the four moving market coefficients",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingSourceJet_of_weakMarket",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingWeakSources",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Take a weak reference surface in continuous time with bounded weak price derivatives through order n+4, bounded above and separated from zero. The correlation is continuous in time at each price, has a strict unit gap and bounded classical derivatives through order n+4.",
+      "conclusion": "One constant controls the price derivative coefficient, the normalized price drift, the transport coefficient and the covariance value jet through order n+1 on every initial interval and for every time measure.",
+      "proof": "Use the canonical weak price representatives and the pointwise correlation bounds. Compose the clamped derivatives with the shorter time projection and apply the estimates to the image measure.",
+      "limits": "These are estimates on the four current coefficients. The operator construction uses gamma shape greater than one and positive rate.",
+      "related": [
+        "dfm.finance.cir-moving-initial-expansion"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-center-decay",
+      "title": "Square root decay of the reference current in the moving norm",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.IsCIRScalarCenter.norm_movingPureSource_le",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingCenterSource",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Take shape greater than one, positive rate, both locally finite physical weights, a continuous tilt bounded above by a quarter of the rate, a scalar jet with unit trace, and four coefficient jets bounded through order n+1 by M.",
+      "conclusion": "Every paired pure current realizing these two unit inputs has norm bounded by the moving center budget times the square root of the interval length.",
+      "proof": "Control the square-time coordinates of the unit scalar jet and lift them with the continuous tilted square-root factor. Identify the resulting paired flux from its zeroth heavy observation.",
+      "limits": "Smallness comes from the time integral. The scalar trace itself stays equal to one.",
+      "related": [
+        "dfm.finance.cir-moving-weak-source-jets",
+        "dfm.finance.cir-moving-initial-expansion"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-market-flux",
+      "title": "Joint analytic expansion of both currents for a moving market",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingMarketFlux",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingMarketFlux",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Use the common moving tilt on a positive initial interval in the common linear window, positive rate, gamma shape above one, both locally finite physical weights, n at least two, and a common bound for the four source jets.",
+      "conclusion": "The original marginal and normalized variance moments, the pure current map and the product current map have their physical observations and uniform bounds. The composed current admits a joint analytic expansion with quadratic and difference estimates.",
+      "proof": "Pair the conjugated state with the two inverse-tilted gamma tests. Combine the pure and product current estimates with the relative moment expansion in the scalar algebra.",
+      "limits": "The parameter is a relative perturbation in the scalar jet space. This expansion precedes the nonlinear fixed point.",
+      "related": [
+        "dfm.finance.cir-moving-weak-source-jets",
+        "dfm.finance.cir-moving-center-decay",
+        "dfm.finance.cir-moving-initial-expansion"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
