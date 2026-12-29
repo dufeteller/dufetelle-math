@@ -17204,6 +17204,84 @@
         "dfm.finance.cir-moving-signed-freeze"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-rank-flux-pair",
+      "title": "Paired source of the projected physical rank at moving weight",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingRankFlux_pair_ae",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingRankSourceFlux",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "On a light band assume a continuous positive tilt with uniform lower bound and upper bound one fourth of the gamma rate. Use the paired pure source of the projected scalar data and the two exact reversed gamma observations of the state.",
+      "conclusion": "At almost every date the two fluxes are exactly the rank values for the inverse-tilted state minus its original gamma marginal lift.",
+      "proof": "Identify the two moment differences including the weak price derivative, take their rank data and lift the resulting identities from price to both factor coordinates.",
+      "limits": "The two observations must belong to the same paired state.",
+      "related": [
+        "dfm.finance.cir-moving-pure-pointwise"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-flux-decomposition",
+      "title": "Signed moving current of the scalar branch in every light band",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingFluxDecomposition_ae",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingFluxAssembly",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Assume the matched price and covariance coefficients, both moving observations, unit scalar center, projected rank data and the signed sum of paired center, pure, product and rank sources. The light order is at least two.",
+      "conclusion": "At almost every date the center acts on the exponential reference, the two increments act on the total state and the rank current acts on the physical deviation.",
+      "proof": "Use the exact scalar representatives and their price derivatives in the two paired sources. Add the center and state contributions at the same time and retain both signs in the paired sum.",
+      "limits": "This identifies the signed source independently of the evolution equation.",
+      "related": [
+        "dfm.finance.cir-moving-rank-flux-pair",
+        "dfm.finance.cir-moving-pure-pointwise"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-flux-freeze",
+      "title": "Frozen balance from the decomposed moving load and ranked light equation",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingFluxDecomposition_freeze",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingFluxFreeze",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "At a fixed date in the allowed tilt range use the physical covariance and bounded continuous score, with the exact band correction. Assume the ranked light equation and the signed decomposition with an admissible increment whose mixed coefficient is continuously differentiable with bounded derivative.",
+      "conclusion": "The total state satisfies the frozen weak balance with the exact price and mixed currents.",
+      "proof": "Pair the signed sum against both corrected test gradients. Cancel the projected rank, add the exponential reference and use the exact mixed exchange formula.",
+      "limits": "Positivity additionally uses the time graph, initial trace and smallness of the increment.",
+      "related": [
+        "dfm.finance.cir-moving-rank-flux-pair",
+        "dfm.finance.cir-moving-flux-decomposition",
+        "dfm.finance.cir-moving-pure-pointwise"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

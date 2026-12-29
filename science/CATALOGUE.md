@@ -7486,6 +7486,23 @@ after `import DufetelleMath.MathematicalFinance.CIRFrozenLightEquation`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Frozen balance from the decomposed moving load and ranked light equation
+
+`dfm.finance.cir-moving-flux-freeze` · Level B · Certified
+
+**Hypotheses.** At a fixed date in the allowed tilt range use the physical covariance and bounded continuous score, with the exact band correction. Assume the ranked light equation and the signed decomposition with an admissible increment whose mixed coefficient is continuously differentiable with bounded derivative.
+
+**Conclusion.** The total state satisfies the frozen weak balance with the exact price and mixed currents.
+
+**Formal proof.** Pair the signed sum against both corrected test gradients. Cancel the projected rank, add the exponential reference and use the exact mixed exchange formula.
+
+**Scope.** Positivity additionally uses the time graph, initial trace and smallness of the increment.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingFluxDecomposition_freeze`
+after `import DufetelleMath.MathematicalFinance.CIRMovingFluxFreeze`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingFluxFreeze.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Full light CIR inverse from its physical price blocks
 
 `dfm.finance.cir-full-light-price-path-inverse` · Level B · Certified
@@ -8727,6 +8744,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingScalarRow`. [Lean sourc
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Paired source of the projected physical rank at moving weight
+
+`dfm.finance.cir-moving-rank-flux-pair` · Level B · Certified
+
+**Hypotheses.** On a light band assume a continuous positive tilt with uniform lower bound and upper bound one fourth of the gamma rate. Use the paired pure source of the projected scalar data and the two exact reversed gamma observations of the state.
+
+**Conclusion.** At almost every date the two fluxes are exactly the rank values for the inverse-tilted state minus its original gamma marginal lift.
+
+**Formal proof.** Identify the two moment differences including the weak price derivative, take their rank data and lift the resulting identities from price to both factor coordinates.
+
+**Scope.** The two observations must belong to the same paired state.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingRankFlux_pair_ae`
+after `import DufetelleMath.MathematicalFinance.CIRMovingRankSourceFlux`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingRankSourceFlux.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Physical Bochner flux load agreement at the two stationary CIR weights
 
 `dfm.finance.cir-bochner-load-two-weight-agreement` · Level B · Certified
@@ -9948,6 +9982,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLightFluxDecomposition`. [Lea
 
 Lean declaration `DufetelleMath.MathematicalFinance.IsCIRPerturbedRealizedPath.marked_expectation`
 after `import DufetelleMath.MathematicalFinance.CIRPerturbedRealizedPath`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedRealizedPath.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Signed moving current of the scalar branch in every light band
+
+`dfm.finance.cir-moving-flux-decomposition` · Level B · Certified
+
+**Hypotheses.** Assume the matched price and covariance coefficients, both moving observations, unit scalar center, projected rank data and the signed sum of paired center, pure, product and rank sources. The light order is at least two.
+
+**Conclusion.** At almost every date the center acts on the exponential reference, the two increments act on the total state and the rank current acts on the physical deviation.
+
+**Formal proof.** Use the exact scalar representatives and their price derivatives in the two paired sources. Add the center and state contributions at the same time and retain both signs in the paired sum.
+
+**Scope.** This identifies the signed source independently of the evolution equation.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingFluxDecomposition_ae`
+after `import DufetelleMath.MathematicalFinance.CIRMovingFluxAssembly`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingFluxAssembly.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
