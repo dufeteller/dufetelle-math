@@ -17828,6 +17828,84 @@
         "dfm.finance.cir-moving-history-realization"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-frozen-flow",
+      "title": "Positive homogeneous evolution for the conjugated moving coefficients",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirMovingFrozenFlow",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingFrozenEvolution",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Take a regular price path and continuous price, slope and mixed increments within the common tolerance. Assume shape above one, positive rate and volatility and the common time bound for the tilt.",
+      "conclusion": "There exists a family of terminal operators on the light pivot representing the frozen form on all translated intervals. The operators compose and preserve positivity for every nonnegative pivot input.",
+      "proof": "Check weak measurability by continuity of each pairing, the uniform norm estimate and the shifted Gårding bound. Use the dense pivot evolution and terminal composition. Positivity follows by testing the negative part.",
+      "limits": "This homogeneous evolution freezes the two increments. Its identification with the full analytic solution requires an orbit argument.",
+      "related": [
+        "dfm.finance.cir-moving-weighted-realization"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-homogeneous-generator",
+      "title": "Generator at an arbitrary conjugated homogeneous state",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingHomogeneous_generator",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingHomogeneousGenerator",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Work at the central localization with differentiable variance and increments, the stationary drift and score identities, the reference covariance, a tilt between zero and one quarter of the gamma rate, and price exponent above one.",
+      "conclusion": "For every light energy vector, the inverse tilt and the transformed homogeneous derivative satisfy the exact physical spatial generator identity.",
+      "proof": "Subtract the conjugated unit and keep its derivative in the signed balance. Apply the signed generator identity and cancel the reference vector after the inverse tilt.",
+      "limits": "This is a spatial identity. The evolution test is needed for an integrated statement.",
+      "related": [
+        "dfm.finance.cir-moving-frozen-flow",
+        "dfm.finance.cir-moving-weighted-realization"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-frozen-flow-test",
+      "title": "Inverse exponential test on any translated homogeneous orbit",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingFrozenFlow_test",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingFlowTesting",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Take a terminal family represented by the clamped frozen form on the short horizon. Let a scalar integrand agree with the corrected derivative on each spatial representative of the orbit at interior dates.",
+      "conclusion": "The scalar integrand is integrable and its integral is the increment of the two pivot pairings with the inverse-transformed test at the actual endpoint dates.",
+      "proof": "Restrict the propagation at each interior date and identify the representative by the time graph. Translate the Lipschitz bound and differentiate the inverse exponential. The potential cancels exactly.",
+      "limits": "This test identity is for a prescribed spatial vector. The mass and compact generator probes are separate specializations.",
+      "related": [
+        "dfm.finance.cir-moving-frozen-flow",
+        "dfm.finance.cir-moving-homogeneous-generator",
+        "dfm.finance.cir-moving-weighted-realization"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

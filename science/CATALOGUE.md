@@ -7656,6 +7656,23 @@ after `import DufetelleMath.MathematicalFinance.CIRLightPhysicalGardingInverse`.
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Generator at an arbitrary conjugated homogeneous state
+
+`dfm.finance.cir-moving-homogeneous-generator` · Level B · Certified
+
+**Hypotheses.** Work at the central localization with differentiable variance and increments, the stationary drift and score identities, the reference covariance, a tilt between zero and one quarter of the gamma rate, and price exponent above one.
+
+**Conclusion.** For every light energy vector, the inverse tilt and the transformed homogeneous derivative satisfy the exact physical spatial generator identity.
+
+**Formal proof.** Subtract the conjugated unit and keep its derivative in the signed balance. Apply the signed generator identity and cancel the reference vector after the inverse tilt.
+
+**Scope.** This is a spatial identity. The evolution test is needed for an integrated statement.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingHomogeneous_generator`
+after `import DufetelleMath.MathematicalFinance.CIRMovingHomogeneousGenerator`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingHomogeneousGenerator.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Gårding bound with affine transport, rank current and both weight corrections
 
 `dfm.finance.cir-moving-corrected-garding` · Level B · Certified
@@ -8010,6 +8027,23 @@ after `import DufetelleMath.MathematicalFinance.CIRInteriorBranches`. [Lean sour
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_interiorBranch`
 after `import DufetelleMath.MathematicalFinance.CIRInteriorBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRInteriorBranches.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Inverse exponential test on any translated homogeneous orbit
+
+`dfm.finance.cir-moving-frozen-flow-test` · Level B · Certified
+
+**Hypotheses.** Take a terminal family represented by the clamped frozen form on the short horizon. Let a scalar integrand agree with the corrected derivative on each spatial representative of the orbit at interior dates.
+
+**Conclusion.** The scalar integrand is integrable and its integral is the increment of the two pivot pairings with the inverse-transformed test at the actual endpoint dates.
+
+**Formal proof.** Restrict the propagation at each interior date and identify the representative by the time graph. Translate the Lipschitz bound and differentiate the inverse exponential. The potential cancels exactly.
+
+**Scope.** This test identity is for a prescribed spatial vector. The mass and compact generator probes are separate specializations.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingFrozenFlow_test`
+after `import DufetelleMath.MathematicalFinance.CIRMovingFlowTesting`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingFlowTesting.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
@@ -9319,6 +9353,23 @@ after `import DufetelleMath.MathematicalFinance.CIRFrozenJetPropagation`. [Lean 
 
 Lean declaration `DufetelleMath.MathematicalFinance.HasCIRFormAdjoint.evolution`
 after `import DufetelleMath.MathematicalFinance.CIRFormEvolution`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFormEvolution.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Positive homogeneous evolution for the conjugated moving coefficients
+
+`dfm.finance.cir-moving-frozen-flow` · Level B · Certified
+
+**Hypotheses.** Take a regular price path and continuous price, slope and mixed increments within the common tolerance. Assume shape above one, positive rate and volatility and the common time bound for the tilt.
+
+**Conclusion.** There exists a family of terminal operators on the light pivot representing the frozen form on all translated intervals. The operators compose and preserve positivity for every nonnegative pivot input.
+
+**Formal proof.** Check weak measurability by continuity of each pairing, the uniform norm estimate and the shifted Gårding bound. Use the dense pivot evolution and terminal composition. Positivity follows by testing the negative part.
+
+**Scope.** This homogeneous evolution freezes the two increments. Its identification with the full analytic solution requires an orbit argument.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirMovingFrozenFlow`
+after `import DufetelleMath.MathematicalFinance.CIRMovingFrozenEvolution`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingFrozenEvolution.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
