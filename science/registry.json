@@ -16346,6 +16346,84 @@
         "dfm.finance.cir-moving-shift-equation"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-time-operator-jets",
+      "title": "Realization of the translated graph paths from five actions on Bochner spaces",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_pairedTranslatedPaths",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRPairedTimeOperatorJets",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "On each initial time interval take two pivot maps and diagonal operators realizing the time equations at zero displacement. Assume uniform derivative bounds for the time actions of the two differences of diagonal forms, the two flux loads and the light to heavy feedback.",
+      "conclusion": "The five time actions give five paths on the zero trace graphs with the required uniform derivative bounds and almost everywhere identities at every displacement.",
+      "proof": "Precompose the time actions with the graph state projection of norm at most one. For each diagonal add the variation to the original graph map and take differences to cancel the entire fixed part.",
+      "limits": "The variable parts must still be estimated for the physical market coefficients.",
+      "related": [
+        "dfm.finance.cir-moving-jet-system-reduction"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-multiplier-jets",
+      "title": "Uniform time operator derivatives of translated physical price multipliers",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.hasTimeOperatorJets_of_translatedPrice",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingMultiplierEstimates",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Take a topological parameter space, continuous time restrictions and bounded price profiles with pointwise continuous derivatives in the parameter and uniform spatial Lipschitz bounds through order n. The multipliers act almost everywhere by the translated profiles.",
+      "conclusion": "The time actions are smooth to order n with common bounds on their derivatives at zero for any indexed family of bands and time measures.",
+      "proof": "Control price translations in the supremum norm on the product by a quadratic Taylor bound. Realize multiplication by a bounded continuous parameter as a contraction into time operators, using strong measurability on each vector.",
+      "limits": "Uniform continuity in time for the supremum norm on the whole price axis is not assumed.",
+      "related": [
+        "dfm.finance.cir-moving-time-operator-jets",
+        "dfm.finance.cir-moving-jet-system-reduction"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-score-jets",
+      "title": "Price derivative bounds for the corrected localization score",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.hasTimeOperatorJets_of_correctedScore",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingScoreEstimates",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Take the preceding price assumptions on the score for a metric parameter space, allowing the center, time measure and both pivot weights to vary. Correct the translated score by the difference of the original and translated band scores.",
+      "conclusion": "The corrected score defines time operators with a common derivative bound through the specified order.",
+      "proof": "Use the center independent derivative bounds for the logarithmic derivative of the band. Combine its value at displacement zero and its translated orbit with the translated physical score before applying the contractive multiplier map.",
+      "limits": "The estimate concerns the multiplier in the horizontal test. The complete graph equations also require the normalized currents.",
+      "related": [
+        "dfm.finance.cir-moving-time-operator-jets",
+        "dfm.finance.cir-moving-multiplier-jets",
+        "dfm.finance.cir-moving-jet-system-reduction"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

@@ -8863,6 +8863,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingShiftEquation`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Price derivative bounds for the corrected localization score
+
+`dfm.finance.cir-moving-score-jets` · Level B · Certified
+
+**Hypotheses.** Take the preceding price assumptions on the score for a metric parameter space, allowing the center, time measure and both pivot weights to vary. Correct the translated score by the difference of the original and translated band scores.
+
+**Conclusion.** The corrected score defines time operators with a common derivative bound through the specified order.
+
+**Formal proof.** Use the center independent derivative bounds for the logarithmic derivative of the band. Combine its value at displacement zero and its translated orbit with the translated physical score before applying the contractive multiplier map.
+
+**Scope.** The estimate concerns the multiplier in the horizontal test. The complete graph equations also require the normalized currents.
+
+Lean declaration `DufetelleMath.MathematicalFinance.hasTimeOperatorJets_of_correctedScore`
+after `import DufetelleMath.MathematicalFinance.CIRMovingScoreEstimates`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingScoreEstimates.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Price derivative budgets for positive CIR relative multipliers
 
 `dfm.finance.cir-relative-multiplier-slope-bound` · Level B · Certified
@@ -9149,6 +9166,23 @@ after `import DufetelleMath.MathematicalFinance.PutRibbonCalibration`. [Lean sou
 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirScalarMarginalClassEquiv`
 after `import DufetelleMath.MathematicalFinance.CIRScalarMarginalInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRScalarMarginalInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Realization of the translated graph paths from five actions on Bochner spaces
+
+`dfm.finance.cir-moving-time-operator-jets` · Level B · Certified
+
+**Hypotheses.** On each initial time interval take two pivot maps and diagonal operators realizing the time equations at zero displacement. Assume uniform derivative bounds for the time actions of the two differences of diagonal forms, the two flux loads and the light to heavy feedback.
+
+**Conclusion.** The five time actions give five paths on the zero trace graphs with the required uniform derivative bounds and almost everywhere identities at every displacement.
+
+**Formal proof.** Precompose the time actions with the graph state projection of norm at most one. For each diagonal add the variation to the original graph map and take differences to cancel the entire fixed part.
+
+**Scope.** The variable parts must still be estimated for the physical market coefficients.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_pairedTranslatedPaths`
+after `import DufetelleMath.MathematicalFinance.CIRPairedTimeOperatorJets`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPairedTimeOperatorJets.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
@@ -10441,6 +10475,23 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryLocalPricePathUnifo
 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCompensatedGaussianPhysicalOrbitEnvelope`
 after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPhysicalOrbitEnvelope`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianPhysicalOrbitEnvelope.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Uniform time operator derivatives of translated physical price multipliers
+
+`dfm.finance.cir-moving-multiplier-jets` · Level B · Certified
+
+**Hypotheses.** Take a topological parameter space, continuous time restrictions and bounded price profiles with pointwise continuous derivatives in the parameter and uniform spatial Lipschitz bounds through order n. The multipliers act almost everywhere by the translated profiles.
+
+**Conclusion.** The time actions are smooth to order n with common bounds on their derivatives at zero for any indexed family of bands and time measures.
+
+**Formal proof.** Control price translations in the supremum norm on the product by a quadratic Taylor bound. Realize multiplication by a bounded continuous parameter as a contraction into time operators, using strong measurability on each vector.
+
+**Scope.** Uniform continuity in time for the supremum norm on the whole price axis is not assumed.
+
+Lean declaration `DufetelleMath.MathematicalFinance.hasTimeOperatorJets_of_translatedPrice`
+after `import DufetelleMath.MathematicalFinance.CIRMovingMultiplierEstimates`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingMultiplierEstimates.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

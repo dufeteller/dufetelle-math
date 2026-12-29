@@ -40,6 +40,10 @@ import Foundations.Analysis.TimeMeshApproximation
 import Foundations.Analysis.TimeEnergyOperator
 import Foundations.Analysis.FixedPivotGalerkinExistence
 import Foundations.Analysis.FixedPivotEmbedding
+import Foundations.Analysis.LpOrbitParameter
+import Foundations.Analysis.TimeOperatorJets
+import Foundations.Analysis.TimeOperatorJetAlgebra
+import Foundations.Analysis.TimeGraphOperatorJets
 import Foundations.Analysis.UniformRealJets
 import Foundations.Analysis.UniformRealJetProduct
 import Foundations.Analysis.UniformRealJetSolution
