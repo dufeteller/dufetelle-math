@@ -120,3 +120,5 @@ in (1) or deduced from the primitive hypotheses.
 This result leaves remote prices, the conditional score contribution
 and the other entropy production terms to control. It does not
 prove uniqueness from a point trace. No Lean verification is claimed.
+
+[Conditional transport](CONDITIONAL_TRANSPORT_COMPARISON.md) controls the Hellinger derivative and gives a separate global comparison criterion.
