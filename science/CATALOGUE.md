@@ -7214,6 +7214,23 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformScalarBoundedEvaluatio
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Finite derivative estimates for a family of triangular graph systems
+
+`dfm.finance.cir-moving-paired-jet-bounds` · Level B · Certified
+
+**Hypotheses.** On complete state spaces assume paired resolutions with common inverse bounds, additive shift actions and a representation by five translated operator paths. Bound the changes in the two diagonals, the two flux operators and the feedback through the required orders. Take compatible currents with price derivative bounds relative to one data size.
+
+**Conclusion.** A single multiple of the data size controls the light solution orbit through order n+1 and the heavy orbit through order n, uniformly over all indices and choices of data.
+
+**Formal proof.** Apply the uniform linear recurrence to the light equation, using invertibility at displacement zero. Differentiate the product with the feedback and solve the heavy equation. Index all data and equations together to retain a common bound.
+
+**Scope.** The two graph spaces may differ. The coefficient paths still require separate estimates.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_pairedGraphJetEstimates`
+after `import DufetelleMath.MathematicalFinance.CIRPairedGraphJetEstimates`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPairedGraphJetEstimates.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### First-order normalized source terms from two-weight CIR products
 
 `dfm.finance.cir-first-order-product-source` · Level B · Certified
@@ -9135,6 +9152,23 @@ after `import DufetelleMath.MathematicalFinance.CIRScalarMarginalInverse`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Reduction of the moving physical jet system to five translated operator estimates
+
+`dfm.finance.cir-moving-jet-system-reduction` · Level B · Certified
+
+**Hypotheses.** On all initial intervals and bands take a moving physical base family with bounded resolutions, center agreement and causality. Assume the five time operators realize the shifted equations and have uniform price derivatives through their respective orders.
+
+**Conclusion.** The base family can be chosen to satisfy the full physical jet system, including the uniform price orbit estimates.
+
+**Formal proof.** At displacement zero the two diagonal forms recover the original operators. Price covariance transports both almost everywhere equations and gives the physical translation identity. Apply the two weight derivative estimates to the family indexed by dates and bands.
+
+**Scope.** This is conditional on the shifted operator estimates. It does not by itself give a higher order inverse for a market surface or an analytic branch.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirMovingJetSystem_of_operatorJets`
+after `import DufetelleMath.MathematicalFinance.CIRMovingJetSystem`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingJetSystem.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Removal of the price cutoff in the perturbed factor generator inequality
 
 `dfm.finance.cir-perturbed-factor-probes` · Level B · Certified
@@ -9897,6 +9931,23 @@ after `import DufetelleMath.MathematicalFinance.CIRScalarJetFibreProducts`. [Lea
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirPathJetTransfer`
 after `import DufetelleMath.MathematicalFinance.CIRPathJetTransfer`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPathJetTransfer.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Transfer of translated operator bounds to physical CIR solution estimates
+
+`dfm.finance.cir-moving-physical-jet-bounds` · Level B · Certified
+
+**Hypotheses.** Take gamma shape above one, positive rate and locally finite energy measures on every band and weight. Assume five operator paths represent the shifted equations on the physical time graphs and satisfy uniform finite derivative bounds.
+
+**Conclusion.** The physical price orbit estimates of the two graph solutions hold for arbitrary compatible normalized fluxes and for any choice of uniformly bounded resolutions.
+
+**Formal proof.** Use completeness of both zero trace graphs and the additive shift identities. The abstract data scales and the physical orbit bounds then agree.
+
+**Scope.** This transfer does not construct the five paths.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirPhysicalJetEstimates_of_graphPaths`
+after `import DufetelleMath.MathematicalFinance.CIRPhysicalJetOfGraphPaths`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalJetOfGraphPaths.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
