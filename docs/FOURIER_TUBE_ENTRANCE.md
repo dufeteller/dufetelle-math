@@ -84,7 +84,7 @@ $$
 
 The exact price-tail equation is
 $$
- P_t=-(Z_x+Z)/2+\partial_y C_0+s^2P_{yy}/2 .
+ P_t=-(Z_x+Z)/2-\partial_y C_0+s^2P_{yy}/2 .
 $$
 The unweighted version of the chain rule, or the weighted version
 by conjugation, follows on each strip from $P_x=-d$ and the flux
@@ -101,8 +101,8 @@ spatial derivatives, and $|w_t|/w$ is bounded on each strip.
 
 For $E=\int wP^2$ one obtains
 $$
- E'=\int w_tP^2-\int w(dZ+2P_y C_0+s^2P_y^2)
- +\int (w_x-w)PZ-2\int w_y P C_0-s^2\int w_y P P_y .
+ E'=\int w_tP^2-\int w(dZ-2P_y C_0+s^2P_y^2)
+ +\int (w_x-w)PZ+2\int w_y P C_0-s^2\int w_y P P_y .
 $$
 The leading quadratic form in $\sqrt{v_1}d,sP_y$ is uniformly
 positive by the correlation gap. The flux errors cost at most
