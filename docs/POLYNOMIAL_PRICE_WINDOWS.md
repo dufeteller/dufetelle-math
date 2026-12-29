@@ -145,3 +145,5 @@ The transport, entropy and strip assumptions remain additional.
 In particular the argument does not prove (2) for arbitrary (H)
 or uniqueness under (H), (L), (C). This is an analytical result
 without Lean verification.
+
+[Unit excess clock](UNIT_EXCESS_CLOCK.md) gives an alternative under full (H) using temporal control of the first conditional moment.
