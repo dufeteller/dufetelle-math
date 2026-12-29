@@ -135,3 +135,5 @@ Only the near-mean score remains for this approach. Replacing
 $\Delta^2$ by $C H^2 N[Z]$ would lose the cancellation gained
 in section 2. No control of (2) from the primitive assumptions
 alone or Lean verification is claimed.
+
+[Moving entropy weight](ADAPTIVE_MEAN_COERCIVITY.md) removes the rank threshold while retaining the signed mean difference.
