@@ -7452,6 +7452,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPairedGraphJetEstimates`. [Le
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Finite-history generator identities from positive evolution with changing finite references
+
+`dfm.finance.cir-moving-pricing-histories` · Level B · Certified
+
+**Hypotheses.** Assume a positive conservative linear pivot evolution with identity, composition and a compact-test generator identity for every nonnegative homogeneous input. The reference measures are absolutely continuous relative to the pivot. The probability marginals have positive pivot densities and are consistent with a representing kernel flow.
+
+**Conclusion.** Any coordinate law with those transitions satisfies the generator identity on every finite past, including events at the starting date.
+
+**Formal proof.** Represent each restricted distribution by one pivot density using multiplication by indicators and kernel transport. Apply the homogeneous generator equation to that vector and identify the future measures on the event.
+
+**Scope.** The linear homogeneous evolution is an input to this implication.
+
+Lean declaration `DufetelleMath.MathematicalFinance.IsCIRMovingPricingEvolution.history`
+after `import DufetelleMath.MathematicalFinance.CIRMovingPricingEvolution`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingPricingEvolution.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### First-order normalized source terms from two-weight CIR products
 
 `dfm.finance.cir-first-order-product-source` · Level B · Certified
@@ -9169,6 +9186,23 @@ after `import DufetelleMath.MathematicalFinance.CIRProductPivotSections`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Physical realization criterion under the exponential conjugation of the moving market
+
+`dfm.finance.cir-moving-weighted-realization` · Level B · Certified
+
+**Hypotheses.** Assume a nonnegative time tilt, stationary price exponent at least one, shape above one, positive rate and volatility, regular frozen coefficients, the conjugated evolution and a nonnegative initial vector whose inverse-transformed orbit is the density of the probability curve.
+
+**Conclusion.** The whole transition law has a continuous interior realization with both correlated Brownian equations and exactly the required physical marginals.
+
+**Formal proof.** Transfer the exponential to a finite time-dependent reference. The inverse tilt transports the integration functional and gives equality of the full density measures. Apply the prescribed-orbit realization theorem.
+
+**Scope.** The criterion requires the linear evolution and its agreement with the physical trace.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingWeighted_realization`
+after `import DufetelleMath.MathematicalFinance.CIRMovingWeightedEvolution`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingWeightedEvolution.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Physical traces under removal of the time-dependent exponential
 
 `dfm.finance.cir-moving-untilt-trace` · Level B · Certified
@@ -9829,6 +9863,23 @@ after `import DufetelleMath.MathematicalFinance.CIRScalarMarginalInverse`. [Lean
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirMovingGraphBalance_ae`
 after `import DufetelleMath.MathematicalFinance.CIRMovingGraphBalance`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingGraphBalance.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Realization of a prescribed orbit of a conservative moving evolution
+
+`dfm.finance.cir-moving-pricing-realization` · Level B · Certified
+
+**Hypotheses.** Use the positive conservative generator evolution, finite reference measures with continuous pivot integration, the regular frozen field, and a nonnegative initial vector whose orbit represents the prescribed space-time curve dominated by the product reference.
+
+**Conclusion.** A canonical continuous Brownian solution has the prescribed marginals and the full transition law represented by the linear evolution. The factor remains positive simultaneously at all dates almost surely.
+
+**Formal proof.** Represent the positive operators by transition kernels. Establish consistency for the prescribed orbit independently of the mass of each reference measure, then use the history generator and continuous realization.
+
+**Scope.** This abstract implication does not construct the homogeneous evolution or identify its orbit with the analytic state.
+
+Lean declaration `DufetelleMath.MathematicalFinance.IsCIRMovingPricingEvolution.realization`
+after `import DufetelleMath.MathematicalFinance.CIRMovingEvolutionLaw`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingEvolutionLaw.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

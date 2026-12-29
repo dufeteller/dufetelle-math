@@ -17750,6 +17750,84 @@
         "dfm.finance.cir-moving-weak-projected-branch"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-pricing-histories",
+      "title": "Finite-history generator identities from positive evolution with changing finite references",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.IsCIRMovingPricingEvolution.history",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingPricingEvolution",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Assume a positive conservative linear pivot evolution with identity, composition and a compact-test generator identity for every nonnegative homogeneous input. The reference measures are absolutely continuous relative to the pivot. The probability marginals have positive pivot densities and are consistent with a representing kernel flow.",
+      "conclusion": "Any coordinate law with those transitions satisfies the generator identity on every finite past, including events at the starting date.",
+      "proof": "Represent each restricted distribution by one pivot density using multiplication by indicators and kernel transport. Apply the homogeneous generator equation to that vector and identify the future measures on the event.",
+      "limits": "The linear homogeneous evolution is an input to this implication.",
+      "related": [
+        "dfm.finance.cir-moving-history-realization"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-pricing-realization",
+      "title": "Realization of a prescribed orbit of a conservative moving evolution",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.IsCIRMovingPricingEvolution.realization",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingEvolutionLaw",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Use the positive conservative generator evolution, finite reference measures with continuous pivot integration, the regular frozen field, and a nonnegative initial vector whose orbit represents the prescribed space-time curve dominated by the product reference.",
+      "conclusion": "A canonical continuous Brownian solution has the prescribed marginals and the full transition law represented by the linear evolution. The factor remains positive simultaneously at all dates almost surely.",
+      "proof": "Represent the positive operators by transition kernels. Establish consistency for the prescribed orbit independently of the mass of each reference measure, then use the history generator and continuous realization.",
+      "limits": "This abstract implication does not construct the homogeneous evolution or identify its orbit with the analytic state.",
+      "related": [
+        "dfm.finance.cir-moving-pricing-histories",
+        "dfm.finance.cir-moving-history-realization"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-weighted-realization",
+      "title": "Physical realization criterion under the exponential conjugation of the moving market",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingWeighted_realization",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingWeightedEvolution",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Assume a nonnegative time tilt, stationary price exponent at least one, shape above one, positive rate and volatility, regular frozen coefficients, the conjugated evolution and a nonnegative initial vector whose inverse-transformed orbit is the density of the probability curve.",
+      "conclusion": "The whole transition law has a continuous interior realization with both correlated Brownian equations and exactly the required physical marginals.",
+      "proof": "Transfer the exponential to a finite time-dependent reference. The inverse tilt transports the integration functional and gives equality of the full density measures. Apply the prescribed-orbit realization theorem.",
+      "limits": "The criterion requires the linear evolution and its agreement with the physical trace.",
+      "related": [
+        "dfm.finance.cir-moving-pricing-histories",
+        "dfm.finance.cir-moving-pricing-realization",
+        "dfm.finance.cir-moving-history-realization"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

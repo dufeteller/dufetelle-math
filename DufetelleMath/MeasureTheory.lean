@@ -32,6 +32,7 @@ import Foundations.MeasureTheory.FiniteTransitionLaws
 import Foundations.MeasureTheory.TransitionPathLaw
 import Foundations.MeasureTheory.L2TransitionPath
 import Foundations.MeasureTheory.L2HistoryDensity
+import Foundations.MeasureTheory.L2PrescribedFlow
 import Foundations.MeasureTheory.MomentContinuity
 import Foundations.MeasureTheory.IntegralFeedback
 import Foundations.MeasureTheory.FourthSimpleEstimate
