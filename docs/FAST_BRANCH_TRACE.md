@@ -129,3 +129,5 @@ This example concerns the tangent optimization. Existence of charts
 for an actual law in the example is not asserted. The result is
 analytical, without Lean verification, and gives neither positive-time
 uniqueness nor a counterexample to uniqueness under (H), (L), (C).
+
+[Full target extension](FULL_TARGET_BRANCH_TRACE.md) removes the spatial restriction on the target.
