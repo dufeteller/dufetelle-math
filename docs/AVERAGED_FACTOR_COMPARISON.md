@@ -150,3 +150,5 @@ The strict monotonicity and chart assumptions are additional.
 Averaged conditional concentration does not imply equality of
 the original laws at positive dates. This is an analytical
 argument without Lean verification.
+
+[Ordered multiplier traces](ORDERED_MULTIPLIER_TRACE.md) compare nonmonotone profiles with a common temporal ordering.
