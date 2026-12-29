@@ -152,3 +152,5 @@ $3M\epsilon<1$. This strictly relaxes (1). Neither spatial
 decay assumption is part of general (H). The other regularity
 and entropy hypotheses remain additional. No Lean verification
 is claimed.
+
+[Exterior slope envelopes](EXTERIOR_SLOPE_ENVELOPES.md) permits persistent localized slopes by comparing positive excesses.
