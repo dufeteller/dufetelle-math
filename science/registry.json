@@ -16580,6 +16580,84 @@
         "dfm.finance.cir-moving-physical-rank-jets"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-sobolev-price-bounds",
+      "title": "Uniform price bounds from the weak market norm",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.hasCIRPriceDerivatives_of_weakMarket",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingWeakMarketJets",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Take a compact metric time domain and a continuous path in the weak market space of bounded price derivatives through order n+1.",
+      "conclusion": "The canonical continuous representative has uniform classical price derivatives through n, continuous in time at each price. The last representative is Lipschitz in price with constant bounded by the original market norm.",
+      "proof": "Integrate each weak coordinate, identify its continuous representative and use the essential supremum of its successor. Iterate the derivative identity below the last coordinate.",
+      "limits": "The highest weak derivative may remain discontinuous.",
+      "related": [
+        "dfm.finance.cir-moving-higher-physical-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-market-window-bounds",
+      "title": "Common low order bounds for the regular reference market",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirMovingMarketBounds",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingMarketData",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Assume positive uniform ellipticity, a strict correlation gap and scalar time and price regularity through orders two for variance and one for correlation, with the highest derivatives Lipschitz.",
+      "conclusion": "A single finite bound controls the drift and its price derivative, the mixed coefficient and its derivative, and the band score correction at every center.",
+      "proof": "Differentiate the square root on the positive range and use the bounded derivative algebra with the stationary logarithmic score. Take a common maximum of the three bounds.",
+      "limits": "These bounds determine the available linear time interval. The constants for higher derivative estimates may depend on the order.",
+      "related": [
+        "dfm.finance.cir-moving-sobolev-price-bounds",
+        "dfm.finance.cir-moving-higher-physical-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-weak-market-inverse",
+      "title": "Higher physical inverse at the Sobolev reference market of Theorem 19.3",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingWeakMarket_inverse",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingWeakMarketInverse",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Write s=n+1. Use a positive initial horizon, positive volatility of volatility and rate, gamma shape above one, stationary tail exponent above one, uniformly positive bounded variance in continuous time with s+3 bounded weak price derivatives and a fixed correlation continuous in time at each price with s+3 bounded price derivatives and a strict correlation gap.",
+      "conclusion": "On a positive initial interval there is a simultaneous physical inverse for the moving linear equations with light order s and heavy order s-1. It is causal with uniform bounds on shorter initial intervals. The stationary drift and the adjoint band score have their exact logarithmic formulas.",
+      "proof": "Use the canonical weak jets and time continuity of correlation at fixed price. Build the two coefficient paths and verify the covariance, band identities, derivative bounds and norm continuity of the drift. Restrict to the minimum of the initial horizon and the common tilt duration and apply the higher inverse.",
+      "limits": "This result establishes the linear inverse. It does not by itself construct the nonlinear analytic branch.",
+      "related": [
+        "dfm.finance.cir-moving-sobolev-price-bounds",
+        "dfm.finance.cir-moving-market-window-bounds",
+        "dfm.finance.cir-moving-higher-physical-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

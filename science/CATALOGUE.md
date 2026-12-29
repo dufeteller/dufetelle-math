@@ -6415,6 +6415,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPerturbedCoefficientBall`. [L
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Common low order bounds for the regular reference market
+
+`dfm.finance.cir-moving-market-window-bounds` · Level B · Certified
+
+**Hypotheses.** Assume positive uniform ellipticity, a strict correlation gap and scalar time and price regularity through orders two for variance and one for correlation, with the highest derivatives Lipschitz.
+
+**Conclusion.** A single finite bound controls the drift and its price derivative, the mixed coefficient and its derivative, and the band score correction at every center.
+
+**Formal proof.** Differentiate the square root on the positive range and use the bounded derivative algebra with the stationary logarithmic score. Take a common maximum of the three bounds.
+
+**Scope.** These bounds determine the available linear time interval. The constants for higher derivative estimates may depend on the order.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirMovingMarketBounds`
+after `import DufetelleMath.MathematicalFinance.CIRMovingMarketData`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingMarketData.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Common tilt speed and positive time interval for both corrected spatial forms
 
 `dfm.finance.cir-moving-corrected-uniform` · Level B · Certified
@@ -7483,6 +7500,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingHeavyForced`. [Lean sou
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirMoving_higherPhysicalInverse`
 after `import DufetelleMath.MathematicalFinance.CIRMovingHigherPhysicalInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingHigherPhysicalInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Higher physical inverse at the Sobolev reference market of Theorem 19.3
+
+`dfm.finance.cir-moving-weak-market-inverse` · Level B · Certified
+
+**Hypotheses.** Write s=n+1. Use a positive initial horizon, positive volatility of volatility and rate, gamma shape above one, stationary tail exponent above one, uniformly positive bounded variance in continuous time with s+3 bounded weak price derivatives and a fixed correlation continuous in time at each price with s+3 bounded price derivatives and a strict correlation gap.
+
+**Conclusion.** On a positive initial interval there is a simultaneous physical inverse for the moving linear equations with light order s and heavy order s-1. It is causal with uniform bounds on shorter initial intervals. The stationary drift and the adjoint band score have their exact logarithmic formulas.
+
+**Formal proof.** Use the canonical weak jets and time continuity of correlation at fixed price. Build the two coefficient paths and verify the covariance, band identities, derivative bounds and norm continuity of the drift. Restrict to the minimum of the initial horizon and the common tilt duration and apply the higher inverse.
+
+**Scope.** This result establishes the linear inverse. It does not by itself construct the nonlinear analytic branch.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingWeakMarket_inverse`
+after `import DufetelleMath.MathematicalFinance.CIRMovingWeakMarketInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingWeakMarketInverse.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
@@ -10339,6 +10373,23 @@ after `import DufetelleMath.MathematicalFinance.CIRRelativeScalarPriceTimeMultip
 
 Lean declaration `DufetelleMath.MathematicalFinance.scalarPriceRepresentative_add_one_bounds`
 after `import DufetelleMath.MathematicalFinance.CIRUniformScalarRepresentativeDenominatorBounds`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformScalarRepresentativeDenominatorBounds.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Uniform price bounds from the weak market norm
+
+`dfm.finance.cir-moving-sobolev-price-bounds` · Level B · Certified
+
+**Hypotheses.** Take a compact metric time domain and a continuous path in the weak market space of bounded price derivatives through order n+1.
+
+**Conclusion.** The canonical continuous representative has uniform classical price derivatives through n, continuous in time at each price. The last representative is Lipschitz in price with constant bounded by the original market norm.
+
+**Formal proof.** Integrate each weak coordinate, identify its continuous representative and use the essential supremum of its successor. Iterate the derivative identity below the last coordinate.
+
+**Scope.** The highest weak derivative may remain discontinuous.
+
+Lean declaration `DufetelleMath.MathematicalFinance.hasCIRPriceDerivatives_of_weakMarket`
+after `import DufetelleMath.MathematicalFinance.CIRMovingWeakMarketJets`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingWeakMarketJets.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

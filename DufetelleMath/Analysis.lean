@@ -40,6 +40,7 @@ import Foundations.Analysis.TimeMeshApproximation
 import Foundations.Analysis.TimeEnergyOperator
 import Foundations.Analysis.FixedPivotGalerkinExistence
 import Foundations.Analysis.FixedPivotEmbedding
+import Foundations.Analysis.WeakMarketJetBounds
 import Foundations.Analysis.LpOrbitParameter
 import Foundations.Analysis.TimeOperatorJets
 import Foundations.Analysis.TimeOperatorJetAlgebra
