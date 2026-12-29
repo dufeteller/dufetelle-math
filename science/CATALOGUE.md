@@ -6143,6 +6143,23 @@ after `import Foundations.Analysis.ProjectedOrbitInverse`. [Lean source](../Foun
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Causal moving CIR inverse for all compatible dual loads in two weights
+
+`dfm.finance.cir-moving-full-two-weight` · Level B · Certified
+
+**Hypotheses.** The moving surface has uniform ellipticity, a strict correlation gap and the stated bounded drift and covariance paths, with scalar price representatives. Both energy measures are locally finite, the gamma shape exceeds one, the rate and vol-of-vol are positive, and the interval is within the common duration.
+
+**Conclusion.** A continuous linear map on the product of dual sources returns the unique pair solving both equations for compatible sources. The states and both weak spatial derivatives agree after restriction. Both graph bounds and causality hold on every initial interval with constants independent of the localization center.
+
+**Formal proof.** Remove the original gamma mean after undoing the tilt in the light field. Solve the forced heavy equation, divide the heavy tests, reconstruct the light graph and apply uniqueness for the unprojected local equation with a common rank load.
+
+**Scope.** The inputs here are time-dependent dual sources. This is the conjugated problem at derivative order zero.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirMovingFullTwoWeightInverse`
+after `import DufetelleMath.MathematicalFinance.CIRMovingFullTwoWeightInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingFullTwoWeightInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Causal moving CIR light inverse for arbitrary dual sources at order zero
 
 `dfm.finance.cir-moving-full-light-inverse` · Level B · Certified
@@ -6208,6 +6225,23 @@ after `import DufetelleMath.MathematicalFinance.CIRHigherPhysicalInverse`. [Lean
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirMovingHeavyInverse_causal`
 after `import DufetelleMath.MathematicalFinance.CIRMovingHeavyCausal`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingHeavyCausal.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Center compatibility of the full moving CIR graph equations
+
+`dfm.finance.cir-moving-full-center-agreement` · Level B · Certified
+
+**Hypotheses.** Two centers share the surface and physical drift data with the prescribed change of score. Their sources are related by dual transport. The target has admissible scalar price classes, a continuous price path and the covariance identity under the common duration bound.
+
+**Conclusion.** Any two solution pairs over those centers are related by zero-trace graph transport in both weights, including the dual time derivatives.
+
+**Formal proof.** Commute the original mean and inverse tilt with the center map. Transport the physical rank load and local forms through the adjoint. Apply uniqueness first to the full light equation and then to the heavy forced equation.
+
+**Scope.** This does not require the sources to be centered. Compatibility between the two measures is a separate conclusion.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingFullCenterAgreement`
+after `import DufetelleMath.MathematicalFinance.CIRMovingFullCenterAgreement`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingFullCenterAgreement.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
@@ -8231,6 +8265,23 @@ after `import DufetelleMath.MathematicalFinance.CIRSpatialPriceCommutator`. [Lea
 
 Lean declaration `DufetelleMath.MathematicalFinance.continuous_cirLinearizedSpatialForm`
 after `import DufetelleMath.MathematicalFinance.CIRSpatialFormContinuity`. [Lean source](../DufetelleMath/MathematicalFinance/CIRSpatialFormContinuity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Order-zero moving resolution across all price bands for a common market
+
+`dfm.finance.cir-moving-full-resolution` · Level B · Certified
+
+**Hypotheses.** Assume positive rate and vol-of-vol, gamma shape above one, both locally finite energy measures on every band and the common duration bound. The continuous market paths satisfy the uniform bounds, covariance identity and center change of score. Variance and price drift are continuous paths of bounded continuous price functions.
+
+**Conclusion.** Each unpenalized light diagonal has an evolution equivalence. There is a bounded causal inverse for all compatible dual load pairs in every band, with common bounds on all initial subintervals and agreement between every two centers.
+
+**Formal proof.** Build scalar coefficient classes from the common price paths on each band. Reconstruct the light evolution from the causal solution operator and apply the two-weight resolution and transport theorems.
+
+**Scope.** The positive time interval is controlled by market and trace bounds. Higher price regularity and the analytic calibration branch are not conclusions of this theorem.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirMovingFullResolution`
+after `import DufetelleMath.MathematicalFinance.CIRMovingFullResolution`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingFullResolution.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
