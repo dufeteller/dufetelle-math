@@ -8234,6 +8234,23 @@ after `import DufetelleMath.MathematicalFinance.CIRScalarRelativeExpansion`. [Le
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Joint forward equation and realization for the scalar jet increments
+
+`dfm.finance.cir-moving-scalar-flow` · Level B · Certified
+
+**Hypotheses.** Assume the central stationary score and drift identities, covariance and price-path conditions, the physical jet equation, the short interval and the common tolerance. Use two scalar jets within the algebra bound, a signed decomposition and a positive trace.
+
+**Conclusion.** The graph supplies the physical forward equation and a continuous realization for every frozen field associated with those same increments.
+
+**Formal proof.** Recover time continuity of the scalar values and the price derivative from the continuous multipliers. Instantiate the resolved flow with the scalar representatives and their derivative bounds.
+
+**Scope.** The result uses the actual signed decomposition. The next step obtains this decomposition from the calibrated market state.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingScalar_flow`
+after `import DufetelleMath.MathematicalFinance.CIRMovingScalarFlow`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingScalarFlow.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Joint multipliers on the two-weight physical flux space
 
 `dfm.finance.cir-joint-flux-operator` · Level B · Certified
@@ -10019,6 +10036,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingGraphBalance`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Realization for a resolved light graph with a signed flux decomposition
+
+`dfm.finance.cir-moving-resolved-flow` · Level B · Certified
+
+**Hypotheses.** Use the central light chart with the stationary drift and score, covariance compatibility, continuous time paths, the short horizon, the common tolerance and a physical jet equation. Require a positive total trace and the signed physical decomposition of the flux.
+
+**Conclusion.** For every matching physical frozen field there exists a positive homogeneous evolution realized on continuous paths with the marginals read from the resolved graph.
+
+**Formal proof.** Pass from the raw jet equation to the frozen signed balance and the space-time probability curve. Construct the evolution from the time paths and identify its initial reference orbit.
+
+**Scope.** The scalar increments and the frozen field are prescribed at this stage.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingResolved_flow`
+after `import DufetelleMath.MathematicalFinance.CIRMovingResolvedFlow`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingResolvedFlow.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Realization of a prescribed orbit of a conservative moving evolution
 
 `dfm.finance.cir-moving-pricing-realization` · Level B · Certified
@@ -10951,6 +10985,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalJetOfGraphPaths`. [Le
 
 Lean declaration `DufetelleMath.MathematicalFinance.IsCIRPerturbedPricingEvolution.coordinateLaw`
 after `import DufetelleMath.MathematicalFinance.CIRPerturbedCoordinateLaw`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedCoordinateLaw.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Transition realization for the signed moving market with calibrated observations
+
+`dfm.finance.cir-moving-signed-market-flow` · Level B · Certified
+
+**Hypotheses.** Assume the regular moving market, stationary price exponent above one, admissible source jets, the physical jet family at the central chart and the common increment tolerance. Take a signed solution with positive total central trace.
+
+**Conclusion.** There are two observed scalar fields and two calibrated increments supplying the physical forward law and the transition realization for any matching frozen field.
+
+**Formal proof.** Select one set of signed witnesses, evaluate the paired light constraint, and reconstruct the frozen input from the four physical flux terms. Apply the scalar result to the same increments and trace.
+
+**Scope.** Specialization to the Brownian coefficients and projection of this law onto the price coordinate require the market field identities.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingMarketSigned_flow`
+after `import DufetelleMath.MathematicalFinance.CIRMovingMarketFlow`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingMarketFlow.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

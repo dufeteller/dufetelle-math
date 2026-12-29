@@ -18062,6 +18062,84 @@
         "dfm.finance.cir-moving-frozen-flow-pricing"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-resolved-flow",
+      "title": "Realization for a resolved light graph with a signed flux decomposition",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingResolved_flow",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingResolvedFlow",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Use the central light chart with the stationary drift and score, covariance compatibility, continuous time paths, the short horizon, the common tolerance and a physical jet equation. Require a positive total trace and the signed physical decomposition of the flux.",
+      "conclusion": "For every matching physical frozen field there exists a positive homogeneous evolution realized on continuous paths with the marginals read from the resolved graph.",
+      "proof": "Pass from the raw jet equation to the frozen signed balance and the space-time probability curve. Construct the evolution from the time paths and identify its initial reference orbit.",
+      "limits": "The scalar increments and the frozen field are prescribed at this stage.",
+      "related": [
+        "dfm.finance.cir-moving-frozen-flow-realized"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-scalar-flow",
+      "title": "Joint forward equation and realization for the scalar jet increments",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingScalar_flow",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingScalarFlow",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Assume the central stationary score and drift identities, covariance and price-path conditions, the physical jet equation, the short interval and the common tolerance. Use two scalar jets within the algebra bound, a signed decomposition and a positive trace.",
+      "conclusion": "The graph supplies the physical forward equation and a continuous realization for every frozen field associated with those same increments.",
+      "proof": "Recover time continuity of the scalar values and the price derivative from the continuous multipliers. Instantiate the resolved flow with the scalar representatives and their derivative bounds.",
+      "limits": "The result uses the actual signed decomposition. The next step obtains this decomposition from the calibrated market state.",
+      "related": [
+        "dfm.finance.cir-moving-resolved-flow",
+        "dfm.finance.cir-moving-frozen-flow-realized"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-signed-market-flow",
+      "title": "Transition realization for the signed moving market with calibrated observations",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingMarketSigned_flow",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingMarketFlow",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Assume the regular moving market, stationary price exponent above one, admissible source jets, the physical jet family at the central chart and the common increment tolerance. Take a signed solution with positive total central trace.",
+      "conclusion": "There are two observed scalar fields and two calibrated increments supplying the physical forward law and the transition realization for any matching frozen field.",
+      "proof": "Select one set of signed witnesses, evaluate the paired light constraint, and reconstruct the frozen input from the four physical flux terms. Apply the scalar result to the same increments and trace.",
+      "limits": "Specialization to the Brownian coefficients and projection of this law onto the price coordinate require the market field identities.",
+      "related": [
+        "dfm.finance.cir-moving-resolved-flow",
+        "dfm.finance.cir-moving-scalar-flow",
+        "dfm.finance.cir-moving-frozen-flow-realized"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
