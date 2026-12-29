@@ -131,3 +131,5 @@ The same proof gives exponent $1+2/(3-4\alpha)$ in both the
 barrier and the strict coefficient threshold. This does not
 remove the regularity and score assumptions, and is an analytical
 argument without Lean verification.
+
+[Local target patches](LOCAL_TARGET_PATCHES.md) removes the coefficient restriction under spatial decay of the target slope.
