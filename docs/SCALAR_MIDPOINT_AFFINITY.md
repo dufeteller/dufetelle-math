@@ -136,3 +136,5 @@ Its first time and space derivatives are bounded, as required.
 The scalar midpoint condition and the growth bound on the mean
 derivative remain extra assumptions. This is an analytical proof
 without Lean verification.
+
+[Midpoint obstruction](SCALAR_MIDPOINT_OBSTRUCTION.md) shows that the scalar test and uniform conditional transport can fail under (H).
