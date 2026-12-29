@@ -88,3 +88,5 @@ A mass $1-z$ at 2 with masses $z/2$ at 1 and 3 has $v/u=1$
 at all positive levels $z<1$. Whether the dynamics under the
 primitive hypotheses can sustain such profiles remains open.
 This analytical argument has not been checked in Lean.
+
+[Variance peak persistence](VARIANCE_PEAK_PERSISTENCE.md) removes the band hypothesis on a quantitative window.
