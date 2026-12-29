@@ -6891,6 +6891,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMixedGraphExchange`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Covariance of the two normalized moving flux loads under price translation
+
+`dfm.finance.cir-moving-shift-load` · Level B · Certified
+
+**Hypotheses.** Take a locally finite energy measure on either band weight with gamma shape above one and positive rate, a bounded price drift path at one time, a tilt and an arbitrary price translation.
+
+**Conclusion.** The dual translation of the flux load equals the load of the translated pair for the translated drift and corrected band score.
+
+**Formal proof.** Use the density ratio in the adjoint test, differentiate this ratio horizontally and transport both corrected gradients through the weighted pairing.
+
+**Scope.** The tilt stays fixed under the price translation.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingFluxLoad_priceShift`
+after `import DufetelleMath.MathematicalFinance.CIRMovingShiftLoad`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingShiftLoad.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Cross-weight bound for the value term of the conjugated CIR rank current
 
 `dfm.finance.cir-moving-state-rank` · Level B · Certified
@@ -8812,6 +8829,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPhysicalSo
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Price covariance of the coupled moving equations on both time graphs
+
+`dfm.finance.cir-moving-shift-equation` · Level B · Certified
+
+**Hypotheses.** Take locally finite measures in both weights, positive rate, shape above one, admissible market and drift paths on a band and an initial interval within the common duration. Assume the graph pair satisfies the two original equations almost everywhere.
+
+**Conclusion.** For every price translation the translated graphs satisfy both equations with translated currents and corrected price coefficients. The original tilt, speed and time interval are retained.
+
+**Formal proof.** Intertwine the pivot mass, both flux loads, diagonal forms and light to heavy feedback, then apply the induced maps on the zero trace graphs.
+
+**Scope.** This transports the equations. Differentiability and uniform derivative bounds for the solutions are separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingShiftEquation`
+after `import DufetelleMath.MathematicalFinance.CIRMovingShiftEquation`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingShiftEquation.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Price derivative budgets for positive CIR relative multipliers
 
 `dfm.finance.cir-relative-multiplier-slope-bound` · Level B · Certified
@@ -8877,6 +8911,23 @@ after `import DufetelleMath.MathematicalFinance.CIRHeavyRankFluxOrbit`. [Lean so
 
 Lean declaration `DufetelleMath.MathematicalFinance.hilbertPivotMass_comp_cirPriceShift`
 after `import DufetelleMath.MathematicalFinance.CIRPriceAdjointGraph`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPriceAdjointGraph.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Price translation of the moving rank load from the light graph to either weight
+
+`dfm.finance.cir-moving-shift-feedback` · Level B · Certified
+
+**Hypotheses.** Take an admissible surface and drift on one band, a light input graph, either test weight and an admissible tilt. Use locally finite energy measures in the source and target weights.
+
+**Conclusion.** Evaluation on the density adjusted test equals evaluation of the translated rank load on the original test. The input state and price coefficients translate together.
+
+**Formal proof.** Transport the two original gamma observations, then the lifted profiles and the horizontal test. The exponential in the factor variable commutes with price translation.
+
+**Scope.** The observation uses the original gamma law.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingPhysicalRankLoad_priceShift`
+after `import DufetelleMath.MathematicalFinance.CIRMovingShiftRank`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingShiftRank.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
