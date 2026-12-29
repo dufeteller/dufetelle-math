@@ -6432,6 +6432,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingCenterRank`. [Lean sour
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Closed graph membership of the exponential reference
+
+`dfm.finance.cir-moving-reference-graph` · Level B · Certified
+
+**Hypotheses.** Take gamma shape above one, positive rate and tilt at most one quarter of the rate. Fix a price center and either energy weight.
+
+**Conclusion.** The exponential of half the tilt times the factor, with zero horizontal derivative and its exact weighted factor derivative, belongs to the closed energy graph.
+
+**Formal proof.** Apply smooth bounded rational cutoffs of the exponential to the constant state. Control both nonzero components by gamma moments and pass to the closed graph by dominated convergence.
+
+**Scope.** This establishes the reference state at a fixed tilt.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirReferenceTiltJet_mem`
+after `import DufetelleMath.MathematicalFinance.CIRMovingCenterGraph`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingCenterGraph.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Coercive extension of the conjugated light form at every admissible date
 
 `dfm.finance.cir-moving-light-penalty` · Level B · Certified
@@ -7109,6 +7126,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPerturbedEvolutionCriterion`.
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirProjectedRankProfile_components`
 after `import DufetelleMath.MathematicalFinance.CIRRankProfileLift`. [Lean source](../DufetelleMath/MathematicalFinance/CIRRankProfileLift.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Evolution of the conjugated reference in the energy dual
+
+`dfm.finance.cir-moving-reference-primitive` · Level B · Certified
+
+**Hypotheses.** Under the graph assumptions use a positive speed of decay of the tilt and any nonnegative terminal date.
+
+**Conclusion.** The pivot difference between the reference orbit and its initial value is exactly the primitive of the negative half-speed times the tail potential applied to that orbit.
+
+**Formal proof.** Realize the reference as the inverse-tilt orbit of its initial state. Use strong continuity and differentiate its pairing with every fixed energy vector, then integrate the scalar identities.
+
+**Scope.** The primitive is an identity in the energy dual.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingReferenceOrbit_primitive`
+after `import DufetelleMath.MathematicalFinance.CIRMovingReferencePrimitive`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingReferencePrimitive.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
@@ -8452,6 +8486,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPositiveMarketBranches`. [Lea
 
 Lean declaration `DufetelleMath.MathematicalFinance.ae_nonneg_cirFrozenEvolution_pivotTrace`
 after `import DufetelleMath.MathematicalFinance.CIRFrozenPivotCriterion`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFrozenPivotCriterion.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Nonnegative total trace for the frozen perturbation balance
+
+`dfm.finance.cir-moving-balance-nonneg` · Level B · Certified
+
+**Hypotheses.** Use the common short time window, positive variance volatility, and the two scalar increments with the common tolerance. Assume the frozen balance for a zero-trace perturbation in the energy time graph.
+
+**Conclusion.** At every date and at either weight the sum of the exponential reference and the continuous perturbation trace is nonnegative almost everywhere.
+
+**Formal proof.** Add the reference curve to the perturbation. Its exact dual derivative cancels the potential acting on the reference. Extend the sum and the derivative to whole-line representatives and apply the homogeneous positivity theorem.
+
+**Scope.** The frozen balance must still be derived from the calibrated flux fixed point, with the required scalar bounds.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingFrozenBalance_nonneg`
+after `import DufetelleMath.MathematicalFinance.CIRMovingTotalPositivity`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingTotalPositivity.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
