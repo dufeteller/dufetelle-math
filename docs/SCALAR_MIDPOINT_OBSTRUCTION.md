@@ -163,3 +163,5 @@ The example pinpoints a limitation of comparing the entire factor
 section when the multiplier does not distinguish the two branches.
 The calibrated means in the example agree identically. The argument
 is analytical and has not been verified in Lean.
+
+[Two-moment localization](TWO_MOMENT_LOCALIZATION.md) uses scalar midpoint control only on high-variance sections.
