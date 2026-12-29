@@ -136,3 +136,5 @@ exceeds the stated lower bound. Summing to $R\le C L^{1-\alpha}$
 and then over dyadic shells proves (1)'s variance conclusion.
 This still leaves a finite exponent restriction for $\alpha<1$.
 No Lean verification is claimed.
+
+[Backward persistence](BACKWARD_PEAK.md) extends the time interval to the squared excess length.
