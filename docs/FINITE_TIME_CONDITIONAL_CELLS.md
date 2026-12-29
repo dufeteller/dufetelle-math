@@ -111,3 +111,5 @@ The proof gives neither a pointwise-in-price bound nor an estimate
 proportional to a discrepancy of the two laws. In particular the
 right side need not vanish at a fixed positive time. This analytical
 result does not establish uniqueness and has not been verified in Lean.
+
+[Homogeneous comparison](HELLINGER_CELL_COMPARISON.md) bounds mean differences by the weighted Hellinger distance and its spatial derivative.
