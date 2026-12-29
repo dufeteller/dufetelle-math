@@ -174,3 +174,5 @@ $y\ge c/t$. Equality at every date then gives trajectory equality
 under the retained strip comparison. The proof does not establish
 (1) from the primitive assumptions or address the unbounded and
 degenerate families. It has not been verified in Lean.
+
+[Scalar mean residual](SCALAR_MEAN_RESIDUAL.md) localizes the remaining test to high conditional variance.
