@@ -8591,6 +8591,23 @@ after `import DufetelleMath.MathematicalFinance.CIRFrozenPivotCriterion`. [Lean 
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Nonnegative total light traces of the signed moving market solution
+
+`dfm.finance.cir-moving-signed-market-nonneg` · Level B · Certified
+
+**Hypotheses.** Assume a regular market on the common time interval, its four source jets, compatible physical equation in the band, positive factor volatility and the moving tolerance. The signed solution uses the original reversed gamma observations and increments within the scalar tolerance.
+
+**Conclusion.** For every date the exponential reference plus the order-zero physical light trace is nonnegative almost everywhere.
+
+**Formal proof.** Recover the signed witnesses, match their rank data and scalar representatives, derive the signed decomposition in the same graph as the physical inverse and apply the resolved comparison. The market determines both the score and covariance.
+
+**Scope.** This applies to solutions satisfying the increment bound. A subsequent choice of branch radii must give this bound uniformly.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingMarketSigned_nonneg`
+after `import DufetelleMath.MathematicalFinance.CIRMovingMarketSigned`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingMarketSigned.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Nonnegative total trace for the frozen perturbation balance
 
 `dfm.finance.cir-moving-balance-nonneg` · Level B · Certified
@@ -9186,6 +9203,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingFrozenPositivity`. [Lea
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Positivity of the continuous total trace on the resolved graph
+
+`dfm.finance.cir-moving-resolved-nonneg` · Level B · Certified
+
+**Hypotheses.** Take the common duration, positive factor volatility, compatible covariance, bounded continuous price score with the exact band correction, admissible increments with a continuously differentiable mixed increment of bounded derivative, and the light jet equation with its decomposition and uniform tolerance.
+
+**Conclusion.** Every date, including zero, has nonnegative total conjugated light trace almost everywhere in the band.
+
+**Formal proof.** Lift the continuous energy trace to its zero-initial graph. Obtain the ranked equation at almost every date, freeze it, and apply the negative-part comparison to the sum with the exponential reference.
+
+**Scope.** The signed decomposition and tolerance are inputs to this graph statement.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingResolved_nonneg`
+after `import DufetelleMath.MathematicalFinance.CIRMovingResolvedPositivity`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingResolvedPositivity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Prescribed probability marginals of a frozen affine CIR solution at every date
 
 `dfm.finance.cir-frozen-affine-probability-every-date` · Level B · Certified
@@ -9591,6 +9625,23 @@ after `import DufetelleMath.MathematicalFinance.PutRibbonCalibration`. [Lean sou
 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirScalarMarginalClassEquiv`
 after `import DufetelleMath.MathematicalFinance.CIRScalarMarginalInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRScalarMarginalInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Ranked balance of the physical moving light graph
+
+`dfm.finance.cir-moving-light-graph-balance` · Level B · Certified
+
+**Hypotheses.** Use the physical jet equation on the common time window in one price band. Take a zero-initial time graph whose light equation equals the raw source.
+
+**Conclusion.** At almost every date the projected deviation, time derivative and signed flux satisfy the ranked light balance.
+
+**Formal proof.** Read the two operator identities on the same representatives. Split the diagonal and evaluate the projected rank on the inverse-tilted state minus its original marginal lift. The light factor correction vanishes.
+
+**Scope.** This identifies the light equation, before imposing the specific signed source.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingGraphBalance_ae`
+after `import DufetelleMath.MathematicalFinance.CIRMovingGraphBalance`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingGraphBalance.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
