@@ -5735,6 +5735,23 @@ after `import DufetelleMath.MathematicalFinance.CIRForwardIncrementFamilies`. [L
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analytic relative moment profiles on every admitted initial interval
+
+`dfm.finance.cir-moving-initial-expansion` · Level B · Certified
+
+**Hypotheses.** Use the common moving tilt on any positive initial interval in the common linear window, with positive rate, gamma shape above one, both locally finite physical weights, and light order at least two.
+
+**Conclusion.** The two observed moments have their stationary bounds. The relative variance ratio and its square root have an analytic expansion with the specified linear terms, quadratic remainder and difference estimate. On the explicit small state ball both relative moments lie between one half and three halves.
+
+**Formal proof.** Use the positive lower bound on the tilt on this interval. Apply the scalar Banach algebra expansion to the two bounded observation maps and control pointwise evaluations by their norms.
+
+**Scope.** This establishes the scalar expansion. The physical current estimates and nonlinear contraction require further work.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingInitialExpansion`
+after `import DufetelleMath.MathematicalFinance.CIRMovingInitialExpansion`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingInitialExpansion.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic variance quotient and square root for a joint physical perturbation
 
 `dfm.finance.cir-physical-marked-expansion` · Level B · Certified
@@ -8166,6 +8183,23 @@ after `import DufetelleMath.MathematicalFinance.CIRVarianceMarkedGammaTimePaths`
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Matched tests for gamma moments of the conjugated state
+
+`dfm.finance.cir-moving-matched-profiles` · Level B · Certified
+
+**Hypotheses.** Take a continuous tilt bounded below by a positive constant on a positive initial time interval. Use a smooth square integrable gamma profile and a square integrable test whose product with the square root of the normalized factor equals the profile almost everywhere.
+
+**Conclusion.** The inverse exponential tilt gives bounded time representatives of both tests. They preserve the matching identity and have norms bounded by those of the original tests.
+
+**Formal proof.** Bound the multiplier by one on the support of the gamma law and estimate its increment uniformly in the factor. Use the same inverse multiplier on both tests.
+
+**Scope.** The upper bound for the tilt is needed separately for the pure source.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirMovingMatchedProfiles`
+after `import DufetelleMath.MathematicalFinance.CIRMovingMatchedProfiles`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingMatchedProfiles.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Mixed CIR band products with weighted scalar inputs
 
 `dfm.finance.cir-mixed-products-weighted-scalar-input` · Level B · Certified
@@ -8316,6 +8350,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPositiveMarketBranches`. [Lea
 
 Lean declaration `DufetelleMath.MathematicalFinance.ae_nonneg_cirFrozenEvolution_pivotTrace`
 after `import DufetelleMath.MathematicalFinance.CIRFrozenPivotCriterion`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFrozenPivotCriterion.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Normalized variance moment at all orders in the moving norm
+
+`dfm.finance.cir-moving-factor-trace` · Level B · Certified
+
+**Hypotheses.** Take shape greater than one, positive rate, a continuous tilt bounded below by a positive number, and the paired physical energy jet at light order n+1 and heavy order n.
+
+**Conclusion.** There is a bounded linear map to the scalar price jet. It observes the normalized variance under the original gamma law after reversing the tilt, at every center, time and price order. The norm has the stationary upper bound.
+
+**Formal proof.** Reconstruct the uniform scalar jet from the matched profiles and its weak price identities. Use linearity of the zeroth trace, scalar uniqueness and the second moment of the normalized factor.
+
+**Scope.** The operator uses the original gamma law throughout. It is not an expectation under the tilted law.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingObservation_factor`
+after `import DufetelleMath.MathematicalFinance.CIRMovingPhysicalMoments`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingPhysicalMoments.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

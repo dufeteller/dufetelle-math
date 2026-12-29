@@ -16658,6 +16658,84 @@
         "dfm.finance.cir-moving-higher-physical-inverse"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-matched-profiles",
+      "title": "Matched tests for gamma moments of the conjugated state",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirMovingMatchedProfiles",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingMatchedProfiles",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Take a continuous tilt bounded below by a positive constant on a positive initial time interval. Use a smooth square integrable gamma profile and a square integrable test whose product with the square root of the normalized factor equals the profile almost everywhere.",
+      "conclusion": "The inverse exponential tilt gives bounded time representatives of both tests. They preserve the matching identity and have norms bounded by those of the original tests.",
+      "proof": "Bound the multiplier by one on the support of the gamma law and estimate its increment uniformly in the factor. Use the same inverse multiplier on both tests.",
+      "limits": "The upper bound for the tilt is needed separately for the pure source.",
+      "related": [
+        "dfm.finance.cir-moving-weak-market-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-factor-trace",
+      "title": "Normalized variance moment at all orders in the moving norm",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingObservation_factor",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingPhysicalMoments",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Take shape greater than one, positive rate, a continuous tilt bounded below by a positive number, and the paired physical energy jet at light order n+1 and heavy order n.",
+      "conclusion": "There is a bounded linear map to the scalar price jet. It observes the normalized variance under the original gamma law after reversing the tilt, at every center, time and price order. The norm has the stationary upper bound.",
+      "proof": "Reconstruct the uniform scalar jet from the matched profiles and its weak price identities. Use linearity of the zeroth trace, scalar uniqueness and the second moment of the normalized factor.",
+      "limits": "The operator uses the original gamma law throughout. It is not an expectation under the tilted law.",
+      "related": [
+        "dfm.finance.cir-moving-matched-profiles",
+        "dfm.finance.cir-moving-weak-market-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-initial-expansion",
+      "title": "Analytic relative moment profiles on every admitted initial interval",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingInitialExpansion",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingInitialExpansion",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Use the common moving tilt on any positive initial interval in the common linear window, with positive rate, gamma shape above one, both locally finite physical weights, and light order at least two.",
+      "conclusion": "The two observed moments have their stationary bounds. The relative variance ratio and its square root have an analytic expansion with the specified linear terms, quadratic remainder and difference estimate. On the explicit small state ball both relative moments lie between one half and three halves.",
+      "proof": "Use the positive lower bound on the tilt on this interval. Apply the scalar Banach algebra expansion to the two bounded observation maps and control pointwise evaluations by their norms.",
+      "limits": "This establishes the scalar expansion. The physical current estimates and nonlinear contraction require further work.",
+      "related": [
+        "dfm.finance.cir-moving-matched-profiles",
+        "dfm.finance.cir-moving-factor-trace",
+        "dfm.finance.cir-moving-weak-market-inverse"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
