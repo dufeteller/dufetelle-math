@@ -118,3 +118,5 @@ No existence of such charts is asserted for the example.
 This analytical argument assumes the charts, local mean bounds and
 the level condition. It gives no positive-time identification or
 path-law uniqueness and has not been checked in Lean.
+
+[Fast branch oscillations](FAST_BRANCH_TRACE.md) treats a class where phase agreement fails.
