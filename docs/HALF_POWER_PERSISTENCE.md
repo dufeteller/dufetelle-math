@@ -10,8 +10,8 @@ $$
  Q_t(l)\le C_{a_*}t(1+l)^{-1/2}q_t(l),\qquad l\ge a_*>0. \tag{1}
 $$
 Then the joint laws agree at each date and the retained strip
-argument gives trajectory equality. The endpoint estimate (1)
-itself is required if no larger exponent is available.
+argument gives trajectory equality. As shown in [sublinear band contrast](SUBLINEAR_BAND_CONTRAST.md),
+a family of bounds with powers approaching one half from below also suffices.
 
 ## 1. A clock estimate on short windows
 
