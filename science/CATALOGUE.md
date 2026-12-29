@@ -5497,6 +5497,23 @@ after `import DufetelleMath.MathematicalFinance.WeightedBorelMarkedPrice`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analytic choice of calibrated increments in the moving weak market
+
+`dfm.finance.cir-moving-weak-increments` · Level B · Certified
+
+**Hypotheses.** Assume positive rate and volatility, shape and stationary exponent above one, a regular weak reference of order n+4 with n at least three, and admissible time-continuous correlation with bounded spatial derivatives through order n+4.
+
+**Conclusion.** On a nonzero interval the weak market carries the uniform physical inverse and realized branches with scalar increments analytic in the additive market perturbation, agreeing with the observed calibration on the whole closed ball.
+
+**Formal proof.** Use the relative branch to obtain the physical inverse. Restrict its price regularity and apply the common increment window to every initial interval.
+
+**Scope.** The Brownian law is realized for the calibrated fields. Analytic dependence here is asserted for states and scalar fields, not for probability measures in total variation.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingWeakMarket_incrementBranch`
+after `import DufetelleMath.MathematicalFinance.CIRMovingWeakIncrements`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingWeakIncrements.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic continuation of the augmented CIR equations with a marked denominator
 
 `dfm.finance.cir-perturbed-quadratic-system` · Level B · Certified
@@ -5817,6 +5834,23 @@ after `import DufetelleMath.MathematicalFinance.CIRForwardIncrementFamilies`. [L
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirMovingInitialExpansion`
 after `import DufetelleMath.MathematicalFinance.CIRMovingInitialExpansion`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingInitialExpansion.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Analytic scalar increments compatible with the observations of the moving branch
+
+`dfm.finance.cir-moving-analytic-increments` · Level B · Certified
+
+**Hypotheses.** Take the additive branch with an arbitrary inherited property, admissible state and market radii, the small center flux bound and a positive tolerance dominating the increments.
+
+**Conclusion.** There is a joint analytic selection of the state and scalar increment pair. On the closed market ball it retains the property and matches every pair of calibrated witnesses for the two observed fields.
+
+**Formal proof.** Use injectivity of the continuous scalar jet observations and the center bound to apply the analytic source-pair construction in the original jet norms.
+
+**Scope.** The conclusion concerns the analytic scalar fields. Prices require analytic dependence of the frozen evolution on these fields.
+
+Lean declaration `DufetelleMath.MathematicalFinance.HasCIRMovingAdditiveBranchWith.increments`
+after `import DufetelleMath.MathematicalFinance.CIRMovingIncrementBranch`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingIncrementBranch.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
@@ -8894,6 +8928,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingPhysicalMoments`. [Lean
 
 Lean declaration `DufetelleMath.MathematicalFinance.isCIRFibreJet_of_energy`
 after `import DufetelleMath.MathematicalFinance.CIREnergyFibreSeq`. [Lean source](../DufetelleMath/MathematicalFinance/CIREnergyFibreSeq.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### One analytic increment budget on every short initial interval
+
+`dfm.finance.cir-moving-initial-increments` · Level B · Certified
+
+**Hypotheses.** Use the regular market and its derivative bounds, an admissible price exponent, positive factor volatility, the compatible physical jet family and the higher physical inverse on the common tilt duration.
+
+**Conclusion.** A common state and market window gives the realized market branch and analytic increments on every shorter nondegenerate interval. The increments match the signed witnesses on the closed ball.
+
+**Formal proof.** Choose the tolerance and radii at the inverse bound. Use the square-root duration estimate for the center flux, then specialize the realized branch and analytic increment lift with the very same radii.
+
+**Scope.** The increment bound is uniform on the chosen initial window. No unlimited continuation of the moving weight is asserted.
+
+Lean declaration `DufetelleMath.MathematicalFinance.HasCIRHigherPhysicalInverse.movingIncrements`
+after `import DufetelleMath.MathematicalFinance.CIRMovingIncrementIntervals`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingIncrementIntervals.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

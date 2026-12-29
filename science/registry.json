@@ -18218,6 +18218,84 @@
         "dfm.finance.cir-moving-signed-market-flow"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-analytic-increments",
+      "title": "Analytic scalar increments compatible with the observations of the moving branch",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.HasCIRMovingAdditiveBranchWith.increments",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingIncrementBranch",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Take the additive branch with an arbitrary inherited property, admissible state and market radii, the small center flux bound and a positive tolerance dominating the increments.",
+      "conclusion": "There is a joint analytic selection of the state and scalar increment pair. On the closed market ball it retains the property and matches every pair of calibrated witnesses for the two observed fields.",
+      "proof": "Use injectivity of the continuous scalar jet observations and the center bound to apply the analytic source-pair construction in the original jet norms.",
+      "limits": "The conclusion concerns the analytic scalar fields. Prices require analytic dependence of the frozen evolution on these fields.",
+      "related": [
+        "dfm.finance.cir-moving-weak-realized-branch"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-initial-increments",
+      "title": "One analytic increment budget on every short initial interval",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.HasCIRHigherPhysicalInverse.movingIncrements",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingIncrementIntervals",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Use the regular market and its derivative bounds, an admissible price exponent, positive factor volatility, the compatible physical jet family and the higher physical inverse on the common tilt duration.",
+      "conclusion": "A common state and market window gives the realized market branch and analytic increments on every shorter nondegenerate interval. The increments match the signed witnesses on the closed ball.",
+      "proof": "Choose the tolerance and radii at the inverse bound. Use the square-root duration estimate for the center flux, then specialize the realized branch and analytic increment lift with the very same radii.",
+      "limits": "The increment bound is uniform on the chosen initial window. No unlimited continuation of the moving weight is asserted.",
+      "related": [
+        "dfm.finance.cir-moving-analytic-increments",
+        "dfm.finance.cir-moving-weak-realized-branch"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-weak-increments",
+      "title": "Analytic choice of calibrated increments in the moving weak market",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingWeakMarket_incrementBranch",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingWeakIncrements",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Assume positive rate and volatility, shape and stationary exponent above one, a regular weak reference of order n+4 with n at least three, and admissible time-continuous correlation with bounded spatial derivatives through order n+4.",
+      "conclusion": "On a nonzero interval the weak market carries the uniform physical inverse and realized branches with scalar increments analytic in the additive market perturbation, agreeing with the observed calibration on the whole closed ball.",
+      "proof": "Use the relative branch to obtain the physical inverse. Restrict its price regularity and apply the common increment window to every initial interval.",
+      "limits": "The Brownian law is realized for the calibrated fields. Analytic dependence here is asserted for states and scalar fields, not for probability measures in total variation.",
+      "related": [
+        "dfm.finance.cir-moving-analytic-increments",
+        "dfm.finance.cir-moving-initial-increments",
+        "dfm.finance.cir-moving-weak-realized-branch"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
