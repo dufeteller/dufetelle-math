@@ -143,3 +143,5 @@ This alternative permits sparse persistent slopes but does not
 cover every target in (H). The comparison still requires the
 factor transport, ordering, ellipticity and entropy hypotheses.
 It is an analytical argument without Lean verification.
+
+[Periodic exterior targets](PERIODIC_EXTERIOR_TARGET.md) treats repeated slopes by ordering killed transitions one period apart.
