@@ -136,3 +136,5 @@ contradicts (1). No calibrated law with these data can satisfy the
 chart hypotheses. This is an obstruction to those extra assumptions,
 not a counterexample to uniqueness or existence under (H), (L), (C).
 This analytical argument has not been verified in Lean.
+
+[Conditional selection](CHART_FREE_CONDITIONAL_SELECTION.md) obtains a weak phase balance under full (H) without a joint chart.
