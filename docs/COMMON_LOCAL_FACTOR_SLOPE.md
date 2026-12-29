@@ -140,3 +140,5 @@ point mass at $y_0+k_t(x-x_0)$.
 This analytical estimate is local in price and asymptotic in time.
 It neither identifies positive-time laws nor proves uniqueness of
 trajectory laws. It has not been checked in Lean.
+
+[Moving exponential comparison](QUADRATIC_LOCAL_FACTOR_SLOPE.md) improves the remainder to quadratic order.
