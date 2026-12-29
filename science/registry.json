@@ -18140,6 +18140,84 @@
         "dfm.finance.cir-moving-frozen-flow-realized"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-realized-state",
+      "title": "Calibrated price projection and frozen realization from a common moving state",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingState_realization",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingRealizedState",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Work on the central chart of a regular reference market with stationary exponent above one, a signed state with positive total trace, and the calibrated flow property for that state.",
+      "conclusion": "The two moment fields, the two increments, the projected forward equation and the continuous frozen law with all transitions refer to the same physical marginals.",
+      "proof": "Read the moment fibers from the paired energy jets. Construct the frozen field from the very same calibrated increments, use its realization, and project the physical law onto the price coordinate.",
+      "limits": "The law is selected by the pricing evolution. No uniqueness among arbitrary weak solutions is asserted.",
+      "related": [
+        "dfm.finance.cir-moving-signed-market-flow"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-realized-market",
+      "title": "Realization on the analytic solution ball for the moving market",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.HasCIRMovingPositiveMarket.realized",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingRealizedMarket",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Assume a regular reference market with the admissible source jets, compatible physical equations and tolerance. Use the positive branch in the common solution ball.",
+      "conclusion": "Each additive perturbation in the market ball admits the physical pricing realization and calibrated projection attached to its analytic state, with all the original branch properties.",
+      "proof": "Take the central signed solution, apply the calibrated transition result and identify its projected state. Enrich the branch while keeping the same solution map and analytic bounds.",
+      "limits": "This establishes the existence of the selected realization. Differentiability of marked prices needs a parameterized evolution argument.",
+      "related": [
+        "dfm.finance.cir-moving-realized-state",
+        "dfm.finance.cir-moving-signed-market-flow"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-weak-realized-branch",
+      "title": "Weak additive market branch with a realized path law for the regular reference surface",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingWeakMarket_realizedBranch",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingWeakRealization",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Take shape above one, positive rate and volatility, stationary exponent above one and order n at least three. Use a uniformly positive bounded weak surface of order n+4, and correlation bounded away from unit modulus with continuous time sections and bounded price derivatives through order n+4.",
+      "conclusion": "On a positive interval the uniform two-weight physical inverse and the analytic additive branches on all sufficiently short initial segments have common radii. Each state supplies a continuous frozen solution with the prescribed marginals, price projection, and a full transition law.",
+      "proof": "Use the positive weak-market branch and restrict its regular source jets to each interval. Realize and project the calibrated state with the same witnesses and preserve the common radii.",
+      "limits": "This concerns existence of the selected realization, not uniqueness in law. The marked adjoints and structural perturbations remain separate conclusions of Theorem 19.3.",
+      "related": [
+        "dfm.finance.cir-moving-realized-state",
+        "dfm.finance.cir-moving-realized-market",
+        "dfm.finance.cir-moving-signed-market-flow"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

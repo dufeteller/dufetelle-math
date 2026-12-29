@@ -6160,6 +6160,23 @@ after `import DufetelleMath.MathematicalFinance.CIRJointBranches`. [Lean source]
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Calibrated price projection and frozen realization from a common moving state
+
+`dfm.finance.cir-moving-realized-state` · Level B · Certified
+
+**Hypotheses.** Work on the central chart of a regular reference market with stationary exponent above one, a signed state with positive total trace, and the calibrated flow property for that state.
+
+**Conclusion.** The two moment fields, the two increments, the projected forward equation and the continuous frozen law with all transitions refer to the same physical marginals.
+
+**Formal proof.** Read the moment fibers from the paired energy jets. Construct the frozen field from the very same calibrated increments, use its realization, and project the physical law onto the price coordinate.
+
+**Scope.** The law is selected by the pricing evolution. No uniqueness among arbitrary weak solutions is asserted.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingState_realization`
+after `import DufetelleMath.MathematicalFinance.CIRMovingRealizedState`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingRealizedState.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Cancellation of the compensated Gaussian center in the closed energy dual
 
 `dfm.finance.cir-compensated-center-zero` · Level B · Certified
@@ -10104,6 +10121,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPairedTimeOperatorJets`. [Lea
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Realization on the analytic solution ball for the moving market
+
+`dfm.finance.cir-moving-realized-market` · Level B · Certified
+
+**Hypotheses.** Assume a regular reference market with the admissible source jets, compatible physical equations and tolerance. Use the positive branch in the common solution ball.
+
+**Conclusion.** Each additive perturbation in the market ball admits the physical pricing realization and calibrated projection attached to its analytic state, with all the original branch properties.
+
+**Formal proof.** Take the central signed solution, apply the calibrated transition result and identify its projected state. Enrich the branch while keeping the same solution map and analytic bounds.
+
+**Scope.** This establishes the existence of the selected realization. Differentiability of marked prices needs a parameterized evolution argument.
+
+Lean declaration `DufetelleMath.MathematicalFinance.HasCIRMovingPositiveMarket.realized`
+after `import DufetelleMath.MathematicalFinance.CIRMovingRealizedMarket`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingRealizedMarket.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Reduction of the moving physical jet system to five translated operator estimates
 
 `dfm.finance.cir-moving-jet-system-reduction` · Level B · Certified
@@ -11903,6 +11937,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingVerticalFormDiagonal`. 
 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirTwoWeightVerticalJet`
 after `import DufetelleMath.MathematicalFinance.CIRPairedVerticalJet`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPairedVerticalJet.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Weak additive market branch with a realized path law for the regular reference surface
+
+`dfm.finance.cir-moving-weak-realized-branch` · Level B · Certified
+
+**Hypotheses.** Take shape above one, positive rate and volatility, stationary exponent above one and order n at least three. Use a uniformly positive bounded weak surface of order n+4, and correlation bounded away from unit modulus with continuous time sections and bounded price derivatives through order n+4.
+
+**Conclusion.** On a positive interval the uniform two-weight physical inverse and the analytic additive branches on all sufficiently short initial segments have common radii. Each state supplies a continuous frozen solution with the prescribed marginals, price projection, and a full transition law.
+
+**Formal proof.** Use the positive weak-market branch and restrict its regular source jets to each interval. Realize and project the calibrated state with the same witnesses and preserve the common radii.
+
+**Scope.** This concerns existence of the selected realization, not uniqueness in law. The marked adjoints and structural perturbations remain separate conclusions of Theorem 19.3.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingWeakMarket_realizedBranch`
+after `import DufetelleMath.MathematicalFinance.CIRMovingWeakRealization`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingWeakRealization.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
