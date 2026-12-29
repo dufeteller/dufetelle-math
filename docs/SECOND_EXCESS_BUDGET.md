@@ -90,3 +90,5 @@ and polynomial localization now follow exactly as in the linked
 proof. This does not give arbitrary windows for fixed $\alpha<1$,
 nor remove the auxiliary ellipticity, moment and score assumptions.
 There has been no Lean verification.
+
+[Displaced threshold persistence](DISPLACED_THRESHOLD.md) improves the denominator from 4 to 3.
