@@ -16112,6 +16112,84 @@
         "dfm.finance.cir-moving-full-light-inverse"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-jet-resolution",
+      "title": "Moving equations on the two physical flux spaces of the price jet system",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirMovingJetResolution",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingJetResolution",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "On a fixed band take the admissible moving surface and price paths, scalar representatives and covariance identity. The rate and vol-of-vol are positive, the gamma shape exceeds one, the energy measures are locally finite and the horizon is within the common duration.",
+      "conclusion": "A paired graph equation realizes both conjugated diagonals and both normalized flux loads almost everywhere. It has a physical resolution with common diagonal inverse bounds and agreement on the restricted heavy flux.",
+      "proof": "Use the corrected horizontal and reverse vertical test gradients. Divide the heavy tests, apply compatibility of the dual loads and local uniqueness, then feed the light rank load into the second bounded equivalence.",
+      "limits": "The resolution acts on the two normalized flux coordinates. Price derivatives of its output are not asserted here.",
+      "related": [
+        "dfm.finance.cir-moving-full-resolution"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-jet-causal",
+      "title": "Initial interval agreement for arbitrary moving physical resolutions",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingJetCausal",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingJetCausal",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Two equations realize the same moving coefficients on nested initial intervals. Each admits a physical graph resolution. Their compatible source currents agree almost everywhere on the shorter interval.",
+      "conclusion": "The two graph solutions on the shorter interval equal the restrictions of the corresponding light and heavy graphs on the longer interval.",
+      "proof": "Express each graph equation almost everywhere and restrict the two weak time derivatives and the rank input. The invertible diagonals identify the restricted solution for any choice of the shorter resolution.",
+      "limits": "The coefficient paths must agree on the common past, including the tilt and speed.",
+      "related": [
+        "dfm.finance.cir-moving-jet-resolution",
+        "dfm.finance.cir-moving-full-resolution"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-jet-base",
+      "title": "A common moving family of physical graph equations across dates and centers",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirMovingJetBase",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingJetBase",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Take locally finite measures in both weights, positive rate and vol-of-vol, shape above one, bounded admissible market paths with the covariance and score identities, and continuous bounded price paths for variance and price drift. The horizon is within the common duration.",
+      "conclusion": "One family on all initial intervals and price bands realizes the moving equations, admits physical resolutions with uniform diagonal bounds and satisfies the center and causal requirements for every choice of resolutions.",
+      "proof": "Restrict the coefficient paths and scalar classes, transport the physical fluxes and conjugated spatial operators by the dual change of center, and apply uniqueness on both the new band and the shorter interval.",
+      "limits": "These are the first three conditions of the physical jet system. The uniform estimates for higher price derivatives are separate.",
+      "related": [
+        "dfm.finance.cir-moving-jet-resolution",
+        "dfm.finance.cir-moving-jet-causal",
+        "dfm.finance.cir-moving-full-resolution"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

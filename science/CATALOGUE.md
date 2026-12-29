@@ -5225,6 +5225,23 @@ after `import DufetelleMath.MathematicalFinance.HestonFibreHierarchy`. [Lean sou
 Lean declaration `DufetelleMath.MathematicalFinance.MarketInformation.midpoint_minimax`
 after `import DufetelleMath.MathematicalFinance.MarketInformation`. [Lean source](../DufetelleMath/MathematicalFinance/MarketInformation.lean)
 
+### A common moving family of physical graph equations across dates and centers
+
+`dfm.finance.cir-moving-jet-base` · Level B · Certified
+
+**Hypotheses.** Take locally finite measures in both weights, positive rate and vol-of-vol, shape above one, bounded admissible market paths with the covariance and score identities, and continuous bounded price paths for variance and price drift. The horizon is within the common duration.
+
+**Conclusion.** One family on all initial intervals and price bands realizes the moving equations, admits physical resolutions with uniform diagonal bounds and satisfies the center and causal requirements for every choice of resolutions.
+
+**Formal proof.** Restrict the coefficient paths and scalar classes, transport the physical fluxes and conjugated spatial operators by the dual change of center, and apply uniqueness on both the new band and the shorter interval.
+
+**Scope.** These are the first three conditions of the physical jet system. The uniform estimates for higher price derivatives are separate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirMovingJetBase`
+after `import DufetelleMath.MathematicalFinance.CIRMovingJetBase`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingJetBase.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Additional relative denominator under a joint variance perturbation
 
 `dfm.finance.cir-joint-variance-denominator` · Level B · Certified
@@ -7503,6 +7520,23 @@ after `import DufetelleMath.MathematicalFinance.CompactSmileQuoteGrid`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Initial interval agreement for arbitrary moving physical resolutions
+
+`dfm.finance.cir-moving-jet-causal` · Level B · Certified
+
+**Hypotheses.** Two equations realize the same moving coefficients on nested initial intervals. Each admits a physical graph resolution. Their compatible source currents agree almost everywhere on the shorter interval.
+
+**Conclusion.** The two graph solutions on the shorter interval equal the restrictions of the corresponding light and heavy graphs on the longer interval.
+
+**Formal proof.** Express each graph equation almost everywhere and restrict the two weak time derivatives and the rank input. The invertible diagonals identify the restricted solution for any choice of the shorter resolution.
+
+**Scope.** The coefficient paths must agree on the common past, including the tilt and speed.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingJetCausal`
+after `import DufetelleMath.MathematicalFinance.CIRMovingJetCausal`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingJetCausal.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Initial interval restriction of the paired physical CIR equations
 
 `dfm.finance.cir-physical-flux-solves-initial-interval` · Level B · Certified
@@ -8078,6 +8112,23 @@ after `import DufetelleMath.MathematicalFinance.CIRWeightedBandMixedProducts`. [
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirMovingCovarianceMass_bound`
 after `import DufetelleMath.MathematicalFinance.CIRMovingCovarianceMoment`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingCovarianceMoment.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Moving equations on the two physical flux spaces of the price jet system
+
+`dfm.finance.cir-moving-jet-resolution` · Level B · Certified
+
+**Hypotheses.** On a fixed band take the admissible moving surface and price paths, scalar representatives and covariance identity. The rate and vol-of-vol are positive, the gamma shape exceeds one, the energy measures are locally finite and the horizon is within the common duration.
+
+**Conclusion.** A paired graph equation realizes both conjugated diagonals and both normalized flux loads almost everywhere. It has a physical resolution with common diagonal inverse bounds and agreement on the restricted heavy flux.
+
+**Formal proof.** Use the corrected horizontal and reverse vertical test gradients. Divide the heavy tests, apply compatibility of the dual loads and local uniqueness, then feed the light rank load into the second bounded equivalence.
+
+**Scope.** The resolution acts on the two normalized flux coordinates. Price derivatives of its output are not asserted here.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirMovingJetResolution`
+after `import DufetelleMath.MathematicalFinance.CIRMovingJetResolution`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingJetResolution.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
