@@ -116,3 +116,5 @@ $1/4\le\beta(t)\le1/2$ measurable have the required order modulus
 since $z'^3-z^3\ge(z'-z)^3/4$ for $z'\ge z$. This illustrates the
 multiplier assumption only. The reference mean and score estimates
 for this example are not supplied here. No Lean check is claimed.
+
+[Time translation bounds](TIME_TRANSLATION_PEAK.md) allow order reversals under an averaged temporal modulus.
