@@ -128,3 +128,5 @@ the $3/4$ width by the mean value theorem. The factor transport
 assumption for that case is separate. Neither width follows
 from ordinary Lipschitz continuity alone. The result remains
 conditional and analytical, without Lean verification.
+
+[Entropy barrier](ENTROPY_WINDOW_BARRIER.md) treats fixed-width peaks with a quantitative logarithmic production threshold.
