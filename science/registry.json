@@ -17906,6 +17906,84 @@
         "dfm.finance.cir-moving-weighted-realization"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-frozen-flow-mass",
+      "title": "Conservation at every starting date for the moving frozen evolution",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingFrozenFlow_mass",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingFlowMass",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Use the central light chart, a price exponent at least one, the common tilt duration and the frozen form evolution satisfying the spatial generator identity.",
+      "conclusion": "The integral of any signed pivot vector against its starting finite reference equals the integral of the propagated vector against the terminal finite reference.",
+      "proof": "Construct the common stationary mass probe and apply the spatial mass identity. Test the translated evolution against its inverse exponential transform, whose paired derivative vanishes.",
+      "limits": "The finite references vary in time. The assertion does not make each reference a probability.",
+      "related": [
+        "dfm.finance.cir-moving-frozen-flow-test"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-frozen-flow-step",
+      "title": "Physical generator identity between arbitrary pricing dates",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingFrozenFlow_step",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingFlowStep",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Use the central frozen evolution with its spatial identity. Take a nonnegative vector whose propagated states are nonnegative, and an admissible joint generator test.",
+      "conclusion": "The physical generator integral is integrable on the translated interval and integrates to the exact difference of the endpoint observables under the two density measures.",
+      "proof": "Rewrite density integrals on the light pivot. Pull back the joint test, identify its dual derivative at every interior time with a spatial representative, and use the translated balance.",
+      "limits": "The input can have arbitrary nonnegative mass. No pathwise uniqueness is inferred.",
+      "related": [
+        "dfm.finance.cir-moving-frozen-flow-mass",
+        "dfm.finance.cir-moving-frozen-flow-test"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-frozen-flow-pricing",
+      "title": "Conservative positive pricing evolution for moving frozen coefficients",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingFrozenFlow_pricing",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingFlowPricing",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "In the central chart assume the homogeneous form evolution, the spatial identity, positive factor volatility and the common tolerance and duration bounds.",
+      "conclusion": "The operators restricted to the pricing interval compose, preserve positivity and signed mass, equal the identity at equal dates and satisfy the physical generator on every nonnegative input.",
+      "proof": "Combine propagation and terminal uniqueness with negative-part positivity and the mass and generator tests on translated intervals.",
+      "limits": "Identifying the orbit that supplies the calibrated family of probability laws is a separate step.",
+      "related": [
+        "dfm.finance.cir-moving-frozen-flow-mass",
+        "dfm.finance.cir-moving-frozen-flow-step",
+        "dfm.finance.cir-moving-frozen-flow-test"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

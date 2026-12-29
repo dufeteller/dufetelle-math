@@ -6772,6 +6772,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCenteredLawIntegrableCalibrat
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Conservation at every starting date for the moving frozen evolution
+
+`dfm.finance.cir-moving-frozen-flow-mass` · Level B · Certified
+
+**Hypotheses.** Use the central light chart, a price exponent at least one, the common tilt duration and the frozen form evolution satisfying the spatial generator identity.
+
+**Conclusion.** The integral of any signed pivot vector against its starting finite reference equals the integral of the propagated vector against the terminal finite reference.
+
+**Formal proof.** Construct the common stationary mass probe and apply the spatial mass identity. Test the translated evolution against its inverse exponential transform, whose paired derivative vanishes.
+
+**Scope.** The finite references vary in time. The assertion does not make each reference a probability.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingFrozenFlow_mass`
+after `import DufetelleMath.MathematicalFinance.CIRMovingFlowMass`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingFlowMass.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Conservation of original-gamma centering by the penalized moving CIR evolution
 
 `dfm.finance.cir-moving-center-propagation` · Level B · Certified
@@ -6786,6 +6803,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCenteredLawIntegrableCalibrat
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirMovingCenterPropagation`
 after `import DufetelleMath.MathematicalFinance.CIRMovingCenterPropagation`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingCenterPropagation.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Conservative positive pricing evolution for moving frozen coefficients
+
+`dfm.finance.cir-moving-frozen-flow-pricing` · Level B · Certified
+
+**Hypotheses.** In the central chart assume the homogeneous form evolution, the spatial identity, positive factor volatility and the common tolerance and duration bounds.
+
+**Conclusion.** The operators restricted to the pricing interval compose, preserve positivity and signed mass, equal the identity at equal dates and satisfy the physical generator on every nonnegative input.
+
+**Formal proof.** Combine propagation and terminal uniqueness with negative-part positivity and the mass and generator tests on translated intervals.
+
+**Scope.** Identifying the orbit that supplies the calibrated family of probability laws is a separate step.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingFrozenFlow_pricing`
+after `import DufetelleMath.MathematicalFinance.CIRMovingFlowPricing`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingFlowPricing.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
@@ -9081,6 +9115,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalPricingEvolution`. [L
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirBandSteps_generator`
 after `import DufetelleMath.MathematicalFinance.CIRBandStepsGenerator`. [Lean source](../DufetelleMath/MathematicalFinance/CIRBandStepsGenerator.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Physical generator identity between arbitrary pricing dates
+
+`dfm.finance.cir-moving-frozen-flow-step` · Level B · Certified
+
+**Hypotheses.** Use the central frozen evolution with its spatial identity. Take a nonnegative vector whose propagated states are nonnegative, and an admissible joint generator test.
+
+**Conclusion.** The physical generator integral is integrable on the translated interval and integrates to the exact difference of the endpoint observables under the two density measures.
+
+**Formal proof.** Rewrite density integrals on the light pivot. Pull back the joint test, identify its dual derivative at every interior time with a spatial representative, and use the translated balance.
+
+**Scope.** The input can have arbitrary nonnegative mass. No pathwise uniqueness is inferred.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingFrozenFlow_step`
+after `import DufetelleMath.MathematicalFinance.CIRMovingFlowStep`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingFlowStep.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
