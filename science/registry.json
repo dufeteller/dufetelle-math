@@ -17984,6 +17984,84 @@
         "dfm.finance.cir-moving-frozen-flow-test"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-frozen-flow-orbit",
+      "title": "Orbit of the conjugated reference for the moving frozen form",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingFrozenFlow_orbit",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingFlowOrbit",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "On the short time interval take the homogeneous flow for the frozen coefficients, the initial radius at most a quarter of the gamma rate, and a zero-trace time graph satisfying the signed frozen balance almost everywhere.",
+      "conclusion": "At every date the evolution from the conjugated unit equals the current conjugated unit plus the continuous signed pivot trace.",
+      "proof": "Add the differentiable reference orbit to the signed graph and cancel the potential. Identify the combined solution by the dual primitive and the initial trace, then restrict the terminal family.",
+      "limits": "The identity uses the light graph. It does not assert uniqueness for the nonlinear calibration problem.",
+      "related": [
+        "dfm.finance.cir-moving-frozen-flow-pricing"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-orbit-density",
+      "title": "Physical density after removing the exponential on the total state",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingOrbit_density",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingOrbitDensity",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Work at the central chart for a stationary price exponent at least one with a nonnegative tilt. Take a pivot vector representing the conjugated unit and an arbitrary perturbation.",
+      "conclusion": "The relative measure of one plus the transformed perturbation is exactly the relative measure of the transformed sum.",
+      "proof": "Use absolute continuity of the stationary reference with respect to the light measure. On representatives the two exponentials cancel and multiplication distributes over the sum.",
+      "limits": "This algebraic identity uses the positive-part density convention. It does not establish positivity of an arbitrary perturbation.",
+      "related": [
+        "dfm.finance.cir-moving-frozen-flow-orbit",
+        "dfm.finance.cir-moving-frozen-flow-pricing"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-frozen-flow-realized",
+      "title": "Continuous realization of all transitions for a prescribed moving signed orbit",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingFrozenFlow_realized",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingOrbitLaw",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Assume the central homogeneous form evolution with the spatial generator at every energy vector, the common tolerance and duration, the physical field identities and a signed graph solving the frozen balance with probability space-time marginals.",
+      "conclusion": "The evolution has transition kernels with a common law on continuous paths, the prescribed physical marginals, positive factor and the frozen martingale problem.",
+      "proof": "Identify the propagated conjugated unit and remove the tilt to recover the prescribed marginals. Use the conservative evolution from each date to construct the required law with its transition history.",
+      "limits": "This realizes a prescribed signed solution and does not prove uniqueness in law. The market specialization must still supply the hypotheses.",
+      "related": [
+        "dfm.finance.cir-moving-frozen-flow-orbit",
+        "dfm.finance.cir-moving-orbit-density",
+        "dfm.finance.cir-moving-frozen-flow-pricing"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

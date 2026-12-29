@@ -6925,6 +6925,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPathForwardBranches`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Continuous realization of all transitions for a prescribed moving signed orbit
+
+`dfm.finance.cir-moving-frozen-flow-realized` · Level B · Certified
+
+**Hypotheses.** Assume the central homogeneous form evolution with the spatial generator at every energy vector, the common tolerance and duration, the physical field identities and a signed graph solving the frozen balance with probability space-time marginals.
+
+**Conclusion.** The evolution has transition kernels with a common law on continuous paths, the prescribed physical marginals, positive factor and the frozen martingale problem.
+
+**Formal proof.** Identify the propagated conjugated unit and remove the tilt to recover the prescribed marginals. Use the conservative evolution from each date to construct the required law with its transition history.
+
+**Scope.** This realizes a prescribed signed solution and does not prove uniqueness in law. The market specialization must still supply the hypotheses.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingFrozenFlow_realized`
+after `import DufetelleMath.MathematicalFinance.CIRMovingOrbitLaw`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingOrbitLaw.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Continuous realization of the perturbed CIR pricing evolution
 
 `dfm.finance.cir-perturbed-continuous-path-law` · Level B · Certified
@@ -8914,6 +8931,23 @@ after `import DufetelleMath.MathematicalFinance.CIRSpatialFormContinuity`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Orbit of the conjugated reference for the moving frozen form
+
+`dfm.finance.cir-moving-frozen-flow-orbit` · Level B · Certified
+
+**Hypotheses.** On the short time interval take the homogeneous flow for the frozen coefficients, the initial radius at most a quarter of the gamma rate, and a zero-trace time graph satisfying the signed frozen balance almost everywhere.
+
+**Conclusion.** At every date the evolution from the conjugated unit equals the current conjugated unit plus the continuous signed pivot trace.
+
+**Formal proof.** Add the differentiable reference orbit to the signed graph and cancel the potential. Identify the combined solution by the dual primitive and the initial trace, then restrict the terminal family.
+
+**Scope.** The identity uses the light graph. It does not assert uniqueness for the nonlinear calibration problem.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingFrozenFlow_orbit`
+after `import DufetelleMath.MathematicalFinance.CIRMovingFlowOrbit`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingFlowOrbit.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Order-zero moving resolution across all price bands for a common market
 
 `dfm.finance.cir-moving-full-resolution` · Level B · Certified
@@ -9064,6 +9098,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingUntiltBalance`. [Lean s
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirMovingSlice_calibrated`
 after `import DufetelleMath.MathematicalFinance.CIRMovingSliceCalibration`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingSliceCalibration.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Physical density after removing the exponential on the total state
+
+`dfm.finance.cir-moving-orbit-density` · Level B · Certified
+
+**Hypotheses.** Work at the central chart for a stationary price exponent at least one with a nonnegative tilt. Take a pivot vector representing the conjugated unit and an arbitrary perturbation.
+
+**Conclusion.** The relative measure of one plus the transformed perturbation is exactly the relative measure of the transformed sum.
+
+**Formal proof.** Use absolute continuity of the stationary reference with respect to the light measure. On representatives the two exponentials cancel and multiplication distributes over the sum.
+
+**Scope.** This algebraic identity uses the positive-part density convention. It does not establish positivity of an arbitrary perturbation.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingOrbit_density`
+after `import DufetelleMath.MathematicalFinance.CIRMovingOrbitDensity`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingOrbitDensity.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
