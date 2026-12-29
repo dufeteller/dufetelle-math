@@ -120,3 +120,5 @@ The proof trades a global spatial transport assumption for spatial
 moment moduli and a temporal test on $n$ at scale $t^2$. These
 remain extra conditions, as do the regularity and entropy inputs.
 No derivation from (H), (L), (C) alone or Lean verification is claimed.
+
+[Integrated clock on price shells](INTEGRATED_SHELL_CLOCK.md) gives an alternative without a temporal moment test under spatial peak control.
