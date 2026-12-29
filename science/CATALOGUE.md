@@ -5242,6 +5242,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingJetBase`. [Lean source]
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### A common tolerance for freezing the nonlinear current
+
+`dfm.finance.cir-moving-frozen-tolerance` · Level B · Certified
+
+**Hypotheses.** Assume gamma shape above one, positive rate, positive variance lower bound, a strict correlation gap and positive volatility of variance.
+
+**Conclusion.** One positive tolerance controls the product of the current increment budget with the price test norm by one quarter of the principal coercivity constant, simultaneously in both factor weights and at all centers.
+
+**Formal proof.** Take the maximum of one and the two products of bounds, then divide one quarter of the coercivity coefficient by this number.
+
+**Scope.** This choice alone gives no bound on a solution of the fixed point equation.
+
+Lean declaration `DufetelleMath.MathematicalFinance.exists_cirMovingTolerance`
+after `import DufetelleMath.MathematicalFinance.CIRMovingFrozenTolerance`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingFrozenTolerance.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Additional relative denominator under a joint variance perturbation
 
 `dfm.finance.cir-joint-variance-denominator` · Level B · Certified
@@ -8115,6 +8132,23 @@ after `import DufetelleMath.MathematicalFinance.CIRFullLightEvolutionPriceCenter
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Lower bound for the frozen form of the total conjugated density
+
+`dfm.finance.cir-moving-frozen-garding` · Level B · Certified
+
+**Hypotheses.** Take the bounded price and drift data at one date, an exponential weight parameter between zero and one quarter of the gamma rate, positive volatility of variance and two small scalar increments. Control the first price derivative of the first increment as well.
+
+**Conclusion.** Under the tolerance inequality the frozen form with the common mass shift dominates one quarter of the principal coercivity coefficient times the squared energy norm.
+
+**Formal proof.** Split the increment into the basic price and affine currents and the scalar derivative acting on the value component. Estimate the three terms by operator norms and absorb the resulting quadratic error.
+
+**Scope.** The scalar profiles are held fixed in this linear estimate.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingFrozenForm_garding`
+after `import DufetelleMath.MathematicalFinance.CIRMovingFrozenForm`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingFrozenForm.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Marginals of the price observation from the perturbed total trace
 
 `dfm.finance.cir-perturbed-market-marginal` · Level B · Certified
@@ -8945,6 +8979,23 @@ after `import DufetelleMath.MathematicalFinance.CIRAffinePositiveProbability`. [
 
 Lean declaration `DufetelleMath.MathematicalFinance.ae_nonneg_cirLocalDenseInitialPivotTrace`
 after `import DufetelleMath.MathematicalFinance.CIRLocalDensePivotPositivity`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLocalDensePivotPositivity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Positivity for homogeneous frozen evolutions at every date
+
+`dfm.finance.cir-moving-frozen-nonneg` · Level B · Certified
+
+**Hypotheses.** In either factor weight assume the uniform tolerance, the allowed tilt range almost everywhere in time, a homogeneous evolution with a square integrable dual derivative and a continuous pivot trace, and nonnegative initial trace.
+
+**Conclusion.** At each date the trace is nonnegative almost everywhere for the corresponding physical weight.
+
+**Formal proof.** Identify the negative part of every current and corrected test component by restriction to the negative set. Apply the negative part energy argument with the uniform lower bound for the frozen form.
+
+**Scope.** Application to the nonlinear branch requires constructing the total conjugated state and verifying the evolution and smallness assumptions.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingFrozenForm_nonneg`
+after `import DufetelleMath.MathematicalFinance.CIRMovingFrozenPositivity`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingFrozenPositivity.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

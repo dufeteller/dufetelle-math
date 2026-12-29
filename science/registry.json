@@ -16892,6 +16892,84 @@
         "dfm.finance.cir-moving-market-flux"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-frozen-tolerance",
+      "title": "A common tolerance for freezing the nonlinear current",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.exists_cirMovingTolerance",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingFrozenTolerance",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Assume gamma shape above one, positive rate, positive variance lower bound, a strict correlation gap and positive volatility of variance.",
+      "conclusion": "One positive tolerance controls the product of the current increment budget with the price test norm by one quarter of the principal coercivity constant, simultaneously in both factor weights and at all centers.",
+      "proof": "Take the maximum of one and the two products of bounds, then divide one quarter of the coercivity coefficient by this number.",
+      "limits": "This choice alone gives no bound on a solution of the fixed point equation.",
+      "related": [
+        "dfm.finance.cir-moving-additive-branch"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-frozen-garding",
+      "title": "Lower bound for the frozen form of the total conjugated density",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingFrozenForm_garding",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingFrozenForm",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Take the bounded price and drift data at one date, an exponential weight parameter between zero and one quarter of the gamma rate, positive volatility of variance and two small scalar increments. Control the first price derivative of the first increment as well.",
+      "conclusion": "Under the tolerance inequality the frozen form with the common mass shift dominates one quarter of the principal coercivity coefficient times the squared energy norm.",
+      "proof": "Split the increment into the basic price and affine currents and the scalar derivative acting on the value component. Estimate the three terms by operator norms and absorb the resulting quadratic error.",
+      "limits": "The scalar profiles are held fixed in this linear estimate.",
+      "related": [
+        "dfm.finance.cir-moving-frozen-tolerance",
+        "dfm.finance.cir-moving-additive-branch"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-frozen-nonneg",
+      "title": "Positivity for homogeneous frozen evolutions at every date",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingFrozenForm_nonneg",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingFrozenPositivity",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "In either factor weight assume the uniform tolerance, the allowed tilt range almost everywhere in time, a homogeneous evolution with a square integrable dual derivative and a continuous pivot trace, and nonnegative initial trace.",
+      "conclusion": "At each date the trace is nonnegative almost everywhere for the corresponding physical weight.",
+      "proof": "Identify the negative part of every current and corrected test component by restriction to the negative set. Apply the negative part energy argument with the uniform lower bound for the frozen form.",
+      "limits": "Application to the nonlinear branch requires constructing the total conjugated state and verifying the evolution and smallness assumptions.",
+      "related": [
+        "dfm.finance.cir-moving-frozen-tolerance",
+        "dfm.finance.cir-moving-frozen-garding",
+        "dfm.finance.cir-moving-additive-branch"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
