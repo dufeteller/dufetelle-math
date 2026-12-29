@@ -152,3 +152,5 @@ uniqueness, interpreting this threshold as infinite when $R=1$.
 This consequence retains the joint ordering, transport, bounded
 ellipticity, score and strip hypotheses. The scalar estimate alone
 does not settle nonlinear uniqueness. No Lean verification is claimed.
+
+[Freezing the terminal metric](TERMINAL_METRIC_FREEZING.md) improves the exponent at typical dates under a shape modulus.
