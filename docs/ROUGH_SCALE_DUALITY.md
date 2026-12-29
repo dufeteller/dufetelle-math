@@ -129,7 +129,18 @@ $$
 Uniform boundedness of these moments on each positive strip
 suffices for both $L^2$ and $L^1$ flux integrability since
 $|Aw|\le\|a_{\rm target}\|_\infty q(F_{2,1}+F_{2,2})$.
-For the CIR-type and exponential OU cases of the linked note
+In fact for any $k>3$ use conditional interpolation between
+orders one and $k$ instead. With $\theta=2/(k-1)$ this gives
+$F_2^2\le(E[U^k\mid X]/n)^\theta$, and therefore
+$
+ \int q^2F_2^2\,dx\le\|q\|_\infty
+ (E U^k)^\theta (E U^{-2/(k-3)})^{1-\theta}.
+$
+Here Hölder uses exponents $1/\theta,1/(1-\theta)$ and conditional
+Jensen bounds the negative power of $n$. Thus when all positive
+moments are available any strictly positive inverse moment order
+suffices for this flux check. For $k=5$ only the first inverse
+moment is needed. For the CIR-type and exponential OU cases of the linked note
 the stated mixed flux bounds follow from its formulas, and the
 source is integrable under these moment bounds. The product identity,
 trace and common normalized moment conditions are still required.
