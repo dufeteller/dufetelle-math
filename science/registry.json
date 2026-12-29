@@ -16502,6 +16502,84 @@
         "dfm.finance.cir-moving-time-operator-jets"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-initial-time-jets",
+      "title": "Uniform time operator derivatives on every initial interval with moving weights",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingInitialTimeJets",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingInitialTimeJets",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Use positive gamma rate, shape greater than one, locally finite measures at both weights and a duration bounded by the common tilt duration. Assume spatial bounds through n+1 on the seven scalar coefficients including a Lipschitz bound at the top order.",
+      "conclusion": "The two diagonal differences, two normalized flux actions and heavy rank action have simultaneous operator derivatives in displacement on the time spaces of all centers and initial intervals.",
+      "proof": "Restrict each coefficient to the initial interval and compose with time projection. Use the same tilt, speed and spatial bounds on every interval.",
+      "limits": "The derivatives concern price displacement. The time variable remains undifferentiated.",
+      "related": [
+        "dfm.finance.cir-moving-physical-rank-jets"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-initial-graph-jets",
+      "title": "Realization of the physical jet system for moving weights",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingJetSystem_of_coefficientJets",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingOperatorJets",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "In addition to the assumptions for the time operators, take the base moving family with its simultaneous band resolutions, shift identity and causal agreement.",
+      "conclusion": "The same family satisfies the physical jet system at order n with both diagonals and the heavy rank load.",
+      "proof": "Identify both zero shift equations, lift the five time paths to zero trace graphs and use covariance of the equations under price displacement.",
+      "limits": "The base family is used at order zero only. No assumption on existence of higher solutions is made.",
+      "related": [
+        "dfm.finance.cir-moving-initial-time-jets",
+        "dfm.finance.cir-moving-physical-rank-jets"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-higher-physical-inverse",
+      "title": "Higher order physical inverse for the moving linearized equations under scalar coefficient bounds",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMoving_higherPhysicalInverse",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingHigherPhysicalInverse",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Take shape greater than one, positive rate and volatility of volatility, both locally finite weights, compatible drifts and covariance, continuous bounded price paths for variance and drift, the stated time continuity and scalar jets through n+1. Use a nonnegative horizon within the common tilt duration.",
+      "conclusion": "There exists a family satisfying the moving physical equations with the simultaneous higher inverse on the native weak flux and state spaces, uniformly on initial intervals.",
+      "proof": "Use the full triangular resolution and center identities at order zero, then the translated jet system and the weak flux realization of the physical inverse.",
+      "limits": "The result concerns the linearized system. Specialization to the Sobolev reference market and the nonlinear calibrated branch require further work.",
+      "related": [
+        "dfm.finance.cir-moving-initial-time-jets",
+        "dfm.finance.cir-moving-initial-graph-jets",
+        "dfm.finance.cir-moving-physical-rank-jets"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

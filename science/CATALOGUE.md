@@ -7469,6 +7469,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingHeavyForced`. [Lean sou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Higher order physical inverse for the moving linearized equations under scalar coefficient bounds
+
+`dfm.finance.cir-moving-higher-physical-inverse` · Level B · Certified
+
+**Hypotheses.** Take shape greater than one, positive rate and volatility of volatility, both locally finite weights, compatible drifts and covariance, continuous bounded price paths for variance and drift, the stated time continuity and scalar jets through n+1. Use a nonnegative horizon within the common tilt duration.
+
+**Conclusion.** There exists a family satisfying the moving physical equations with the simultaneous higher inverse on the native weak flux and state spaces, uniformly on initial intervals.
+
+**Formal proof.** Use the full triangular resolution and center identities at order zero, then the translated jet system and the weak flux realization of the physical inverse.
+
+**Scope.** The result concerns the linearized system. Specialization to the Sobolev reference market and the nonlinear calibrated branch require further work.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMoving_higherPhysicalInverse`
+after `import DufetelleMath.MathematicalFinance.CIRMovingHigherPhysicalInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingHigherPhysicalInverse.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Higher price regularity of the local CIR evolution
 
 `dfm.finance.cir-local-physical-evolution-orbit-regularity` · Level B · Certified
@@ -9186,6 +9203,23 @@ after `import DufetelleMath.MathematicalFinance.CIRScalarMarginalInverse`. [Lean
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Realization of the physical jet system for moving weights
+
+`dfm.finance.cir-moving-initial-graph-jets` · Level B · Certified
+
+**Hypotheses.** In addition to the assumptions for the time operators, take the base moving family with its simultaneous band resolutions, shift identity and causal agreement.
+
+**Conclusion.** The same family satisfies the physical jet system at order n with both diagonals and the heavy rank load.
+
+**Formal proof.** Identify both zero shift equations, lift the five time paths to zero trace graphs and use covariance of the equations under price displacement.
+
+**Scope.** The base family is used at order zero only. No assumption on existence of higher solutions is made.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingJetSystem_of_coefficientJets`
+after `import DufetelleMath.MathematicalFinance.CIRMovingOperatorJets`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingOperatorJets.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Realization of the translated graph paths from five actions on Bochner spaces
 
 `dfm.finance.cir-moving-time-operator-jets` · Level B · Certified
@@ -10543,6 +10577,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPhysicalOr
 
 Lean declaration `DufetelleMath.MathematicalFinance.hasTimeOperatorJets_of_translatedPrice`
 after `import DufetelleMath.MathematicalFinance.CIRMovingMultiplierEstimates`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingMultiplierEstimates.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Uniform time operator derivatives on every initial interval with moving weights
+
+`dfm.finance.cir-moving-initial-time-jets` · Level B · Certified
+
+**Hypotheses.** Use positive gamma rate, shape greater than one, locally finite measures at both weights and a duration bounded by the common tilt duration. Assume spatial bounds through n+1 on the seven scalar coefficients including a Lipschitz bound at the top order.
+
+**Conclusion.** The two diagonal differences, two normalized flux actions and heavy rank action have simultaneous operator derivatives in displacement on the time spaces of all centers and initial intervals.
+
+**Formal proof.** Restrict each coefficient to the initial interval and compose with time projection. Use the same tilt, speed and spatial bounds on every interval.
+
+**Scope.** The derivatives concern price displacement. The time variable remains undifferentiated.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingInitialTimeJets`
+after `import DufetelleMath.MathematicalFinance.CIRMovingInitialTimeJets`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingInitialTimeJets.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
