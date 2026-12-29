@@ -17516,6 +17516,84 @@
         "dfm.finance.cir-moving-weak-positive-branch"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-state-forward",
+      "title": "Forward probability equation for a resolved two-weight moving state",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingState_forward",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingStateForward",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Work at the central band with the stationary price exponent above one, a regular reference variance, the corresponding drift, score and covariance identities, and the short-time light jet equation. Require a resolved light input, the scalar increment bound and positivity of the conjugated trace.",
+      "conclusion": "For every physical solution with these data the inverse-transformed central trace represents a probability curve with the prescribed initial law and the physical forward equation.",
+      "proof": "Extract the light graph from the physical state, identify both increments by the scalar representatives and freeze the signed current decomposition. Remove the time tilt in the generator and mass tests.",
+      "limits": "The scalar representatives are still inputs at this level.",
+      "related": [
+        "dfm.finance.cir-moving-untilt-forward"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-signed-forward",
+      "title": "Exact calibration and physical forward equation of a signed moving market solution",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingMarketSigned_forward",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingMarketForward",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Take the regular moving market data and bounds on the common time interval, the stationary price exponent above one, the corresponding source jets, and the central physical jet equation. Use a signed solution with small increments and a nonnegative total central trace.",
+      "conclusion": "There are two observed moment fields and two calibrated increments of the same state. Those increments satisfy the pointwise relative calibration identities and determine the coefficients of its forward probability law.",
+      "proof": "Extract the signed witnesses, match the four market fluxes, and apply the resolved probability equation to that state. Keep the two observation identities and the relative calibration relations in the conclusion.",
+      "limits": "The statement concerns the forward law and the two observed fields. It does not construct a stochastic basis.",
+      "related": [
+        "dfm.finance.cir-moving-state-forward",
+        "dfm.finance.cir-moving-untilt-forward"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-weak-forward-branch",
+      "title": "Analytic moving branch with calibrated forward probability laws",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingWeakMarket_forwardBranch",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingWeakForward",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Use the regular weak reference variance, a positive ellipticity bound, an upper bound, a fixed regular correlation separated from absolute value one, positive rate and volatility, gamma shape above one and stationary price exponent above one.",
+      "conclusion": "On a common positive initial time window the analytic branch for additive market variations has nonnegative traces and calibrated forward probability laws, uniformly on shorter initial intervals.",
+      "proof": "Preserve the analytic solution ball and attach the forward statement to each of its signed solutions. Restrict the data and the uniform source jets to the same subintervals as the physical inverse.",
+      "limits": "A forward probability curve alone does not establish a stochastic realization, uniqueness in law or the marked equations.",
+      "related": [
+        "dfm.finance.cir-moving-state-forward",
+        "dfm.finance.cir-moving-signed-forward",
+        "dfm.finance.cir-moving-untilt-forward"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

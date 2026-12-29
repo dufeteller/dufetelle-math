@@ -5616,6 +5616,23 @@ after `import DufetelleMath.MathematicalFinance.CIRPairedMarkedMoment`. [Lean so
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analytic moving branch with calibrated forward probability laws
+
+`dfm.finance.cir-moving-weak-forward-branch` · Level B · Certified
+
+**Hypotheses.** Use the regular weak reference variance, a positive ellipticity bound, an upper bound, a fixed regular correlation separated from absolute value one, positive rate and volatility, gamma shape above one and stationary price exponent above one.
+
+**Conclusion.** On a common positive initial time window the analytic branch for additive market variations has nonnegative traces and calibrated forward probability laws, uniformly on shorter initial intervals.
+
+**Formal proof.** Preserve the analytic solution ball and attach the forward statement to each of its signed solutions. Restrict the data and the uniform source jets to the same subintervals as the physical inverse.
+
+**Scope.** A forward probability curve alone does not establish a stochastic realization, uniqueness in law or the marked equations.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingWeakMarket_forwardBranch`
+after `import DufetelleMath.MathematicalFinance.CIRMovingWeakForward`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingWeakForward.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic normalized vertical source on the physical two-weight domain
 
 `dfm.finance.cir-analytic-vertical-flux` · Level B · Certified
@@ -7163,6 +7180,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingReferencePrimitive`. [L
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Exact calibration and physical forward equation of a signed moving market solution
+
+`dfm.finance.cir-moving-signed-forward` · Level B · Certified
+
+**Hypotheses.** Take the regular moving market data and bounds on the common time interval, the stationary price exponent above one, the corresponding source jets, and the central physical jet equation. Use a signed solution with small increments and a nonnegative total central trace.
+
+**Conclusion.** There are two observed moment fields and two calibrated increments of the same state. Those increments satisfy the pointwise relative calibration identities and determine the coefficients of its forward probability law.
+
+**Formal proof.** Extract the signed witnesses, match the four market fluxes, and apply the resolved probability equation to that state. Keep the two observation identities and the relative calibration relations in the conclusion.
+
+**Scope.** The statement concerns the forward law and the two observed fields. It does not construct a stochastic basis.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingMarketSigned_forward`
+after `import DufetelleMath.MathematicalFinance.CIRMovingMarketForward`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingMarketForward.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Exact cancellation of the moving rank load with the two moment fluxes
 
 `dfm.finance.cir-moving-rank-cancellation` · Level B · Certified
@@ -7449,6 +7483,23 @@ after `import DufetelleMath.MathematicalFinance.CIRCenteredTimeInverse`. [Lean s
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirGeneratorEquation_forward`
 after `import DufetelleMath.MathematicalFinance.CIRGeneratorForward`. [Lean source](../DufetelleMath/MathematicalFinance/CIRGeneratorForward.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Forward probability equation for a resolved two-weight moving state
+
+`dfm.finance.cir-moving-state-forward` · Level B · Certified
+
+**Hypotheses.** Work at the central band with the stationary price exponent above one, a regular reference variance, the corresponding drift, score and covariance identities, and the short-time light jet equation. Require a resolved light input, the scalar increment bound and positivity of the conjugated trace.
+
+**Conclusion.** For every physical solution with these data the inverse-transformed central trace represents a probability curve with the prescribed initial law and the physical forward equation.
+
+**Formal proof.** Extract the light graph from the physical state, identify both increments by the scalar representatives and freeze the signed current decomposition. Remove the time tilt in the generator and mass tests.
+
+**Scope.** The scalar representatives are still inputs at this level.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingState_forward`
+after `import DufetelleMath.MathematicalFinance.CIRMovingStateForward`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingStateForward.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
