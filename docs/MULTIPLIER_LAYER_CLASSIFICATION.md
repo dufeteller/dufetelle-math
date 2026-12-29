@@ -156,3 +156,5 @@ then identify trajectory laws after equality at each date.
 The test (1) and the other analytic inputs remain additional.
 This classification does not exclude the off-mean mixture under
 (H), (L), (C) alone and has not been verified in Lean.
+
+[Weighted joint flatness](WEIGHTED_JOINT_FLATNESS.md) controls the same-draw score cost without the fourth moment test.
