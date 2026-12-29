@@ -152,3 +152,5 @@ as in the linked proof.
 This controls a quadratic error after the small-time limit. There
 is no claim of equality for fixed price radius, of positive-time
 uniqueness, or of Lean verification.
+
+[Positive-time price cells](FINITE_TIME_CONDITIONAL_CELLS.md) gives uniform tail and moment estimates before taking any limit.
