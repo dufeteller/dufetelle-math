@@ -242,3 +242,5 @@ This removes the conditional derivative assumption in this setting.
 It does not derive reference transport, the global joint score bound
 or the strip assumptions from (H), (L), (C), and does not address
 unbounded or degenerate joint coefficients.
+
+[Scalar midpoint comparison](SCALAR_MIDPOINT_AFFINITY.md) replaces Wasserstein transport by two scalar tests.
