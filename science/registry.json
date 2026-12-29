@@ -17126,6 +17126,84 @@
         "dfm.finance.cir-moving-balance-nonneg"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-rank-cancellation",
+      "title": "Exact cancellation of the moving rank load with the two moment fluxes",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingRankCancellation",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingRankCancellation",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "In the light graph use the admissible tilt range, the original bounded continuous price score and its band correction. Assume the equation with the physical rank load and the two indicated rank flux values built from the same state.",
+      "conclusion": "The two rank contributions cancel against every energy test, leaving the signed balance with the remaining source.",
+      "proof": "At zero tilt separate the price flux and the half-covariance contribution using the constant-factor rank profile. Transfer that identity by density of the inverse tilt and identify the two exponential factor fibres before canceling.",
+      "limits": "The rank source values and the ranked equation must be verified for the solution under study.",
+      "related": [
+        "dfm.finance.cir-moving-signed-freeze"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-projected-read",
+      "title": "Moment and price derivative of the projected physical deviation",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingRead_projected",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingReadProjection",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Let the tilt be continuous with positive lower bound. On a continuous light energy graph let two scalar weak jets agree at order zero with the reversed gamma observations for mass and normalized factor.",
+      "conclusion": "At almost every date the two moments of the projected inverse-tilted state are exactly the differences of the two scalar values and their first weak price derivatives.",
+      "proof": "Move the reversed exponential to the state in the original gamma pairing. Recover the price derivative from weak tests and use the exact moments of the constant marginal lift.",
+      "limits": "The conclusion concerns the first two spatial coordinates at almost every date.",
+      "related": [
+        "dfm.finance.cir-moving-rank-cancellation",
+        "dfm.finance.cir-moving-signed-freeze"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-pure-pointwise",
+      "title": "Pointwise light fluxes of a moving paired pure source",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.IsCIRMovingPairedPureSource.light_pointwise_ae",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingPurePointwisePair",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Assume a paired pure source for the moving exponential fibre with measurable order-zero coefficients.",
+      "conclusion": "Both components at order zero are the stated scalar differential expressions times the exponential square-root factor, at almost every date and almost every joint price and factor point.",
+      "proof": "Use the fibre representation, measurability and Fubini, then the joint Bochner representative of the two weak flux coordinates.",
+      "limits": "This identifies the pure source. Terms depending on the state require the product source formula.",
+      "related": [
+        "dfm.finance.cir-moving-rank-cancellation",
+        "dfm.finance.cir-moving-projected-read",
+        "dfm.finance.cir-moving-signed-freeze"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
