@@ -146,3 +146,5 @@ has not been ruled out. The first moment bound, global score,
 strip conditions, bounded ellipticity and smooth autonomous
 multiplier are still extra assumptions. This is an analytical
 argument without Lean verification.
+
+[Multiplier layer classification](MULTIPLIER_LAYER_CLASSIFICATION.md) replaces the strengthened hazard test by a small-variance moment condition.
