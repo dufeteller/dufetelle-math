@@ -159,3 +159,5 @@ increasing ratio. This illustrates the limitation of the equation,
 not a realized calibrated law. The first moment derivative, (2),
 global score, multiplier time condition, bounded ellipticity and
 other strip hypotheses remain additional. No Lean check is claimed.
+
+[First moment dynamics](FIRST_MOMENT_TIME_RIGIDITY.md) eliminates the time source in the variance equation on typical dates.
