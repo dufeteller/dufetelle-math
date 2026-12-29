@@ -118,3 +118,5 @@ This is a finite window, with a threshold on the growth exponent
 for the uniqueness application. No estimate placing the general
 model below that threshold is claimed. This proof has not been
 verified in Lean.
+
+[Integrating the second excess](SECOND_EXCESS_BUDGET.md) improves both thresholds by replacing 5 with 4.
