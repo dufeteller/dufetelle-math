@@ -121,3 +121,5 @@ on sets of positive time measure violate (1), although the separate
 [periodic criterion](PERIODIC_EXTERIOR_TARGET.md) covers that target.
 This argument has not derived the joint assumptions from (H), (L),
 (C) and has not been verified in Lean.
+
+[Local score and excess](LOCAL_SCORE_EXCESS_TEST.md) gives a separate full-target criterion based on simultaneous high values.
