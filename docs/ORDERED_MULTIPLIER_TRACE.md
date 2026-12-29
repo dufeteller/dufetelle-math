@@ -134,3 +134,5 @@ The theorem above uses
 only the stated ordering. It neither implies positive-time
 uniqueness nor derives the chart condition from (H), (L), (C).
 This proof is analytical without Lean verification.
+
+[Strong tangent profiles](STRONG_PHASE_TRACE.md) gives individual convergence and a criterion for crossing levels.
