@@ -6789,6 +6789,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingCenterPropagation`. [Le
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Continuous Brownian realization from finite histories of a moving law
+
+`dfm.finance.cir-moving-history-realization` · Level B · Certified
+
+**Hypotheses.** Assume the regular frozen field, positive rate and volatility, shape above one, prescribed space-time marginals absolutely continuous relative to the product reference and a coordinate law satisfying the finite-history generator identities.
+
+**Conclusion.** There exists a continuous realization preserving the full coordinate law and all its marginals. The factor stays positive at all dates almost surely, and the canonical law carries the original correlated Brownian equations.
+
+**Formal proof.** Obtain continuous versions of the two projections using the fourth moment bound. Transfer the history identities to continuous paths, apply the CIR barrier and reconstruct the Brownian equations from compact tests.
+
+**Scope.** A one-time forward equation alone is insufficient here. This implication requires the finite-history identities.
+
+Lean declaration `DufetelleMath.MathematicalFinance.IsCIRFrozenField.of_movingHistory`
+after `import DufetelleMath.MathematicalFinance.CIRMovingHistoryLaw`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingHistoryLaw.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Continuous law on the compensated CIR market branch
 
 `dfm.finance.cir-compensated-path-branch` · Level B · Certified
@@ -9866,6 +9883,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingJetSystem`. [Lean sourc
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Regularity of the physical diffusion coefficients of a moving market
+
+`dfm.finance.cir-moving-scalar-frozen-field` · Level B · Certified
+
+**Hypotheses.** Assume positive rate, gamma shape above one, a regular reference surface with positive lower bound and strict correlation gap, the scalar jet bound and the relative calibration identities.
+
+**Conclusion.** The scalar witnesses define a bounded measurable frozen variance with positive lower bound, uniform price Lipschitz estimates and mixed coefficient given by the original correlation and the square root of this variance.
+
+**Formal proof.** Control the price derivative of the market product. Use the algebraic bounds on one plus the relative increment and its exact square-root identity. Clamp time to the prescribed interval.
+
+**Scope.** The lower bound concerns the coefficient multiplying the factor. No lower bound on the random factor is asserted.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingScalar_frozenField`
+after `import DufetelleMath.MathematicalFinance.CIRMovingScalarField`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingScalarField.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Removal of the price cutoff in the perturbed factor generator inequality
 
 `dfm.finance.cir-perturbed-factor-probes` · Level B · Certified
@@ -10815,6 +10849,23 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformPhysicalClassInverse`.
 
 Lean declaration `DufetelleMath.MathematicalFinance.cirMovingCenteredHorizontal_coercivity`
 after `import DufetelleMath.MathematicalFinance.CIRMovingHorizontalCoercivity`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingHorizontalCoercivity.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Uniform fourth moment for any coordinate realization of the moving marginal curve
+
+`dfm.finance.cir-moving-coordinate-fourth` · Level B · Certified
+
+**Hypotheses.** Let the coordinate law be a probability with the prescribed one-time distributions of a space-time probability curve.
+
+**Conclusion.** The fourth moment of one plus the absolute factor is finite and bounded uniformly in time.
+
+**Formal proof.** Use continuity of the fourth absolute moment and compactness in time, then transfer the elementary fourth power bound through the evaluation maps.
+
+**Scope.** No martingale or continuity of sample paths is assumed or obtained at this stage.
+
+Lean declaration `DufetelleMath.MathematicalFinance.HasCIRSpaceTimeLaw.coordinateFourth`
+after `import DufetelleMath.MathematicalFinance.CIRMovingCoordinateFourth`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingCoordinateFourth.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 

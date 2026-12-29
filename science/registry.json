@@ -17672,6 +17672,84 @@
         "dfm.finance.cir-moving-weak-forward-branch"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-scalar-frozen-field",
+      "title": "Regularity of the physical diffusion coefficients of a moving market",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingScalar_frozenField",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingScalarField",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Assume positive rate, gamma shape above one, a regular reference surface with positive lower bound and strict correlation gap, the scalar jet bound and the relative calibration identities.",
+      "conclusion": "The scalar witnesses define a bounded measurable frozen variance with positive lower bound, uniform price Lipschitz estimates and mixed coefficient given by the original correlation and the square root of this variance.",
+      "proof": "Control the price derivative of the market product. Use the algebraic bounds on one plus the relative increment and its exact square-root identity. Clamp time to the prescribed interval.",
+      "limits": "The lower bound concerns the coefficient multiplying the factor. No lower bound on the random factor is asserted.",
+      "related": [
+        "dfm.finance.cir-moving-weak-projected-branch"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-coordinate-fourth",
+      "title": "Uniform fourth moment for any coordinate realization of the moving marginal curve",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.HasCIRSpaceTimeLaw.coordinateFourth",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingCoordinateFourth",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Let the coordinate law be a probability with the prescribed one-time distributions of a space-time probability curve.",
+      "conclusion": "The fourth moment of one plus the absolute factor is finite and bounded uniformly in time.",
+      "proof": "Use continuity of the fourth absolute moment and compactness in time, then transfer the elementary fourth power bound through the evaluation maps.",
+      "limits": "No martingale or continuity of sample paths is assumed or obtained at this stage.",
+      "related": [
+        "dfm.finance.cir-moving-scalar-frozen-field",
+        "dfm.finance.cir-moving-weak-projected-branch"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-history-realization",
+      "title": "Continuous Brownian realization from finite histories of a moving law",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.IsCIRFrozenField.of_movingHistory",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingHistoryLaw",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Assume the regular frozen field, positive rate and volatility, shape above one, prescribed space-time marginals absolutely continuous relative to the product reference and a coordinate law satisfying the finite-history generator identities.",
+      "conclusion": "There exists a continuous realization preserving the full coordinate law and all its marginals. The factor stays positive at all dates almost surely, and the canonical law carries the original correlated Brownian equations.",
+      "proof": "Obtain continuous versions of the two projections using the fourth moment bound. Transfer the history identities to continuous paths, apply the CIR barrier and reconstruct the Brownian equations from compact tests.",
+      "limits": "A one-time forward equation alone is insufficient here. This implication requires the finite-history identities.",
+      "related": [
+        "dfm.finance.cir-moving-scalar-frozen-field",
+        "dfm.finance.cir-moving-coordinate-fourth",
+        "dfm.finance.cir-moving-weak-projected-branch"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [
