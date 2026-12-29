@@ -106,3 +106,5 @@ uniqueness and continuity argument gives equality on path space.
 
 Neither (1) nor the other joint assumptions have been deduced from
 (H), (L), (C). The argument is analytical without Lean verification.
+
+[Conditional score in probability](CONDITIONAL_SCORE_IN_PROBABILITY.md) gives a separate criterion after removing the marginal score.
