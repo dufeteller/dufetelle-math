@@ -17594,6 +17594,84 @@
         "dfm.finance.cir-moving-untilt-forward"
       ],
       "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-slice-calibration",
+      "title": "Physical conditional variance in additive coordinates at one date",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingSlice_calibrated",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingSliceCalibration",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Use the stationary reference with exponent at least one, positive rate, gamma shape above one, a positive bounded measurable variance slice and a measurable variation. Require a probability slice with a nonnegative central light density, its two physical gamma observations, measurable increments satisfying the relative identities, and the space-time law.",
+      "conclusion": "The actual price marginal has relative density one plus the observed mass. Against every bounded Borel price test the joint variance projects to the sum of the reference surface and the variation.",
+      "proof": "Control integrability by the stationary price profile over the central localization weight. Apply the physical fiber identity and multiply the bounded test by the reference surface to pass from relative to additive coordinates.",
+      "limits": "This result alone does not construct the measure curve or its observations.",
+      "related": [
+        "dfm.finance.cir-moving-weak-forward-branch"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-price-marginal",
+      "title": "Weak additive price equation for the mapped joint forward law",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingPrice_marginal",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingPriceMarginal",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Assume a space-time probability curve solving the physical generator equation with the two perturbed coefficients, continuous price slices, uniform coefficient and increment bounds, and the physical calibrated slice identity at each date.",
+      "conclusion": "The pushforward by the price coordinate solves the scalar forward equation with additive variance at every date for every compact smooth price test, including time integrability of its generator.",
+      "proof": "Bound both perturbed coefficients by the triangle inequality. Use the factor cutoffs in the scalar projection theorem and simplify the rescaled conditional variance exactly.",
+      "limits": "This is a forward equation for the actual marginal. No scalar uniqueness theorem is invoked.",
+      "related": [
+        "dfm.finance.cir-moving-slice-calibration",
+        "dfm.finance.cir-moving-weak-forward-branch"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
+    },
+    {
+      "id": "dfm.finance.cir-moving-weak-projected-branch",
+      "title": "Analytic moving branch with conditional variance and additive price equation",
+      "domain": "mathematical-finance",
+      "tier": "B",
+      "name": "DufetelleMath.MathematicalFinance.cirMovingWeakMarket_projectedBranch",
+      "import_module": "DufetelleMath.MathematicalFinance.CIRMovingWeakProjection",
+      "keywords": [
+        "CIR",
+        "theorem 19.3",
+        "moving weight",
+        "closed graph",
+        "time evolution",
+        "rank one"
+      ],
+      "status": "certified",
+      "hypotheses": "Use the regular weak reference variance with positive lower and finite upper bounds, fixed regular correlation separated from absolute value one, positive rate and volatility, gamma shape above one, stationary price exponent above one and light order n+1 with n at least three.",
+      "conclusion": "On a common positive initial window the additive analytic branch gives a joint probability curve with prescribed initial law, calibrated conditional variance, explicit price marginal and weak scalar price equation. The same observations and increments work in all these identities on every shorter initial interval.",
+      "proof": "Recover both gamma moments from the untilted light trace at each date. Combine the exact slice and marginal identities with the signed forward witnesses without changing the branch, its radii or the physical inverse.",
+      "limits": "This is a statement on time marginals. A realization on path space and the marked equations require further arguments.",
+      "related": [
+        "dfm.finance.cir-moving-slice-calibration",
+        "dfm.finance.cir-moving-price-marginal",
+        "dfm.finance.cir-moving-weak-forward-branch"
+      ],
+      "guide": "docs/RECALIBRATION_V13.md"
     }
   ],
   "open_questions": [

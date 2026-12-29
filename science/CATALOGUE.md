@@ -5633,6 +5633,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingWeakForward`. [Lean sou
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Analytic moving branch with conditional variance and additive price equation
+
+`dfm.finance.cir-moving-weak-projected-branch` · Level B · Certified
+
+**Hypotheses.** Use the regular weak reference variance with positive lower and finite upper bounds, fixed regular correlation separated from absolute value one, positive rate and volatility, gamma shape above one, stationary price exponent above one and light order n+1 with n at least three.
+
+**Conclusion.** On a common positive initial window the additive analytic branch gives a joint probability curve with prescribed initial law, calibrated conditional variance, explicit price marginal and weak scalar price equation. The same observations and increments work in all these identities on every shorter initial interval.
+
+**Formal proof.** Recover both gamma moments from the untilted light trace at each date. Combine the exact slice and marginal identities with the signed forward witnesses without changing the branch, its radii or the physical inverse.
+
+**Scope.** This is a statement on time marginals. A realization on path space and the marked equations require further arguments.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingWeakMarket_projectedBranch`
+after `import DufetelleMath.MathematicalFinance.CIRMovingWeakProjection`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingWeakProjection.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Analytic normalized vertical source on the physical two-weight domain
 
 `dfm.finance.cir-analytic-vertical-flux` · Level B · Certified
@@ -8931,6 +8948,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingUntiltBalance`. [Lean s
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
+### Physical conditional variance in additive coordinates at one date
+
+`dfm.finance.cir-moving-slice-calibration` · Level B · Certified
+
+**Hypotheses.** Use the stationary reference with exponent at least one, positive rate, gamma shape above one, a positive bounded measurable variance slice and a measurable variation. Require a probability slice with a nonnegative central light density, its two physical gamma observations, measurable increments satisfying the relative identities, and the space-time law.
+
+**Conclusion.** The actual price marginal has relative density one plus the observed mass. Against every bounded Borel price test the joint variance projects to the sum of the reference surface and the variation.
+
+**Formal proof.** Control integrability by the stationary price profile over the central localization weight. Apply the physical fiber identity and multiply the bounded test by the reference surface to pass from relative to additive coordinates.
+
+**Scope.** This result alone does not construct the measure curve or its observations.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingSlice_calibrated`
+after `import DufetelleMath.MathematicalFinance.CIRMovingSliceCalibration`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingSliceCalibration.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
 ### Physical forward probability law from a nonnegative frozen moving balance
 
 `dfm.finance.cir-moving-untilt-forward` · Level B · Certified
@@ -11563,6 +11597,23 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingVerticalFormDiagonal`. 
 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirTwoWeightVerticalJet`
 after `import DufetelleMath.MathematicalFinance.CIRPairedVerticalJet`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPairedVerticalJet.lean)
+
+[Related Lean applications](../docs/RECALIBRATION_V13.md)
+
+### Weak additive price equation for the mapped joint forward law
+
+`dfm.finance.cir-moving-price-marginal` · Level B · Certified
+
+**Hypotheses.** Assume a space-time probability curve solving the physical generator equation with the two perturbed coefficients, continuous price slices, uniform coefficient and increment bounds, and the physical calibrated slice identity at each date.
+
+**Conclusion.** The pushforward by the price coordinate solves the scalar forward equation with additive variance at every date for every compact smooth price test, including time integrability of its generator.
+
+**Formal proof.** Bound both perturbed coefficients by the triangle inequality. Use the factor cutoffs in the scalar projection theorem and simplify the rescaled conditional variance exactly.
+
+**Scope.** This is a forward equation for the actual marginal. No scalar uniqueness theorem is invoked.
+
+Lean declaration `DufetelleMath.MathematicalFinance.cirMovingPrice_marginal`
+after `import DufetelleMath.MathematicalFinance.CIRMovingPriceMarginal`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingPriceMarginal.lean)
 
 [Related Lean applications](../docs/RECALIBRATION_V13.md)
 
