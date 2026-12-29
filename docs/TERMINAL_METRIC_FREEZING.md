@@ -155,3 +155,5 @@ step on positive strips give the two uniqueness conclusions.
 The argument does not derive (1) from arbitrary measurable (H),
 nor the reference transport or entropy inputs from the model.
 It is analytical and has not been checked in Lean.
+
+[Local spatial ratios](LOCAL_SPATIAL_RATIOS.md) gives a separate condition without a temporal modulus.
