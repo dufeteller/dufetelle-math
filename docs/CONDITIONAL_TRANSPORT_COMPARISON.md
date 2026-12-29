@@ -134,3 +134,5 @@ An ordinary uniform Lipschitz bound in unscaled price alone does not
 supply that part of the proof. Neither this condition nor the entropy
 regularity hypotheses have been derived from (H), (L), (C).
 This is an analytical argument without Lean verification.
+
+[Polynomial price windows](POLYNOMIAL_PRICE_WINDOWS.md) removes compactification under an additional scalar tail bound.
