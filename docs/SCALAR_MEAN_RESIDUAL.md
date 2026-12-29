@@ -122,3 +122,5 @@ exterior estimate. This reduction leaves open high variance at
 prices with a large scalar score, as well as removal of the
 background regularity and ellipticity assumptions. No Lean
 verification is claimed.
+
+[A sparse variance band test](SPARSE_VARIANCE_BANDS.md) gives another sufficient condition via limiting profiles.
