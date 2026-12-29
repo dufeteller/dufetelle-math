@@ -135,3 +135,5 @@ gives a vanishing fraction under (1). Boundedness of $v$ and
 arbitrary $d>0$ give the claimed slab average. This still leaves
 a finite window for fixed $\alpha<1$. No Lean verification is
 claimed.
+
+[Ordered profiles](ORDERED_BACKWARD_PEAK.md) permit measurable time dependence and Lipschitz factor tests.
