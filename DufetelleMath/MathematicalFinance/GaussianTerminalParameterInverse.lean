@@ -95,7 +95,7 @@ theorem hasDerivAt_gaussianTerminal_parameter_inverse
     rw [mul_one,mul_zero,add_zero]
 
 
-/-- The nonlinear transported density has the manuscript's first score
+/-- The nonlinear transported density has the first score
 when the terminal map and its Jacobian are differentiable in the shock parameter. -/
 theorem hasDerivAt_gaussianTerminal_density_height
     (F : ℝ → ℝ ≃o ℝ) (J : ℝ → ℝ → ℝ) {m : ℝ} (hm : 0 < m)

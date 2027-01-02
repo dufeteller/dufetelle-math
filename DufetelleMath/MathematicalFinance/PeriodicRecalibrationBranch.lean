@@ -55,8 +55,7 @@ theorem periodicCenteredSourceResidualStateDerivative_eq
 
 set_option maxHeartbeats 5000000 in
 set_option synthInstance.maxHeartbeats 140000 in
-/-- The periodic source realizes the analytic perturbation branch of
-Section 5 on the explicit radii, with the three stated derivative bounds. -/
+/-- The periodic source realizes the analytic perturbation branch on the explicit radii, with the three stated derivative bounds. -/
 theorem exists_analytic_periodicRecalibrationBranch
     (a v p ρ η b sqrtc : Z (hT := hT) (s := s))
     {R B : ℝ} (hR₀ : 0 < R) (hR : R ≤ 1) (hB : 0 < B)

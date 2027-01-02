@@ -56,7 +56,7 @@ theorem iteratedDeriv_calendarTaylorPolynomial_zero
   simp [Nat.lt_succ_iff.mpr hk]
 
 /-- Exponentiating the cutoff calendar polynomial yields the global
-positive extension used for positive-date jets in §48.2. -/
+positive extension used for positive-date jets. -/
 noncomputable def positiveCalendarVarianceExtension (N : ℕ) (χ : ℝ → ℝ)
     (jet : ℕ → ℝ → ℝ) (h x : ℝ) : ℝ :=
   Real.exp (calendarTaylorPolynomial N (fun j => χ x*jet j x) h)

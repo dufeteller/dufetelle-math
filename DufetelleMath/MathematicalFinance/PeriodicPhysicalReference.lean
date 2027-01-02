@@ -363,7 +363,7 @@ theorem exists_periodicParabolicResidual_state_eq_physical
 set_option maxHeartbeats 1300000 in
 set_option synthInstance.maxHeartbeats 110000 in
 /-- An appendix estimate on the physical operator bounds the inverse
-of the state residual derivative in the actual Section 5 norm. -/
+of the state residual derivative in the actual norm. -/
 theorem periodicParabolicStateResidual_inverse_bound
     (a v p ρ η b sqrtc : Z (hT := hT) (s := s))
     (L : periodicHigherEnergyGraph 1 1 T s →L[ℝ]

@@ -125,7 +125,7 @@ private theorem abs_sub_le_bUpper {x y : ℝ} (hx : x ∈ Icc d.bLower d.bUpper)
   exact ⟨by linarith only [hx.1, hy.2, d.bLower_pos], by linarith only [hx.2, hy.1, d.bLower_pos]⟩
 
 /-- Picard iteration of the Volterra quotient constructs a measurable
-positive leverage on the manuscript's invariant band. -/
+positive leverage on the invariant band. -/
 theorem exists_measurable_market_rate :
     ∃ b : ℝ → ℝ, Measurable b ∧ (∀ t ∈ Icc 0 d.T, b t ∈ Icc d.bLower d.bUpper) ∧
       (∀ t ∈ Icc 0 d.T, b t * d.rateFactor b t = d.g t) := by

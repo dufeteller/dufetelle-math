@@ -280,7 +280,7 @@ theorem exists_periodicHigherEnergyGraph_trace_bound {Lx Ly T : ℝ}
 
 set_option maxHeartbeats 2400000 in
 set_option synthInstance.maxHeartbeats 150000 in
-/-- The sum of the three norms in the manuscript is bounded by the
+/-- The sum of the three norms is bounded by the
 higher graph norm. The continuous representative has zero trace. -/
 theorem exists_periodicHigherEnergyGraph_trace_sum_bound {Lx Ly T : ℝ} (hx : 0 < Lx) (hy : 0 < Ly)
     (hT : 0 ≤ T) (s : ℕ) :

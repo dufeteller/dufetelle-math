@@ -136,7 +136,7 @@ theorem semiStatic_upper_bound {Ω I : Type*} [MeasurableSpace Ω] [Fintype I] {
       rw [integral_add hstatic hgain, integral_fixing_gain_eq_zero hX hiX hiY hΔ hbound hmart, add_zero]
     _ ≤ _ := integral_staticHedge_le hiX hforward hi cash slope position quote hquote hcap
 
-/-- The two-fixing put case of V13, equation (18).
+/-- The two-fixing put case.
 A label chooses its fixing, so the two put strips may have unrelated strikes. -/
 theorem twoFixing_put_hedge_upper {Ω I : Type*} [MeasurableSpace Ω] [Fintype I] {μ : Measure Ω}
     [IsProbabilityMeasure μ] {X Y : Ω → ℝ} (H : ℝ → ℝ → ℝ)

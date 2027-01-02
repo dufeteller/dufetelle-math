@@ -536,4 +536,4 @@ import Foundations.Probability.ReservedNoiseKinkBound
 import Foundations.Probability.StoppedDensityMartingale
 import LSV.OrthogonalFiniteEnergyIto
 
-/-! The 580 registered V13 results listed in docs/RECALIBRATION_V13_RESULTS.tsv. -/
+/-! The 580 registered recalibration results listed in docs/RECALIBRATION_RESULTS.tsv. -/

@@ -183,7 +183,7 @@ theorem cirPointwiseStationary_localBaseGarding (ha : 0 < a)
     (fun _ => hρ t) (fun _ => hρb t) (fun _ => hd)
   exact localBaseGarding_of_score hν hr ξ j _ _ _ _ _ _ _ (Hₜ.2 false t)
 
-/-- Application with the price derivatives in §19.1. At each date the covariance
+/-- Application with the price derivatives. At each date the covariance
 representative is specified by the same clamped jet as in the source equation.
 The higher-order bound is used only to justify that the first-order supremum is finite. -/
 theorem cirPointwiseStationary_localBaseGarding_of_priceDerivatives

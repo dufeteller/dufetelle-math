@@ -11,7 +11,7 @@ https://github.com/dufeteller/dufetelle-math
 import DufetelleMath.MathematicalFinance.CIRPointwiseStationaryJetSystem
 import DufetelleMath.MathematicalFinance.CIRHigherPhysicalInverseSpace
 
-/-! The physical inverse for pointwise time-continuous correlations in §19.1. -/
+/-! The physical inverse for pointwise time-continuous correlations. -/
 
 open MeasureTheory Set
 open scoped ENNReal ContDiff

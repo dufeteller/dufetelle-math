@@ -15,7 +15,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Two-point realization of a mass and a first moment
 
-V13, §56.2 reconstructs every terminal cell between its lower endpoint
+The construction reconstructs every terminal cell between its lower endpoint
 and a common point chosen from the finite collection of live barycentres.
 This module proves the local construction with those two points as inputs,
 including the degenerate case when they coincide.

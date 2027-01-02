@@ -13,7 +13,7 @@ import DufetelleMath.MathematicalFinance.PointStartGaussianScore
 import Mathlib.Probability.Moments.Variance
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
-/-! The prescribed equal mixture of two lognormal price marginals in §26. -/
+/-! The prescribed equal mixture of two lognormal price marginals. -/
 
 open MeasureTheory ProbabilityTheory Set
 open scoped NNReal ENNReal ProbabilityTheory Topology

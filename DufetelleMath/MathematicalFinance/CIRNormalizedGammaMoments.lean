@@ -94,7 +94,7 @@ private theorem ae_nonneg_gammaMeasure (shape rate : ℝ) :
   simp [gammaPDF,gammaPDFReal,not_le.mpr hx]
 
 /-- The factor pivot controls the weighted variation displacement of a
-signed score with the sharp Cauchy–Schwarz coefficient from §18. -/
+signed score with the sharp Cauchy–Schwarz coefficient. -/
 theorem cirGammaNormalizedWeight_integral_abs_le {shape rate : ℝ} (hshape : 1 < shape) (hrate : 0 < rate)
     {f : ℝ → ℝ} (hf : MemLp f 2 (gammaMeasure shape rate)) :
     let μ := gammaMeasure shape rate

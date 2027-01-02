@@ -10,7 +10,7 @@ https://github.com/dufeteller/dufetelle-math
 
 import DufetelleMath.MathematicalFinance.TangentAppendixCurrentBudget
 
-/-! The explicit Appendix A weighted balance for smooth periodic tangent paths. -/
+/-! The explicit weighted balance for smooth periodic tangent paths. -/
 
 open MeasureTheory Set LSV LSV.CommonMarginal
 open scoped ENNReal ContDiff
@@ -83,8 +83,7 @@ theorem abs_tangentAppendixSourceTest_le (s m n : ℕ) (hmn : m + n ≤ s + 1)
     rw [ibp', abs_neg]
     exact integral_le (partialX v.val) (smooth_partialX _ v.prop.1).continuous vN.2.1 m n (by omega)
 
-/-- The factor from Cauchy-Schwarz over the source derivative indices in
-Appendix A. -/
+/-- The factor from Cauchy-Schwarz over the source derivative indices. -/
 noncomputable def tangentAppendixSourceFactor (k : ℕ) : ℝ :=
   Real.sqrt (Fintype.card (PeriodicDerivativeIndex k) : ℝ)
 
@@ -256,7 +255,7 @@ noncomputable def tangentAppendixEnergyRate (d : TorusLSVData) (k : ℕ) (dw u f
     tangentAppendixWeightTimeSum k dw u
 
 set_option maxHeartbeats 2200000 in
-/-- The full smooth spatial energy rate satisfies the Appendix A budget
+/-- The full smooth spatial energy rate satisfies the budget
 with the displayed `g₀` and `K`. This is the rate obtained by testing the
 differentiated equation. -/
 theorem tangent_appendix_energyRate_le (d : TorusLSVData) (hx : d.Lx = 1) (hy : d.Ly = 1)
@@ -519,7 +518,7 @@ theorem tangentAppendixEnergy_zero (k : ℕ) (w : ℝ × ℝ → ℝ) : tangentA
     exact (add_left_cancel ((add_zero Z).trans h)).symm
   simp [tangentAppendixEnergy, zero_diff]
 
-/-- The quantitative Appendix A bounds for a smooth zero-trace path with a
+/-- The quantitative bounds for a smooth zero-trace path with a
 uniform differential energy estimate. The energy comparison uses the
 actual inverse conditional density on each time slice. -/
 theorem tangentAppendix_energy_bounds_on_path {T K g₀ P : ℝ} (hT : 0 ≤ T) (hK : 0 ≤ K)

@@ -12,7 +12,7 @@ import DufetelleMath.MathematicalFinance.BanachNormalizedNonlinearSource
 import DufetelleMath.MathematicalFinance.PeriodicSobolevTimeOperators
 import DufetelleMath.MathematicalFinance.PeriodicSobolevTimeFractionalPowers
 
-/-! The normalized four-term periodic nonlinear source and its Section 5 norm bound. -/
+/-! The normalized four-term periodic nonlinear source and its norm bound. -/
 
 open MeasureTheory Set
 open scoped Ring
@@ -40,7 +40,7 @@ noncomputable def periodicNormalizedNonlinearSource
 
 set_option maxHeartbeats 2100000 in
 /-- Each normalized price coefficient delivers the four-factor norm
-budget of Section 5 without an adjustment to the source norm. -/
+budget without an adjustment to the source norm. -/
 theorem norm_periodicNormalizedPriceCoefficients_le (c sqrtc : Z (hT := hT) (s := s))
     (x : Fin 4 → Z (hT := hT) (s := s)) (hx : ∀ i, ‖x i‖ ≤ 1/2) :
     let Q := ‖(1 : Z (hT := hT) (s := s))‖ + 2
@@ -49,7 +49,7 @@ theorem norm_periodicNormalizedPriceCoefficients_le (c sqrtc : Z (hT := hT) (s :
   BanachLSV.norm_normalizedPriceCoefficients_le (𝕂 := ℝ) c sqrtc x hx
 
 set_option maxHeartbeats 2300000 in
-/-- The normalized source has the coefficient bound of Section 5,
+/-- The normalized source has the coefficient bound,
 with the spatial operator factor equal to one for the present norms. -/
 theorem norm_periodicNormalizedNonlinearSource_le
     (p ρ η b c sqrtc : Z (hT := hT) (s := s)) (x : Fin 4 → Z (hT := hT) (s := s))
@@ -61,7 +61,7 @@ theorem norm_periodicNormalizedNonlinearSource_le
     (norm_periodicTimeAlgebraSourceOperator_le (hT := hT) (s := s)) p ρ η b c sqrtc x hx
 
 /-- The conservative reference-data expression for the nonlinear
-source in Section 5, in the chosen graph norms. -/
+source, in the chosen graph norms. -/
 noncomputable def periodicNonlinearSourceReferenceBound
     (p ρ η b c sqrtc : Z (hT := hT) (s := s)) : ℝ :=
   BanachLSV.nonlinearSourceReferenceBound p ρ η b c sqrtc

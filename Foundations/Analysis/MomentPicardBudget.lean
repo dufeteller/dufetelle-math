@@ -31,7 +31,7 @@ noncomputable def momentPicard (A : ℝ → ι → ι → E →L[ℝ] E) (H : �
   | n+1, i, t => initial i + H • ∫ v in (0:ℝ)..t, ∑ j, A v i j (momentPicard A H initial n j v)
 
 omit [CompleteSpace E] in
-/-- The first iterate is the order-zero truncation in the manuscript. -/
+/-- The first iterate is the order-zero truncation. -/
 theorem momentPicard_one (A : ℝ → ι → ι → E →L[ℝ] E) (H : ℝ) (initial : ι → E)
     (i : ι) (t : ℝ) : momentPicard A H initial 1 i t = initial i := by
   simp [momentPicard]

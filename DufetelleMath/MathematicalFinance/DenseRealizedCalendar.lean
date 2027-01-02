@@ -57,7 +57,7 @@ theorem norm_dense_realizedCalendar_defect_le {E : Type*}
     _ = _ := by
       rw [← Finset.sum_mul,← Finset.mul_sum,sum_integral_adjacent_intervals hf]
 
-/-- An L² time source with uniform bound H yields the V13 mesh
+/-- An L² time source with uniform bound H yields the mesh
 constant C*√T*H, where T is the total calendar length. -/
 theorem norm_dense_realizedCalendar_defect_le_L2 {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]

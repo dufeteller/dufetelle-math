@@ -11,7 +11,7 @@ https://github.com/dufeteller/dufetelle-math
 import DufetelleMath.MathematicalFinance.TangentAppendixGraphComparison
 import DufetelleMath.MathematicalFinance.PeriodicHigherFibreProjection
 
-/-! Quadratic Appendix A norms on the closed periodic Sobolev graph. -/
+/-! Quadratic norms on the closed periodic Sobolev graph. -/
 
 open MeasureTheory Set LSV LSV.CommonMarginal
 open scoped ContDiff InnerProductSpace

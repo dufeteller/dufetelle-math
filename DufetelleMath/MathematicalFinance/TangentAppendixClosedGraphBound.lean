@@ -11,7 +11,7 @@ https://github.com/dufeteller/dufetelle-math
 import DufetelleMath.MathematicalFinance.TangentAppendixClosedGraphPath
 import DufetelleMath.MathematicalFinance.TangentAppendixGraphComparison
 
-/-! Explicit Appendix A estimates for the physical higher parabolic graph. -/
+/-! Explicit estimates for the physical higher parabolic graph. -/
 
 open Filter MeasureTheory Set LSV
 
@@ -44,7 +44,7 @@ theorem integrable_tangentAppendixClosedGradientNorm_sq (k : ℕ) {μ : Measure 
   exact X.integrable_sq.add Y.integrable_sq
 
 set_option maxHeartbeats 1300000 in
-/-- The spatial energy budget implies the explicit Appendix A bounds for
+/-- The spatial energy budget implies the explicit bounds for
 a solution on the closed higher time graph. -/
 theorem tangentAppendixClosedGraph_energy_bounds_of_rateBudget
     {T K g P : ℝ} (hT : 0 ≤ T) (hK : 0 ≤ K) (hg : 0 < g) (hP : 0 < P) (s : ℕ)
@@ -125,7 +125,7 @@ theorem norm_periodicSobolevHn_le_tangentAppendixClosedStateNorm (k : ℕ) (u : 
 
 set_option maxHeartbeats 1300000 in
 set_option backward.isDefEq.respectTransparency false in
-/-- The closed Appendix A state and gradient budgets give the squared
+/-- The closed state and gradient budgets give the squared
 bounds on the intermediate trace and strong value of the time graph. -/
 theorem tangentAppendixClosedGraph_squared_bounds_of_energy
     {T P L S g N : ℝ} (hT : 0 ≤ T) (s : ℕ) (u : periodicHigherEnergyGraph 1 1 T s)
@@ -209,7 +209,7 @@ theorem tangentHigherPhysicalParabolicOperator_coe {P : Type*}
 
 set_option maxHeartbeats 2700000 in
 set_option backward.isDefEq.respectTransparency false in
-/-- Uniform physical coefficient bounds give the explicit Appendix A
+/-- Uniform physical coefficient bounds give the explicit
 trace, value and strong sum estimates for the physical higher parabolic
 operator on the closed zero-marginal graph. -/
 theorem tangentAppendixClosedGraph_physical_strong_bound {Pth : Type*}

@@ -11,7 +11,7 @@ https://github.com/dufeteller/dufetelle-math
 import DufetelleMath.MathematicalFinance.RelativeCalibrationFlux
 import Mathlib.Analysis.Real.Sqrt
 
-/-! Relative square-root compensation for the mixed flux of V13, Lemma 2.1. -/
+/-! Relative square-root compensation for the mixed flux. -/
 
 open MeasureTheory
 

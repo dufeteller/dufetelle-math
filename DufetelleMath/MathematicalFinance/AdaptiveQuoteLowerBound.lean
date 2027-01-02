@@ -75,7 +75,7 @@ def Guarantees (width : I → ℝ) (signal : Model → I → ℝ) (price : Model
     |price model - p.mark reply| ≤ tolerance
 
 omit [DecidableEq I] in
-/-- V13, Proposition 57.1. A fixed complete reply box with a separating
+/-- A fixed complete reply box with a separating
 pair for every request set of size b defeats every deterministic budget-b
 policy, including a policy with its random seed fixed. -/
 theorem not_guarantees_of_common_box [Fintype I]

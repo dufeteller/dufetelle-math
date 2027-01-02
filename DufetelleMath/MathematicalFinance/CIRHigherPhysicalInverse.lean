@@ -12,7 +12,7 @@ import DufetelleMath.MathematicalFinance.CIRHigherPhysicalInverseSpace
 import DufetelleMath.MathematicalFinance.CIRCompensatedJetSystem
 import DufetelleMath.MathematicalFinance.CIRStationaryInitialJetPriceOrder
 
-/-! Higher-order causal physical inverses at the two fixed-correlation references of §19.1. -/
+/-! Higher-order causal physical inverses at the two fixed-correlation references. -/
 
 open MeasureTheory Set
 open scoped ENNReal ContDiff

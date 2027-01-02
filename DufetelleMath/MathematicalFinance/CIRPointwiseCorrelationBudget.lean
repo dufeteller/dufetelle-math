@@ -58,7 +58,7 @@ theorem cirStationaryPointwiseVarianceCap_pos (hb : 1 < b) (hν : 1 < ν) (hr : 
   cirStationaryInitialHigherPhysicalInverseCap_pos hb.le hν hr hξ hr₀ hr₁
     (cirStationaryPointwiseFirstPriceBudget_nonneg ρ)
 
-/-- Supremum-norm continuous approximations for §19.1 with the common first-order budget
+/-- Supremum-norm continuous approximations with the common first-order budget
 of the original profile. They satisfy the estimates for light order s and heavy order s−1. -/
 theorem exists_cirStationaryPointwiseApproximants (ρ : I → ℝ → ℝ)
     (ht : ∀ x, Continuous (fun t => ρ t x)) (hρb : ∀ t x, |ρ t x| ≤ r)

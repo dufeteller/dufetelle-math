@@ -46,7 +46,7 @@ noncomputable def tangentAppendixClosedEnergyRate (d : TorusLSVData) (hx : d.Lx 
 
 set_option maxHeartbeats 1300000 in
 /-- The closed spatial expression for the weighted energy rate has the
-Appendix A budget with the same explicit `g₀` and `K`. -/
+budget with the same explicit `g₀` and `K`. -/
 theorem tangent_appendix_closed_energyRate_le (d : TorusLSVData) (hx : d.Lx = 1) (hy : d.Ly = 1)
     (ρmax a₀ m₀ η₀ P J₀ M₀ M : ℝ) (hρmax : ρmax < 1)
     (hρ : ∀ z, |d.rho z| ≤ ρmax)

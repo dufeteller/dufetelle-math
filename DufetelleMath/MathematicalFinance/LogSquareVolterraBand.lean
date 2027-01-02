@@ -105,7 +105,7 @@ theorem intervalIntegrable_kernel {b : ℝ → ℝ} (hb : Measurable b)
     (mul_le_mul hcs.2 (Real.sqrt_le_sqrt hbs.2) (Real.sqrt_nonneg _) d.leverageUpper_nonneg)
 
 /-- For any nonnegative leverage in the upper band, the rate factor is
-bounded between the market lower mean and the exact upper budget in §22.2. -/
+bounded between the market lower mean and the exact upper budget. -/
 theorem rateFactor_mem {b : ℝ → ℝ} (hb : Measurable b)
     (hBound : ∀ t ∈ Icc 0 d.T, b t ∈ Icc 0 d.bUpper)
     {t : ℝ} (ht : t ∈ Icc 0 d.T) :
@@ -131,7 +131,7 @@ theorem rateFactor_mem {b : ℝ → ℝ} (hb : Measurable b)
   exact ⟨(d.m_mem t ht).1.trans (le_add_of_nonneg_right h₀),
     add_le_add (d.m_mem t ht).2 (h₁.trans (mul_le_mul_of_nonneg_right ht.2 hM))⟩
 
-/-- The manuscript's quotient iteration preserves its exact two-sided band. -/
+/-- The quotient iteration preserves its exact two-sided band. -/
 theorem update_mem {b : ℝ → ℝ} (hb : Measurable b)
     (hBound : ∀ t ∈ Icc 0 d.T, b t ∈ Icc d.bLower d.bUpper)
     {t : ℝ} (ht : t ∈ Icc 0 d.T) :

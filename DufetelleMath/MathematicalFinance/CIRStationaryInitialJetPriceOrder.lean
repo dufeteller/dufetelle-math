@@ -10,7 +10,7 @@ https://github.com/dufeteller/dufetelle-math
 
 import DufetelleMath.MathematicalFinance.CIRStationaryInitialJetSystem
 
-/-! Correlation budgets and the physical stationary system of §19.1 in manuscript order. -/
+/-! Correlation budgets and the physical stationary system. -/
 
 open MeasureTheory Set
 open scoped ENNReal ContDiff

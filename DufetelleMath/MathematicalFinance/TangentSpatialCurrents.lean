@@ -28,7 +28,7 @@ noncomputable def tangentMomentKernel (Ly : ℝ) (p v : ℝ × ℝ → ℝ) (z :
 noncomputable def tangentMomentDirection (Ly : ℝ) (k u : ℝ × ℝ → ℝ) : ℝ → ℝ :=
   marginal Ly (fun z => k z * u z)
 
-/-- The diagonal tangent profile in the manuscript's convention for `ℓ`. -/
+/-- The diagonal tangent profile in the convention for `ℓ`. -/
 theorem tangentPriceFlux_eq_momentDirection (Ly : ℝ) (p v u : ℝ × ℝ → ℝ) (a : ℝ → ℝ)
     (x y : ℝ) (hu : IntegrableOn (fun s => u (x,s)) (Icc 0 Ly))
     (hvu : IntegrableOn (fun s => v (x,s) * u (x,s)) (Icc 0 Ly))

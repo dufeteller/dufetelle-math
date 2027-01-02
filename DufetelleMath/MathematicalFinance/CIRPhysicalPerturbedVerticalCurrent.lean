@@ -11,7 +11,7 @@ https://github.com/dufeteller/dufetelle-math
 import DufetelleMath.MathematicalFinance.CIRFactorDiffusionIncrement
 import DufetelleMath.MathematicalFinance.CIRPerturbedVerticalFluxTime
 
-/-! The normalized vertical current with the manuscript's factor coefficients. -/
+/-! The normalized vertical current with the factor coefficients. -/
 
 open Filter MeasureTheory Set
 open scoped ENNReal ContDiff

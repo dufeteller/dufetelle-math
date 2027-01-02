@@ -18,7 +18,7 @@ mathematical interfaces, checked proofs and scientific documentation.
 | Use a Lean theorem | [Minimal example](#reuse-a-result-in-lean) and [import guide](docs/IMPORTS.md) |
 | Understand the calibrated models | [Model assumptions and conclusions](#lsv-theorems) |
 | Find a numbered result from the LSV calibration papers | [French and English statements mapped to Lean proofs](docs/RESULTATS_CALIBRATION.md) |
-| Explore Recalibration LSV V13 | [Scope of §19.1](docs/RECALIBRATION_V13.md) and [580 results by section](docs/RECALIBRATION_V13_RESULTS.tsv) |
+| Explore LSV recalibration | [CIR calibration](docs/RECALIBRATION.md) and [580 results](docs/RECALIBRATION_RESULTS.tsv) |
 | Retrieve and verify results from an assistant | [Local knowledge interface](AI/README.md) |
 | Migrate an existing proof | [Compatibility and migration](docs/MIGRATION_2.0.md) |
 
@@ -59,11 +59,10 @@ marginals. The fixed-moment law comparison establishes equality of path
 distributions in its prescribed marginal class. The nonlinear comparisons
 cover the certified regular or entropy classes on periodic domains.
 
-Version 2.5.0 integrates 580 selected scientific catalogue entries from
-Recalibration LSV V13 (572 theorems and 8 definitions), bringing the curated
-catalogue to 774 entries. Import `DufetelleMath.MathematicalFinance.RecalibrationV13`
-for the common entry point, or use the module in each [catalogue entry](docs/RECALIBRATION_V13.md).
-The selection is not a claim that the entire V13 manuscript has been formalized.
+Version 2.5.0 integrates 580 selected scientific catalogue entries on
+LSV recalibration (572 theorems and 8 definitions), bringing the curated
+catalogue to 774 entries. Import `DufetelleMath.MathematicalFinance.Recalibration`
+for the common entry point, or use the module in each [catalogue entry](docs/RECALIBRATION.md).
 
 Version 2.4.0 added [general LSV calibration](docs/CALIBRATION_V5.md)
 and [CIR calibration without the Feller condition](docs/CALIBRATION_CIR.md).

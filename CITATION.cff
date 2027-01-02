@@ -20,9 +20,8 @@ abstract: >-
   additional hypotheses. The comparison for a prescribed conditional
   mean does not establish uniqueness across different mean fields.
   Version 2.5.0 adds a selected collection of 572 theorems and 8 definitions
-  from Recalibration LSV V13, covering calibration and related mathematical
-  finance tools. The curated catalogue contains 774 entries; this is not a
-  certification of every numbered theorem in the manuscript.
+  covering LSV recalibration and related mathematical
+  finance tools. The curated catalogue contains 774 entries.
   Original material is licensed under CC BY 4.0. Identified third-party
   components retain their own licences.
 keywords:

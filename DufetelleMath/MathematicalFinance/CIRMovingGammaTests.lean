@@ -136,7 +136,7 @@ theorem integrable_cirCenteredTensor_pair {X : Type*} [MeasurableSpace X]
   dsimp only [cirCenteredTensorTest, f₀, g₀]
   ring
 
-/-- The mass matrix of the manuscript's centered tensor tests is positive
+/-- The mass matrix of the centered tensor tests is positive
 and continuous on the short time interval. Its tilted moment envelopes come
 from the reference gamma law. -/
 theorem exists_cirCenteredTensor_mass

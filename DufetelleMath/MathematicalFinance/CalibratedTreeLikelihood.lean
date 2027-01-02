@@ -244,7 +244,7 @@ theorem calibratedTree_move_ratio
   field_simp [ha,hv,hM,hS]
   ring
 
-/-- The profile range of §20.1 yields the fibre contrast `2/31` and
+/-- The profile range yields the fibre contrast `2/31` and
 the unit envelope on the signed transition multiplier. -/
 theorem calibratedTree_reference_contrast
     {v M : ℝ} (hv : v ∈ Set.Icc (31/32 : ℝ) (33/32)) (hM : M ∈ Set.Icc (31/32 : ℝ) (33/32)) :
@@ -273,7 +273,7 @@ theorem calibratedTree_reference_contrast
   rw [abs_neg,abs_of_nonneg (div_nonneg hJ₀.le hJ₁.le),div_le_iff₀ hJ₁,one_mul]
   linarith only [hJ]
 
-/-- The specific bounded factor profile of §20.1. -/
+/-- The specific bounded factor profile. -/
 theorem calibratedTree_factor_profile_mem_Icc (y : ℝ) :
     1+y/(16*(1+y^2)) ∈ Set.Icc (31/32 : ℝ) (33/32) := by
   have hy : |y| ≤ (1+y^2)/2 := by

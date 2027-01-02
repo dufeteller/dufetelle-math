@@ -132,7 +132,7 @@ def LinearProblem.ValidUpper (problem : LinearProblem I J R) (certificate : Uppe
     ≤ certificate.residualBound) ∧
   problem.dualBound certificate ≤ bound
 
-/-- Weak duality with an additive residual penalty, as in V13, §56.4, equation (17). -/
+/-- Weak duality with an additive residual penalty. -/
 theorem LinearProblem.objective_le_of_dualResidual (problem : LinearProblem I J R)
     {x : J → R} (hx : problem.Feasible x) {y cap : I → R}
     (hcap : ∀ i, (problem.rows i).support (y i) = some (cap i))

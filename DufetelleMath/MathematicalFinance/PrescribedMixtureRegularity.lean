@@ -12,7 +12,7 @@ import DufetelleMath.MathematicalFinance.QuadraticLogisticBounds
 import DufetelleMath.MathematicalFinance.PrescribedLognormalMixture
 import DufetelleMath.MathematicalFinance.PublishedSquaredReturnCalendar
 
-/-! Uniform spatial derivatives of the prescribed local variance in §26. -/
+/-! Uniform spatial derivatives of the prescribed local variance. -/
 
 open Set
 

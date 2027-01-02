@@ -18,7 +18,7 @@ import Mathlib.Tactic.FieldSimp
 The slope difference of two adjacent put spreads is the grid hat.
 A lateral column can be realized by two physical atoms with exactly the
 same mass, first moment and prices at every strike outside the cell.
-These are the local identities of V13, Theorem 54.1.
+These are the local identities.
 -/
 
 open MeasureTheory Filter Set

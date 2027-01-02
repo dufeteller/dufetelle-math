@@ -43,7 +43,7 @@ def periodicPrincipalFibreFlux (a π m C Ehalf : Coefficient) : E × E →L[ℝ]
   let centered := X - (mult π).comp (average.comp ((mult m).comp X))
   ((mult a).comp centered + (mult C).comp Y).prod ((mult Ehalf).comp Y)
 
-/-- The principal current bound `P₀` of Appendix A for the maximum norm
+/-- The principal current bound `P₀` for the maximum norm
 on the pair of derivative classes. -/
 theorem norm_periodicPrincipalFibreFlux_le (a π m C Ehalf : Coefficient) :
     ‖periodicPrincipalFibreFlux a π m C Ehalf‖ ≤ ‖a‖ * (1 + ‖π‖ * ‖m‖) + ‖C‖ + ‖Ehalf‖ := by
@@ -125,7 +125,7 @@ private def mixed (d : TorusLSVData) : Coefficient :=
 private def halfFactor (d : TorusLSVData) : Coefficient :=
   extend (fun z => d.eta z.2 ^ 2 / 2) (((d.seta.continuous.comp continuous_snd).pow 2).div_const 2)
 
-/-- The Appendix A principal current of a physical reference, acting on
+/-- The principal current of a physical reference, acting on
 arbitrary square-integrable pairs of spatial gradients. -/
 def periodicPhysicalPrincipalFlux (d : TorusLSVData) : E × E →L[ℝ] E × E :=
   periodicPrincipalFibreFlux (halfPrice d) (conditionalDensity d) (normalizedFactor d) (mixed d) (halfFactor d)

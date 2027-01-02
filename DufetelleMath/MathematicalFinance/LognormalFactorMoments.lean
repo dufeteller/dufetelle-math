@@ -57,7 +57,7 @@ private theorem integrable_normalizedLognormalFactor_pow (m : ℝ) (v : ℝ≥0)
     Integrable (fun x => normalizedLognormalFactor m v x ^ n) (gaussianReal m v) := by
   simpa only [Real.rpow_natCast] using integrable_normalizedLognormalFactor_rpow m v (n : ℝ)
 
-/-- The formula used for the inverse fourth moment in the §26 table. -/
+/-- The formula used for the inverse fourth moment. -/
 theorem inverseFourthMoment_normalizedLognormalFactor (m : ℝ) (v : ℝ≥0) :
     (∫ x, ((normalizedLognormalFactor m v x)^4)⁻¹ ∂gaussianReal m v) = Real.exp (10*(v : ℝ)) := by
   have h := integral_normalizedLognormalFactor_rpow m v (-4)

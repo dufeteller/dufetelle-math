@@ -294,7 +294,7 @@ theorem abs_putRibbon_premium_diff_sub_diagonal_le
 
 /-- The early ATM solve and the compensated wing premium block are
 followed by the causal late block. Under the market derivative budgets
-this yields the quantitative C¹,¹ inverse on the radius in §33.2. -/
+this yields the quantitative C¹,¹ inverse on the radius. -/
 theorem exists_C11_putRibbonMarketInverse_of_blocks
     {E P L : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     [NormedAddCommGroup P] [NormedSpace ℝ P] [CompleteSpace P]

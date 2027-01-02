@@ -20,7 +20,7 @@ import Mathlib.Tactic.FinCases
 
 The admissible models are probability measures on the nonnegative axis,
 with the required forward and the observed put bands. Real mixing stays
-within this market and gives the linear expectation formulas used in V13.
+within this market and gives the linear expectation formulas.
 -/
 
 open MeasureTheory Set
@@ -162,7 +162,7 @@ def filtration : Filtration (Fin 2) (inferInstance : MeasurableSpace ℝ) where
     · exact bot_le
     · rfl
 
-/-- Every admissible law gives the one-step martingale of the manuscript. -/
+/-- Every admissible law gives the one-step martingale. -/
 theorem martingale (μ : market.Law) :
     Martingale market.process filtration (μ.val : Measure ℝ) := by
   have hadapted : StronglyAdapted filtration market.process := by

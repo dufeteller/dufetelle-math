@@ -96,7 +96,7 @@ theorem periodicComplexNonlinearSourceOnIncrements_ofReal
 
 set_option maxHeartbeats 3200000 in
 set_option synthInstance.maxHeartbeats 160000 in
-/-- The Section 5 constant `H_j` bounds the operator norm of the complex Fréchet derivative
+/-- The constant `H_j` bounds the operator norm of the complex Fréchet derivative
 of order `j` throughout the closed half-ball. -/
 theorem norm_iteratedFDeriv_periodicComplexNonlinearSourceOnIncrements_le
     (a v p ρ η b sqrtc : Z (hT := hT) (s := s)) {R : ℝ} (hR₀ : 0 < R) (hR : R ≤ 1)
@@ -125,7 +125,7 @@ private noncomputable def realIncrementsEmbedding (A : Type*) [NormedAddCommGrou
 
 set_option maxHeartbeats 3200000 in
 set_option synthInstance.maxHeartbeats 160000 in
-/-- The Section 5 constant `H_j` bounds the real periodic source derivative on the
+/-- The constant `H_j` bounds the real periodic source derivative on the
 closed half-ball of field increments. -/
 theorem norm_iteratedFDeriv_periodicPhysicalNonlinearSourceOnIncrements_le
     (a v p ρ η b sqrtc : Z (hT := hT) (s := s)) {R : ℝ} (hR₀ : 0 < R) (hR : R ≤ 1)

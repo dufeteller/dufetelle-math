@@ -11,7 +11,7 @@ https://github.com/dufeteller/dufetelle-math
 import DufetelleMath.MathematicalFinance.TangentAppendixScalarBound
 import Mathlib.Analysis.Normed.Lp.ProdLp
 
-/-! The complete zero-trace parabolic graph in the sum norm of Section 5. -/
+/-! The complete zero-trace parabolic graph in the sum norm. -/
 
 open MeasureTheory Set
 open scoped ENNReal
@@ -68,7 +68,7 @@ private noncomputable def pairToOriginal : Pair hT s →L[ℝ] Yhigh T s × Y T 
 private noncomputable def pairTrace : Pair hT s →L[ℝ] H (s+1) :=
   (stateInitialTrace hT s).comp (WithLp.fstL 1 ℝ (Z hT s) (Y T s))
 
-/-- The state and its weak time derivative, with the sum norm of Section 5 and zero trace. -/
+/-- The state and its weak time derivative, with the sum norm and zero trace. -/
 noncomputable def periodicRenormalizedHigherEnergyGraph : Submodule ℝ (Pair hT s) :=
   (X T s).comap (pairToOriginal hT s).toLinearMap ⊓ (pairTrace hT s).ker
 
@@ -131,7 +131,7 @@ private theorem periodicRenormalizedToOriginal_injective :
   apply WithLp.ofLp_injective
   exact Prod.ext (congrArg PeriodicSobolevTimeAlgebra.mk (Subtype.ext (Prod.ext hrep hval))) hRate
 
-/-- The state graph equipped with the Section 5 norm has the same trajectories as the original
+/-- The state graph equipped with the norm has the same trajectories as the original
 higher graph, with equivalent Banach norms. -/
 noncomputable def periodicRenormalizedHigherEnergyGraphEquiv :
     periodicRenormalizedHigherEnergyGraph hT s ≃L[ℝ] X T s := by
@@ -141,13 +141,13 @@ noncomputable def periodicRenormalizedHigherEnergyGraphEquiv :
     (LinearMap.range_eq_top.mpr (fun u => ⟨periodicRenormalizedOfOriginal hT s u,
       periodicRenormalizedToOriginal_ofOriginal hT s u⟩))
 
-/-- The state graph reconstructed from an original trajectory carries the Appendix A norm. -/
+/-- The state graph reconstructed from an original trajectory carries the norm. -/
 theorem periodicRenormalizedOfOriginal_norm (u : X T s) :
     ‖periodicRenormalizedOfOriginal hT s u‖ = periodicHigherRenormalizedGraphNorm hT s u :=
   periodicRenormalizedHigherEnergyGraph_norm_eq hT s _
 
 /-- Transferring an invertible operator to the state space preserves its bound expressed in the
-renormalized Appendix A norm. -/
+renormalized norm. -/
 theorem periodicRenormalizedInverse_bound (L : X T s →L[ℝ] Y T s) (hL : L.IsInvertible)
     {B : ℝ} (hB : 0 ≤ B)
     (hb : ∀ f, periodicHigherRenormalizedGraphNorm hT s (L.inverse f) ≤ B * ‖f‖) :

@@ -14,7 +14,7 @@ import DufetelleMath.MathematicalFinance.OneFixingMarket
 # One-fixing put hedges and the value of a quote box
 
 A pair of pointwise static inequalities gives the before-response and
-after-response bounds in V13, equations (14) and (15).
+after-response bounds.
 -/
 
 open MeasureTheory Set

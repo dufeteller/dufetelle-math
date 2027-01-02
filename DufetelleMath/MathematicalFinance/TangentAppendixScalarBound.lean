@@ -11,8 +11,8 @@ https://github.com/dufeteller/dufetelle-math
 import DufetelleMath.MathematicalFinance.TangentAppendixScalarEnergy
 import DufetelleMath.MathematicalFinance.PeriodicSobolevTimeAlgebra
 
-/-! Explicit bounds for the scalar price component and the Appendix A
-inverse estimate in the renormalized Section 5 norm. -/
+/-! Explicit bounds for the scalar price component and the
+inverse estimate in the renormalized norm. -/
 
 open Filter LSV LSV.CommonMarginal MeasureTheory Set
 open scoped ContDiff InnerProductSpace
@@ -56,7 +56,7 @@ theorem norm_tangentHigherScalarPriceSpatialOperator_le (s : ℕ) (d : TorusLSVD
 
 set_option maxHeartbeats 3600000 in
 set_option backward.isDefEq.respectTransparency false in
-/-- Uniform local-variance bounds give the explicit Appendix A
+/-- Uniform local-variance bounds give the explicit
 constant for the scalar price equation on the lifted marginal graph. -/
 theorem tangentAppendixClosedScalarGraph_strong_bound {T a₀ : ℝ} (hT : 0 ≤ T) (ha₀ : 0 < a₀) (s : ℕ)
     (d : ℝ → TorusLSVData) (hx : ∀ t, (d t).Lx = 1)
@@ -213,7 +213,7 @@ theorem tangentAppendixClosedPhysicalMarginal_strong_bound {Pth : Type*}
 
 set_option maxHeartbeats 1500000 in
 /-- The state and continuous trace of a higher graph trajectory give
-an element of the renormalized Section 5 time algebra. -/
+an element of the renormalized time algebra. -/
 noncomputable def periodicHigherGraphToTimeAlgebra {T : ℝ} (hT : 0 ≤ T) (s : ℕ) (u : X T s) :
     PeriodicSobolevTimeAlgebra hT s := by
   let R : H (s+2) →L[ℝ] H (s+1) := periodicSobolevHnRestrict 1 1 (Nat.le_succ (s+1))
@@ -221,13 +221,13 @@ noncomputable def periodicHigherGraphToTimeAlgebra {T : ℝ} (hT : 0 ≤ T) (s :
   exact ⟨⟨(tr,u.val.1), (Analysis.mem_timeContinuousImageGraph_iff hT R tr u.val.1).mpr
     (periodicHigherContinuousTrace_spec hT s u).2⟩⟩
 
-/-- Only the state and trace receive the Section 5 algebra scaling. -/
+/-- Only the state and trace receive the algebra scaling. -/
 noncomputable def periodicHigherRenormalizedGraphNorm {T : ℝ} (hT : 0 ≤ T) (s : ℕ) (u : X T s) : ℝ :=
   ‖periodicHigherGraphToTimeAlgebra hT s u‖ + ‖u.val.2‖
 
 set_option maxHeartbeats 1700000 in
 /-- The unscaled graph sum gives the bound in the renormalized norm
-with the common Section 5 scaling factor. -/
+with the common scaling factor. -/
 theorem periodicHigherRenormalizedGraphNorm_le {T : ℝ} (hT : 0 ≤ T) (s : ℕ) (u : X T s) :
     periodicHigherRenormalizedGraphNorm hT s u ≤
       (4 * (2 : ℝ) ^ (s+2)) * periodicHigherGraphSumNorm hT s u := by
@@ -244,8 +244,8 @@ theorem periodicHigherRenormalizedGraphNorm_le {T : ℝ} (hT : 0 ≤ T) (s : ℕ
   exact (add_le_add le_rfl hd).trans_eq (by ring)
 
 set_option maxHeartbeats 2600000 in
-/-- Appendix A's reconstructed inverse estimate in the renormalized
-Section 5 graph norm. -/
+/-- Reconstructed inverse estimate in the renormalized
+graph norm. -/
 theorem tangentAppendixClosedGraph_inverse_renormalized_bound_of_marginal {T Bₐ Bᵤ K : ℝ}
     (hT : 0 ≤ T) (s : ℕ) (L : X T s →L[ℝ] Y T s) (hInv : L.IsInvertible)
     (hL : ‖L‖ ≤ K) (hBₐ : 0 ≤ Bₐ) (hBᵤ : 0 ≤ Bᵤ)

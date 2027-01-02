@@ -172,7 +172,7 @@ theorem closure_rationalPoints_strictAffineFeasible
     obtain ⟨z, hz, ht⟩ := exists_rat_seq_strictAffineFeasible A bound a b active ha hb hx
     exact mem_closure_of_tendsto ht (Eventually.of_forall fun n => ⟨z n, hz n, rfl⟩)
 
-/-- V13 Lemma 56.2 with rational approximation of the physical supremum.
+/-- Rational approximation of the physical supremum.
 For a nonempty reduced face, the relaxed optimal value is the supremum of
 physical rational values. The objective can be any continuous function. -/
 theorem reduce_rationalPolyhedron_strictFaces [DecidableEq K]

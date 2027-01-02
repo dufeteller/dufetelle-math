@@ -53,7 +53,7 @@ noncomputable def periodicRelativePriceIncrements
   BanachLSV.relativePriceIncrements (periodicTimeAlgebraFibreProjection (hT := hT) (s := s)) p v inva invv invq invA dp da dv
 
 set_option maxHeartbeats 2300000 in
-/-- The finite-radius conditions of Section 5 put the four relative
+/-- The finite-radius conditions put the four relative
 price increments in the half ball of the renormalized real algebra. -/
 theorem norm_periodicRelativePriceIncrements_le_half
     (p v inva invv invq invA dp da dv : Z (hT := hT) (s := s))
@@ -301,7 +301,7 @@ noncomputable def periodicPhysicalNonlinearSource
     (periodicPhysicalPriceCoefficient a v p) sqrtc (periodicPhysicalRelativePriceIncrements a v p da dv dp)
 
 /-- The reference bound applies to the physical-data source on the
-radius of Section 5 with the actual inverse reference fields. -/
+radius with the actual inverse reference fields. -/
 theorem norm_periodicPhysicalNonlinearSource_le_reference
     (a v p ρ η b sqrtc da dv dp dρ dη db : Z (hT := hT) (s := s))
     {R : ℝ} (hR : R ≤ 1) (hp : ‖dp‖ ≤ R) (ha : ‖da‖ ≤ R) (hv : ‖dv‖ ≤ R)

@@ -158,7 +158,7 @@ theorem integral_norm_complexVolatilityGaussianKernel_le
           (mul_le_mul_of_nonneg_left hRe (by positivity))
       _ = _ := by field_simp [hc.ne',hA.ne',hD.ne']
 
-/-- Numerical moment conditions on the entire price bidisk of §31.2. -/
+/-- Numerical moment conditions on the entire price bidisk. -/
 theorem heston_price_bidisk_moment_budget :
     let R : ℝ := 4/25
     let ρ : ℝ := -7/10
@@ -195,7 +195,7 @@ theorem hestonDyadicScoreBound_bounds : 0 ≤ hestonDyadicScoreBound ∧ hestonD
     linarith only [hm,hi]
   exact ⟨hC,hC'⟩
 
-/-- The Hölder estimate built from the manuscript's dyadic score
+/-- The Hölder estimate built from the dyadic score
 constant and the integrated factor moment is strictly below sixteen. -/
 theorem heston_price_bidisk_envelope_lt :
     let R : ℝ := 4/25

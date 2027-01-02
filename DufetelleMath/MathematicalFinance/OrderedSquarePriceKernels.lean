@@ -68,7 +68,7 @@ theorem integral_symmetric_eq_double_ordered (μ : Measure ℝ) [SFinite μ] [Nu
 
 /-- Integration of the two drift factors can be restricted to the ordered
 triangle. Applied in `L²` of the probability space, this converts the square
-of the accumulated drift to the half-moment kernel in §22.1. -/
+of the accumulated drift to the half-moment kernel. -/
 theorem sq_norm_integral_eq_double_ordered_inner {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
     (μ : Measure ℝ) [SFinite μ] [NullSingletonClass μ] (F : ℝ → H) (hF : Integrable F μ) :

@@ -145,7 +145,7 @@ theorem exists_causal_varianceCurve_fixedPoint {T : ℝ} (hT : 0 ≤ T)
     rw [hQ] at h
     simpa only [u,hCancel,w,G,varianceCurveExpScale_cancel] using h
 
-/-- The square-root update in §50 is Lipschitz in the occupation above
+/-- The square-root update is Lipschitz in the occupation above
 a strictly positive occupation floor. -/
 theorem abs_weightedVarianceClock_update_sub_le {g G a b m : ℝ}
     (hg : 0 ≤ g) (hG : g ≤ G) (hm : 0 < m) (ha : m ≤ a) (hb : m ≤ b) :

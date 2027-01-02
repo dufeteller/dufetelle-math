@@ -596,7 +596,7 @@ theorem lpNorm_tangentPriceCurrent_remainder_le_sobolev (d : TorusLSVData) (hx :
   have hR := fibreFluxDerivativeBound_le_mul m n _ _ _ N (h0 2) (h0 4) hu
   exact add_le_add (add_le_add (add_le_add (add_le_add (add_le_add hA hC) hP) hF) hQ) hR
 
-/-- The order-`s` remainder constant `R_s` in Appendix A. The sum
+/-- The order-`s` remainder constant `R_s`. The sum
 includes the two current remainders for every mixed spatial derivative. -/
 def tangentPhysicalFluxRemainderBudget (s : ℕ) (B : Fin 9 → ℕ → ℕ → ℝ) : ℝ :=
   ∑ α : PeriodicDerivativeIndex s,

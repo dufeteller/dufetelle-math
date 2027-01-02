@@ -41,7 +41,7 @@ private theorem tangentAppendixStateNorm_partialY_le_gradientNorm (k : ℕ) (u :
 
 set_option maxHeartbeats 1300000 in
 /-- The order-`k+1` graph norm of a smooth periodic field is at most the
-maximum of the Appendix A state and gradient norms at order `k`. -/
+maximum of the state and gradient norms at order `k`. -/
 theorem norm_smoothPeriodicHigherSobolevLinearMap_succ_le_tangentAppendixNorms (k : ℕ)
     (u : smoothPeriodicFunctions 1 1) :
     ‖smoothPeriodicHigherSobolevLinearMap 1 1 (k+1) u‖ ≤
@@ -69,7 +69,7 @@ theorem norm_smoothPeriodicHigherSobolevLinearMap_succ_le_tangentAppendixNorms (
           (tangentAppendixStateNorm_partialY_le_gradientNorm k u.val u.prop.1))).trans (le_max_right _ _))
 
 /-- The squared order-`k+1` graph norm is controlled by the sum of the
-squared Appendix A state and gradient norms. -/
+squared state and gradient norms. -/
 theorem norm_smoothPeriodicHigherSobolevLinearMap_succ_sq_le_tangentAppendixNorms (k : ℕ)
     (u : smoothPeriodicFunctions 1 1) :
     ‖smoothPeriodicHigherSobolevLinearMap 1 1 (k+1) u‖^2 ≤
@@ -82,7 +82,7 @@ theorem norm_smoothPeriodicHigherSobolevLinearMap_succ_sq_le_tangentAppendixNorm
   have hsq := pow_le_pow_left₀ (norm_nonneg _) (h.trans hb) 2
   rwa [Real.sq_sqrt (by positivity)] at hsq
 
-/-- The state and gradient budgets of Appendix A imply quantitative bounds
+/-- The state and gradient budgets imply quantitative bounds
 in the maximum norms of both relevant Sobolev graphs. -/
 theorem tangentAppendix_graph_bounds_of_energy {T P L S g N : ℝ} (hT : 0 ≤ T) (k : ℕ)
     (u : ℝ → smoothPeriodicFunctions 1 1)

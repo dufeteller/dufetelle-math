@@ -15,7 +15,7 @@ import Mathlib.Tactic.FieldSimp
 /-!
 # Shared butterfly mass budgets
 
-The constraints A t ≤ q of V13, Theorem 54.1 count every use of a
+The constraints A t ≤ q count every use of a
 butterfly vertex, including uses from adjacent cells. Every column
 consumes one unit of total mass. Primal and dual witnesses are checked
 in exact rational arithmetic.

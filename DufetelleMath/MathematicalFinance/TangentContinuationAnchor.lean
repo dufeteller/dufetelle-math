@@ -19,8 +19,7 @@ open scoped InnerProductSpace ContDiff
 
 namespace DufetelleMath.MathematicalFinance
 
-/-- The unit-periodic reference `(p,a,η,v,ρ,b) = (1,1,1,1,0,0)` of
-Recalibration LSV V13, Theorem 4.2. -/
+/-- The unit-periodic reference `(p,a,η,v,ρ,b) = (1,1,1,1,0,0)`. -/
 def tangentContinuationAnchorData : TorusLSVData where
   Lx := 1
   Ly := 1
@@ -180,7 +179,7 @@ theorem exists_tangent_continuation_anchor_energy {T : ℝ} (hT : 0 ≤ T)
         ⟪v.val.1,u t⟫_ℝ = ∫ s in 0..t, (f s - tangentContinuationAnchorForm (g s)) v :=
   exists_periodic_diffusion_energy zero_lt_one zero_lt_one hT _ _ (by norm_num) f hf
 
-/-- At the V13 reference the actual zero-trace parabolic operator is a
+/-- At the reference the actual zero-trace parabolic operator is a
 bounded linear isomorphism on the Bochner energy space. -/
 theorem tangentContinuationAnchorOperator_isInvertible {T : ℝ} (hT : 0 ≤ T) :
     (periodicEnergyOperator (T := T) tangentContinuationAnchorForm).IsInvertible :=

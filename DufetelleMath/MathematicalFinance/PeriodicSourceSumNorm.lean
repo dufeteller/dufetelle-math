@@ -12,7 +12,7 @@ import DufetelleMath.MathematicalFinance.PeriodicContinuousDataEmbedding
 import DufetelleMath.MathematicalFinance.PeriodicRenormalizedHigherEnergyGraph
 import DufetelleMath.MathematicalFinance.PeriodicNonlinearSourceComplex
 
-/-! The periodic source in the Section 5 sum norm on state and data. -/
+/-! The periodic source in the sum norm on state and data. -/
 
 open Metric Set
 
@@ -231,7 +231,7 @@ theorem periodicSourceOnSumIncrements_zero_data
   exact (congrArg f (periodicSumNormIncrements_stateOnly D u)).trans
     (periodicPhysicalNonlinearSourceOnIncrements_stateOnly a v p ρ η b sqrtc z)
 
-/-- The periodic source in the Section 5 norm with five continuous coefficient paths. -/
+/-- The periodic source in the norm with five continuous coefficient paths. -/
 noncomputable def periodicSourceOnContinuousData (a v p ρ η b sqrtc : Z hT s) :
     PeriodicStateDataIncrements hT s (PeriodicContinuousDataIncrements T s) → Y T s :=
   periodicSourceOnSumIncrements (periodicContinuousDataCoordinates (hT := hT) (s := s)) a v p ρ η b sqrtc
@@ -241,7 +241,7 @@ set_option maxHeartbeats 5100000 in
 set_option maxRecDepth 8192 in
 set_option synthInstance.maxHeartbeats 130000 in
 /-- The actual source with continuous coefficient data is analytic and its
-derivatives have the Section 5 Cauchy bounds in the combined sum norm. -/
+derivatives have the Cauchy bounds in the combined sum norm. -/
 theorem analyticOnNhd_and_cauchy_periodicSourceOnContinuousData
     (a v p ρ η b sqrtc : Z hT s) {R : ℝ} (hR₀ : 0 < R) (hR : R ≤ 1)
     (hra : R * ‖a⁻¹ʳ‖ ≤ 1/2) (hrv : R * ‖v⁻¹ʳ‖ ≤ 1/2)

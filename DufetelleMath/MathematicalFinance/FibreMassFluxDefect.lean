@@ -13,7 +13,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Tactic
 
-/-! Relative fibre mass balances for the weak flux remainders of §18. -/
+/-! Relative fibre mass balances for the weak flux remainders. -/
 
 open MeasureTheory
 
@@ -109,7 +109,7 @@ private theorem sqrt_mul_abs_sqrt_sub_le {U W : ℝ} (hU : 0 ≤ U) (hW : 0 ≤ 
   exact h.trans_eq hEq
 
 /-- Once the linear terms are subtracted, the diagonal, crossed and CIR
-weighted crossed defects obey the §18 fibre budgets. All inputs `DK`,
+weighted crossed defects obey the fibre budgets. All inputs `DK`,
 `DH` are the L¹ sizes of the normalized marked density changes. -/
 theorem markedFibreFluxRemainder_bounds {U W z zi G DK DH : ℝ}
     (hU : 0 ≤ U) (hW : 0 ≤ W) (hG : 0 ≤ G)

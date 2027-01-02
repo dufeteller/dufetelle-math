@@ -133,7 +133,7 @@ theorem tangentAppendixClosedPrincipalTest_on_smooth (d : TorusLSVData) (hy : d.
   exact (integral_add hx hy').symm
 
 set_option maxHeartbeats 1300000 in
-/-- The Appendix A principal spatial coercivity extends to the closed
+/-- The principal spatial coercivity extends to the closed
 higher graph on the zero-marginal subspace, with the same coefficient. -/
 theorem tangent_appendix_closed_principal_coercivity (d : TorusLSVData) (hy : d.Ly = 1)
     (ρmax a₀ m₀ η₀ P J₀ M₀ M : ℝ) (hρmax : ρmax < 1)

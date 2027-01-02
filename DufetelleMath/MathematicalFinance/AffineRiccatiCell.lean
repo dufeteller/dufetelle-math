@@ -121,7 +121,7 @@ theorem affineCellLoad_homogeneous {q p χ m ell n d : ℂ} (hd : d ≠ 0) :
   rfl
 
 /-- Subtracting the terminal-zero load gives the exact marked
-homography used in the moment calculation of §49.1. -/
+homography used in the moment calculation. -/
 theorem affineCellLoad_terminal_sub_zero {q p χ δ m ell v : ℂ}
     (hδ : δ^2 = q^2-χ*p) (hEll : δ*ell = 1-m)
     (hD₀ : affineCellDenominator q χ m ell 0 ≠ 0)

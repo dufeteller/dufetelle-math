@@ -1,26 +1,10 @@
-# Recalibration LSV V13
+# Recalibration des modèles LSV
 
-Cette sélection porte sur **580 fiches** de la branche de travail V13, dont
-572 théorèmes et 8 définitions. Le [tableau par section](RECALIBRATION_V13_RESULTS.tsv)
-relie chaque identifiant du [catalogue](../science/CATALOGUE.md) au nom Lean et
-au module qui le déclare. Le classement retient un renvoi principal par fiche.
-Les autres sections figurent dans la deuxième colonne. Une fiche peut porter sur
-un outil utilisé dans la démonstration d’un énoncé du manuscrit.
+Les [580 fiches](RECALIBRATION_RESULTS.tsv) regroupent 572 théorèmes et
+8 définitions. Chaque ligne donne l’identifiant du [catalogue](../science/CATALOGUE.md),
+le nom Lean et le module à importer.
 
-| Renvoi principal | Théorèmes | Définitions | Fiches |
-| --- | ---: | ---: | ---: |
-| §§1 à 18 | 119 | 2 | 121 |
-| §19.1 | 209 | 4 | 213 |
-| §19.2 | 42 | 0 | 42 |
-| §19.3 | 10 | 1 | 11 |
-| §19.4 | 1 | 0 | 1 |
-| Put à réinitialisation, p. 41 | 5 | 0 | 5 |
-| §§20 à 40 | 78 | 1 | 79 |
-| §§41 à 58 | 82 | 0 | 82 |
-| Annexe A | 26 | 0 | 26 |
-| **Total** | **572** | **8** | **580** |
-
-## Théorème 19.1
+## Diffusions calibrées à facteur CIR
 
 Le [linéarisé à trace nulle](../DufetelleMath/MathematicalFinance/CIRHigherPhysicalInverse.lean)
 se résout d’abord au poids léger. La solution légère intervient dans le terme
@@ -44,9 +28,7 @@ distinguent les références suivantes.
 
 L’unicité locale du point fixe porte sur la boule d’énergie. L’unicité en loi
 à coefficients gelés laisse ouverte la question de l’unicité parmi toutes
-les lois non linéaires. Les résultats des §§19.2 à 19.4 et du §50.1 ont
-chacun la portée indiquée sur leur fiche. Ce décompte ne mesure pas
-l’achèvement de toutes les preuves du manuscrit.
+les lois non linéaires.
 
 ## Utilisation
 
@@ -60,24 +42,19 @@ import Foundations.Analysis.ZeroTraceSpatialDerivative
 #check DufetelleMath.Analysis.exists_zeroTraceTimeGraph_spatialDerivative_of_differenceBound
 ```
 
-L’[import commun](../DufetelleMath/MathematicalFinance/RecalibrationV13.lean)
+L’[import commun](../DufetelleMath/MathematicalFinance/Recalibration.lean)
 donne accès aux 527 modules du tableau. Depuis la racine du dépôt, ces
 commandes contrôlent les noms, les modules, la nature des déclarations et
 leurs axiomes transitifs.
 
 ```sh
-lake build DufetelleMath.MathematicalFinance.RecalibrationV13
-lake env lean verification/RecalibrationV13.lean
-python3 scripts/check_recalibration_v13.py
+lake build DufetelleMath.MathematicalFinance.Recalibration
+lake env lean verification/Recalibration.lean
+python3 scripts/check_recalibration.py
 python3 scripts/render_science_catalogue.py --check
 ```
 
-## Provenance
+## Citation
 
-Romain Dufetelle, *DufetelleMath*, [version 2.4.0](https://doi.org/10.5281/zenodo.25682936),
-[CC BY 4.0](../LICENSE). Les ajouts V13 proviennent du commit de travail
-`cfa01520f3c6110bb715ef59aa6e8146c81f7b5b`. La version archivée identifie
-la base logicielle antérieure aux ajouts. Pour citer un résultat de ce lot,
-indiquer aussi la révision utilisée et l’identifiant permanent de la fiche.
-Le manuscrit *Recalibration LSV V13* est identifié par le SHA-256
-`d0306764d485a184200512981cf08f6f02e5390abb912dcb35db3d1175ceb188`.
+Romain Dufetelle, *DufetelleMath*, [version 2.5.0](https://doi.org/10.5281/zenodo.25728509),
+[CC BY 4.0](../LICENSE). Préciser la révision utilisée et l’identifiant de la fiche.

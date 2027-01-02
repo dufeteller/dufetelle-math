@@ -110,7 +110,7 @@ theorem bijective_of_marginal_and_kernel {R E E₀ F F₀ : Type*} [Ring R]
     abel
 
 /-- The two estimates combine with the operator norms of the projection and lift.
-For contractive projection and lift this gives the bound in the V13 appendix. -/
+For contractive projection and lift this gives the bound. -/
 theorem norm_le_of_marginal_and_kernel {𝕜 E E₀ F F₀ : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     [NormedAddCommGroup E₀] [NormedSpace 𝕜 E₀] [NormedAddCommGroup F₀] [NormedSpace 𝕜 F₀]

@@ -15,7 +15,7 @@ import Mathlib.Algebra.Order.Archimedean.Real.Basic
 /-!
 # Worst compatible price diameter and minimax marking
 
-This gives the information and decision part of V13, Theorem 53.1, for
+This gives the information and decision part, for
 arbitrary admissible models with bounded prices. At one fixing the models
 are the admissible probability laws and the signals are put expectations.
 The same result applies to two-fixing martingale laws and path signals.

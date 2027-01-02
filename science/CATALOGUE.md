@@ -39,7 +39,7 @@ index also covers structural and technical declarations.
 Lean declaration `DufetelleMath.Analysis.not_exists_halfHardy_L2_lower_bound`
 after `import Foundations.Analysis.HardyThresholdObstruction`. [Lean source](../Foundations/Analysis/HardyThresholdObstruction.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic branch for a source cut to a short initial interval
 
@@ -56,7 +56,7 @@ after `import Foundations.Analysis.HardyThresholdObstruction`. [Lean source](../
 Lean declaration `DufetelleMath.Analysis.exists_analytic_centeredSourceResidual_initial_cutoff`
 after `import Foundations.Analysis.ShortTimeSource`. [Lean source](../Foundations/Analysis/ShortTimeSource.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic branch for a source on the sum-norm product
 
@@ -73,7 +73,7 @@ after `import Foundations.Analysis.ShortTimeSource`. [Lean source](../Foundation
 Lean declaration `DufetelleMath.Analysis.exists_analytic_centeredSourceResidual_branch`
 after `import Foundations.Analysis.PreconditionedSourceBranch`. [Lean source](../Foundations/Analysis/PreconditionedSourceBranch.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic propagation with a finite sequence of marks
 
@@ -90,7 +90,7 @@ after `import Foundations.Analysis.PreconditionedSourceBranch`. [Lean source](..
 Lean declaration `DufetelleMath.Analysis.analyticOnNhd_markedLinearPropagation`
 after `import Foundations.Analysis.AnalyticMarkedPropagation`. [Lean source](../Foundations/Analysis/AnalyticMarkedPropagation.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic residual branch with its first derivative bound
 
@@ -107,7 +107,7 @@ after `import Foundations.Analysis.AnalyticMarkedPropagation`. [Lean source](../
 Lean declaration `DufetelleMath.Analysis.analyticAt_and_norm_fderiv_preconditioned_branch`
 after `import Foundations.Analysis.PreconditionedResidualRadii`. [Lean source](../Foundations/Analysis/PreconditionedResidualRadii.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic terminal payoff and its derivative by transposition
 
@@ -124,7 +124,7 @@ after `import Foundations.Analysis.PreconditionedResidualRadii`. [Lean source](.
 Lean declaration `DufetelleMath.Analysis.analytic_terminalPayoff_and_fderiv_of_branch`
 after `import Foundations.Analysis.AnalyticTerminalPayoff`. [Lean source](../Foundations/Analysis/AnalyticTerminalPayoff.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Bochner convergence in a closed finite product subspace
 
@@ -141,7 +141,7 @@ after `import Foundations.Analysis.AnalyticTerminalPayoff`. [Lean source](../Fou
 Lean declaration `DufetelleMath.Analysis.exists_bochnerPiSubmodule_of_tendsto_coordinates`
 after `import Foundations.Analysis.BochnerFiniteProduct`. [Lean source](../Foundations/Analysis/BochnerFiniteProduct.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Cauchy operator bounds for iterated Fréchet derivatives on a half-ball
 
@@ -158,7 +158,7 @@ after `import Foundations.Analysis.BochnerFiniteProduct`. [Lean source](../Found
 Lean declaration `DufetelleMath.Analysis.norm_iteratedFDeriv_le_of_complexBall`
 after `import Foundations.Analysis.ComplexCauchyBounds`. [Lean source](../Foundations/Analysis/ComplexCauchyBounds.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Compactly supported all-order time jets for one positive leverage
 
@@ -175,7 +175,7 @@ after `import Foundations.Analysis.ComplexCauchyBounds`. [Lean source](../Founda
 Lean declaration `DufetelleMath.Analysis.exists_smooth_positive_leverage_of_logTimeJets`
 after `import Foundations.Analysis.ParametricBorelExtension`. [Lean source](../Foundations/Analysis/ParametricBorelExtension.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Conjugacy and norm of the change in a transposed terminal trace
 
@@ -192,7 +192,7 @@ after `import Foundations.Analysis.ParametricBorelExtension`. [Lean source](../F
 Lean declaration `DufetelleMath.Analysis.norm_terminalTraceTransposition_sub_le`
 after `import Foundations.Analysis.TerminalTraceTransposition`. [Lean source](../Foundations/Analysis/TerminalTraceTransposition.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Density of uniform step rates in Bochner L²
 
@@ -209,7 +209,7 @@ after `import Foundations.Analysis.TerminalTraceTransposition`. [Lean source](..
 Lean declaration `DufetelleMath.Analysis.eventually_exists_timeMeshStepRate_dist_lt`
 after `import Foundations.Analysis.TimeMeshApproximation`. [Lean source](../Foundations/Analysis/TimeMeshApproximation.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Effective local inverse with a Lipschitz derivative
 
@@ -226,7 +226,7 @@ after `import Foundations.Analysis.TimeMeshApproximation`. [Lean source](../Foun
 Lean declaration `DufetelleMath.Analysis.exists_preconditioned_inverse_C11`
 after `import Foundations.Analysis.LipschitzInverseDerivative`. [Lean source](../Foundations/Analysis/LipschitzInverseDerivative.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Effective preconditioned inverse with a dual price Taylor bound
 
@@ -243,7 +243,7 @@ after `import Foundations.Analysis.LipschitzInverseDerivative`. [Lean source](..
 Lean declaration `DufetelleMath.Analysis.exists_finite_smile_calibration_with_dual_remainder`
 after `import Foundations.Analysis.PreconditionedTaylorInverse`. [Lean source](../Foundations/Analysis/PreconditionedTaylorInverse.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Exact factorial Taylor bounds on a Banach-space segment
 
@@ -260,7 +260,7 @@ after `import Foundations.Analysis.PreconditionedTaylorInverse`. [Lean source](.
 Lean declaration `DufetelleMath.Analysis.analyticOnNhd_taylor_segment_remainders`
 after `import Foundations.Analysis.TaylorSegmentRemainder`. [Lean source](../Foundations/Analysis/TaylorSegmentRemainder.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Explicit contraction radii for a centered residual with additive forcing
 
@@ -277,7 +277,7 @@ after `import Foundations.Analysis.TaylorSegmentRemainder`. [Lean source](../Fou
 Lean declaration `DufetelleMath.Analysis.exists_zero_of_centeredSourceResidual_forced_radii`
 after `import Foundations.Analysis.PreconditionedSourceBranch`. [Lean source](../Foundations/Analysis/PreconditionedSourceBranch.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Exponential resolvent bound for a bounded Volterra kernel on L-infinity
 
@@ -294,7 +294,7 @@ after `import Foundations.Analysis.PreconditionedSourceBranch`. [Lean source](..
 Lean declaration `DufetelleMath.Analysis.BoundedVolterraKernel.exists_resolvent`
 after `import Foundations.Analysis.BoundedVolterraOperator`. [Lean source](../Foundations/Analysis/BoundedVolterraOperator.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Finite ordered-integral budget for moment propagation
 
@@ -311,7 +311,7 @@ after `import Foundations.Analysis.BoundedVolterraOperator`. [Lean source](../Fo
 Lean declaration `DufetelleMath.Analysis.norm_moment_sub_picard_le`
 after `import Foundations.Analysis.MomentPicardBudget`. [Lean source](../Foundations/Analysis/MomentPicardBudget.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Fourth-order bias for a Richardson centered difference
 
@@ -328,7 +328,7 @@ after `import Foundations.Analysis.MomentPicardBudget`. [Lean source](../Foundat
 Lean declaration `DufetelleMath.Analysis.norm_richardson_centered_powerSeries_le`
 after `import Foundations.Analysis.RichardsonPowerSeries`. [Lean source](../Foundations/Analysis/RichardsonPowerSeries.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Geometric Fourier tail in two independent increment frequencies
 
@@ -345,7 +345,7 @@ after `import Foundations.Analysis.RichardsonPowerSeries`. [Lean source](../Foun
 Lean declaration `DufetelleMath.Analysis.tsum_twoFixing_increment_geometric_tail`
 after `import Foundations.Analysis.FourierIncrementTail`. [Lean source](../Foundations/Analysis/FourierIncrementTail.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Global value and rate bounds for Bochner time interpolation
 
@@ -362,7 +362,7 @@ after `import Foundations.Analysis.FourierIncrementTail`. [Lean source](../Found
 Lean declaration `DufetelleMath.Analysis.integral_uniformTimeMesh_error_sq_le`
 after `import Foundations.Analysis.TimeMeshInterpolation`. [Lean source](../Foundations/Analysis/TimeMeshInterpolation.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Hardy average in the singular price-measure pivot
 
@@ -379,7 +379,7 @@ after `import Foundations.Analysis.TimeMeshInterpolation`. [Lean source](../Foun
 Lean declaration `DufetelleMath.Analysis.weighted_hardy_sq_le`
 after `import Foundations.Analysis.WeightedCausalAverages`. [Lean source](../Foundations/Analysis/WeightedCausalAverages.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Hölder bound for the differential of a conditional implicit branch
 
@@ -396,7 +396,7 @@ after `import Foundations.Analysis.WeightedCausalAverages`. [Lean source](../Fou
 Lean declaration `DufetelleMath.Analysis.norm_implicitDerivative_sub_le_holder`
 after `import Foundations.Analysis.ImplicitHolderTransfer`. [Lean source](../Foundations/Analysis/ImplicitHolderTransfer.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Initial-time Volterra damping with a zero trace
 
@@ -413,7 +413,7 @@ after `import Foundations.Analysis.ImplicitHolderTransfer`. [Lean source](../Fou
 Lean declaration `DufetelleMath.Analysis.exists_initialVolterraWeight_of_locally_bounded`
 after `import Foundations.Analysis.InitialVolterraWeight`. [Lean source](../Foundations/Analysis/InitialVolterraWeight.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Local smooth time jets and uniform contact on a compact spatial band
 
@@ -430,7 +430,7 @@ after `import Foundations.Analysis.InitialVolterraWeight`. [Lean source](../Foun
 Lean declaration `DufetelleMath.Analysis.exists_smooth_positive_leverage_of_local_logTimeJets`
 after `import Foundations.Analysis.ParametricBorelExtension`. [Lean source](../Foundations/Analysis/ParametricBorelExtension.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Mixed variation equation of an analytic centered source branch
 
@@ -447,7 +447,7 @@ after `import Foundations.Analysis.ParametricBorelExtension`. [Lean source](../F
 Lean declaration `DufetelleMath.Analysis.centeredSourceBranch_mixed_variation_eq`
 after `import Foundations.Analysis.PreconditionedSourceBranch`. [Lean source](../Foundations/Analysis/PreconditionedSourceBranch.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Off-center compensated price enclosure
 
@@ -464,7 +464,7 @@ after `import Foundations.Analysis.PreconditionedSourceBranch`. [Lean source](..
 Lean declaration `DufetelleMath.Analysis.abs_compensated_revaluation_sub_le`
 after `import Foundations.Analysis.CompensatedPriceEnclosure`. [Lean source](../Foundations/Analysis/CompensatedPriceEnclosure.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Positive realization of finite calendar variance jets
 
@@ -481,7 +481,7 @@ after `import Foundations.Analysis.CompensatedPriceEnclosure`. [Lean source](../
 Lean declaration `DufetelleMath.Analysis.iteratedDeriv_positiveCalendarVarianceExtension_of_logJet`
 after `import Foundations.Analysis.CalendarVarianceRealization`. [Lean source](../Foundations/Analysis/CalendarVarianceRealization.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Preconditioned calibration and dual price remainder with a general modulus
 
@@ -498,7 +498,7 @@ after `import Foundations.Analysis.CalendarVarianceRealization`. [Lean source](.
 Lean declaration `DufetelleMath.Analysis.exists_preconditioned_shock_with_dual_modulus`
 after `import Foundations.Analysis.PreconditionedDualModulus`. [Lean source](../Foundations/Analysis/PreconditionedDualModulus.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Projective complexification preserves the norm of bounded linear maps
 
@@ -515,7 +515,7 @@ after `import Foundations.Analysis.PreconditionedDualModulus`. [Lean source](../
 Lean declaration `DufetelleMath.Analysis.Complexification.norm_extend`
 after `import Foundations.Analysis.ProjectiveComplexification`. [Lean source](../Foundations/Analysis/ProjectiveComplexification.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Quantitative differentiation of a contractive fixed-point branch
 
@@ -532,7 +532,7 @@ after `import Foundations.Analysis.ProjectiveComplexification`. [Lean source](..
 Lean declaration `DufetelleMath.Analysis.hasFDerivWithinAt_fixedPoint_of_quadratic_remainder`
 after `import Foundations.Analysis.ContractiveFixedPointDerivative`. [Lean source](../Foundations/Analysis/ContractiveFixedPointDerivative.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Radial capacity for preconditioned calibration
 
@@ -549,7 +549,7 @@ after `import Foundations.Analysis.ContractiveFixedPointDerivative`. [Lean sourc
 Lean declaration `DufetelleMath.Analysis.exists_calibration_of_radial_quadratic_capacity`
 after `import Foundations.Analysis.RadialCalibrationCapacity`. [Lean source](../Foundations/Analysis/RadialCalibrationCapacity.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Schur inversion and adjoint of a mixed curve and strike market
 
@@ -566,7 +566,7 @@ after `import Foundations.Analysis.RadialCalibrationCapacity`. [Lean source](../
 Lean declaration `DufetelleMath.Analysis.mixedMarketBlockEquiv`
 after `import Foundations.Analysis.MixedSchurComplement`. [Lean source](../Foundations/Analysis/MixedSchurComplement.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Schwartz exponential of a temperate exponent with quadratic decay
 
@@ -583,7 +583,7 @@ after `import Foundations.Analysis.MixedSchurComplement`. [Lean source](../Found
 Lean declaration `DufetelleMath.Analysis.schwartzExpOfQuadraticUpperBound`
 after `import Foundations.Analysis.SchwartzQuadraticExponential`. [Lean source](../Foundations/Analysis/SchwartzQuadraticExponential.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Second derivative bound for a preconditioned analytic residual branch
 
@@ -600,7 +600,7 @@ after `import Foundations.Analysis.SchwartzQuadraticExponential`. [Lean source](
 Lean declaration `DufetelleMath.Analysis.norm_iteratedFDeriv_two_preconditioned_branch_le`
 after `import Foundations.Analysis.PreconditionedResidualRadii`. [Lean source](../Foundations/Analysis/PreconditionedResidualRadii.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Short initial cutoff of a continuous Bochner source
 
@@ -617,7 +617,7 @@ after `import Foundations.Analysis.PreconditionedResidualRadii`. [Lean source](.
 Lean declaration `DufetelleMath.Analysis.exists_L2_initialIntervalSource_of_budget`
 after `import Foundations.Analysis.ShortTimeSource`. [Lean source](../Foundations/Analysis/ShortTimeSource.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Short-time inversion of the half-Hardy market operator
 
@@ -634,7 +634,7 @@ after `import Foundations.Analysis.ShortTimeSource`. [Lean source](../Foundation
 Lean declaration `DufetelleMath.Analysis.HardyTimeWeight.exists_inverse_shortTime_halfHardy`
 after `import Foundations.Analysis.HardyTimeAverage`. [Lean source](../Foundations/Analysis/HardyTimeAverage.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Signed Hessian interval for revaluation
 
@@ -651,7 +651,7 @@ after `import Foundations.Analysis.HardyTimeAverage`. [Lean source](../Foundatio
 Lean declaration `DufetelleMath.Analysis.revaluation_mem_interval_of_hessian_cells`
 after `import Foundations.Analysis.DirectionalPriceEnclosure`. [Lean source](../Foundations/Analysis/DirectionalPriceEnclosure.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Small-norm tail for the Banach-algebra exponential
 
@@ -668,7 +668,7 @@ after `import Foundations.Analysis.DirectionalPriceEnclosure`. [Lean source](../
 Lean declaration `DufetelleMath.Analysis.norm_exp_sub_partial_sum_le`
 after `import Foundations.Analysis.BanachExponentialTail`. [Lean source](../Foundations/Analysis/BanachExponentialTail.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Strong convergence of stable projected equations
 
@@ -685,7 +685,7 @@ after `import Foundations.Analysis.BanachExponentialTail`. [Lean source](../Foun
 Lean declaration `DufetelleMath.Analysis.tendsto_galerkin_of_uniform_inverse`
 after `import Foundations.Analysis.GalerkinStrongConvergence`. [Lean source](../Foundations/Analysis/GalerkinStrongConvergence.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Third derivative bound for a preconditioned analytic residual branch
 
@@ -702,7 +702,7 @@ after `import Foundations.Analysis.GalerkinStrongConvergence`. [Lean source](../
 Lean declaration `DufetelleMath.Analysis.norm_iteratedFDeriv_three_preconditioned_branch_le`
 after `import Foundations.Analysis.PreconditionedResidualRadii`. [Lean source](../Foundations/Analysis/PreconditionedResidualRadii.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Triangular recurrence for calendar variance jets
 
@@ -719,7 +719,7 @@ after `import Foundations.Analysis.PreconditionedResidualRadii`. [Lean source](.
 Lean declaration `DufetelleMath.Analysis.factorialJet_marketVariance_recursion`
 after `import Foundations.Analysis.CalendarVarianceJets`. [Lean source](../Foundations/Analysis/CalendarVarianceJets.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Unique integral Bochner adjoint of a terminal trace
 
@@ -736,7 +736,7 @@ after `import Foundations.Analysis.CalendarVarianceJets`. [Lean source](../Found
 Lean declaration `DufetelleMath.Analysis.existsUnique_terminalTraceTransposition_bochner`
 after `import Foundations.Analysis.BochnerDualRepresentation`. [Lean source](../Foundations/Analysis/BochnerDualRepresentation.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Vanishing strike fluxes with nonvanishing density responses
 
@@ -753,7 +753,7 @@ after `import Foundations.Analysis.BochnerDualRepresentation`. [Lean source](../
 Lean declaration `DufetelleMath.Analysis.exists_positive_oscillatoryStrikeFlux_perturbations`
 after `import Foundations.Analysis.OscillatoryStrikeFlux`. [Lean source](../Foundations/Analysis/OscillatoryStrikeFlux.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Weighted Fourier derivative estimate from translation differences
 
@@ -770,7 +770,7 @@ after `import Foundations.Analysis.OscillatoryStrikeFlux`. [Lean source](../Foun
 Lean declaration `DufetelleMath.Analysis.fourierDerivative_summable_of_differenceQuotient_bound`
 after `import Foundations.Analysis.FourierDifferenceQuotient`. [Lean source](../Foundations/Analysis/FourierDifferenceQuotient.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Adjoint-corrected payoff error for a nonlinear residual
 
@@ -787,7 +787,7 @@ after `import Foundations.Analysis.FourierDifferenceQuotient`. [Lean source](../
 Lean declaration `DufetelleMath.Analysis.exists_corrected_payoff_error`
 after `import Foundations.Analysis.NonlinearResidualPayoff`. [Lean source](../Foundations/Analysis/NonlinearResidualPayoff.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic binomial series in real or complex Banach algebras
 
@@ -804,7 +804,7 @@ after `import Foundations.Analysis.NonlinearResidualPayoff`. [Lean source](../Fo
 Lean declaration `DufetelleMath.Analysis.binomialSeries_hasFPowerSeriesOnBall_of_abs_le_one`
 after `import Foundations.Analysis.BanachBinomial`. [Lean source](../Foundations/Analysis/BanachBinomial.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic prices of smooth payoffs at finitely many dates
 
@@ -821,7 +821,7 @@ after `import Foundations.Analysis.BanachBinomial`. [Lean source](../Foundations
 Lean declaration `DufetelleMath.Analysis.analytic_extension_compact_payoff_of_marked_prices`
 after `import Foundations.Analysis.FourierMarkedPayoff`. [Lean source](../Foundations/Analysis/FourierMarkedPayoff.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic terminal propagation of a dense Hilbert pivot
 
@@ -838,7 +838,7 @@ after `import Foundations.Analysis.FourierMarkedPayoff`. [Lean source](../Founda
 Lean declaration `DufetelleMath.Analysis.analyticAt_denseInitialPivotTerminal`
 after `import Foundations.Analysis.AnalyticDensePivotPropagation`. [Lean source](../Foundations/Analysis/AnalyticDensePivotPropagation.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Bounded fixed-pivot inverse by Galerkin approximation
 
@@ -855,7 +855,7 @@ after `import Foundations.Analysis.AnalyticDensePivotPropagation`. [Lean source]
 Lean declaration `DufetelleMath.Analysis.exists_zeroTraceEvolutionEquiv_of_continuous_garding`
 after `import Foundations.Analysis.FixedPivotGalerkinExistence`. [Lean source](../Foundations/Analysis/FixedPivotGalerkinExistence.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Bounded smooth market jets in the complete scalar price and time graph
 
@@ -872,7 +872,7 @@ after `import Foundations.Analysis.FixedPivotGalerkinExistence`. [Lean source](.
 Lean declaration `DufetelleMath.Analysis.exists_weightedScalarPriceTimeJet_of_smooth`
 after `import Foundations.Analysis.WeightedScalarSmoothPriceTimeJet`. [Lean source](../Foundations/Analysis/WeightedScalarSmoothPriceTimeJet.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Bounded transport of finite weak jets
 
@@ -889,7 +889,7 @@ after `import Foundations.Analysis.WeightedScalarSmoothPriceTimeJet`. [Lean sour
 Lean declaration `DufetelleMath.Analysis.norm_weakFiniteJetGraphMap_le`
 after `import Foundations.Analysis.WeakFiniteJetGraphMap`. [Lean source](../Foundations/Analysis/WeakFiniteJetGraphMap.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Chebyshev–Lobatto mixed derivative tail on the physical square
 
@@ -906,7 +906,7 @@ after `import Foundations.Analysis.WeakFiniteJetGraphMap`. [Lean source](../Foun
 Lean declaration `DufetelleMath.Analysis.norm_ellipseLobattoVolatilityInterpolant_mixed_error_le`
 after `import Foundations.Analysis.ChebyshevLobattoPhysicalTensorTail`. [Lean source](../Foundations/Analysis/ChebyshevLobattoPhysicalTensorTail.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Common directional discs and the half-ball error of a marked price
 
@@ -923,7 +923,7 @@ after `import Foundations.Analysis.ChebyshevLobattoPhysicalTensorTail`. [Lean so
 Lean declaration `DufetelleMath.Analysis.IsFixedMarkedPriceAt.cauchy`
 after `import Foundations.Analysis.FixedMarkedPrice`. [Lean source](../Foundations/Analysis/FixedMarkedPrice.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Complete weighted scalar price jets with strong and square-time coordinates
 
@@ -940,7 +940,7 @@ after `import Foundations.Analysis.FixedMarkedPrice`. [Lean source](../Foundatio
 Lean declaration `DufetelleMath.Analysis.completeSpace_weightedScalarPriceTimeJet`
 after `import Foundations.Analysis.WeightedScalarPriceJet`. [Lean source](../Foundations/Analysis/WeightedScalarPriceJet.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Complex residual tube root and price error
 
@@ -957,7 +957,7 @@ after `import Foundations.Analysis.WeightedScalarPriceJet`. [Lean source](../Fou
 Lean declaration `DufetelleMath.Analysis.exists_root_and_price_bound_of_complexBall_tube`
 after `import Foundations.Analysis.ComplexResidualTube`. [Lean source](../Foundations/Analysis/ComplexResidualTube.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Continuous Hilbert pivot representative of a zero-trace Bochner graph
 
@@ -974,7 +974,7 @@ after `import Foundations.Analysis.ComplexResidualTube`. [Lean source](../Founda
 Lean declaration `DufetelleMath.Analysis.exists_continuousPivotTrace_of_zeroTraceTimeGraph`
 after `import Foundations.Analysis.ZeroTracePivotContinuity`. [Lean source](../Foundations/Analysis/ZeroTracePivotContinuity.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Dense centered Galerkin test spans from a split mean
 
@@ -991,7 +991,7 @@ after `import Foundations.Analysis.ZeroTracePivotContinuity`. [Lean source](../F
 Lean declaration `DufetelleMath.Analysis.exists_centered_galerkin_test_spans`
 after `import Foundations.Analysis.GalerkinStrongConvergence`. [Lean source](../Foundations/Analysis/GalerkinStrongConvergence.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Explicit dissipative bounds for an energy given by a time primitive
 
@@ -999,7 +999,7 @@ after `import Foundations.Analysis.GalerkinStrongConvergence`. [Lean source](../
 
 **Hypotheses.** The energy is a continuous zero-trace primitive of an integrable rate, with square-integrable gradient and source terms. Supply the almost-everywhere energy budget and a comparison of the squared state with the weighted energy.
 
-**Conclusion.** The Appendix A constants L and S bound the squared state uniformly and the squared gradient integral over the full interval.
+**Conclusion.** The constants L and S bound the squared state uniformly and the squared gradient integral over the full interval.
 
 **Formal proof.** Absorb the mixed terms pointwise and integrate. Apply the dissipative estimate to an absolutely continuous majorant built from the continuous energy and the total squared source.
 
@@ -1008,7 +1008,7 @@ after `import Foundations.Analysis.GalerkinStrongConvergence`. [Lean source](../
 Lean declaration `DufetelleMath.Analysis.dissipative_energy_bounds_of_integral_budget`
 after `import Foundations.Analysis.DissipativeEnergyBudget`. [Lean source](../Foundations/Analysis/DissipativeEnergyBudget.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Finite discrete Gronwall inequality
 
@@ -1044,7 +1044,7 @@ This result was already indexed in release 1.0.0.
 Lean declaration `DufetelleMath.Analysis.exists_expTilt_galerkin_energy_curve`
 after `import Foundations.Analysis.MovingMassGalerkin`. [Lean source](../Foundations/Analysis/MovingMassGalerkin.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Gårding energy bound with an affine initial pivot trace
 
@@ -1061,7 +1061,7 @@ after `import Foundations.Analysis.MovingMassGalerkin`. [Lean source](../Foundat
 Lean declaration `DufetelleMath.Analysis.affineZeroTracePivot_garding_budget`
 after `import Foundations.Analysis.AffineTimeGraphPivotBudget`. [Lean source](../Foundations/Analysis/AffineTimeGraphPivotBudget.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Gårding inverse for bounded actions on Bochner states
 
@@ -1078,7 +1078,7 @@ after `import Foundations.Analysis.AffineTimeGraphPivotBudget`. [Lean source](..
 Lean declaration `DufetelleMath.Analysis.isInvertible_pivotActionEvolution`
 after `import Foundations.Analysis.PivotActionInverse`. [Lean source](../Foundations/Analysis/PivotActionInverse.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Higher derivative bounds for a smooth linear equation
 
@@ -1095,7 +1095,7 @@ after `import Foundations.Analysis.PivotActionInverse`. [Lean source](../Foundat
 Lean declaration `DufetelleMath.Analysis.norm_iteratedDeriv_solution_of_linear_eq`
 after `import Foundations.Analysis.SmoothLinearEvolutionDerivativeBound`. [Lean source](../Foundations/Analysis/SmoothLinearEvolutionDerivativeBound.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Homogeneous state and trace from dense Hilbert pivot initial data
 
@@ -1112,7 +1112,7 @@ after `import Foundations.Analysis.SmoothLinearEvolutionDerivativeBound`. [Lean 
 Lean declaration `DufetelleMath.Analysis.denseInitialPivotBochnerState_spec`
 after `import Foundations.Analysis.DenseInitialPivotState`. [Lean source](../Foundations/Analysis/DenseInitialPivotState.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Integrated dissipation for finite Galerkin systems with moving mass
 
@@ -1129,7 +1129,7 @@ after `import Foundations.Analysis.DenseInitialPivotState`. [Lean source](../Fou
 Lean declaration `DufetelleMath.Analysis.exists_expTilt_galerkin_energy_bound`
 after `import Foundations.Analysis.MovingMassGalerkin`. [Lean source](../Foundations/Analysis/MovingMassGalerkin.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Linearity of observed finite derivatives of strong orbits
 
@@ -1146,7 +1146,7 @@ after `import Foundations.Analysis.MovingMassGalerkin`. [Lean source](../Foundat
 Lean declaration `DufetelleMath.Analysis.observed_iteratedDeriv_linearCombination`
 after `import Foundations.Analysis.ObservedOrbitJetLinearity`. [Lean source](../Foundations/Analysis/ObservedOrbitJetLinearity.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Lobatto interpolation error for analytic Bernstein ellipse profiles
 
@@ -1163,7 +1163,7 @@ after `import Foundations.Analysis.ObservedOrbitJetLinearity`. [Lean source](../
 Lean declaration `DufetelleMath.Analysis.ellipseLobattoInterpolant_nodes_and_error`
 after `import Foundations.Analysis.ChebyshevBernsteinEllipse`. [Lean source](../Foundations/Analysis/ChebyshevBernsteinEllipse.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Mixed Sobolev closure for interval sections
 
@@ -1195,7 +1195,7 @@ after `import Foundations.Analysis.MixedSobolevPrimitiveClosure`. [Lean source](
 Lean declaration `DufetelleMath.Analysis.norm_lightMixedPriceFluxJet_le`
 after `import Foundations.Analysis.MixedPriceJetFluxBudget`. [Lean source](../Foundations/Analysis/MixedPriceJetFluxBudget.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Neumann inversion in the periodic Sobolev time algebra
 
@@ -1212,7 +1212,7 @@ after `import Foundations.Analysis.MixedPriceJetFluxBudget`. [Lean source](../Fo
 Lean declaration `DufetelleMath.MathematicalFinance.PeriodicSobolevTimeAlgebra.isUnit_one_add_and_norm_inverse_le`
 after `import DufetelleMath.MathematicalFinance.PeriodicSobolevTimeAlgebra`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicSobolevTimeAlgebra.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Radial calibration capacity from individual quote derivatives
 
@@ -1229,7 +1229,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicSobolevTimeAlgebra`. [Le
 Lean declaration `DufetelleMath.Analysis.exists_radialCalibration_of_priceRows`
 after `import Foundations.Analysis.RadialCapacityFromPriceRows`. [Lean source](../Foundations/Analysis/RadialCapacityFromPriceRows.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Tame multiplication in the periodic Sobolev graph
 
@@ -1246,7 +1246,7 @@ after `import Foundations.Analysis.RadialCapacityFromPriceRows`. [Lean source](.
 Lean declaration `DufetelleMath.MathematicalFinance.norm_periodicUnitSobolevProduct_le`
 after `import DufetelleMath.MathematicalFinance.PeriodicUnitSobolevProduct`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicUnitSobolevProduct.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Two-fixing payoff expectations from finite Fourier–Fejér sums
 
@@ -1263,7 +1263,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicUnitSobolevProduct`. [Le
 Lean declaration `DufetelleMath.Analysis.tendsto_fourierTensorFejer_characteristic_payoff`
 after `import Foundations.Analysis.FejerTensorCharacteristicConvergence`. [Lean source](../Foundations/Analysis/FejerTensorCharacteristicConvergence.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform weighted Sobolev band trace for Hilbert-valued price states
 
@@ -1280,7 +1280,7 @@ after `import Foundations.Analysis.FejerTensorCharacteristicConvergence`. [Lean 
 Lean declaration `DufetelleMath.Analysis.exists_weightedHilbertPriceSobolevBandOperator`
 after `import Foundations.Analysis.WeightedHilbertPriceSobolevBand`. [Lean source](../Foundations/Analysis/WeightedHilbertPriceSobolevBand.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Weak Leibniz rule for absolutely continuous price jets
 
@@ -1297,7 +1297,7 @@ after `import Foundations.Analysis.WeightedHilbertPriceSobolevBand`. [Lean sourc
 Lean declaration `DufetelleMath.Analysis.scalarPriceJetProduct_AC_derivative`
 after `import Foundations.Analysis.WeakScalarPriceJetLeibniz`. [Lean source](../Foundations/Analysis/WeakScalarPriceJetLeibniz.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Weak Leibniz tests for a scalar-vector price jet
 
@@ -1314,7 +1314,7 @@ after `import Foundations.Analysis.WeakScalarPriceJetLeibniz`. [Lean source](../
 Lean declaration `DufetelleMath.Analysis.vectorPriceJetProduct_weakTest`
 after `import Foundations.Analysis.WeakVectorPriceJetProductTests`. [Lean source](../Foundations/Analysis/WeakVectorPriceJetProductTests.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Weak parabolic evolution from arbitrary initial pivot data
 
@@ -1331,7 +1331,7 @@ after `import Foundations.Analysis.WeakVectorPriceJetProductTests`. [Lean source
 Lean declaration `DufetelleMath.Analysis.denseInitialPivotBochnerState_equation`
 after `import Foundations.Analysis.DenseInitialPivotEquation`. [Lean source](../Foundations/Analysis/DenseInitialPivotEquation.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Weak spatial derivative in the zero-trace Bochner evolution graph
 
@@ -1348,7 +1348,7 @@ after `import Foundations.Analysis.DenseInitialPivotEquation`. [Lean source](../
 Lean declaration `DufetelleMath.Analysis.exists_zeroTraceTimeGraph_spatialDerivative_of_differenceBound`
 after `import Foundations.Analysis.ZeroTraceSpatialDerivative`. [Lean source](../Foundations/Analysis/ZeroTraceSpatialDerivative.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 
 ## Measure theory
@@ -1368,7 +1368,7 @@ after `import Foundations.Analysis.ZeroTraceSpatialDerivative`. [Lean source](..
 Lean declaration `DufetelleMath.MeasureTheory.IsConsistentTransitionFamily.exists_pathLaw`
 after `import Foundations.MeasureTheory.TransitionPathLaw`. [Lean source](../Foundations/MeasureTheory/TransitionPathLaw.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Fourth moment of an increment from eventwise integral estimates
 
@@ -1385,7 +1385,7 @@ after `import Foundations.MeasureTheory.TransitionPathLaw`. [Lean source](../Fou
 Lean declaration `DufetelleMath.MeasureTheory.fourth_estimate_of_event_bounds`
 after `import Foundations.MeasureTheory.FourthEventEstimate`. [Lean source](../Foundations/MeasureTheory/FourthEventEstimate.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Markov kernels for a positive conservative evolution of densities in L²
 
@@ -1402,7 +1402,7 @@ after `import Foundations.MeasureTheory.FourthEventEstimate`. [Lean source](../F
 Lean declaration `DufetelleMath.MeasureTheory.exists_L2KernelFlow`
 after `import Foundations.MeasureTheory.L2KernelFlow`. [Lean source](../Foundations/MeasureTheory/L2KernelFlow.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Product L² to Bochner fibre L² section isometry
 
@@ -1419,7 +1419,7 @@ after `import Foundations.MeasureTheory.L2KernelFlow`. [Lean source](../Foundati
 Lean declaration `DufetelleMath.MeasureTheory.productL2SectionLinearIsometry_ae`
 after `import Foundations.MeasureTheory.ProductL2SectionIsometry`. [Lean source](../Foundations/MeasureTheory/ProductL2SectionIsometry.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Simultaneous strong convergence of density roots
 
@@ -1473,7 +1473,7 @@ This result was already indexed in release 1.0.0.
 Lean declaration `DufetelleMath.Probability.reservedGaussianNoise_crossing_lintegral_le`
 after `import Foundations.Probability.ReservedNoiseKinkBound`. [Lean source](../Foundations/Probability/ReservedNoiseKinkBound.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Exact gamma Hardy constants on the interior test core
 
@@ -1490,7 +1490,7 @@ after `import Foundations.Probability.ReservedNoiseKinkBound`. [Lean source](../
 Lean declaration `DufetelleMath.Probability.gammaPDFReal_hardy_interior_core`
 after `import Foundations.Probability.GammaHardy`. [Lean source](../Foundations/Probability/GammaHardy.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Independent Gaussian reserve from a terminal projection
 
@@ -1507,7 +1507,7 @@ after `import Foundations.Probability.GammaHardy`. [Lean source](../Foundations/
 Lean declaration `DufetelleMath.Probability.gaussian_terminal_projection_independent`
 after `import Foundations.Probability.GaussianTerminalProjection`. [Lean source](../Foundations/Probability/GaussianTerminalProjection.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Inverse occupation moments above the critical exponent
 
@@ -1524,7 +1524,7 @@ after `import Foundations.Probability.GaussianTerminalProjection`. [Lean source]
 Lean declaration `DufetelleMath.Probability.exists_inverseOccupation_power_with_moment`
 after `import Foundations.Probability.InverseOccupationInterpolation`. [Lean source](../Foundations/Probability/InverseOccupationInterpolation.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Martingale criterion by a Lyapunov bound under stopped densities
 
@@ -1541,7 +1541,7 @@ after `import Foundations.Probability.InverseOccupationInterpolation`. [Lean sou
 Lean declaration `DufetelleMath.Probability.martingale_of_stopped_density_lyapunov`
 after `import Foundations.Probability.StoppedDensityMartingale`. [Lean source](../Foundations/Probability/StoppedDensityMartingale.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Calibration by a positive measurable conditional moment
 
@@ -1595,7 +1595,7 @@ This result was already indexed in release 1.0.0.
 Lean declaration `LSV.OriginalLSVCoefficientValues.IsFiniteEnergyItoIntegral.product_martingale_of_brownian_pair`
 after `import LSV.OrthogonalFiniteEnergyIto`. [Lean source](../LSV/OrthogonalFiniteEnergyIto.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Brownian restart at a deterministic time
 
@@ -1660,18 +1660,18 @@ after `import LSV.StrongExistence.CIRFactorIto`. [Lean source](../LSV/StrongExis
 
 **Formal proof.** Normalize each reference fibre by its price marginal. This preserves the tangent currents and gives a path with a constant reference marginal. Uniform energy and commutator bounds extend the constant diffusion inverse by continuation.
 
-**Scope.** The endpoint estimate concerns the linearized periodic equation. Explicit numerical bounds in the norms of Appendix A require additional coefficient estimates.
+**Scope.** The endpoint estimate concerns the linearized periodic equation. Explicit numerical bounds in the norms require additional coefficient estimates.
 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_interpolatedTangentHigherPhysicalOperator_endpoint_inverse_bound`
 after `import DufetelleMath.MathematicalFinance.TangentHigherConditionalEndpoint`. [Lean source](../DufetelleMath/MathematicalFinance/TangentHigherConditionalEndpoint.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Cauchy bounds for the periodic source in the state and data sum norm
 
 `dfm.pde.periodic-lsv-source-state-data-sum-bounds` · Level A · Certified
 
-**Hypotheses.** Use the renormalized periodic state graph, five continuous coefficient paths in their scaled sum norm, and the finite-radius inequalities of Section 5.
+**Hypotheses.** Use the renormalized periodic state graph, five continuous coefficient paths in their scaled sum norm, and the finite-radius inequalities.
 
 **Conclusion.** The source is analytic on the open sum-norm ball and satisfies the same Cauchy constants on the closed half-ball.
 
@@ -1682,13 +1682,13 @@ after `import DufetelleMath.MathematicalFinance.TangentHigherConditionalEndpoint
 Lean declaration `DufetelleMath.MathematicalFinance.analyticOnNhd_and_cauchy_periodicSourceOnContinuousData`
 after `import DufetelleMath.MathematicalFinance.PeriodicSourceSumNorm`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicSourceSumNorm.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Cauchy bounds for the real periodic source derivatives
 
 `dfm.pde.periodic-lsv-real-source-cauchy-bounds` · Level A · Certified
 
-**Hypotheses.** Use the finite-radius bounds of Section 5 and a positive derivative order on the closed half-ball.
+**Hypotheses.** Use the finite-radius bounds and a positive derivative order on the closed half-ball.
 
 **Conclusion.** The real operator norm in each positive order j is at most (2j/R)^j M_N.
 
@@ -1699,7 +1699,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicSourceSumNorm`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.norm_iteratedFDeriv_periodicPhysicalNonlinearSourceOnIncrements_le`
 after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearSourceComplex`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicNonlinearSourceComplex.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Closed scalar price flux remainder at higher Sobolev order
 
@@ -1716,7 +1716,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearSourceComplex`.
 Lean declaration `DufetelleMath.MathematicalFinance.abs_tangentAppendixClosedScalarFluxTest_sub_principal_le`
 after `import DufetelleMath.MathematicalFinance.TangentAppendixScalarFlux`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixScalarFlux.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Contractive fibre projection in the periodic Sobolev time algebra
 
@@ -1733,7 +1733,7 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixScalarFlux`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.PeriodicSobolevTimeAlgebra.norm_fibreProjection_le`
 after `import DufetelleMath.MathematicalFinance.PeriodicSobolevTimeOperators`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicSobolevTimeOperators.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Density differential of the four-term periodic source
 
@@ -1745,12 +1745,12 @@ after `import DufetelleMath.MathematicalFinance.PeriodicSobolevTimeOperators`. [
 
 **Formal proof.** Extract the first coefficient of the binomial and alternating geometric series, then differentiate the four products and apply the spatial source maps.
 
-**Scope.** The operator is expressed in the time algebra before identification with the closed physical tangent of Appendix A.
+**Scope.** The operator is expressed in the time algebra before identification with the closed physical tangent.
 
 Lean declaration `DufetelleMath.MathematicalFinance.fderiv_periodicPhysicalNonlinearSource_state_apply`
 after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearSourceDerivative`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicNonlinearSourceDerivative.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Energy-class criteria for periodic calibrated entropy admissibility
 
@@ -1801,41 +1801,7 @@ after `import LSV.Periodic.Entropy.FourierAdmissibility`. [Lean source](../LSV/P
 Lean declaration `DufetelleMath.MathematicalFinance.integral_sq_deriv_sqrt_pointStartGaussianDensity`
 after `import DufetelleMath.MathematicalFinance.PointStartGaussianScore`. [Lean source](../DufetelleMath/MathematicalFinance/PointStartGaussianScore.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
-
-### Explicit Appendix A energy rate budget on the closed spatial graph
-
-`dfm.pde.periodic-lsv-appendix-closed-energy-rate` · Level A · Certified
-
-**Hypotheses.** Use a zero-marginal state at Sobolev order s+2, a source at order s, the physical coefficient bounds and a bound on the time derivative of the weight.
-
-**Conclusion.** The closed spatial rate divided by two plus g0 times the squared gradient norm is controlled by K times the same quadratic state, gradient and source expression as on smooth fields.
-
-**Formal proof.** At top order move one source derivative onto the weighted state. Extend the smooth source bound by joint continuity, bound the weight-rate term and combine these estimates with the closed flux error and principal coercivity.
-
-**Scope.** The spatial rate expression must be identified with the derivative of the closed parabolic trajectory energy to apply the time-integrated Appendix A bounds.
-
-Lean declaration `DufetelleMath.MathematicalFinance.tangent_appendix_closed_energyRate_le`
-after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedEnergyRate`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixClosedEnergyRate.lean)
-
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
-
-### Explicit Appendix A weighted energy budget for the smooth periodic LSV tangent
-
-`dfm.pde.periodic-lsv-appendix-weighted-energy-budget` · Level A · Certified
-
-**Hypotheses.** Use the unit-periodic physical tangent and a smooth periodic zero-marginal state at order s+1. Supply bounds on the reference coefficients, weight and its derivatives, and the flux coefficient jets.
-
-**Conclusion.** One half of the weighted energy rate plus the Appendix A dissipation coefficient times the squared gradient norm is controlled by its displayed coefficient K and the quadratic state, gradient, and source norms.
-
-**Formal proof.** Use the physical principal and weighted test bounds, move one top-order derivative of the source onto its periodic test, and bound the time derivative of the weight by the state norm. A companion theorem identifies this rate with the actual smooth energy derivative.
-
-**Scope.** The result is stated on the smooth periodic core. The uniform time integration uses a supplied differential bound along the path.
-
-Lean declaration `DufetelleMath.MathematicalFinance.tangent_appendix_energyRate_le`
-after `import DufetelleMath.MathematicalFinance.TangentAppendixWeightedEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixWeightedEnergy.lean)
-
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Explicit Fourier Sobolev bound for the homogeneous periodic tangent inverse
 
@@ -1852,7 +1818,7 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixWeightedEnergy`. 
 Lean declaration `DufetelleMath.MathematicalFinance.periodicHigherHomogeneousDiffusion_spectral_sum_norm_bound`
 after `import DufetelleMath.MathematicalFinance.PeriodicHomogeneousInverseBound`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicHomogeneousInverseBound.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Explicit Sobolev budget for the summed periodic LSV flux remainders
 
@@ -1869,9 +1835,9 @@ after `import DufetelleMath.MathematicalFinance.PeriodicHomogeneousInverseBound`
 Lean declaration `DufetelleMath.MathematicalFinance.lpNorm_tangentPhysicalFlux_remainders_sum_le`
 after `import DufetelleMath.MathematicalFinance.TangentPhysicalFluxRemainders`. [Lean source](../DufetelleMath/MathematicalFinance/TangentPhysicalFluxRemainders.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
-### Explicit conversion of the Appendix A energy bounds into Sobolev graph bounds
+### Explicit conversion of the energy bounds into Sobolev graph bounds
 
 `dfm.pde.periodic-lsv-appendix-graph-bounds` · Level A · Certified
 
@@ -1886,7 +1852,24 @@ after `import DufetelleMath.MathematicalFinance.TangentPhysicalFluxRemainders`. 
 Lean declaration `DufetelleMath.MathematicalFinance.tangentAppendix_graph_bounds_of_energy`
 after `import DufetelleMath.MathematicalFinance.TangentAppendixGraphComparison`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixGraphComparison.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
+
+### Explicit energy rate budget on the closed spatial graph
+
+`dfm.pde.periodic-lsv-appendix-closed-energy-rate` · Level A · Certified
+
+**Hypotheses.** Use a zero-marginal state at Sobolev order s+2, a source at order s, the physical coefficient bounds and a bound on the time derivative of the weight.
+
+**Conclusion.** The closed spatial rate divided by two plus g0 times the squared gradient norm is controlled by K times the same quadratic state, gradient and source expression as on smooth fields.
+
+**Formal proof.** At top order move one source derivative onto the weighted state. Extend the smooth source bound by joint continuity, bound the weight-rate term and combine these estimates with the closed flux error and principal coercivity.
+
+**Scope.** The spatial rate expression must be identified with the derivative of the closed parabolic trajectory energy to apply the time-integrated bounds.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tangent_appendix_closed_energyRate_le`
+after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedEnergyRate`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixClosedEnergyRate.lean)
+
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Explicit higher parabolic bound for the lifted scalar price component
 
@@ -1894,7 +1877,7 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixGraphComparison`.
 
 **Hypotheses.** Use the lifted scalar equation on the zero-trace time graph with uniform positive local variance and uniform spatial jet bounds for the scalar current and generator.
 
-**Conclusion.** The sum of the three higher graph norms is bounded by the scalar source norm times the explicit Appendix A constant obtained from the unweighted rate budget.
+**Conclusion.** The sum of the three higher graph norms is bounded by the scalar source norm times the explicit constant obtained from the unweighted rate budget.
 
 **Formal proof.** Combine the principal horizontal coercivity, the scalar Leibniz remainder and the weak source estimate. Integrate the exact unweighted energy primitive and use the explicit variance multiplier bound for the weak time derivative.
 
@@ -1903,7 +1886,7 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixGraphComparison`.
 Lean declaration `DufetelleMath.MathematicalFinance.tangentAppendixClosedScalarGraph_strong_bound`
 after `import DufetelleMath.MathematicalFinance.TangentAppendixScalarBound`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixScalarBound.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Explicit higher parabolic bound on the physical zero-marginal graph
 
@@ -1911,7 +1894,7 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixScalarBound`. [Le
 
 **Hypotheses.** Use the physical closed higher time graph on the unit torus with zero marginal and zero initial trace. Supply uniform physical coefficient and jet bounds, strict correlation and ellipticity bounds, and a bounded continuous derivative of the inverse-density weight on the time interior.
 
-**Conclusion.** The squared trace and value obey the explicit Appendix A constants C_t and C_u times the squared norm of the physical source. The sum of the three graph norms is bounded by the source norm times 1 + (1+K_L) sqrt(C_u) + sqrt(C_t).
+**Conclusion.** The squared trace and value obey the explicit constants C_t and C_u times the squared norm of the physical source. The sum of the three graph norms is bounded by the source norm times 1 + (1+K_L) sqrt(C_u) + sqrt(C_t).
 
 **Formal proof.** Identify the physical source with the spatial form plus the weak time derivative almost everywhere, apply the closed weighted rate inequality with uniform coefficients, and integrate the exact closed energy primitive. Use the spatial generator bound for the time derivative.
 
@@ -1920,7 +1903,7 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixScalarBound`. [Le
 Lean declaration `DufetelleMath.MathematicalFinance.tangentAppendixClosedGraph_physical_strong_bound`
 after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedGraphBound`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixClosedGraphBound.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Explicit mixed commutator bound for separated periodic fibre kernels
 
@@ -1937,7 +1920,7 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedGraphBound`
 Lean declaration `DufetelleMath.MathematicalFinance.lpNorm_tangentFibreOperator_mixedCommutator_le`
 after `import DufetelleMath.MathematicalFinance.TangentMixedFluxCommutators`. [Lean source](../DufetelleMath/MathematicalFinance/TangentMixedFluxCommutators.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Explicit mixed remainder bound for the periodic LSV price current
 
@@ -1954,7 +1937,7 @@ after `import DufetelleMath.MathematicalFinance.TangentMixedFluxCommutators`. [L
 Lean declaration `DufetelleMath.MathematicalFinance.lpNorm_tangentPriceCurrent_remainder_le`
 after `import DufetelleMath.MathematicalFinance.TangentPhysicalFluxRemainders`. [Lean source](../DufetelleMath/MathematicalFinance/TangentPhysicalFluxRemainders.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Explicit operator-norm bound for the homogeneous periodic graph inverse
 
@@ -1971,13 +1954,13 @@ after `import DufetelleMath.MathematicalFinance.TangentPhysicalFluxRemainders`. 
 Lean declaration `DufetelleMath.MathematicalFinance.periodicHigherHomogeneousDiffusion_inverse_opNorm_bound`
 after `import DufetelleMath.MathematicalFinance.PeriodicHomogeneousGraphBound`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicHomogeneousGraphBound.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Explicit principal coercivity on the closed zero-marginal Sobolev graph
 
 `dfm.pde.periodic-lsv-appendix-closed-principal-coercivity` · Level A · Certified
 
-**Hypotheses.** Use the unit-periodic higher Sobolev graph, a zero-marginal state and the physical fibre coefficient bounds of Appendix A.
+**Hypotheses.** Use the unit-periodic higher Sobolev graph, a zero-marginal state and the physical fibre coefficient bounds.
 
 **Conclusion.** The same explicit coefficient g0 controls the closed quadratic gradient norm by the closed weighted principal pairing and the lower-order mixed term.
 
@@ -1988,7 +1971,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicHomogeneousGraphBound`. 
 Lean declaration `DufetelleMath.MathematicalFinance.tangent_appendix_closed_principal_coercivity`
 after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedPrincipal`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixClosedPrincipal.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Explicit principal flux norm for periodic LSV
 
@@ -2005,7 +1988,7 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedPrincipal`.
 Lean declaration `DufetelleMath.MathematicalFinance.norm_periodicPhysicalPrincipalFlux_le`
 after `import DufetelleMath.MathematicalFinance.TangentPrincipalFluxBudget`. [Lean source](../DufetelleMath/MathematicalFinance/TangentPrincipalFluxBudget.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Explicit temporal derivative bound for the higher periodic LSV graph
 
@@ -2022,7 +2005,24 @@ after `import DufetelleMath.MathematicalFinance.TangentPrincipalFluxBudget`. [Le
 Lean declaration `DufetelleMath.MathematicalFinance.tangentHigherPhysical_timeDerivative_norm_le_of_jet_bounds`
 after `import DufetelleMath.MathematicalFinance.TangentHigherPhysicalBudgets`. [Lean source](../DufetelleMath/MathematicalFinance/TangentHigherPhysicalBudgets.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
+
+### Explicit weighted energy budget for the smooth periodic LSV tangent
+
+`dfm.pde.periodic-lsv-appendix-weighted-energy-budget` · Level A · Certified
+
+**Hypotheses.** Use the unit-periodic physical tangent and a smooth periodic zero-marginal state at order s+1. Supply bounds on the reference coefficients, weight and its derivatives, and the flux coefficient jets.
+
+**Conclusion.** One half of the weighted energy rate plus the dissipation coefficient times the squared gradient norm is controlled by its displayed coefficient K and the quadratic state, gradient, and source norms.
+
+**Formal proof.** Use the physical principal and weighted test bounds, move one top-order derivative of the source onto its periodic test, and bound the time derivative of the weight by the state norm. A companion theorem identifies this rate with the actual smooth energy derivative.
+
+**Scope.** The result is stated on the smooth periodic core. The uniform time integration uses a supplied differential bound along the path.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tangent_appendix_energyRate_le`
+after `import DufetelleMath.MathematicalFinance.TangentAppendixWeightedEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixWeightedEnergy.lean)
+
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Explicit weighted flux error on the closed zero-marginal Sobolev graph
 
@@ -2039,7 +2039,7 @@ after `import DufetelleMath.MathematicalFinance.TangentHigherPhysicalBudgets`. [
 Lean declaration `DufetelleMath.MathematicalFinance.tangent_appendix_closed_flux_error_le`
 after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedFluxTest`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixClosedFluxTest.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Explicit weighted flux test error for the higher periodic LSV tangent
 
@@ -2047,7 +2047,7 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedFluxTest`. 
 
 **Hypotheses.** Use the physical tangent on the unit torus with a smooth periodic zero-marginal state, bounded weight and gradient, and the prescribed coefficient jet bounds.
 
-**Conclusion.** The absolute sum of the weighted flux test errors is at most W A (2 P0 D + Rk A) + W Rk A D, using the quadratic state and gradient norms from Appendix A.
+**Conclusion.** The absolute sum of the weighted flux test errors is at most W A (2 P0 D + Rk A) + W Rk A D, using the quadratic state and gradient norms.
 
 **Formal proof.** Test both product-rule terms by Cauchy-Schwarz, control principal currents with P0, and compare the Sobolev graph norm in the commutator estimate with the quadratic state norm before summing.
 
@@ -2056,13 +2056,13 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedFluxTest`. 
 Lean declaration `DufetelleMath.MathematicalFinance.abs_tangentAppendixTestFluxErrorSum_le`
 after `import DufetelleMath.MathematicalFinance.TangentAppendixCurrentBudget`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixCurrentBudget.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Four bounded spatial operators for the periodic nonlinear source
 
 `dfm.pde.periodic-lsv-time-algebra-source-operators` · Level A · Certified
 
-**Hypotheses.** Use the renormalized real time graph on the unit torus and one of the four spatial operators in Section 5.
+**Hypotheses.** Use the renormalized real time graph on the unit torus and one of the four spatial operators.
 
 **Conclusion.** The operator applied to the strong value has Bochner source norm at most the renormalized time graph norm.
 
@@ -2073,7 +2073,7 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixCurrentBudget`. [
 Lean declaration `DufetelleMath.MathematicalFinance.norm_periodicSobolevTimeSourceOperator_apply_le`
 after `import DufetelleMath.MathematicalFinance.PeriodicSobolevTimeOperators`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicSobolevTimeOperators.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Four source terms of the strong spatial tangent
 
@@ -2090,7 +2090,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicSobolevTimeOperators`. [
 Lean declaration `DufetelleMath.MathematicalFinance.tangentHigherSpatialOperatorFromMultipliers_source`
 after `import DufetelleMath.MathematicalFinance.PeriodicTangentSourceSpatial`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicTangentSourceSpatial.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Fractional powers in the periodic real Sobolev time algebra
 
@@ -2107,13 +2107,13 @@ after `import DufetelleMath.MathematicalFinance.PeriodicTangentSourceSpatial`. [
 Lean declaration `DufetelleMath.MathematicalFinance.PeriodicSobolevTimeAlgebra.fractionalPowers_hasFPowerSeriesOnBall`
 after `import DufetelleMath.MathematicalFinance.PeriodicSobolevTimeFractionalPowers`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicSobolevTimeFractionalPowers.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Holomorphic periodic source with its real reference bound
 
 `dfm.pde.periodic-lsv-holomorphic-source-radius` · Level A · Certified
 
-**Hypotheses.** Take the renormalized periodic time algebra and the four finite-radius bounds of Section 5, with real reference fields.
+**Hypotheses.** Take the renormalized periodic time algebra and the four finite-radius bounds, with real reference fields.
 
 **Conclusion.** The projectively complexified source is analytic on the open ball of the six complex increments and is uniformly bounded there by the real reference expression M_N.
 
@@ -2124,7 +2124,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicSobolevTimeFractionalPow
 Lean declaration `DufetelleMath.MathematicalFinance.analyticOnNhd_and_norm_periodicComplexNonlinearSourceOnIncrements`
 after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearSourceComplex`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicNonlinearSourceComplex.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Integrated higher weighted energy identity on the closed parabolic graph interior
 
@@ -2141,7 +2141,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearSourceComplex`.
 Lean declaration `DufetelleMath.MathematicalFinance.tangentAppendixClosedEnergy_interval_identity`
 after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedTimeIncrement`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixClosedTimeIncrement.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Limit of the polarized physical state term in the higher time energy
 
@@ -2158,7 +2158,7 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedTimeIncreme
 Lean declaration `DufetelleMath.MathematicalFinance.tendsto_integral_tangentAppendixClosedSourceTest_polarized`
 after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedTimeIncrement`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixClosedTimeIncrement.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Moment kernel in the periodic density differential
 
@@ -2175,7 +2175,7 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedTimeIncreme
 Lean declaration `DufetelleMath.MathematicalFinance.periodicRelativeFactorMomentDerivative_eq_projection`
 after `import DufetelleMath.MathematicalFinance.PeriodicTangentMoment`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicTangentMoment.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Nonlinear uniqueness for regular periodic calibrated densities
 
@@ -2211,23 +2211,6 @@ after `import LSV.Periodic.Entropy.WeakStrongUniqueness`. [Lean source](../LSV/P
 
 [Related Lean applications](../AI/Domains/PDE.md)
 
-### Physical Appendix A weighted energy on the closed periodic Sobolev graph
-
-`dfm.pde.periodic-lsv-appendix-closed-physical-energy` · Level A · Certified
-
-**Hypotheses.** Use the unit-periodic Sobolev graph and a physical reference whose conditional density is bounded above by P on the closed cell.
-
-**Conclusion.** The squared quadratic state norm is at most P times the closed weighted energy, which agrees with the physical smooth energy on the dense smooth core.
-
-**Formal proof.** The weight acts as a bounded multiplier on each L2 coordinate. On the cell it equals the inverse conditional density, so the pointwise density comparison gives the quadratic estimate after integration and summation.
-
-**Scope.** The result concerns the spatial energy and does not impose a time evolution.
-
-Lean declaration `DufetelleMath.MathematicalFinance.tangentAppendixClosedStateNorm_sq_le_physicalEnergy`
-after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixClosedEnergy.lean)
-
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
-
 ### Physical diagonal coefficient and positive root from normalized price factors
 
 `dfm.pde.periodic-lsv-physical-price-coefficients` · Level A · Certified
@@ -2243,7 +2226,7 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedEnergy`. [L
 Lean declaration `DufetelleMath.MathematicalFinance.eval_periodicNormalizedPriceCoefficients_physical`
 after `import DufetelleMath.MathematicalFinance.PeriodicPhysicalNonlinearSource`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicPhysicalNonlinearSource.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Physical periodic reference in the Sobolev time algebra
 
@@ -2260,15 +2243,15 @@ after `import DufetelleMath.MathematicalFinance.PeriodicPhysicalNonlinearSource`
 Lean declaration `DufetelleMath.MathematicalFinance.exists_periodicParabolicResidual_state_eq_physical`
 after `import DufetelleMath.MathematicalFinance.PeriodicPhysicalReference`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicPhysicalReference.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
-### Physical principal coercivity with the explicit Appendix A coefficient
+### Physical principal coercivity with the explicit coefficient
 
 `dfm.pde.periodic-lsv-appendix-principal-coercivity` · Level A · Certified
 
 **Hypotheses.** Use the unit-periodic physical LSV currents, a smooth periodic zero-marginal field, and upper and lower bounds on the indicated reference coefficients and inverse weight means.
 
-**Conclusion.** The squared quadratic gradient norm times the explicit Appendix A coefficient g0 is bounded by the summed principal pairings plus the product of the mixed-derivative and normalized-factor bounds times the state and gradient norms.
+**Conclusion.** The squared quadratic gradient norm times the explicit coefficient g0 is bounded by the summed principal pairings plus the product of the mixed-derivative and normalized-factor bounds times the state and gradient norms.
 
 **Formal proof.** Keep the signed correction in the centred principal fibre estimate. Integrate the factor derivative by parts and apply the separated fibre bound in L2. Sum the physical estimates with the Cauchy-Schwarz inequality over the mixed derivative indices.
 
@@ -2277,7 +2260,24 @@ after `import DufetelleMath.MathematicalFinance.PeriodicPhysicalReference`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.tangent_appendix_principal_torus_sum`
 after `import DufetelleMath.MathematicalFinance.TangentAppendixPrincipal`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixPrincipal.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
+
+### Physical weighted energy on the closed periodic Sobolev graph
+
+`dfm.pde.periodic-lsv-appendix-closed-physical-energy` · Level A · Certified
+
+**Hypotheses.** Use the unit-periodic Sobolev graph and a physical reference whose conditional density is bounded above by P on the closed cell.
+
+**Conclusion.** The squared quadratic state norm is at most P times the closed weighted energy, which agrees with the physical smooth energy on the dense smooth core.
+
+**Formal proof.** The weight acts as a bounded multiplier on each L2 coordinate. On the cell it equals the inverse conditional density, so the pointwise density comparison gives the quadratic estimate after integration and summation.
+
+**Scope.** The result concerns the spatial energy and does not impose a time evolution.
+
+Lean declaration `DufetelleMath.MathematicalFinance.tangentAppendixClosedStateNorm_sq_le_physicalEnergy`
+after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixClosedEnergy.lean)
+
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Pointwise positive fractional powers in the periodic time algebra
 
@@ -2294,7 +2294,7 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixPrincipal`. [Lean
 Lean declaration `DufetelleMath.MathematicalFinance.PeriodicSobolevTimeAlgebra.eval_fractionalPowers`
 after `import DufetelleMath.MathematicalFinance.PeriodicSobolevTimeFractionalPowers`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicSobolevTimeFractionalPowers.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Polarized weighted energy increments of closed periodic Sobolev jets
 
@@ -2311,13 +2311,13 @@ after `import DufetelleMath.MathematicalFinance.PeriodicSobolevTimeFractionalPow
 Lean declaration `DufetelleMath.MathematicalFinance.tangentAppendixClosedEnergy_sub_eq_increment`
 after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedIncrements`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixClosedIncrements.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Real analyticity of the periodic source on the physical-data radius
 
 `dfm.pde.periodic-lsv-real-source-analyticity` · Level A · Certified
 
-**Hypotheses.** Use the renormalized real time algebra and the four finite-radius conditions of Section 5.
+**Hypotheses.** Use the renormalized real time algebra and the four finite-radius conditions.
 
 **Conclusion.** The four-term source is real analytic in the six simultaneous increments on their open ball.
 
@@ -2328,24 +2328,24 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedIncrements`
 Lean declaration `DufetelleMath.MathematicalFinance.analyticOnNhd_periodicPhysicalNonlinearSourceOnIncrements`
 after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearSourceAnalytic`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicNonlinearSourceAnalytic.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
-### Reconstructed inverse bound in the Section 5 renormalized norm
+### Reconstructed inverse bound in the renormalized norm
 
 `dfm.pde.periodic-lsv-appendix-inverse-renormalized-bound` · Level A · Certified
 
 **Hypotheses.** Use the invertible higher operator on the unit torus with operator norm bounded by K, a scalar estimate with constant B_a and a zero-marginal estimate with constant B_u.
 
-**Conclusion.** The Section 5 norm of the inverse applied to a source is bounded by the source norm times 4 times 2 to the power s+2, multiplied by B_a + B_u (1 + K B_a).
+**Conclusion.** The norm of the inverse applied to a source is bounded by the source norm times 4 times 2 to the power s+2, multiplied by B_a + B_u (1 + K B_a).
 
-**Formal proof.** The higher trajectory and its continuous trace define an element of the Section 5 time algebra. Its scaling factor is at least one, so scaling the whole graph sum also bounds the separately added time derivative.
+**Formal proof.** The higher trajectory and its continuous trace define an element of the time algebra. Its scaling factor is at least one, so scaling the whole graph sum also bounds the separately added time derivative.
 
 **Scope.** The result uses the common scaling factor of the unit-periodic Sobolev time algebra in DufetelleMath.
 
 Lean declaration `DufetelleMath.MathematicalFinance.tangentAppendixClosedGraph_inverse_renormalized_bound_of_marginal`
 after `import DufetelleMath.MathematicalFinance.TangentAppendixScalarBound`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixScalarBound.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Reconstruction of the higher inverse bound from the scalar marginal
 
@@ -2362,7 +2362,7 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixScalarBound`. [Le
 Lean declaration `DufetelleMath.MathematicalFinance.tangentAppendixClosedGraph_inverse_sum_bound_of_marginal`
 after `import DufetelleMath.MathematicalFinance.TangentAppendixHigherMarginal`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixHigherMarginal.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Reference-data norm bound for the normalized periodic nonlinear source
 
@@ -2370,7 +2370,7 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixHigherMarginal`. 
 
 **Hypotheses.** Use the renormalized real time algebra. Supply the four relative perturbations on the half ball and the four ordinary field increments of norm at most one.
 
-**Conclusion.** The four-term normalized source obeys the reference-data bound M_N of Section 5 with spatial operator factor one in these norms.
+**Conclusion.** The four-term normalized source obeys the reference-data bound M_N with spatial operator factor one in these norms.
 
 **Formal proof.** Each relative price factor and fractional factor is bounded by the unit norm plus two. Use submultiplicativity, the four spatial operator estimates and the triangle inequality for the perturbed fields.
 
@@ -2379,7 +2379,7 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixHigherMarginal`. 
 Lean declaration `DufetelleMath.MathematicalFinance.norm_periodicNormalizedNonlinearSource_le_reference`
 after `import DufetelleMath.MathematicalFinance.PeriodicNormalizedNonlinearSource`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicNormalizedNonlinearSource.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Relative entropy uniqueness for positive classical periodic solutions
 
@@ -2402,7 +2402,7 @@ after `import LSV.Periodic.Entropy.ClassicalUniqueness`. [Lean source](../LSV/Pe
 
 `dfm.pde.periodic-lsv-physical-data-radius-source-bound` · Level A · Certified
 
-**Hypotheses.** Use the renormalized real time algebra, the reference inverse fields and the finite-radius inequalities of Section 5.
+**Hypotheses.** Use the renormalized real time algebra, the reference inverse fields and the finite-radius inequalities.
 
 **Conclusion.** The physical-data parametrization of the four-term source satisfies the reference bound M_N throughout the real radius.
 
@@ -2413,7 +2413,7 @@ after `import LSV.Periodic.Entropy.ClassicalUniqueness`. [Lean source](../LSV/Pe
 Lean declaration `DufetelleMath.MathematicalFinance.norm_periodicPhysicalNonlinearSource_le_reference`
 after `import DufetelleMath.MathematicalFinance.PeriodicPhysicalNonlinearSource`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicPhysicalNonlinearSource.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### State derivative of the periodic residual on the strong graph
 
@@ -2430,7 +2430,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicPhysicalNonlinearSource`
 Lean declaration `DufetelleMath.MathematicalFinance.fderiv_periodicParabolicResidual_state_eq_physical`
 after `import DufetelleMath.MathematicalFinance.PeriodicTangentBochner`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicTangentBochner.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Supremum-norm time derivative of the physical inverse-density weight
 
@@ -2447,13 +2447,13 @@ after `import DufetelleMath.MathematicalFinance.PeriodicTangentBochner`. [Lean s
 Lean declaration `DufetelleMath.MathematicalFinance.exists_tangentAppendixClosedWeight_timeDerivative_of_conditionalDensity`
 after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedWeightTime`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixClosedWeightTime.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
-### Transport of the periodic parabolic inverse bound to the Section 5 norm
+### Transport of the periodic parabolic inverse bound to the norm
 
 `dfm.pde.periodic-lsv-renormalized-inverse-bound` · Level A · Certified
 
-**Hypotheses.** Give an invertible operator on the higher periodic graph and an inverse estimate in the renormalized Appendix A norm.
+**Hypotheses.** Give an invertible operator on the higher periodic graph and an inverse estimate in the renormalized norm.
 
 **Conclusion.** The operator on the complete renormalized graph is invertible with the given inverse bound in operator norm.
 
@@ -2464,7 +2464,7 @@ after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedWeightTime`
 Lean declaration `DufetelleMath.MathematicalFinance.periodicRenormalizedInverse_bound`
 after `import DufetelleMath.MathematicalFinance.PeriodicRenormalizedHigherEnergyGraph`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicRenormalizedHigherEnergyGraph.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Weighted energy primitive on the full closed higher parabolic graph interval
 
@@ -2481,7 +2481,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicRenormalizedHigherEnergy
 Lean declaration `DufetelleMath.MathematicalFinance.tangentAppendixClosedEnergy_eq_integral_on_graph`
 after `import DufetelleMath.MathematicalFinance.TangentAppendixClosedGraphPath`. [Lean source](../DufetelleMath/MathematicalFinance/TangentAppendixClosedGraphPath.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Coercivity of calibrated flux on marginal-preserving directions
 
@@ -2537,7 +2537,7 @@ This result was already indexed in release 1.0.0.
 Lean declaration `DufetelleMath.Analysis.norm_timePrimitiveLp_sub_primitive_cell_average_le`
 after `import Foundations.Analysis.TimeCellCentering`. [Lean source](../Foundations/Analysis/TimeCellCentering.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Conforming periodic Sobolev least squares with the jet inner product
 
@@ -2554,7 +2554,7 @@ after `import Foundations.Analysis.TimeCellCentering`. [Lean source](../Foundati
 Lean declaration `DufetelleMath.MathematicalFinance.existsUnique_periodic_conforming_leastSquares`
 after `import DufetelleMath.MathematicalFinance.PeriodicHilbertSource`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicHilbertSource.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Continuous sensitivity certificate from an approximate source and operator
 
@@ -2571,7 +2571,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicHilbertSource`. [Lean so
 Lean declaration `DufetelleMath.Analysis.norm_inverse_sub_le_approximate_residual`
 after `import Foundations.Analysis.LinearLeastSquaresResidual`. [Lean source](../Foundations/Analysis/LinearLeastSquaresResidual.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Spectral tail bound outside the periodic rectangular cutoff
 
@@ -2588,7 +2588,7 @@ after `import Foundations.Analysis.LinearLeastSquaresResidual`. [Lean source](..
 Lean declaration `DufetelleMath.MathematicalFinance.periodicUnitFourierTail_sqrt_le`
 after `import DufetelleMath.MathematicalFinance.PeriodicFourierTail`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicFourierTail.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Unique conforming least-squares sensitivity and residual bound
 
@@ -2605,7 +2605,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicFourierTail`. [Lean sour
 Lean declaration `DufetelleMath.Analysis.existsUnique_conforming_leastSquares`
 after `import Foundations.Analysis.LinearLeastSquaresResidual`. [Lean source](../Foundations/Analysis/LinearLeastSquaresResidual.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Strong stability of smoothed scalar diffusion approximations
 
@@ -2642,7 +2642,7 @@ This result was already indexed in release 1.0.0.
 Lean declaration `DufetelleMath.MathematicalFinance.gaussianTwoPointFibreMeasure_not_ae_bounded_moment_product`
 after `import DufetelleMath.MathematicalFinance.FibreMomentObstruction`. [Lean source](../DufetelleMath/MathematicalFinance/FibreMomentObstruction.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### A posteriori price certificate for a marked calibrated tree
 
@@ -2659,7 +2659,7 @@ after `import DufetelleMath.MathematicalFinance.FibreMomentObstruction`. [Lean s
 Lean declaration `DufetelleMath.MathematicalFinance.abs_calibratedTree_price_le_defect_budget`
 after `import DufetelleMath.MathematicalFinance.CalibratedTreeDefect`. [Lean source](../DufetelleMath/MathematicalFinance/CalibratedTreeDefect.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Adapted Lamperti realization of the variance clock
 
@@ -2676,7 +2676,7 @@ after `import DufetelleMath.MathematicalFinance.CalibratedTreeDefect`. [Lean sou
 Lean declaration `DufetelleMath.MathematicalFinance.exists_varianceClock_transformed_spot`
 after `import DufetelleMath.MathematicalFinance.VarianceClockTransformedFlow`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockTransformedFlow.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Additive flow in a time-dependent Lamperti coordinate
 
@@ -2693,7 +2693,7 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockTransformedFlow`. [
 Lean declaration `DufetelleMath.MathematicalFinance.existsUnique_timeLampertiFlow`
 after `import DufetelleMath.MathematicalFinance.TimeDependentLamperti`. [Lean source](../DufetelleMath/MathematicalFinance/TimeDependentLamperti.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Affine Riccati propagation with a terminal variance load
 
@@ -2710,7 +2710,7 @@ after `import DufetelleMath.MathematicalFinance.TimeDependentLamperti`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.hasDerivAt_affineCell_time`
 after `import DufetelleMath.MathematicalFinance.AffineRiccatiCell`. [Lean source](../DufetelleMath/MathematicalFinance/AffineRiccatiCell.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic periodic recalibration with perturbations on the short cylinder
 
@@ -2727,7 +2727,7 @@ after `import DufetelleMath.MathematicalFinance.AffineRiccatiCell`. [Lean source
 Lean declaration `DufetelleMath.MathematicalFinance.exists_analytic_periodicShortTimeRecalibration_fromInitial`
 after `import DufetelleMath.MathematicalFinance.PeriodicShortTimeBranch`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicShortTimeBranch.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic recalibration branch from the physical endpoint inverse
 
@@ -2744,7 +2744,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicShortTimeBranch`. [Lean 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_analytic_periodicPhysicalReferenceBranch`
 after `import DufetelleMath.MathematicalFinance.PeriodicPhysicalReferenceBranch`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicPhysicalReferenceBranch.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Backward L² adjoint for the variance-clock Jacobian
 
@@ -2761,7 +2761,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicPhysicalReferenceBranch`
 Lean declaration `DufetelleMath.MathematicalFinance.exists_varianceClock_backward_L2_adjoint`
 after `import DufetelleMath.MathematicalFinance.VarianceClockBackwardAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockBackwardAdjoint.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Borel fixing price remainder from terminal jet envelopes
 
@@ -2778,7 +2778,7 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockBackwardAdjoint`. [
 Lean declaration `DufetelleMath.MathematicalFinance.abs_smooth_gaussian_fixing_price_taylor_of_cell_terminal_jet_envelopes`
 after `import DufetelleMath.MathematicalFinance.GaussianFixingTerminalJetPrice`. [Lean source](../DufetelleMath/MathematicalFinance/GaussianFixingTerminalJetPrice.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Bounded Borel price Taylor estimate from physical Gaussian fixing scores
 
@@ -2795,7 +2795,7 @@ after `import DufetelleMath.MathematicalFinance.GaussianFixingTerminalJetPrice`.
 Lean declaration `DufetelleMath.MathematicalFinance.abs_smooth_gaussian_fixing_price_taylor`
 after `import DufetelleMath.MathematicalFinance.SmoothGaussianFixingPrice`. [Lean source](../DufetelleMath/MathematicalFinance/SmoothGaussianFixingPrice.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Bounded L² inverse of normalized variance-clock feedback
 
@@ -2812,7 +2812,7 @@ after `import DufetelleMath.MathematicalFinance.SmoothGaussianFixingPrice`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.exists_varianceClock_causalL2_feedback_inverse`
 after `import DufetelleMath.MathematicalFinance.VarianceClockCausalL2Inverse`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockCausalL2Inverse.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Calendar primitive of a flux asymptotic at the flat profile scale
 
@@ -2829,7 +2829,7 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockCausalL2Inverse`. [
 Lean declaration `DufetelleMath.MathematicalFinance.tendsto_flatCalendarFlux_integral_ratio`
 after `import DufetelleMath.MathematicalFinance.FlatCalendarAsymptotic`. [Lean source](../DufetelleMath/MathematicalFinance/FlatCalendarAsymptotic.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Calibrated existence for a price rescaling of the interval model
 
@@ -2948,7 +2948,7 @@ after `import LSV.MainTheorems.CalibratedWeakExistence`. [Lean source](../LSV/Ma
 Lean declaration `DufetelleMath.MathematicalFinance.periodicHigherInitialInverse_renormalized_bound`
 after `import DufetelleMath.MathematicalFinance.PeriodicInitialGraphRestriction`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicInitialGraphRestriction.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Closed half-plane and energy bound for the Heston characteristic Riccati equation
 
@@ -2965,7 +2965,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicInitialGraphRestriction`
 Lean declaration `DufetelleMath.MathematicalFinance.hestonCharacteristicRiccati_normSq_le`
 after `import DufetelleMath.MathematicalFinance.HestonAffineCharacteristic`. [Lean source](../DufetelleMath/MathematicalFinance/HestonAffineCharacteristic.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Common cellwise Gaussian reserves for actual variance-clock noise families
 
@@ -2982,7 +2982,7 @@ after `import DufetelleMath.MathematicalFinance.HestonAffineCharacteristic`. [Le
 Lean declaration `DufetelleMath.MathematicalFinance.exists_actual_varianceClock_cell_noise_family_decomposition`
 after `import DufetelleMath.MathematicalFinance.FactorVarianceClockCellReserves`. [Lean source](../DufetelleMath/MathematicalFinance/FactorVarianceClockCellReserves.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Common moment envelopes for the physical height score jets
 
@@ -2999,7 +2999,7 @@ after `import DufetelleMath.MathematicalFinance.FactorVarianceClockCellReserves`
 Lean declaration `DufetelleMath.MathematicalFinance.varianceClock_affine_reference_uniform_height_jet_envelopes`
 after `import DufetelleMath.MathematicalFinance.VarianceClockPhysicalScoreEnvelopes`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockPhysicalScoreEnvelopes.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Conditional factorial occupation budget on a closed terminal-smile interval
 
@@ -3016,7 +3016,7 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockPhysicalScoreEnvelo
 Lean declaration `DufetelleMath.MathematicalFinance.terminalSmile_compactOccupation_factorial_bound`
 after `import DufetelleMath.MathematicalFinance.TerminalSmileCompactOccupation`. [Lean source](../DufetelleMath/MathematicalFinance/TerminalSmileCompactOccupation.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Conditional fixing density identified by the Lamperti cell equations
 
@@ -3033,7 +3033,7 @@ after `import DufetelleMath.MathematicalFinance.TerminalSmileCompactOccupation`.
 Lean declaration `DufetelleMath.MathematicalFinance.exists_lamperti_fixings_conditional_density`
 after `import DufetelleMath.MathematicalFinance.LampertiFixingsConditionalDensity`. [Lean source](../DufetelleMath/MathematicalFinance/LampertiFixingsConditionalDensity.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Constant-factor ATM reference trace and its exact leading variation
 
@@ -3050,7 +3050,7 @@ after `import DufetelleMath.MathematicalFinance.LampertiFixingsConditionalDensit
 Lean declaration `DufetelleMath.MathematicalFinance.atmFlatTrace_hasDerivAt_relative`
 after `import DufetelleMath.MathematicalFinance.AtmFlatTrace`. [Lean source](../DufetelleMath/MathematicalFinance/AtmFlatTrace.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Constructive lower bound for the variance-weighted smile density
 
@@ -3067,7 +3067,7 @@ after `import DufetelleMath.MathematicalFinance.AtmFlatTrace`. [Lean source](../
 Lean declaration `DufetelleMath.MathematicalFinance.smile_weighted_density_lower_of_moment_budgets`
 after `import DufetelleMath.MathematicalFinance.SmileGaussianMinorant`. [Lean source](../DufetelleMath/MathematicalFinance/SmileGaussianMinorant.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Continuous equivalence in the weighted terminal smile Fourier charts
 
@@ -3084,7 +3084,7 @@ after `import DufetelleMath.MathematicalFinance.SmileGaussianMinorant`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.exists_terminalSmileMultiplier_fourier_chart_equiv`
 after `import DufetelleMath.MathematicalFinance.TerminalSmileFourierChart`. [Lean source](../DufetelleMath/MathematicalFinance/TerminalSmileFourierChart.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Continuous strong source at a smooth periodic reference
 
@@ -3101,7 +3101,7 @@ after `import DufetelleMath.MathematicalFinance.TerminalSmileFourierChart`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.exists_periodicPhysicalSource_continuous_reference`
 after `import DufetelleMath.MathematicalFinance.PeriodicContinuousReferenceSource`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicContinuousReferenceSource.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Convexity bound for independent neighboring strike shocks
 
@@ -3118,7 +3118,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicContinuousReferenceSourc
 Lean declaration `DufetelleMath.MathematicalFinance.strikeDensification_radius_le_of_market_feasible`
 after `import DufetelleMath.MathematicalFinance.StrikeDensificationObstruction`. [Lean source](../DufetelleMath/MathematicalFinance/StrikeDensificationObstruction.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Damped transform of a displaced put
 
@@ -3135,7 +3135,7 @@ after `import DufetelleMath.MathematicalFinance.StrikeDensificationObstruction`.
 Lean declaration `DufetelleMath.MathematicalFinance.displacedPut_laplaceTransform`
 after `import DufetelleMath.MathematicalFinance.DisplacedPayoffLaplace`. [Lean source](../DufetelleMath/MathematicalFinance/DisplacedPayoffLaplace.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Derivative of a factor-state insertion in the affine transform
 
@@ -3152,7 +3152,7 @@ after `import DufetelleMath.MathematicalFinance.DisplacedPayoffLaplace`. [Lean s
 Lean declaration `DufetelleMath.MathematicalFinance.hasDerivAt_affine_factor_insertion`
 after `import DufetelleMath.MathematicalFinance.MarkedAffineTransform`. [Lean source](../DufetelleMath/MathematicalFinance/MarkedAffineTransform.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Direct data differential of the recalculated periodic LSV source
 
@@ -3169,7 +3169,7 @@ after `import DufetelleMath.MathematicalFinance.MarkedAffineTransform`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.fderiv_periodicPhysicalNonlinearSourceOnIncrements_data_apply`
 after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearSourceDerivative`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicNonlinearSourceDerivative.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Directional derivatives and factor energy of the local smile tilt
 
@@ -3186,7 +3186,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearSourceDerivativ
 Lean declaration `DufetelleMath.MathematicalFinance.smileLocalTilt_variations`
 after `import DufetelleMath.MathematicalFinance.SmileLocalTilt`. [Lean source](../DufetelleMath/MathematicalFinance/SmileLocalTilt.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Directional moment envelopes for nonlinear Gaussian density scores
 
@@ -3203,7 +3203,7 @@ after `import DufetelleMath.MathematicalFinance.SmileLocalTilt`. [Lean source](.
 Lean declaration `DufetelleMath.MathematicalFinance.gaussian_mixed_score_directional_envelope`
 after `import DufetelleMath.MathematicalFinance.GaussianTransportDirectionalScores`. [Lean source](../DufetelleMath/MathematicalFinance/GaussianTransportDirectionalScores.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Displacement derivative of an expected put
 
@@ -3220,7 +3220,7 @@ after `import DufetelleMath.MathematicalFinance.GaussianTransportDirectionalScor
 Lean declaration `DufetelleMath.MathematicalFinance.hasDerivAt_integral_displaced_put`
 after `import DufetelleMath.MathematicalFinance.DisplacedPutDerivatives`. [Lean source](../DufetelleMath/MathematicalFinance/DisplacedPutDerivatives.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Early-correlated Itô construction for the two-fixing covariance test
 
@@ -3237,7 +3237,7 @@ after `import DufetelleMath.MathematicalFinance.DisplacedPutDerivatives`. [Lean 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_twoFixing_earlyCorrelated_Ito_centre`
 after `import DufetelleMath.MathematicalFinance.TwoFixingEarlyCorrelatedIto`. [Lean source](../DufetelleMath/MathematicalFinance/TwoFixingEarlyCorrelatedIto.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Effective rank bound for prescribed put strikes
 
@@ -3254,7 +3254,7 @@ after `import DufetelleMath.MathematicalFinance.TwoFixingEarlyCorrelatedIto`. [L
 Lean declaration `DufetelleMath.MathematicalFinance.det_ne_zero_of_fixedStrike_smile_remainder`
 after `import DufetelleMath.MathematicalFinance.FixedStrikeSmileRank`. [Lean source](../DufetelleMath/MathematicalFinance/FixedStrikeSmileRank.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### European payoff for a weighted variance clock
 
@@ -3271,7 +3271,7 @@ after `import DufetelleMath.MathematicalFinance.FixedStrikeSmileRank`. [Lean sou
 Lean declaration `DufetelleMath.MathematicalFinance.weightedVarianceCurvePayoff_generator`
 after `import DufetelleMath.MathematicalFinance.LogSpotOccupationPotential`. [Lean source](../DufetelleMath/MathematicalFinance/LogSpotOccupationPotential.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Exact first and second terminal price remainders on the periodic branch
 
@@ -3288,7 +3288,7 @@ after `import DufetelleMath.MathematicalFinance.LogSpotOccupationPotential`. [Le
 Lean declaration `DufetelleMath.MathematicalFinance.periodicTerminalPayoff_taylor_segment_remainders`
 after `import DufetelleMath.MathematicalFinance.PeriodicAnalyticTerminalPayoff`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicAnalyticTerminalPayoff.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Exact localized conditional variance chart on a noncompact fibre
 
@@ -3305,7 +3305,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicAnalyticTerminalPayoff`.
 Lean declaration `DufetelleMath.MathematicalFinance.noncompactLocalizedMoment_exact`
 after `import DufetelleMath.MathematicalFinance.NoncompactLocalizedVarianceChart`. [Lean source](../DufetelleMath/MathematicalFinance/NoncompactLocalizedVarianceChart.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Exact positive inversion of finite diffusion quote calendars
 
@@ -3322,7 +3322,7 @@ after `import DufetelleMath.MathematicalFinance.NoncompactLocalizedVarianceChart
 Lean declaration `DufetelleMath.MathematicalFinance.existsUnique_adaptiveDiffusionCalendar_of_nonneg_kernels`
 after `import DufetelleMath.MathematicalFinance.AdaptiveDiffusionCalendar`. [Lean source](../DufetelleMath/MathematicalFinance/AdaptiveDiffusionCalendar.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Exact price defect after a finite observed quote shock
 
@@ -3339,7 +3339,7 @@ after `import DufetelleMath.MathematicalFinance.AdaptiveDiffusionCalendar`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.observedShock_exact_price_defect`
 after `import DufetelleMath.MathematicalFinance.ObservedShockCertificate`. [Lean source](../DufetelleMath/MathematicalFinance/ObservedShockCertificate.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Exact rational certificate for the calibrated tree tangent-price error
 
@@ -3356,7 +3356,7 @@ after `import DufetelleMath.MathematicalFinance.ObservedShockCertificate`. [Lean
 Lean declaration `DufetelleMath.MathematicalFinance.checked_calibratedTree_tangent_price`
 after `import DufetelleMath.MathematicalFinance.CheckedCalibratedTreePrice`. [Lean source](../DufetelleMath/MathematicalFinance/CheckedCalibratedTreePrice.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Exact second density score of a smooth Gaussian terminal transport
 
@@ -3373,7 +3373,7 @@ after `import DufetelleMath.MathematicalFinance.CheckedCalibratedTreePrice`. [Le
 Lean declaration `DufetelleMath.MathematicalFinance.hasDerivAt_smooth_gaussian_second_score`
 after `import DufetelleMath.MathematicalFinance.GaussianTerminalSmoothScores`. [Lean source](../DufetelleMath/MathematicalFinance/GaussianTerminalSmoothScores.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Exact variance-clock calibration for the physical log-spot
 
@@ -3390,7 +3390,7 @@ after `import DufetelleMath.MathematicalFinance.GaussianTerminalSmoothScores`. [
 Lean declaration `DufetelleMath.MathematicalFinance.existsUnique_varianceClock_calibration_for_logSpot`
 after `import DufetelleMath.MathematicalFinance.VarianceClockCalibratedLamperti`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockCalibratedLamperti.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Exact variance-clock calibration from a common driver
 
@@ -3407,7 +3407,7 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockCalibratedLamperti`
 Lean declaration `DufetelleMath.MathematicalFinance.existsUnique_varianceClock_calibration_from_driver`
 after `import DufetelleMath.MathematicalFinance.VarianceClockCalibratedLamperti`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockCalibratedLamperti.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Explicit Gaussian reserve lower bound at fixed correlation
 
@@ -3424,7 +3424,7 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockCalibratedLamperti`
 Lean declaration `DufetelleMath.MathematicalFinance.fixedCorrelation_truncated_reserve_positive`
 after `import DufetelleMath.MathematicalFinance.FixedCorrelationReserveKernel`. [Lean source](../DufetelleMath/MathematicalFinance/FixedCorrelationReserveKernel.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Extremal coupon prices on a displaced quote rectangle
 
@@ -3441,7 +3441,7 @@ after `import DufetelleMath.MathematicalFinance.FixedCorrelationReserveKernel`. 
 Lean declaration `DufetelleMath.MathematicalFinance.displaced_coupon_range_of_rectangle`
 after `import DufetelleMath.MathematicalFinance.DisplacedQuoteRectangle`. [Lean source](../DufetelleMath/MathematicalFinance/DisplacedQuoteRectangle.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Factorial recurrence for marked affine fibre moments
 
@@ -3458,7 +3458,7 @@ after `import DufetelleMath.MathematicalFinance.DisplacedQuoteRectangle`. [Lean 
 Lean declaration `DufetelleMath.MathematicalFinance.factorialJet_affineFibreMomentSeries_succ`
 after `import DufetelleMath.MathematicalFinance.AffineFibreMomentJets`. [Lean source](../DufetelleMath/MathematicalFinance/AffineFibreMomentJets.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Failure of bounded inversion for compactly supported spatial smile directions
 
@@ -3475,7 +3475,7 @@ after `import DufetelleMath.MathematicalFinance.AffineFibreMomentJets`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.terminalSmile_earlySpatial_no_bounded_inverse`
 after `import DufetelleMath.MathematicalFinance.TerminalSmileEarlySpatialObstruction`. [Lean source](../DufetelleMath/MathematicalFinance/TerminalSmileEarlySpatialObstruction.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Finite moments of the first and mixed nonlinear Gaussian density scores
 
@@ -3492,7 +3492,7 @@ after `import DufetelleMath.MathematicalFinance.TerminalSmileEarlySpatialObstruc
 Lean declaration `DufetelleMath.MathematicalFinance.gaussian_transport_relative_scores_all_finite_moments`
 after `import DufetelleMath.MathematicalFinance.GaussianTransportScoreMoments`. [Lean source](../DufetelleMath/MathematicalFinance/GaussianTransportScoreMoments.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Finite moments of the reciprocal terminal Jacobian for exp-OU clock cells
 
@@ -3509,7 +3509,7 @@ after `import DufetelleMath.MathematicalFinance.GaussianTransportScoreMoments`. 
 Lean declaration `DufetelleMath.MathematicalFinance.expOU_terminal_jacobian_inv_memLp`
 after `import DufetelleMath.MathematicalFinance.VarianceClockJacobianMoments`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockJacobianMoments.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### First density score at a fixed terminal Gaussian image
 
@@ -3526,7 +3526,7 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockJacobianMoments`. [
 Lean declaration `DufetelleMath.MathematicalFinance.hasDerivAt_gaussianTerminal_density_height`
 after `import DufetelleMath.MathematicalFinance.GaussianTerminalParameterInverse`. [Lean source](../DufetelleMath/MathematicalFinance/GaussianTerminalParameterInverse.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### First-order expected occupation remainder on the variance clock
 
@@ -3543,7 +3543,7 @@ after `import DufetelleMath.MathematicalFinance.GaussianTerminalParameterInverse
 Lean declaration `DufetelleMath.MathematicalFinance.varianceClock_heightOccupation_linearization_error_le`
 after `import DufetelleMath.MathematicalFinance.VarianceClockOccupationVariation`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockOccupationVariation.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Fixed-moment uniqueness in law at a prescribed price curve
 
@@ -3577,7 +3577,7 @@ after `import LSV.StrongExistence.FixedMomentLawUniqueness`. [Lean source](../LS
 Lean declaration `DufetelleMath.MathematicalFinance.varianceClock_Ito_noise_difference_fourth_maximal`
 after `import DufetelleMath.MathematicalFinance.VarianceClockItoFourthNoise`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockItoFourthNoise.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Frozen Gaussian laws of finite-energy factor-dependent Itô paths
 
@@ -3594,7 +3594,7 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockItoFourthNoise`. [L
 Lean declaration `LSV.OriginalLSVCoefficientValues.exists_finiteEnergy_factor_Ito_frozen_gaussian_versions`
 after `import DufetelleMath.MathematicalFinance.FrozenFactorItoFiberLaw`. [Lean source](../DufetelleMath/MathematicalFinance/FrozenFactorItoFiberLaw.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Full rank for an individual strike selection from finite put strips
 
@@ -3611,7 +3611,7 @@ after `import DufetelleMath.MathematicalFinance.FrozenFactorItoFiberLaw`. [Lean 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_full_rank_puts_on_grid`
 after `import DufetelleMath.MathematicalFinance.SmilePutSelection`. [Lean source](../DufetelleMath/MathematicalFinance/SmilePutSelection.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Gaussian reserve and continuous residual of deterministic Itô integrals
 
@@ -3628,7 +3628,7 @@ after `import DufetelleMath.MathematicalFinance.SmilePutSelection`. [Lean source
 Lean declaration `DufetelleMath.MathematicalFinance.exists_deterministic_Ito_terminal_reserve`
 after `import DufetelleMath.MathematicalFinance.DeterministicItoGaussianReserve`. [Lean source](../DufetelleMath/MathematicalFinance/DeterministicItoGaussianReserve.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Gaussian splice preserving a translated observation
 
@@ -3645,7 +3645,7 @@ after `import DufetelleMath.MathematicalFinance.DeterministicItoGaussianReserve`
 Lean declaration `DufetelleMath.MathematicalFinance.gaussianWindowSplice_integral_eq`
 after `import DufetelleMath.MathematicalFinance.GaussianWindowSplice`. [Lean source](../DufetelleMath/MathematicalFinance/GaussianWindowSplice.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Heston–LSV calibrated weak existence
 
@@ -3696,7 +3696,7 @@ after `import LSV.Corollaries.Heston`. [Lean source](../LSV/Corollaries/Heston.l
 Lean declaration `DufetelleMath.MathematicalFinance.varianceClock_affine_higher_height_jet_equations`
 after `import DufetelleMath.MathematicalFinance.VarianceClockHigherHeightJets`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockHigherHeightJets.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Independent Gaussian reserves and exact loadings on deterministic variance-clock cells
 
@@ -3713,7 +3713,7 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockHigherHeightJets`. 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_varianceClock_cell_gaussian_reserves`
 after `import DufetelleMath.MathematicalFinance.VarianceClockCellGaussianReserves`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockCellGaussianReserves.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Independent conditional Gaussian reserves of actual factor-dependent Itô integrals
 
@@ -3730,7 +3730,7 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockCellGaussianReserve
 Lean declaration `DufetelleMath.MathematicalFinance.exists_factor_Ito_orthogonal_reserves`
 after `import DufetelleMath.MathematicalFinance.FactorItoConditionalReserves`. [Lean source](../DufetelleMath/MathematicalFinance/FactorItoConditionalReserves.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Integrable lower scale-speed test for the singular CIR drift
 
@@ -3747,7 +3747,7 @@ after `import DufetelleMath.MathematicalFinance.FactorItoConditionalReserves`. [
 Lean declaration `DufetelleMath.MathematicalFinance.singularCIRScale_boundary_integrable`
 after `import DufetelleMath.MathematicalFinance.CIRSingularScale`. [Lean source](../DufetelleMath/MathematicalFinance/CIRSingularScale.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Integrated modulus of the complex volatility Gaussian kernel
 
@@ -3764,7 +3764,7 @@ after `import DufetelleMath.MathematicalFinance.CIRSingularScale`. [Lean source]
 Lean declaration `DufetelleMath.MathematicalFinance.integral_norm_complexVolatilityGaussianKernel_le`
 after `import DufetelleMath.MathematicalFinance.ComplexVolatilityGaussian`. [Lean source](../DufetelleMath/MathematicalFinance/ComplexVolatilityGaussian.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Inverse covariance bound for a fixing cell
 
@@ -3781,7 +3781,7 @@ after `import DufetelleMath.MathematicalFinance.ComplexVolatilityGaussian`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.fixingCellMalliavinVariance_reciprocal_le`
 after `import DufetelleMath.MathematicalFinance.FixingMalliavinWeights`. [Lean source](../DufetelleMath/MathematicalFinance/FixingMalliavinWeights.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Joint smoothness of the reserved Gaussian variance-clock flow
 
@@ -3798,7 +3798,7 @@ after `import DufetelleMath.MathematicalFinance.FixingMalliavinWeights`. [Lean s
 Lean declaration `DufetelleMath.MathematicalFinance.exists_contDiff_varianceClock_reserved_flow`
 after `import DufetelleMath.MathematicalFinance.VarianceClockReservedGaussianSmooth`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockReservedGaussianSmooth.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Jointly measurable Lamperti terminal transports and conditional densities
 
@@ -3815,7 +3815,7 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockReservedGaussianSmo
 Lean declaration `DufetelleMath.MathematicalFinance.exists_measurable_varianceClock_reserved_terminal_family`
 after `import DufetelleMath.MathematicalFinance.VarianceClockConditionalTerminalFlow`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockConditionalTerminalFlow.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Jointly measurable kernel for the variance-clock differential
 
@@ -3832,7 +3832,7 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockConditionalTerminal
 Lean declaration `DufetelleMath.MathematicalFinance.exists_varianceClock_joint_causal_kernel`
 after `import DufetelleMath.MathematicalFinance.VarianceClockCausalKernel`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockCausalKernel.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Local C¹,¹ calibration for a variance clock on a common stochastic driver
 
@@ -3849,7 +3849,7 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockCausalKernel`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.exists_varianceClock_calibration_localC11_from_driver`
 after `import DufetelleMath.MathematicalFinance.VarianceClockCommonDriverCalibrationC11`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockCommonDriverCalibrationC11.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Local C¹,¹ calibration of weighted realized variance
 
@@ -3866,7 +3866,7 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockCommonDriverCalibra
 Lean declaration `DufetelleMath.MathematicalFinance.exists_weightedRealizedVariance_calibration_localC11_for_logSpot`
 after `import DufetelleMath.MathematicalFinance.VarianceClockWeightedVarianceCalibrationC11`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockWeightedVarianceCalibrationC11.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Local variance risk density on the smooth periodic core
 
@@ -3883,7 +3883,7 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockWeightedVarianceCal
 Lean declaration `DufetelleMath.MathematicalFinance.tangentLocalVarianceSource_pairing`
 after `import DufetelleMath.MathematicalFinance.PeriodicTangentSpatialAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicTangentSpatialAdjoint.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Locally C¹,¹ calibration of the physical log-spot family
 
@@ -3900,7 +3900,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicTangentSpatialAdjoint`. 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_varianceClock_calibration_localC11_for_logSpot`
 after `import DufetelleMath.MathematicalFinance.VarianceClockPhysicalCalibrationC11`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockPhysicalCalibrationC11.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Locally Lipschitz derivative of the dissipative Lamperti flow
 
@@ -3917,7 +3917,7 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockPhysicalCalibration
 Lean declaration `DufetelleMath.MathematicalFinance.exists_dissipativeLamperti_lipschitz_frechetVariation`
 after `import DufetelleMath.MathematicalFinance.DissipativeLampertiFlowDerivative`. [Lean source](../DufetelleMath/MathematicalFinance/DissipativeLampertiFlowDerivative.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Locally Lipschitz derivative of the exact variance-clock calibration
 
@@ -3934,7 +3934,7 @@ after `import DufetelleMath.MathematicalFinance.DissipativeLampertiFlowDerivativ
 Lean declaration `DufetelleMath.MathematicalFinance.exists_weightedVarianceCurve_calibration_localC11`
 after `import DufetelleMath.MathematicalFinance.VarianceClockCausalCalibrationC11`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockCausalCalibrationC11.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Mass conservation for the centered periodic LSV equation
 
@@ -3951,7 +3951,7 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockCausalCalibrationC1
 Lean declaration `DufetelleMath.MathematicalFinance.periodicRecalibration_mass_increment_eq_zero`
 after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearMass`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicNonlinearMass.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Measurable payoff fragments with several thresholds in a quote cell
 
@@ -3968,7 +3968,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearMass`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.ButterflyColumns.CellBreakpoint.sum_payoff_sub_affine_on_selected_fragment`
 after `import DufetelleMath.MathematicalFinance.ButterflyMultipleBreakpoints`. [Lean source](../DufetelleMath/MathematicalFinance/ButterflyMultipleBreakpoints.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Mesh bound for marked-source errors and their complex differentials
 
@@ -3985,7 +3985,7 @@ after `import DufetelleMath.MathematicalFinance.ButterflyMultipleBreakpoints`. [
 Lean declaration `DufetelleMath.MathematicalFinance.norm_dense_realizedCalendar_risk_of_ball`
 after `import DufetelleMath.MathematicalFinance.DenseRealizedCalendar`. [Lean source](../DufetelleMath/MathematicalFinance/DenseRealizedCalendar.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Mixed relative density derivative for Gaussian terminal transport
 
@@ -4002,7 +4002,7 @@ after `import DufetelleMath.MathematicalFinance.DenseRealizedCalendar`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.hasDerivAt_gaussianTransportDensity_mixed_score`
 after `import DufetelleMath.MathematicalFinance.GaussianTransportMixedDerivative`. [Lean source](../DufetelleMath/MathematicalFinance/GaussianTransportMixedDerivative.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Mixed terminal transport score tested against compact pullbacks
 
@@ -4019,7 +4019,7 @@ after `import DufetelleMath.MathematicalFinance.GaussianTransportMixedDerivative
 Lean declaration `DufetelleMath.MathematicalFinance.terminalSmile_transport_mixed_score_test`
 after `import DufetelleMath.MathematicalFinance.TerminalSmileTransportScores`. [Lean source](../DufetelleMath/MathematicalFinance/TerminalSmileTransportScores.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Model-risk lower bound from paired market witnesses
 
@@ -4036,7 +4036,7 @@ after `import DufetelleMath.MathematicalFinance.TerminalSmileTransportScores`. [
 Lean declaration `DufetelleMath.MathematicalFinance.modelRisk_market_estimator_lower_bound`
 after `import DufetelleMath.MathematicalFinance.ModelRiskLowerBound`. [Lean source](../DufetelleMath/MathematicalFinance/ModelRiskLowerBound.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Occupation bounds for higher variance-clock height and reserve variations
 
@@ -4053,7 +4053,7 @@ after `import DufetelleMath.MathematicalFinance.ModelRiskLowerBound`. [Lean sour
 Lean declaration `DufetelleMath.MathematicalFinance.varianceClock_affine_higher_height_jet_budgets`
 after `import DufetelleMath.MathematicalFinance.VarianceClockHigherHeightJets`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockHigherHeightJets.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Order-two terminal smile multiplier
 
@@ -4070,7 +4070,7 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockHigherHeightJets`. 
 Lean declaration `DufetelleMath.MathematicalFinance.terminalSmileMultiplier_frequency_bounds`
 after `import DufetelleMath.MathematicalFinance.TerminalSmileMultiplier`. [Lean source](../DufetelleMath/MathematicalFinance/TerminalSmileMultiplier.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Pathwise uniqueness for planar equations with a fixed conditional moment
 
@@ -4121,7 +4121,7 @@ after `import LSV.StrongExistence.PeriodicEntropyCorrelatedUniqueness`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.periodicSumIncrements_eval_admissible`
 after `import DufetelleMath.MathematicalFinance.PeriodicPhysicalAdmissibility`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicPhysicalAdmissibility.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Physical admissibility of the analytic periodic short-time solution
 
@@ -4138,7 +4138,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicPhysicalAdmissibility`. 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_admissible_analytic_periodicShortTimeRecalibration_fromInitial`
 after `import DufetelleMath.MathematicalFinance.PeriodicShortTimeBranch`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicShortTimeBranch.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Pointwise differential of the Dupire variance quotient
 
@@ -4146,7 +4146,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicShortTimeBranch`. [Lean 
 
 **Hypotheses.** The strike and the second strike derivative of the call price are strictly positive.
 
-**Conclusion.** The line derivative in a direction of time and strike derivatives is the quotient-rule expression of the manuscript.
+**Conclusion.** The line derivative in a direction of time and strike derivatives is the quotient-rule expression.
 
 **Formal proof.** Differentiate the affine numerator and denominator and simplify the quotient rule.
 
@@ -4155,7 +4155,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicShortTimeBranch`. [Lean 
 Lean declaration `DufetelleMath.MathematicalFinance.hasDerivAt_dupireVarianceFromJets`
 after `import DufetelleMath.MathematicalFinance.ActiveQuoteReconstruction`. [Lean source](../DufetelleMath/MathematicalFinance/ActiveQuoteReconstruction.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Poisson potential for the log-spot variance clock
 
@@ -4172,7 +4172,7 @@ after `import DufetelleMath.MathematicalFinance.ActiveQuoteReconstruction`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.logSpotOccupationPotential_generator`
 after `import DufetelleMath.MathematicalFinance.LogSpotOccupationPotential`. [Lean source](../DufetelleMath/MathematicalFinance/LogSpotOccupationPotential.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Polynomial Jacobian bound for the reserved Gaussian terminal flow
 
@@ -4189,7 +4189,7 @@ after `import DufetelleMath.MathematicalFinance.LogSpotOccupationPotential`. [Le
 Lean declaration `DufetelleMath.MathematicalFinance.exists_varianceClock_reservedGaussian_terminal_flow`
 after `import DufetelleMath.MathematicalFinance.VarianceClockReservedGaussianFlow`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockReservedGaussianFlow.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Polynomial pathwise bounds for the spatial jets of the reserved Lamperti flow
 
@@ -4206,7 +4206,7 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockReservedGaussianFlo
 Lean declaration `DufetelleMath.MathematicalFinance.varianceClock_reserved_spatial_jet_budget`
 after `import DufetelleMath.MathematicalFinance.VarianceClockReservedSpatialJets`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockReservedSpatialJets.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Positive Black–Scholes implied volatility coordinate for puts
 
@@ -4223,7 +4223,7 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockReservedSpatialJets
 Lean declaration `DufetelleMath.MathematicalFinance.existsUnique_forwardBlackScholesTotalDeviation`
 after `import DufetelleMath.MathematicalFinance.BlackScholesVega`. [Lean source](../DufetelleMath/MathematicalFinance/BlackScholesVega.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Positive covariance of two increasing payoff factors under Gaussian regression
 
@@ -4240,7 +4240,7 @@ after `import DufetelleMath.MathematicalFinance.BlackScholesVega`. [Lean source]
 Lean declaration `DufetelleMath.MathematicalFinance.twoFixing_gaussianAffinePair_covariance_pos`
 after `import DufetelleMath.MathematicalFinance.TwoFixingGaussianStructuralSensitivity`. [Lean source](../DufetelleMath/MathematicalFinance/TwoFixingGaussianStructuralSensitivity.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Positive factors under a local Feller bound
 
@@ -4274,7 +4274,7 @@ after `import LSV.Corollaries.Positive`. [Lean source](../LSV/Corollaries/Positi
 Lean declaration `DufetelleMath.MathematicalFinance.conditionalVarianceQuoteCurve_jacobian_rank`
 after `import DufetelleMath.MathematicalFinance.ConditionalBlackVariance`. [Lean source](../DufetelleMath/MathematicalFinance/ConditionalBlackVariance.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Positive two-fixing covariance under Gaussian disintegration
 
@@ -4291,7 +4291,7 @@ after `import DufetelleMath.MathematicalFinance.ConditionalBlackVariance`. [Lean
 Lean declaration `DufetelleMath.MathematicalFinance.twoFixing_gaussian_condDistrib_covariance_pos`
 after `import DufetelleMath.MathematicalFinance.TwoFixingGaussianConditionalLaw`. [Lean source](../DufetelleMath/MathematicalFinance/TwoFixingGaussianConditionalLaw.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Prescribed note risk across local calibration sections
 
@@ -4308,7 +4308,7 @@ after `import DufetelleMath.MathematicalFinance.TwoFixingGaussianConditionalLaw`
 Lean declaration `DufetelleMath.MathematicalFinance.exists_calibration_section_with_prescribed_note_risk`
 after `import DufetelleMath.MathematicalFinance.AutocallUnspannedRisk`. [Lean source](../DufetelleMath/MathematicalFinance/AutocallUnspannedRisk.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Price-only payoffs have zero sensitivity at fixed price marginal
 
@@ -4325,7 +4325,7 @@ after `import DufetelleMath.MathematicalFinance.AutocallUnspannedRisk`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.hasFDerivAt_pricePayoff_eq_zero_of_fixed_marginal`
 after `import DufetelleMath.MathematicalFinance.ScalarRiskOrderedRemainder`. [Lean source](../DufetelleMath/MathematicalFinance/ScalarRiskOrderedRemainder.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Probability budget for crossing the put kink
 
@@ -4342,7 +4342,7 @@ after `import DufetelleMath.MathematicalFinance.ScalarRiskOrderedRemainder`. [Le
 Lean declaration `DufetelleMath.MathematicalFinance.measure_putKinkCrossing_le`
 after `import DufetelleMath.MathematicalFinance.PutLogSlopeStability`. [Lean source](../DufetelleMath/MathematicalFinance/PutLogSlopeStability.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Product density of actual Lamperti fixings on an independent factor and driver space
 
@@ -4359,7 +4359,7 @@ after `import DufetelleMath.MathematicalFinance.PutLogSlopeStability`. [Lean sou
 Lean declaration `DufetelleMath.MathematicalFinance.exists_factor_lamperti_fixings_density`
 after `import DufetelleMath.MathematicalFinance.FactorLampertiFixingsDensity`. [Lean source](../DufetelleMath/MathematicalFinance/FactorLampertiFixingsDensity.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Product density of nonlinear Gaussian fixing transitions with a measurable background
 
@@ -4376,7 +4376,7 @@ after `import DufetelleMath.MathematicalFinance.FactorLampertiFixingsDensity`. [
 Lean declaration `DufetelleMath.MathematicalFinance.map_gaussian_fixings_with_background`
 after `import DufetelleMath.MathematicalFinance.GaussianFixingsBackgroundDensity`. [Lean source](../DufetelleMath/MathematicalFinance/GaussianFixingsBackgroundDensity.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Quantitative analytic branch of the centered periodic LSV residual
 
@@ -4393,7 +4393,7 @@ after `import DufetelleMath.MathematicalFinance.GaussianFixingsBackgroundDensity
 Lean declaration `DufetelleMath.MathematicalFinance.exists_analytic_periodicRecalibrationBranch`
 after `import DufetelleMath.MathematicalFinance.PeriodicRecalibrationBranch`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicRecalibrationBranch.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Real factors of class G0 from the open-interval theorem
 
@@ -4427,7 +4427,7 @@ after `import LSV.Corollaries.Real`. [Lean source](../LSV/Corollaries/Real.lean)
 Lean declaration `DufetelleMath.MathematicalFinance.exists_varianceClock_calibrated_Borel_price_adjoint_of_admissible_scores`
 after `import DufetelleMath.MathematicalFinance.VarianceClockPriceScoreAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockPriceScoreAdjoint.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Recalibrated adjoint of the actual variance-clock Borel grid price
 
@@ -4444,7 +4444,7 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockPriceScoreAdjoint`.
 Lean declaration `DufetelleMath.MathematicalFinance.exists_actual_varianceClock_calibrated_Borel_grid_price_L2_adjoint`
 after `import DufetelleMath.MathematicalFinance.ActualVarianceClockCalibratedBorelAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/ActualVarianceClockCalibratedBorelAdjoint.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Recalibrated price adjoint with quadratic uniform remainder
 
@@ -4461,7 +4461,7 @@ after `import DufetelleMath.MathematicalFinance.ActualVarianceClockCalibratedBor
 Lean declaration `DufetelleMath.MathematicalFinance.exists_varianceClock_calibrated_price_L2_adjoint`
 after `import DufetelleMath.MathematicalFinance.VarianceClockBackwardAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockBackwardAdjoint.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Reciprocal conditional moment regularity
 
@@ -4495,7 +4495,7 @@ after `import LSV.Calibration.ConditionalSobolev.Regularity`. [Lean source](../L
 Lean declaration `DufetelleMath.MathematicalFinance.finiteContrast_mixedTestDensity_relative_iteratedFDeriv`
 after `import DufetelleMath.MathematicalFinance.FiniteContrastPolynomialTestDensity`. [Lean source](../DufetelleMath/MathematicalFinance/FiniteContrastPolynomialTestDensity.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Restriction of intrinsic periodic state and coefficient increments
 
@@ -4512,7 +4512,7 @@ after `import DufetelleMath.MathematicalFinance.FiniteContrastPolynomialTestDens
 Lean declaration `DufetelleMath.MathematicalFinance.periodicContinuousSumIncrements_initialRestriction`
 after `import DufetelleMath.MathematicalFinance.PeriodicShortTimeDataExtension`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicShortTimeDataExtension.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Scalar payoff sensitivity from a twofold Duhamel identity
 
@@ -4529,7 +4529,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicShortTimeDataExtension`.
 Lean declaration `DufetelleMath.MathematicalFinance.hasFDerivAt_pricePayoff_of_duhamel`
 after `import DufetelleMath.MathematicalFinance.ScalarRiskOrderedRemainder`. [Lean source](../DufetelleMath/MathematicalFinance/ScalarRiskOrderedRemainder.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Scalar price projection of the nonlinear periodic recalibration equation
 
@@ -4546,7 +4546,7 @@ after `import DufetelleMath.MathematicalFinance.ScalarRiskOrderedRemainder`. [Le
 Lean declaration `DufetelleMath.MathematicalFinance.periodicRecalibration_project`
 after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearMarginal`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicNonlinearMarginal.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Shifted likelihood mixture under a positive spot deformation
 
@@ -4563,7 +4563,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicNonlinearMarginal`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.integral_smile_shifted_mixture_density`
 after `import DufetelleMath.MathematicalFinance.MixedStrikeDensity`. [Lean source](../DufetelleMath/MathematicalFinance/MixedStrikeDensity.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Short-maturity CIR damping at high Fourier frequencies
 
@@ -4580,7 +4580,7 @@ after `import DufetelleMath.MathematicalFinance.MixedStrikeDensity`. [Lean sourc
 Lean declaration `DufetelleMath.MathematicalFinance.cirIntegratedRiccati_fourier_lower`
 after `import DufetelleMath.MathematicalFinance.CIRHighFrequencyBound`. [Lean source](../DufetelleMath/MathematicalFinance/CIRHighFrequencyBound.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Short-time analytic periodic recalibration from a smooth initial density
 
@@ -4597,7 +4597,7 @@ after `import DufetelleMath.MathematicalFinance.CIRHighFrequencyBound`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.exists_analytic_periodicRecalibration_fromInitial`
 after `import DufetelleMath.MathematicalFinance.PeriodicStationaryRecalibration`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicStationaryRecalibration.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Short-time unforced primitive from a stationary periodic reference
 
@@ -4614,7 +4614,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicStationaryRecalibration`
 Lean declaration `DufetelleMath.MathematicalFinance.periodicStationaryRecalibration_unforced_initialPrimitive`
 after `import DufetelleMath.MathematicalFinance.PeriodicUnforcedReference`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicUnforcedReference.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Smooth conditional transports on a physical variance-clock height line
 
@@ -4631,7 +4631,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicUnforcedReference`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.exists_actual_varianceClock_smooth_fixing_line`
 after `import DufetelleMath.MathematicalFinance.ActualVarianceClockFixingLine`. [Lean source](../DufetelleMath/MathematicalFinance/ActualVarianceClockFixingLine.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Smooth path price derivative on the common variance-clock driver
 
@@ -4648,7 +4648,7 @@ after `import DufetelleMath.MathematicalFinance.ActualVarianceClockFixingLine`. 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_varianceClock_smooth_path_price_hasFDerivAt`
 after `import DufetelleMath.MathematicalFinance.VarianceClockSmoothPathPrice`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockSmoothPathPrice.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Smooth physical grid-price adjoint of weighted realized variance
 
@@ -4665,7 +4665,7 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockSmoothPathPrice`. [
 Lean declaration `DufetelleMath.MathematicalFinance.exists_weightedRealizedVariance_calibrated_grid_price_L2_adjoint`
 after `import DufetelleMath.MathematicalFinance.VarianceClockPhysicalGridPriceAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockPhysicalGridPriceAdjoint.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Spatial adjoint of the periodic calibrated tangent
 
@@ -4682,7 +4682,7 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockPhysicalGridPriceAd
 Lean declaration `DufetelleMath.MathematicalFinance.tangent_divergence_pairing_eq_spatialAdjoint`
 after `import DufetelleMath.MathematicalFinance.PeriodicTangentSpatialAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicTangentSpatialAdjoint.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Stochastic superposition of a positive classical periodic comparator
 
@@ -4767,7 +4767,7 @@ after `import LSV.Calibration.V5.Existence`. [Lean source](../LSV/Calibration/V5
 Lean declaration `DufetelleMath.MathematicalFinance.abs_gaussian_grid_borel_price_taylor_remainder_le`
 after `import DufetelleMath.MathematicalFinance.GaussianGridBorelPrice`. [Lean source](../DufetelleMath/MathematicalFinance/GaussianGridBorelPrice.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Taylor remainder for bounded Borel prices under a Gaussian terminal transport
 
@@ -4784,7 +4784,7 @@ after `import DufetelleMath.MathematicalFinance.GaussianGridBorelPrice`. [Lean s
 Lean declaration `DufetelleMath.MathematicalFinance.abs_gaussianTransport_borel_payoff_taylor_remainder_le`
 after `import DufetelleMath.MathematicalFinance.GaussianTransportBorelRemainder`. [Lean source](../DufetelleMath/MathematicalFinance/GaussianTransportBorelRemainder.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Terminal smile transport score bounds with one inverse reserve moment
 
@@ -4801,7 +4801,7 @@ after `import DufetelleMath.MathematicalFinance.GaussianTransportBorelRemainder`
 Lean declaration `DufetelleMath.MathematicalFinance.terminalSmile_transport_scores_one_inverse_moment`
 after `import DufetelleMath.MathematicalFinance.TerminalSmileOccupationScores`. [Lean source](../DufetelleMath/MathematicalFinance/TerminalSmileOccupationScores.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Terminal strike adjoint separates a digital from finite put quotes
 
@@ -4818,7 +4818,7 @@ after `import DufetelleMath.MathematicalFinance.TerminalSmileOccupationScores`. 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_terminal_direction_separates_digital_from_puts`
 after `import DufetelleMath.MathematicalFinance.TerminalStrikeAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/TerminalStrikeAdjoint.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### The CIR generator of an isotropic OU squared-radius lift
 
@@ -4835,7 +4835,7 @@ after `import DufetelleMath.MathematicalFinance.TerminalStrikeAdjoint`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.cirRadialSquare_OU_generator`
 after `import DufetelleMath.MathematicalFinance.CIRRadialLift`. [Lean source](../DufetelleMath/MathematicalFinance/CIRRadialLift.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Time locality of the exact periodic recalibration source
 
@@ -4852,7 +4852,7 @@ after `import DufetelleMath.MathematicalFinance.CIRRadialLift`. [Lean source](..
 Lean declaration `DufetelleMath.MathematicalFinance.periodicPhysicalNonlinearSource_initialRestriction`
 after `import DufetelleMath.MathematicalFinance.PeriodicTimeAlgebraInitialRestriction`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicTimeAlgebraInitialRestriction.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Transfer of curve risk to successive premium increments
 
@@ -4869,7 +4869,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicTimeAlgebraInitialRestri
 Lean declaration `DufetelleMath.MathematicalFinance.incrementPremiumRisk_solves`
 after `import DufetelleMath.MathematicalFinance.CumulativePriceAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/CumulativePriceAdjoint.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Unforced periodic recalibration with the reference initial value
 
@@ -4886,7 +4886,7 @@ after `import DufetelleMath.MathematicalFinance.CumulativePriceAdjoint`. [Lean s
 Lean declaration `DufetelleMath.MathematicalFinance.periodicRecalibration_unforcedPrimitive`
 after `import DufetelleMath.MathematicalFinance.PeriodicUnforcedReference`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicUnforcedReference.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Unforced short-time physical primitive and conservation of mass
 
@@ -4903,7 +4903,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicUnforcedReference`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.periodicStationaryRecalibration_unforced_initialPrimitive_physical`
 after `import DufetelleMath.MathematicalFinance.PeriodicShortTimeSourceLocality`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicShortTimeSourceLocality.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform Borel price remainder for actual variance-clock fixings
 
@@ -4920,7 +4920,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicShortTimeSourceLocality`
 Lean declaration `DufetelleMath.MathematicalFinance.abs_actual_varianceClock_fixing_price_taylor`
 after `import DufetelleMath.MathematicalFinance.ActualVarianceClockFixingPrice`. [Lean source](../DufetelleMath/MathematicalFinance/ActualVarianceClockFixingPrice.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform Borel price remainder for smooth Gaussian fixing families
 
@@ -4937,7 +4937,7 @@ after `import DufetelleMath.MathematicalFinance.ActualVarianceClockFixingPrice`.
 Lean declaration `DufetelleMath.MathematicalFinance.abs_smooth_gaussian_fixing_price_taylor_of_uniform_pulled_scores`
 after `import DufetelleMath.MathematicalFinance.SmoothGaussianFixingUniformPrice`. [Lean source](../DufetelleMath/MathematicalFinance/SmoothGaussianFixingUniformPrice.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform Fréchet derivative of the variance-clock occupation curve
 
@@ -4954,7 +4954,7 @@ after `import DufetelleMath.MathematicalFinance.SmoothGaussianFixingUniformPrice
 Lean declaration `DufetelleMath.MathematicalFinance.exists_varianceClockOccupation_hasFDerivAt`
 after `import DufetelleMath.MathematicalFinance.VarianceClockOccupationFrechet`. [Lean source](../DufetelleMath/MathematicalFinance/VarianceClockOccupationFrechet.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform comparison of integer price bands with exponential windows
 
@@ -4971,7 +4971,7 @@ after `import DufetelleMath.MathematicalFinance.VarianceClockOccupationFrechet`.
 Lean declaration `DufetelleMath.MathematicalFinance.noncompactPriceWindowSq_uniform_integral_comparison`
 after `import DufetelleMath.MathematicalFinance.NoncompactUniformLocalWindow`. [Lean source](../DufetelleMath/MathematicalFinance/NoncompactUniformLocalWindow.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform inverse moments from affine Laplace comparison
 
@@ -4988,7 +4988,7 @@ after `import DufetelleMath.MathematicalFinance.NoncompactUniformLocalWindow`. [
 Lean declaration `DufetelleMath.MathematicalFinance.negativePower_inverse_moments_of_affine_laplace`
 after `import DufetelleMath.MathematicalFinance.NegativePowerBoundaryMoments`. [Lean source](../DufetelleMath/MathematicalFinance/NegativePowerBoundaryMoments.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform small-cell inverse moments of normalized CIR occupation
 
@@ -5005,7 +5005,7 @@ after `import DufetelleMath.MathematicalFinance.NegativePowerBoundaryMoments`. [
 Lean declaration `DufetelleMath.MathematicalFinance.cirIntegratedVariance_scaled_inverse_moment_of_laplace_le`
 after `import DufetelleMath.MathematicalFinance.ShortTimeIntegratedCIR`. [Lean source](../DufetelleMath/MathematicalFinance/ShortTimeIntegratedCIR.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform terminal-window limits for the normalized smile response
 
@@ -5022,7 +5022,7 @@ after `import DufetelleMath.MathematicalFinance.ShortTimeIntegratedCIR`. [Lean s
 Lean declaration `DufetelleMath.MathematicalFinance.tendstoUniformly_terminalSmile_terminal_window_price`
 after `import DufetelleMath.MathematicalFinance.TerminalSmileWindowLimit`. [Lean source](../DufetelleMath/MathematicalFinance/TerminalSmileWindowLimit.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform test-weight coercivity for finite-contrast product fibres
 
@@ -5039,7 +5039,7 @@ after `import DufetelleMath.MathematicalFinance.TerminalSmileWindowLimit`. [Lean
 Lean declaration `DufetelleMath.MathematicalFinance.exists_finiteContrast_uniform_test_fibre_coercivity`
 after `import DufetelleMath.MathematicalFinance.FiniteContrastFibreEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/FiniteContrastFibreEnergy.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Unique quote reconstruction certified by the active KKT equations
 
@@ -5056,7 +5056,7 @@ after `import DufetelleMath.MathematicalFinance.FiniteContrastFibreEnergy`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.activeQuoteKKT_strict_minimum`
 after `import DufetelleMath.MathematicalFinance.ActiveQuoteReconstruction`. [Lean source](../DufetelleMath/MathematicalFinance/ActiveQuoteReconstruction.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Weak evolution of Heston fibre moments
 
@@ -5073,7 +5073,7 @@ after `import DufetelleMath.MathematicalFinance.ActiveQuoteReconstruction`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.hestonFibrePower_weak_evolution`
 after `import DufetelleMath.MathematicalFinance.HestonFibreHierarchy`. [Lean source](../DufetelleMath/MathematicalFinance/HestonFibreHierarchy.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Absolute continuity of the first-moment CIR occupation measure
 
@@ -5158,7 +5158,7 @@ after `import LSV.Calibration.CIR.DynamicEquations`. [Lean source](../LSV/Calibr
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirJointVarianceDenominator`
 after `import DufetelleMath.MathematicalFinance.CIRJointVarianceDenominator`. [Lean source](../DufetelleMath/MathematicalFinance/CIRJointVarianceDenominator.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Adjacent-interval compensation of the conditional CIR mass
 
@@ -5192,7 +5192,7 @@ after `import LSV.Calibration.CIR.Compensation`. [Lean source](../LSV/Calibratio
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirBandMarkedAdjoint`
 after `import DufetelleMath.MathematicalFinance.CIRBandMarkedAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/CIRBandMarkedAdjoint.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Adjoint of the closed light CIR form against physical tests
 
@@ -5209,7 +5209,7 @@ after `import DufetelleMath.MathematicalFinance.CIRBandMarkedAdjoint`. [Lean sou
 Lean declaration `DufetelleMath.MathematicalFinance.cirLocalSpatialForm_generator`
 after `import DufetelleMath.MathematicalFinance.CIRLocalSpatialGenerator`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLocalSpatialGenerator.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Affine CIR transform of the selected calibrated path law
 
@@ -5243,7 +5243,7 @@ after `import LSV.Calibration.CIR.FactorTransform`. [Lean source](../LSV/Calibra
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirLocalizedAffineTransport_bound`
 after `import DufetelleMath.MathematicalFinance.CIRClosedTransportEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/CIRClosedTransportEnergy.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Agreement of the light and heavy local CIR forms on divided tests
 
@@ -5260,7 +5260,7 @@ after `import DufetelleMath.MathematicalFinance.CIRClosedTransportEnergy`. [Lean
 Lean declaration `DufetelleMath.MathematicalFinance.cirLocalSpatialForm_heavy_light_pairing`
 after `import DufetelleMath.MathematicalFinance.CIRHeavyLightLocalForm`. [Lean source](../DufetelleMath/MathematicalFinance/CIRHeavyLightLocalForm.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### An explicit Feller budget for perturbed CIR factors
 
@@ -5277,7 +5277,7 @@ after `import DufetelleMath.MathematicalFinance.CIRHeavyLightLocalForm`. [Lean s
 Lean declaration `DufetelleMath.MathematicalFinance.exists_perturbedCIR_feller_budget`
 after `import DufetelleMath.MathematicalFinance.PerturbedCIRBoundary`. [Lean source](../DufetelleMath/MathematicalFinance/PerturbedCIRBoundary.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### An integral criterion for concentration of the CIR Young limit
 
@@ -5311,7 +5311,7 @@ after `import LSV.Calibration.CIR.YoungCriterion`. [Lean source](../LSV/Calibrat
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_calibratedDiffusions`
 after `import DufetelleMath.MathematicalFinance.CIRDiffusionBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRDiffusionBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic CIR mixed flux profiles and their quadratic remainder
 
@@ -5328,7 +5328,7 @@ after `import DufetelleMath.MathematicalFinance.CIRDiffusionBranches`. [Lean sou
 Lean declaration `DufetelleMath.MathematicalFinance.BanachLSV.cirMixedRelativeFluxProfiles_remainder_bounds`
 after `import DufetelleMath.MathematicalFinance.CIRMixedRelativeFluxProfiles`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMixedRelativeFluxProfiles.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic Dupire conversion on compact price windows
 
@@ -5345,7 +5345,7 @@ after `import DufetelleMath.MathematicalFinance.CIRMixedRelativeFluxProfiles`. [
 Lean declaration `DufetelleMath.MathematicalFinance.analyticAt_compactDupireSurface`
 after `import DufetelleMath.MathematicalFinance.CompactDupireSurface`. [Lean source](../DufetelleMath/MathematicalFinance/CompactDupireSurface.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic action of the physical factor current on every selected interval
 
@@ -5362,7 +5362,7 @@ after `import DufetelleMath.MathematicalFinance.CompactDupireSurface`. [Lean sou
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirAnalyticVerticalAction`
 after `import DufetelleMath.MathematicalFinance.CIRAnalyticVerticalAction`. [Lean source](../DufetelleMath/MathematicalFinance/CIRAnalyticVerticalAction.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic bounded Borel coupon prices on weighted traces
 
@@ -5379,7 +5379,7 @@ after `import DufetelleMath.MathematicalFinance.CIRAnalyticVerticalAction`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.analyticOnNhd_weighted_borelPathExpectation`
 after `import DufetelleMath.MathematicalFinance.WeightedBorelMarkedPrice`. [Lean source](../DufetelleMath/MathematicalFinance/WeightedBorelMarkedPrice.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic continuation of the augmented CIR equations with a marked denominator
 
@@ -5396,7 +5396,7 @@ after `import DufetelleMath.MathematicalFinance.WeightedBorelMarkedPrice`. [Lean
 Lean declaration `DufetelleMath.MathematicalFinance.BanachLSV.exists_analytic_cirPerturbedSystem`
 after `import DufetelleMath.MathematicalFinance.CIRQuadraticPerturbationBranch`. [Lean source](../DufetelleMath/MathematicalFinance/CIRQuadraticPerturbationBranch.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic correction to the normalized price and covariance sources
 
@@ -5413,7 +5413,7 @@ after `import DufetelleMath.MathematicalFinance.CIRQuadraticPerturbationBranch`.
 Lean declaration `DufetelleMath.MathematicalFinance.cirPairedEnergyJet_jointCoefficientCorrection`
 after `import DufetelleMath.MathematicalFinance.CIRJointCoefficientCorrection`. [Lean source](../DufetelleMath/MathematicalFinance/CIRJointCoefficientCorrection.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic covariance increments at arbitrary reference correlation
 
@@ -5430,7 +5430,7 @@ after `import DufetelleMath.MathematicalFinance.CIRJointCoefficientCorrection`. 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirJointCovarianceProfile`
 after `import DufetelleMath.MathematicalFinance.CIRJointCovarianceProfile`. [Lean source](../DufetelleMath/MathematicalFinance/CIRJointCovarianceProfile.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic finite marked payoff on the stationary CIR pivot
 
@@ -5447,7 +5447,7 @@ after `import DufetelleMath.MathematicalFinance.CIRJointCovarianceProfile`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.exists_analytic_cirMarkedPivotPayoff`
 after `import DufetelleMath.MathematicalFinance.CIRMarkedPivotPayoff`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMarkedPivotPayoff.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic fixed point for the normalized CIR source at the compensated Gaussian reference
 
@@ -5464,7 +5464,7 @@ after `import DufetelleMath.MathematicalFinance.CIRMarkedPivotPayoff`. [Lean sou
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_physicalSourceBranch`
 after `import DufetelleMath.MathematicalFinance.CIRPhysicalSourceBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalSourceBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic marked adjoint for simultaneous price, covariance and factor perturbations
 
@@ -5481,7 +5481,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalSourceBranches`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.cirPhysicalPerturbedAdjoint`
 after `import DufetelleMath.MathematicalFinance.CIRPhysicalPerturbedAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalPerturbedAdjoint.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic marked gamma moment on the physical two-weight state
 
@@ -5498,7 +5498,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalPerturbedAdjoint`. [L
 Lean declaration `DufetelleMath.MathematicalFinance.cirPairedEnergyJet_markedMoment`
 after `import DufetelleMath.MathematicalFinance.CIRPairedMarkedMoment`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPairedMarkedMoment.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic normalized vertical source on the physical two-weight domain
 
@@ -5515,7 +5515,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPairedMarkedMoment`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.cirPairedEnergyJet_analyticVerticalFlux`
 after `import DufetelleMath.MathematicalFinance.CIRAnalyticVerticalFlux`. [Lean source](../DufetelleMath/MathematicalFinance/CIRAnalyticVerticalFlux.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic perturbation of the compensated Gaussian normalized system
 
@@ -5532,7 +5532,7 @@ after `import DufetelleMath.MathematicalFinance.CIRAnalyticVerticalFlux`. [Lean 
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_perturbedPhysicalBranches`
 after `import DufetelleMath.MathematicalFinance.CIRPerturbedPhysicalBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedPhysicalBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic perturbation of the stationary normalized system with variable correlation
 
@@ -5549,7 +5549,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPerturbedPhysicalBranches`. [
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_perturbedPhysicalBranches`
 after `import DufetelleMath.MathematicalFinance.CIRPerturbedPhysicalBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedPhysicalBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic propagation of a frozen CIR physical pivot
 
@@ -5566,7 +5566,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPerturbedPhysicalBranches`. [
 Lean declaration `DufetelleMath.MathematicalFinance.exists_analytic_cirLocalPivotTerminal`
 after `import DufetelleMath.MathematicalFinance.CIRAnalyticLocalPivotTerminal`. [Lean source](../DufetelleMath/MathematicalFinance/CIRAnalyticLocalPivotTerminal.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic reciprocal and square root for uniform scalar CIR price jets
 
@@ -5583,7 +5583,7 @@ after `import DufetelleMath.MathematicalFinance.CIRAnalyticLocalPivotTerminal`. 
 Lean declaration `DufetelleMath.MathematicalFinance.cirScalarPriceTimeAlgebra_unit_series`
 after `import DufetelleMath.MathematicalFinance.CIRScalarPriceTimeAlgebra`. [Lean source](../DufetelleMath/MathematicalFinance/CIRScalarPriceTimeAlgebra.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic relative CIR flux profiles and their first variations
 
@@ -5600,7 +5600,7 @@ after `import DufetelleMath.MathematicalFinance.CIRScalarPriceTimeAlgebra`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.BanachLSV.cirRelativeFluxProfiles_analytic_and_deriv`
 after `import DufetelleMath.MathematicalFinance.CIRRelativeFluxProfiles`. [Lean source](../DufetelleMath/MathematicalFinance/CIRRelativeFluxProfiles.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic relative fields for the compensated CIR forward law
 
@@ -5617,7 +5617,7 @@ after `import DufetelleMath.MathematicalFinance.CIRRelativeFluxProfiles`. [Lean 
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_forwardIncrements`
 after `import DufetelleMath.MathematicalFinance.CIRForwardIncrementFamilies`. [Lean source](../DufetelleMath/MathematicalFinance/CIRForwardIncrementFamilies.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic relative fields for the stationary CIR forward law
 
@@ -5634,7 +5634,7 @@ after `import DufetelleMath.MathematicalFinance.CIRForwardIncrementFamilies`. [L
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_forwardIncrements`
 after `import DufetelleMath.MathematicalFinance.CIRForwardIncrementFamilies`. [Lean source](../DufetelleMath/MathematicalFinance/CIRForwardIncrementFamilies.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic variance quotient and square root for a joint physical perturbation
 
@@ -5651,7 +5651,7 @@ after `import DufetelleMath.MathematicalFinance.CIRForwardIncrementFamilies`. [L
 Lean declaration `DufetelleMath.MathematicalFinance.cirPairedEnergyJet_markedExpansion`
 after `import DufetelleMath.MathematicalFinance.CIRPhysicalMarkedExpansion`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalMarkedExpansion.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic volatility transformation in the Euler derivative norm
 
@@ -5668,7 +5668,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalMarkedExpansion`. [Le
 Lean declaration `DufetelleMath.MathematicalFinance.cirFactorSquare_analyticAt`
 after `import DufetelleMath.MathematicalFinance.CIRFactorSquare`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFactorSquare.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Assembly of normalized weak fluxes in the two-weight CIR source space
 
@@ -5685,7 +5685,7 @@ after `import DufetelleMath.MathematicalFinance.CIRFactorSquare`. [Lean source](
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirPairedFluxJet_of_pivots`
 after `import DufetelleMath.MathematicalFinance.CIRPairedFluxAssembly`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPairedFluxAssembly.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Backward adjoint for finite Borel marks and analytic CIR interval actions
 
@@ -5702,7 +5702,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPairedFluxAssembly`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirMarkedActionAdjoint`
 after `import DufetelleMath.MathematicalFinance.CIRMarkedActionAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMarkedActionAdjoint.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Bochner price increments of the normalized physical CIR flux source
 
@@ -5719,7 +5719,7 @@ after `import DufetelleMath.MathematicalFinance.CIRMarkedActionAdjoint`. [Lean s
 Lean declaration `DufetelleMath.MathematicalFinance.norm_cirBochnerPhysicalFluxSource_priceShift_sub_le`
 after `import DufetelleMath.MathematicalFinance.CIRPhysicalBochnerFluxIncrement`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalBochnerFluxIncrement.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Bounded linear action of the joint price and covariance currents
 
@@ -5736,7 +5736,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalBochnerFluxIncrement`
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirJointCurrentAction`
 after `import DufetelleMath.MathematicalFinance.CIRJointCurrentAction`. [Lean source](../DufetelleMath/MathematicalFinance/CIRJointCurrentAction.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Bounded linear factor moments of the two-weight physical energy jet
 
@@ -5753,7 +5753,7 @@ after `import DufetelleMath.MathematicalFinance.CIRJointCurrentAction`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.hasCIRPairedMoment_of_profile`
 after `import DufetelleMath.MathematicalFinance.CIRPairedMomentLinear`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPairedMomentLinear.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### CIR Gårding estimates at the compensated Gaussian reference
 
@@ -5770,7 +5770,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPairedMomentLinear`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCompensatedGaussianGarding`
 after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianGarding`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianGarding.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### CIR calibration fluxes with a first moment
 
@@ -5872,7 +5872,7 @@ after `import LSV.Calibration.CIR.CenteredIdentity`. [Lean source](../LSV/Calibr
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCenteredEvolutionEquiv_of_continuousCoefficients`
 after `import DufetelleMath.MathematicalFinance.CIRContinuousCoefficientEvolution`. [Lean source](../DufetelleMath/MathematicalFinance/CIRContinuousCoefficientEvolution.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### CIR generator identity after every finite observation history
 
@@ -5889,7 +5889,7 @@ after `import DufetelleMath.MathematicalFinance.CIRContinuousCoefficientEvolutio
 Lean declaration `DufetelleMath.MathematicalFinance.HasCIRHistoryEvolution.generator`
 after `import DufetelleMath.MathematicalFinance.CIRHistoryGenerator`. [Lean source](../DufetelleMath/MathematicalFinance/CIRHistoryGenerator.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### CIR integrated equation for ambient tests
 
@@ -5974,7 +5974,7 @@ after `import LSV.Calibration.V5.WeakSolution`. [Lean source](../LSV/Calibration
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_jointBranch`
 after `import DufetelleMath.MathematicalFinance.CIRJointBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRJointBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Calibrated path marginals on the stationary CIR market branch
 
@@ -5991,7 +5991,7 @@ after `import DufetelleMath.MathematicalFinance.CIRJointBranches`. [Lean source]
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_jointBranch`
 after `import DufetelleMath.MathematicalFinance.CIRJointBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRJointBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Calibrated plane equation with a variable correlation gap
 
@@ -6059,7 +6059,7 @@ after `import LSV.Calibration.V5.CIRLoadingTheorem`. [Lean source](../LSV/Calibr
 Lean declaration `DufetelleMath.MathematicalFinance.cirGaussianCompensated_localSpatialForm_constant_one_zero`
 after `import DufetelleMath.MathematicalFinance.CIRZeroCenter`. [Lean source](../DufetelleMath/MathematicalFinance/CIRZeroCenter.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Capped reset put as an integral of double-mark prices
 
@@ -6076,7 +6076,7 @@ after `import DufetelleMath.MathematicalFinance.CIRZeroCenter`. [Lean source](..
 Lean declaration `DufetelleMath.MathematicalFinance.integral_thresholdResetPut_eq_integral_markPrices`
 after `import DufetelleMath.MathematicalFinance.ThresholdResetPutMarks`. [Lean source](../DufetelleMath/MathematicalFinance/ThresholdResetPutMarks.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Causal two-weight physical inverse at a compensated Gaussian reference
 
@@ -6093,7 +6093,7 @@ after `import DufetelleMath.MathematicalFinance.ThresholdResetPutMarks`. [Lean s
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_higherPhysicalInverse`
 after `import DufetelleMath.MathematicalFinance.CIRHigherPhysicalInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRHigherPhysicalInverse.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Causal two-weight physical inverse at the stationary initial profile
 
@@ -6110,7 +6110,7 @@ after `import DufetelleMath.MathematicalFinance.CIRHigherPhysicalInverse`. [Lean
 Lean declaration `DufetelleMath.MathematicalFinance.cirStationaryInitial_higherPhysicalInverse`
 after `import DufetelleMath.MathematicalFinance.CIRHigherPhysicalInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRHigherPhysicalInverse.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Center transport of the stationary physical CIR solves
 
@@ -6127,7 +6127,7 @@ after `import DufetelleMath.MathematicalFinance.CIRHigherPhysicalInverse`. [Lean
 Lean declaration `DufetelleMath.MathematicalFinance.cirStationaryInitialPriceLightSolve_changeCenter`
 after `import DufetelleMath.MathematicalFinance.CIRStationaryInitialPricePhysicalSolveCenters`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryInitialPricePhysicalSolveCenters.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Centered CIR kernel transport under gamma tilt
 
@@ -6144,7 +6144,7 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryInitialPricePhysica
 Lean declaration `DufetelleMath.MathematicalFinance.cirMovingCenteredKernelEquiv`
 after `import DufetelleMath.MathematicalFinance.CIRMovingCenteredKernel`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingCenteredKernel.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Centered horizontal energy on a tilted gamma pivot
 
@@ -6161,7 +6161,7 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingCenteredKernel`. [Lean 
 Lean declaration `DufetelleMath.MathematicalFinance.gammaTilt_horizontal_centered_energy_le`
 after `import DufetelleMath.MathematicalFinance.CIRMovingGammaEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingGammaEnergy.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Centered principal coercivity of the closed CIR energy graph
 
@@ -6178,7 +6178,7 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingGammaEnergy`. [Lean sou
 Lean declaration `DufetelleMath.MathematicalFinance.cirClosedCenteredPrincipal_coercivity`
 after `import DufetelleMath.MathematicalFinance.CIRClosedPrincipalEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/CIRClosedPrincipalEnergy.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Change of localization center in the physical CIR weak equation
 
@@ -6195,7 +6195,7 @@ after `import DufetelleMath.MathematicalFinance.CIRClosedPrincipalEnergy`. [Lean
 Lean declaration `DufetelleMath.MathematicalFinance.cirLocalPhysicalEvolution_changeCenter`
 after `import DufetelleMath.MathematicalFinance.CIRLocalEvolutionCenterTransport`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLocalEvolutionCenterTransport.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Common Feller and correlation margins for normed CIR perturbations
 
@@ -6212,7 +6212,7 @@ after `import DufetelleMath.MathematicalFinance.CIRLocalEvolutionCenterTransport
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirPerturbedCoefficientBall`
 after `import DufetelleMath.MathematicalFinance.CIRPerturbedCoefficientBall`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedCoefficientBall.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Common lower-tail estimate in the dynamic criterion
 
@@ -6246,7 +6246,7 @@ after `import LSV.Calibration.CIR.DynamicBoundary`. [Lean source](../LSV/Calibra
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCenteredEnergyGraph_galerkin_spans`
 after `import DufetelleMath.MathematicalFinance.CIRCenteredEnergyGraph`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCenteredEnergyGraph.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Compatibility of the physical CIR solves across price centers and initial horizons
 
@@ -6263,7 +6263,7 @@ after `import DufetelleMath.MathematicalFinance.CIRCenteredEnergyGraph`. [Lean s
 Lean declaration `DufetelleMath.MathematicalFinance.cirFullLightPhysicalSolve_changeCenter`
 after `import DufetelleMath.MathematicalFinance.CIRLightPhysicalSolveCenter`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightPhysicalSolveCenter.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Compatible light and heavy CIR evolutions along one physical price path
 
@@ -6280,7 +6280,7 @@ after `import DufetelleMath.MathematicalFinance.CIRLightPhysicalSolveCenter`. [L
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirStationaryCoupledPathSolve`
 after `import DufetelleMath.MathematicalFinance.CIRStationaryCoupledPathSolve`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryCoupledPathSolve.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Compatible order-zero physical solutions at the compensated Gaussian CIR reference
 
@@ -6297,7 +6297,7 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryCoupledPathSolve`. 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCompensatedGaussianOrderZeroSolutions`
 after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianOrderZeroSolutions`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianOrderZeroSolutions.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Compatible stationary CIR paired solve with a common norm bound
 
@@ -6314,7 +6314,7 @@ after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianOrderZeroS
 Lean declaration `DufetelleMath.MathematicalFinance.cirStationaryPhysicalPairedSolve_compatible_and_bounded`
 after `import DufetelleMath.MathematicalFinance.CIRStationaryMatchedPairedBudget`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryMatchedPairedBudget.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Compatible weak Leibniz products in two weighted families of price bands
 
@@ -6331,7 +6331,7 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryMatchedPairedBudget
 Lean declaration `DufetelleMath.MathematicalFinance.hasCIRTwoWeightFibreProduct_of_jets`
 after `import DufetelleMath.MathematicalFinance.CIRTwoWeightFibreProduct`. [Lean source](../DufetelleMath/MathematicalFinance/CIRTwoWeightFibreProduct.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Compensated CIR Gaussian price reference and spot expectation
 
@@ -6348,7 +6348,7 @@ after `import DufetelleMath.MathematicalFinance.CIRTwoWeightFibreProduct`. [Lean
 Lean declaration `DufetelleMath.MathematicalFinance.cirGaussianCompensatedPriceDensity_law`
 after `import DufetelleMath.MathematicalFinance.CIRCompensatedPriceGaussianLaw`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedPriceGaussianLaw.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Compensated endpoint cost on a price strip
 
@@ -6382,7 +6382,7 @@ after `import LSV.Calibration.CIR.VerticalLoss`. [Lean source](../LSV/Calibratio
 Lean declaration `DufetelleMath.MathematicalFinance.cirGaussianCompensatedOperatorPriceScorePath_changeCenter`
 after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPhysicalCoefficientIdentities`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianPhysicalCoefficientIdentities.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Complete light CIR inverse at the compensated Gaussian reference
 
@@ -6399,7 +6399,7 @@ after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPhysicalCo
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCompensatedGaussianFullLightInverse`
 after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianFullLightInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianFullLightInverse.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Complete two-weight data space for normalized CIR fluxes
 
@@ -6416,7 +6416,7 @@ after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianFullLightI
 Lean declaration `DufetelleMath.MathematicalFinance.completeSpace_cirTwoWeightFluxPriceSpace`
 after `import DufetelleMath.MathematicalFinance.CIRTwoWeightFluxPriceSpace`. [Lean source](../DufetelleMath/MathematicalFinance/CIRTwoWeightFluxPriceSpace.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Concentration of the CIR Young measure at one conditional law and its first moment
 
@@ -6501,7 +6501,7 @@ after `import LSV.Calibration.CIR.TheoremFour`. [Lean source](../LSV/Calibration
 Lean declaration `DufetelleMath.MathematicalFinance.cirCenteredRelativeDensity_calibrates_integrableVariance`
 after `import DufetelleMath.MathematicalFinance.CIRCenteredLawIntegrableCalibration`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCenteredLawIntegrableCalibration.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Consecutive smooth conditional masses (10.4)
 
@@ -6535,7 +6535,7 @@ after `import LSV.Calibration.CIR.DynamicProfiles`. [Lean source](../LSV/Calibra
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_pathBranch`
 after `import DufetelleMath.MathematicalFinance.CIRPathBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPathBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Continuous law on the stationary CIR market branch
 
@@ -6552,7 +6552,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPathBranches`. [Lean source](
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_pathBranch`
 after `import DufetelleMath.MathematicalFinance.CIRPathBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPathBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Continuous path law for the positive CIR pricing evolution
 
@@ -6569,7 +6569,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPathBranches`. [Lean source](
 Lean declaration `DufetelleMath.MathematicalFinance.IsCIRPricingEvolution.continuousPathLaw`
 after `import DufetelleMath.MathematicalFinance.CIRContinuousPhysicalLaw`. [Lean source](../DufetelleMath/MathematicalFinance/CIRContinuousPhysicalLaw.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Continuous stationary CIR moment trace on a unit price band
 
@@ -6586,7 +6586,7 @@ after `import DufetelleMath.MathematicalFinance.CIRContinuousPhysicalLaw`. [Lean
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirContinuousFactorMomentBand`
 after `import DufetelleMath.MathematicalFinance.CIRContinuousFactorMomentBand`. [Lean source](../DufetelleMath/MathematicalFinance/CIRContinuousFactorMomentBand.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Continuous-pivot agreement of the two stationary CIR weights
 
@@ -6603,7 +6603,7 @@ after `import DufetelleMath.MathematicalFinance.CIRContinuousFactorMomentBand`. 
 Lean declaration `DufetelleMath.MathematicalFinance.cirTimeEnergy_restrictHeavy_eq_of_zeroTraceState`
 after `import DufetelleMath.MathematicalFinance.CIRTimeEnergyWeightAgreement`. [Lean source](../DufetelleMath/MathematicalFinance/CIRTimeEnergyWeightAgreement.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Contractive correction of continuous basket fluxes
 
@@ -6620,7 +6620,7 @@ after `import DufetelleMath.MathematicalFinance.CIRTimeEnergyWeightAgreement`. [
 Lean declaration `DufetelleMath.MathematicalFinance.existsUnique_basketFluxCorrection`
 after `import DufetelleMath.MathematicalFinance.BasketFluxPicard`. [Lean source](../DufetelleMath/MathematicalFinance/BasketFluxPicard.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Contractive linear initial-interval extension of CIR flux families
 
@@ -6637,7 +6637,7 @@ after `import DufetelleMath.MathematicalFinance.BasketFluxPicard`. [Lean source]
 Lean declaration `DufetelleMath.MathematicalFinance.cirUniformFluxDataFamily_initialIntervalExtensionMap_apply`
 after `import DufetelleMath.MathematicalFinance.CIRUniformFluxInitialIntervalExtension`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformFluxInitialIntervalExtension.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Contractive time extension of physical weak flux price jets
 
@@ -6654,7 +6654,7 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformFluxInitialIntervalExt
 Lean declaration `DufetelleMath.MathematicalFinance.norm_cirUniformFluxPriceSpace_initialIntervalExtensionMap_apply_le`
 after `import DufetelleMath.MathematicalFinance.CIRUniformFluxPriceInitialIntervalMap`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformFluxPriceInitialIntervalMap.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Control of the lower boundary layer on positive time strips
 
@@ -6722,7 +6722,7 @@ after `import LSV.Calibration.CIR.Projection`. [Lean source](../LSV/Calibration/
 Lean declaration `DufetelleMath.MathematicalFinance.gammaTilt_principal_coercivity`
 after `import DufetelleMath.MathematicalFinance.CIRMovingGammaEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingGammaEnergy.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Covariance divergence exchange on the closed light CIR energy graph
 
@@ -6739,7 +6739,7 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingGammaEnergy`. [Lean sou
 Lean declaration `DufetelleMath.MathematicalFinance.cirLocalSpatialForm_sub_eq_mixedVerticalForm`
 after `import DufetelleMath.MathematicalFinance.CIRMixedGraphExchange`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMixedGraphExchange.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Density determination of the closed CIR spatial energy graph
 
@@ -6756,7 +6756,7 @@ after `import DufetelleMath.MathematicalFinance.CIRMixedGraphExchange`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.cirClosedEnergyGraph_state_injective`
 after `import DufetelleMath.MathematicalFinance.CIRWeightedEnergyGraph`. [Lean source](../DufetelleMath/MathematicalFinance/CIRWeightedEnergyGraph.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Differentiated reset mark superposition and Cauchy price remainder
 
@@ -6773,7 +6773,7 @@ after `import DufetelleMath.MathematicalFinance.CIRWeightedEnergyGraph`. [Lean s
 Lean declaration `DufetelleMath.MathematicalFinance.thresholdResetPutMarkPrices_hasDerivAt_and_remainder`
 after `import DufetelleMath.MathematicalFinance.ThresholdResetPutMarkSensitivity`. [Lean source](../DufetelleMath/MathematicalFinance/ThresholdResetPutMarkSensitivity.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Directional Hessian of the CIR log partition
 
@@ -6807,7 +6807,7 @@ after `import LSV.Calibration.CIR.Hessian`. [Lean source](../LSV/Calibration/CIR
 Lean declaration `DufetelleMath.MathematicalFinance.cirBoundary_no_upper_exit_of_discounted_tests`
 after `import DufetelleMath.MathematicalFinance.PerturbedCIRUpperBoundary`. [Lean source](../DufetelleMath/MathematicalFinance/PerturbedCIRUpperBoundary.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Distributional identification of a centered CIR time-graph derivative
 
@@ -6824,7 +6824,7 @@ after `import DufetelleMath.MathematicalFinance.PerturbedCIRUpperBoundary`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.cirCenteredZeroTracePriceDerivative_weakTests`
 after `import DufetelleMath.MathematicalFinance.CIRTimeGraphShiftWeakDerivative`. [Lean source](../DufetelleMath/MathematicalFinance/CIRTimeGraphShiftWeakDerivative.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Divergent price pairing for a single Hölder target at bounded spatial energy
 
@@ -6892,7 +6892,7 @@ after `import LSV.Calibration.V5.ScalarBands`. [Lean source](../LSV/Calibration/
 Lean declaration `DufetelleMath.MathematicalFinance.hasCIRPerturbedEvolutionAt_of_currents`
 after `import DufetelleMath.MathematicalFinance.CIRPerturbedEvolutionCriterion`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedEvolutionCriterion.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Energy and potential cost of corrected CIR moments
 
@@ -6926,7 +6926,7 @@ after `import LSV.Calibration.CIR.Energy`. [Lean source](../LSV/Calibration/CIR/
 Lean declaration `DufetelleMath.MathematicalFinance.cirProjectedRankProfile_components`
 after `import DufetelleMath.MathematicalFinance.CIRRankProfileLift`. [Lean source](../DufetelleMath/MathematicalFinance/CIRRankProfileLift.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Entry bound for conditional entropy with a singular initial law
 
@@ -6994,7 +6994,7 @@ after `import LSV.Calibration.V5.JacobiTheorem`. [Lean source](../LSV/Calibratio
 Lean declaration `DufetelleMath.MathematicalFinance.cirMovingPivot_conjugate_normalized_equation`
 after `import DufetelleMath.MathematicalFinance.CIRFixedPivotConjugation`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFixedPivotConjugation.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Exact diagonal energy of the light stationary CIR form
 
@@ -7011,7 +7011,7 @@ after `import DufetelleMath.MathematicalFinance.CIRFixedPivotConjugation`. [Lean
 Lean declaration `DufetelleMath.MathematicalFinance.cirLightLinearizedSpatialForm_diagonal`
 after `import DufetelleMath.MathematicalFinance.CIRLightSpatialEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightSpatialEnergy.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Exact inverse moment threshold on the closed half-line
 
@@ -7045,7 +7045,7 @@ after `import LSV.Calibration.CIR.SmallBall`. [Lean source](../LSV/Calibration/C
 Lean declaration `DufetelleMath.MathematicalFinance.cirFullLightEvolution_marginal`
 after `import DufetelleMath.MathematicalFinance.CIRLightEvolutionDiagonal`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightEvolutionDiagonal.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Exact marked variance projection at the compensated Gaussian reference
 
@@ -7062,7 +7062,7 @@ after `import DufetelleMath.MathematicalFinance.CIRLightEvolutionDiagonal`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_projectedPerturbedMarkets`
 after `import DufetelleMath.MathematicalFinance.CIRProjectedPerturbedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRProjectedPerturbedBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Exact marked variance projection at the stationary reference
 
@@ -7079,7 +7079,7 @@ after `import DufetelleMath.MathematicalFinance.CIRProjectedPerturbedBranches`. 
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_projectedPerturbedMarkets`
 after `import DufetelleMath.MathematicalFinance.CIRProjectedPerturbedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRProjectedPerturbedBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Exact two-weight flux budget for the CIR scalar marginal lift
 
@@ -7096,7 +7096,7 @@ after `import DufetelleMath.MathematicalFinance.CIRProjectedPerturbedBranches`. 
 Lean declaration `DufetelleMath.MathematicalFinance.cirMarginalLift_centered_source_budget`
 after `import DufetelleMath.MathematicalFinance.CIRCenteredFluxBounds`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCenteredFluxBounds.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Exact weak CIR calibration with a first initial factor moment, Theorem 1(i)
 
@@ -7147,7 +7147,7 @@ after `import LSV.Calibration.V5.Theorem`. [Lean source](../LSV/Calibration/V5/T
 Lean declaration `DufetelleMath.MathematicalFinance.cirPhysicalLightCenteredEvolution_extendsToFull`
 after `import DufetelleMath.MathematicalFinance.CIRPhysicalCenteredFullEvolution`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalCenteredFullEvolution.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Factor and mixed terms of CIR entropy production
 
@@ -7215,7 +7215,7 @@ after `import LSV.Calibration.CIR.CouplingTheorem`. [Lean source](../LSV/Calibra
 Lean declaration `DufetelleMath.MathematicalFinance.scalarPriceEval_injective`
 after `import DufetelleMath.MathematicalFinance.CIRUniformScalarBoundedEvaluation`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformScalarBoundedEvaluation.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### First-order normalized source terms from two-weight CIR products
 
@@ -7232,7 +7232,7 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformScalarBoundedEvaluatio
 Lean declaration `DufetelleMath.MathematicalFinance.HasCIRTwoWeightFibreProduct.exists_source`
 after `import DufetelleMath.MathematicalFinance.CIRFirstOrderProductSource`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFirstOrderProductSource.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Fixed-law CIR comparison by approximation, Lemma 5
 
@@ -7266,7 +7266,7 @@ after `import LSV.Calibration.CIR.Criterion`. [Lean source](../LSV/Calibration/C
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirFullEvolutionEquiv_of_garding`
 after `import DufetelleMath.MathematicalFinance.CIRUncenteredTimeInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUncenteredTimeInverse.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Fixed-pivot inverse on the physical centered CIR graph
 
@@ -7283,7 +7283,7 @@ after `import DufetelleMath.MathematicalFinance.CIRUncenteredTimeInverse`. [Lean
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCenteredEvolutionEquiv`
 after `import DufetelleMath.MathematicalFinance.CIRCenteredTimeInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCenteredTimeInverse.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Forward equation for a physical trace of the normalized light evolution
 
@@ -7300,7 +7300,7 @@ after `import DufetelleMath.MathematicalFinance.CIRCenteredTimeInverse`. [Lean s
 Lean declaration `DufetelleMath.MathematicalFinance.cirGeneratorEquation_forward`
 after `import DufetelleMath.MathematicalFinance.CIRGeneratorForward`. [Lean source](../DufetelleMath/MathematicalFinance/CIRGeneratorForward.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### From the signed light flux decomposition to the frozen equation for the total state
 
@@ -7317,7 +7317,7 @@ after `import DufetelleMath.MathematicalFinance.CIRGeneratorForward`. [Lean sour
 Lean declaration `DufetelleMath.MathematicalFinance.cirFrozenLightEquation_of_signed_pairs`
 after `import DufetelleMath.MathematicalFinance.CIRFrozenLightEquation`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFrozenLightEquation.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Full light CIR inverse from its physical price blocks
 
@@ -7334,7 +7334,7 @@ after `import DufetelleMath.MathematicalFinance.CIRFrozenLightEquation`. [Lean s
 Lean declaration `DufetelleMath.MathematicalFinance.isInvertible_cirFullLightEvolution_of_pricePathBlocks`
 after `import DufetelleMath.MathematicalFinance.CIRLightInverseFromPricePathBlocks`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightInverseFromPricePathBlocks.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Full light stationary CIR inverse on the physical price path
 
@@ -7351,7 +7351,7 @@ after `import DufetelleMath.MathematicalFinance.CIRLightInverseFromPricePathBloc
 Lean declaration `DufetelleMath.MathematicalFinance.isInvertible_cirFullLightEvolution_of_priceEnvelope`
 after `import DufetelleMath.MathematicalFinance.CIRLightPhysicalGardingInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightPhysicalGardingInverse.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Gaussian factor marginal in the one-factor Bergomi model
 
@@ -7436,7 +7436,7 @@ after `import LSV.Calibration.V5.ScoredCoupling`. [Lean source](../LSV/Calibrati
 Lean declaration `DufetelleMath.MathematicalFinance.cirStationaryLightPhysical_garding`
 after `import DufetelleMath.MathematicalFinance.CIRStationaryPhysicalGarding`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryPhysicalGarding.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Gårding inverse for the centered physical CIR form class
 
@@ -7453,7 +7453,7 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryPhysicalGarding`. [
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCenteredPhysicalClassEquiv_of_continuousCoefficients`
 after `import DufetelleMath.MathematicalFinance.CIRCenteredClassInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCenteredClassInverse.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Half-line integration by parts for CIR conditional densities
 
@@ -7487,7 +7487,7 @@ after `import LSV.Calibration.CIR.VerticalParts`. [Lean source](../LSV/Calibrati
 Lean declaration `DufetelleMath.MathematicalFinance.norm_iteratedDeriv_cirBochnerHeavyRankFluxOrbit_of_centeredGraph_le`
 after `import DufetelleMath.MathematicalFinance.CIRHeavyRankOrbitFromGraph`. [Lean source](../DufetelleMath/MathematicalFinance/CIRHeavyRankOrbitFromGraph.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Heavy CIR rank-one forcing from the light energy state
 
@@ -7504,7 +7504,7 @@ after `import DufetelleMath.MathematicalFinance.CIRHeavyRankOrbitFromGraph`. [Le
 Lean declaration `DufetelleMath.MathematicalFinance.cirLightToHeavyRankForcing_norm_le`
 after `import DufetelleMath.MathematicalFinance.CIRLightHeavyRankForcing`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightHeavyRankForcing.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Higher price regularity of the local CIR evolution
 
@@ -7521,7 +7521,7 @@ after `import DufetelleMath.MathematicalFinance.CIRLightHeavyRankForcing`. [Lean
 Lean declaration `DufetelleMath.MathematicalFinance.contDiff_cirLocalPhysicalEvolutionOrbit`
 after `import DufetelleMath.MathematicalFinance.CIRLocalTranslatedEvolutionRegularity`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLocalTranslatedEvolutionRegularity.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Holomorphic integration of threshold reset put mark prices
 
@@ -7538,7 +7538,7 @@ after `import DufetelleMath.MathematicalFinance.CIRLocalTranslatedEvolutionRegul
 Lean declaration `DufetelleMath.MathematicalFinance.analyticOnNhd_integral_thresholdResetPutMarkPrices`
 after `import DufetelleMath.MathematicalFinance.ThresholdResetPutHolomorphicMarks`. [Lean source](../DufetelleMath/MathematicalFinance/ThresholdResetPutHolomorphicMarks.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Homogeneous chain rule for arbitrary finite families of CIR masses
 
@@ -7589,7 +7589,7 @@ after `import LSV.Calibration.CIR.ChainLog`. [Lean source](../LSV/Calibration/CI
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_referenceSources`
 after `import DufetelleMath.MathematicalFinance.CIRReferenceSources`. [Lean source](../DufetelleMath/MathematicalFinance/CIRReferenceSources.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Individual quoted puts from a compact smile Jacobian
 
@@ -7606,7 +7606,7 @@ after `import DufetelleMath.MathematicalFinance.CIRReferenceSources`. [Lean sour
 Lean declaration `DufetelleMath.MathematicalFinance.exists_individualPuts_of_compactSmileJacobian`
 after `import DufetelleMath.MathematicalFinance.CompactSmileQuoteGrid`. [Lean source](../DufetelleMath/MathematicalFinance/CompactSmileQuoteGrid.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Initial interval restriction of the paired physical CIR equations
 
@@ -7623,7 +7623,7 @@ after `import DufetelleMath.MathematicalFinance.CompactSmileQuoteGrid`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.cirFullLightPhysicalSolve_initialInterval`
 after `import DufetelleMath.MathematicalFinance.CIRPhysicalPairedSolveInitialInterval`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalPairedSolveInitialInterval.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Initial-interval agreement of compensated Gaussian physical coefficients
 
@@ -7640,7 +7640,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalPairedSolveInitialInt
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussianPhysicalCoefficients_ae_initialIntervalRestriction`
 after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPhysicalInitialIntervalPaths`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianPhysicalInitialIntervalPaths.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Integrable moments of the scaled scalar price flux
 
@@ -7691,7 +7691,7 @@ after `import LSV.Calibration.V5.IntegratedRate`. [Lean source](../LSV/Calibrati
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussianProduct_fluxBalance`
 after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianProductCurrent`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianProductCurrent.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Interior gradient estimate at every finite exponent
 
@@ -7725,7 +7725,7 @@ after `import LSV.Calibration.V5.InteriorGradient`. [Lean source](../LSV/Calibra
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_interiorBranch`
 after `import DufetelleMath.MathematicalFinance.CIRInteriorBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRInteriorBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Interior martingale law on the stationary CIR market branch
 
@@ -7742,7 +7742,7 @@ after `import DufetelleMath.MathematicalFinance.CIRInteriorBranches`. [Lean sour
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_interiorBranch`
 after `import DufetelleMath.MathematicalFinance.CIRInteriorBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRInteriorBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Interior spatial Hölder control of the scalar price law
 
@@ -7765,7 +7765,7 @@ after `import LSV.Calibration.CIR.MorreyPrice`. [Lean source](../LSV/Calibration
 
 `dfm.finance.cir-physical-flux-expansion` · Level B · Certified
 
-**Hypotheses.** Shape ν > 1, positive rate and horizon, locally finite energy measures, order s = n + 1 ≥ 2 and the pure and product source bounds of HasCIRReferenceSources. The latter are established for the stationary and compensated Gaussian references at the manuscript orders.
+**Hypotheses.** Shape ν > 1, positive rate and horizon, locally finite energy measures, order s = n + 1 ≥ 2 and the pure and product source bounds of HasCIRReferenceSources. The latter are established for the stationary and compensated Gaussian references at the stated orders.
 
 **Conclusion.** Bounded linear maps P, Q realize the two physical moments. A bounded linear map S and a bounded bilinear map B realize the pure and product flux jets at both weights. With f = (R, √R) and J the passage to the original scalar norm, the map S(J f) + B(J f)u is analytic at the origin. Its differential is S(J df) + B(J(1,1))u. The remainder has quadratic and two-point difference bounds in the paired flux norm on a common ball.
 
@@ -7776,7 +7776,7 @@ after `import LSV.Calibration.CIR.MorreyPrice`. [Lean source](../LSV/Calibration
 Lean declaration `DufetelleMath.MathematicalFinance.HasCIRReferenceSources.physicalFluxExpansion`
 after `import DufetelleMath.MathematicalFinance.CIRPhysicalFluxExpansion`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalFluxExpansion.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Joint analytic price and covariance multipliers of the market and physical CIR state
 
@@ -7793,7 +7793,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalFluxExpansion`. [Lean
 Lean declaration `DufetelleMath.MathematicalFinance.cirPairedEnergyJet_relativeExpansion`
 after `import DufetelleMath.MathematicalFinance.CIRPhysicalMomentExpansion`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalMomentExpansion.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Joint and marginal forward equations for the compensated market branch
 
@@ -7810,7 +7810,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalMomentExpansion`. [Le
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_forwardMarketBranch`
 after `import DufetelleMath.MathematicalFinance.CIRForwardMarketBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRForwardMarketBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Joint and marginal forward equations for the stationary market branch
 
@@ -7827,7 +7827,7 @@ after `import DufetelleMath.MathematicalFinance.CIRForwardMarketBranches`. [Lean
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_forwardMarketBranch`
 after `import DufetelleMath.MathematicalFinance.CIRForwardMarketBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRForwardMarketBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Joint equation at every maturity for a limit of CIR regularizations
 
@@ -7861,7 +7861,7 @@ after `import LSV.Calibration.CIR.FamilyBalance`. [Lean source](../LSV/Calibrati
 Lean declaration `DufetelleMath.MathematicalFinance.cirScalarPriceTimeAlgebra_relative_expansion`
 after `import DufetelleMath.MathematicalFinance.CIRScalarRelativeExpansion`. [Lean source](../DufetelleMath/MathematicalFinance/CIRScalarRelativeExpansion.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Joint extraction of conditional laws and their means with a single initial CIR moment
 
@@ -7895,7 +7895,7 @@ after `import LSV.Calibration.CIR.YoungLimit`. [Lean source](../LSV/Calibration/
 Lean declaration `DufetelleMath.MathematicalFinance.cirPairedFluxJet_jointMultiplier`
 after `import DufetelleMath.MathematicalFinance.CIRJointFluxOperator`. [Lean source](../DufetelleMath/MathematicalFinance/CIRJointFluxOperator.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Joint plane law and price calibration for smooth targets
 
@@ -7929,7 +7929,7 @@ after `import LSV.Calibration.V5.Physical`. [Lean source](../LSV/Calibration/V5/
 Lean declaration `DufetelleMath.MathematicalFinance.HasCIRInitialPerturbedBranches.weakMarket`
 after `import DufetelleMath.MathematicalFinance.CIRPerturbedMarketBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedMarketBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Jointly continuous scalar density for a spatially Lipschitz target
 
@@ -7980,7 +7980,7 @@ after `import LSV.Calibration.CIR.EdgeLimit`. [Lean source](../LSV/Calibration/C
 Lean declaration `DufetelleMath.MathematicalFinance.cirLocalSpatialForm_garding_of_relative_coefficients`
 after `import DufetelleMath.MathematicalFinance.CIRFrozenRelativeGarding`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFrozenRelativeGarding.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Local CIR Gårding estimate for the actual recalibration quotient
 
@@ -7997,7 +7997,7 @@ after `import DufetelleMath.MathematicalFinance.CIRFrozenRelativeGarding`. [Lean
 Lean declaration `DufetelleMath.MathematicalFinance.cirLocalSpatialForm_garding_of_recalibration_profile`
 after `import DufetelleMath.MathematicalFinance.CIRFrozenCalibrationProfileGarding`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFrozenCalibrationProfileGarding.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Local Sobolev regularity of the log conditional moment
 
@@ -8048,7 +8048,7 @@ after `import LSV.Calibration.V5.LogRegularity`. [Lean source](../LSV/Calibratio
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_calibratedDiffusions`
 after `import DufetelleMath.MathematicalFinance.CIRDiffusionBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRDiffusionBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Local chart from selected individual scored puts
 
@@ -8065,7 +8065,7 @@ after `import DufetelleMath.MathematicalFinance.CIRDiffusionBranches`. [Lean sou
 Lean declaration `DufetelleMath.MathematicalFinance.exists_individualPutQuoteChart_of_compactSmileJacobian`
 after `import DufetelleMath.MathematicalFinance.CompactSmileSelectedQuoteChart`. [Lean source](../DufetelleMath/MathematicalFinance/CompactSmileSelectedQuoteChart.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Local compensation via an even spatial potential
 
@@ -8116,7 +8116,7 @@ after `import LSV.Calibration.V5.LocalExistence`. [Lean source](../LSV/Calibrati
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirLocalPhysicalPriceJet_of_garding`
 after `import DufetelleMath.MathematicalFinance.CIRLocalPhysicalPriceJetGarding`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLocalPhysicalPriceJetGarding.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Local price translations of conditional CIR densities without a second moment
 
@@ -8150,7 +8150,7 @@ after `import LSV.Calibration.CIR.StripTranslation`. [Lean source](../LSV/Calibr
 Lean declaration `DufetelleMath.MathematicalFinance.cirStationaryLocalPhysical_garding`
 after `import DufetelleMath.MathematicalFinance.CIRLocalPhysicalGarding`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLocalPhysicalGarding.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Localization transport of the complete light CIR equation
 
@@ -8167,7 +8167,7 @@ after `import DufetelleMath.MathematicalFinance.CIRLocalPhysicalGarding`. [Lean 
 Lean declaration `DufetelleMath.MathematicalFinance.cirFullLightEvolution_changeCenter`
 after `import DufetelleMath.MathematicalFinance.CIRFullLightEvolutionPriceCenters`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFullLightEvolutionPriceCenters.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Localized density estimate (10.11)
 
@@ -8252,7 +8252,7 @@ after `import LSV.Calibration.V5.SABRTheorem`. [Lean source](../LSV/Calibration/
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirPerturbedMarkedAdjoint`
 after `import DufetelleMath.MathematicalFinance.CIRPerturbedMarkedAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPerturbedMarkedAdjoint.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Marked variational adjoints on the compensated CIR forward branch
 
@@ -8269,7 +8269,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPerturbedMarkedAdjoint`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_markedForwardBranch`
 after `import DufetelleMath.MathematicalFinance.CIRMarkedForwardBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMarkedForwardBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Marked variational adjoints on the stationary CIR forward branch
 
@@ -8286,7 +8286,7 @@ after `import DufetelleMath.MathematicalFinance.CIRMarkedForwardBranches`. [Lean
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_markedForwardBranch`
 after `import DufetelleMath.MathematicalFinance.CIRMarkedForwardBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMarkedForwardBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Marked variational propagators of the perturbed compensated Gaussian branch
 
@@ -8303,7 +8303,7 @@ after `import DufetelleMath.MathematicalFinance.CIRMarkedForwardBranches`. [Lean
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_pricedPerturbedMarkets`
 after `import DufetelleMath.MathematicalFinance.CIRPricedPerturbedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPricedPerturbedBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Marked variational propagators of the perturbed stationary branch
 
@@ -8320,7 +8320,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPricedPerturbedBranches`. [Le
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_pricedPerturbedMarkets`
 after `import DufetelleMath.MathematicalFinance.CIRPricedPerturbedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPricedPerturbedBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Matched gamma time profiles of the relative variance perturbation
 
@@ -8337,7 +8337,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPricedPerturbedBranches`. [Le
 Lean declaration `DufetelleMath.MathematicalFinance.cirVarianceMarkedGammaPaths_bochner`
 after `import DufetelleMath.MathematicalFinance.CIRVarianceMarkedGammaTimePaths`. [Lean source](../DufetelleMath/MathematicalFinance/CIRVarianceMarkedGammaTimePaths.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Mean instantaneous variance of the calibrated asset
 
@@ -8371,7 +8371,7 @@ after `import LSV.Calibration.V5.MeanVariance`. [Lean source](../LSV/Calibration
 Lean declaration `DufetelleMath.MathematicalFinance.norm_cirWeightedBandMixedProduct_flip_le`
 after `import DufetelleMath.MathematicalFinance.CIRWeightedBandMixedProducts`. [Lean source](../DufetelleMath/MathematicalFinance/CIRWeightedBandMixedProducts.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Multiplicative factor under a spatially Lipschitz price target
 
@@ -8456,7 +8456,7 @@ after `import LSV.Calibration.CIR.SmallMoment`. [Lean source](../LSV/Calibration
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirClosedEnergyGraph_negativePart`
 after `import DufetelleMath.MathematicalFinance.CIRNegativePartGraph`. [Lean source](../DufetelleMath/MathematicalFinance/CIRNegativePartGraph.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Negative-part testing of the local CIR spatial form
 
@@ -8473,7 +8473,7 @@ after `import DufetelleMath.MathematicalFinance.CIRNegativePartGraph`. [Lean sou
 Lean declaration `DufetelleMath.MathematicalFinance.cirLocalSpatialForm_negativePart`
 after `import DufetelleMath.MathematicalFinance.CIRNegativePartLocality`. [Lean source](../DufetelleMath/MathematicalFinance/CIRNegativePartLocality.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Nonnegative continuous pivot for frozen local CIR evolution
 
@@ -8490,7 +8490,7 @@ after `import DufetelleMath.MathematicalFinance.CIRNegativePartLocality`. [Lean 
 Lean declaration `DufetelleMath.MathematicalFinance.ae_nonneg_cirLocalEvolution_pivotTrace`
 after `import DufetelleMath.MathematicalFinance.CIRLocalPivotPositivity`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLocalPivotPositivity.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Nonnegative total density for the stationary CIR reference with fixed correlation
 
@@ -8507,7 +8507,7 @@ after `import DufetelleMath.MathematicalFinance.CIRLocalPivotPositivity`. [Lean 
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_positiveMarketBranch`
 after `import DufetelleMath.MathematicalFinance.CIRPositiveMarketBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPositiveMarketBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Nonnegative total density on the compensated CIR market branch
 
@@ -8524,7 +8524,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPositiveMarketBranches`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_positiveMarketBranch`
 after `import DufetelleMath.MathematicalFinance.CIRPositiveMarketBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPositiveMarketBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Nonnegative total light pivot at every date from frozen local equations
 
@@ -8541,7 +8541,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPositiveMarketBranches`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.ae_nonneg_cirFrozenEvolution_pivotTrace`
 after `import DufetelleMath.MathematicalFinance.CIRFrozenPivotCriterion`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFrozenPivotCriterion.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Obstruction to zero extension in W¹,¹ at index at most one
 
@@ -8592,7 +8592,7 @@ after `import LSV.Calibration.V5.DateMean`. [Lean source](../LSV/Calibration/V5/
 Lean declaration `DufetelleMath.MathematicalFinance.isCIRFibreJet_of_energy`
 after `import DufetelleMath.MathematicalFinance.CIREnergyFibreSeq`. [Lean source](../DufetelleMath/MathematicalFinance/CIREnergyFibreSeq.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### One-factor Bergomi calibration for a positive Borel forward curve
 
@@ -8626,7 +8626,7 @@ after `import LSV.Calibration.V5.BergomiTheorem`. [Lean source](../LSV/Calibrati
 Lean declaration `DufetelleMath.MathematicalFinance.norm_cirLinearizedSpatialForm_priceCommutator_le`
 after `import DufetelleMath.MathematicalFinance.CIRSpatialPriceCommutator`. [Lean source](../DufetelleMath/MathematicalFinance/CIRSpatialPriceCommutator.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Operator-norm continuity of the CIR spatial form families
 
@@ -8643,7 +8643,7 @@ after `import DufetelleMath.MathematicalFinance.CIRSpatialPriceCommutator`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.continuous_cirLinearizedSpatialForm`
 after `import DufetelleMath.MathematicalFinance.CIRSpatialFormContinuity`. [Lean source](../DufetelleMath/MathematicalFinance/CIRSpatialFormContinuity.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Optimality of the penalized conditional Gibbs density
 
@@ -8728,7 +8728,7 @@ after `import LSV.Calibration.CIR.FactorComparison`. [Lean source](../LSV/Calibr
 Lean declaration `DufetelleMath.MathematicalFinance.cirBochnerFluxLoad_weight_agreement`
 after `import DufetelleMath.MathematicalFinance.CIRBochnerLoadWeightAgreement`. [Lean source](../DufetelleMath/MathematicalFinance/CIRBochnerLoadWeightAgreement.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Physical CIR inverse for pointwise time-continuous correlations
 
@@ -8745,7 +8745,7 @@ after `import DufetelleMath.MathematicalFinance.CIRBochnerLoadWeightAgreement`. 
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_higherPhysicalInverse`
 after `import DufetelleMath.MathematicalFinance.CIRPointwisePhysicalInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPointwisePhysicalInverse.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Physical CIR linearized spatial form on the closed energy graph
 
@@ -8762,7 +8762,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPointwisePhysicalInverse`. [L
 Lean declaration `DufetelleMath.MathematicalFinance.cirLinearizedSpatialForm_integral`
 after `import DufetelleMath.MathematicalFinance.CIRLinearizedSpatialForm`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLinearizedSpatialForm.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Physical Markov kernels for CIR pricing evolutions
 
@@ -8779,7 +8779,7 @@ after `import DufetelleMath.MathematicalFinance.CIRLinearizedSpatialForm`. [Lean
 Lean declaration `DufetelleMath.MathematicalFinance.IsCIRPricingEvolution.transitionKernels`
 after `import DufetelleMath.MathematicalFinance.CIRPriceKernel`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPriceKernel.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Physical generator identity between arbitrary CIR fixing dates
 
@@ -8796,7 +8796,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPriceKernel`. [Lean source](.
 Lean declaration `DufetelleMath.MathematicalFinance.cirBandSteps_generator`
 after `import DufetelleMath.MathematicalFinance.CIRBandStepsGenerator`. [Lean source](../DufetelleMath/MathematicalFinance/CIRBandStepsGenerator.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Physical generator of the perturbed compensated Gaussian branch
 
@@ -8813,7 +8813,7 @@ after `import DufetelleMath.MathematicalFinance.CIRBandStepsGenerator`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_generatorPerturbedMarkets`
 after `import DufetelleMath.MathematicalFinance.CIRGeneratorPerturbedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRGeneratorPerturbedBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Physical generator of the perturbed stationary branch
 
@@ -8830,7 +8830,7 @@ after `import DufetelleMath.MathematicalFinance.CIRGeneratorPerturbedBranches`. 
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_generatorPerturbedMarkets`
 after `import DufetelleMath.MathematicalFinance.CIRGeneratorPerturbedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRGeneratorPerturbedBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Physical joint pivot realization of the two-weight CIR product
 
@@ -8847,7 +8847,7 @@ after `import DufetelleMath.MathematicalFinance.CIRGeneratorPerturbedBranches`. 
 Lean declaration `DufetelleMath.MathematicalFinance.cirPairedEnergyJet_scalarPivotProduct`
 after `import DufetelleMath.MathematicalFinance.CIRPhysicalPivotProduct`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalPivotProduct.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Physical light-band trace of the joint price and covariance currents
 
@@ -8864,7 +8864,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalPivotProduct`. [Lean 
 Lean declaration `DufetelleMath.MathematicalFinance.cirJointSourceAction_light`
 after `import DufetelleMath.MathematicalFinance.CIRJointCurrentTrace`. [Lean source](../DufetelleMath/MathematicalFinance/CIRJointCurrentTrace.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Physical load equations of the CIR two-weight solve
 
@@ -8881,7 +8881,7 @@ after `import DufetelleMath.MathematicalFinance.CIRJointCurrentTrace`. [Lean sou
 Lean declaration `DufetelleMath.MathematicalFinance.cirPhysicalPairedSolve_equations`
 after `import DufetelleMath.MathematicalFinance.CIRPhysicalPairedSolveEquations`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalPairedSolveEquations.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Physical mass conservation for signed CIR pivot data
 
@@ -8898,7 +8898,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalPairedSolveEquations`
 Lean declaration `DufetelleMath.MathematicalFinance.cirPivotAction_massBalance`
 after `import DufetelleMath.MathematicalFinance.CIRPivotMassBalance`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPivotMassBalance.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Physical price coefficients in the factor-valued CIR pivot
 
@@ -8915,7 +8915,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPivotMassBalance`. [Lean sour
 Lean declaration `DufetelleMath.MathematicalFinance.cirProductPivotSections_coefficientMul`
 after `import DufetelleMath.MathematicalFinance.CIRProductPivotSections`. [Lean source](../DufetelleMath/MathematicalFinance/CIRProductPivotSections.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Physical variance projection for the compensated CIR market branch
 
@@ -8932,7 +8932,7 @@ after `import DufetelleMath.MathematicalFinance.CIRProductPivotSections`. [Lean 
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_calibratedMarketBranch`
 after `import DufetelleMath.MathematicalFinance.CIRCalibratedMarketBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCalibratedMarketBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Physical variance projection for the stationary CIR market branch
 
@@ -8949,7 +8949,7 @@ after `import DufetelleMath.MathematicalFinance.CIRCalibratedMarketBranches`. [L
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_calibratedMarketBranch`
 after `import DufetelleMath.MathematicalFinance.CIRCalibratedMarketBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCalibratedMarketBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Positive analytic evolution for a frozen CIR triple of relative fields
 
@@ -8966,7 +8966,7 @@ after `import DufetelleMath.MathematicalFinance.CIRCalibratedMarketBranches`. [L
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirFrozenJetPropagation`
 after `import DufetelleMath.MathematicalFinance.CIRFrozenJetPropagation`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFrozenJetPropagation.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Positive evolution from marked adjoints with a unique spatial form
 
@@ -8983,7 +8983,7 @@ after `import DufetelleMath.MathematicalFinance.CIRFrozenJetPropagation`. [Lean 
 Lean declaration `DufetelleMath.MathematicalFinance.HasCIRFormAdjoint.evolution`
 after `import DufetelleMath.MathematicalFinance.CIRFormEvolution`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFormEvolution.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Positive mean-reverting factor with multiplicative volatility
 
@@ -9017,7 +9017,7 @@ after `import LSV.Autonomous.Application`. [Lean source](../LSV/Autonomous/Appli
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_pricingBranch`
 after `import DufetelleMath.MathematicalFinance.CIRPricingBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPricingBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Positive pricing evolution on the stationary CIR market branch
 
@@ -9034,7 +9034,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPricingBranches`. [Lean sourc
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_pricingBranch`
 after `import DufetelleMath.MathematicalFinance.CIRPricingBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPricingBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Positive propagation from measurable frozen CIR coefficients
 
@@ -9051,7 +9051,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPricingBranches`. [Lean sourc
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirPositiveMeasurablePropagation`
 after `import DufetelleMath.MathematicalFinance.CIRPositivePivotAction`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPositivePivotAction.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Positivity and prescribed probability marginals for frozen affine CIR solutions
 
@@ -9068,7 +9068,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPositivePivotAction`. [Lean s
 Lean declaration `DufetelleMath.MathematicalFinance.ae_exists_cirAffineLocalEvolution_probability`
 after `import DufetelleMath.MathematicalFinance.CIRAffinePositiveProbability`. [Lean source](../DufetelleMath/MathematicalFinance/CIRAffinePositiveProbability.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Positivity for frozen CIR propagation from the full pivot
 
@@ -9085,7 +9085,7 @@ after `import DufetelleMath.MathematicalFinance.CIRAffinePositiveProbability`. [
 Lean declaration `DufetelleMath.MathematicalFinance.ae_nonneg_cirLocalDenseInitialPivotTrace`
 after `import DufetelleMath.MathematicalFinance.CIRLocalDensePivotPositivity`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLocalDensePivotPositivity.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Prescribed original Brownian drivers in the Jacobi model
 
@@ -9119,7 +9119,7 @@ after `import LSV.Calibration.V5.JacobiDrivers`. [Lean source](../LSV/Calibratio
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirAffineLocalEvolution_probability_every_date`
 after `import DufetelleMath.MathematicalFinance.CIRAffineProbabilityEveryDate`. [Lean source](../DufetelleMath/MathematicalFinance/CIRAffineProbabilityEveryDate.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Prescribed probability marginals of the continuous CIR pivot at every date
 
@@ -9136,7 +9136,7 @@ after `import DufetelleMath.MathematicalFinance.CIRAffineProbabilityEveryDate`. 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCenteredTimePivot_probability`
 after `import DufetelleMath.MathematicalFinance.CIRTimePivotProbability`. [Lean source](../DufetelleMath/MathematicalFinance/CIRTimePivotProbability.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Preservation of conditional first moments in the CIR Young limit
 
@@ -9170,7 +9170,7 @@ after `import LSV.Calibration.CIR.YoungAdmissible`. [Lean source](../LSV/Calibra
 Lean declaration `DufetelleMath.MathematicalFinance.cirPairedEnergyJet_priceCovarianceSource`
 after `import DufetelleMath.MathematicalFinance.CIRPriceCovarianceSource`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPriceCovarianceSource.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Price center transport of the compensated CIR physical solves
 
@@ -9187,7 +9187,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPriceCovarianceSource`. [Lean
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussianLightSolve_changeCenter`
 after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPhysicalSolveCenters`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianPhysicalSolveCenters.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Price derivative budgets for positive CIR relative multipliers
 
@@ -9204,7 +9204,7 @@ after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPhysicalSo
 Lean declaration `DufetelleMath.MathematicalFinance.cirRelativeScalarMultiplier_deriv_le`
 after `import DufetelleMath.MathematicalFinance.CIRRelativeScalarMultiplierBounds`. [Lean source](../DufetelleMath/MathematicalFinance/CIRRelativeScalarMultiplierBounds.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Price derivative of log mass ratios (10.3)
 
@@ -9238,7 +9238,7 @@ after `import LSV.Calibration.CIR.DynamicGradient`. [Lean source](../LSV/Calibra
 Lean declaration `DufetelleMath.MathematicalFinance.hasDerivAt_cirBochnerPriceShiftCoefficient_zero`
 after `import DufetelleMath.MathematicalFinance.CIRBochnerCoefficientDerivative`. [Lean source](../DufetelleMath/MathematicalFinance/CIRBochnerCoefficientDerivative.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Price regularity of the heavy CIR rank-one flux
 
@@ -9255,7 +9255,7 @@ after `import DufetelleMath.MathematicalFinance.CIRBochnerCoefficientDerivative`
 Lean declaration `DufetelleMath.MathematicalFinance.contDiff_cirBochnerHeavyRankFluxPairOrbit`
 after `import DufetelleMath.MathematicalFinance.CIRHeavyRankFluxOrbit`. [Lean source](../DufetelleMath/MathematicalFinance/CIRHeavyRankFluxOrbit.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Price shift adjoint for the stationary CIR energy graph
 
@@ -9272,7 +9272,7 @@ after `import DufetelleMath.MathematicalFinance.CIRHeavyRankFluxOrbit`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.hilbertPivotMass_comp_cirPriceShift`
 after `import DufetelleMath.MathematicalFinance.CIRPriceAdjointGraph`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPriceAdjointGraph.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Price-orbit regularity of the complete light CIR evolution
 
@@ -9289,7 +9289,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPriceAdjointGraph`. [Lean sou
 Lean declaration `DufetelleMath.MathematicalFinance.contDiff_cirFullLightPhysicalEvolutionOrbit`
 after `import DufetelleMath.MathematicalFinance.CIRFullLightOrbitRegularity`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFullLightOrbitRegularity.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Principal CIR coercivity with the physical price test
 
@@ -9306,7 +9306,7 @@ after `import DufetelleMath.MathematicalFinance.CIRFullLightOrbitRegularity`. [L
 Lean declaration `DufetelleMath.MathematicalFinance.cirClosedPrincipalTransport_garding`
 after `import DufetelleMath.MathematicalFinance.CIRStationaryEnergyBudgets`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryEnergyBudgets.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Probability-valued analytic perturbations of the compensated Gaussian branch
 
@@ -9323,7 +9323,7 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryEnergyBudgets`. [Le
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_probabilityPerturbedMarkets`
 after `import DufetelleMath.MathematicalFinance.CIRProbabilityPerturbedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRProbabilityPerturbedBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Probability-valued analytic perturbations of the stationary branch
 
@@ -9340,7 +9340,7 @@ after `import DufetelleMath.MathematicalFinance.CIRProbabilityPerturbedBranches`
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_probabilityPerturbedMarkets`
 after `import DufetelleMath.MathematicalFinance.CIRProbabilityPerturbedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRProbabilityPerturbedBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Published Heston inverse moment from the local CIR equation
 
@@ -9357,7 +9357,7 @@ after `import DufetelleMath.MathematicalFinance.CIRProbabilityPerturbedBranches`
 Lean declaration `DufetelleMath.MathematicalFinance.integral_hestonFactor_inv_le_fifty_of_localIto`
 after `import DufetelleMath.MathematicalFinance.HestonCIRActualInverseMoment`. [Lean source](../DufetelleMath/MathematicalFinance/HestonCIRActualInverseMoment.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Quadratic local criterion for absolute continuity of a weighted space-time occupation measure
 
@@ -9408,7 +9408,7 @@ after `import LSV.Calibration.V5.MeanOscillation`. [Lean source](../LSV/Calibrat
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirMovingTailClassEquiv`
 after `import DufetelleMath.MathematicalFinance.CIRMovingTailInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingTailInverse.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Quantitative Heston bidisk envelope from stochastic moments
 
@@ -9425,7 +9425,7 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingTailInverse`. [Lean sou
 Lean declaration `DufetelleMath.MathematicalFinance.hestonAveragedBidiskPrice_analytic_and_bound`
 after `import DufetelleMath.MathematicalFinance.HestonAveragedBidiskEnvelope`. [Lean source](../DufetelleMath/MathematicalFinance/HestonAveragedBidiskEnvelope.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Quantitative inverse of a compensated multi-strike put market
 
@@ -9442,7 +9442,7 @@ after `import DufetelleMath.MathematicalFinance.HestonAveragedBidiskEnvelope`. [
 Lean declaration `DufetelleMath.MathematicalFinance.exists_C11_putRibbonMarketInverse_of_blocks`
 after `import DufetelleMath.MathematicalFinance.PutRibbonCalibration`. [Lean source](../DufetelleMath/MathematicalFinance/PutRibbonCalibration.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Quantitative scalar CIR marginal inverse
 
@@ -9459,7 +9459,7 @@ after `import DufetelleMath.MathematicalFinance.PutRibbonCalibration`. [Lean sou
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirScalarMarginalClassEquiv`
 after `import DufetelleMath.MathematicalFinance.CIRScalarMarginalInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRScalarMarginalInverse.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Restoration of the physical variance on a realized curve
 
@@ -9493,7 +9493,7 @@ after `import LSV.Calibration.V5.Physical`. [Lean source](../LSV/Calibration/V5/
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirEvolution_restrict_heavy_of_spatial_tests`
 after `import DufetelleMath.MathematicalFinance.CIRHeavyLightEvolutionTests`. [Lean source](../DufetelleMath/MathematicalFinance/CIRHeavyLightEvolutionTests.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Right derivative of the moving CIR marginal at zero tilt
 
@@ -9510,7 +9510,7 @@ after `import DufetelleMath.MathematicalFinance.CIRHeavyLightEvolutionTests`. [L
 Lean declaration `DufetelleMath.MathematicalFinance.hasDerivWithinAt_cirClosedEnergyMarginal_inverseTilt_zero`
 after `import DufetelleMath.MathematicalFinance.CIRMovingMarginalTaylor`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingMarginalTaylor.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Rigidity of the conditional law and its mean from polarised covariance
 
@@ -9544,7 +9544,7 @@ after `import LSV.Calibration.CIR.RigidityState`. [Lean source](../LSV/Calibrati
 Lean declaration `DufetelleMath.MathematicalFinance.isInvertible_cirCollectedScalarEvolution_of_priceEnvelope`
 after `import DufetelleMath.MathematicalFinance.CIRCollectedScalarEvolutionInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCollectedScalarEvolutionInverse.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Scalar and centered decomposition of the light CIR time graph
 
@@ -9561,7 +9561,7 @@ after `import DufetelleMath.MathematicalFinance.CIRCollectedScalarEvolutionInver
 Lean declaration `DufetelleMath.MathematicalFinance.cirLightTimeGraphScalarCenteredEquiv`
 after `import DufetelleMath.MathematicalFinance.CIRLightComplementaryGraphs`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightComplementaryGraphs.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Scalar and state-dependent two-weight fluxes at the stationary reference
 
@@ -9578,7 +9578,7 @@ after `import DufetelleMath.MathematicalFinance.CIRLightComplementaryGraphs`. [L
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_referenceSources`
 after `import DufetelleMath.MathematicalFinance.CIRReferenceSources`. [Lean source](../DufetelleMath/MathematicalFinance/CIRReferenceSources.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Scalar gamma moment jets with one additional square-time price derivative
 
@@ -9595,7 +9595,7 @@ after `import DufetelleMath.MathematicalFinance.CIRReferenceSources`. [Lean sour
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirFactorMomentTimeJet`
 after `import DufetelleMath.MathematicalFinance.CIRFactorMomentTimeJet`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFactorMomentTimeJet.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Scalar market equation for the perturbed Gaussian reference
 
@@ -9612,7 +9612,7 @@ after `import DufetelleMath.MathematicalFinance.CIRFactorMomentTimeJet`. [Lean s
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_marginalPerturbedMarkets`
 after `import DufetelleMath.MathematicalFinance.CIRMarginalPerturbedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMarginalPerturbedBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Scalar market equation under perturbations of the stationary reference
 
@@ -9629,7 +9629,7 @@ after `import DufetelleMath.MathematicalFinance.CIRMarginalPerturbedBranches`. [
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_marginalPerturbedMarkets`
 after `import DufetelleMath.MathematicalFinance.CIRMarginalPerturbedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMarginalPerturbedBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Scalar multiplication of a physical two-weight CIR energy jet
 
@@ -9646,7 +9646,7 @@ after `import DufetelleMath.MathematicalFinance.CIRMarginalPerturbedBranches`. [
 Lean declaration `DufetelleMath.MathematicalFinance.cirPairedEnergyJet_scalarProduct`
 after `import DufetelleMath.MathematicalFinance.CIRPhysicalFibreProduct`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalFibreProduct.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Scalar original-gamma moment jet of the weak CIR price graph
 
@@ -9663,7 +9663,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalFibreProduct`. [Lean 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirTimeEnergyScalarMomentJet`
 after `import DufetelleMath.MathematicalFinance.CIRTimeEnergyScalarMomentJet`. [Lean source](../DufetelleMath/MathematicalFinance/CIRTimeEnergyScalarMomentJet.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Scalar price jets of CIR moments with variable gamma profiles
 
@@ -9680,7 +9680,7 @@ after `import DufetelleMath.MathematicalFinance.CIRTimeEnergyScalarMomentJet`. [
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirVariableGammaScalarMomentJet`
 after `import DufetelleMath.MathematicalFinance.CIRVariableGammaScalarMomentJet`. [Lean source](../DufetelleMath/MathematicalFinance/CIRVariableGammaScalarMomentJet.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Scalar projection of the light CIR evolution for continuous price paths
 
@@ -9697,7 +9697,7 @@ after `import DufetelleMath.MathematicalFinance.CIRVariableGammaScalarMomentJet`
 Lean declaration `DufetelleMath.MathematicalFinance.cirFullLightEvolution_project_of_pricePaths`
 after `import DufetelleMath.MathematicalFinance.CIRLightProjectionFromPricePaths`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightProjectionFromPricePaths.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Selection of a quadratic family before imposing the inverse moment condition
 
@@ -9748,7 +9748,7 @@ after `import LSV.Calibration.CIR.LoadingBracket`. [Lean source](../LSV/Calibrat
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_physicalSourceBranch`
 after `import DufetelleMath.MathematicalFinance.CIRPhysicalSourceBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalSourceBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Short-time price jets of the stationary CIR reference defect
 
@@ -9765,7 +9765,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalSourceBranches`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.norm_iteratedDeriv_cirStationaryCenterFluxPair_time_le`
 after `import DufetelleMath.MathematicalFinance.CIRStationaryCenterFluxPriceJets`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryCenterFluxPriceJets.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Short-time stationary CIR fixed point on the weak Sobolev market domain
 
@@ -9782,7 +9782,7 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryCenterFluxPriceJets
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_weakMarketBranch`
 after `import DufetelleMath.MathematicalFinance.CIRWeakMarketBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRWeakMarketBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Signed energy estimate for the limiting CIR gradients
 
@@ -9833,7 +9833,7 @@ after `import LSV.Calibration.CIR.SignedBudget`. [Lean source](../LSV/Calibratio
 Lean declaration `DufetelleMath.MathematicalFinance.cirLightFluxDecomposition_ae`
 after `import DufetelleMath.MathematicalFinance.CIRLightFluxDecomposition`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightFluxDecomposition.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Signed path prices on the compensated CIR market branch
 
@@ -9850,7 +9850,7 @@ after `import DufetelleMath.MathematicalFinance.CIRLightFluxDecomposition`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_expectedBranch`
 after `import DufetelleMath.MathematicalFinance.CIRExpectedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRExpectedBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Signed path prices on the stationary CIR market branch
 
@@ -9867,7 +9867,7 @@ after `import DufetelleMath.MathematicalFinance.CIRExpectedBranches`. [Lean sour
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_expectedBranch`
 after `import DufetelleMath.MathematicalFinance.CIRExpectedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRExpectedBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Signed unweighted CIR price contribution under (T)
 
@@ -9952,7 +9952,7 @@ after `import LSV.Calibration.CIR.LogApproximation`. [Lean source](../LSV/Calibr
 Lean declaration `DufetelleMath.MathematicalFinance.tendsto_cirCompactCutoff_tensor_derivative_energy`
 after `import DufetelleMath.MathematicalFinance.CIRGammaEnergyCutoffs`. [Lean source](../DufetelleMath/MathematicalFinance/CIRGammaEnergyCutoffs.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Smooth superlinear CIR potential from a first moment
 
@@ -9986,7 +9986,7 @@ after `import LSV.Calibration.CIR.Plain`. [Lean source](../LSV/Calibration/CIR/P
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_weakMarketBranch`
 after `import DufetelleMath.MathematicalFinance.CIRWeakMarketBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRWeakMarketBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Space-time action of six measurable frozen CIR fields
 
@@ -10003,7 +10003,7 @@ after `import DufetelleMath.MathematicalFinance.CIRWeakMarketBranches`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirMeasurablePivotAction`
 after `import DufetelleMath.MathematicalFinance.CIRMeasurablePivotAction`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMeasurablePivotAction.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Spatial and thermal derivatives of the normalized CIR partition
 
@@ -10054,7 +10054,7 @@ after `import LSV.Calibration.CIR.TimeDerivative`. [Lean source](../LSV/Calibrat
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirBochnerNormalizedMomentBandOperator`
 after `import DufetelleMath.MathematicalFinance.CIRBochnerMomentBandOperator`. [Lean source](../DufetelleMath/MathematicalFinance/CIRBochnerMomentBandOperator.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Square-root factor observation in the CIR price Sobolev graph
 
@@ -10071,7 +10071,7 @@ after `import DufetelleMath.MathematicalFinance.CIRBochnerMomentBandOperator`. [
 Lean declaration `DufetelleMath.MathematicalFinance.cirSquareRootFibrePriceGraphMap`
 after `import DufetelleMath.MathematicalFinance.CIRSquareRootFibrePriceGraph`. [Lean source](../DufetelleMath/MathematicalFinance/CIRSquareRootFibrePriceGraph.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Square-root time bound for the stationary two-weight source at the center
 
@@ -10088,7 +10088,7 @@ after `import DufetelleMath.MathematicalFinance.CIRSquareRootFibrePriceGraph`. [
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_exists_pureCenter`
 after `import DufetelleMath.MathematicalFinance.CIRStationaryCenterPureSource`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryCenterPureSource.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Stationary CIR Gårding forms for the normalized initial price
 
@@ -10105,7 +10105,7 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryCenterPureSource`. 
 Lean declaration `DufetelleMath.MathematicalFinance.cirStationaryInitialPriceGarding`
 after `import DufetelleMath.MathematicalFinance.CIRStationaryInitialPriceGarding`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryInitialPriceGarding.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Stochastic-exponential moments from factorial occupation
 
@@ -10122,7 +10122,7 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryInitialPriceGarding
 Lean declaration `DufetelleMath.Probability.integral_stochasticExponential_le_of_factorial_occupation`
 after `import Foundations.Probability.OccupationStochasticExponential`. [Lean source](../Foundations/Probability/OccupationStochasticExponential.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Strict positivity for the perturbed CIR factor with a gamma entrance
 
@@ -10139,7 +10139,7 @@ after `import Foundations.Probability.OccupationStochasticExponential`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.exists_perturbedCIRGammaEntrance_radius_of_strictFeller`
 after `import DufetelleMath.MathematicalFinance.PerturbedCIRGammaEntrancePositivity`. [Lean source](../DufetelleMath/MathematicalFinance/PerturbedCIRGammaEntrancePositivity.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Strong CIR calibration by the direct moment criterion
 
@@ -10377,7 +10377,7 @@ after `import LSV.Calibration.CIR.FamilyJoint`. [Lean source](../LSV/Calibration
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCompensatedGaussian_polynomialPath_orbits`
 after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPolynomialOrbits`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianPolynomialOrbits.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Strong convergence of the CIR conditional means in L¹
 
@@ -10428,7 +10428,7 @@ after `import LSV.Calibration.V5.StrongDensity`. [Lean source](../LSV/Calibratio
 Lean declaration `DufetelleMath.MathematicalFinance.hasDerivAt_cirBochnerFluxPriceOrbit_of_weakDerivative`
 after `import DufetelleMath.MathematicalFinance.CIRBochnerFluxPriceDerivative`. [Lean source](../DufetelleMath/MathematicalFinance/CIRBochnerFluxPriceDerivative.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Strong realization at the critical conditional mass exponent
 
@@ -10496,7 +10496,7 @@ after `import LSV.Calibration.V5.Theorem`. [Lean source](../LSV/Calibration/V5/T
 Lean declaration `DufetelleMath.MathematicalFinance.cirUniformFluxPriceSpace_localOrbit`
 after `import DufetelleMath.MathematicalFinance.CIRUniformFluxPhysicalOrbits`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformFluxPhysicalOrbits.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Subcritical joint density regularity with a variable correlation gap
 
@@ -10530,7 +10530,7 @@ after `import LSV.Calibration.V5.Sobolev`. [Lean source](../LSV/Calibration/V5/S
 Lean declaration `DufetelleMath.MathematicalFinance.cirMovingMarginal_tangent_at`
 after `import DufetelleMath.MathematicalFinance.CIRMovingMarginalDerivativeAt`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingMarginalDerivativeAt.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Telescoping of the singular temporal pairing
 
@@ -10581,7 +10581,7 @@ after `import LSV.Calibration.CIR.ReferenceSpatial`. [Lean source](../LSV/Calibr
 Lean declaration `DufetelleMath.MathematicalFinance.exists_pointStartItoGaussianTrace`
 after `import DufetelleMath.MathematicalFinance.PointStartGaussianTrace`. [Lean source](../DufetelleMath/MathematicalFinance/PointStartGaussianTrace.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### The heavy order-zero flux determines the full physical source jet
 
@@ -10598,7 +10598,7 @@ after `import DufetelleMath.MathematicalFinance.PointStartGaussianTrace`. [Lean 
 Lean declaration `DufetelleMath.MathematicalFinance.cirPairedFluxJet_ext_heavy_zero`
 after `import DufetelleMath.MathematicalFinance.CIRWeakFluxJetExt`. [Lean source](../DufetelleMath/MathematicalFinance/CIRWeakFluxJetExt.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### The localized conditional flux estimate (10.12)
 
@@ -10734,7 +10734,7 @@ after `import LSV.Calibration.V5.ThreeHalvesDensity`. [Lean source](../LSV/Calib
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_calibratedReset`
 after `import DufetelleMath.MathematicalFinance.CIRResetBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRResetBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Threshold reset put on the stationary CIR branch
 
@@ -10751,7 +10751,7 @@ after `import DufetelleMath.MathematicalFinance.CIRResetBranches`. [Lean source]
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_calibratedReset`
 after `import DufetelleMath.MathematicalFinance.CIRResetBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRResetBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Time evolution of the finite-rank CIR calibration energy
 
@@ -10785,7 +10785,7 @@ after `import LSV.Calibration.CIR.EnergyIdentity`. [Lean source](../LSV/Calibrat
 Lean declaration `DufetelleMath.MathematicalFinance.cirUniformFluxValueTest_initialIntervalExtension`
 after `import DufetelleMath.MathematicalFinance.CIRFluxInitialIntervalTestExtension`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFluxInitialIntervalTestExtension.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Top-order scalar derivatives against CIR energy fibres on a price band
 
@@ -10802,7 +10802,7 @@ after `import DufetelleMath.MathematicalFinance.CIRFluxInitialIntervalTestExtens
 Lean declaration `DufetelleMath.MathematicalFinance.cirScalarJetFibreProducts`
 after `import DufetelleMath.MathematicalFinance.CIRScalarJetFibreProducts`. [Lean source](../DufetelleMath/MathematicalFinance/CIRScalarJetFibreProducts.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Transfer from fixed-law uniqueness to a strong CIR calibration map
 
@@ -10836,7 +10836,7 @@ after `import LSV.Calibration.CIR.Realization`. [Lean source](../LSV/Calibration
 Lean declaration `DufetelleMath.MathematicalFinance.isInvertible_cirLightFullEvolution_of_diagonals`
 after `import DufetelleMath.MathematicalFinance.CIRLightEvolutionFromDiagonals`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightEvolutionFromDiagonals.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Two weak derivative criteria for the temporal price score
 
@@ -10921,7 +10921,7 @@ after `import LSV.Calibration.CIR.DynamicSeparation`. [Lean source](../LSV/Calib
 Lean declaration `DufetelleMath.MathematicalFinance.eventually_cirPhysicalJointAction`
 after `import DufetelleMath.MathematicalFinance.CIRPhysicalJointAction`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalJointAction.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform bound for the full light stationary CIR inverse
 
@@ -10938,7 +10938,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalJointAction`. [Lean s
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirFullLightEvolutionEquiv_with_pricePathBudget`
 after `import DufetelleMath.MathematicalFinance.CIRLightEvolutionPricePathBudgets`. [Lean source](../DufetelleMath/MathematicalFinance/CIRLightEvolutionPricePathBudgets.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform centered CIR inverse on initial intervals
 
@@ -10955,7 +10955,7 @@ after `import DufetelleMath.MathematicalFinance.CIRLightEvolutionPricePathBudget
 Lean declaration `DufetelleMath.MathematicalFinance.cirCenteredPhysicalClassInverse_uniform_bound`
 after `import DufetelleMath.MathematicalFinance.CIRUniformPhysicalClassInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformPhysicalClassInverse.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform energy from localized estimates and transfer of the time derivative
 
@@ -11006,7 +11006,7 @@ after `import LSV.Calibration.CIR.InteriorEnergy`. [Lean source](../LSV/Calibrat
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCompensatedGaussianPairedPriceJets`
 after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPairedPriceJets`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianPairedPriceJets.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform horizontal translations of the centered CIR energy graph
 
@@ -11023,7 +11023,7 @@ after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPairedPric
 Lean declaration `DufetelleMath.MathematicalFinance.cirCenteredGraph_priceShift_norm_le`
 after `import DufetelleMath.MathematicalFinance.CIRPriceShiftMoments`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPriceShiftMoments.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform integrability of the approximating factor marginals
 
@@ -11057,7 +11057,7 @@ after `import LSV.Calibration.CIR.Tail`. [Lean source](../LSV/Calibration/CIR/Ta
 Lean declaration `DufetelleMath.MathematicalFinance.exists_uniform_cirFullLightRawPriceJet_bounds`
 after `import DufetelleMath.MathematicalFinance.CIRUniformFullLightRawPriceJet`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformFullLightRawPriceJet.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform localized estimates for the constructed fields
 
@@ -11125,7 +11125,7 @@ after `import LSV.Calibration.CIR.LogLemmaFive`. [Lean source](../LSV/Calibratio
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCollectedScalarEvolutionEquiv_uniform_bound`
 after `import DufetelleMath.MathematicalFinance.CIRCollectedScalarUniformInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCollectedScalarUniformInverse.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform marked gamma moment for a joint price and factor multiplier
 
@@ -11142,7 +11142,7 @@ after `import DufetelleMath.MathematicalFinance.CIRCollectedScalarUniformInverse
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirUniformMarkedFactorJet`
 after `import DufetelleMath.MathematicalFinance.CIRUniformMarkedFactorJet`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformMarkedFactorJet.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform paired order-zero inverse at the compensated physical CIR reference
 
@@ -11159,7 +11159,7 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformMarkedFactorJet`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCompensatedGaussianUniformPairedBudget`
 after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianUniformPairedBudget`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianUniformPairedBudget.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform physical coefficient orbits at the stationary CIR price reference
 
@@ -11176,7 +11176,7 @@ after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianUniformPai
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirStationaryInitialPriceOrbitEnvelope`
 after `import DufetelleMath.MathematicalFinance.CIRStationaryInitialPriceOrbitEnvelope`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryInitialPriceOrbitEnvelope.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform positive leverage quotient of scalar calibration jets
 
@@ -11193,7 +11193,7 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryInitialPriceOrbitEn
 Lean declaration `DufetelleMath.MathematicalFinance.cirRelativeScalarPriceTimeMultiplier_bounds`
 after `import DufetelleMath.MathematicalFinance.CIRRelativeScalarPriceTimeMultiplierBounds`. [Lean source](../DufetelleMath/MathematicalFinance/CIRRelativeScalarPriceTimeMultiplierBounds.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform positive margin of the relative calibration denominator
 
@@ -11210,7 +11210,7 @@ after `import DufetelleMath.MathematicalFinance.CIRRelativeScalarPriceTimeMultip
 Lean declaration `DufetelleMath.MathematicalFinance.scalarPriceRepresentative_add_one_bounds`
 after `import DufetelleMath.MathematicalFinance.CIRUniformScalarRepresentativeDenominatorBounds`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformScalarRepresentativeDenominatorBounds.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform price derivatives of the complete light CIR solution
 
@@ -11227,7 +11227,7 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformScalarRepresentativeDe
 Lean declaration `DufetelleMath.MathematicalFinance.exists_uniform_cirFullLightPhysicalPriceJet_bounds`
 after `import DufetelleMath.MathematicalFinance.CIRUniformFullLightPhysicalPriceJet`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformFullLightPhysicalPriceJet.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform price jets of the centered physical CIR evolution
 
@@ -11244,7 +11244,7 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformFullLightPhysicalPrice
 Lean declaration `DufetelleMath.MathematicalFinance.exists_uniform_cirCenteredPhysicalPriceJet_bounds`
 after `import DufetelleMath.MathematicalFinance.CIRUniformCenteredPhysicalPriceJet`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformCenteredPhysicalPriceJet.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform price-flux costs for zero-mean tests
 
@@ -11278,7 +11278,7 @@ after `import LSV.Calibration.CIR.TaylorBands`. [Lean source](../LSV/Calibration
 Lean declaration `DufetelleMath.MathematicalFinance.norm_cirUnitPriceBandRestriction_le`
 after `import DufetelleMath.MathematicalFinance.CIRUnitPriceBandRestriction`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUnitPriceBandRestriction.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform scalar gamma moment jet of a two-weight physical state
 
@@ -11295,7 +11295,7 @@ after `import DufetelleMath.MathematicalFinance.CIRUnitPriceBandRestriction`. [L
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirPairedEnergyJet_scalarMoment`
 after `import DufetelleMath.MathematicalFinance.CIRPairedMomentExistence`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPairedMomentExistence.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform scalar jet of the perturbed CIR variance denominator
 
@@ -11312,7 +11312,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPairedMomentExistence`. [Lean
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirUniformPhysicalVarianceDenominatorIncrement`
 after `import DufetelleMath.MathematicalFinance.CIRUniformPhysicalVarianceDenominator`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformPhysicalVarianceDenominator.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform scalar price jet of a time-varying CIR gamma moment
 
@@ -11329,7 +11329,7 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformPhysicalVarianceDenomi
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirUniformVariableTimeEnergyGammaMoment`
 after `import DufetelleMath.MathematicalFinance.CIRUniformVariableTimeEnergyGammaMoment`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformVariableTimeEnergyGammaMoment.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform scalar price jet of the original-gamma state moment
 
@@ -11346,7 +11346,7 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformVariableTimeEnergyGamm
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirUniformTimeEnergyScalarMomentJet`
 after `import DufetelleMath.MathematicalFinance.CIRUniformTimeEnergyScalarMomentJet`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformTimeEnergyScalarMomentJet.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform scalar price time jets and common bounded representatives
 
@@ -11363,7 +11363,7 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformTimeEnergyScalarMoment
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirUniformScalarPriceTimeSpace_multiplier`
 after `import DufetelleMath.MathematicalFinance.CIRUniformScalarPriceTimeRepresentatives`. [Lean source](../DufetelleMath/MathematicalFinance/CIRUniformScalarPriceTimeRepresentatives.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform small-time estimate for the total vertical CIR perturbation
 
@@ -11380,7 +11380,7 @@ after `import DufetelleMath.MathematicalFinance.CIRUniformScalarPriceTimeReprese
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirTotalVerticalFlux_small`
 after `import DufetelleMath.MathematicalFinance.CIRSmallVerticalFlux`. [Lean source](../DufetelleMath/MathematicalFinance/CIRSmallVerticalFlux.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform starting inequality for the dynamic CIR criterion
 
@@ -11414,7 +11414,7 @@ after `import LSV.Calibration.CIR.QuadraticConstruction`. [Lean source](../LSV/C
 Lean declaration `DufetelleMath.MathematicalFinance.cirStationaryLocalPricePathInverse_uniform_bound`
 after `import DufetelleMath.MathematicalFinance.CIRStationaryLocalPricePathUniformInverse`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryLocalPricePathUniformInverse.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform strong price jets of the physical compensated CIR coefficients
 
@@ -11431,7 +11431,7 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryLocalPricePathUnifo
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCompensatedGaussianPhysicalOrbitEnvelope`
 after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPhysicalOrbitEnvelope`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianPhysicalOrbitEnvelope.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform time-price square budget from unit price bands
 
@@ -11448,7 +11448,7 @@ after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPhysicalOr
 Lean declaration `DufetelleMath.MathematicalFinance.eLpNorm_cirPriceBandTime_le_of_unit_bands`
 after `import DufetelleMath.MathematicalFinance.CIRTimePriceLocalization`. [Lean source](../DufetelleMath/MathematicalFinance/CIRTimePriceLocalization.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform time-price-factor localization from mixed Bochner norms
 
@@ -11465,7 +11465,7 @@ after `import DufetelleMath.MathematicalFinance.CIRTimePriceLocalization`. [Lean
 Lean declaration `DufetelleMath.MathematicalFinance.eLpNorm_cirTimePriceFactor_le_of_bochner_unit_bands`
 after `import DufetelleMath.MathematicalFinance.CIRTimePriceFactorLocalization`. [Lean source](../DufetelleMath/MathematicalFinance/CIRTimePriceFactorLocalization.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform two-weight order-zero inverse at the stationary initial-price reference
 
@@ -11482,7 +11482,7 @@ after `import DufetelleMath.MathematicalFinance.CIRTimePriceFactorLocalization`.
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirStationaryInitialPriceUniformPairedBudget`
 after `import DufetelleMath.MathematicalFinance.CIRStationaryInitialPriceUniformPairedBudget`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryInitialPriceUniformPairedBudget.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform weighted bounds for both smoothed price flux terms
 
@@ -11533,7 +11533,7 @@ after `import LSV.Calibration.CIR.WeightedUniform`. [Lean source](../LSV/Calibra
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_frozenBranch`
 after `import DufetelleMath.MathematicalFinance.CIRFrozenBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFrozenBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Unique frozen diffusion on the stationary CIR market branch
 
@@ -11550,7 +11550,7 @@ after `import DufetelleMath.MathematicalFinance.CIRFrozenBranches`. [Lean source
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_frozenBranch`
 after `import DufetelleMath.MathematicalFinance.CIRFrozenBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFrozenBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Unique positive evolution for all finite CIR marking schedules
 
@@ -11567,7 +11567,7 @@ after `import DufetelleMath.MathematicalFinance.CIRFrozenBranches`. [Lean source
 Lean declaration `DufetelleMath.MathematicalFinance.HasCIRBandPriceAdjoint.evolution`
 after `import DufetelleMath.MathematicalFinance.CIRBandEvolution`. [Lean source](../DufetelleMath/MathematicalFinance/CIRBandEvolution.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniqueness for calibrated solutions with the same conditional mean
 
@@ -11601,7 +11601,7 @@ after `import LSV.Calibration.CIR.PrescribedMean`. [Lean source](../LSV/Calibrat
 Lean declaration `DufetelleMath.MathematicalFinance.cirPhysicalPairedSolve_unique`
 after `import DufetelleMath.MathematicalFinance.CIRPhysicalPairedSolveUnique`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalPairedSolveUnique.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Unit physical mass for the analytic compensated CIR market branch
 
@@ -11618,7 +11618,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalPairedSolveUnique`. [
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_probabilityMarketBranch`
 after `import DufetelleMath.MathematicalFinance.CIRMassMarketBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMassMarketBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Unit physical mass on the stationary reference CIR market branch
 
@@ -11635,7 +11635,7 @@ after `import DufetelleMath.MathematicalFinance.CIRMassMarketBranches`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_probabilityMarketBranch`
 after `import DufetelleMath.MathematicalFinance.CIRMassMarketBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMassMarketBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Unit-band Sobolev estimate for the normalized CIR moment
 
@@ -11652,7 +11652,7 @@ after `import DufetelleMath.MathematicalFinance.CIRMassMarketBranches`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirNormalizedMoment_unitBandBound`
 after `import DufetelleMath.MathematicalFinance.CIRMomentUnitInterval`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMomentUnitInterval.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Unweighted CIR dissipation under the temporal score condition
 
@@ -11703,7 +11703,7 @@ after `import LSV.Calibration.CIR.FamilyEnergy`. [Lean source](../LSV/Calibratio
 Lean declaration `DufetelleMath.MathematicalFinance.cirLinearizedSpatialForm_light_constantTest_zero`
 after `import DufetelleMath.MathematicalFinance.CIRCenteredFormConstantTest`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCenteredFormConstantTest.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Variational characterization of the two conditional CIR entropies
 
@@ -11737,7 +11737,7 @@ after `import LSV.Calibration.CIR.Optimality`. [Lean source](../LSV/Calibration/
 Lean declaration `DufetelleMath.MathematicalFinance.integral_cirClosedVerticalGenerator_eq_flux`
 after `import DufetelleMath.MathematicalFinance.CIRClosedVerticalGenerator`. [Lean source](../DufetelleMath/MathematicalFinance/CIRClosedVerticalGenerator.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Vertical Hardy bounds in the closed CIR energy graph
 
@@ -11754,7 +11754,7 @@ after `import DufetelleMath.MathematicalFinance.CIRClosedVerticalGenerator`. [Le
 Lean declaration `DufetelleMath.MathematicalFinance.cirClosedEnergyGraph_hardy_multiplier`
 after `import DufetelleMath.MathematicalFinance.CIRWeightedHardy`. [Lean source](../DufetelleMath/MathematicalFinance/CIRWeightedHardy.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Vertical energy of the fixed-pivot transformation for a moving CIR tilt
 
@@ -11771,7 +11771,7 @@ after `import DufetelleMath.MathematicalFinance.CIRWeightedHardy`. [Lean source]
 Lean declaration `DufetelleMath.MathematicalFinance.cirMovingLightVerticalForm_tail_control`
 after `import DufetelleMath.MathematicalFinance.CIRMovingVerticalFormDiagonal`. [Lean source](../DufetelleMath/MathematicalFinance/CIRMovingVerticalFormDiagonal.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Vertical factor current on both physical CIR price jets
 
@@ -11788,7 +11788,7 @@ after `import DufetelleMath.MathematicalFinance.CIRMovingVerticalFormDiagonal`. 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirTwoWeightVerticalJet`
 after `import DufetelleMath.MathematicalFinance.CIRPairedVerticalJet`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPairedVerticalJet.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Weak calibration for CIR without the Feller condition
 
@@ -11839,7 +11839,7 @@ after `import LSV.Calibration.CIR.WeakExistence`. [Lean source](../LSV/Calibrati
 Lean declaration `DufetelleMath.MathematicalFinance.cirClosedEnergyFactorMoment_price_weak`
 after `import DufetelleMath.MathematicalFinance.CIRPhysicalFluxMaps`. [Lean source](../DufetelleMath/MathematicalFinance/CIRPhysicalFluxMaps.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Weak evolution of exp–OU fibre moments
 
@@ -11856,7 +11856,7 @@ after `import DufetelleMath.MathematicalFinance.CIRPhysicalFluxMaps`. [Lean sour
 Lean declaration `DufetelleMath.MathematicalFinance.expOUFibreMoment_weak_evolution`
 after `import DufetelleMath.MathematicalFinance.ExpOUFibreHierarchy`. [Lean source](../DufetelleMath/MathematicalFinance/ExpOUFibreHierarchy.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Weak forward equation for the compensated Gaussian CIR product
 
@@ -11873,7 +11873,7 @@ after `import DufetelleMath.MathematicalFinance.ExpOUFibreHierarchy`. [Lean sour
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussianProduct_tensorWeakEquation`
 after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianTensorWeakEquation`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianTensorWeakEquation.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Weak forward law at the compensated Gaussian CIR reference
 
@@ -11890,7 +11890,7 @@ after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianTensorWeak
 Lean declaration `DufetelleMath.MathematicalFinance.hasDerivAt_cirCompensatedGaussianJointLaw_forward`
 after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPhysicalForwardLaw`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCompensatedGaussianPhysicalForwardLaw.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Weak physical forward equation under compensated Gaussian perturbations
 
@@ -11907,7 +11907,7 @@ after `import DufetelleMath.MathematicalFinance.CIRCompensatedGaussianPhysicalFo
 Lean declaration `DufetelleMath.MathematicalFinance.cirCompensatedGaussian_forwardPerturbedMarkets`
 after `import DufetelleMath.MathematicalFinance.CIRForwardPerturbedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRForwardPerturbedBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Weak physical forward equation under stationary reference perturbations
 
@@ -11924,7 +11924,7 @@ after `import DufetelleMath.MathematicalFinance.CIRForwardPerturbedBranches`. [L
 Lean declaration `DufetelleMath.MathematicalFinance.cirPointwiseStationary_forwardPerturbedMarkets`
 after `import DufetelleMath.MathematicalFinance.CIRForwardPerturbedBranches`. [Lean source](../DufetelleMath/MathematicalFinance/CIRForwardPerturbedBranches.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Weak price derivative from bounded differences in the Bochner CIR graph
 
@@ -11941,7 +11941,7 @@ after `import DufetelleMath.MathematicalFinance.CIRForwardPerturbedBranches`. [L
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirBochnerPriceDerivative_of_differenceBound`
 after `import DufetelleMath.MathematicalFinance.CIRBochnerPriceDerivative`. [Lean source](../DufetelleMath/MathematicalFinance/CIRBochnerPriceDerivative.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Weak price derivative in the centered CIR zero-trace time graph
 
@@ -11958,7 +11958,7 @@ after `import DufetelleMath.MathematicalFinance.CIRBochnerPriceDerivative`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirCenteredZeroTraceTimeGraph_priceDerivative`
 after `import DufetelleMath.MathematicalFinance.CIRTimeGraphPriceDerivative`. [Lean source](../DufetelleMath/MathematicalFinance/CIRTimeGraphPriceDerivative.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Weak price derivative of the continuous physical CIR moment trace
 
@@ -11975,7 +11975,7 @@ after `import DufetelleMath.MathematicalFinance.CIRTimeGraphPriceDerivative`. [L
 Lean declaration `DufetelleMath.MathematicalFinance.exists_cirContinuousFactorMomentDerivativePair`
 after `import DufetelleMath.MathematicalFinance.CIRFactorMomentTracePriceDerivative`. [Lean source](../DufetelleMath/MathematicalFinance/CIRFactorMomentTracePriceDerivative.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Weak scalar products of the physical CIR square-root-factor trace
 
@@ -11992,7 +11992,7 @@ after `import DufetelleMath.MathematicalFinance.CIRFactorMomentTracePriceDerivat
 Lean declaration `DufetelleMath.MathematicalFinance.cirHeavyFibreOrbitProduct_weakTest`
 after `import DufetelleMath.MathematicalFinance.CIRHeavyFibreOrbitProductWeakTests`. [Lean source](../DufetelleMath/MathematicalFinance/CIRHeavyFibreOrbitProductWeakTests.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Weak-test transfer from the heavy CIR weight to the light weight
 
@@ -12009,7 +12009,7 @@ after `import DufetelleMath.MathematicalFinance.CIRHeavyFibreOrbitProductWeakTes
 Lean declaration `DufetelleMath.MathematicalFinance.cirHeavyDividedInteriorTest_localPairing`
 after `import DufetelleMath.MathematicalFinance.CIRHeavyWeakTestWeight`. [Lean source](../DufetelleMath/MathematicalFinance/CIRHeavyWeakTestWeight.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Weighted CIR potential with two-sided drift control
 
@@ -12179,7 +12179,7 @@ after `import LSV.Calibration.CIR.FluxTranslation`. [Lean source](../LSV/Calibra
 Lean declaration `DufetelleMath.MathematicalFinance.tendsto_zero_cir_diffusion_flux_of_energy`
 after `import DufetelleMath.MathematicalFinance.CIRStationaryCenteredEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/CIRStationaryCenteredEnergy.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Zero-trace evolution bound for the physical centered CIR graph
 
@@ -12196,7 +12196,7 @@ after `import DufetelleMath.MathematicalFinance.CIRStationaryCenteredEnergy`. [L
 Lean declaration `DufetelleMath.MathematicalFinance.cirCenteredEvolutionOperator_graph_le`
 after `import DufetelleMath.MathematicalFinance.CIRCenteredTimeEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/CIRCenteredTimeEnergy.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 
 ## Finance
@@ -12216,7 +12216,7 @@ after `import DufetelleMath.MathematicalFinance.CIRCenteredTimeEnergy`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.cirIntegratedVariance_inverse_moment_of_laplace`
 after `import DufetelleMath.MathematicalFinance.CIRIntegratedVarianceLaplace`. [Lean source](../DufetelleMath/MathematicalFinance/CIRIntegratedVarianceLaplace.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Almost-everywhere Volterra rate of the ordered log-square maturity price
 
@@ -12233,7 +12233,7 @@ after `import DufetelleMath.MathematicalFinance.CIRIntegratedVarianceLaplace`. [
 Lean declaration `DufetelleMath.MathematicalFinance.ae_hasDerivAt_logSquareMaturity_eq_volterra`
 after `import DufetelleMath.MathematicalFinance.OrderedSquarePriceKernels`. [Lean source](../DufetelleMath/MathematicalFinance/OrderedSquarePriceKernels.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analytic local inverse of the log-square Volterra market rate
 
@@ -12250,7 +12250,7 @@ after `import DufetelleMath.MathematicalFinance.OrderedSquarePriceKernels`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.LogSquareVolterraData.exists_analytic_marketRateLp_localInverse`
 after `import DufetelleMath.MathematicalFinance.LogSquareVolterraAnalytic`. [Lean source](../DufetelleMath/MathematicalFinance/LogSquareVolterraAnalytic.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Analyticity of a finite Markov path payoff under marked propagation
 
@@ -12267,7 +12267,7 @@ after `import DufetelleMath.MathematicalFinance.LogSquareVolterraAnalytic`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.analyticOnNhd_markedPathExpectation`
 after `import DufetelleMath.MathematicalFinance.MarkedKernelPropagation`. [Lean source](../DufetelleMath/MathematicalFinance/MarkedKernelPropagation.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Backward L² adjoint for a calibrated payoff with an L²-bounded leverage derivative
 
@@ -12284,7 +12284,7 @@ after `import DufetelleMath.MathematicalFinance.MarkedKernelPropagation`. [Lean 
 Lean declaration `DufetelleMath.MathematicalFinance.LogSquareVolterraData.exists_calibrated_payoff_L2_adjoint_of_derivative_bound`
 after `import DufetelleMath.MathematicalFinance.LogSquareVolterraL2Adjoint`. [Lean source](../DufetelleMath/MathematicalFinance/LogSquareVolterraL2Adjoint.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Backward adjoint for a calibrated portfolio of marked squares
 
@@ -12301,7 +12301,7 @@ after `import DufetelleMath.MathematicalFinance.LogSquareVolterraL2Adjoint`. [Le
 Lean declaration `DufetelleMath.MathematicalFinance.LogSquareVolterraData.exists_calibratedMarkedPrice_adjoint`
 after `import DufetelleMath.MathematicalFinance.LogSquareVolterraAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/LogSquareVolterraAdjoint.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Butterfly price extrema with several knots per cell and shared vertices
 
@@ -12318,7 +12318,7 @@ after `import DufetelleMath.MathematicalFinance.LogSquareVolterraAdjoint`. [Lean
 Lean declaration `DufetelleMath.MathematicalFinance.OneFixingMarket.FragmentedButterflyGrid.exact_price_extrema`
 after `import DufetelleMath.MathematicalFinance.FragmentedButterflyGrid`. [Lean source](../DufetelleMath/MathematicalFinance/FragmentedButterflyGrid.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Certified calendar price envelope for squared log returns
 
@@ -12335,7 +12335,7 @@ after `import DufetelleMath.MathematicalFinance.FragmentedButterflyGrid`. [Lean 
 Lean declaration `DufetelleMath.MathematicalFinance.verifySquaredReturnCalendar_sum_variance_process`
 after `import DufetelleMath.MathematicalFinance.RealizedSquaredReturnCalendar`. [Lean source](../DufetelleMath/MathematicalFinance/RealizedSquaredReturnCalendar.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Certified squared-return variance budget for the stationary gamma factor
 
@@ -12352,7 +12352,7 @@ after `import DufetelleMath.MathematicalFinance.RealizedSquaredReturnCalendar`. 
 Lean declaration `DufetelleMath.MathematicalFinance.publishedGammaFactorVariance_le_calendar`
 after `import DufetelleMath.MathematicalFinance.SquaredReturnMomentLaws`. [Lean source](../DufetelleMath/MathematicalFinance/SquaredReturnMomentLaws.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Chronological factor covariance of a two-driver marked Itô return
 
@@ -12369,7 +12369,7 @@ after `import DufetelleMath.MathematicalFinance.SquaredReturnMomentLaws`. [Lean 
 Lean declaration `DufetelleMath.MathematicalFinance.integral_markedIto_mul_factor_eq_kernel`
 after `import DufetelleMath.MathematicalFinance.MarkedItoChronologicalCovariance`. [Lean source](../DufetelleMath/MathematicalFinance/MarkedItoChronologicalCovariance.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Existence and uniqueness for log-square maturity calibration
 
@@ -12386,7 +12386,7 @@ after `import DufetelleMath.MathematicalFinance.MarkedItoChronologicalCovariance
 Lean declaration `DufetelleMath.MathematicalFinance.exists_logSquareVolterra_maturity_calibration`
 after `import DufetelleMath.MathematicalFinance.LogSquareVolterraMaturity`. [Lean source](../DufetelleMath/MathematicalFinance/LogSquareVolterraMaturity.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Explicit Heston price kernels from the mild CIR factor
 
@@ -12403,7 +12403,7 @@ after `import DufetelleMath.MathematicalFinance.LogSquareVolterraMaturity`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.cir_mild_priceKernels`
 after `import DufetelleMath.MathematicalFinance.CIRTimeMomentKernels`. [Lean source](../DufetelleMath/MathematicalFinance/CIRTimeMomentKernels.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Explicit exp-OU half-moment and cross kernels
 
@@ -12420,7 +12420,7 @@ after `import DufetelleMath.MathematicalFinance.CIRTimeMomentKernels`. [Lean sou
 Lean declaration `DufetelleMath.MathematicalFinance.expOU_priceKernels_at_times`
 after `import DufetelleMath.MathematicalFinance.ExpOUMomentPriceKernels`. [Lean source](../DufetelleMath/MathematicalFinance/ExpOUMomentPriceKernels.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Explicit quadratic market remainder for a calibrated portfolio of marked squares
 
@@ -12437,7 +12437,7 @@ after `import DufetelleMath.MathematicalFinance.ExpOUMomentPriceKernels`. [Lean 
 Lean declaration `DufetelleMath.MathematicalFinance.LogSquareVolterraData.abs_markedPriceLp_market_linear_remainder_le`
 after `import DufetelleMath.MathematicalFinance.LogSquareVolterraPriceBounds`. [Lean source](../DufetelleMath/MathematicalFinance/LogSquareVolterraPriceBounds.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Factorial estimate for positive log-square Volterra calibration
 
@@ -12454,7 +12454,7 @@ after `import DufetelleMath.MathematicalFinance.LogSquareVolterraPriceBounds`. [
 Lean declaration `DufetelleMath.MathematicalFinance.LogSquareVolterraData.abs_iterate_bandUpdate_sub_le`
 after `import DufetelleMath.MathematicalFinance.LogSquareVolterraPicard`. [Lean source](../DufetelleMath/MathematicalFinance/LogSquareVolterraPicard.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Fourth-moment bound for normalized conditional factor variance
 
@@ -12471,7 +12471,7 @@ after `import DufetelleMath.MathematicalFinance.LogSquareVolterraPicard`. [Lean 
 Lean declaration `DufetelleMath.MathematicalFinance.integral_normalized_condVar_le_fourth_moments`
 after `import DufetelleMath.MathematicalFinance.NormalizedConditionalFactorVariance`. [Lean source](../DufetelleMath/MathematicalFinance/NormalizedConditionalFactorVariance.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Global spot inversion on a positive local smile chart
 
@@ -12488,7 +12488,7 @@ after `import DufetelleMath.MathematicalFinance.NormalizedConditionalFactorVaria
 Lean declaration `DufetelleMath.MathematicalFinance.smileSpotDeformation_compact_profiles`
 after `import DufetelleMath.MathematicalFinance.LocalSmileDeformation`. [Lean source](../DufetelleMath/MathematicalFinance/LocalSmileDeformation.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Integrated second variation for conditional Gaussian return densities
 
@@ -12505,7 +12505,7 @@ after `import DufetelleMath.MathematicalFinance.LocalSmileDeformation`. [Lean so
 Lean declaration `DufetelleMath.MathematicalFinance.conditionalGaussianJointDensity_secondVariation_returnLaw_bound`
 after `import DufetelleMath.MathematicalFinance.ConditionalGaussianPathScores`. [Lean source](../DufetelleMath/MathematicalFinance/ConditionalGaussianPathScores.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Moment budgets for Gaussian location, scale and curvature scores
 
@@ -12522,7 +12522,7 @@ after `import DufetelleMath.MathematicalFinance.ConditionalGaussianPathScores`. 
 Lean declaration `DufetelleMath.MathematicalFinance.stochastic_score_published_budgets`
 after `import DufetelleMath.MathematicalFinance.ConditionalGaussianMomentBudgets`. [Lean source](../DufetelleMath/MathematicalFinance/ConditionalGaussianMomentBudgets.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Positive conditional variance projection onto the time and log-price law
 
@@ -12539,7 +12539,7 @@ after `import DufetelleMath.MathematicalFinance.ConditionalGaussianMomentBudgets
 Lean declaration `DufetelleMath.MathematicalFinance.exists_logPriceTime_conditionalVariance`
 after `import DufetelleMath.MathematicalFinance.LogPriceTimeProjection`. [Lean source](../DufetelleMath/MathematicalFinance/LogPriceTimeProjection.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Quadratic Taylor remainder for bounded Borel payoffs of conditional Gaussian returns
 
@@ -12556,7 +12556,7 @@ after `import DufetelleMath.MathematicalFinance.LogPriceTimeProjection`. [Lean s
 Lean declaration `DufetelleMath.MathematicalFinance.ConditionalGaussianSegment.abs_integral_payoff_taylor_remainder_le`
 after `import DufetelleMath.MathematicalFinance.ConditionalGaussianSegment`. [Lean source](../DufetelleMath/MathematicalFinance/ConditionalGaussianSegment.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Rational squared-return price interval for a finite-energy Itô increment
 
@@ -12573,7 +12573,7 @@ after `import DufetelleMath.MathematicalFinance.ConditionalGaussianSegment`. [Le
 Lean declaration `DufetelleMath.MathematicalFinance.SquaredReturnDailyBudget.interval_of_finiteEnergy_logIncrement`
 after `import DufetelleMath.MathematicalFinance.RealizedItoIncrement`. [Lean source](../DufetelleMath/MathematicalFinance/RealizedItoIncrement.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Replication of finite put splines on the whole price line
 
@@ -12590,7 +12590,7 @@ after `import DufetelleMath.MathematicalFinance.RealizedItoIncrement`. [Lean sou
 Lean declaration `DufetelleMath.MathematicalFinance.exists_put_spline_replication`
 after `import DufetelleMath.MathematicalFinance.PutSplineReplication`. [Lean source](../DufetelleMath/MathematicalFinance/PutSplineReplication.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Scalar forward equation for the prescribed lognormal mixture
 
@@ -12607,7 +12607,7 @@ after `import DufetelleMath.MathematicalFinance.PutSplineReplication`. [Lean sou
 Lean declaration `DufetelleMath.MathematicalFinance.prescribedLognormalMixture_hasDerivAt_forward`
 after `import DufetelleMath.MathematicalFinance.PrescribedLognormalMixture`. [Lean source](../DufetelleMath/MathematicalFinance/PrescribedLognormalMixture.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Static vanilla replication of the expected squared logarithmic return
 
@@ -12624,7 +12624,7 @@ after `import DufetelleMath.MathematicalFinance.PrescribedLognormalMixture`. [Le
 Lean declaration `DufetelleMath.MathematicalFinance.integral_logSquared_eq_vanillaPriceStrip`
 after `import DufetelleMath.MathematicalFinance.LogSquaredVanillaReplication`. [Lean source](../DufetelleMath/MathematicalFinance/LogSquaredVanillaReplication.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform first and second derivatives of the prescribed mixture local variance
 
@@ -12641,7 +12641,7 @@ after `import DufetelleMath.MathematicalFinance.LogSquaredVanillaReplication`. [
 Lean declaration `DufetelleMath.MathematicalFinance.prescribedLognormalMixtureVariance_uniform_deriv_bounds`
 after `import DufetelleMath.MathematicalFinance.PrescribedMixtureRegularity`. [Lean source](../DufetelleMath/MathematicalFinance/PrescribedMixtureRegularity.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform inverse moments of the time-averaged exp-OU factor
 
@@ -12658,7 +12658,7 @@ after `import DufetelleMath.MathematicalFinance.PrescribedMixtureRegularity`. [L
 Lean declaration `DufetelleMath.MathematicalFinance.expOU_interval_average_inverse_moment`
 after `import DufetelleMath.MathematicalFinance.ExpOUFactorPowerMoments`. [Lean source](../DufetelleMath/MathematicalFinance/ExpOUFactorPowerMoments.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 
 ## Calibration
@@ -12678,7 +12678,7 @@ after `import DufetelleMath.MathematicalFinance.ExpOUFactorPowerMoments`. [Lean 
 Lean declaration `DufetelleMath.MathematicalFinance.periodicEnergyTerminalAdjoint_pairs_higher_source`
 after `import DufetelleMath.MathematicalFinance.PeriodicTerminalTraceCompatibility`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicTerminalTraceCompatibility.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Bochner synthesis of differentiated torus coefficients
 
@@ -12695,7 +12695,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicTerminalTraceCompatibili
 Lean declaration `DufetelleMath.MathematicalFinance.exists_unitTorusBochner_derivative_field_of_differenceBound`
 after `import DufetelleMath.MathematicalFinance.PeriodicBochnerFourierSynthesis`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicBochnerFourierSynthesis.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Bounded continuous pivot trace of the periodic weak energy graph
 
@@ -12712,7 +12712,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicBochnerFourierSynthesis`
 Lean declaration `DufetelleMath.MathematicalFinance.exists_periodicEnergyGraph_bounded_trace`
 after `import DufetelleMath.MathematicalFinance.PeriodicEnergyPivotTrace`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicEnergyPivotTrace.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Bounded periodic Bochner operator for the local-variance risk density
 
@@ -12729,7 +12729,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicEnergyPivotTrace`. [Lean
 Lean declaration `DufetelleMath.MathematicalFinance.exists_periodicPhysicalBochnerVarianceRiskOperator`
 after `import DufetelleMath.MathematicalFinance.PeriodicLocalVarianceRiskLp`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicLocalVarianceRiskLp.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Combined spectral and temporal error in the conforming periodic graph
 
@@ -12746,7 +12746,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicLocalVarianceRiskLp`. [L
 Lean declaration `DufetelleMath.MathematicalFinance.exists_periodicFourierTime_spatial_temporal_error`
 after `import DufetelleMath.MathematicalFinance.PeriodicFourierTimeRate`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicFourierTimeRate.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Conforming density with independent periodic space and time refinements
 
@@ -12763,7 +12763,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicFourierTimeRate`. [Lean 
 Lean declaration `DufetelleMath.MathematicalFinance.exists_periodicConformingFourierTimeSpace_dist_lt`
 after `import DufetelleMath.MathematicalFinance.PeriodicFourierTimeDensity`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicFourierTimeDensity.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Conforming time approximation at a fixed periodic Fourier cutoff
 
@@ -12780,7 +12780,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicFourierTimeDensity`. [Le
 Lean declaration `DufetelleMath.MathematicalFinance.eventually_exists_periodicConformingFourierTimeSpace_dist_lt_cutoff`
 after `import DufetelleMath.MathematicalFinance.PeriodicFourierTimeDensity`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicFourierTimeDensity.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Conjugation by physical translation on the weak periodic energy graph
 
@@ -12797,7 +12797,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicFourierTimeDensity`. [Le
 Lean declaration `DufetelleMath.MathematicalFinance.periodicUnitEnergyTerminalAdjoint_translate`
 after `import DufetelleMath.MathematicalFinance.PeriodicWeakEnergyTranslation`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicWeakEnergyTranslation.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Conservation of the integral of the compensated price pivot
 
@@ -12814,7 +12814,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicWeakEnergyTranslation`. 
 Lean declaration `DufetelleMath.MathematicalFinance.compensatedPriceTransport_integral_eq`
 after `import DufetelleMath.MathematicalFinance.CompensatedPriceTransport`. [Lean source](../DufetelleMath/MathematicalFinance/CompensatedPriceTransport.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Energy inequality from the tested compensated-product tangent balance
 
@@ -12831,7 +12831,7 @@ after `import DufetelleMath.MathematicalFinance.CompensatedPriceTransport`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.compensatedProduct_tangentEnergy_le`
 after `import DufetelleMath.MathematicalFinance.CompensatedTangentCurrents`. [Lean source](../DufetelleMath/MathematicalFinance/CompensatedTangentCurrents.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Exact dual weak price defect for a pair of calibrated laws
 
@@ -12848,7 +12848,7 @@ after `import DufetelleMath.MathematicalFinance.CompensatedTangentCurrents`. [Le
 Lean declaration `DufetelleMath.MathematicalFinance.calibratedWeakPrice_defect_eq`
 after `import DufetelleMath.MathematicalFinance.ExactDualFluxDefect`. [Lean source](../DufetelleMath/MathematicalFinance/ExactDualFluxDefect.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Exact marginals and tilted mass of a separated CIR density score
 
@@ -12865,7 +12865,7 @@ after `import DufetelleMath.MathematicalFinance.ExactDualFluxDefect`. [Lean sour
 Lean declaration `DufetelleMath.MathematicalFinance.cirConcentratingProduct_marginals_eq`
 after `import DufetelleMath.MathematicalFinance.CIRConcentrationProfile`. [Lean source](../DufetelleMath/MathematicalFinance/CIRConcentrationProfile.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Failure of the exponential multiplier bound in Gaussian energy
 
@@ -12882,7 +12882,7 @@ after `import DufetelleMath.MathematicalFinance.CIRConcentrationProfile`. [Lean 
 Lean declaration `DufetelleMath.MathematicalFinance.not_expOUGaussian_energyMultiplier_bound_mean`
 after `import DufetelleMath.MathematicalFinance.ExponentialOUEnergyObstruction`. [Lean source](../DufetelleMath/MathematicalFinance/ExponentialOUEnergyObstruction.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Fourier derivative budget from Bochner torus translations
 
@@ -12899,7 +12899,7 @@ after `import DufetelleMath.MathematicalFinance.ExponentialOUEnergyObstruction`.
 Lean declaration `DufetelleMath.MathematicalFinance.unitTorusBochner_derivativeModes_of_differenceQuotient_bound`
 after `import DufetelleMath.MathematicalFinance.PeriodicFourierTranslation`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicFourierTranslation.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Fréchet price derivative from weak fibre displacement rates
 
@@ -12916,7 +12916,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicFourierTranslation`. [Le
 Lean declaration `DufetelleMath.MathematicalFinance.hasFDerivAt_of_fibreDisplacement_rates`
 after `import DufetelleMath.MathematicalFinance.MarkedFibrePriceRemainder`. [Lean source](../DufetelleMath/MathematicalFinance/MarkedFibrePriceRemainder.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Integrated Hölder loss for the centered calibration defect
 
@@ -12933,7 +12933,7 @@ after `import DufetelleMath.MathematicalFinance.MarkedFibrePriceRemainder`. [Lea
 Lean declaration `DufetelleMath.MathematicalFinance.centered_defect_holder_loss`
 after `import DufetelleMath.MathematicalFinance.CenteredMomentSharpness`. [Lean source](../DufetelleMath/MathematicalFinance/CenteredMomentSharpness.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Interior flux balance for the compensated product reference
 
@@ -12950,7 +12950,7 @@ after `import DufetelleMath.MathematicalFinance.CenteredMomentSharpness`. [Lean 
 Lean declaration `DufetelleMath.MathematicalFinance.compensatedProductReference_fluxBalance`
 after `import DufetelleMath.MathematicalFinance.CIRProductCompensation`. [Lean source](../DufetelleMath/MathematicalFinance/CIRProductCompensation.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Inverse-width lower bound for the concentrated physical diagonal pairing
 
@@ -12967,7 +12967,7 @@ after `import DufetelleMath.MathematicalFinance.CIRProductCompensation`. [Lean s
 Lean declaration `DufetelleMath.MathematicalFinance.eventually_cirConcentration_physicalDiagonal_ge`
 after `import DufetelleMath.MathematicalFinance.CIRConcentrationCoefficientLimit`. [Lean source](../DufetelleMath/MathematicalFinance/CIRConcentrationCoefficientLimit.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Isometric spatial translation on periodic Sobolev jets
 
@@ -12984,7 +12984,7 @@ after `import DufetelleMath.MathematicalFinance.CIRConcentrationCoefficientLimit
 Lean declaration `DufetelleMath.MathematicalFinance.periodicSobolevHnTranslateEquiv`
 after `import DufetelleMath.MathematicalFinance.PeriodicSobolevTranslation`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicSobolevTranslation.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### One-order Sobolev gain for the physical terminal adjoint
 
@@ -13001,7 +13001,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicSobolevTranslation`. [Le
 Lean declaration `DufetelleMath.MathematicalFinance.exists_tangentParabolicFamily_terminalAdjoint_H2`
 after `import DufetelleMath.MathematicalFinance.PeriodicPhysicalAdjointRegularity`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicPhysicalAdjointRegularity.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Periodic Fourier and affine-time conforming least squares
 
@@ -13018,7 +13018,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicPhysicalAdjointRegularit
 Lean declaration `DufetelleMath.MathematicalFinance.existsUnique_periodicFourierTime_leastSquares`
 after `import DufetelleMath.MathematicalFinance.PeriodicConformingSpaceTime`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicConformingSpaceTime.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Physical spatial energy bound for the concentrated CIR score
 
@@ -13035,7 +13035,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicConformingSpaceTime`. [L
 Lean declaration `DufetelleMath.MathematicalFinance.cirConcentration_scoreSpatialEnergy_integral_le`
 after `import DufetelleMath.MathematicalFinance.CIRConcentrationScoreEnergy`. [Lean source](../DufetelleMath/MathematicalFinance/CIRConcentrationScoreEnergy.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Physical variance source pairing on the weak and higher Bochner jets
 
@@ -13052,7 +13052,7 @@ after `import DufetelleMath.MathematicalFinance.CIRConcentrationScoreEnergy`. [L
 Lean declaration `DufetelleMath.MathematicalFinance.periodicBochnerVarianceSource_pairing_H2`
 after `import DufetelleMath.MathematicalFinance.PeriodicBochnerVarianceSourcePairing`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicBochnerVarianceSourcePairing.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Quantitative coefficient dependence of the weak periodic tangent generator
 
@@ -13069,7 +13069,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicBochnerVarianceSourcePai
 Lean declaration `DufetelleMath.MathematicalFinance.norm_tangentSpatialOperatorFromCoefficients_sub_le`
 after `import DufetelleMath.MathematicalFinance.TangentCoefficientOperators`. [Lean source](../DufetelleMath/MathematicalFinance/TangentCoefficientOperators.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Real periodic rectangle translation and its torus Fourier chart
 
@@ -13086,7 +13086,7 @@ after `import DufetelleMath.MathematicalFinance.TangentCoefficientOperators`. [L
 Lean declaration `DufetelleMath.MathematicalFinance.periodicRectangleRealTranslate_fourier_chart`
 after `import DufetelleMath.MathematicalFinance.PeriodicRectangleTorusTranslation`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicRectangleTorusTranslation.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Spectral tail bound in the periodic parabolic graph norm
 
@@ -13103,7 +13103,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicRectangleTorusTranslatio
 Lean declaration `DufetelleMath.MathematicalFinance.norm_periodicHigherEnergyGraphFourierBox_restrict_sub_le`
 after `import DufetelleMath.MathematicalFinance.PeriodicFourierGraphTail`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicFourierGraphTail.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Strong convergence of periodic Fourier truncations on the parabolic graph
 
@@ -13120,7 +13120,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicFourierGraphTail`. [Lean
 Lean declaration `DufetelleMath.MathematicalFinance.tendsto_periodicHigherEnergyGraphFourierBox`
 after `import DufetelleMath.MathematicalFinance.PeriodicFourierGraphTruncation`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicFourierGraphTruncation.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Total variation bounds for the weak flux defects in one factor fibre
 
@@ -13137,7 +13137,7 @@ after `import DufetelleMath.MathematicalFinance.PeriodicFourierGraphTruncation`.
 Lean declaration `DufetelleMath.MathematicalFinance.physicalMarkedFibreFlux_integral_bounds`
 after `import DufetelleMath.MathematicalFinance.PhysicalMarkedFibreFlux`. [Lean source](../DufetelleMath/MathematicalFinance/PhysicalMarkedFibreFlux.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Unbounded compensated correlation for an exponential OU factor
 
@@ -13154,7 +13154,7 @@ after `import DufetelleMath.MathematicalFinance.PhysicalMarkedFibreFlux`. [Lean 
 Lean declaration `DufetelleMath.MathematicalFinance.not_expOUCompensatingFactor_bounded`
 after `import DufetelleMath.MathematicalFinance.ExponentialOUProductObstruction`. [Lean source](../DufetelleMath/MathematicalFinance/ExponentialOUProductObstruction.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Unbounded conditional moment product under a Gaussian price marginal
 
@@ -13171,7 +13171,7 @@ after `import DufetelleMath.MathematicalFinance.ExponentialOUProductObstruction`
 Lean declaration `DufetelleMath.MathematicalFinance.gaussianOUTrace_not_ae_bounded_moment_product`
 after `import DufetelleMath.MathematicalFinance.GaussianOUTrace`. [Lean source](../DufetelleMath/MathematicalFinance/GaussianOUTrace.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Uniform price convergence with a fixed Dupire variance gap
 
@@ -13188,7 +13188,7 @@ after `import DufetelleMath.MathematicalFinance.GaussianOUTrace`. [Lean source](
 Lean declaration `DufetelleMath.MathematicalFinance.exists_dupire_uniform_price_obstruction`
 after `import DufetelleMath.MathematicalFinance.DupireUniformPriceObstruction`. [Lean source](../DufetelleMath/MathematicalFinance/DupireUniformPriceObstruction.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ### Unique periodic terminal adjoint in the weak Bochner energy space
 
@@ -13205,7 +13205,7 @@ after `import DufetelleMath.MathematicalFinance.DupireUniformPriceObstruction`. 
 Lean declaration `DufetelleMath.MathematicalFinance.existsUnique_periodicEnergyTerminalAdjoint`
 after `import DufetelleMath.MathematicalFinance.PeriodicEnergyBochnerAdjoint`. [Lean source](../DufetelleMath/MathematicalFinance/PeriodicEnergyBochnerAdjoint.lean)
 
-[Related Lean applications](../docs/RECALIBRATION_V13.md)
+[Related Lean applications](../docs/RECALIBRATION.md)
 
 ## Open questions
 

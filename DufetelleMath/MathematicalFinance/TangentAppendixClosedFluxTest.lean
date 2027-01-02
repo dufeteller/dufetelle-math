@@ -170,7 +170,7 @@ theorem tangentAppendixClosedFullFluxTest_on_smooth (d : TorusLSVData) (s : ℕ)
     · rfl
 
 set_option maxHeartbeats 1300000 in
-/-- The Appendix A flux error bound for the actual closed physical currents
+/-- The flux error bound for the actual closed physical currents
 on the higher spatial graph with zero price marginal. -/
 theorem tangent_appendix_closed_flux_error_le (d : TorusLSVData) (hx : d.Lx = 1) (hy : d.Ly = 1)
     (s : ℕ) (u : H (s+2)) (hzero : periodicHigherFibreProjection (s+2) u = 0)

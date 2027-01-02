@@ -170,7 +170,7 @@ theorem publishedLogGaussianFactorVariance_le_calendar (hm : m ≤ mΩ)
     exact hq
 
 omit hSB in
-/-- The bounded profile of the manuscript satisfies the first row's
+/-- The bounded profile satisfies the first row's
 verified normalized conditional variance budget. -/
 theorem publishedBoundedFactorVariance_le_calendar (hm : m ≤ mΩ)
     (X : Ω → ℝ) (hX : @Measurable Ω ℝ mΩ _ X) (market block : Fin 3) :

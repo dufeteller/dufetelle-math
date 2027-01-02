@@ -73,7 +73,7 @@ theorem exists_tangentAppendixClosedWeight_timeDerivative (d : ℝ → TorusLSVD
       simpa only [Real.norm_eq_abs] using hbound t ht z
 
 /-- A positive conditional density and a bound on its time derivative
-give the explicit inverse-weight derivative bound in Appendix A. -/
+give the explicit inverse-weight derivative bound. -/
 theorem exists_tangentAppendixClosedWeight_timeDerivative_of_conditionalDensity
     (d : ℝ → TorusLSVData) (hy : ∀ t, (d t).Ly = 1) (hd : TangentPrimitiveContinuity d)
     (π πdot : C(ℝ × Cell, ℝ)) (T π₀ D : ℝ) (hπ₀ : 0 < π₀) (hD : 0 ≤ D)

@@ -63,7 +63,7 @@ theorem periodicHigherContinuousTrace_initialRestriction {τ T : ℝ} (hτ : 0 �
 
 set_option maxHeartbeats 3200000 in
 set_option synthInstance.maxHeartbeats 135000 in
-/-- Restricting the solution keeps the Appendix A norm contractive,
+/-- Restricting the solution keeps the norm contractive,
 including the renormalized continuous trace term. -/
 theorem periodicHigherRenormalizedGraphNorm_initialRestriction_le
     {τ T : ℝ} (hτ : 0 ≤ τ) (hτT : τ ≤ T) (s : ℕ) (u : X T s) :
@@ -96,7 +96,7 @@ private noncomputable abbrev periodicHigherTimeOperator (T : ℝ) (s : ℕ)
 set_option maxHeartbeats 4200000 in
 set_option synthInstance.maxHeartbeats 135000 in
 /-- The inverse on a shorter initial interval inherits the auxiliary
-inverse estimate with the continuous trace and Section 5 scaling. -/
+inverse estimate with the continuous trace and scaling. -/
 theorem periodicHigherInitialInverse_renormalized_bound
     {τ T B : ℝ} (hτ : 0 ≤ τ) (hτT : τ ≤ T) (s : ℕ)
     (A A' : BoundedContinuousFunction ℝ (H (s+2) →L[ℝ] H s))

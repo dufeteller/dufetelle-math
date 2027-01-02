@@ -13,14 +13,14 @@ import DufetelleMath.MathematicalFinance.TangentEnergyEstimate
 import DufetelleMath.MathematicalFinance.TangentSpatialCommutators
 import Foundations.Analysis.DissipativeEnergyBudget
 
-/-! Explicit principal coercivity and coefficient aggregation for Appendix A. -/
+/-! Explicit principal coercivity and coefficient aggregation. -/
 
 open MeasureTheory Set LSV
 open scoped ENNReal ContDiff
 
 namespace DufetelleMath.MathematicalFinance
 
-/-- The conservative coefficient in Appendix A, given bounds for the
+/-- The conservative coefficient, given bounds for the
 weight, principal flux, remainder, source and the two extra terms. -/
 def tangentAppendixEnergyCoefficient (W P R c C τ : ℝ) : ℝ :=
   2 * (1 + W) * (1 + P + R + c) + C + τ + 1
@@ -62,13 +62,13 @@ theorem tangent_appendix_energy_budget_of_terms {W P R c C τ A D F e g : ℝ}
         (mul_le_mul_of_nonneg_right hK₃ (mul_nonneg (add_nonneg hA hD) hF))
     _ = _ := by ring
 
-/-- The factor retained in the Appendix A gradient estimate before the
+/-- The factor retained in the gradient estimate before the
 mixed correction is moved to the lower-order budget. -/
 noncomputable def tangentAppendixGradientCoefficient (α P a₀ m₀ J₀ η₀ : ℝ) : ℝ :=
   α / (2 * P) * min (a₀ * m₀ / J₀) (η₀ ^ 2)
 
 /-- The two centred fibre energies control the unweighted gradient with
-the manuscript's coefficient when the mixed correction is kept separate. -/
+the coefficient when the mixed correction is kept separate. -/
 theorem tangent_appendix_gradient_budget {α P a₀ a m₀ J₀ η₀ X Y V W : ℝ}
     (hα : 0 ≤ α) (hP : 0 < P) (hJ : 0 < J₀) (ha₀ : 0 ≤ a₀) (ha : a₀ ≤ a)
     (hX : 0 ≤ X) (hY : 0 ≤ Y) (hV : 0 ≤ V)
@@ -173,7 +173,7 @@ theorem tangent_abs_integral_product_le {Z : Type*} [MeasurableSpace Z] {ν : Me
     _ ≤ _ := h
 
 set_option maxHeartbeats 1500000 in
-/-- The Appendix A principal coercivity on the unit torus with the mixed
+/-- The principal coercivity on the unit torus with the mixed
 mean kept as a product of the state and gradient norms. `J₀` is a uniform
 upper bound for the inverse weight mean on the price fibres. -/
 theorem tangent_appendix_principal_torus (d : TorusLSVData) (hy : d.Ly = 1)
@@ -316,12 +316,12 @@ private noncomputable abbrev unitMeasure := rectangleMeasure 1 1
 private noncomputable def differentiate {k : ℕ} (a : PeriodicDerivativeIndex k) :=
   mixedPartial (a.val.1.val, a.val.2.val)
 
-/-- The state norm in Appendix A, given by the square sum of the spatial
+/-- The state norm, given by the square sum of the spatial
 mixed derivatives through order `k`. -/
 noncomputable def tangentAppendixStateNorm (k : ℕ) (u : ℝ × ℝ → ℝ) : ℝ :=
   Real.sqrt (∑ a : PeriodicDerivativeIndex k, (lpNorm (differentiate a u) 2 unitMeasure)^2)
 
-/-- The gradient norm in Appendix A. Both derivative directions are
+/-- The gradient norm. Both derivative directions are
 included for each multiindex through order `k`. -/
 noncomputable def tangentAppendixGradientNorm (k : ℕ) (u : ℝ × ℝ → ℝ) : ℝ :=
   Real.sqrt (∑ a : PeriodicDerivativeIndex k,

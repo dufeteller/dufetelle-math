@@ -119,7 +119,7 @@ theorem binomialSeries_hasFPowerSeriesOnBall_of_abs_le_one (a : ℝ) (ha : |a| �
   exact (p.hasFPowerSeriesOnBall (lt_of_lt_of_le zero_lt_one hr)).mono zero_lt_one hr
 
 /-- On the half ball, the binomial sum obeys the uniform `‖1‖ + 2`
-bound used for the fractional powers in Section 5. -/
+bound used for the fractional powers. -/
 theorem norm_binomialSeries_sum_le_of_norm_le_half (a : ℝ) (ha : |a| ≤ 1) (x : E)
     (hx : ‖x‖ ≤ 1/2) : ‖(banachBinomialSeries 𝕂 E a).sum x‖ ≤ ‖(1 : E)‖ + 2 := by
   let p := banachBinomialSeries 𝕂 E a

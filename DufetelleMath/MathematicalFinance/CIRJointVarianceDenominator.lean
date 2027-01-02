@@ -12,7 +12,7 @@ import DufetelleMath.MathematicalFinance.CIRJointVarianceJet
 import DufetelleMath.MathematicalFinance.CIRUniformMarkedFactorJet
 import DufetelleMath.MathematicalFinance.CIRTotalMomentTimeJet
 
-/-! The additional denominator in the positive factor perturbation of §19.2. -/
+/-! The additional denominator in the positive factor perturbation. -/
 
 open Filter MeasureTheory ProbabilityTheory Set
 open scoped ENNReal ContDiff

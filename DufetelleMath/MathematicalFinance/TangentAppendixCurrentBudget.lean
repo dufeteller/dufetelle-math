@@ -30,7 +30,7 @@ theorem norm_periodicRectangleL2_eq_lpNorm_of_ae {f : ℝ × ℝ → ℝ} {a : P
   rw [unitMeasure_eq, Lp.norm_def, lpNorm, eLpNorm_congr_ae ha]
 
 /-- The maximum norm of the smooth jet is bounded by the quadratic
-state norm used in Appendix A. -/
+state norm. -/
 theorem norm_smoothPeriodicHigherSobolevLinearMap_le_tangentAppendixStateNorm (k : ℕ)
     (u : smoothPeriodicFunctions 1 1) :
     ‖smoothPeriodicHigherSobolevLinearMap 1 1 k u‖ ≤ tangentAppendixStateNorm k u.val := by
@@ -205,7 +205,7 @@ noncomputable def tangentAppendixTestFluxErrorSum (d : TorusLSVData) (k : ℕ) (
 
 set_option maxHeartbeats 2100000 in
 /-- The explicit principal and remainder budgets bound the full weighted
-spatial test error in the quadratic Appendix A norms. -/
+spatial test error in the quadratic norms. -/
 theorem abs_tangentAppendixTestFluxErrorSum_le (d : TorusLSVData) (hx : d.Lx = 1) (hy : d.Ly = 1)
     (k : ℕ) (u : smoothPeriodicFunctions 1 1) (hz : marginal 1 u.val = 0)
     (w : ℝ × ℝ → ℝ) (sw : ContDiff ℝ ∞ w) (W : ℝ) (hW : 0 ≤ W)

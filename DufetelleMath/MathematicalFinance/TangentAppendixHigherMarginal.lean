@@ -10,7 +10,7 @@ https://github.com/dufeteller/dufetelle-math
 
 import DufetelleMath.MathematicalFinance.TangentAppendixClosedGraphBound
 
-/-! The closed scalar price equation and reconstruction of the Appendix A
+/-! The closed scalar price equation and reconstruction of the
 inverse estimate from the marginal and zero-marginal parts. -/
 
 open Filter LSV MeasureTheory Set
@@ -25,7 +25,7 @@ private abbrev μ (T : ℝ) : Measure ℝ := volume.restrict (Ioc 0 T)
 private abbrev Y (T : ℝ) (s : ℕ) := Lp (H s) 2 (μ T)
 
 /-- The sum of the strong spatial, intermediate trace, and weak time
-derivative norms in Appendix A. -/
+derivative norms. -/
 def periodicHigherGraphSumNorm {T : ℝ} (hT : 0 ≤ T) (s : ℕ) (u : X T s) : ℝ :=
   ‖u.val.1‖ + ‖periodicHigherContinuousTrace hT s u‖ + ‖u.val.2‖
 
@@ -90,7 +90,7 @@ theorem norm_periodicHigherSourceFibreProjection_le (T : ℝ) (s : ℕ) (f : Y T
 set_option maxHeartbeats 3100000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The scalar lifted price estimate and the zero-marginal estimate
-assemble into the Appendix A bound on the full graph. -/
+assemble into the bound on the full graph. -/
 theorem tangentAppendixClosedGraph_strong_bound_of_marginal {T Bₐ Bᵤ K : ℝ} (hT : 0 ≤ T) (s : ℕ)
     (L : X T s →L[ℝ] Y T s) (hL : ‖L‖ ≤ K) (hBₐ : 0 ≤ Bₐ) (hBᵤ : 0 ≤ Bᵤ)
     (hscalar : ∀ u, periodicHigherGraphSumNorm hT s (periodicHigherEnergyFibreProjection T s u) ≤

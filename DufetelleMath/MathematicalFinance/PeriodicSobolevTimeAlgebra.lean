@@ -296,7 +296,7 @@ theorem PeriodicSobolevTimeAlgebra.hasFPowerSeriesOnBall_inverse_one_add :
     HasFPowerSeriesOnBall (fun x : A => (1 + x)⁻¹ʳ) (alternatingGeometricSeries ℝ A) 0 1 :=
   _root_.hasFPowerSeriesOnBall_inverse_one_add ℝ _
 
-/-- The inverse perturbation satisfies the V13 bound `‖1‖ + 2` on the half-ball. -/
+/-- The inverse perturbation satisfies the bound `‖1‖ + 2` on the half-ball. -/
 theorem PeriodicSobolevTimeAlgebra.isUnit_one_add_and_norm_inverse_le
     (x : PeriodicSobolevTimeAlgebra hT s) (hx : ‖x‖ ≤ 1 / 2) :
     IsUnit (1 + x) ∧ ‖(1 + x)⁻¹ʳ‖ ≤ ‖(1 : PeriodicSobolevTimeAlgebra hT s)‖ + 2 :=

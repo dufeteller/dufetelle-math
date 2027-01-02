@@ -48,7 +48,7 @@ noncomputable def periodicPhysicalNonlinearSourceOnIncrements
 set_option maxHeartbeats 3200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 /-- The physical-data source is real analytic throughout the increment
-ball under the finite-radius inequalities of Section 5. -/
+ball under the finite-radius inequalities. -/
 theorem analyticOnNhd_periodicPhysicalNonlinearSourceOnIncrements
     (a v p ρ η b sqrtc : Z (hT := hT) (s := s))
     {R : ℝ} (hR : R ≤ 1)

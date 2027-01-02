@@ -40,7 +40,7 @@ theorem fractionalPowers_mul (x : PeriodicSobolevTimeAlgebra hT s) (hx : ‖x‖
     (sqrtOneAdd x)^2 = 1 + x ∧ invSqrtOneAdd x * sqrtOneAdd x = 1 :=
   ⟨Analysis.binomialSeries_half_sum_sq ℝ _ x hx, Analysis.binomialSeries_neg_half_mul_half ℝ _ x hx⟩
 
-/-- On the half ball each fractional factor has the bound in Section 5. -/
+/-- On the half ball each fractional factor has the bound. -/
 theorem fractionalPowers_norm_le (x : PeriodicSobolevTimeAlgebra hT s) (hx : ‖x‖ ≤ 1 / 2) :
     ‖sqrtOneAdd x‖ ≤ ‖(1 : PeriodicSobolevTimeAlgebra hT s)‖ + 2 ∧
       ‖invSqrtOneAdd x‖ ≤ ‖(1 : PeriodicSobolevTimeAlgebra hT s)‖ + 2 :=

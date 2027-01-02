@@ -17,7 +17,7 @@ import Mathlib.Tactic.Ring
 
 /-! Exact variations and relative quadratic estimates for the calibrated fibre flux.
 
-This file implements V13, equation (2) and the integrated remainder estimate of Lemma 2.1.
+This file implements the density identity and the integrated remainder estimate.
 The normalized weights are given by actual measure integrals.
 -/
 
@@ -248,7 +248,7 @@ noncomputable def fluxVariation (p w r s : Ω → ℝ) (x : Ω) : ℝ :=
     flux μ p w x * ((∫ y, s y ∂μ) / (∫ y, w y ∂μ) - (∫ y, r y ∂μ) / ∫ y, p y ∂μ)
 
 /-- The directional derivative at zero is the exact quotient derivative of the flux.
-Taking `w = v * p` and `s = v * r` gives the density term in V13, equation (2). -/
+Taking `w = v * p` and `s = v * r` gives the density term. -/
 theorem hasDerivAt_flux (p w r s : Ω → ℝ) (x : Ω)
     (hp : Integrable p μ) (hw : Integrable w μ) (hr : Integrable r μ) (hs : Integrable s μ)
     (hq : (∫ y, p y ∂μ) ≠ 0) (hA : (∫ y, w y ∂μ) ≠ 0) :
@@ -282,7 +282,7 @@ theorem integral_fluxVariation (p w r s : Ω → ℝ) (hw : Integrable w μ) (hs
   field_simp [hq, hA]
   ring
 
-/-- The density term of V13, equation (2), written with the local variance-to-moment ratio. -/
+/-- The density term, written with the local variance-to-moment ratio. -/
 theorem densityVariation_eq (p v r : Ω → ℝ) (x : Ω)
     (hq : (∫ y, p y ∂μ) ≠ 0) (hA : (∫ y, v y * p y ∂μ) ≠ 0) :
     fluxVariation μ p (v * p) r (v * r) x =

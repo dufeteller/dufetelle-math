@@ -414,7 +414,7 @@ private theorem continuous_interpolatedCylinderCoefficients {T : ℝ}
   (continuous_tangentCurrentCoefficientVector (interpolatedCylinder d) 1 (fun w => hy w.2)
     hd.interpolate).comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
 
-/-- The parabolic operators along the primitive interpolation of the V13
+/-- The parabolic operators along the primitive interpolation of the recalibration
 reference on the unit torus. The coefficient integrals are recomputed
 after interpolation, before the operators are assembled. -/
 def interpolatedTangentParabolicFamily {T : ℝ} (hT : 0 ≤ T) (d : ↥(Icc 0 T) → TorusLSVData)

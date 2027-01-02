@@ -19,7 +19,7 @@ open MeasureTheory Set intervalIntegral
 namespace DufetelleMath.Analysis
 
 /-- Absorb the mixed terms in the energy inequality with the constant
-used in the zero-trace estimate of Appendix A. -/
+used in the zero-trace estimate. -/
 theorem dissipative_energy_absorb_budget {K g A D F e : ℝ}
     (hK : 0 ≤ K) (hg : 0 < g)
     (h : e / 2 + g * D ^ 2 ≤ K * (A ^ 2 + A * D + (A + D) * F)) :
@@ -110,7 +110,7 @@ theorem dissipative_energy_bounds_of_budget {T K g P : ℝ} (hT : 0 ≤ T) (hK :
         _ = L * (1 + T * P * (L * Real.exp (L * P * T))) := by dsimp only [a]; ring
     exact (le_div_iff₀ hg).mpr (low.trans (mul_le_mul_of_nonneg_right hLS nN))
 
-/-- The Appendix A energy estimates for an integrable rate, with only
+/-- The energy estimates for an integrable rate, with only
 square integrability of the gradient and source fields. -/
 theorem dissipative_energy_bounds_of_integral_budget {T K g P : ℝ} (hT : 0 ≤ T) (hK : 0 ≤ K)
     (hg : 0 < g) (hP : 0 < P) (E A D F e : ℝ → ℝ)

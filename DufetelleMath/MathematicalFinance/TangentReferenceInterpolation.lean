@@ -10,7 +10,7 @@ https://github.com/dufeteller/dufetelle-math
 
 import DufetelleMath.MathematicalFinance.TangentContinuationAnchor
 
-/-! Interpolation of the primitive reference fields for V13, Theorem 4.2. -/
+/-! Interpolation of the primitive reference fields. -/
 
 open LSV MeasureTheory Set
 open scoped ContDiff

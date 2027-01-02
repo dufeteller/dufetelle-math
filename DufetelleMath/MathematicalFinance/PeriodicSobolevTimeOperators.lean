@@ -12,7 +12,7 @@ import DufetelleMath.MathematicalFinance.PeriodicSobolevTimeAlgebra
 import DufetelleMath.MathematicalFinance.PeriodicHigherFibreProjection
 import Mathlib.Tactic.FinCases
 
-/-! Bounded operators used in the periodic nonlinear source of Section 5. -/
+/-! Bounded operators used in the periodic nonlinear source. -/
 
 open Filter MeasureTheory Set
 open scoped ENNReal
@@ -49,7 +49,7 @@ noncomputable def periodicSobolevTimeZFibreProjection {T : ℝ} (hT : 0 ≤ T) (
 
 set_option maxHeartbeats 2300000 in
 /-- Fibre averaging is a contraction for the sum norm of the
-intersection used in Section 5. -/
+intersection. -/
 theorem periodicSobolevTimeZFibreProjection_sum_norm_le {T : ℝ} (hT : 0 ≤ T) (s : ℕ)
     (w : periodicSobolevTimeZ hT s) :
     periodicSobolevTimeZSumNorm (periodicSobolevTimeZFibreProjection hT s w) ≤
@@ -83,7 +83,7 @@ theorem PeriodicSobolevTimeAlgebra.norm_fibreProjection_le {T : ℝ} (hT : 0 ≤
   have hn : 0 ≤ C := by dsimp only [C]; positivity
   exact mul_le_mul_of_nonneg_left (periodicSobolevTimeZFibreProjection_sum_norm_le hT s w.toGraph) hn
 
-/-- The four spatial operators used in the Section 5 expression for
+/-- The four spatial operators used in the expression for
 the nonlinear source. They are the price operator, the mixed derivative,
 half the second factor derivative and the first factor derivative. -/
 noncomputable def periodicSobolevTimeSourceOperators (s : ℕ) : Fin 4 → H (s+2) →L[ℝ] H s :=

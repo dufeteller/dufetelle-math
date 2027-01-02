@@ -175,7 +175,7 @@ private theorem sqrt_toReal_le_of_mul {x y : ℝ≥0∞} (hy : y ≠ ⊤) {a : �
   rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal ha, Real.sqrt_mul ha]
 
 set_option maxHeartbeats 2750000 in
-/-- The explicit homogeneous bound in the manuscript's sum of Fourier
+/-- The explicit homogeneous bound in the sum of Fourier
 Sobolev norms, using the exact factor `sqrt (1 + (2π)⁻²)` on the time derivative. -/
 theorem periodicHigherHomogeneousDiffusion_spectral_sum_norm_bound {T : ℝ} (hT : 0 ≤ T) (s : ℕ)
     (g : periodicHigherEnergyGraph 1 1 T s) {KZ : ℝ} (hKZ : 0 ≤ KZ) :

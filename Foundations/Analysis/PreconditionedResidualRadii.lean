@@ -255,7 +255,7 @@ theorem isInvertible_and_norm_inverse_le_of_preconditioned_half
   have hb : ‖x‖ ≤ ‖δ x‖ + ‖L y‖ := (congrArg (fun z : X => ‖z‖) hx).symm.le.trans (norm_add_le (δ x) (L y))
   linarith only [hd, hl, hb]
 
-/-- The first derivative estimate of Section 5 for a continuous analytic residual branch. -/
+/-- The first derivative estimate for a continuous analytic residual branch. -/
 theorem norm_fderiv_branch_le
     {F : E × X → Y} {u : E → X} {e : E}
     (hu : ContinuousAt u e)
